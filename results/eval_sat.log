@@ -1,0 +1,86 @@
+=== English-EWT/dev: 126,855 chars, 2,001 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.94276 (143.6s)
+  teacher chunked: 131.4s over 22 chunks
+saved -> results/eval_raw.json
+=== English-EWT/test: 126,391 chars, 2,077 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.93815 (160.9s)
+  teacher chunked: 119.4s over 22 chunks
+saved -> results/eval_raw.json
+=== English-GUM/dev: 137,933 chars, 1,575 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.97824 (165.6s)
+saved -> results/eval_raw.json
+=== English-GUM/test: 144,371 chars, 1,464 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98070 (181.1s)
+saved -> results/eval_raw.json
+=== English-PUD/test: 111,929 chars, 1,000 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99701 (92.3s)
+saved -> results/eval_raw.json
+=== French-GSD/dev: 182,961 chars, 1,476 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99425 (157.7s)
+saved -> results/eval_raw.json
+=== French-GSD/test: 49,638 chars, 416 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98325 (39.1s)
+saved -> results/eval_raw.json
+=== German-GSD/dev: 72,740 chars, 799 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.99375 (52.8s)
+  teacher chunked: 35.4s over 13 chunks
+saved -> results/eval_raw.json
+=== German-GSD/test: 98,021 chars, 977 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.97500 (75.7s)
+  teacher chunked: 49.2s over 17 chunks
+saved -> results/eval_raw.json
+=== Italian-ISDT/dev: 60,594 chars, 564 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98166 (47.2s)
+saved -> results/eval_raw.json
+=== Italian-ISDT/test: 53,367 chars, 482 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98872 (41.4s)
+saved -> results/eval_raw.json
+=== Polish-PDB/dev: 203,785 chars, 2,215 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98798 (180.4s)
+saved -> results/eval_raw.json
+=== Polish-PDB/test: 196,170 chars, 2,215 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.98867 (164.3s)
+saved -> results/eval_raw.json
+=== Russian-PUD/test: 118,312 chars, 1,000 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99800 (93.6s)
+saved -> results/eval_raw.json
+=== Russian-SynTagRus/dev: 891,365 chars, 8,906 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.99142 (748.2s)
+  teacher chunked: 525.4s over 149 chunks
+saved -> results/eval_raw.json
+=== Russian-SynTagRus/test: 903,087 chars, 8,800 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.99279 (759.8s)
+  teacher chunked: 528.8s over 151 chunks
+saved -> results/eval_raw.json
+=== Russian-Taiga/dev: 89,257 chars, 1,260 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.79030 (82.8s)
+  teacher chunked: 61.8s over 15 chunks
+saved -> results/eval_raw.json
+=== Russian-Taiga/test: 82,790 chars, 1,217 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.94933 (74.6s)
+  teacher chunked: 56.2s over 14 chunks
+saved -> results/eval_raw.json
+=== Spanish-AnCora/dev: 277,373 chars, 1,654 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99189 (210.7s)
+saved -> results/eval_raw.json
+=== Spanish-AnCora/test: 278,948 chars, 1,721 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99422 (207.2s)
+saved -> results/eval_raw.json
+=== Spanish-GSD/dev: 192,575 chars, 1,400 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.99571 (144.7s)
+  teacher chunked: 98.8s over 33 chunks
+saved -> results/eval_raw.json
+=== Spanish-GSD/test: 62,068 chars, 427 gold (need: ['sat', 'cascade', 'cascade'])
+  sat-3l:  F1 0.99294 (45.2s)
+  teacher chunked: 30.5s over 11 chunks
+saved -> results/eval_raw.json
+=== Spanish-PUD/test: 124,449 chars, 1,000 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99800 (90.7s)
+saved -> results/eval_raw.json
+=== Turkish-IMST/dev: 64,239 chars, 1,100 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.97796 (53.4s)
+saved -> results/eval_raw.json
+=== Turkish-IMST/test: 59,815 chars, 1,100 gold (need: ['sat', 'cascade'])
+  sat-3l:  F1 0.99278 (49.2s)
+saved -> results/eval_raw.json
+done

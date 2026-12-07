@@ -1,0 +1,2917 @@
+{
+ "fetched_at_urls": {
+  "fw2_size.json": "https://datasets-server.huggingface.co/size?dataset=HuggingFaceFW/fineweb-2",
+  "fw2_langdist.csv": "https://raw.githubusercontent.com/huggingface/fineweb-2/main/fineweb2-language-distribution.csv",
+  "fw2_info.json": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2",
+  "fw2_refs.json": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2/refs",
+  "fineweb_size.json": "https://datasets-server.huggingface.co/size?dataset=HuggingFaceFW/fineweb",
+  "fineweb_info.json": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb",
+  "hplt3_manifest.jsonl": "https://data.hplt-project.org/three/sorted/manifest.json",
+  "wiki_size.json": "https://datasets-server.huggingface.co/size?dataset=wikimedia/wikipedia"
+ },
+ "fw2_revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+ "fw2_branches": [
+  "main",
+  "v2.1.0",
+  "v2.0.1",
+  "v2.0.0"
+ ],
+ "fineweb_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+ "fw2_configs_total": 1314,
+ "hplt_languages_total": 198,
+ "wiki_configs_total": 323,
+ "tiny_threshold_chars": 150000000,
+ "languages": {
+  "af": {
+   "sat": "af",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "afr_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1992040,
+    "words_train": 1598352868,
+    "utf8_bytes_train": 8254403024,
+    "parquet_bytes_train": 3653767111,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "afr_Latn": {
+     "documents": 2136157,
+     "characters": 8804187845,
+     "tokens": 2686884858,
+     "segments": 56655083
+    }
+   },
+   "wiki": {
+    "config": "20231101.af",
+    "exists": true,
+    "num_rows": 112518,
+    "parquet_bytes": 124485544
+   },
+   "approx_available_chars": 17058590869,
+   "tiny": false
+  },
+  "am": {
+   "sat": "am",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "amh_Ethi",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 428373,
+    "words_train": 239936286,
+    "utf8_bytes_train": 2675147230,
+    "parquet_bytes_train": 889721130,
+    "bible_ratio": 0.01,
+    "wiki_ratio": 0.005,
+    "extras": []
+   },
+   "hplt": {
+    "amh_Ethi": {
+     "documents": 571240,
+     "characters": 1665353162,
+     "tokens": 1005547816,
+     "segments": 12254511
+    }
+   },
+   "wiki": {
+    "config": "20231101.am",
+    "exists": true,
+    "num_rows": 13906,
+    "parquet_bytes": 10720027
+   },
+   "approx_available_chars": 4340500392,
+   "tiny": false
+  },
+  "ar": {
+   "sat": "ar",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "arb_Arab",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 61977525,
+    "words_train": 32812858120,
+    "utf8_bytes_train": 315241517028,
+    "parquet_bytes_train": 105963830058,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "arb_Arab": {
+     "documents": 50071127,
+     "characters": 147181792594,
+     "tokens": 49566000539,
+     "segments": 756572264
+    }
+   },
+   "wiki": {
+    "config": "20231101.ar",
+    "exists": true,
+    "num_rows": 1219201,
+    "parquet_bytes": 1323304271
+   },
+   "approx_available_chars": 462423309622,
+   "tiny": false
+  },
+  "az": {
+   "sat": "az",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "azj_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 7291231,
+    "words_train": 3894255826,
+    "utf8_bytes_train": 28882728457,
+    "parquet_bytes_train": 11261369599,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": [
+     "azb_Arab"
+    ]
+   },
+   "hplt": {
+    "azj_Latn": {
+     "documents": 11068894,
+     "characters": 41256582266,
+     "tokens": 15956420654,
+     "segments": 244045345
+    },
+    "azb_Arab": {
+     "documents": 94756,
+     "characters": 296100565,
+     "tokens": 134706798,
+     "segments": 2584969
+    }
+   },
+   "wiki": {
+    "config": "20231101.az",
+    "exists": true,
+    "num_rows": 196158,
+    "parquet_bytes": 230064038
+   },
+   "approx_available_chars": 70435411288,
+   "tiny": false
+  },
+  "be": {
+   "sat": "be",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "bel_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 2100873,
+    "words_train": 1166541148,
+    "utf8_bytes_train": 12316859892,
+    "parquet_bytes_train": 4157557300,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "bel_Cyrl": {
+     "documents": 2999651,
+     "characters": 10180427409,
+     "tokens": 4084698788,
+     "segments": 55993029
+    }
+   },
+   "wiki": {
+    "config": "20231101.be",
+    "exists": true,
+    "num_rows": 236165,
+    "parquet_bytes": 284921288
+   },
+   "approx_available_chars": 22497287301,
+   "tiny": false
+  },
+  "bg": {
+   "sat": "bg",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "bul_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 25994731,
+    "words_train": 16074326712,
+    "utf8_bytes_train": 156496753428,
+    "parquet_bytes_train": 49044014988,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "bul_Cyrl": {
+     "documents": 42967942,
+     "characters": 145763764093,
+     "tokens": 48986408338,
+     "segments": 978882845
+    }
+   },
+   "wiki": {
+    "config": "20231101.bg",
+    "exists": true,
+    "num_rows": 294275,
+    "parquet_bytes": 512344058
+   },
+   "approx_available_chars": 302260517521,
+   "tiny": false
+  },
+  "bn": {
+   "sat": "bn",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ben_Beng",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 15185742,
+    "words_train": 6153579265,
+    "utf8_bytes_train": 93456224217,
+    "parquet_bytes_train": 23894953700,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ben_Beng": {
+     "documents": 25557260,
+     "characters": 62557637891,
+     "tokens": 16358125945,
+     "segments": 359084634
+    }
+   },
+   "wiki": {
+    "config": "20231101.bn",
+    "exists": true,
+    "num_rows": 143069,
+    "parquet_bytes": 343885999
+   },
+   "approx_available_chars": 156013862108,
+   "tiny": false
+  },
+  "ca": {
+   "sat": "ca",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "cat_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 17136414,
+    "words_train": 8348091726,
+    "utf8_bytes_train": 43330701751,
+    "parquet_bytes_train": 19885513198,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "cat_Latn": {
+     "documents": 26411847,
+     "characters": 75428771542,
+     "tokens": 22540198831,
+     "segments": 460848174
+    }
+   },
+   "wiki": {
+    "config": "20231101.ca",
+    "exists": true,
+    "num_rows": 737409,
+    "parquet_bytes": 1116799343
+   },
+   "approx_available_chars": 118759473293,
+   "tiny": false
+  },
+  "ceb": {
+   "sat": "ceb",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ceb_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 204636,
+    "words_train": 132571464,
+    "utf8_bytes_train": 692041428,
+    "parquet_bytes_train": 278729603,
+    "bible_ratio": 0.043,
+    "wiki_ratio": 0.091,
+    "extras": []
+   },
+   "hplt": {
+    "ceb_Latn": {
+     "documents": 354235,
+     "characters": 1257462100,
+     "tokens": 384035596,
+     "segments": 6779925
+    }
+   },
+   "wiki": {
+    "config": "20231101.ceb",
+    "exists": true,
+    "num_rows": 6122708,
+    "parquet_bytes": 828085216
+   },
+   "approx_available_chars": 1949503528,
+   "tiny": false
+  },
+  "cs": {
+   "sat": "cs",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ces_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 66067904,
+    "words_train": 35479428809,
+    "utf8_bytes_train": 221544258565,
+    "parquet_bytes_train": 109931759576,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ces_Latn": {
+     "documents": 107802248,
+     "characters": 367843050788,
+     "tokens": 126248065449,
+     "segments": 2468493829
+    }
+   },
+   "wiki": {
+    "config": "20231101.cs",
+    "exists": true,
+    "num_rows": 534044,
+    "parquet_bytes": 976484249
+   },
+   "approx_available_chars": 589387309353,
+   "tiny": false
+  },
+  "cy": {
+   "sat": "cy",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "cym_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 831878,
+    "words_train": 523226616,
+    "utf8_bytes_train": 2680853098,
+    "parquet_bytes_train": 1185655461,
+    "bible_ratio": 0.004,
+    "wiki_ratio": 0.014,
+    "extras": []
+   },
+   "hplt": {
+    "cym_Latn": {
+     "documents": 1081979,
+     "characters": 3191763694,
+     "tokens": 1227669632,
+     "segments": 21100984
+    }
+   },
+   "wiki": {
+    "config": "20231101.cy",
+    "exists": true,
+    "num_rows": 279455,
+    "parquet_bytes": 112257456
+   },
+   "approx_available_chars": 5872616792,
+   "tiny": false
+  },
+  "da": {
+   "sat": "da",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "dan_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 45391655,
+    "words_train": 28055948840,
+    "utf8_bytes_train": 161837584891,
+    "parquet_bytes_train": 70588804915,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "dan_Latn": {
+     "documents": 52498797,
+     "characters": 208283026365,
+     "tokens": 62719335877,
+     "segments": 1334943920
+    }
+   },
+   "wiki": {
+    "config": "20231101.da",
+    "exists": true,
+    "num_rows": 295347,
+    "parquet_bytes": 327688122
+   },
+   "approx_available_chars": 370120611256,
+   "tiny": false
+  },
+  "de": {
+   "sat": "de",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "deu_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 495964485,
+    "words_train": 262271052199,
+    "utf8_bytes_train": 1654784757688,
+    "parquet_bytes_train": 772108850771,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "deu_Latn": {
+     "documents": 645363459,
+     "characters": 2425070869936,
+     "tokens": 609312615623,
+     "segments": 14380620977
+    }
+   },
+   "wiki": {
+    "config": "20231101.de",
+    "exists": true,
+    "num_rows": 2845308,
+    "parquet_bytes": 5771317942
+   },
+   "approx_available_chars": 4079855627624,
+   "tiny": false
+  },
+  "el": {
+   "sat": "el",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ell_Grek",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 47421073,
+    "words_train": 22827957288,
+    "utf8_bytes_train": 238423993714,
+    "parquet_bytes_train": 78555662908,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ell_Grek": {
+     "documents": 87390814,
+     "characters": 290056275330,
+     "tokens": 115569161053,
+     "segments": 1874987359
+    }
+   },
+   "wiki": {
+    "config": "20231101.el",
+    "exists": true,
+    "num_rows": 226834,
+    "parquet_bytes": 637372489
+   },
+   "approx_available_chars": 528480269044,
+   "tiny": false
+  },
+  "en": {
+   "sat": "en",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fineweb": {
+    "config": "sample-10BT",
+    "num_rows": 14868862,
+    "parquet_bytes": 30639384917,
+    "revision": "9bb295ddab0e05d785b879661af7260fed5140fc"
+   },
+   "fw2": null,
+   "approx_available_chars": null,
+   "tiny": false
+  },
+  "eo": {
+   "sat": "eo",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "epo_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 335993,
+    "words_train": 239172962,
+    "utf8_bytes_train": 1303689462,
+    "parquet_bytes_train": 596021566,
+    "bible_ratio": 0.004,
+    "wiki_ratio": 0.241,
+    "extras": []
+   },
+   "hplt": {
+    "epo_Latn": {
+     "documents": 715290,
+     "characters": 3730341418,
+     "tokens": 1245910266,
+     "segments": 23254991
+    }
+   },
+   "wiki": {
+    "config": "20231101.eo",
+    "exists": true,
+    "num_rows": 344851,
+    "parquet_bytes": 297738138
+   },
+   "approx_available_chars": 5034030880,
+   "tiny": false
+  },
+  "es": {
+   "sat": "es",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "spa_Latn",
+    "exists": true,
+    "in_viewer_index": false,
+    "num_rows_train": 441287261,
+    "words_train": 261523749595,
+    "utf8_bytes_train": 1447166708770,
+    "parquet_bytes_train": 637611323581,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "spa_Latn": {
+     "documents": 725580145,
+     "characters": 2752996385520,
+     "tokens": 658967685227,
+     "segments": 16330570244
+    }
+   },
+   "wiki": {
+    "config": "20231101.es",
+    "exists": true,
+    "num_rows": 1841155,
+    "parquet_bytes": 3493595869
+   },
+   "approx_available_chars": 4200163094290,
+   "tiny": false
+  },
+  "et": {
+   "sat": "et",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ekk_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 10218587,
+    "words_train": 6564292000,
+    "utf8_bytes_train": 43834195267,
+    "parquet_bytes_train": 19704343263,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ekk_Latn": {
+     "documents": 13735919,
+     "characters": 60665667504,
+     "tokens": 20622451010,
+     "segments": 425932669
+    }
+   },
+   "wiki": {
+    "config": "20231101.et",
+    "exists": true,
+    "num_rows": 240397,
+    "parquet_bytes": 265444734
+   },
+   "approx_available_chars": 104499862771,
+   "tiny": false
+  },
+  "eu": {
+   "sat": "eu",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "eus_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1569434,
+    "words_train": 711939889,
+    "utf8_bytes_train": 4616894404,
+    "parquet_bytes_train": 2036142953,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "eus_Latn": {
+     "documents": 3219485,
+     "characters": 9546461384,
+     "tokens": 3191356039,
+     "segments": 55926491
+    }
+   },
+   "wiki": {
+    "config": "20231101.eu",
+    "exists": true,
+    "num_rows": 416347,
+    "parquet_bytes": 270355505
+   },
+   "approx_available_chars": 14163355788,
+   "tiny": false
+  },
+  "fa": {
+   "sat": "fa",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "fas_Arab",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 58843652,
+    "words_train": 39705799658,
+    "utf8_bytes_train": 327079306116,
+    "parquet_bytes_train": 102358723163,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "pes_Arab": {
+     "documents": 132957233,
+     "characters": 549136341063,
+     "tokens": 181331481866,
+     "segments": 4062359383
+    }
+   },
+   "wiki": {
+    "config": "20231101.fa",
+    "exists": true,
+    "num_rows": 979869,
+    "parquet_bytes": 759368283
+   },
+   "approx_available_chars": 876215647179,
+   "tiny": false
+  },
+  "fi": {
+   "sat": "fi",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "fin_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 36710816,
+    "words_train": 20343096672,
+    "utf8_bytes_train": 153578789445,
+    "parquet_bytes_train": 66505424415,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "fin_Latn": {
+     "documents": 49558089,
+     "characters": 219225323646,
+     "tokens": 73926941466,
+     "segments": 1367149556
+    }
+   },
+   "wiki": {
+    "config": "20231101.fi",
+    "exists": true,
+    "num_rows": 561598,
+    "parquet_bytes": 680512230
+   },
+   "approx_available_chars": 372804113091,
+   "tiny": false
+  },
+  "fr": {
+   "sat": "fr",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "fra_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 360058973,
+    "words_train": 220662584640,
+    "utf8_bytes_train": 1220202265605,
+    "parquet_bytes_train": 539897427722,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "fra_Latn": {
+     "documents": 603878673,
+     "characters": 2274227004408,
+     "tokens": 584956710890,
+     "segments": 15647450354
+    }
+   },
+   "wiki": {
+    "config": "20231101.fr",
+    "exists": true,
+    "num_rows": 2564646,
+    "parquet_bytes": 4614488286
+   },
+   "approx_available_chars": 3494429270013,
+   "tiny": false
+  },
+  "fy": {
+   "sat": "fy",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "fry_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 349743,
+    "words_train": 130312086,
+    "utf8_bytes_train": 693772624,
+    "parquet_bytes_train": 332213233,
+    "bible_ratio": 0.0,
+    "wiki_ratio": 0.068,
+    "extras": []
+   },
+   "hplt": {},
+   "wiki": {
+    "config": "20231101.fy",
+    "exists": true,
+    "num_rows": 52416,
+    "parquet_bytes": 76002257
+   },
+   "approx_available_chars": 693772624,
+   "tiny": false
+  },
+  "ga": {
+   "sat": "ga",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "gle_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 646842,
+    "words_train": 415191949,
+    "utf8_bytes_train": 2330152361,
+    "parquet_bytes_train": 980691197,
+    "bible_ratio": 0.001,
+    "wiki_ratio": 0.038,
+    "extras": []
+   },
+   "hplt": {
+    "gle_Latn": {
+     "documents": 786690,
+     "characters": 2963803239,
+     "tokens": 1087828187,
+     "segments": 18066543
+    }
+   },
+   "wiki": {
+    "config": "20231101.ga",
+    "exists": true,
+    "num_rows": 59156,
+    "parquet_bytes": 34136733
+   },
+   "approx_available_chars": 5293955600,
+   "tiny": false
+  },
+  "gd": {
+   "sat": "gd",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "gla_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 222468,
+    "words_train": 166633652,
+    "utf8_bytes_train": 935026939,
+    "parquet_bytes_train": 365323466,
+    "bible_ratio": 0.002,
+    "wiki_ratio": 0.02,
+    "extras": []
+   },
+   "hplt": {
+    "gla_Latn": {
+     "documents": 204013,
+     "characters": 629981690,
+     "tokens": 227704695,
+     "segments": 3769807
+    }
+   },
+   "wiki": {
+    "config": "20231101.gd",
+    "exists": true,
+    "num_rows": 15979,
+    "parquet_bytes": 7190137
+   },
+   "approx_available_chars": 1565008629,
+   "tiny": false
+  },
+  "gl": {
+   "sat": "gl",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "glg_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 2522814,
+    "words_train": 1236233473,
+    "utf8_bytes_train": 6947044419,
+    "parquet_bytes_train": 3137001036,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "glg_Latn": {
+     "documents": 4033272,
+     "characters": 11698993225,
+     "tokens": 3117044971,
+     "segments": 66570882
+    }
+   },
+   "wiki": {
+    "config": "20231101.gl",
+    "exists": true,
+    "num_rows": 200092,
+    "parquet_bytes": 291104907
+   },
+   "approx_available_chars": 18646037644,
+   "tiny": false
+  },
+  "gu": {
+   "sat": "gu",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "guj_Gujr",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 2127094,
+    "words_train": 934124052,
+    "utf8_bytes_train": 12573380396,
+    "parquet_bytes_train": 3338859951,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "guj_Gujr": {
+     "documents": 3460235,
+     "characters": 8386363379,
+     "tokens": 3334805400,
+     "segments": 46751864
+    }
+   },
+   "wiki": {
+    "config": "20231101.gu",
+    "exists": true,
+    "num_rows": 30445,
+    "parquet_bytes": 39554078
+   },
+   "approx_available_chars": 20959743775,
+   "tiny": false
+  },
+  "ha": {
+   "sat": "ha",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "hau_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 570004,
+    "words_train": 273435030,
+    "utf8_bytes_train": 1388541923,
+    "parquet_bytes_train": 591066003,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "hau_Latn": {
+     "documents": 743843,
+     "characters": 2355824132,
+     "tokens": 797015611,
+     "segments": 15107037
+    }
+   },
+   "wiki": {
+    "config": "20231101.ha",
+    "exists": true,
+    "num_rows": 36492,
+    "parquet_bytes": 43131815
+   },
+   "approx_available_chars": 3744366055,
+   "tiny": false
+  },
+  "he": {
+   "sat": "he",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "heb_Hebr",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 14491748,
+    "words_train": 8462976117,
+    "utf8_bytes_train": 73780962340,
+    "parquet_bytes_train": 24857419268,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "heb_Hebr": {
+     "documents": 26082588,
+     "characters": 79107437515,
+     "tokens": 37018801775,
+     "segments": 647507960
+    }
+   },
+   "wiki": {
+    "config": "20231101.he",
+    "exists": true,
+    "num_rows": 333874,
+    "parquet_bytes": 979183998
+   },
+   "approx_available_chars": 152888399855,
+   "tiny": false
+  },
+  "hi": {
+   "sat": "hi",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "hin_Deva",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 22095985,
+    "words_train": 11173681651,
+    "utf8_bytes_train": 129902413849,
+    "parquet_bytes_train": 34272968716,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "hin_Deva": {
+     "documents": 36325196,
+     "characters": 99749967993,
+     "tokens": 26767237499,
+     "segments": 563696267
+    }
+   },
+   "wiki": {
+    "config": "20231101.hi",
+    "exists": true,
+    "num_rows": 163093,
+    "parquet_bytes": 237834604
+   },
+   "approx_available_chars": 229652381842,
+   "tiny": false
+  },
+  "hu": {
+   "sat": "hu",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "hun_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 49935986,
+    "words_train": 30919839164,
+    "utf8_bytes_train": 214420647030,
+    "parquet_bytes_train": 98497079849,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "hun_Latn": {
+     "documents": 75122917,
+     "characters": 295708473656,
+     "tokens": 102308734166,
+     "segments": 1778114012
+    }
+   },
+   "wiki": {
+    "config": "20231101.hu",
+    "exists": true,
+    "num_rows": 532427,
+    "parquet_bytes": 904857314
+   },
+   "approx_available_chars": 510129120686,
+   "tiny": false
+  },
+  "hy": {
+   "sat": "hy",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "hye_Armn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1757415,
+    "words_train": 634273060,
+    "utf8_bytes_train": 7697017226,
+    "parquet_bytes_train": 2422275652,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "hye_Armn": {
+     "documents": 6120714,
+     "characters": 16641207880,
+     "tokens": 9036158950,
+     "segments": 104486656
+    }
+   },
+   "wiki": {
+    "config": "20231101.hy",
+    "exists": true,
+    "num_rows": 303036,
+    "parquet_bytes": 490121120
+   },
+   "approx_available_chars": 24338225106,
+   "tiny": false
+  },
+  "id": {
+   "sat": "id",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ind_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 100238529,
+    "words_train": 60264322142,
+    "utf8_bytes_train": 374364271538,
+    "parquet_bytes_train": 152153987480,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ind_Latn": {
+     "documents": 176107709,
+     "characters": 610518833701,
+     "tokens": 142115350655,
+     "segments": 3544274589
+    }
+   },
+   "wiki": {
+    "config": "20231101.id",
+    "exists": true,
+    "num_rows": 665622,
+    "parquet_bytes": 583801799
+   },
+   "approx_available_chars": 984883105239,
+   "tiny": false
+  },
+  "ig": {
+   "sat": "ig",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ibo_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 98785,
+    "words_train": 75573291,
+    "utf8_bytes_train": 396446133,
+    "parquet_bytes_train": 150087770,
+    "bible_ratio": 0.034,
+    "wiki_ratio": 0.007,
+    "extras": []
+   },
+   "hplt": {
+    "ibo_Latn": {
+     "documents": 172837,
+     "characters": 603414096,
+     "tokens": 259819892,
+     "segments": 4011409
+    }
+   },
+   "wiki": {
+    "config": "20231101.ig",
+    "exists": true,
+    "num_rows": 22908,
+    "parquet_bytes": 34663540
+   },
+   "approx_available_chars": 999860229,
+   "tiny": false
+  },
+  "is": {
+   "sat": "is",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "isl_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 3014429,
+    "words_train": 1696354360,
+    "utf8_bytes_train": 11028092809,
+    "parquet_bytes_train": 4926028122,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "isl_Latn": {
+     "documents": 4295927,
+     "characters": 15679270590,
+     "tokens": 6146825807,
+     "segments": 93454558
+    }
+   },
+   "wiki": {
+    "config": "20231101.is",
+    "exists": true,
+    "num_rows": 57453,
+    "parquet_bytes": 52286137
+   },
+   "approx_available_chars": 26707363399,
+   "tiny": false
+  },
+  "it": {
+   "sat": "it",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ita_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 238984437,
+    "words_train": 139116026491,
+    "utf8_bytes_train": 793750885035,
+    "parquet_bytes_train": 356987031446,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ita_Latn": {
+     "documents": 362985922,
+     "characters": 1301596943788,
+     "tokens": 335456307455,
+     "segments": 7539094727
+    }
+   },
+   "wiki": {
+    "config": "20231101.it",
+    "exists": true,
+    "num_rows": 1833639,
+    "parquet_bytes": 2931265519
+   },
+   "approx_available_chars": 2095347828823,
+   "tiny": false
+  },
+  "ja": {
+   "sat": "ja",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": true,
+   "fw2": {
+    "config": "jpn_Jpan",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 400138563,
+    "words_train": 331144301801,
+    "utf8_bytes_train": 1650248456871,
+    "parquet_bytes_train": 716653211753,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "jpn_Jpan": {
+     "documents": 667404438,
+     "characters": 1496529468749,
+     "tokens": 875999781821,
+     "segments": 35786886036
+    }
+   },
+   "wiki": {
+    "config": "20231101.ja",
+    "exists": true,
+    "num_rows": 1389467,
+    "parquet_bytes": 3941998526
+   },
+   "approx_available_chars": 3146777925620,
+   "tiny": false
+  },
+  "jv": {
+   "sat": "jv",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "jav_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 184561,
+    "words_train": 139560458,
+    "utf8_bytes_train": 821367191,
+    "parquet_bytes_train": 331342293,
+    "bible_ratio": 0.009,
+    "wiki_ratio": 0.073,
+    "extras": []
+   },
+   "hplt": {
+    "jav_Latn": {
+     "documents": 239461,
+     "characters": 905496140,
+     "tokens": 281118633,
+     "segments": 6083454
+    }
+   },
+   "wiki": {
+    "config": "20231101.jv",
+    "exists": true,
+    "num_rows": 73380,
+    "parquet_bytes": 36852134
+   },
+   "approx_available_chars": 1726863331,
+   "tiny": false
+  },
+  "ka": {
+   "sat": "ka",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kat_Geor",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 3706659,
+    "words_train": 1439572993,
+    "utf8_bytes_train": 27094494127,
+    "parquet_bytes_train": 6795455104,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "kat_Geor": {
+     "documents": 6129289,
+     "characters": 17009622385,
+     "tokens": 7548489927,
+     "segments": 105892564
+    }
+   },
+   "wiki": {
+    "config": "20231101.ka",
+    "exists": true,
+    "num_rows": 169602,
+    "parquet_bytes": 239987665
+   },
+   "approx_available_chars": 44104116512,
+   "tiny": false
+  },
+  "kk": {
+   "sat": "kk",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kaz_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 3344366,
+    "words_train": 1876843453,
+    "utf8_bytes_train": 22198217777,
+    "parquet_bytes_train": 6797763133,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "kaz_Cyrl": {
+     "documents": 5119572,
+     "characters": 17212906937,
+     "tokens": 7341101241,
+     "segments": 100638823
+    }
+   },
+   "wiki": {
+    "config": "20231101.kk",
+    "exists": true,
+    "num_rows": 238615,
+    "parquet_bytes": 180750520
+   },
+   "approx_available_chars": 39411124714,
+   "tiny": false
+  },
+  "km": {
+   "sat": "km",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": true,
+   "fw2": {
+    "config": "khm_Khmr",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1586460,
+    "words_train": 667495692,
+    "utf8_bytes_train": 9341656291,
+    "parquet_bytes_train": 2281085209,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "khm_Khmr": {
+     "documents": 1323657,
+     "characters": 4983376725,
+     "tokens": 2503086692,
+     "segments": 20394350
+    }
+   },
+   "wiki": {
+    "config": "20231101.km",
+    "exists": true,
+    "num_rows": 11994,
+    "parquet_bytes": 35567417
+   },
+   "approx_available_chars": 14325033016,
+   "tiny": false
+  },
+  "kn": {
+   "sat": "kn",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kan_Knda",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 2390982,
+    "words_train": 748850327,
+    "utf8_bytes_train": 13857353006,
+    "parquet_bytes_train": 3526351166,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "kan_Knda": {
+     "documents": 4364190,
+     "characters": 10006370757,
+     "tokens": 3905949570,
+     "segments": 56903224
+    }
+   },
+   "wiki": {
+    "config": "20231101.kn",
+    "exists": true,
+    "num_rows": 31437,
+    "parquet_bytes": 147156434
+   },
+   "approx_available_chars": 23863723763,
+   "tiny": false
+  },
+  "ko": {
+   "sat": "ko",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kor_Hang",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 60874355,
+    "words_train": 48613120582,
+    "utf8_bytes_train": 229164863492,
+    "parquet_bytes_train": 105767105257,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "kor_Hang": {
+     "documents": 74788170,
+     "characters": 164313706160,
+     "tokens": 97575069726,
+     "segments": 2336508671
+    }
+   },
+   "wiki": {
+    "config": "20231101.ko",
+    "exists": true,
+    "num_rows": 647897,
+    "parquet_bytes": 782677061
+   },
+   "approx_available_chars": 393478569652,
+   "tiny": false
+  },
+  "ku": {
+   "sat": "ku",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kmr_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 444677,
+    "words_train": 221161002,
+    "utf8_bytes_train": 1250565913,
+    "parquet_bytes_train": 562010927,
+    "bible_ratio": 0.001,
+    "wiki_ratio": 0.02,
+    "extras": [
+     "kmr_Cyrl",
+     "ckb_Arab"
+    ]
+   },
+   "hplt": {
+    "kmr_Latn": {
+     "documents": 693889,
+     "characters": 1963348381,
+     "tokens": 791718981,
+     "segments": 12060497
+    },
+    "ckb_Arab": {
+     "documents": 352126,
+     "characters": 956806415,
+     "tokens": 472365085,
+     "segments": 4984636
+    }
+   },
+   "wiki": {
+    "config": "20231101.ku",
+    "exists": true,
+    "num_rows": 63076,
+    "parquet_bytes": 22938233
+   },
+   "approx_available_chars": 4170720709,
+   "tiny": false
+  },
+  "ky": {
+   "sat": "ky",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "kir_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1069582,
+    "words_train": 397449282,
+    "utf8_bytes_train": 4682371376,
+    "parquet_bytes_train": 1467502664,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "kir_Cyrl": {
+     "documents": 1489065,
+     "characters": 3801224753,
+     "tokens": 1535488291,
+     "segments": 20265594
+    }
+   },
+   "wiki": {
+    "config": "20231101.ky",
+    "exists": true,
+    "num_rows": 79438,
+    "parquet_bytes": 63947035
+   },
+   "approx_available_chars": 8483596129,
+   "tiny": false
+  },
+  "la": {
+   "sat": "la",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "lat_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1473541,
+    "words_train": 714764848,
+    "utf8_bytes_train": 4145908647,
+    "parquet_bytes_train": 1762444311,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {},
+   "wiki": {
+    "config": "20231101.la",
+    "exists": true,
+    "num_rows": 138263,
+    "parquet_bytes": 76588430
+   },
+   "approx_available_chars": 4145908647,
+   "tiny": false
+  },
+  "lt": {
+   "sat": "lt",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "lit_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 13471965,
+    "words_train": 9132828961,
+    "utf8_bytes_train": 60666590655,
+    "parquet_bytes_train": 27650973813,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "lit_Latn": {
+     "documents": 20406756,
+     "characters": 80719653591,
+     "tokens": 28766512267,
+     "segments": 511151668
+    }
+   },
+   "wiki": {
+    "config": "20231101.lt",
+    "exists": true,
+    "num_rows": 211292,
+    "parquet_bytes": 194873569
+   },
+   "approx_available_chars": 141386244246,
+   "tiny": false
+  },
+  "lv": {
+   "sat": "lv",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "lvs_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 8030316,
+    "words_train": 5371151279,
+    "utf8_bytes_train": 35823658462,
+    "parquet_bytes_train": 15786398599,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "lvs_Latn": {
+     "documents": 11323409,
+     "characters": 44628069436,
+     "tokens": 17244670726,
+     "segments": 296733371
+    }
+   },
+   "wiki": {
+    "config": "20231101.lv",
+    "exists": true,
+    "num_rows": 123413,
+    "parquet_bytes": 129739227
+   },
+   "approx_available_chars": 80451727898,
+   "tiny": false
+  },
+  "mg": {
+   "sat": "mg",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "plt_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 272871,
+    "words_train": 164135353,
+    "utf8_bytes_train": 963914602,
+    "parquet_bytes_train": 383534070,
+    "bible_ratio": 0.025,
+    "wiki_ratio": 0.052,
+    "extras": []
+   },
+   "hplt": {
+    "plt_Latn": {
+     "documents": 365680,
+     "characters": 1239682882,
+     "tokens": 433979644,
+     "segments": 6751531
+    }
+   },
+   "wiki": {
+    "config": "20231101.mg",
+    "exists": true,
+    "num_rows": 96316,
+    "parquet_bytes": 22117304
+   },
+   "approx_available_chars": 2203597484,
+   "tiny": false
+  },
+  "mk": {
+   "sat": "mk",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "mkd_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 4150902,
+    "words_train": 1611392841,
+    "utf8_bytes_train": 16096523670,
+    "parquet_bytes_train": 5173137721,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "mkd_Cyrl": {
+     "documents": 6791451,
+     "characters": 16424290239,
+     "tokens": 5930427398,
+     "segments": 97610885
+    }
+   },
+   "wiki": {
+    "config": "20231101.mk",
+    "exists": true,
+    "num_rows": 139559,
+    "parquet_bytes": 271265486
+   },
+   "approx_available_chars": 32520813909,
+   "tiny": false
+  },
+  "ml": {
+   "sat": "ml",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "mal_Mlym",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 3322526,
+    "words_train": 1054187581,
+    "utf8_bytes_train": 23909881915,
+    "parquet_bytes_train": 5915341648,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "mal_Mlym": {
+     "documents": 8156875,
+     "characters": 19080201923,
+     "tokens": 6642489697,
+     "segments": 90104126
+    }
+   },
+   "wiki": {
+    "config": "20231101.ml",
+    "exists": true,
+    "num_rows": 85791,
+    "parquet_bytes": 183071274
+   },
+   "approx_available_chars": 42990083838,
+   "tiny": false
+  },
+  "mn": {
+   "sat": "mn",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "khk_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1622882,
+    "words_train": 824211882,
+    "utf8_bytes_train": 9147689411,
+    "parquet_bytes_train": 2775563579,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "khk_Cyrl": {
+     "documents": 3478588,
+     "characters": 13533139613,
+     "tokens": 6331909007,
+     "segments": 80616649
+    }
+   },
+   "wiki": {
+    "config": "20231101.mn",
+    "exists": true,
+    "num_rows": 24048,
+    "parquet_bytes": 41521786
+   },
+   "approx_available_chars": 22680829024,
+   "tiny": false
+  },
+  "mr": {
+   "sat": "mr",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "mar_Deva",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 3912702,
+    "words_train": 1541225070,
+    "utf8_bytes_train": 24237886861,
+    "parquet_bytes_train": 6278522796,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "mar_Deva": {
+     "documents": 6460836,
+     "characters": 16200204378,
+     "tokens": 4676702038,
+     "segments": 81836201
+    }
+   },
+   "wiki": {
+    "config": "20231101.mr",
+    "exists": true,
+    "num_rows": 94133,
+    "parquet_bytes": 81991233
+   },
+   "approx_available_chars": 40438091239,
+   "tiny": false
+  },
+  "ms": {
+   "sat": "ms",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "zsm_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 9421248,
+    "words_train": 5648387840,
+    "utf8_bytes_train": 34291909291,
+    "parquet_bytes_train": 14256853176,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "zsm_Latn": {
+     "documents": 17365290,
+     "characters": 71228607449,
+     "tokens": 18297720105,
+     "segments": 503869078
+    }
+   },
+   "wiki": {
+    "config": "20231101.ms",
+    "exists": true,
+    "num_rows": 368628,
+    "parquet_bytes": 210149264
+   },
+   "approx_available_chars": 105520516740,
+   "tiny": false
+  },
+  "mt": {
+   "sat": "mt",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "mlt_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 489190,
+    "words_train": 286548586,
+    "utf8_bytes_train": 1642185804,
+    "parquet_bytes_train": 733570632,
+    "bible_ratio": 0.002,
+    "wiki_ratio": 0.003,
+    "extras": []
+   },
+   "hplt": {
+    "mlt_Latn": {
+     "documents": 752735,
+     "characters": 2461762667,
+     "tokens": 981802586,
+     "segments": 17221243
+    }
+   },
+   "wiki": {
+    "config": "20231101.mt",
+    "exists": true,
+    "num_rows": 5743,
+    "parquet_bytes": 18686521
+   },
+   "approx_available_chars": 4103948471,
+   "tiny": false
+  },
+  "my": {
+   "sat": "my",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": true,
+   "fw2": {
+    "config": "mya_Mymr",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1558304,
+    "words_train": 854400671,
+    "utf8_bytes_train": 13261245557,
+    "parquet_bytes_train": 3111606360,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "mya_Mymr": {
+     "documents": 1979319,
+     "characters": 7218077327,
+     "tokens": 4246349048,
+     "segments": 36841542
+    }
+   },
+   "wiki": {
+    "config": "20231101.my",
+    "exists": true,
+    "num_rows": 109310,
+    "parquet_bytes": 85497205
+   },
+   "approx_available_chars": 20479322884,
+   "tiny": false
+  },
+  "ne": {
+   "sat": "ne",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "npi_Deva",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 4888163,
+    "words_train": 1642856349,
+    "utf8_bytes_train": 26982905157,
+    "parquet_bytes_train": 6683397712,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "npi_Deva": {
+     "documents": 6211445,
+     "characters": 15081344479,
+     "tokens": 4875244972,
+     "segments": 76250099
+    }
+   },
+   "wiki": {
+    "config": "20231101.ne",
+    "exists": true,
+    "num_rows": 32885,
+    "parquet_bytes": 37548833
+   },
+   "approx_available_chars": 42064249636,
+   "tiny": false
+  },
+  "nl": {
+   "sat": "nl",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "nld_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 147301270,
+    "words_train": 74634633118,
+    "utf8_bytes_train": 426818652448,
+    "parquet_bytes_train": 190027236277,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "nld_Latn": {
+     "documents": 200688712,
+     "characters": 643031113200,
+     "tokens": 173412726937,
+     "segments": 4247477124
+    }
+   },
+   "wiki": {
+    "config": "20231101.nl",
+    "exists": true,
+    "num_rows": 2135977,
+    "parquet_bytes": 1436843432
+   },
+   "approx_available_chars": 1069849765648,
+   "tiny": false
+  },
+  "no": {
+   "sat": "no",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "nob_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 38144343,
+    "words_train": 32008904934,
+    "utf8_bytes_train": 184736905731,
+    "parquet_bytes_train": 84016343532,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": [
+     "nno_Latn"
+    ]
+   },
+   "hplt": {
+    "nob_Latn": {
+     "documents": 36487123,
+     "characters": 172131653439,
+     "tokens": 51155082868,
+     "segments": 888906412
+    },
+    "nno_Latn": {
+     "documents": 1509659,
+     "characters": 4925422943,
+     "tokens": 1587730934,
+     "segments": 31937133
+    }
+   },
+   "wiki": {
+    "config": "20231101.no",
+    "exists": true,
+    "num_rows": 617937,
+    "parquet_bytes": 590970350
+   },
+   "approx_available_chars": 361793982113,
+   "tiny": false
+  },
+  "pa": {
+   "sat": "pa",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "pan_Guru",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 944160,
+    "words_train": 522788467,
+    "utf8_bytes_train": 6050581322,
+    "parquet_bytes_train": 1577744291,
+    "bible_ratio": 0.004,
+    "wiki_ratio": 0.014,
+    "extras": []
+   },
+   "hplt": {
+    "pan_Guru": {
+     "documents": 1518454,
+     "characters": 4278753613,
+     "tokens": 2316361360,
+     "segments": 22170153
+    }
+   },
+   "wiki": {
+    "config": "20231101.pa",
+    "exists": true,
+    "num_rows": 51423,
+    "parquet_bytes": 81452929
+   },
+   "approx_available_chars": 10329334935,
+   "tiny": false
+  },
+  "pl": {
+   "sat": "pl",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "pol_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 151966724,
+    "words_train": 73119437217,
+    "utf8_bytes_train": 463862082709,
+    "parquet_bytes_train": 225858675350,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "pol_Latn": {
+     "documents": 255893058,
+     "characters": 883716969291,
+     "tokens": 270101052314,
+     "segments": 5643836929
+    }
+   },
+   "wiki": {
+    "config": "20231101.pl",
+    "exists": true,
+    "num_rows": 1587721,
+    "parquet_bytes": 1765059986
+   },
+   "approx_available_chars": 1347579052000,
+   "tiny": false
+  },
+  "ps": {
+   "sat": "ps",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "pbt_Arab",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 639983,
+    "words_train": 337138269,
+    "utf8_bytes_train": 2586053704,
+    "parquet_bytes_train": 855668053,
+    "bible_ratio": 0.0,
+    "wiki_ratio": 0.004,
+    "extras": []
+   },
+   "hplt": {
+    "pbt_Arab": {
+     "documents": 918708,
+     "characters": 2446627054,
+     "tokens": 1007647711,
+     "segments": 15748322
+    }
+   },
+   "wiki": {
+    "config": "20231101.ps",
+    "exists": true,
+    "num_rows": 20529,
+    "parquet_bytes": 53312545
+   },
+   "approx_available_chars": 5032680758,
+   "tiny": false
+  },
+  "pt": {
+   "sat": "pt",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "por_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 199737979,
+    "words_train": 109536087117,
+    "utf8_bytes_train": 611213407211,
+    "parquet_bytes_train": 275864696856,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "por_Latn": {
+     "documents": 342527772,
+     "characters": 1242747052113,
+     "tokens": 318853443668,
+     "segments": 8087849394
+    }
+   },
+   "wiki": {
+    "config": "20231101.pt",
+    "exists": true,
+    "num_rows": 1112246,
+    "parquet_bytes": 1579641059
+   },
+   "approx_available_chars": 1853960459324,
+   "tiny": false
+  },
+  "ro": {
+   "sat": "ro",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ron_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 58303671,
+    "words_train": 35017893659,
+    "utf8_bytes_train": 199920561455,
+    "parquet_bytes_train": 91670592103,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ron_Latn": {
+     "documents": 95911906,
+     "characters": 339290869882,
+     "tokens": 102526212411,
+     "segments": 2166042312
+    }
+   },
+   "wiki": {
+    "config": "20231101.ro",
+    "exists": true,
+    "num_rows": 442389,
+    "parquet_bytes": 466937380
+   },
+   "approx_available_chars": 539211431337,
+   "tiny": false
+  },
+  "ru": {
+   "sat": "ru",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "rus_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 699083579,
+    "words_train": 588579493780,
+    "utf8_bytes_train": 6400108560340,
+    "parquet_bytes_train": 1987554520397,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "rus_Cyrl": {
+     "documents": 3304961393,
+     "characters": 15949995348865,
+     "tokens": 4402594990316,
+     "segments": 100231133107
+    }
+   },
+   "wiki": {
+    "config": "20231101.ru",
+    "exists": true,
+    "num_rows": 1945063,
+    "parquet_bytes": 4876849588
+   },
+   "approx_available_chars": 22350103909205,
+   "tiny": false
+  },
+  "si": {
+   "sat": "si",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "sin_Sinh",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1185323,
+    "words_train": 512453069,
+    "utf8_bytes_train": 7567102011,
+    "parquet_bytes_train": 2012430591,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "sin_Sinh": {
+     "documents": 1802827,
+     "characters": 5975924375,
+     "tokens": 2923378192,
+     "segments": 39025847
+    }
+   },
+   "wiki": {
+    "config": "20231101.si",
+    "exists": true,
+    "num_rows": 23065,
+    "parquet_bytes": 54229127
+   },
+   "approx_available_chars": 13543026386,
+   "tiny": false
+  },
+  "sk": {
+   "sat": "sk",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "slk_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 29991521,
+    "words_train": 14808010769,
+    "utf8_bytes_train": 91733828860,
+    "parquet_bytes_train": 46171266091,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "slk_Latn": {
+     "documents": 36370822,
+     "characters": 116251479393,
+     "tokens": 40205058840,
+     "segments": 768390767
+    }
+   },
+   "wiki": {
+    "config": "20231101.sk",
+    "exists": true,
+    "num_rows": 242235,
+    "parquet_bytes": 239513292
+   },
+   "approx_available_chars": 207985308253,
+   "tiny": false
+  },
+  "sl": {
+   "sat": "sl",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "slv_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 12059130,
+    "words_train": 7688373264,
+    "utf8_bytes_train": 44878788376,
+    "parquet_bytes_train": 20637664326,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "slv_Latn": {
+     "documents": 16812095,
+     "characters": 62457876997,
+     "tokens": 20924713117,
+     "segments": 402193448
+    }
+   },
+   "wiki": {
+    "config": "20231101.sl",
+    "exists": true,
+    "num_rows": 183006,
+    "parquet_bytes": 267485569
+   },
+   "approx_available_chars": 107336665373,
+   "tiny": false
+  },
+  "sq": {
+   "sat": "sq",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "als_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 8597826,
+    "words_train": 3454387059,
+    "utf8_bytes_train": 19522049281,
+    "parquet_bytes_train": 9038429238,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "als_Latn": {
+     "documents": 11184735,
+     "characters": 27710199085,
+     "tokens": 10078434901,
+     "segments": 162462674
+    }
+   },
+   "wiki": {
+    "config": "20231101.sq",
+    "exists": true,
+    "num_rows": 104854,
+    "parquet_bytes": 116945494
+   },
+   "approx_available_chars": 47232248366,
+   "tiny": false
+  },
+  "sr": {
+   "sat": "sr",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "srp_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 4146124,
+    "words_train": 2858500314,
+    "utf8_bytes_train": 28846157665,
+    "parquet_bytes_train": 9282455275,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "srp_Cyrl": {
+     "documents": 7081710,
+     "characters": 27684340567,
+     "tokens": 10378927600,
+     "segments": 169868202
+    }
+   },
+   "wiki": {
+    "config": "20231101.sr",
+    "exists": true,
+    "num_rows": 676605,
+    "parquet_bytes": 697391786
+   },
+   "approx_available_chars": 56530498232,
+   "tiny": false
+  },
+  "sv": {
+   "sat": "sv",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "swe_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 59485306,
+    "words_train": 35745969364,
+    "utf8_bytes_train": 217929329252,
+    "parquet_bytes_train": 95169288203,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "swe_Latn": {
+     "documents": 97717372,
+     "characters": 375114931759,
+     "tokens": 111783273471,
+     "segments": 2478171005
+    }
+   },
+   "wiki": {
+    "config": "20231101.sv",
+    "exists": true,
+    "num_rows": 2574513,
+    "parquet_bytes": 974261228
+   },
+   "approx_available_chars": 593044261011,
+   "tiny": false
+  },
+  "ta": {
+   "sat": "ta",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "tam_Taml",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 5528854,
+    "words_train": 1937150898,
+    "utf8_bytes_train": 39693515188,
+    "parquet_bytes_train": 9438382231,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "tam_Taml": {
+     "documents": 11266205,
+     "characters": 32729114147,
+     "tokens": 9026900413,
+     "segments": 205224822
+    }
+   },
+   "wiki": {
+    "config": "20231101.ta",
+    "exists": true,
+    "num_rows": 160651,
+    "parquet_bytes": 265652020
+   },
+   "approx_available_chars": 72422629335,
+   "tiny": false
+  },
+  "te": {
+   "sat": "te",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "tel_Telu",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1964395,
+    "words_train": 891002487,
+    "utf8_bytes_train": 15478493847,
+    "parquet_bytes_train": 3950350913,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "tel_Telu": {
+     "documents": 6235742,
+     "characters": 15066349281,
+     "tokens": 5552534345,
+     "segments": 81963235
+    }
+   },
+   "wiki": {
+    "config": "20231101.te",
+    "exists": true,
+    "num_rows": 87854,
+    "parquet_bytes": 215097076
+   },
+   "approx_available_chars": 30544843128,
+   "tiny": false
+  },
+  "tg": {
+   "sat": "tg",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "tgk_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 688384,
+    "words_train": 396209383,
+    "utf8_bytes_train": 4031127806,
+    "parquet_bytes_train": 1233926771,
+    "bible_ratio": 0.001,
+    "wiki_ratio": 0.023,
+    "extras": []
+   },
+   "hplt": {
+    "tgk_Cyrl": {
+     "documents": 2574512,
+     "characters": 7948201138,
+     "tokens": 3338046268,
+     "segments": 41847820
+    }
+   },
+   "wiki": {
+    "config": "20231101.tg",
+    "exists": true,
+    "num_rows": 110962,
+    "parquet_bytes": 49825647
+   },
+   "approx_available_chars": 11979328944,
+   "tiny": false
+  },
+  "th": {
+   "sat": "th",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "tha_Thai",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 35897202,
+    "words_train": 24662748945,
+    "utf8_bytes_train": 299226473998,
+    "parquet_bytes_train": 75060919293,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "tha_Thai": {
+     "documents": 40008135,
+     "characters": 154505167493,
+     "tokens": 55764094856,
+     "segments": 645136191
+    }
+   },
+   "wiki": {
+    "config": "20231101.th",
+    "exists": true,
+    "num_rows": 159719,
+    "parquet_bytes": 371916105
+   },
+   "approx_available_chars": 453731641491,
+   "tiny": false
+  },
+  "tr": {
+   "sat": "tr",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "tur_Latn",
+    "exists": true,
+    "in_viewer_index": false,
+    "num_rows_train": 95129129,
+    "words_train": 41933799420,
+    "utf8_bytes_train": 305497429770,
+    "parquet_bytes_train": 134789283815,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "tur_Latn": {
+     "documents": 159466598,
+     "characters": 512610667130,
+     "tokens": 149976628858,
+     "segments": 3114426920
+    }
+   },
+   "wiki": {
+    "config": "20231101.tr",
+    "exists": true,
+    "num_rows": 534988,
+    "parquet_bytes": 552923659
+   },
+   "approx_available_chars": 818108096900,
+   "tiny": false
+  },
+  "uk": {
+   "sat": "uk",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ukr_Cyrl",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 53101726,
+    "words_train": 25586457655,
+    "utf8_bytes_train": 273654962631,
+    "parquet_bytes_train": 91241545309,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "ukr_Cyrl": {
+     "documents": 80026949,
+     "characters": 244657829933,
+     "tokens": 81215575658,
+     "segments": 1605661119
+    }
+   },
+   "wiki": {
+    "config": "20231101.uk",
+    "exists": true,
+    "num_rows": 1294720,
+    "parquet_bytes": 2276769383
+   },
+   "approx_available_chars": 518312792564,
+   "tiny": false
+  },
+  "ur": {
+   "sat": "ur",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "urd_Arab",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 4809542,
+    "words_train": 2733266493,
+    "utf8_bytes_train": 21400072163,
+    "parquet_bytes_train": 6868759323,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "urd_Arab": {
+     "documents": 7206563,
+     "characters": 19245549390,
+     "tokens": 6130548722,
+     "segments": 96118813
+    }
+   },
+   "wiki": {
+    "config": "20231101.ur",
+    "exists": true,
+    "num_rows": 200154,
+    "parquet_bytes": 167627869
+   },
+   "approx_available_chars": 40645621553,
+   "tiny": false
+  },
+  "uz": {
+   "sat": "uz",
+   "tier": "mid",
+   "budget_chars": 100000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "uzn_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 1233463,
+    "words_train": 687002994,
+    "utf8_bytes_train": 4780890804,
+    "parquet_bytes_train": 2040608995,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "uzn_Latn": {
+     "documents": 1882814,
+     "characters": 6511347341,
+     "tokens": 2336418080,
+     "segments": 32944765
+    }
+   },
+   "wiki": {
+    "config": "20231101.uz",
+    "exists": true,
+    "num_rows": 246729,
+    "parquet_bytes": 210262652
+   },
+   "approx_available_chars": 11292238145,
+   "tiny": false
+  },
+  "vi": {
+   "sat": "vi",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "vie_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 61064248,
+    "words_train": 50886874358,
+    "utf8_bytes_train": 343416915256,
+    "parquet_bytes_train": 130131724878,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": []
+   },
+   "hplt": {
+    "vie_Latn": {
+     "documents": 145403073,
+     "characters": 475625917866,
+     "tokens": 142361248949,
+     "segments": 3592804565
+    }
+   },
+   "wiki": {
+    "config": "20231101.vi",
+    "exists": true,
+    "num_rows": 1288680,
+    "parquet_bytes": 729557588
+   },
+   "approx_available_chars": 819042833122,
+   "tiny": false
+  },
+  "xh": {
+   "sat": "xh",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "xho_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 254164,
+    "words_train": 115932287,
+    "utf8_bytes_train": 796963469,
+    "parquet_bytes_train": 288937069,
+    "bible_ratio": 0.011,
+    "wiki_ratio": 0.001,
+    "extras": []
+   },
+   "hplt": {
+    "xho_Latn": {
+     "documents": 253806,
+     "characters": 863040498,
+     "tokens": 327796727,
+     "segments": 6636635
+    }
+   },
+   "wiki": {
+    "config": "20231101.xh",
+    "exists": true,
+    "num_rows": 1883,
+    "parquet_bytes": 2505472
+   },
+   "approx_available_chars": 1660003967,
+   "tiny": false
+  },
+  "yi": {
+   "sat": "yi",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "ydd_Hebr",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 135116,
+    "words_train": 93968521,
+    "utf8_bytes_train": 936578790,
+    "parquet_bytes_train": 271857106,
+    "bible_ratio": 0.0,
+    "wiki_ratio": 0.058,
+    "extras": []
+   },
+   "hplt": {
+    "ydd_Hebr": {
+     "documents": 162585,
+     "characters": 715205558,
+     "tokens": 360244879,
+     "segments": 4306678
+    }
+   },
+   "wiki": {
+    "config": "20231101.yi",
+    "exists": true,
+    "num_rows": 15179,
+    "parquet_bytes": 16218296
+   },
+   "approx_available_chars": 1651784348,
+   "tiny": false
+  },
+  "yo": {
+   "sat": "yo",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "yor_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 79999,
+    "words_train": 58861990,
+    "utf8_bytes_train": 306731770,
+    "parquet_bytes_train": 122318650,
+    "bible_ratio": 0.045,
+    "wiki_ratio": 0.008,
+    "extras": []
+   },
+   "hplt": {
+    "yor_Latn": {
+     "documents": 171248,
+     "characters": 559873898,
+     "tokens": 230280747,
+     "segments": 3623075
+    }
+   },
+   "wiki": {
+    "config": "20231101.yo",
+    "exists": true,
+    "num_rows": 33819,
+    "parquet_bytes": 8861465
+   },
+   "approx_available_chars": 866605668,
+   "tiny": false
+  },
+  "zh": {
+   "sat": "zh",
+   "tier": "high",
+   "budget_chars": 200000000,
+   "no_whitespace": true,
+   "fw2": {
+    "config": "cmn_Hani",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 636058984,
+    "words_train": 543543038750,
+    "utf8_bytes_train": 2665362545414,
+    "parquet_bytes_train": 1621984299196,
+    "bible_ratio": null,
+    "wiki_ratio": null,
+    "extras": [
+     "yue_Hani"
+    ]
+   },
+   "hplt": {
+    "cmn_Hans": {
+     "documents": 2213652648,
+     "characters": 4138053059105,
+     "tokens": 2972084260448,
+     "segments": 60285124479
+    },
+    "cmn_Hant": {
+     "documents": 113442082,
+     "characters": 195323431175,
+     "tokens": 147201685060,
+     "segments": 2370192675
+    }
+   },
+   "wiki": {
+    "config": "20231101.zh",
+    "exists": true,
+    "num_rows": 1384748,
+    "parquet_bytes": 1721150260
+   },
+   "approx_available_chars": 6998739035694,
+   "tiny": false
+  },
+  "zu": {
+   "sat": "zu",
+   "tier": "low",
+   "budget_chars": 50000000,
+   "no_whitespace": false,
+   "fw2": {
+    "config": "zul_Latn",
+    "exists": true,
+    "in_viewer_index": true,
+    "num_rows_train": 127335,
+    "words_train": 71666844,
+    "utf8_bytes_train": 511054246,
+    "parquet_bytes_train": 218755118,
+    "bible_ratio": 0.023,
+    "wiki_ratio": 0.004,
+    "extras": []
+   },
+   "hplt": {
+    "zul_Latn": {
+     "documents": 336440,
+     "characters": 1121289293,
+     "tokens": 410538780,
+     "segments": 8015966
+    }
+   },
+   "wiki": {
+    "config": "20231101.zu",
+    "exists": true,
+    "num_rows": 11561,
+    "parquet_bytes": 3792429
+   },
+   "approx_available_chars": 1632343539,
+   "tiny": false
+  }
+ },
+ "missing": []
+}

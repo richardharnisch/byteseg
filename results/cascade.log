@@ -1,0 +1,19 @@
+=== English-EWT/dev: 126,855 chars
+  u0=0.3: F1 0.93617 spans 41 escal 31.8% teacher 0.6s
+  u0=0.2: F1 0.93707 spans 45 escal 42.2% teacher 0.5s
+  u0=0.1: F1 0.93843 spans 39 escal 62.1% teacher 0.4s
+  u0=0.05: F1 0.93767 spans 33 escal 71.8% teacher 0.4s
+  u0=0.02: F1 0.94032 spans 14 escal 91.4% teacher 0.2s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_spans.json
+=== English-EWT/test: 126,391 chars
+  u0=0.3: F1 0.94304 spans 35 escal 35.8% teacher 0.2s
+  u0=0.2: F1 0.94109 spans 39 escal 48.0% teacher 0.1s
+  u0=0.1: F1 0.93951 spans 36 escal 63.6% teacher 0.1s
+  u0=0.05: F1 0.93563 spans 26 escal 76.4% teacher 0.1s
+  u0=0.02: F1 0.93735 spans 16 escal 88.6% teacher 0.1s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_spans.json
+=== German-GSD/dev: 72,740 chars
+  u0=0.3: F1 0.98748 spans 14 escal 10.0% teacher 0.1s
+  u0=0.2: F1 0.98936 spans 21 escal 17.8% teacher 0.1s
+  u0=0.1: F1 0.98874 spans 26 escal 28.2% teacher 0.1s
+  u0=0.05: F1 0.98937 spans 25 escal 32.1% teacher 0.1s

@@ -1,0 +1,14 @@
+[2026-11-25 02:31:15] run 'masked-check-smoke': threads 4, seed 1, batch 32 windows/step, steps 60 in 2 epochs
+[2026-11-25 02:31:15] arch: dim 16 width 48 dilations (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1)
+[2026-11-25 02:31:15] rf 2049 half 1024 -> readout index 1024, buffer 2049 bytes (= 2*half+1: full rf inside the buffer, all non-window bytes padded)
+[2026-11-25 02:31:15] grid: [(16, 0), (16, 4), (16, 16), (16, 64), (16, 256), (64, 0), (64, 4), (64, 16), (64, 64), (64, 256), (256, 0), (256, 4), (256, 16), (256, 64), (256, 256), (1024, 0), (1024, 4), (1024, 16), (1024, 64), (1024, 256)]; mix_full 0.2; fixed_lr (256, 64); dev eval at (256, 64)
+[2026-11-25 02:31:15] pool: 1 entries, 1,013,338 bytes, 10,080 positives, 168,422 negatives; pos_frac 0.25 (prior shift +1.0986)
+[2026-11-25 02:31:15] params: 82,593
+[2026-11-25 02:31:56] epoch 1/2: loss 0.5140 | dev mean F1 0.44717 (std-F1 0.59402) at L=256 R=64 | dev 0.4472
+[2026-11-25 02:31:56]   saved best.pt (dev mean F1 0.44717)
+[2026-11-25 02:32:07]   step 50/60: loss 0.2451 (640 windows this epoch, 62.4 train win/s, 10s)
+[2026-11-25 02:32:12]   step 60/60: loss 0.2484 (960 windows this epoch, 61.1 train win/s, 16s)
+[2026-11-25 02:32:36] epoch 2/2: loss 0.2484 | dev mean F1 0.55488 (std-F1 0.69226) at L=256 R=64 | dev 0.5549
+[2026-11-25 02:32:36]   saved best.pt (dev mean F1 0.55488)
+[2026-11-25 02:33:01] done: best dev F1 0.55488 (epoch 2); 1,920 windows in 1.7 train min (18.3 win/s incl dev)
+[2026-11-25 02:33:01] artifacts in /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/runs/masked-check-smoke

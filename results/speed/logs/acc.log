@@ -1,0 +1,658 @@
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 12 --verify-split
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 7.1s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 7.2s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 8.1s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 7.3s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 7.1s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 6.9s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 8.5s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 9.5s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 8.6s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5740 (std 0.5740) wall 8.1s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 20.2s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 18.9s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 9.4s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 8.6s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 8.5s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 7.3s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 7.2s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 5.9s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 7.3s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 6.6s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7141
+wrote results/speed/acc/sat-3l-sm__onnx__s64b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 128 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9478 (std 0.9622) wall 4.0s
+English-EWT__nopunct_all_lower: nonpara F1 0.6018 (std 0.6939) wall 3.6s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 4.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.5394 (std 0.5394) wall 3.6s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 3.9s
+German-GSD__nopunct_all_lower: nonpara F1 0.7301 (std 0.7301) wall 4.0s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 4.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9492 (std 0.9492) wall 4.0s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 3.6s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5656 (std 0.5656) wall 3.2s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 8.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9848 (std 0.9848) wall 8.0s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 3.9s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7871 (std 0.7871) wall 3.4s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 3.2s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7042 (std 0.7042) wall 3.7s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 3.2s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5748 (std 0.6058) wall 2.9s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 3.6s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6955 (std 0.7043) wall 3.0s
+MACRO nonpara: clean 0.9874 nopunct_all_lower 0.7132
+wrote results/speed/acc/sat-3l-sm__onnx__s128b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 256 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9513 (std 0.9648) wall 1.7s
+English-EWT__nopunct_all_lower: nonpara F1 0.5838 (std 0.6786) wall 1.9s
+French-GSD__clean: nonpara F1 0.9902 (std 0.9902) wall 2.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.5443 (std 0.5443) wall 1.6s
+German-GSD__clean: nonpara F1 0.9786 (std 0.9786) wall 1.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.7279 (std 0.7279) wall 1.6s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 2.1s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9495 (std 0.9495) wall 1.8s
+Italian-ISDT__clean: nonpara F1 0.9785 (std 0.9785) wall 2.0s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 1.6s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 4.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9872 (std 0.9872) wall 3.9s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 2.1s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7745 (std 0.7745) wall 1.9s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 1.6s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7115 (std 0.7115) wall 1.7s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 1.6s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5692 (std 0.6007) wall 1.5s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 1.8s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6976 (std 0.7064) wall 1.7s
+MACRO nonpara: clean 0.9875 nopunct_all_lower 0.7102
+wrote results/speed/acc/sat-3l-sm__onnx__s256b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 512 --batch 32 --threads 12
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+English-EWT__clean: nonpara F1 0.9513 (std 0.9648) wall 0.8s
+English-EWT__nopunct_all_lower: nonpara F1 0.5480 (std 0.6491) wall 0.9s
+French-GSD__clean: nonpara F1 0.9772 (std 0.9772) wall 1.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.5392 (std 0.5392) wall 0.9s
+German-GSD__clean: nonpara F1 0.9747 (std 0.9747) wall 0.8s
+German-GSD__nopunct_all_lower: nonpara F1 0.7179 (std 0.7179) wall 0.8s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 1.0s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9540 (std 0.9540) wall 0.9s
+Italian-ISDT__clean: nonpara F1 0.9785 (std 0.9785) wall 1.2s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5427 (std 0.5427) wall 0.8s
+Korean-Kaist__clean: nonpara F1 0.9976 (std 0.9976) wall 2.2s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9849 (std 0.9849) wall 2.2s
+Polish-PDB__clean: nonpara F1 0.9935 (std 0.9935) wall 1.1s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7708 (std 0.7708) wall 1.0s
+Russian-SynTagRus__clean: nonpara F1 0.9861 (std 0.9861) wall 0.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.6869 (std 0.6869) wall 0.9s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 0.9s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5420 (std 0.5745) wall 0.8s
+Turkish-IMST__clean: nonpara F1 0.9969 (std 0.9970) wall 1.0s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6922 (std 0.7010) wall 0.9s
+MACRO nonpara: clean 0.9838 nopunct_all_lower 0.6979
+wrote results/speed/acc/sat-3l-sm__onnx__s512b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 64 --batch 128 --threads 12
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 6.1s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 5.7s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 6.6s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 5.8s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 5.8s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 5.5s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 6.7s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 6.6s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 6.9s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5740 (std 0.5740) wall 5.9s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 15.8s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 17.2s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 9.4s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 7.4s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 7.3s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 6.3s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 7.3s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 6.6s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 7.7s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 6.9s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7141
+wrote results/speed/acc/sat-3l-sm__onnx__s64b128__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-1l-sm --backend onnx --stride 64 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9338 (std 0.9519) wall 2.8s
+English-EWT__nopunct_all_lower: nonpara F1 0.3840 (std 0.5625) wall 2.6s
+French-GSD__clean: nonpara F1 0.9711 (std 0.9711) wall 2.9s
+French-GSD__nopunct_all_lower: nonpara F1 0.2939 (std 0.2939) wall 2.4s
+German-GSD__clean: nonpara F1 0.9606 (std 0.9606) wall 2.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.5363 (std 0.5363) wall 2.4s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 2.8s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8499 (std 0.8499) wall 3.1s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 2.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3243 (std 0.3243) wall 2.7s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 7.2s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9698 (std 0.9698) wall 7.1s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 3.6s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.5812 (std 0.5812) wall 3.3s
+Russian-SynTagRus__clean: nonpara F1 0.9888 (std 0.9888) wall 2.6s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4295 (std 0.4295) wall 2.3s
+Spanish-AnCora__clean: nonpara F1 0.9576 (std 0.9606) wall 2.4s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3556 (std 0.4200) wall 2.5s
+Turkish-IMST__clean: nonpara F1 0.9796 (std 0.9802) wall 2.9s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6106 (std 0.6224) wall 2.5s
+MACRO nonpara: clean 0.9743 nopunct_all_lower 0.5335
+wrote results/speed/acc/sat-1l-sm__onnx__s64b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-1l-sm --backend onnx --stride 128 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9304 (std 0.9493) wall 1.1s
+English-EWT__nopunct_all_lower: nonpara F1 0.3765 (std 0.5546) wall 1.0s
+French-GSD__clean: nonpara F1 0.9742 (std 0.9742) wall 1.4s
+French-GSD__nopunct_all_lower: nonpara F1 0.3102 (std 0.3102) wall 1.2s
+German-GSD__clean: nonpara F1 0.9587 (std 0.9587) wall 1.2s
+German-GSD__nopunct_all_lower: nonpara F1 0.5433 (std 0.5433) wall 1.0s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 1.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8445 (std 0.8445) wall 1.2s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 1.1s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3294 (std 0.3294) wall 1.0s
+Korean-Kaist__clean: nonpara F1 0.9952 (std 0.9952) wall 3.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9686 (std 0.9686) wall 2.7s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 1.4s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.5806 (std 0.5806) wall 1.3s
+Russian-SynTagRus__clean: nonpara F1 0.9888 (std 0.9888) wall 1.1s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4138 (std 0.4138) wall 1.2s
+Spanish-AnCora__clean: nonpara F1 0.9658 (std 0.9683) wall 1.1s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3370 (std 0.4020) wall 1.0s
+Turkish-IMST__clean: nonpara F1 0.9860 (std 0.9864) wall 1.2s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6211 (std 0.6325) wall 1.0s
+MACRO nonpara: clean 0.9757 nopunct_all_lower 0.5325
+wrote results/speed/acc/sat-1l-sm__onnx__s128b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-1l-sm --backend onnx --stride 256 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9304 (std 0.9493) wall 0.7s
+English-EWT__nopunct_all_lower: nonpara F1 0.3895 (std 0.5583) wall 0.7s
+French-GSD__clean: nonpara F1 0.9742 (std 0.9742) wall 0.9s
+French-GSD__nopunct_all_lower: nonpara F1 0.3083 (std 0.3083) wall 0.8s
+German-GSD__clean: nonpara F1 0.9625 (std 0.9625) wall 0.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.5498 (std 0.5498) wall 0.6s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 0.7s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8434 (std 0.8434) wall 0.7s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 0.7s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3235 (std 0.3235) wall 0.7s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 1.8s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9720 (std 0.9720) wall 1.7s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 0.8s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.5947 (std 0.5947) wall 0.6s
+Russian-SynTagRus__clean: nonpara F1 0.9860 (std 0.9860) wall 0.6s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4146 (std 0.4146) wall 0.6s
+Spanish-AnCora__clean: nonpara F1 0.9700 (std 0.9721) wall 0.8s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3351 (std 0.4000) wall 0.6s
+Turkish-IMST__clean: nonpara F1 0.9844 (std 0.9848) wall 0.6s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6098 (std 0.6213) wall 0.6s
+MACRO nonpara: clean 0.9759 nopunct_all_lower 0.5341
+wrote results/speed/acc/sat-1l-sm__onnx__s256b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-1l-sm --backend onnx --stride 512 --batch 32 --threads 12
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 0.3s
+English-EWT__nopunct_all_lower: nonpara F1 0.2889 (std 0.4459) wall 0.3s
+French-GSD__clean: nonpara F1 0.9577 (std 0.9577) wall 0.4s
+French-GSD__nopunct_all_lower: nonpara F1 0.3611 (std 0.3611) wall 0.3s
+German-GSD__clean: nonpara F1 0.9666 (std 0.9666) wall 0.3s
+German-GSD__nopunct_all_lower: nonpara F1 0.4448 (std 0.4448) wall 0.3s
+Hindi-HDTB__clean: nonpara F1 0.9845 (std 0.9845) wall 0.4s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8388 (std 0.8388) wall 0.4s
+Italian-ISDT__clean: nonpara F1 0.9547 (std 0.9547) wall 0.4s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3411 (std 0.3411) wall 0.4s
+Korean-Kaist__clean: nonpara F1 0.9710 (std 0.9710) wall 0.8s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9620 (std 0.9620) wall 0.8s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 0.6s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.4788 (std 0.4788) wall 0.4s
+Russian-SynTagRus__clean: nonpara F1 0.9745 (std 0.9745) wall 0.5s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.3825 (std 0.3825) wall 0.3s
+Spanish-AnCora__clean: nonpara F1 0.9658 (std 0.9683) wall 0.4s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3613 (std 0.4109) wall 0.3s
+Turkish-IMST__clean: nonpara F1 0.9178 (std 0.9204) wall 0.4s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.5776 (std 0.5894) wall 0.4s
+MACRO nonpara: clean 0.9627 nopunct_all_lower 0.5037
+wrote results/speed/acc/sat-1l-sm__onnx__s512b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-1l-sm --backend onnx --stride 64 --batch 128 --threads 12
+English-EWT__clean: nonpara F1 0.9338 (std 0.9519) wall 2.2s
+English-EWT__nopunct_all_lower: nonpara F1 0.3840 (std 0.5625) wall 2.5s
+French-GSD__clean: nonpara F1 0.9711 (std 0.9711) wall 2.5s
+French-GSD__nopunct_all_lower: nonpara F1 0.2939 (std 0.2939) wall 2.2s
+German-GSD__clean: nonpara F1 0.9606 (std 0.9606) wall 12.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.5363 (std 0.5363) wall 2.6s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 3.0s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8499 (std 0.8499) wall 3.1s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 3.1s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3243 (std 0.3243) wall 2.7s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 7.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9698 (std 0.9698) wall 6.6s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 3.2s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.5812 (std 0.5812) wall 3.0s
+Russian-SynTagRus__clean: nonpara F1 0.9888 (std 0.9888) wall 2.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4295 (std 0.4295) wall 2.4s
+Spanish-AnCora__clean: nonpara F1 0.9576 (std 0.9606) wall 2.4s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3556 (std 0.4200) wall 2.2s
+Turkish-IMST__clean: nonpara F1 0.9796 (std 0.9802) wall 2.8s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6106 (std 0.6224) wall 2.4s
+MACRO nonpara: clean 0.9743 nopunct_all_lower 0.5335
+wrote results/speed/acc/sat-1l-sm__onnx__s64b128__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l --backend onnx --stride 64 --batch 32 --threads 12 --verify-split
+English-EWT__clean: nonpara F1 0.9143 (std 0.9372) wall 7.9s
+English-EWT__nopunct_all_lower: nonpara F1 0.4587 (std 0.5529) wall 7.2s
+French-GSD__clean: nonpara F1 0.9808 (std 0.9808) wall 7.7s
+French-GSD__nopunct_all_lower: nonpara F1 0.4945 (std 0.4945) wall 7.7s
+German-GSD__clean: nonpara F1 0.9550 (std 0.9550) wall 7.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.6773 (std 0.6773) wall 7.6s
+Hindi-HDTB__clean: nonpara F1 0.9735 (std 0.9735) wall 9.2s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9231 (std 0.9231) wall 8.6s
+Italian-ISDT__clean: nonpara F1 0.9215 (std 0.9215) wall 8.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5083 (std 0.5083) wall 7.5s
+Korean-Kaist__clean: nonpara F1 0.9952 (std 0.9952) wall 19.6s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9861 (std 0.9861) wall 19.3s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 9.8s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6547 (std 0.6547) wall 9.0s
+Russian-SynTagRus__clean: nonpara F1 0.9779 (std 0.9779) wall 7.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.6093 (std 0.6093) wall 7.5s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 8.6s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5137 (std 0.5389) wall 7.6s
+Turkish-IMST__clean: nonpara F1 0.9878 (std 0.9882) wall 9.0s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6854 (std 0.6940) wall 8.7s
+MACRO nonpara: clean 0.9696 nopunct_all_lower 0.6511
+wrote results/speed/acc/sat-3l__onnx__s64b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l --backend onnx --stride 128 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9309 (std 0.9496) wall 3.9s
+English-EWT__nopunct_all_lower: nonpara F1 0.4635 (std 0.5577) wall 4.2s
+French-GSD__clean: nonpara F1 0.9808 (std 0.9808) wall 5.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.4981 (std 0.4981) wall 4.3s
+German-GSD__clean: nonpara F1 0.9550 (std 0.9550) wall 3.8s
+German-GSD__nopunct_all_lower: nonpara F1 0.6734 (std 0.6734) wall 3.9s
+Hindi-HDTB__clean: nonpara F1 0.9757 (std 0.9757) wall 4.9s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9196 (std 0.9196) wall 4.7s
+Italian-ISDT__clean: nonpara F1 0.9215 (std 0.9215) wall 4.2s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5065 (std 0.5065) wall 4.0s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 10.8s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9850 (std 0.9850) wall 10.8s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 5.3s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6641 (std 0.6641) wall 4.4s
+Russian-SynTagRus__clean: nonpara F1 0.9779 (std 0.9779) wall 4.0s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.6007 (std 0.6007) wall 3.5s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 3.9s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5027 (std 0.5285) wall 3.3s
+Turkish-IMST__clean: nonpara F1 0.9863 (std 0.9867) wall 4.2s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6788 (std 0.6876) wall 3.5s
+MACRO nonpara: clean 0.9712 nopunct_all_lower 0.6492
+wrote results/speed/acc/sat-3l__onnx__s128b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l --backend onnx --stride 256 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9110 (std 0.9347) wall 1.6s
+English-EWT__nopunct_all_lower: nonpara F1 0.4549 (std 0.5492) wall 1.7s
+French-GSD__clean: nonpara F1 0.9776 (std 0.9776) wall 2.1s
+French-GSD__nopunct_all_lower: nonpara F1 0.4825 (std 0.4825) wall 1.8s
+German-GSD__clean: nonpara F1 0.9533 (std 0.9533) wall 1.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.6762 (std 0.6762) wall 1.7s
+Hindi-HDTB__clean: nonpara F1 0.9757 (std 0.9757) wall 2.2s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9067 (std 0.9067) wall 2.0s
+Italian-ISDT__clean: nonpara F1 0.9169 (std 0.9169) wall 2.1s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5092 (std 0.5092) wall 1.8s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 5.2s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9839 (std 0.9839) wall 4.7s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 2.4s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6521 (std 0.6521) wall 2.3s
+Russian-SynTagRus__clean: nonpara F1 0.9806 (std 0.9806) wall 2.2s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.5981 (std 0.5981) wall 1.9s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 2.3s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.4932 (std 0.5193) wall 1.8s
+Turkish-IMST__clean: nonpara F1 0.9833 (std 0.9838) wall 2.3s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6750 (std 0.6839) wall 2.0s
+MACRO nonpara: clean 0.9682 nopunct_all_lower 0.6432
+wrote results/speed/acc/sat-3l__onnx__s256b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l --backend onnx --stride 512 --batch 32 --threads 12
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+English-EWT__clean: nonpara F1 0.8767 (std 0.9086) wall 1.0s
+English-EWT__nopunct_all_lower: nonpara F1 0.4369 (std 0.5324) wall 0.9s
+French-GSD__clean: nonpara F1 0.9649 (std 0.9649) wall 1.3s
+French-GSD__nopunct_all_lower: nonpara F1 0.4712 (std 0.4712) wall 1.3s
+German-GSD__clean: nonpara F1 0.9474 (std 0.9474) wall 0.9s
+German-GSD__nopunct_all_lower: nonpara F1 0.6574 (std 0.6574) wall 1.0s
+Hindi-HDTB__clean: nonpara F1 0.9689 (std 0.9689) wall 1.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9180 (std 0.9180) wall 1.2s
+Italian-ISDT__clean: nonpara F1 0.8802 (std 0.8802) wall 1.3s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5017 (std 0.5017) wall 1.1s
+Korean-Kaist__clean: nonpara F1 0.9917 (std 0.9917) wall 2.9s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9714 (std 0.9714) wall 2.7s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 1.6s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6201 (std 0.6201) wall 1.5s
+Russian-SynTagRus__clean: nonpara F1 0.9751 (std 0.9751) wall 1.1s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.5745 (std 0.5745) wall 1.1s
+Spanish-AnCora__clean: nonpara F1 0.9784 (std 0.9799) wall 1.2s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.4667 (std 0.4927) wall 0.9s
+Turkish-IMST__clean: nonpara F1 0.9788 (std 0.9794) wall 1.2s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6546 (std 0.6640) wall 1.1s
+MACRO nonpara: clean 0.9560 nopunct_all_lower 0.6272
+wrote results/speed/acc/sat-3l__onnx__s512b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l --backend onnx --stride 64 --batch 128 --threads 12
+English-EWT__clean: nonpara F1 0.9143 (std 0.9372) wall 7.7s
+English-EWT__nopunct_all_lower: nonpara F1 0.4587 (std 0.5529) wall 7.2s
+French-GSD__clean: nonpara F1 0.9808 (std 0.9808) wall 7.8s
+French-GSD__nopunct_all_lower: nonpara F1 0.4945 (std 0.4945) wall 7.0s
+German-GSD__clean: nonpara F1 0.9550 (std 0.9550) wall 7.1s
+German-GSD__nopunct_all_lower: nonpara F1 0.6773 (std 0.6773) wall 6.8s
+Hindi-HDTB__clean: nonpara F1 0.9735 (std 0.9735) wall 8.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9231 (std 0.9231) wall 8.1s
+Italian-ISDT__clean: nonpara F1 0.9215 (std 0.9215) wall 7.9s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5083 (std 0.5083) wall 7.4s
+Korean-Kaist__clean: nonpara F1 0.9952 (std 0.9952) wall 18.7s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9861 (std 0.9861) wall 18.2s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 8.9s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6547 (std 0.6547) wall 8.1s
+Russian-SynTagRus__clean: nonpara F1 0.9779 (std 0.9779) wall 7.3s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.6093 (std 0.6093) wall 6.3s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 7.2s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5137 (std 0.5389) wall 6.8s
+Turkish-IMST__clean: nonpara F1 0.9878 (std 0.9882) wall 8.0s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6854 (std 0.6940) wall 7.0s
+MACRO nonpara: clean 0.9696 nopunct_all_lower 0.6511
+wrote results/speed/acc/sat-3l__onnx__s64b128__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-12l-sm --backend onnx --stride 64 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9699 (std 0.9783) wall 30.6s
+English-EWT__nopunct_all_lower: nonpara F1 0.7492 (std 0.8130) wall 28.0s
+French-GSD__clean: nonpara F1 0.9804 (std 0.9804) wall 33.3s
+French-GSD__nopunct_all_lower: nonpara F1 0.7864 (std 0.7864) wall 29.2s
+German-GSD__clean: nonpara F1 0.9902 (std 0.9902) wall 26.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.8596 (std 0.8596) wall 26.3s
+Hindi-HDTB__clean: nonpara F1 0.9978 (std 0.9978) wall 34.0s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9758 (std 0.9758) wall 32.0s
+Italian-ISDT__clean: nonpara F1 0.9918 (std 0.9918) wall 35.7s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.7813 (std 0.7813) wall 27.4s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 73.1s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9919 (std 0.9919) wall 70.8s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 36.2s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.9406 (std 0.9406) wall 30.3s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 28.1s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.8747 (std 0.8747) wall 25.6s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 29.7s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.7550 (std 0.7732) wall 26.5s
+Turkish-IMST__clean: nonpara F1 0.9954 (std 0.9955) wall 33.2s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.7797 (std 0.7862) wall 28.1s
+MACRO nonpara: clean 0.9908 nopunct_all_lower 0.8494
+wrote results/speed/acc/sat-12l-sm__onnx__s64b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-12l-sm --backend onnx --stride 128 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9773 (std 0.9836) wall 15.8s
+English-EWT__nopunct_all_lower: nonpara F1 0.7425 (std 0.8080) wall 14.5s
+French-GSD__clean: nonpara F1 0.9804 (std 0.9804) wall 15.9s
+French-GSD__nopunct_all_lower: nonpara F1 0.7740 (std 0.7740) wall 14.7s
+German-GSD__clean: nonpara F1 0.9883 (std 0.9883) wall 14.0s
+German-GSD__nopunct_all_lower: nonpara F1 0.8661 (std 0.8661) wall 13.4s
+Hindi-HDTB__clean: nonpara F1 0.9978 (std 0.9978) wall 16.8s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9714 (std 0.9714) wall 15.3s
+Italian-ISDT__clean: nonpara F1 0.9945 (std 0.9945) wall 16.4s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.7579 (std 0.7579) wall 14.2s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 39.1s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9907 (std 0.9907) wall 38.4s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 18.9s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.9406 (std 0.9406) wall 16.7s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 15.3s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.8638 (std 0.8638) wall 14.3s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 13.8s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.7541 (std 0.7727) wall 13.3s
+Turkish-IMST__clean: nonpara F1 0.9954 (std 0.9955) wall 14.9s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.7833 (std 0.7898) wall 13.3s
+MACRO nonpara: clean 0.9916 nopunct_all_lower 0.8444
+wrote results/speed/acc/sat-12l-sm__onnx__s128b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-12l-sm --backend onnx --stride 256 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9773 (std 0.9836) wall 6.6s
+English-EWT__nopunct_all_lower: nonpara F1 0.7224 (std 0.7930) wall 6.2s
+French-GSD__clean: nonpara F1 0.9836 (std 0.9836) wall 7.5s
+French-GSD__nopunct_all_lower: nonpara F1 0.7610 (std 0.7610) wall 7.6s
+German-GSD__clean: nonpara F1 0.9883 (std 0.9883) wall 6.5s
+German-GSD__nopunct_all_lower: nonpara F1 0.8631 (std 0.8631) wall 6.4s
+Hindi-HDTB__clean: nonpara F1 0.9978 (std 0.9978) wall 8.1s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9758 (std 0.9758) wall 7.5s
+Italian-ISDT__clean: nonpara F1 0.9945 (std 0.9945) wall 6.9s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.7381 (std 0.7381) wall 6.1s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 16.8s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9895 (std 0.9895) wall 17.3s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 8.2s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.9264 (std 0.9264) wall 7.4s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 6.7s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.8593 (std 0.8593) wall 6.6s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 6.6s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.7259 (std 0.7455) wall 6.3s
+Turkish-IMST__clean: nonpara F1 0.9954 (std 0.9955) wall 7.5s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.7652 (std 0.7722) wall 6.9s
+MACRO nonpara: clean 0.9920 nopunct_all_lower 0.8327
+wrote results/speed/acc/sat-12l-sm__onnx__s256b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-12l-sm --backend onnx --stride 512 --batch 32 --threads 12
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+English-EWT__clean: nonpara F1 0.9774 (std 0.9837) wall 4.0s
+English-EWT__nopunct_all_lower: nonpara F1 0.6948 (std 0.7707) wall 3.5s
+French-GSD__clean: nonpara F1 0.9803 (std 0.9803) wall 4.3s
+French-GSD__nopunct_all_lower: nonpara F1 0.7267 (std 0.7267) wall 4.1s
+German-GSD__clean: nonpara F1 0.9862 (std 0.9862) wall 3.4s
+German-GSD__nopunct_all_lower: nonpara F1 0.8462 (std 0.8462) wall 3.4s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 4.0s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9670 (std 0.9670) wall 4.1s
+Italian-ISDT__clean: nonpara F1 0.9945 (std 0.9945) wall 3.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.6975 (std 0.6975) wall 3.5s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 10.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9895 (std 0.9895) wall 9.5s
+Polish-PDB__clean: nonpara F1 0.9951 (std 0.9951) wall 4.7s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.9195 (std 0.9195) wall 5.1s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 3.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.8308 (std 0.8308) wall 3.4s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 3.8s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.7148 (std 0.7350) wall 4.0s
+Turkish-IMST__clean: nonpara F1 0.9922 (std 0.9925) wall 4.9s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.7671 (std 0.7740) wall 4.5s
+MACRO nonpara: clean 0.9906 nopunct_all_lower 0.8154
+wrote results/speed/acc/sat-12l-sm__onnx__s512b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-12l-sm --backend onnx --stride 64 --batch 128 --threads 12
+English-EWT__clean: nonpara F1 0.9699 (std 0.9783) wall 27.6s
+English-EWT__nopunct_all_lower: nonpara F1 0.7492 (std 0.8130) wall 27.0s
+French-GSD__clean: nonpara F1 0.9804 (std 0.9804) wall 30.4s
+French-GSD__nopunct_all_lower: nonpara F1 0.7864 (std 0.7864) wall 27.3s
+German-GSD__clean: nonpara F1 0.9902 (std 0.9902) wall 26.5s
+German-GSD__nopunct_all_lower: nonpara F1 0.8596 (std 0.8596) wall 24.5s
+Hindi-HDTB__clean: nonpara F1 0.9978 (std 0.9978) wall 31.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9758 (std 0.9758) wall 29.3s
+Italian-ISDT__clean: nonpara F1 0.9918 (std 0.9918) wall 28.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.7813 (std 0.7813) wall 26.1s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 70.9s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9919 (std 0.9919) wall 67.2s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 33.1s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.9406 (std 0.9406) wall 29.4s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 26.0s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.8747 (std 0.8747) wall 26.3s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 28.8s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.7550 (std 0.7732) wall 23.5s
+Turkish-IMST__clean: nonpara F1 0.9954 (std 0.9955) wall 29.4s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.7797 (std 0.7862) wall 27.7s
+MACRO nonpara: clean 0.9908 nopunct_all_lower 0.8494
+wrote results/speed/acc/sat-12l-sm__onnx__s64b128__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend torch --stride 64 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 7.9s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 7.1s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 8.1s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 6.8s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 6.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 6.2s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 7.7s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 7.5s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 7.6s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5773 (std 0.5773) wall 6.8s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 18.0s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 18.0s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 8.8s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 7.7s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 7.0s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 6.2s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 7.0s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 6.1s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 7.2s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 6.4s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7145
+wrote results/speed/acc/sat-3l-sm__torch__s64b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend torch --stride 128 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9478 (std 0.9622) wall 3.3s
+English-EWT__nopunct_all_lower: nonpara F1 0.6018 (std 0.6939) wall 3.4s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 3.8s
+French-GSD__nopunct_all_lower: nonpara F1 0.5394 (std 0.5394) wall 3.5s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 3.3s
+German-GSD__nopunct_all_lower: nonpara F1 0.7301 (std 0.7301) wall 3.0s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 3.9s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9492 (std 0.9492) wall 3.8s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 3.6s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5676 (std 0.5676) wall 3.3s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 8.6s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 8.6s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 4.1s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7871 (std 0.7871) wall 3.9s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 3.5s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7042 (std 0.7042) wall 3.2s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 3.5s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5748 (std 0.6058) wall 3.2s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 3.9s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6955 (std 0.7043) wall 3.5s
+MACRO nonpara: clean 0.9874 nopunct_all_lower 0.7136
+wrote results/speed/acc/sat-3l-sm__torch__s128b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend torch --stride 256 --batch 32 --threads 12
+English-EWT__clean: nonpara F1 0.9513 (std 0.9648) wall 1.9s
+English-EWT__nopunct_all_lower: nonpara F1 0.5838 (std 0.6786) wall 1.8s
+French-GSD__clean: nonpara F1 0.9902 (std 0.9902) wall 2.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.5427 (std 0.5427) wall 1.8s
+German-GSD__clean: nonpara F1 0.9786 (std 0.9786) wall 1.8s
+German-GSD__nopunct_all_lower: nonpara F1 0.7266 (std 0.7266) wall 1.7s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 2.4s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9495 (std 0.9495) wall 2.2s
+Italian-ISDT__clean: nonpara F1 0.9785 (std 0.9785) wall 2.3s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 2.0s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 5.1s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9872 (std 0.9872) wall 4.9s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 2.5s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7745 (std 0.7745) wall 2.3s
+Russian-SynTagRus__clean: nonpara F1 0.9944 (std 0.9944) wall 2.1s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7115 (std 0.7115) wall 2.2s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9918) wall 2.4s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5692 (std 0.6007) wall 2.0s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 2.1s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6976 (std 0.7064) wall 1.9s
+MACRO nonpara: clean 0.9875 nopunct_all_lower 0.7099
+wrote results/speed/acc/sat-3l-sm__torch__s256b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend torch --stride 512 --batch 32 --threads 12
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+English-EWT__clean: nonpara F1 0.9513 (std 0.9648) wall 1.2s
+English-EWT__nopunct_all_lower: nonpara F1 0.5480 (std 0.6491) wall 0.8s
+French-GSD__clean: nonpara F1 0.9772 (std 0.9772) wall 1.1s
+French-GSD__nopunct_all_lower: nonpara F1 0.5392 (std 0.5392) wall 1.2s
+German-GSD__clean: nonpara F1 0.9747 (std 0.9747) wall 1.1s
+German-GSD__nopunct_all_lower: nonpara F1 0.7167 (std 0.7167) wall 1.1s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 1.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9540 (std 0.9540) wall 1.4s
+Italian-ISDT__clean: nonpara F1 0.9785 (std 0.9785) wall 1.2s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5427 (std 0.5427) wall 1.1s
+Korean-Kaist__clean: nonpara F1 0.9976 (std 0.9976) wall 2.7s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 2.6s
+Polish-PDB__clean: nonpara F1 0.9935 (std 0.9935) wall 1.3s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7708 (std 0.7708) wall 1.3s
+Russian-SynTagRus__clean: nonpara F1 0.9861 (std 0.9861) wall 1.3s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.6869 (std 0.6869) wall 1.0s
+Spanish-AnCora__clean: nonpara F1 0.9912 (std 0.9919) wall 1.1s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5475 (std 0.5795) wall 1.1s
+Turkish-IMST__clean: nonpara F1 0.9969 (std 0.9970) wall 1.4s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6922 (std 0.7010) wall 1.2s
+MACRO nonpara: clean 0.9838 nopunct_all_lower 0.6984
+wrote results/speed/acc/sat-3l-sm__torch__s512b32__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend torch --stride 64 --batch 128 --threads 12
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 6.9s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 6.9s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 7.4s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 7.2s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 8.6s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 7.2s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 8.6s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 7.6s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 8.0s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5773 (std 0.5773) wall 7.3s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 18.7s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 17.7s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 8.5s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 7.6s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 6.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 6.0s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 6.6s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 5.9s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 7.0s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 6.4s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7145
+wrote results/speed/acc/sat-3l-sm__torch__s64b128__t12.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 1
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 20.5s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 18.7s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 21.5s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 19.0s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 18.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 18.2s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 22.3s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 21.4s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 20.9s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5740 (std 0.5740) wall 18.7s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 49.9s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 49.0s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 24.3s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 22.1s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 19.7s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 17.8s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 19.5s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 18.0s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 21.7s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 18.9s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7141
+wrote results/speed/acc/sat-3l-sm__onnx__s64b32__t1.json
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_accuracy.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 4
+English-EWT__clean: nonpara F1 0.9373 (std 0.9544) wall 7.5s
+English-EWT__nopunct_all_lower: nonpara F1 0.5982 (std 0.6907) wall 6.8s
+French-GSD__clean: nonpara F1 0.9870 (std 0.9870) wall 7.9s
+French-GSD__nopunct_all_lower: nonpara F1 0.5566 (std 0.5566) wall 6.8s
+German-GSD__clean: nonpara F1 0.9844 (std 0.9844) wall 6.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.7308 (std 0.7308) wall 6.6s
+Hindi-HDTB__clean: nonpara F1 0.9955 (std 0.9955) wall 8.1s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.9471 (std 0.9471) wall 7.9s
+Italian-ISDT__clean: nonpara F1 0.9733 (std 0.9733) wall 7.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.5740 (std 0.5740) wall 6.9s
+Korean-Kaist__clean: nonpara F1 0.9988 (std 0.9988) wall 18.5s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9860 (std 0.9860) wall 17.9s
+Polish-PDB__clean: nonpara F1 0.9967 (std 0.9967) wall 8.9s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.7895 (std 0.7895) wall 8.0s
+Russian-SynTagRus__clean: nonpara F1 0.9972 (std 0.9972) wall 7.2s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.7090 (std 0.7090) wall 6.5s
+Spanish-AnCora__clean: nonpara F1 0.9956 (std 0.9959) wall 7.2s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.5556 (std 0.5882) wall 6.6s
+Turkish-IMST__clean: nonpara F1 0.9985 (std 0.9985) wall 7.7s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6946 (std 0.7035) wall 6.9s
+MACRO nonpara: clean 0.9864 nopunct_all_lower 0.7141
+wrote results/speed/acc/sat-3l-sm__onnx__s64b32__t4.json

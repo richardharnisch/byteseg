@@ -1,0 +1,25 @@
+{
+  "model": "sat-3l-sm",
+  "wtpsplit": "2.2.2",
+  "torch_threads": 2,
+  "docs": 500,
+  "segments": 94822,
+  "gold_offsets": 67446,
+  "pred_offsets": 94822,
+  "t_model_load_s": 3.33,
+  "t_inference_s": 7803.65,
+  "t_official_scorer_s": 12.2,
+  "exact": {
+    "tp": 51819,
+    "fp": 43000,
+    "fn": 15627,
+    "precision": 0.546504,
+    "recall": 0.768304,
+    "f1": 0.638696
+  },
+  "threshold": 0.25,
+  "note": "model.split(content) with no threshold; wtpsplit SaT default for '-sm' models is 0.25 (see WtPSplit/_split.get_default_threshold); timing contaminated by heavy machine contention (load avg 10-13 on 12 cores) and, per wall-clock evidence, multi-hour CPU starvation of this process; not a benchmark-grade timing.",
+  "official_f1": 0.64,
+  "official_precision": 0.55,
+  "official_recall": 0.77
+}

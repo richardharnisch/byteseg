@@ -1,0 +1,8 @@
+[2026-11-25 02:39:24] masked-main run 'masked-main-s0': PID 1603100, threads 6, seed 0
+[2026-11-25 02:39:24] arch: dim 16 width 48 dilations (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 256)
+[2026-11-25 02:39:24] rf 2559 half 1279 -> readout index 1279, buffer 2559 bytes (= 2*half+1; all non-window bytes explicit pad), l_max 1024 r_max 256
+[2026-11-25 02:39:24] train spec: 98 entries from /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/pilot/train_spec.json
+[2026-11-25 02:39:24] dev: 26 sets x 3 points [(16, 4), (256, 64), (1024, 256)]; sample 300 gold + 300 negatives per set (seeded, fixed across epochs); selection = mean F1
+[2026-11-25 02:39:24] budget: 18750 steps x 64 windows = 1,200,000 windows over 12 epochs (~100,000 windows/epoch)
+[2026-11-25 02:40:14] pool: 98 entries, 345,217,293 bytes, 2,366,496 positives, 32,866,356 negatives; pos_frac 0.25; params 82,593
+[2026-11-25 09:29:50]   step 250/18750: loss 0.5317 (16,000 windows this epoch, 10.3 train win/s, 25.8 min)

@@ -1,0 +1,13 @@
+=== English-EWT/dev: 126,855 chars, 2,001 gold (need: ['sat'])
+  sat-3l:  F1 0.94276 (51.0s)
+saved -> results/eval_final.json
+=== English-EWT/test: 126,391 chars, 2,077 gold (need: ['sat'])
+  sat-3l:  F1 0.93815 (50.2s)
+saved -> results/eval_final.json
+=== English-GUM/dev: 137,933 chars, 1,575 gold (need: ['sat'])
+  sat-3l:  F1 0.97824 (54.8s)
+saved -> results/eval_final.json
+=== English-GUM/test: 144,371 chars, 1,464 gold (need: ['sat'])
+  sat-3l:  F1 0.98070 (55.1s)
+saved -> results/eval_final.json
+=== English-PUD/test: 111,929 chars, 1,000 gold (need: ['sat', 'punkt'])

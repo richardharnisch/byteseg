@@ -1,0 +1,8 @@
+exported /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/micro_v2_fp32.onnx
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+quantized /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/micro_v2_int8.onnx
+parity on candidate probs (vs torch): fp32 6.85e-07 int8 5.78e-02
+micro ONNX fp32: 1.97s -> 458,348 chars/s | F1 0.99211
+micro ONNX int8: 8.21s -> 110,018 chars/s | F1 0.99206
+micro torch:     8.18s -> 110,364 chars/s
+size fp32: 220 KB | int8: 79 KB | torch: 231 KB

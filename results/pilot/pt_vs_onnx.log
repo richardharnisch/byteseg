@@ -1,0 +1,3 @@
+sat-3l-sm Turkish-IMST__dev__nopunct_all: chars 50536 pytorch predict 180.8s
+  max |prob_onnx - prob_pytorch| = 1.696e-03
+  boundaries at default thr 0.25: onnx 989, pytorch 989, sets equal: True

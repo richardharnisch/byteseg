@@ -1,0 +1,104 @@
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 1 --text-set time2
+sat-3l-sm__onnx__s64b32__t1__time2.json: 39462 chars, median 69.31s, 569 chars/s (min 567 / max 572), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 4 --text-set time2
+sat-3l-sm__onnx__s64b32__t4__time2.json: 39462 chars, median 26.62s, 1,482 chars/s (min 1,461 / max 1,509), model load 4.8s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 32 --threads 12 --text-set time2
+sat-3l-sm__onnx__s64b32__t12__time2.json: 39462 chars, median 23.32s, 1,692 chars/s (min 1,560 / max 1,835), model load 5.6s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 128 --batch 32 --threads 1 --text-set time2
+sat-3l-sm__onnx__s128b32__t1__time2.json: 39462 chars, median 33.72s, 1,170 chars/s (min 1,117 / max 1,171), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 128 --batch 32 --threads 4 --text-set time2
+sat-3l-sm__onnx__s128b32__t4__time2.json: 39462 chars, median 12.73s, 3,099 chars/s (min 3,018 / max 3,134), model load 4.6s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 128 --batch 32 --threads 12 --text-set time2
+sat-3l-sm__onnx__s128b32__t12__time2.json: 39462 chars, median 12.80s, 3,082 chars/s (min 2,965 / max 3,252), model load 4.6s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 256 --batch 32 --threads 1 --text-set time2
+sat-3l-sm__onnx__s256b32__t1__time2.json: 39462 chars, median 17.87s, 2,208 chars/s (min 2,160 / max 2,242), model load 5.1s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 256 --batch 32 --threads 4 --text-set time2
+sat-3l-sm__onnx__s256b32__t4__time2.json: 39462 chars, median 6.47s, 6,096 chars/s (min 6,072 / max 6,184), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 256 --batch 32 --threads 12 --text-set time2
+sat-3l-sm__onnx__s256b32__t12__time2.json: 39462 chars, median 5.77s, 6,834 chars/s (min 6,537 / max 7,007), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 512 --batch 32 --threads 1 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-3l-sm__onnx__s512b32__t1__time2.json: 39462 chars, median 9.37s, 4,211 chars/s (min 4,170 / max 4,249), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 512 --batch 32 --threads 4 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-3l-sm__onnx__s512b32__t4__time2.json: 39462 chars, median 3.45s, 11,427 chars/s (min 11,425 / max 11,432), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 512 --batch 32 --threads 12 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-3l-sm__onnx__s512b32__t12__time2.json: 39462 chars, median 2.80s, 14,100 chars/s (min 13,662 / max 14,524), model load 4.7s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 128 --threads 1 --text-set time2
+sat-3l-sm__onnx__s64b128__t1__time2.json: 39462 chars, median 67.96s, 581 chars/s (min 566 / max 584), model load 4.6s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 128 --threads 4 --text-set time2
+sat-3l-sm__onnx__s64b128__t4__time2.json: 39462 chars, median 25.85s, 1,527 chars/s (min 1,488 / max 1,527), model load 4.8s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l-sm --backend onnx --stride 64 --batch 128 --threads 12 --text-set time2
+sat-3l-sm__onnx__s64b128__t12__time2.json: 39462 chars, median 22.69s, 1,739 chars/s (min 1,588 / max 1,802), model load 4.8s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 32 --threads 1 --text-set time2
+sat-1l-sm__onnx__s64b32__t1__time2.json: 39462 chars, median 23.28s, 1,695 chars/s (min 1,686 / max 1,773), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 32 --threads 4 --text-set time2
+sat-1l-sm__onnx__s64b32__t4__time2.json: 39462 chars, median 8.34s, 4,732 chars/s (min 4,647 / max 4,808), model load 4.6s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 32 --threads 12 --text-set time2
+sat-1l-sm__onnx__s64b32__t12__time2.json: 39462 chars, median 8.36s, 4,718 chars/s (min 4,278 / max 5,336), model load 4.4s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 128 --batch 32 --threads 1 --text-set time2
+sat-1l-sm__onnx__s128b32__t1__time2.json: 39462 chars, median 12.28s, 3,214 chars/s (min 3,117 / max 3,224), model load 5.0s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 128 --batch 32 --threads 4 --text-set time2
+sat-1l-sm__onnx__s128b32__t4__time2.json: 39462 chars, median 4.42s, 8,921 chars/s (min 8,878 / max 9,014), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 128 --batch 32 --threads 12 --text-set time2
+sat-1l-sm__onnx__s128b32__t12__time2.json: 39462 chars, median 4.16s, 9,477 chars/s (min 9,438 / max 10,275), model load 5.0s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 256 --batch 32 --threads 1 --text-set time2
+sat-1l-sm__onnx__s256b32__t1__time2.json: 39462 chars, median 6.26s, 6,304 chars/s (min 6,129 / max 6,343), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 256 --batch 32 --threads 4 --text-set time2
+sat-1l-sm__onnx__s256b32__t4__time2.json: 39462 chars, median 2.24s, 17,651 chars/s (min 17,411 / max 17,775), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 256 --batch 32 --threads 12 --text-set time2
+sat-1l-sm__onnx__s256b32__t12__time2.json: 39462 chars, median 2.09s, 18,858 chars/s (min 18,688 / max 20,001), model load 5.0s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 512 --batch 32 --threads 1 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-1l-sm__onnx__s512b32__t1__time2.json: 39462 chars, median 3.26s, 12,097 chars/s (min 11,477 / max 12,133), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 512 --batch 32 --threads 4 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-1l-sm__onnx__s512b32__t4__time2.json: 39462 chars, median 1.17s, 33,778 chars/s (min 32,981 / max 33,952), model load 8.3s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 512 --batch 32 --threads 12 --text-set time2
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/extract.py:391: RuntimeWarning: invalid value encountered in divide
+  all_logits = [(logits / counts[:, None]).astype(np.float16) for logits, counts in zip(all_logits, all_counts)]
+sat-1l-sm__onnx__s512b32__t12__time2.json: 39462 chars, median 1.09s, 36,106 chars/s (min 36,073 / max 38,732), model load 5.0s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 128 --threads 1 --text-set time2
+sat-1l-sm__onnx__s64b128__t1__time2.json: 39462 chars, median 24.37s, 1,619 chars/s (min 1,529 / max 1,628), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 128 --threads 4 --text-set time2
+sat-1l-sm__onnx__s64b128__t4__time2.json: 39462 chars, median 8.65s, 4,562 chars/s (min 4,403 / max 4,589), model load 4.9s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-1l-sm --backend onnx --stride 64 --batch 128 --threads 12 --text-set time2
+sat-1l-sm__onnx__s64b128__t12__time2.json: 39462 chars, median 7.58s, 5,208 chars/s (min 4,527 / max 5,503), model load 5.0s
+
+==== /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/bin/python scripts/speed/sat_timing.py --model sat-3l --backend onnx --stride 64 --batch 32 --threads 1 --text-set time2

@@ -1,0 +1,187 @@
+{
+ "model": "sat-1l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 64,
+  "block_size": 512,
+  "batch_size": 32
+ },
+ "threshold": 0.25,
+ "threads": 12,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 12,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 4.437451993988361,
+ "warmup_perf_s": 7.265916837000987,
+ "reps_perf_s": [
+  8.36406696701306,
+  9.223897412011866,
+  7.395824993000133
+ ],
+ "reps_wall_s": [
+  8.364073038101196,
+  9.223903179168701,
+  7.395829677581787
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  6.071088137105107e-06,
+  5.767156835645437e-06,
+  4.684581654146314e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-1l-sm onnx s64b32 t12 time2 rep1",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795706989.3342936,
+     "load1": 3.59,
+     "own_estimate": 1.780707432892627,
+     "external": 1.809292567107373,
+     "ok": false
+    },
+    {
+     "t": 1795707004.3355675,
+     "load1": 2.95,
+     "own_estimate": 1.3867967967964676,
+     "external": 1.5632032032035326,
+     "ok": false
+    },
+    {
+     "t": 1795707019.336155,
+     "load1": 2.3,
+     "own_estimate": 1.0800175610331093,
+     "external": 1.2199824389668905,
+     "ok": true
+    }
+   ],
+   "waited_s": 30.0
+  },
+  {
+   "label": "sat-1l-sm onnx s64b32 t12 time2 rep2",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795707027.7014196,
+     "load1": 3.64,
+     "own_estimate": 2.5009041973474075,
+     "external": 1.1390958026525926,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-1l-sm onnx s64b32 t12 time2 rep3",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795707036.9262679,
+     "load1": 5.85,
+     "own_estimate": 3.854457640305805,
+     "external": 1.9955423596941948,
+     "ok": false
+    },
+    {
+     "t": 1795707051.9271607,
+     "load1": 4.92,
+     "own_estimate": 3.0018164940573637,
+     "external": 1.9181835059426362,
+     "ok": false
+    },
+    {
+     "t": 1795707066.9286115,
+     "load1": 4.19,
+     "own_estimate": 2.3377745271553962,
+     "external": 1.8522254728446041,
+     "ok": false
+    },
+    {
+     "t": 1795707081.929425,
+     "load1": 3.62,
+     "own_estimate": 1.820619923442473,
+     "external": 1.7993800765575272,
+     "ok": false
+    },
+    {
+     "t": 1795707096.9300618,
+     "load1": 3.26,
+     "own_estimate": 1.4178824179996836,
+     "external": 1.8421175820003162,
+     "ok": false
+    },
+    {
+     "t": 1795707111.930915,
+     "load1": 2.91,
+     "own_estimate": 1.1042345281398616,
+     "external": 1.8057654718601386,
+     "ok": false
+    },
+    {
+     "t": 1795707126.9315474,
+     "load1": 2.57,
+     "own_estimate": 0.859967903103873,
+     "external": 1.7100320968961267,
+     "ok": false
+    },
+    {
+     "t": 1795707141.932521,
+     "load1": 2.3,
+     "own_estimate": 0.6697358654182816,
+     "external": 1.6302641345817181,
+     "ok": false
+    },
+    {
+     "t": 1795707156.9335902,
+     "load1": 1.95,
+     "own_estimate": 0.5215810172038373,
+     "external": 1.4284189827961626,
+     "ok": true
+    }
+   ],
+   "waited_s": 120.0
+  }
+ ],
+ "median_perf_s": 8.36406696701306,
+ "min_perf_s": 7.395824993000133,
+ "max_perf_s": 9.223897412011866,
+ "chars_per_s_median": 4718.039699542543,
+ "chars_per_s_min": 4278.234919288067,
+ "chars_per_s_max": 5335.713059374618,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 2.0087803050118964,
+   "n_sentences": 244,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 5.387001949013211,
+   "n_sentences": 424,
+   "chars": 19998
+  }
+ ]
+}

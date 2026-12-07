@@ -1,0 +1,1146 @@
+{
+ "students": {
+  "s1_8L_d192_w128": {
+   "family": "S1",
+   "config": "S1Config(name='s1_8L_d192_w128', layers=8, d_model=192, window=128, chunk=1024, ffn=768, heads=3, vocab=250002, threshold=0.5)",
+   "n_params": 51756481,
+   "embedding_params": 48000384,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_8L_d192_w128.onnx",
+    "size_mb": 207.089054,
+    "export_s": 5.178630379999959
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_8L_d192_w128.int8.onnx",
+    "size_mb": 51.957685,
+    "quantize_s": 2.1129632999982277
+   },
+   "parity": {
+    "max_abs_logit_diff": 1.4901161193847656e-06,
+    "max_abs_sigmoid_diff": 3.528395141616514e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4825699432799015,
+     "content_mflops_per_char": 2.4825699432799015
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.0134648972448623,
+     "content_mflops_per_char": 2.0134648972448623
+    },
+    "French-GSD__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4165203728745746,
+     "content_mflops_per_char": 2.4165203728745746
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.416278696669667,
+     "content_mflops_per_char": 2.416278696669667
+    },
+    "German-GSD__clean": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.0134648972448623,
+     "content_mflops_per_char": 2.0134648972448623
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.0138676909227304,
+     "content_mflops_per_char": 2.0138676909227304
+    },
+    "Hindi-HDTB__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4161578766938345,
+     "content_mflops_per_char": 2.4161578766938345
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4163995287293094,
+     "content_mflops_per_char": 2.4163995287293094
+    },
+    "Italian-ISDT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4160370688,
+     "content_mflops_per_char": 2.4160370688
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.0139684145243573,
+     "content_mflops_per_char": 2.0139684145243573
+    },
+    "Korean-Kaist__clean": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 5.235270509450945,
+     "content_mflops_per_char": 5.235270509450945
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 5.2347469824,
+     "content_mflops_per_char": 5.2347469824
+    },
+    "Polish-PDB__clean": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 2.818991812781278,
+     "content_mflops_per_char": 2.818991812781278
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4163995287293094,
+     "content_mflops_per_char": 2.4163995287293094
+    },
+    "Russian-SynTagRus__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4163995287293094,
+     "content_mflops_per_char": 2.4163995287293094
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.013766977395479,
+     "content_mflops_per_char": 2.013766977395479
+    },
+    "Spanish-AnCora__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4160370688,
+     "content_mflops_per_char": 2.4160370688
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 2.0612891978500127,
+     "content_mflops_per_char": 2.0612891978500127
+    },
+    "Turkish-IMST__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4163995287293094,
+     "content_mflops_per_char": 2.4163995287293094
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.4160370688,
+     "content_mflops_per_char": 2.4160370688
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 2.7047848607384015,
+    "padded_mflops_per_char__nopunct_all_lower": 2.501621898326573,
+    "content_mflops_per_char__clean": 2.7047848607384015,
+    "content_mflops_per_char__nopunct_all_lower": 2.501621898326573
+   }
+  },
+  "s1_6L_d192_w128": {
+   "family": "S1",
+   "config": "S1Config(name='s1_6L_d192_w128', layers=6, d_model=192, window=128, chunk=1024, ffn=768, heads=3, vocab=250002, threshold=0.5)",
+   "n_params": 50866753,
+   "embedding_params": 48000384,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_6L_d192_w128.onnx",
+    "size_mb": 203.514824,
+    "export_s": 2.503688822998811
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_6L_d192_w128.int8.onnx",
+    "size_mb": 51.018781,
+    "quantize_s": 2.0367672409993247
+   },
+   "parity": {
+    "max_abs_logit_diff": 1.430511474609375e-06,
+    "max_abs_sigmoid_diff": 2.645439783899306e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8619577607891493,
+     "content_mflops_per_char": 1.8619577607891493
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.5101232501625081,
+     "content_mflops_per_char": 1.5101232501625081
+    },
+    "French-GSD__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8124197767553512,
+     "content_mflops_per_char": 1.8124197767553512
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.812238516651665,
+     "content_mflops_per_char": 1.812238516651665
+    },
+    "German-GSD__clean": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.5101232501625081,
+     "content_mflops_per_char": 1.5101232501625081
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.5104253503375844,
+     "content_mflops_per_char": 1.5104253503375844
+    },
+    "Hindi-HDTB__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8121479001950098,
+     "content_mflops_per_char": 1.8121479001950098
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8123291421713257,
+     "content_mflops_per_char": 1.8123291421713257
+    },
+    "Italian-ISDT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8120572927999998,
+     "content_mflops_per_char": 1.8120572927999998
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.5105008942682805,
+     "content_mflops_per_char": 1.5105008942682805
+    },
+    "Korean-Kaist__clean": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 3.926516786078608,
+     "content_mflops_per_char": 3.926516786078608
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 3.9261241343999997,
+     "content_mflops_per_char": 3.9261241343999997
+    },
+    "Polish-PDB__clean": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 2.1142782694269426,
+     "content_mflops_per_char": 2.1142782694269426
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8123291421713257,
+     "content_mflops_per_char": 1.8123291421713257
+    },
+    "Russian-SynTagRus__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8123291421713257,
+     "content_mflops_per_char": 1.8123291421713257
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.5103498139627924,
+     "content_mflops_per_char": 1.5103498139627924
+    },
+    "Spanish-AnCora__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8120572927999998,
+     "content_mflops_per_char": 1.8120572927999998
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.545992059380599,
+     "content_mflops_per_char": 1.545992059380599
+    },
+    "Turkish-IMST__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8123291421713257,
+     "content_mflops_per_char": 1.8123291421713257
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 1.8120572927999998,
+     "content_mflops_per_char": 1.8120572927999998
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 2.028621661335022,
+    "padded_mflops_per_char__nopunct_all_lower": 1.876246959630608,
+    "content_mflops_per_char__clean": 2.028621661335022,
+    "content_mflops_per_char__nopunct_all_lower": 1.876246959630608
+   }
+  },
+  "s1_4L_d256_w128": {
+   "family": "S1",
+   "config": "S1Config(name='s1_4L_d256_w128', layers=4, d_model=256, window=128, chunk=1024, ffn=1024, heads=4, vocab=250002, threshold=0.5)",
+   "n_params": 67422465,
+   "embedding_params": 64000512,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_4L_d256_w128.onnx",
+    "size_mb": 269.718255,
+    "export_s": 3.0435847849985294
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_4L_d256_w128.int8.onnx",
+    "size_mb": 67.53183,
+    "quantize_s": 2.6584712920011953
+   },
+   "parity": {
+    "max_abs_logit_diff": 1.30385160446167e-06,
+    "max_abs_sigmoid_diff": 3.2358736279380906e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.1516171837237974,
+     "content_mflops_per_char": 2.1516171837237974
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.745048788439422,
+     "content_mflops_per_char": 1.745048788439422
+    },
+    "French-GSD__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.094372717743549,
+     "content_mflops_per_char": 2.094372717743549
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0941632595259527,
+     "content_mflops_per_char": 2.0941632595259527
+    },
+    "German-GSD__clean": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.745048788439422,
+     "content_mflops_per_char": 1.745048788439422
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.7453978854713676,
+     "content_mflops_per_char": 1.7453978854713676
+    },
+    "Hindi-HDTB__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0940585461273065,
+     "content_mflops_per_char": 2.0940585461273065
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0942679833975095,
+     "content_mflops_per_char": 2.0942679833975095
+    },
+    "Italian-ISDT__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0939538432,
+     "content_mflops_per_char": 2.0939538432
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.7454851815544663,
+     "content_mflops_per_char": 1.7454851815544663
+    },
+    "Korean-Kaist__clean": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 4.537353728972897,
+     "content_mflops_per_char": 4.537353728972897
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_chunks": 13,
+     "padded_mflops_per_char": 4.5368999936,
+     "content_mflops_per_char": 4.5368999936
+    },
+    "Polish-PDB__clean": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 2.4431904694469444,
+     "content_mflops_per_char": 2.4431904694469444
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0942679833975095,
+     "content_mflops_per_char": 2.0942679833975095
+    },
+    "Russian-SynTagRus__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0942679833975095,
+     "content_mflops_per_char": 2.0942679833975095
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.745310598119624,
+     "content_mflops_per_char": 1.745310598119624
+    },
+    "Spanish-AnCora__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0939538432,
+     "content_mflops_per_char": 2.0939538432
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_chunks": 5,
+     "padded_mflops_per_char": 1.7864976053237778,
+     "content_mflops_per_char": 1.7864976053237778
+    },
+    "Turkish-IMST__clean": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0942679833975095,
+     "content_mflops_per_char": 2.0942679833975095
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_chunks": 6,
+     "padded_mflops_per_char": 2.0939538432,
+     "content_mflops_per_char": 2.0939538432
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 2.3442085087648934,
+    "padded_mflops_per_char__nopunct_all_lower": 2.168129312202963,
+    "content_mflops_per_char__clean": 2.3442085087648934,
+    "content_mflops_per_char__nopunct_all_lower": 2.168129312202963
+   }
+  },
+  "s1_6L_d384_w256": {
+   "family": "S1",
+   "config": "S1Config(name='s1_6L_d384_w256', layers=6, d_model=384, window=256, chunk=2048, ffn=1536, heads=6, vocab=250002, threshold=0.5)",
+   "n_params": 107435137,
+   "embedding_params": 96000768,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_6L_d384_w256.onnx",
+    "size_mb": 429.769957,
+    "export_s": 7.636512796001625
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_6L_d384_w256.int8.onnx",
+    "size_mb": 107.614842,
+    "quantize_s": 3.930933528998139
+   },
+   "parity": {
+    "max_abs_logit_diff": 2.086162567138672e-06,
+    "max_abs_sigmoid_diff": 5.019068382017267e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.447588616522811,
+     "content_mflops_per_char": 7.447588616522811
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.248355659382969,
+     "content_mflops_per_char": 7.248355659382969
+    },
+    "French-GSD__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.2494431302260445,
+     "content_mflops_per_char": 7.2494431302260445
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.248718113411341,
+     "content_mflops_per_char": 7.248718113411341
+    },
+    "German-GSD__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.248355659382969,
+     "content_mflops_per_char": 7.248355659382969
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.249805693023256,
+     "content_mflops_per_char": 7.249805693023256
+    },
+    "Hindi-HDTB__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.248355659382969,
+     "content_mflops_per_char": 7.248355659382969
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.249080603690554,
+     "content_mflops_per_char": 7.249080603690554
+    },
+    "Italian-ISDT__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.247993241600001,
+     "content_mflops_per_char": 7.247993241600001
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.2501682920876265,
+     "content_mflops_per_char": 7.2501682920876265
+    },
+    "Korean-Kaist__clean": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 16.9136755979598,
+     "content_mflops_per_char": 16.9136755979598
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 16.911984230399998,
+     "content_mflops_per_char": 16.911984230399998
+    },
+    "Polish-PDB__clean": {
+     "n_chunks": 4,
+     "padded_mflops_per_char": 9.664957484548456,
+     "content_mflops_per_char": 9.664957484548456
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.249080603690554,
+     "content_mflops_per_char": 7.249080603690554
+    },
+    "Russian-SynTagRus__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.249080603690554,
+     "content_mflops_per_char": 7.249080603690554
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.2494431302260445,
+     "content_mflops_per_char": 7.2494431302260445
+    },
+    "Spanish-AnCora__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.247993241600001,
+     "content_mflops_per_char": 7.247993241600001
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.420520339493217,
+     "content_mflops_per_char": 7.420520339493217
+    },
+    "Turkish-IMST__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.249080603690554,
+     "content_mflops_per_char": 7.249080603690554
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.247993241600001,
+     "content_mflops_per_char": 7.247993241600001
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 8.476652383860415,
+    "padded_mflops_per_char__nopunct_all_lower": 8.232514990700556,
+    "content_mflops_per_char__clean": 8.476652383860415,
+    "content_mflops_per_char__nopunct_all_lower": 8.232514990700556
+   }
+  },
+  "s1_8L_d320_w256": {
+   "family": "S1",
+   "config": "S1Config(name='s1_8L_d320_w256', layers=8, d_model=320, window=256, chunk=2048, ffn=1280, heads=5, vocab=250002, threshold=0.5)",
+   "n_params": 90520641,
+   "embedding_params": 80000640,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_8L_d320_w256.onnx",
+    "size_mb": 362.129315,
+    "export_s": 6.7426230590026535
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s1_8L_d320_w256.int8.onnx",
+    "size_mb": 90.746203,
+    "quantize_s": 3.5100627280007757
+   },
+   "parity": {
+    "max_abs_logit_diff": 2.130866050720215e-06,
+    "max_abs_sigmoid_diff": 5.511413511682939e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.033806757090012,
+     "content_mflops_per_char": 7.033806757090012
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.845643018150908,
+     "content_mflops_per_char": 6.845643018150908
+    },
+    "French-GSD__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846670070014003,
+     "content_mflops_per_char": 6.846670070014003
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.845985334533453,
+     "content_mflops_per_char": 6.845985334533453
+    },
+    "German-GSD__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.845643018150908,
+     "content_mflops_per_char": 6.845643018150908
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.847012489122281,
+     "content_mflops_per_char": 6.847012489122281
+    },
+    "Hindi-HDTB__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.845643018150908,
+     "content_mflops_per_char": 6.845643018150908
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846327685152773,
+     "content_mflops_per_char": 6.846327685152773
+    },
+    "Italian-ISDT__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.8453007359999996,
+     "content_mflops_per_char": 6.8453007359999996
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.847354942482745,
+     "content_mflops_per_char": 6.847354942482745
+    },
+    "Korean-Kaist__clean": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 15.973965780578059,
+     "content_mflops_per_char": 15.973965780578059
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_chunks": 7,
+     "padded_mflops_per_char": 15.972368384,
+     "content_mflops_per_char": 15.972368384
+    },
+    "Polish-PDB__clean": {
+     "n_chunks": 4,
+     "padded_mflops_per_char": 9.127980446044605,
+     "content_mflops_per_char": 9.127980446044605
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846327685152773,
+     "content_mflops_per_char": 6.846327685152773
+    },
+    "Russian-SynTagRus__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846327685152773,
+     "content_mflops_per_char": 6.846327685152773
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846670070014003,
+     "content_mflops_per_char": 6.846670070014003
+    },
+    "Spanish-AnCora__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.8453007359999996,
+     "content_mflops_per_char": 6.8453007359999996
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 7.008242371128744,
+     "content_mflops_per_char": 7.008242371128744
+    },
+    "Turkish-IMST__clean": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.846327685152773,
+     "content_mflops_per_char": 6.846327685152773
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_chunks": 3,
+     "padded_mflops_per_char": 6.8453007359999996,
+     "content_mflops_per_char": 6.8453007359999996
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 8.005696593233404,
+    "padded_mflops_per_char__nopunct_all_lower": 7.775123271573769,
+    "content_mflops_per_char__clean": 8.005696593233404,
+    "content_mflops_per_char__nopunct_all_lower": 7.775123271573769
+   }
+  },
+  "s2_6L_d256_w64": {
+   "family": "S2",
+   "config": "S2Config(name='s2_6L_d256_w64', stem_dim=96, stem_width=128, stem_dilations=(1, 2, 4, 8), d_model=256, layers=6, window=64, ffn=1024, heads=4, patch_chars=16, chunk_units=1024, threshold=0.5)",
+   "n_params": 5268705,
+   "embedding_params": 24672,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s2_6L_d256_w64.onnx",
+    "size_mb": 21.12753,
+    "export_s": 0.777712271999917
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s2_6L_d256_w64.int8.onnx",
+    "size_mb": 5.455997,
+    "quantize_s": 0.14118849000078626
+   },
+   "parity": {
+    "max_abs_logit_diff": 1.4007091522216797e-06,
+    "max_abs_sigmoid_diff": 3.3901650575707265e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_units": 3266,
+     "n_chunks": 4,
+     "window_bytes_sum": 24704,
+     "padded_mflops_per_char": 2.612874258939581,
+     "content_mflops_per_char": 2.612874258939581
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_units": 3428,
+     "n_chunks": 4,
+     "window_bytes_sum": 24086,
+     "padded_mflops_per_char": 2.5300659592979646,
+     "content_mflops_per_char": 2.5300659592979646
+    },
+    "French-GSD__clean": {
+     "n_units": 3275,
+     "n_chunks": 4,
+     "window_bytes_sum": 25740,
+     "padded_mflops_per_char": 2.565003855171034,
+     "content_mflops_per_char": 2.565003855171034
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_units": 3358,
+     "n_chunks": 4,
+     "window_bytes_sum": 25238,
+     "padded_mflops_per_char": 2.554259701170117,
+     "content_mflops_per_char": 2.554259701170117
+    },
+    "German-GSD__clean": {
+     "n_units": 3134,
+     "n_chunks": 4,
+     "window_bytes_sum": 26614,
+     "padded_mflops_per_char": 2.5828775086754336,
+     "content_mflops_per_char": 2.5828775086754336
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_units": 3193,
+     "n_chunks": 4,
+     "window_bytes_sum": 26084,
+     "padded_mflops_per_char": 2.5723199567891974,
+     "content_mflops_per_char": 2.5723199567891974
+    },
+    "Hindi-HDTB__clean": {
+     "n_units": 4178,
+     "n_chunks": 5,
+     "window_bytes_sum": 63306,
+     "padded_mflops_per_char": 3.8561205116255812,
+     "content_mflops_per_char": 3.8561205116255812
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_units": 4034,
+     "n_chunks": 5,
+     "window_bytes_sum": 65749,
+     "padded_mflops_per_char": 3.9075471304695704,
+     "content_mflops_per_char": 3.9075471304695704
+    },
+    "Italian-ISDT__clean": {
+     "n_units": 3153,
+     "n_chunks": 4,
+     "window_bytes_sum": 26418,
+     "padded_mflops_per_char": 2.5786540032,
+     "content_mflops_per_char": 2.5786540032
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_units": 3247,
+     "n_chunks": 4,
+     "window_bytes_sum": 25593,
+     "padded_mflops_per_char": 2.5621887398219467,
+     "content_mflops_per_char": 2.5621887398219467
+    },
+    "Korean-Kaist__clean": {
+     "n_units": 4661,
+     "n_chunks": 5,
+     "window_bytes_sum": 54020,
+     "padded_mflops_per_char": 3.662313111311131,
+     "content_mflops_per_char": 3.662313111311131
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_units": 4787,
+     "n_chunks": 5,
+     "window_bytes_sum": 53439,
+     "padded_mflops_per_char": 3.6498100224,
+     "content_mflops_per_char": 3.6498100224
+    },
+    "Polish-PDB__clean": {
+     "n_units": 2929,
+     "n_chunks": 3,
+     "window_bytes_sum": 22269,
+     "padded_mflops_per_char": 1.9854834635463545,
+     "content_mflops_per_char": 1.9854834635463545
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_units": 2985,
+     "n_chunks": 4,
+     "window_bytes_sum": 29445,
+     "padded_mflops_per_char": 2.642283164874731,
+     "content_mflops_per_char": 2.642283164874731
+    },
+    "Russian-SynTagRus__clean": {
+     "n_units": 2703,
+     "n_chunks": 3,
+     "window_bytes_sum": 41526,
+     "padded_mflops_per_char": 2.387914129519428,
+     "content_mflops_per_char": 2.387914129519428
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_units": 2773,
+     "n_chunks": 3,
+     "window_bytes_sum": 40821,
+     "padded_mflops_per_char": 2.3733034350870175,
+     "content_mflops_per_char": 2.3733034350870175
+    },
+    "Spanish-AnCora__clean": {
+     "n_units": 3310,
+     "n_chunks": 4,
+     "window_bytes_sum": 25413,
+     "padded_mflops_per_char": 2.5576599552,
+     "content_mflops_per_char": 2.5576599552
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_units": 3289,
+     "n_chunks": 4,
+     "window_bytes_sum": 25021,
+     "padded_mflops_per_char": 2.6101573913488614,
+     "content_mflops_per_char": 2.6101573913488614
+    },
+    "Turkish-IMST__clean": {
+     "n_units": 2565,
+     "n_chunks": 3,
+     "window_bytes_sum": 26629,
+     "padded_mflops_per_char": 2.076675072460869,
+     "content_mflops_per_char": 2.076675072460869
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_units": 2669,
+     "n_chunks": 3,
+     "window_bytes_sum": 25638,
+     "padded_mflops_per_char": 2.0556619776000002,
+     "content_mflops_per_char": 2.0556619776000002
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 2.686557586964941,
+    "padded_mflops_per_char__nopunct_all_lower": 2.7457597478859403,
+    "content_mflops_per_char__clean": 2.686557586964941,
+    "content_mflops_per_char__nopunct_all_lower": 2.7457597478859403
+   }
+  },
+  "s2_8L_d448_w128": {
+   "family": "S2",
+   "config": "S2Config(name='s2_8L_d448_w128', stem_dim=128, stem_width=256, stem_dilations=(1, 2, 4, 8, 16), d_model=448, layers=8, window=128, ffn=1792, heads=7, patch_chars=16, chunk_units=1024, threshold=0.5)",
+   "n_params": 20939649,
+   "embedding_params": 32896,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s2_8L_d448_w128.onnx",
+    "size_mb": 83.801178,
+    "export_s": 2.2157708490012737
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s2_8L_d448_w128.int8.onnx",
+    "size_mb": 21.221891,
+    "quantize_s": 0.5408315509994281
+   },
+   "parity": {
+    "max_abs_logit_diff": 1.9073486328125e-06,
+    "max_abs_sigmoid_diff": 3.7271964398177815e-07,
+    "criterion": "max abs diff < 1e-4 (logit and sigmoid)",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_units": 3266,
+     "n_chunks": 4,
+     "window_bytes_sum": 24705,
+     "padded_mflops_per_char": 11.122611399917796,
+     "content_mflops_per_char": 11.122611399917796
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_units": 3428,
+     "n_chunks": 4,
+     "window_bytes_sum": 24118,
+     "padded_mflops_per_char": 10.765435756587829,
+     "content_mflops_per_char": 10.765435756587829
+    },
+    "French-GSD__clean": {
+     "n_units": 3275,
+     "n_chunks": 4,
+     "window_bytes_sum": 25994,
+     "padded_mflops_per_char": 10.957654596519305,
+     "content_mflops_per_char": 10.957654596519305
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_units": 3358,
+     "n_chunks": 4,
+     "window_bytes_sum": 25401,
+     "padded_mflops_per_char": 10.896315282728274,
+     "content_mflops_per_char": 10.896315282728274
+    },
+    "German-GSD__clean": {
+     "n_units": 3134,
+     "n_chunks": 4,
+     "window_bytes_sum": 26658,
+     "padded_mflops_per_char": 11.0234638899945,
+     "content_mflops_per_char": 11.0234638899945
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_units": 3193,
+     "n_chunks": 4,
+     "window_bytes_sum": 26085,
+     "padded_mflops_per_char": 10.967448780595149,
+     "content_mflops_per_char": 10.967448780595149
+    },
+    "Hindi-HDTB__clean": {
+     "n_units": 4178,
+     "n_chunks": 5,
+     "window_bytes_sum": 63362,
+     "padded_mflops_per_char": 16.830918883544175,
+     "content_mflops_per_char": 16.830918883544175
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_units": 4034,
+     "n_chunks": 5,
+     "window_bytes_sum": 66229,
+     "padded_mflops_per_char": 17.123878072910937,
+     "content_mflops_per_char": 17.123878072910937
+    },
+    "Italian-ISDT__clean": {
+     "n_units": 3153,
+     "n_chunks": 4,
+     "window_bytes_sum": 26402,
+     "padded_mflops_per_char": 10.996908032,
+     "content_mflops_per_char": 10.996908032
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_units": 3247,
+     "n_chunks": 4,
+     "window_bytes_sum": 25575,
+     "padded_mflops_per_char": 10.91617556306892,
+     "content_mflops_per_char": 10.91617556306892
+    },
+    "Korean-Kaist__clean": {
+     "n_units": 4661,
+     "n_chunks": 6,
+     "window_bytes_sum": 64630,
+     "padded_mflops_per_char": 19.039528682468248,
+     "content_mflops_per_char": 19.039528682468248
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_units": 4787,
+     "n_chunks": 6,
+     "window_bytes_sum": 63947,
+     "padded_mflops_per_char": 18.9682450432,
+     "content_mflops_per_char": 18.9682450432
+    },
+    "Polish-PDB__clean": {
+     "n_units": 2929,
+     "n_chunks": 4,
+     "window_bytes_sum": 29987,
+     "padded_mflops_per_char": 11.362211421142113,
+     "content_mflops_per_char": 11.362211421142113
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_units": 2985,
+     "n_chunks": 4,
+     "window_bytes_sum": 29433,
+     "padded_mflops_per_char": 11.306495411111666,
+     "content_mflops_per_char": 11.306495411111666
+    },
+    "Russian-SynTagRus__clean": {
+     "n_units": 2703,
+     "n_chunks": 3,
+     "window_bytes_sum": 41637,
+     "padded_mflops_per_char": 10.46731868020203,
+     "content_mflops_per_char": 10.46731868020203
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_units": 2773,
+     "n_chunks": 3,
+     "window_bytes_sum": 40935,
+     "padded_mflops_per_char": 10.396518164432887,
+     "content_mflops_per_char": 10.396518164432887
+    },
+    "Spanish-AnCora__clean": {
+     "n_units": 3310,
+     "n_chunks": 4,
+     "window_bytes_sum": 25460,
+     "padded_mflops_per_char": 10.901218918400001,
+     "content_mflops_per_char": 10.901218918400001
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_units": 3289,
+     "n_chunks": 4,
+     "window_bytes_sum": 25055,
+     "padded_mflops_per_char": 11.1185858145892,
+     "content_mflops_per_char": 11.1185858145892
+    },
+    "Turkish-IMST__clean": {
+     "n_units": 2565,
+     "n_chunks": 3,
+     "window_bytes_sum": 26664,
+     "padded_mflops_per_char": 8.946121182177325,
+     "content_mflops_per_char": 8.946121182177325
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_units": 2669,
+     "n_chunks": 3,
+     "window_bytes_sum": 25644,
+     "padded_mflops_per_char": 8.841166847999999,
+     "content_mflops_per_char": 8.841166847999999
+    }
+   },
+   "macro": {
+    "padded_mflops_per_char__clean": 12.16479556863655,
+    "padded_mflops_per_char__nopunct_all_lower": 12.130026473722486,
+    "content_mflops_per_char__clean": 12.16479556863655,
+    "content_mflops_per_char__nopunct_all_lower": 12.130026473722486
+   }
+  },
+  "s3_bytefc_pilot": {
+   "family": "S3",
+   "config": "ByteFC dim=16 width=48 dilations=(1, 2, 4, 8, 16, 32, 64), checkpoint /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/runs/pilot-aug/best.pt",
+   "n_params": 54369,
+   "receptive_field": 255,
+   "onnx_fp32": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s3_bytefc_pilot.onnx",
+    "size_mb": 0.225296
+   },
+   "onnx_int8": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/students/s3_bytefc_pilot.int8.onnx",
+    "size_mb": 0.081159
+   },
+   "parity": {
+    "max_abs_logit_diff": 9.5367431640625e-06,
+    "criterion": "max abs diff < 1e-4 over real windows",
+    "pass": true
+   },
+   "per_slice": {
+    "English-EWT__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 19591,
+     "mflops_per_char": 0.09904204685573366,
+     "per_byte_macs": 49200
+    },
+    "English-EWT__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 20126,
+     "mflops_per_char": 0.09902487124356217,
+     "per_byte_macs": 49200
+    },
+    "French-GSD__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 20728,
+     "mflops_per_char": 0.10200216043208642,
+     "per_byte_macs": 49200
+    },
+    "French-GSD__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 20732,
+     "mflops_per_char": 0.10201164116411642,
+     "per_byte_macs": 49200
+    },
+    "German-GSD__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 20388,
+     "mflops_per_char": 0.10031397569878495,
+     "per_byte_macs": 49200
+    },
+    "German-GSD__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 20392,
+     "mflops_per_char": 0.10035372843210802,
+     "per_byte_macs": 49200
+    },
+    "Hindi-HDTB__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 51440,
+     "mflops_per_char": 0.25309745487274365,
+     "per_byte_macs": 49200
+    },
+    "Hindi-HDTB__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 51938,
+     "mflops_per_char": 0.25557329599439915,
+     "per_byte_macs": 49200
+    },
+    "Italian-ISDT__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 20272,
+     "mflops_per_char": 0.09973824,
+     "per_byte_macs": 49200
+    },
+    "Italian-ISDT__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 20270,
+     "mflops_per_char": 0.09975832749824948,
+     "per_byte_macs": 49200
+    },
+    "Korean-Kaist__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 49115,
+     "mflops_per_char": 0.24166996699669965,
+     "per_byte_macs": 49200
+    },
+    "Korean-Kaist__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 49903,
+     "mflops_per_char": 0.24552276,
+     "per_byte_macs": 49200
+    },
+    "Polish-PDB__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 21318,
+     "mflops_per_char": 0.1048950495049505,
+     "per_byte_macs": 49200
+    },
+    "Polish-PDB__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 21339,
+     "mflops_per_char": 0.10500363054458169,
+     "per_byte_macs": 49200
+    },
+    "Russian-SynTagRus__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 36299,
+     "mflops_per_char": 0.17861787268090212,
+     "per_byte_macs": 49200
+    },
+    "Russian-SynTagRus__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 36766,
+     "mflops_per_char": 0.1809249049809962,
+     "per_byte_macs": 49200
+    },
+    "Spanish-AnCora__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 20502,
+     "mflops_per_char": 0.10086984,
+     "per_byte_macs": 49200
+    },
+    "Spanish-AnCora__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 20034,
+     "mflops_per_char": 0.10091351932428974,
+     "per_byte_macs": 49200
+    },
+    "Turkish-IMST__clean": {
+     "n_windows": 1,
+     "window_bytes_sum": 22187,
+     "mflops_per_char": 0.10917641646246937,
+     "per_byte_macs": 49200
+    },
+    "Turkish-IMST__nopunct_all_lower": {
+     "n_windows": 1,
+     "window_bytes_sum": 22247,
+     "mflops_per_char": 0.10945524000000001,
+     "per_byte_macs": 49200
+    }
+   },
+   "macro": {
+    "mflops_per_char__clean": 0.13894230235043703,
+    "mflops_per_char__nopunct_all_lower": 0.1398541919182303
+   }
+  }
+ },
+ "mflops_conventions": {
+  "counted": "matmuls only (4d^2 QKVO, 2*W*d attention over the window, 2*d*ffn FFN, classifier d; S2 adds the stem convs and the unit_in projection)",
+  "ignored": "embedding lookups, LayerNorm, softmax, GELU, biases",
+  "flops": "2 * MACs",
+  "padded": "S1/S2 chunks run as static padded rows (n_chunks * C / chunk_units); content = real chunk lengths; S2 stem always runs on real window bytes; S3 counts its windowed byte stream (overlap 2*safe)",
+  "inputs": "real per-slice token counts (results/speed/tok_stats.json) and real unit grids (extract_units)"
+ }
+}

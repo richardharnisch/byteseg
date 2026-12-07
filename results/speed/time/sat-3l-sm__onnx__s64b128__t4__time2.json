@@ -1,0 +1,243 @@
+{
+ "model": "sat-3l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 64,
+  "block_size": 512,
+  "batch_size": 128
+ },
+ "threshold": 0.25,
+ "threads": 4,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 4,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 4.78001029000734,
+ "warmup_perf_s": 26.923299045010936,
+ "reps_perf_s": [
+  25.847970174974762,
+  26.519882391003193,
+  25.834392243006732
+ ],
+ "reps_wall_s": [
+  25.847976207733154,
+  26.519886016845703,
+  25.834399223327637
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  6.032758392393589e-06,
+  3.625842509791255e-06,
+  6.980320904403925e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-3l-sm onnx s64b128 t4 time2 rep1",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795704053.2826216,
+     "load1": 4.26,
+     "own_estimate": 1.9624729222230406,
+     "external": 2.297527077776959,
+     "ok": false
+    },
+    {
+     "t": 1795704068.2832606,
+     "load1": 3.55,
+     "own_estimate": 1.5283593485666074,
+     "external": 2.021640651433392,
+     "ok": false
+    },
+    {
+     "t": 1795704083.2839093,
+     "load1": 2.83,
+     "own_estimate": 1.190275320931228,
+     "external": 1.639724679068772,
+     "ok": false
+    },
+    {
+     "t": 1795704098.2850292,
+     "load1": 2.64,
+     "own_estimate": 0.9269759037123233,
+     "external": 1.7130240962876768,
+     "ok": false
+    },
+    {
+     "t": 1795704113.2858133,
+     "load1": 2.06,
+     "own_estimate": 0.7101672926738787,
+     "external": 1.3498327073261214,
+     "ok": true
+    }
+   ],
+   "waited_s": 60.0
+  },
+  {
+   "label": "sat-3l-sm onnx s64b128 t4 time2 rep2",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795704139.134381,
+     "load1": 3.27,
+     "own_estimate": 1.8616315353909663,
+     "external": 1.4083684646090338,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-3l-sm onnx s64b128 t4 time2 rep3",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795704165.654812,
+     "load1": 4.34,
+     "own_estimate": 2.6255438677207565,
+     "external": 1.7144561322792433,
+     "ok": false
+    },
+    {
+     "t": 1795704180.6558588,
+     "load1": 3.68,
+     "own_estimate": 2.0330450436423013,
+     "external": 1.6469549563576988,
+     "ok": false
+    },
+    {
+     "t": 1795704195.6568844,
+     "load1": 3.4,
+     "own_estimate": 1.5833083699148873,
+     "external": 1.8166916300851126,
+     "ok": false
+    },
+    {
+     "t": 1795704210.6580157,
+     "load1": 2.8,
+     "own_estimate": 1.233058382283102,
+     "external": 1.5669416177168978,
+     "ok": false
+    },
+    {
+     "t": 1795705571.812905,
+     "load1": 3.68,
+     "own_estimate": 0.0,
+     "external": 3.68,
+     "ok": false
+    },
+    {
+     "t": 1795705586.813651,
+     "load1": 3.29,
+     "own_estimate": 0.0,
+     "external": 3.29,
+     "ok": false
+    },
+    {
+     "t": 1795705601.814329,
+     "load1": 2.7,
+     "own_estimate": 0.0,
+     "external": 2.7,
+     "ok": false
+    },
+    {
+     "t": 1795705616.8149235,
+     "load1": 2.85,
+     "own_estimate": 0.0,
+     "external": 2.85,
+     "ok": false
+    },
+    {
+     "t": 1795705631.8156586,
+     "load1": 2.75,
+     "own_estimate": 0.0,
+     "external": 2.75,
+     "ok": false
+    },
+    {
+     "t": 1795705646.8163483,
+     "load1": 2.36,
+     "own_estimate": 0.0,
+     "external": 2.36,
+     "ok": false
+    },
+    {
+     "t": 1795705661.8169196,
+     "load1": 1.91,
+     "own_estimate": 0.0,
+     "external": 1.91,
+     "ok": false
+    },
+    {
+     "t": 1795705676.817597,
+     "load1": 1.63,
+     "own_estimate": 0.0,
+     "external": 1.63,
+     "ok": false
+    },
+    {
+     "t": 1795705691.8183396,
+     "load1": 1.63,
+     "own_estimate": 0.0,
+     "external": 1.63,
+     "ok": false
+    },
+    {
+     "t": 1795705706.8192344,
+     "load1": 1.71,
+     "own_estimate": 0.0,
+     "external": 1.71,
+     "ok": false
+    },
+    {
+     "t": 1795705723.293664,
+     "load1": 1.33,
+     "own_estimate": 0.0,
+     "external": 1.33,
+     "ok": true
+    }
+   ],
+   "waited_s": 210.0
+  }
+ ],
+ "median_perf_s": 25.847970174974762,
+ "min_perf_s": 25.834392243006732,
+ "max_perf_s": 26.519882391003193,
+ "chars_per_s_median": 1526.6962834167125,
+ "chars_per_s_min": 1488.0156487189925,
+ "chars_per_s_max": 1527.4986780725296,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 7.1967322989949025,
+   "n_sentences": 243,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 18.637630252022063,
+   "n_sentences": 420,
+   "chars": 19998
+  }
+ ]
+}

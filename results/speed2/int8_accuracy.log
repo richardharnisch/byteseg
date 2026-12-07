@@ -1,0 +1,11 @@
+sat-3l-sm fp32 s256: macro nonpara clean 0.99 nopunct_all_lower 0.71
+sat-3l-sm fp32_raw s256: macro nonpara clean 0.99 nopunct_all_lower 0.71
+sat-3l-sm pertensor s256: macro nonpara clean 0.99 nopunct_all_lower 0.71
+sat-3l-sm perchannel s256: macro nonpara clean 0.99 nopunct_all_lower 0.71
+sat-3l-sm matmul_only s256: macro nonpara clean 0.99 nopunct_all_lower 0.71
+sat-1l-sm fp32 s256: macro nonpara clean 0.98 nopunct_all_lower 0.53
+sat-1l-sm fp32_raw s256: macro nonpara clean 0.98 nopunct_all_lower 0.53
+sat-1l-sm pertensor s256: macro nonpara clean 0.98 nopunct_all_lower 0.53
+sat-1l-sm perchannel s256: macro nonpara clean 0.97 nopunct_all_lower 0.53
+sat-1l-sm matmul_only s256: macro nonpara clean 0.98 nopunct_all_lower 0.53
+wrote /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8_accuracy.json

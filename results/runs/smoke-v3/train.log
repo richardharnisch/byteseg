@@ -1,0 +1,15 @@
+[2026-11-25 01:42:37] run 'smoke-v3': threads 4, seed 0
+[2026-11-25 01:42:37] arch: dim 16 width 48 dilations (1, 2, 4, 8, 16, 32, 64)
+[2026-11-25 01:42:37] receptive field 255 -> safe 127 (half 127), assert chunk 2048 >= 8*safe 1016, inf window 65536 (min 318), overlap 254 (>= 2*safe 254)
+[2026-11-25 01:42:37] train corpus: 1 entries, 1,013,338 bytes, 178,502 candidates; dev: 1 entries; edge_frac 0.05
+[2026-11-25 01:42:37] params: 54,369
+[2026-11-25 01:42:50]   step 50/150: loss 0.5527 (11s)
+[2026-11-25 01:42:51] epoch 1/3: loss 0.5527 | dev mean F1 0.71409 (mean nonpara 0.56434) | dev 0.7141
+[2026-11-25 01:42:51]   saved best.pt (dev mean F1 0.71409)
+[2026-11-25 01:43:00]   step 100/150: loss 0.0904 (9s)
+[2026-11-25 01:43:00] epoch 2/3: loss 0.0904 | dev mean F1 0.82397 (mean nonpara 0.71735) | dev 0.8240
+[2026-11-25 01:43:00]   saved best.pt (dev mean F1 0.82397)
+[2026-11-25 01:43:07]   step 150/150: loss 0.0682 (7s)
+[2026-11-25 01:43:08] epoch 3/3: loss 0.0682 | dev mean F1 0.83143 (mean nonpara 0.72772) | dev 0.8314
+[2026-11-25 01:43:08]   saved best.pt (dev mean F1 0.83143)
+[2026-11-25 01:43:09] done: best dev mean F1 0.83143 (epoch 3); artifacts in /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/runs/smoke-v3

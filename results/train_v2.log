@@ -1,0 +1,14 @@
+train treebanks: ['English-EWT', 'English-GUM', 'French-GSD', 'German-GSD', 'Italian-ISDT', 'Polish-PDB', 'Russian-SynTagRus', 'Russian-Taiga', 'Spanish-AnCora', 'Spanish-GSD', 'Turkish-IMST']
+train corpus: 43,185,842 bytes (4s)
+params: 54,369 (212 KB fp32) receptive field: 255 bytes
+epoch 0: loss 0.0970 dev P 0.9666 R 0.9342 F1 0.95013 (6.7 min)
+  saved checkpoint (dev F1 0.95013)
+epoch 1: loss 0.0151 dev P 0.9843 R 0.9426 F1 0.96301 (6.1 min)
+  saved checkpoint (dev F1 0.96301)
+epoch 2: loss 0.0109 dev P 0.9789 R 0.9535 F1 0.96603 (7.5 min)
+  saved checkpoint (dev F1 0.96603)
+epoch 3: loss 0.0095 dev P 0.9839 R 0.9522 F1 0.96783 (17.1 min)
+  saved checkpoint (dev F1 0.96783)
+epoch 4: loss 0.0077 dev P 0.9872 R 0.9509 F1 0.96873 (22.9 min)
+  saved checkpoint (dev F1 0.96873)
+epoch 5: loss 0.0060 dev P 0.9890 R 0.9472 F1 0.96766 (142.5 min)

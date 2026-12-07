@@ -1,0 +1,131 @@
+{
+ "model": "sat-1l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 512,
+  "block_size": 512,
+  "batch_size": 32
+ },
+ "threshold": 0.25,
+ "threads": 12,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 12,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 5.030238095991081,
+ "warmup_perf_s": 1.2401797010097653,
+ "reps_perf_s": [
+  1.092961074988125,
+  1.0188401180203073,
+  1.0939601879799739
+ ],
+ "reps_wall_s": [
+  1.092965841293335,
+  1.018845796585083,
+  1.0939650535583496
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  4.766305210068822e-06,
+  5.67856477573514e-06,
+  4.8655783757567406e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-1l-sm onnx s512b32 t12 time2 rep1",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795707537.527715,
+     "load1": 2.33,
+     "own_estimate": 1.41922049382141,
+     "external": 0.9107795061785902,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-1l-sm onnx s512b32 t12 time2 rep2",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795707538.6216033,
+     "load1": 3.51,
+     "own_estimate": 1.6101957713966133,
+     "external": 1.8998042286033865,
+     "ok": false
+    },
+    {
+     "t": 1795707553.622627,
+     "load1": 2.8,
+     "own_estimate": 1.253996314442785,
+     "external": 1.5460036855572148,
+     "ok": false
+    },
+    {
+     "t": 1795707568.6241367,
+     "load1": 2.4,
+     "own_estimate": 0.96305196664288,
+     "external": 1.4369480333571198,
+     "ok": true
+    }
+   ],
+   "waited_s": 30.0
+  },
+  {
+   "label": "sat-1l-sm onnx s512b32 t12 time2 rep3",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795707569.6438851,
+     "load1": 2.4,
+     "own_estimate": 1.148867992350041,
+     "external": 1.251132007649959,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  }
+ ],
+ "median_perf_s": 1.092961074988125,
+ "min_perf_s": 1.0188401180203073,
+ "max_perf_s": 1.0939601879799739,
+ "chars_per_s_median": 36105.58591981765,
+ "chars_per_s_min": 36072.61071617937,
+ "chars_per_s_max": 38732.27928703673,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 0.34174527501454577,
+   "n_sentences": 243,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 0.7521769200102426,
+   "n_sentences": 444,
+   "chars": 19998
+  }
+ ]
+}

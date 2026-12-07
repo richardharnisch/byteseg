@@ -1,0 +1,36 @@
+{
+ "nopunct_all_lower": {
+  "train": {
+   "processed_chunk_tokens": 3300720,
+   "chars": 7155744
+  },
+  "dev": {
+   "processed_chunk_tokens": 389640,
+   "chars": 767306
+  },
+  "test": {
+   "processed_chunk_tokens": 888420,
+   "chars": 1776121
+  },
+  "total": {
+   "processed_chunk_tokens": 4578780
+  }
+ },
+ "clean": {
+  "train": {
+   "processed_chunk_tokens": 3781140,
+   "chars": 7485987
+  },
+  "dev": {
+   "processed_chunk_tokens": 418200,
+   "chars": 764774
+  },
+  "test": {
+   "processed_chunk_tokens": 977670,
+   "chars": 1811738
+  },
+  "total": {
+   "processed_chunk_tokens": 5177010
+  }
+ }
+}

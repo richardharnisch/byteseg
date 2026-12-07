@@ -1,0 +1,71 @@
+=== English-EWT/dev: 126,855 chars, 750 paras, micro F1 0.93961
+  u0=0.3: F1 0.93744 esc_paras 79/750 esc 23.0% teacher 6.0s
+  u0=0.2: F1 0.93882 esc_paras 109/750 esc 34.4% teacher 11.3s
+  u0=0.1: F1 0.93836 esc_paras 166/750 esc 43.8% teacher 16.4s
+  u0=0.05: F1 0.94046 esc_paras 213/750 esc 52.0% teacher 21.2s
+  u0=0.02: F1 0.93753 esc_paras 287/750 esc 67.1% teacher 27.5s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== English-EWT/test: 126,391 chars, 854 paras, micro F1 0.93404
+  u0=0.3: F1 0.93619 esc_paras 87/854 esc 25.7% teacher 9.0s
+  u0=0.2: F1 0.93403 esc_paras 129/854 esc 33.3% teacher 13.0s
+  u0=0.1: F1 0.93432 esc_paras 188/854 esc 45.4% teacher 18.5s
+  u0=0.05: F1 0.93350 esc_paras 245/854 esc 53.4% teacher 23.6s
+  u0=0.02: F1 0.93262 esc_paras 308/854 esc 63.5% teacher 29.8s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== German-GSD/dev: 72,740 chars, 1 paras, micro F1 0.98118
+  u0=0.3: F1 0.99375 esc_paras 1/1 esc 100.0% teacher 24.6s
+  u0=0.2: F1 0.99375 esc_paras 1/1 esc 100.0% teacher 25.3s
+  u0=0.1: F1 0.99375 esc_paras 1/1 esc 100.0% teacher 29.9s
+  u0=0.05: F1 0.99375 esc_paras 1/1 esc 100.0% teacher 25.0s
+  u0=0.02: F1 0.99375 esc_paras 1/1 esc 100.0% teacher 25.1s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== German-GSD/test: 98,021 chars, 1 paras, micro F1 0.92565
+  u0=0.3: F1 0.97500 esc_paras 1/1 esc 100.0% teacher 34.2s
+  u0=0.2: F1 0.97500 esc_paras 1/1 esc 100.0% teacher 34.6s
+  u0=0.1: F1 0.97500 esc_paras 1/1 esc 100.0% teacher 34.2s
+  u0=0.05: F1 0.97500 esc_paras 1/1 esc 100.0% teacher 36.8s
+  u0=0.02: F1 0.97500 esc_paras 1/1 esc 100.0% teacher 34.4s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Russian-SynTagRus/dev: 891,365 chars, 9 paras, micro F1 0.99109
+  u0=0.3: F1 0.99120 esc_paras 7/9 esc 97.6% teacher 353.0s
+  u0=0.2: F1 0.99126 esc_paras 9/9 esc 100.0% teacher 353.6s
+  u0=0.1: F1 0.99126 esc_paras 9/9 esc 100.0% teacher 348.4s
+  u0=0.05: F1 0.99126 esc_paras 9/9 esc 100.0% teacher 343.5s
+  u0=0.02: F1 0.99126 esc_paras 9/9 esc 100.0% teacher 334.0s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Russian-SynTagRus/test: 903,087 chars, 11 paras, micro F1 0.99211
+  u0=0.3: F1 0.99325 esc_paras 7/11 esc 94.6% teacher 350.6s
+  u0=0.2: F1 0.99296 esc_paras 8/11 esc 96.8% teacher 423.2s
+  u0=0.1: F1 0.99296 esc_paras 10/11 esc 99.3% teacher 436.5s
+  u0=0.05: F1 0.99296 esc_paras 11/11 esc 100.0% teacher 423.3s
+  u0=0.02: F1 0.99296 esc_paras 11/11 esc 100.0% teacher 451.9s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Russian-Taiga/dev: 89,257 chars, 57 paras, micro F1 0.68424
+  u0=0.3: F1 0.77332 esc_paras 21/57 esc 74.1% teacher 20.7s
+  u0=0.2: F1 0.77728 esc_paras 26/57 esc 78.6% teacher 21.1s
+  u0=0.1: F1 0.78574 esc_paras 35/57 esc 83.4% teacher 21.9s
+  u0=0.05: F1 0.78663 esc_paras 38/57 esc 91.7% teacher 25.4s
+  u0=0.02: F1 0.78679 esc_paras 41/57 esc 97.3% teacher 25.1s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Russian-Taiga/test: 82,790 chars, 461 paras, micro F1 0.95623
+  u0=0.3: F1 0.96365 esc_paras 33/461 esc 60.5% teacher 17.3s
+  u0=0.2: F1 0.96171 esc_paras 56/461 esc 64.0% teacher 19.6s
+  u0=0.1: F1 0.95795 esc_paras 90/461 esc 67.5% teacher 23.1s
+  u0=0.05: F1 0.95840 esc_paras 120/461 esc 70.4% teacher 26.5s
+  u0=0.02: F1 0.95197 esc_paras 166/461 esc 78.9% teacher 30.4s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Spanish-GSD/dev: 192,575 chars, 1 paras, micro F1 0.99138
+  u0=0.3: F1 0.99571 esc_paras 1/1 esc 100.0% teacher 69.8s
+  u0=0.2: F1 0.99571 esc_paras 1/1 esc 100.0% teacher 70.1s
+  u0=0.1: F1 0.99571 esc_paras 1/1 esc 100.0% teacher 69.2s
+  u0=0.05: F1 0.99571 esc_paras 1/1 esc 100.0% teacher 69.4s
+  u0=0.02: F1 0.99571 esc_paras 1/1 esc 100.0% teacher 70.3s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+=== Spanish-GSD/test: 62,068 chars, 1 paras, micro F1 0.97375
+  u0=0.3: F1 0.99294 esc_paras 1/1 esc 100.0% teacher 21.2s
+  u0=0.2: F1 0.99294 esc_paras 1/1 esc 100.0% teacher 20.6s
+  u0=0.1: F1 0.99294 esc_paras 1/1 esc 100.0% teacher 21.3s
+  u0=0.05: F1 0.99294 esc_paras 1/1 esc 100.0% teacher 21.7s
+  u0=0.02: F1 0.99294 esc_paras 1/1 esc 100.0% teacher 20.6s
+saved -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/cascade_paras.json
+done

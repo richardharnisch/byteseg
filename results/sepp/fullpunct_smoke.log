@@ -1,0 +1,6 @@
+Device set to use cpu
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/envs/fullpunct/lib/python3.11/site-packages/transformers/pipelines/token_classification.py:170: UserWarning: `grouped_entities` is deprecated and will be removed in version v5.0.0, defaulted to `aggregation_strategy="AggregationStrategy.NONE"` instead.
+  warnings.warn(
+n_out 20 n_in 20
+[['this', '0', np.float32(0.99997425)], ['is', '0', np.float32(0.9999902)], ['a', '0', np.float32(0.99999213)], ['small', '0', np.float32(0.99999094)], ['test', '0', np.float32(0.9999808)], ['of', '0', np.float32(0.9999914)], ['the', '0', np.float32(0.9999914)], ['punctuation', '0', np.float32(0.9999908)], ['model', '.', np.float32(0.9578561)], ['it', '0', np.float32(0.9999912)], ['can', '0', np.float32(0.9999906)], ['also', '0', np.float32(0.9999912)]]
+{'this': '0', 'is': '0', 'a': '0', 'small': '0', 'test': '0', 'of': '0', 'the': '0', 'punctuation': '0', 'model': '.', 'it': '0', 'can': '0', 'also': '0', 'handle': '0', 'german': '0', 'texts': '.', 'today': '0', 'we': '0', 'try': '0', 'out': '.'}

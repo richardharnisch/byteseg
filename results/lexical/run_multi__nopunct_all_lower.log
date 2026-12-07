@@ -1,0 +1,25 @@
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/sklearn/linear_model/_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+  multi nopunct_all_lower param=1e-06: macro dev F1 0.4854 (fit 98s)
+  multi nopunct_all_lower param=1e-05: macro dev F1 0.4124 (fit 89s)
+  multi nopunct_all_lower param=0.0001: macro dev F1 0.3233 (fit 73s)
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/sklearn/linear_model/_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+English-EWT nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.16 test F1 0.3962 AP 0.3321
+English-GUM nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.15 test F1 0.3402 AP 0.2586
+English-PUD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.16 test F1 0.3172 AP 0.2415
+French-GSD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.2 test F1 0.3510 AP 0.3143
+German-GSD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.17 test F1 0.3429 AP 0.2989
+Hindi-HDTB nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.32 test F1 0.8788 AP 0.9235
+Italian-ISDT nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.13 test F1 0.3830 AP 0.3936
+Korean-Kaist nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.83 test F1 0.9734 AP 0.9926
+Polish-PDB nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.13 test F1 0.2769 AP 0.2476
+Russian-PUD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.17 test F1 0.3109 AP 0.2398
+Russian-SynTagRus nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.17 test F1 0.4037 AP 0.3660
+Russian-Taiga nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.17 test F1 0.3431 AP 0.3000
+Spanish-AnCora nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.2 test F1 0.3667 AP 0.2885
+Spanish-GSD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.2 test F1 0.3682 AP 0.3080
+Spanish-PUD nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.2 test F1 0.3448 AP 0.2584
+Turkish-BOUN nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.16 test F1 0.5799 AP 0.5629
+Turkish-IMST nopunct_all_lower lex_lr_multi: param 1e-06 thr 0.15 test F1 0.5755 AP 0.4994
+records: 17 -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/lexical/results__multi_nopunct_all_lower.json

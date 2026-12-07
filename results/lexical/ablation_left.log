@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/scripts/lexical/ablation.py", line 143, in <module>
+    main()
+  File "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/scripts/lexical/ablation.py", line 131, in main
+    "dev_f1_at_thr": dev_f1, "fit_s": fit_s,
+                                      ^^^^^
+UnboundLocalError: cannot access local variable 'fit_s' where it is not associated with a value

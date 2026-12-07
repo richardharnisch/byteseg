@@ -1,0 +1,38 @@
+{
+  "official_scoring": {
+    "en/surprise_test": {
+      "official_report": {
+        "precision": 0.83,
+        "recall": 0.74,
+        "f1": 0.78
+      },
+      "exact": {
+        "tp": 50048,
+        "fp": 10277,
+        "fn": 17398,
+        "precision": 0.8296394529631165,
+        "recall": 0.7420454882424458,
+        "f1": 0.7834015543433174
+      },
+      "official_stdout_tail": "495 sepp_nlg_2021_data/en/surprise_test/94.tsv\n496 sepp_nlg_2021_data/en/surprise_test/95.tsv\n497 sepp_nlg_2021_data/en/surprise_test/96.tsv\n498 sepp_nlg_2021_data/en/surprise_test/97.tsv\n499 sepp_nlg_2021_data/en/surprise_test/98.tsv\n500 sepp_nlg_2021_data/en/surprise_test/99.tsv\n              precision    recall  f1-score   support\n\n           0       0.98      0.99      0.99   1014464\n           1       0.83      0.74      0.78     67446\n\n    accuracy                           0.97   1081910\n   macro avg       0.91      0.87      0.88   1081910\nweighted avg       0.97      0.97      0.97   1081910\n"
+    }
+  },
+  "package": "deepmultilingualpunctuation 1.0.1 (own venv envs/fullpunct)",
+  "model": "oliverguhr/fullstop-punctuation-multilang-large (package default; MIT license; XLM-R large)",
+  "model_named_in_task": "oliverguhr/fullpunctuation -> does not exist on the HF hub (NOT FOUND); used package default instead",
+  "env": {
+    "venv": "envs/fullpunct",
+    "python": "3.11.13",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "threads": 2
+  },
+  "derivation": "token label in {'.','?','!'} -> sentence end -> token-end char offset -> sepp_io.offsets_to_tsv -> official scorer",
+  "tokens_predicted_ends": 60325,
+  "timing": {
+    "start_log_birth": "2026-11-25 01:40:59",
+    "inference_end_pred_offsets": "2026-11-25 17:44:00",
+    "wall_load_plus_inference_s": 57781,
+    "caveat": "wall time on a machine with load average 11-13 (12 cores) shared with other heavy jobs; the process received only a small CPU share during the day. NOT a benchmark-grade timing (PLAN.md: speed only on an idle machine)."
+  }
+}

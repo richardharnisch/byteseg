@@ -1,0 +1,22 @@
+tsv diag: {"n_docs": 500, "n_tokens": 1081910, "n_matched_offsets": 94819, "n_unmatched_offsets": 3}
+{
+  "model": "sat-3l-sm",
+  "wtpsplit": "2.2.2",
+  "torch_threads": 2,
+  "docs": 500,
+  "segments": 94822,
+  "gold_offsets": 67446,
+  "pred_offsets": 94822,
+  "t_model_load_s": 3.33,
+  "t_inference_s": 7803.65,
+  "t_official_scorer_s": 12.2,
+  "official_f1(printed)": "sepp_nlg_2021_data/en/surprise_test/0.tsv",
+  "exact": {
+    "tp": 51819,
+    "fp": 43000,
+    "fn": 15627,
+    "precision": 0.546504,
+    "recall": 0.768304,
+    "f1": 0.638696
+  }
+}

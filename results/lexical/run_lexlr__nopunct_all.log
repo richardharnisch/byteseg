@@ -1,0 +1,67 @@
+  English-EWT nopunct_all C=0.1: fit 13s dev F1 0.6535 thr 0.35
+  English-EWT nopunct_all C=1.0: fit 26s dev F1 0.7167 thr 0.37
+  English-EWT nopunct_all C=10.0: fit 59s dev F1 0.7476 thr 0.43
+English-EWT nopunct_all lex_lr: C 10.0 thr 0.43 test F1 0.7159 AP 0.7845 [0.6850, 0.7438]
+  English-GUM nopunct_all C=0.1: fit 9s dev F1 0.7692 thr 0.3
+  English-GUM nopunct_all C=1.0: fit 22s dev F1 0.8205 thr 0.37
+  English-GUM nopunct_all C=10.0: fit 27s dev F1 0.8513 thr 0.32
+English-GUM nopunct_all lex_lr: C 10.0 thr 0.32 test F1 0.8333 AP 0.9098 [0.8058, 0.8585]
+  English-PUD nopunct_all C=0.1: fit 17s dev F1 0.7181 thr 0.36
+  English-PUD nopunct_all C=1.0: fit 34s dev F1 0.7774 thr 0.35
+  English-PUD nopunct_all C=10.0: fit 69s dev F1 0.8025 thr 0.34
+English-PUD nopunct_all lex_lr: C 10.0 thr 0.34 test F1 0.7997 AP 0.9008 [0.7732, 0.8261]
+  French-GSD nopunct_all C=0.1: fit 17s dev F1 0.8298 thr 0.38
+  French-GSD nopunct_all C=1.0: fit 22s dev F1 0.8660 thr 0.4
+  French-GSD nopunct_all C=10.0: fit 38s dev F1 0.8843 thr 0.58
+French-GSD nopunct_all lex_lr: C 10.0 thr 0.58 test F1 0.8449 AP 0.9271 [0.8169, 0.8711]
+  German-GSD nopunct_all C=0.1: fit 20s dev F1 0.7830 thr 0.25
+  German-GSD nopunct_all C=1.0: fit 27s dev F1 0.8709 thr 0.31
+  German-GSD nopunct_all C=10.0: fit 42s dev F1 0.9071 thr 0.29
+German-GSD nopunct_all lex_lr: C 10.0 thr 0.29 test F1 0.8157 AP 0.8936 [0.7964, 0.8342]
+  Hindi-HDTB nopunct_all C=0.1: fit 19s dev F1 0.8578 thr 0.25
+  Hindi-HDTB nopunct_all C=1.0: fit 26s dev F1 0.9037 thr 0.38
+  Hindi-HDTB nopunct_all C=10.0: fit 52s dev F1 0.9256 thr 0.44
+Hindi-HDTB nopunct_all lex_lr: C 10.0 thr 0.44 test F1 0.9240 AP 0.9704 [0.9145, 0.9333]
+  Italian-ISDT nopunct_all C=0.1: fit 11s dev F1 0.8007 thr 0.42
+  Italian-ISDT nopunct_all C=1.0: fit 19s dev F1 0.8485 thr 0.42
+  Italian-ISDT nopunct_all C=10.0: fit 51s dev F1 0.8734 thr 0.38
+Italian-ISDT nopunct_all lex_lr: C 10.0 thr 0.38 test F1 0.8875 AP 0.9388 [0.8637, 0.9102]
+  Korean-Kaist nopunct_all C=0.1: fit 11s dev F1 0.9653 thr 0.79
+  Korean-Kaist nopunct_all C=1.0: fit 18s dev F1 0.9715 thr 0.37
+  Korean-Kaist nopunct_all C=10.0: fit 30s dev F1 0.9802 thr 0.48
+Korean-Kaist nopunct_all lex_lr: C 10.0 thr 0.48 test F1 0.9897 AP 0.9981 [0.9864, 0.9927]
+  Polish-PDB nopunct_all C=0.1: fit 16s dev F1 0.8095 thr 0.5
+  Polish-PDB nopunct_all C=1.0: fit 24s dev F1 0.8464 thr 0.47
+  Polish-PDB nopunct_all C=10.0: fit 52s dev F1 0.8669 thr 0.47
+Polish-PDB nopunct_all lex_lr: C 10.0 thr 0.47 test F1 0.8738 AP 0.9406 [0.8627, 0.8849]
+  Russian-PUD nopunct_all C=0.1: fit 55s dev F1 0.8699 thr 0.5
+  Russian-PUD nopunct_all C=1.0: fit 68s dev F1 0.8987 thr 0.53
+  Russian-PUD nopunct_all C=10.0: fit 139s dev F1 0.9129 thr 0.56
+Russian-PUD nopunct_all lex_lr: C 10.0 thr 0.56 test F1 0.8111 AP 0.9135 [0.7869, 0.8343]
+  Russian-SynTagRus nopunct_all: reusing fitted model (Russian-SynTagRus, C 10.0)
+Russian-SynTagRus nopunct_all lex_lr: C 10.0 thr 0.56 test F1 0.9126 AP 0.9735 [0.9078, 0.9172]
+  Russian-Taiga nopunct_all C=0.1: fit 72s dev F1 0.6641 thr 0.36
+  Russian-Taiga nopunct_all C=1.0: fit 141s dev F1 0.6845 thr 0.31
+  Russian-Taiga nopunct_all C=10.0: fit 407s dev F1 0.6912 thr 0.28
+Russian-Taiga nopunct_all lex_lr: C 10.0 thr 0.28 test F1 0.7681 AP 0.8491 [0.6975, 0.8088]
+  Spanish-AnCora nopunct_all C=0.1: fit 21s dev F1 0.8079 thr 0.38
+  Spanish-AnCora nopunct_all C=1.0: fit 28s dev F1 0.8535 thr 0.45
+  Spanish-AnCora nopunct_all C=10.0: fit 40s dev F1 0.8798 thr 0.52
+Spanish-AnCora nopunct_all lex_lr: C 10.0 thr 0.52 test F1 0.8723 AP 0.9396 [0.8537, 0.8899]
+  Spanish-GSD nopunct_all C=0.1: fit 19s dev F1 0.7999 thr 0.37
+  Spanish-GSD nopunct_all C=1.0: fit 36s dev F1 0.8560 thr 0.42
+  Spanish-GSD nopunct_all C=10.0: fit 57s dev F1 0.8767 thr 0.48
+Spanish-GSD nopunct_all lex_lr: C 10.0 thr 0.48 test F1 0.8730 AP 0.9268 [0.8462, 0.8978]
+  Spanish-PUD nopunct_all C=0.1: fit 47s dev F1 0.8176 thr 0.42
+  Spanish-PUD nopunct_all C=1.0: fit 54s dev F1 0.8635 thr 0.41
+  Spanish-PUD nopunct_all C=10.0: fit 113s dev F1 0.8832 thr 0.4
+Spanish-PUD nopunct_all lex_lr: C 10.0 thr 0.4 test F1 0.8990 AP 0.9596 [0.8796, 0.9176]
+  Turkish-BOUN nopunct_all C=0.1: fit 11s dev F1 0.7882 thr 0.44
+  Turkish-BOUN nopunct_all C=1.0: fit 18s dev F1 0.8378 thr 0.38
+  Turkish-BOUN nopunct_all C=10.0: fit 26s dev F1 0.8603 thr 0.34
+Turkish-BOUN nopunct_all lex_lr: C 10.0 thr 0.34 test F1 0.8520 AP 0.9124 [0.8344, 0.8692]
+  Turkish-IMST nopunct_all C=0.1: fit 6s dev F1 0.7856 thr 0.39
+  Turkish-IMST nopunct_all C=1.0: fit 5s dev F1 0.8190 thr 0.31
+  Turkish-IMST nopunct_all C=10.0: fit 11s dev F1 0.8428 thr 0.23
+Turkish-IMST nopunct_all lex_lr: C 10.0 thr 0.23 test F1 0.8816 AP 0.9253 [0.7663, 0.9211]
+records: 17 -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/lexical/results__lexlr_nopunct_all.json

@@ -1,0 +1,37 @@
+resuming: 2 set records already present
+loaded SaT sat-3l-sm (threads 4, default threshold 0.25)
+English-EWT__clean: chars 126391 pred 2046 nonpara F1 0.8945 std F1 0.9382 wall 218.9s
+English-EWT__nopunct_all_lower: chars 121118 pred 2661 nonpara F1 0.5844 std F1 0.7323 wall 211.1s
+English-GUM__clean: chars 144371 pred 1489 nonpara F1 0.9688 std F1 0.9807 wall 221.8s
+English-GUM__nopunct_all_lower: chars 140047 pred 2124 nonpara F1 0.5633 std F1 0.7001 wall 177.2s
+English-PUD__clean: chars 111929 pred 1006 nonpara F1 0.9951 std F1 0.9970 wall 153.8s
+English-PUD__nopunct_all_lower: chars 109149 pred 1362 nonpara F1 0.5732 std F1 0.7163 wall 126.2s
+French-GSD__clean: chars 49638 pred 420 nonpara F1 0.9833 std F1 0.9833 wall 73.8s
+French-GSD__nopunct_all_lower: chars 47664 pred 480 nonpara F1 0.6339 std F1 0.6339 wall 62.1s
+German-GSD__clean: chars 98021 pred 943 nonpara F1 0.9750 std F1 0.9750 wall 130.7s
+German-GSD__nopunct_all_lower: chars 95443 pred 951 nonpara F1 0.6898 std F1 0.6898 wall 126.1s
+Hindi-HDTB__clean: chars 149941 pred 1457 nonpara F1 0.9979 std F1 0.9979 wall 233.3s
+Hindi-HDTB__nopunct_all_lower: chars 149966 pred 1500 nonpara F1 0.9620 std F1 0.9620 wall 226.9s
+Italian-ISDT__clean: chars 53367 pred 493 nonpara F1 0.9887 std F1 0.9887 wall 75.4s
+Italian-ISDT__nopunct_all_lower: chars 51890 pred 593 nonpara F1 0.6685 std F1 0.6698 wall 67.3s
+Korean-Kaist__clean: chars 108100 pred 2287 nonpara F1 1.0000 std F1 1.0000 wall 347.3s
+Korean-Kaist__nopunct_all_lower: chars 104669 pred 2276 nonpara F1 0.9932 std F1 0.9932 wall 305.6s
+Polish-PDB__clean: chars 149988 pred 1756 nonpara F1 0.9943 std F1 0.9943 wall 374.4s
+Polish-PDB__nopunct_all_lower: chars 149852 pred 2443 nonpara F1 0.6356 std F1 0.6356 wall 229.7s
+Russian-PUD__clean: chars 118312 pred 1004 nonpara F1 0.9967 std F1 0.9980 wall 175.3s
+Russian-PUD__nopunct_all_lower: chars 115023 pred 1467 nonpara F1 0.5576 std F1 0.6996 wall 141.4s
+Russian-SynTagRus__clean: chars 150000 pred 1623 nonpara F1 0.9951 std F1 0.9951 wall 209.2s
+Russian-SynTagRus__nopunct_all_lower: chars 149903 pred 2436 nonpara F1 0.5921 std F1 0.5921 wall 184.2s
+Russian-Taiga__clean: chars 82790 pred 1309 nonpara F1 0.9203 std F1 0.9493 wall 124.9s
+Russian-Taiga__nopunct_all_lower: chars 78319 pred 1694 nonpara F1 0.4731 std F1 0.6396 wall 103.9s
+Spanish-AnCora__clean: chars 146568 pred 796 nonpara F1 0.9959 std F1 0.9962 wall 179.2s
+Spanish-AnCora__nopunct_all_lower: chars 149467 pred 961 nonpara F1 0.6056 std F1 0.6340 wall 178.0s
+Spanish-GSD__clean: chars 62068 pred 423 nonpara F1 0.9929 std F1 0.9929 wall 75.5s
+Spanish-GSD__nopunct_all_lower: chars 60662 pred 520 nonpara F1 0.6505 std F1 0.6505 wall 67.8s
+Spanish-PUD__clean: chars 124449 pred 1000 nonpara F1 0.9967 std F1 0.9980 wall 148.2s
+Spanish-PUD__nopunct_all_lower: chars 122063 pred 1203 nonpara F1 0.5953 std F1 0.7408 wall 140.6s
+Turkish-BOUN__clean: chars 75990 pred 925 nonpara F1 0.9391 std F1 0.9391 wall 98.4s
+Turkish-BOUN__nopunct_all_lower: chars 73510 pred 1044 nonpara F1 0.7286 std F1 0.7286 wall 86.7s
+skip Turkish-IMST__clean (done)
+skip Turkish-IMST__nopunct_all_lower (done)
+done: 34 set records -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/pilot/eval/sat-3l-sm.json

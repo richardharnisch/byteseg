@@ -1,0 +1,355 @@
+{
+ "model": "sat-1l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 64,
+  "block_size": 512,
+  "batch_size": 32
+ },
+ "threshold": 0.25,
+ "threads": 4,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 4,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 4.642948444001377,
+ "warmup_perf_s": 8.783407064998755,
+ "reps_perf_s": [
+  8.340221646998543,
+  8.491236621979624,
+  8.207786632003263
+ ],
+ "reps_wall_s": [
+  8.340226650238037,
+  8.4912428855896,
+  8.207791328430176
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  5.003239493817091e-06,
+  6.263609975576401e-06,
+  4.696426913142204e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-1l-sm onnx s64b32 t4 time2 rep1",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795706441.3152478,
+     "load1": 2.88,
+     "own_estimate": 1.0352162591087533,
+     "external": 1.8447837408912466,
+     "ok": false
+    },
+    {
+     "t": 1795706456.3160481,
+     "load1": 2.76,
+     "own_estimate": 0.8062191920976818,
+     "external": 1.953780807902318,
+     "ok": false
+    },
+    {
+     "t": 1795706471.3166163,
+     "load1": 2.23,
+     "own_estimate": 0.6278758947486109,
+     "external": 1.602124105251389,
+     "ok": false
+    },
+    {
+     "t": 1795706486.3174784,
+     "load1": 2.38,
+     "own_estimate": 0.4889855324026111,
+     "external": 1.8910144675973888,
+     "ok": false
+    },
+    {
+     "t": 1795706501.318259,
+     "load1": 2.17,
+     "own_estimate": 0.3808164290412574,
+     "external": 1.7891835709587425,
+     "ok": false
+    },
+    {
+     "t": 1795706516.31884,
+     "load1": 1.98,
+     "own_estimate": 0.23791179548342167,
+     "external": 1.7420882045165782,
+     "ok": false
+    },
+    {
+     "t": 1795706531.3199956,
+     "load1": 2.09,
+     "own_estimate": 0.18528362127627332,
+     "external": 1.9047163787237265,
+     "ok": false
+    },
+    {
+     "t": 1795706546.3211708,
+     "load1": 2.08,
+     "own_estimate": 0.13927462550177144,
+     "external": 1.9407253744982287,
+     "ok": false
+    },
+    {
+     "t": 1795706561.3217874,
+     "load1": 2.01,
+     "own_estimate": 0.10291769847143079,
+     "external": 1.907082301528569,
+     "ok": false
+    },
+    {
+     "t": 1795706576.3224993,
+     "load1": 1.78,
+     "own_estimate": 0.08015155830309686,
+     "external": 1.699848441696903,
+     "ok": false
+    },
+    {
+     "t": 1795706591.3231735,
+     "load1": 1.67,
+     "own_estimate": 0.05724037477697608,
+     "external": 1.6127596252230239,
+     "ok": false
+    },
+    {
+     "t": 1795706606.3240309,
+     "load1": 1.53,
+     "own_estimate": 0.044578337120984926,
+     "external": 1.4854216628790151,
+     "ok": true
+    }
+   ],
+   "waited_s": 165.0
+  },
+  {
+   "label": "sat-1l-sm onnx s64b32 t4 time2 rep2",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795706614.6649172,
+     "load1": 2.37,
+     "own_estimate": 0.5578906722851543,
+     "external": 1.812109327714846,
+     "ok": false
+    },
+    {
+     "t": 1795706629.6655905,
+     "load1": 2.43,
+     "own_estimate": 0.4344813227171032,
+     "external": 1.995518677282897,
+     "ok": false
+    },
+    {
+     "t": 1795706644.6662226,
+     "load1": 2.22,
+     "own_estimate": 0.33321868570642665,
+     "external": 1.8867813142935734,
+     "ok": false
+    },
+    {
+     "t": 1795706659.6668096,
+     "load1": 1.95,
+     "own_estimate": 0.2595082344989278,
+     "external": 1.690491765501072,
+     "ok": false
+    },
+    {
+     "t": 1795706674.66748,
+     "load1": 1.59,
+     "own_estimate": 0.20210326232304726,
+     "external": 1.3878967376769529,
+     "ok": true
+    }
+   ],
+   "waited_s": 60.0
+  },
+  {
+   "label": "sat-1l-sm onnx s64b32 t4 time2 rep3",
+   "threads_of_job": 4,
+   "polls": [
+    {
+     "t": 1795706683.1594634,
+     "load1": 2.57,
+     "own_estimate": 0.6936050646402878,
+     "external": 1.876394935359712,
+     "ok": false
+    },
+    {
+     "t": 1795706698.1601136,
+     "load1": 2.41,
+     "own_estimate": 0.5401737173408434,
+     "external": 1.8698262826591567,
+     "ok": false
+    },
+    {
+     "t": 1795706713.1609128,
+     "load1": 2.02,
+     "own_estimate": 0.42068319390775694,
+     "external": 1.5993168060922431,
+     "ok": false
+    },
+    {
+     "t": 1795706728.1620564,
+     "load1": 2.17,
+     "own_estimate": 0.327623406873256,
+     "external": 1.842376593126744,
+     "ok": false
+    },
+    {
+     "t": 1795706743.163141,
+     "load1": 3.16,
+     "own_estimate": 0.2551487476056271,
+     "external": 2.904851252394373,
+     "ok": false
+    },
+    {
+     "t": 1795706758.1637838,
+     "load1": 2.86,
+     "own_estimate": 0.19870659469037583,
+     "external": 2.661293405309624,
+     "ok": false
+    },
+    {
+     "t": 1795706773.1646998,
+     "load1": 3.85,
+     "own_estimate": 0.15475095080137605,
+     "external": 3.695249049198624,
+     "ok": false
+    },
+    {
+     "t": 1795706788.165378,
+     "load1": 4.25,
+     "own_estimate": 0.12051844001723186,
+     "external": 4.129481559982768,
+     "ok": false
+    },
+    {
+     "t": 1795706803.1659071,
+     "load1": 4.74,
+     "own_estimate": 0.09385889582449389,
+     "external": 4.6461411041755065,
+     "ok": false
+    },
+    {
+     "t": 1795706818.1665363,
+     "load1": 3.85,
+     "own_estimate": 0.07309672773727519,
+     "external": 3.7769032722627247,
+     "ok": false
+    },
+    {
+     "t": 1795706833.1674085,
+     "load1": 3.29,
+     "own_estimate": 0.05692709320806789,
+     "external": 3.233072906791932,
+     "ok": false
+    },
+    {
+     "t": 1795706848.1680894,
+     "load1": 3.03,
+     "own_estimate": 0.04433431406153285,
+     "external": 2.985665685938467,
+     "ok": false
+    },
+    {
+     "t": 1795706863.1687412,
+     "load1": 2.42,
+     "own_estimate": 0.02627595181129039,
+     "external": 2.3937240481887097,
+     "ok": false
+    },
+    {
+     "t": 1795706878.1696308,
+     "load1": 2.19,
+     "own_estimate": 0.02046349521965486,
+     "external": 2.169536504780345,
+     "ok": false
+    },
+    {
+     "t": 1795706893.170315,
+     "load1": 2.77,
+     "own_estimate": 0.015936751726636486,
+     "external": 2.7540632482733636,
+     "ok": false
+    },
+    {
+     "t": 1795706908.171479,
+     "load1": 2.72,
+     "own_estimate": 0.01241140800090141,
+     "external": 2.707588591999099,
+     "ok": false
+    },
+    {
+     "t": 1795706923.1726537,
+     "load1": 2.2,
+     "own_estimate": 0.0,
+     "external": 2.2,
+     "ok": false
+    },
+    {
+     "t": 1795706938.1736434,
+     "load1": 1.92,
+     "own_estimate": 0.0,
+     "external": 1.92,
+     "ok": false
+    },
+    {
+     "t": 1795706953.1744046,
+     "load1": 1.72,
+     "own_estimate": 0.0,
+     "external": 1.72,
+     "ok": false
+    },
+    {
+     "t": 1795706968.1750515,
+     "load1": 1.48,
+     "own_estimate": 0.0,
+     "external": 1.48,
+     "ok": true
+    }
+   ],
+   "waited_s": 285.0
+  }
+ ],
+ "median_perf_s": 8.340221646998543,
+ "min_perf_s": 8.207786632003263,
+ "max_perf_s": 8.491236621979624,
+ "chars_per_s_median": 4731.528929354231,
+ "chars_per_s_min": 4647.379616986806,
+ "chars_per_s_max": 4807.873519291104,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 2.3025719390134327,
+   "n_sentences": 244,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 5.905182640010025,
+   "n_sentences": 424,
+   "chars": 19998
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "data/corpus/samples/smoke1": {
+  "dir": "data/corpus/samples/smoke1",
+  "per_lang": {
+   "ru": {
+    "docs": 437,
+    "chars": 2005067,
+    "contaminated": 0,
+    "by_reason": {},
+    "ngram_hits_total": 0,
+    "ngram_total": 276836
+   },
+   "tr": {
+    "docs": 441,
+    "chars": 2000417,
+    "contaminated": 1,
+    "by_reason": {
+     "ngram13": 1
+    },
+    "ngram_hits_total": 1,
+    "ngram_total": 267648
+   },
+   "xh": {
+    "docs": 731,
+    "chars": 2001060,
+    "contaminated": 0,
+    "by_reason": {},
+    "ngram_hits_total": 0,
+    "ngram_total": 240824
+   }
+  },
+  "examples": [],
+  "elapsed_s": 2.03
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "sat-1l-sm",
+  "lang": "en",
+  "dataset": "ersatz",
+  "threshold": 0.25,
+  "n_sentences": 7705,
+  "n_chars": 995998,
+  "n_predicted": 10308,
+  "seconds": 252.74116804701043,
+  "exact_join": true,
+  "ours": {
+    "ours_k0": {
+      "f1": 0.840837173152723,
+      "recall": 0.9828682673588579,
+      "precision": 0.7346720993403182
+    },
+    "ours_k10": {
+      "f1": 0.8265064627707992,
+      "recall": 0.9821171041246034,
+      "precision": 0.7134625458355159
+    }
+  },
+  "wtpsplit_f1_k-1": 0.840837173152723,
+  "released": {
+    "model": "sat-1l-sm",
+    "lang": "en",
+    "dataset": "ersatz",
+    "u": 0.8268693009118541
+  }
+}

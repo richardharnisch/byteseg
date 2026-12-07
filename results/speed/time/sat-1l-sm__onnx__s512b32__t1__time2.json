@@ -1,0 +1,117 @@
+{
+ "model": "sat-1l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 512,
+  "block_size": 512,
+  "batch_size": 32
+ },
+ "threshold": 0.25,
+ "threads": 1,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 1,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 4.8978758880111855,
+ "warmup_perf_s": 3.8057568020012695,
+ "reps_perf_s": [
+  3.4383403490064666,
+  3.2622328999859747,
+  3.2524526409979444
+ ],
+ "reps_wall_s": [
+  3.4383440017700195,
+  3.262237548828125,
+  3.2524573802948
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  3.6527635529637337e-06,
+  4.648842150345445e-06,
+  4.739296855404973e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-1l-sm onnx s512b32 t1 time2 rep1",
+   "threads_of_job": 1,
+   "polls": [
+    {
+     "t": 1795707505.4027042,
+     "load1": 2.39,
+     "own_estimate": 1.4371692400723104,
+     "external": 0.9528307599276897,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-1l-sm onnx s512b32 t1 time2 rep2",
+   "threads_of_job": 1,
+   "polls": [
+    {
+     "t": 1795707508.8416038,
+     "load1": 2.27,
+     "own_estimate": 1.407786769804979,
+     "external": 0.8622132301950209,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-1l-sm onnx s512b32 t1 time2 rep3",
+   "threads_of_job": 1,
+   "polls": [
+    {
+     "t": 1795707512.104447,
+     "load1": 2.27,
+     "own_estimate": 1.3811300685522399,
+     "external": 0.8888699314477602,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  }
+ ],
+ "median_perf_s": 3.2622328999859747,
+ "min_perf_s": 3.2524526409979444,
+ "max_perf_s": 3.4383403490064666,
+ "chars_per_s_median": 12096.622531202374,
+ "chars_per_s_min": 11477.048806818333,
+ "chars_per_s_max": 12132.99757314589,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 0.9775643890025094,
+   "n_sentences": 243,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 2.2748597570171114,
+   "n_sentences": 444,
+   "chars": 19998
+  }
+ ]
+}

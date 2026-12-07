@@ -1,0 +1,131 @@
+{
+ "model": "sat-3l-sm",
+ "backend": "onnx",
+ "sat_split_kwargs": {
+  "stride": 256,
+  "block_size": 512,
+  "batch_size": 32
+ },
+ "threshold": 0.25,
+ "threads": 12,
+ "text_set": "time2",
+ "slices": [
+  "English-EWT__clean",
+  "Korean-Kaist__clean"
+ ],
+ "chars": 39462,
+ "backend_info": {
+  "onnx": {
+   "intra_op_num_threads_effective": 12,
+   "inter_op_num_threads": 1,
+   "providers": [
+    "CPUExecutionProvider"
+   ]
+  }
+ },
+ "machine": {
+  "nproc": 12,
+  "model_name": "AMD Ryzen 5 PRO 7540U w/ Radeon 740M Graphics",
+  "threads_per_core": "2",
+  "cores_per_socket": "6",
+  "cpu_max_mhz": "4979.3340",
+  "scaling_governor": "powersave",
+  "amd_pstate": "active"
+ },
+ "model_load_s": 4.693452406005235,
+ "warmup_perf_s": 5.489981083985185,
+ "reps_perf_s": [
+  5.7747622710012365,
+  6.036405630991794,
+  5.631577975989785
+ ],
+ "reps_wall_s": [
+  5.774765968322754,
+  6.0364089012146,
+  5.6315836906433105
+ ],
+ "rep_gaps_wall_minus_perf_s": [
+  3.697321517392993e-06,
+  3.270222805440426e-06,
+  5.71465352550149e-06
+ ],
+ "suspends": [],
+ "gates": [
+  {
+   "label": "sat-3l-sm onnx s256b32 t12 time2 rep1",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795703370.662105,
+     "load1": 3.17,
+     "own_estimate": 1.7576953981875398,
+     "external": 1.41230460181246,
+     "ok": true
+    }
+   ],
+   "waited_s": 0.0
+  },
+  {
+   "label": "sat-3l-sm onnx s256b32 t12 time2 rep2",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795703376.4375432,
+     "load1": 4.61,
+     "own_estimate": 2.6975030935383355,
+     "external": 1.9124969064616648,
+     "ok": false
+    },
+    {
+     "t": 1795703391.438149,
+     "load1": 3.59,
+     "own_estimate": 2.1007935215132125,
+     "external": 1.4892064784867873,
+     "ok": true
+    }
+   ],
+   "waited_s": 15.0
+  },
+  {
+   "label": "sat-3l-sm onnx s256b32 t12 time2 rep3",
+   "threads_of_job": 12,
+   "polls": [
+    {
+     "t": 1795703397.4751694,
+     "load1": 4.58,
+     "own_estimate": 3.048237682733691,
+     "external": 1.5317623172663093,
+     "ok": false
+    },
+    {
+     "t": 1795703412.4763036,
+     "load1": 3.57,
+     "own_estimate": 2.3739396418721475,
+     "external": 1.1960603581278524,
+     "ok": true
+    }
+   ],
+   "waited_s": 15.0
+  }
+ ],
+ "median_perf_s": 5.7747622710012365,
+ "min_perf_s": 5.631577975989785,
+ "max_perf_s": 6.036405630991794,
+ "chars_per_s_median": 6833.528056758953,
+ "chars_per_s_min": 6537.334038222397,
+ "chars_per_s_max": 7007.272236706322,
+ "per_slice_info_pass": [
+  {
+   "key": "English-EWT__clean",
+   "perf_s": 1.6884712050086819,
+   "n_sentences": 239,
+   "chars": 19464
+  },
+  {
+   "key": "Korean-Kaist__clean",
+   "perf_s": 3.9429286789963953,
+   "n_sentences": 420,
+   "chars": 19998
+  }
+ ]
+}

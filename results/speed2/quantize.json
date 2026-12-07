@@ -1,0 +1,407 @@
+{
+ "models": {
+  "sat-1l-sm": {
+   "fp32_raw": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-1l-sm.fp32raw.onnx",
+    "size_mb": 798.384536,
+    "n_initializers_converted": 30,
+    "convert_wall_s": 12.403447755998059,
+    "n_nodes": 143,
+    "op_types": {
+     "Shape": 11,
+     "Constant": 45,
+     "Gather": 13,
+     "Unsqueeze": 13,
+     "Slice": 1,
+     "Concat": 5,
+     "Reshape": 5,
+     "ConstantOfShape": 1,
+     "Mul": 5,
+     "Equal": 2,
+     "Where": 1,
+     "Expand": 1,
+     "Cast": 3,
+     "Sub": 1,
+     "Not": 1,
+     "CumSum": 1,
+     "Add": 14,
+     "LayerNormalization": 3,
+     "MatMul": 9,
+     "Transpose": 4,
+     "Div": 2,
+     "Softmax": 1,
+     "Erf": 1
+    },
+    "quantized_op_nodes": {},
+    "initializer_param_dtypes": {
+     "FLOAT": 199487233
+    }
+   },
+   "fp32_optimized": {
+    "path": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-1l-sm/snapshots/00a783439c201b20ee91ee1624dc817f1bf0e578/model_optimized.onnx",
+    "size_mb": 399.193714,
+    "n_nodes": 74,
+    "op_types": {
+     "Shape": 3,
+     "Constant": 19,
+     "Gather": 4,
+     "Unsqueeze": 3,
+     "Slice": 1,
+     "ConstantOfShape": 1,
+     "Mul": 3,
+     "Equal": 2,
+     "Where": 1,
+     "Expand": 1,
+     "Sub": 1,
+     "Not": 1,
+     "Cast": 2,
+     "CumSum": 1,
+     "Add": 8,
+     "LayerNormalization": 1,
+     "MatMul": 9,
+     "Reshape": 4,
+     "Transpose": 4,
+     "Div": 1,
+     "Softmax": 1,
+     "SkipLayerNormalization": 2,
+     "BiasGelu": 1
+    },
+    "quantized_op_nodes": {},
+    "initializer_param_dtypes": {
+     "FLOAT16": 199487233
+    }
+   },
+   "variants": {
+    "pertensor": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-1l-sm.pertensor.onnx",
+     "size_mb": 199.9492,
+     "quantize_wall_s": 9.53906723199907,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 172,
+     "op_types": {
+      "Constant": 45,
+      "Shape": 11,
+      "Gather": 13,
+      "Unsqueeze": 13,
+      "Equal": 2,
+      "DequantizeLinear": 3,
+      "Not": 1,
+      "Cast": 10,
+      "Slice": 1,
+      "Concat": 5,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 5,
+      "Mul": 19,
+      "ConstantOfShape": 1,
+      "Add": 14,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 3,
+      "DynamicQuantizeLinear": 5,
+      "MatMulInteger": 7,
+      "Transpose": 4,
+      "MatMul": 2,
+      "Div": 2,
+      "Softmax": 1,
+      "Erf": 1
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 5
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 11531,
+      "UINT8": 192397059,
+      "INT8": 7078663
+     }
+    },
+    "perchannel": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-1l-sm.perchannel.onnx",
+     "size_mb": 199.983794,
+     "quantize_wall_s": 8.567830713000149,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 172,
+     "op_types": {
+      "Constant": 45,
+      "Shape": 11,
+      "Gather": 13,
+      "Unsqueeze": 13,
+      "Equal": 2,
+      "DequantizeLinear": 3,
+      "Not": 1,
+      "Cast": 10,
+      "Slice": 1,
+      "Concat": 5,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 5,
+      "Mul": 19,
+      "ConstantOfShape": 1,
+      "Add": 14,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 3,
+      "DynamicQuantizeLinear": 5,
+      "MatMulInteger": 7,
+      "Transpose": 4,
+      "MatMul": 2,
+      "Div": 2,
+      "Softmax": 1,
+      "Erf": 1
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 5
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 18437,
+      "UINT8": 192397059,
+      "INT8": 7085569
+     }
+    },
+    "matmul_only": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-1l-sm.matmul_only.onnx",
+     "size_mb": 777.138925,
+     "quantize_wall_s": 10.654929648000689,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 169,
+     "op_types": {
+      "Constant": 45,
+      "Shape": 11,
+      "Gather": 13,
+      "Unsqueeze": 13,
+      "Equal": 2,
+      "Not": 1,
+      "Cast": 10,
+      "Slice": 1,
+      "Concat": 5,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 5,
+      "Mul": 19,
+      "ConstantOfShape": 1,
+      "Add": 14,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 3,
+      "DynamicQuantizeLinear": 5,
+      "MatMulInteger": 7,
+      "Transpose": 4,
+      "MatMul": 2,
+      "Div": 2,
+      "Softmax": 1,
+      "Erf": 1
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 5
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 192408584,
+      "INT8": 7078663
+     }
+    }
+   }
+  },
+  "sat-3l-sm": {
+   "fp32_raw": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-3l-sm.fp32raw.onnx",
+    "size_mb": 855.686881,
+    "n_initializers_converted": 70,
+    "convert_wall_s": 10.128294064998045,
+    "n_nodes": 321,
+    "op_types": {
+     "Shape": 27,
+     "Constant": 99,
+     "Gather": 29,
+     "Unsqueeze": 29,
+     "Slice": 1,
+     "Concat": 13,
+     "Reshape": 13,
+     "ConstantOfShape": 1,
+     "Mul": 9,
+     "Equal": 2,
+     "Where": 1,
+     "Expand": 1,
+     "Cast": 3,
+     "Sub": 1,
+     "Not": 1,
+     "CumSum": 1,
+     "Add": 34,
+     "LayerNormalization": 7,
+     "MatMul": 25,
+     "Transpose": 12,
+     "Div": 6,
+     "Softmax": 3,
+     "Erf": 3
+    },
+    "quantized_op_nodes": {},
+    "initializer_param_dtypes": {
+     "FLOAT": 213662977
+    }
+   },
+   "fp32_optimized": {
+    "path": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+    "size_mb": 427.756189,
+    "n_nodes": 134,
+    "op_types": {
+     "Shape": 3,
+     "Constant": 29,
+     "Gather": 4,
+     "Unsqueeze": 3,
+     "Slice": 1,
+     "ConstantOfShape": 1,
+     "Mul": 3,
+     "Equal": 2,
+     "Where": 1,
+     "Expand": 1,
+     "Sub": 1,
+     "Not": 1,
+     "Cast": 2,
+     "CumSum": 1,
+     "Add": 16,
+     "LayerNormalization": 1,
+     "MatMul": 25,
+     "Reshape": 12,
+     "Transpose": 12,
+     "Div": 3,
+     "Softmax": 3,
+     "SkipLayerNormalization": 6,
+     "BiasGelu": 3
+    },
+    "quantized_op_nodes": {},
+    "initializer_param_dtypes": {
+     "FLOAT16": 213662977
+    }
+   },
+   "variants": {
+    "pertensor": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-3l-sm.pertensor.onnx",
+     "size_mb": 214.761344,
+     "quantize_wall_s": 9.804951133999566,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 394,
+     "op_types": {
+      "Constant": 99,
+      "Shape": 27,
+      "Gather": 29,
+      "Unsqueeze": 29,
+      "Equal": 2,
+      "DequantizeLinear": 3,
+      "Not": 1,
+      "Cast": 22,
+      "Slice": 1,
+      "Concat": 13,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 13,
+      "Mul": 47,
+      "ConstantOfShape": 1,
+      "Add": 34,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 7,
+      "DynamicQuantizeLinear": 13,
+      "MatMulInteger": 19,
+      "Transpose": 12,
+      "MatMul": 6,
+      "Div": 6,
+      "Softmax": 3,
+      "Erf": 3
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 13
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 31511,
+      "UINT8": 192397059,
+      "INT8": 21234451
+     }
+    },
+    "perchannel": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-3l-sm.perchannel.onnx",
+     "size_mb": 214.865118,
+     "quantize_wall_s": 9.990863742001238,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 394,
+     "op_types": {
+      "Constant": 99,
+      "Shape": 27,
+      "Gather": 29,
+      "Unsqueeze": 29,
+      "Equal": 2,
+      "DequantizeLinear": 3,
+      "Not": 1,
+      "Cast": 22,
+      "Slice": 1,
+      "Concat": 13,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 13,
+      "Mul": 47,
+      "ConstantOfShape": 1,
+      "Add": 34,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 7,
+      "DynamicQuantizeLinear": 13,
+      "MatMulInteger": 19,
+      "Transpose": 12,
+      "MatMul": 6,
+      "Div": 6,
+      "Softmax": 3,
+      "Erf": 3
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 13
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 52229,
+      "UINT8": 192397059,
+      "INT8": 21255169
+     }
+    },
+    "matmul_only": {
+     "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/speed2/int8/sat-3l-sm.matmul_only.onnx",
+     "size_mb": 791.95107,
+     "quantize_wall_s": 11.79114987399953,
+     "fp16_scales_cast_to_fp32": 0,
+     "n_nodes": 391,
+     "op_types": {
+      "Constant": 99,
+      "Shape": 27,
+      "Gather": 29,
+      "Unsqueeze": 29,
+      "Equal": 2,
+      "Not": 1,
+      "Cast": 22,
+      "Slice": 1,
+      "Concat": 13,
+      "Sub": 1,
+      "CumSum": 1,
+      "Reshape": 13,
+      "Mul": 47,
+      "ConstantOfShape": 1,
+      "Add": 34,
+      "Where": 1,
+      "Expand": 1,
+      "LayerNormalization": 7,
+      "DynamicQuantizeLinear": 13,
+      "MatMulInteger": 19,
+      "Transpose": 12,
+      "MatMul": 6,
+      "Div": 6,
+      "Softmax": 3,
+      "Erf": 3
+     },
+     "quantized_op_nodes": {
+      "DynamicQuantizeLinear": 13
+     },
+     "initializer_param_dtypes": {
+      "FLOAT": 192428564,
+      "INT8": 21234451
+     }
+    }
+   }
+  }
+ },
+ "note": "dynamic quantization of the RAW model.onnx converted to true fp32 (the released exports compute in fp16, which the quantizer cannot ingest: fp16 scales and stale fp16 value annotations); the fp32-converted graph is the quantization input AND the accuracy control; model_optimized.onnx (as shipped, fp16 compute) stays the reference; speed on the idle machine only"
+}

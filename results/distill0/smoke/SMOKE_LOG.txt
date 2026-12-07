@@ -1,0 +1,122 @@
+smoke start 2026-11-26T17:16:28+01:00
+en: 6032 sentences >= 30 chars from 5 treebank splits
+de: 2623 sentences >= 30 chars from 3 treebank splits
+fr: 2843 sentences >= 30 chars from 3 treebank splits
+es: 6022 sentences >= 30 chars from 5 treebank splits
+ru: 18599 sentences >= 30 chars from 5 treebank splits
+pl: 4952 sentences >= 30 chars from 3 treebank splits
+it: 1966 sentences >= 30 chars from 3 treebank splits
+tr: 3939 sentences >= 30 chars from 5 treebank splits
+hi: 4284 sentences >= 30 chars from 3 treebank splits
+ko: 4218 sentences >= 30 chars from 3 treebank splits
+PHASE prep_decontam done: ok
+en: streaming HuggingFaceFW/fineweb config sample-10BT (train 200,000 / dev 40,000 chars)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+en: kept 89 docs (seen 89, decontam-dropped 0, short 0, no-punct 0) in 12.7s; revision 9bb295ddab0e05d785b879661af7260fed5140fc
+ru: streaming HuggingFaceFW/fineweb-2 config rus_Cyrl (train 200,000 / dev 40,000 chars)
+ru: kept 57 docs (seen 57, decontam-dropped 0, short 0, no-punct 0) in 8.1s; revision af9c13333eb981300149d5ca60a8e9d659b276b9
+ko: streaming HuggingFaceFW/fineweb-2 config kor_Hang (train 200,000 / dev 40,000 chars)
+ko: kept 190 docs (seen 205, decontam-dropped 0, short 15, no-punct 0) in 6.2s; revision af9c13333eb981300149d5ca60a8e9d659b276b9
+PHASE fetch done: fetch_s=31
+en: train 201,879 chars / 78 docs; dev 40,340 chars / 10 docs
+ru: train 200,570 chars / 38 docs; dev 152,609 chars / 18 docs
+ko: train 210,726 chars / 160 docs; dev 40,106 chars / 29 docs
+PHASE assemble done: ok
+[timer] en teacher[clean]: 27.82s
+[timer] ru teacher[clean]: 45.01s
+[timer] ko teacher[clean]: 66.87s
+PHASE teacher_clean done: teacher_clean_s=149
+[timer] en blocks: 7.04s
+en: clean 63 blocks (< char 67293), corr 109 blocks (>= corr char 65070)
+[timer] ru blocks: 1.06s
+ru: clean 67 blocks (< char 66856), corr 114 blocks (>= corr char 64269)
+[timer] ko blocks: 1.32s
+ko: clean 140 blocks (< char 70242), corr 260 blocks (>= corr char 66703)
+TOTAL: {'clean_blocks': 270, 'corr_blocks': 483, 'clean_tokens': 69546, 'corr_tokens': 124026}
+PHASE blocks done: ok
+arm A1: 753 blocks -> 20 steps (batch 32)
+frozen input embedding params: 192,001,536; trainable: 7,485,697
+dev @ step 0: clean 0.9086 noisy 0.5239 criterion 0.7163
+  new best (criterion 0.7163)
+dev @ step 10: clean 0.9080 noisy 0.5257 criterion 0.7169
+  new best (criterion 0.7169)
+step 20/20 loss 0.0578 lr 6.00e-06 4.62s/step ETA 0.0m
+dev @ step 20: clean 0.9074 noisy 0.5320 criterion 0.7197
+  new best (criterion 0.7197)
+done: 4.43s/step, best step 20 criterion 0.7197
+PHASE train_A1 done: train_A1_s=199
+[timer] en teacher[corr]: 24.83s
+[timer] ru teacher[corr]: 21.10s
+[timer] ko teacher[corr]: 47.54s
+PHASE teacher_corr done: teacher_corr_s=106
+[timer] en blocks: 6.64s
+en: clean 63 blocks (< char 67293), corr 109 blocks (>= corr char 65070)
+[timer] ru blocks: 0.90s
+ru: clean 67 blocks (< char 66856), corr 114 blocks (>= corr char 64269)
+[timer] ko blocks: 1.17s
+ko: clean 140 blocks (< char 70242), corr 260 blocks (>= corr char 66703)
+TOTAL: {'clean_blocks': 270, 'corr_blocks': 483, 'clean_tokens': 69546, 'corr_tokens': 124026}
+PHASE blocks_a2 done: ok
+arm A2: 753 blocks -> 20 steps (batch 32)
+frozen input embedding params: 192,001,536; trainable: 7,485,697
+dev @ step 0: clean 0.9086 noisy 0.5239 criterion 0.7163
+  new best (criterion 0.7163)
+dev @ step 10: clean 0.9076 noisy 0.5252 criterion 0.7164
+  new best (criterion 0.7164)
+step 20/20 loss 0.0505 lr 6.00e-06 7.11s/step ETA 0.0m
+dev @ step 20: clean 0.9083 noisy 0.5293 criterion 0.7188
+  new best (criterion 0.7188)
+done: 4.76s/step, best step 20 criterion 0.7188
+PHASE train_A2 done: train_A2_s=208
+loaded ckpt step 20
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/torch/onnx/utils.py:185: DeprecationWarning: The feature will be removed. Please remove usage of this function
+  setup_onnx_logging(verbose) as log_ctx,
+[timer] onnx export: 9.80s
+parity max |P_onnx - P_torch| on German-GSD__clean: 5.95e-05
+PHASE export done: export_s=67036
+English-EWT__clean: nonpara F1 0.9304 (std 0.9493) wall 1.0s
+English-EWT__nopunct_all_lower: nonpara F1 0.3895 (std 0.5583) wall 0.9s
+French-GSD__clean: nonpara F1 0.9742 (std 0.9742) wall 1.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.3083 (std 0.3083) wall 0.9s
+German-GSD__clean: nonpara F1 0.9625 (std 0.9625) wall 0.7s
+German-GSD__nopunct_all_lower: nonpara F1 0.5498 (std 0.5498) wall 0.7s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 0.9s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8434 (std 0.8434) wall 0.8s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 0.8s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3235 (std 0.3235) wall 0.9s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 1.9s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9720 (std 0.9720) wall 1.9s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 1.0s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.5947 (std 0.5947) wall 1.0s
+Russian-SynTagRus__clean: nonpara F1 0.9860 (std 0.9860) wall 0.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4146 (std 0.4146) wall 0.8s
+Spanish-AnCora__clean: nonpara F1 0.9700 (std 0.9721) wall 0.7s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3351 (std 0.4000) wall 0.7s
+Turkish-IMST__clean: nonpara F1 0.9844 (std 0.9848) wall 0.9s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6098 (std 0.6213) wall 0.9s
+MACRO nonpara: clean 0.9759 nopunct_all_lower 0.5341
+wrote /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/distill0/smoke/eval/A0_bench_s256.json
+English-EWT__clean: nonpara F1 0.9270 (std 0.9468) wall 1.3s
+English-EWT__nopunct_all_lower: nonpara F1 0.3723 (std 0.5426) wall 0.9s
+French-GSD__clean: nonpara F1 0.9742 (std 0.9742) wall 1.0s
+French-GSD__nopunct_all_lower: nonpara F1 0.3178 (std 0.3178) wall 1.3s
+German-GSD__clean: nonpara F1 0.9625 (std 0.9625) wall 0.9s
+German-GSD__nopunct_all_lower: nonpara F1 0.5462 (std 0.5462) wall 0.8s
+Hindi-HDTB__clean: nonpara F1 0.9911 (std 0.9911) wall 1.1s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8423 (std 0.8423) wall 1.0s
+Italian-ISDT__clean: nonpara F1 0.9681 (std 0.9681) wall 0.9s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3228 (std 0.3228) wall 0.8s
+Korean-Kaist__clean: nonpara F1 0.9941 (std 0.9941) wall 2.4s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9686 (std 0.9686) wall 2.6s
+Polish-PDB__clean: nonpara F1 0.9984 (std 0.9984) wall 1.3s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6017 (std 0.6017) wall 1.1s
+Russian-SynTagRus__clean: nonpara F1 0.9860 (std 0.9860) wall 0.9s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.4299 (std 0.4299) wall 0.9s
+Spanish-AnCora__clean: nonpara F1 0.9700 (std 0.9721) wall 0.9s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3731 (std 0.4319) wall 0.7s
+Turkish-IMST__clean: nonpara F1 0.9860 (std 0.9864) wall 1.1s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.6100 (std 0.6215) wall 1.0s
+MACRO nonpara: clean 0.9757 nopunct_all_lower 0.5385
+wrote /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/distill0/smoke/eval/A1_bench_s256.json
+PHASE eval done: eval_s=69
+smoke end 2026-11-27T12:06:47+01:00

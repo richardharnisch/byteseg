@@ -1,0 +1,1552 @@
+{
+ "stride": 256,
+ "threads": 2,
+ "threshold_rule": "wtpsplit get_default_threshold (sm->0.25)",
+ "metric": "macro non-paragraph F1 over the 10 sets per variant, identical units/cuts to scripts/speed/sat_accuracy.py",
+ "reference_wtpsplit_s256": {
+  "sat-3l-sm": {
+   "clean": 98.75,
+   "nopunct_all_lower": 71.02
+  },
+  "sat-1l-sm": {
+   "clean": 97.59,
+   "nopunct_all_lower": 53.41
+  }
+ },
+ "models": {
+  "sat-3l-sm": {
+   "fp32": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.951310861423221,
+      "f1_standard": 0.964769647696477,
+      "pred_n": 187,
+      "gold_n": 182,
+      "wall_s_single_pass": 2.8642329540016362
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.5838150289017341,
+      "f1_standard": 0.6785714285714286,
+      "pred_n": 259,
+      "gold_n": 189,
+      "wall_s_single_pass": 2.605221817000711
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.990228013029316,
+      "f1_standard": 0.990228013029316,
+      "pred_n": 154,
+      "gold_n": 153,
+      "wall_s_single_pass": 2.97283419499945
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5443425076452599,
+      "f1_standard": 0.5443425076452599,
+      "pred_n": 169,
+      "gold_n": 158,
+      "wall_s_single_pass": 2.781800299999304
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9786407766990292,
+      "f1_standard": 0.9786407766990292,
+      "pred_n": 261,
+      "gold_n": 254,
+      "wall_s_single_pass": 2.5073389890021645
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.7279029462738301,
+      "f1_standard": 0.7279029462738301,
+      "pred_n": 315,
+      "gold_n": 262,
+      "wall_s_single_pass": 2.581109197999467
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9955357142857143,
+      "f1_standard": 0.9955357142857143,
+      "pred_n": 224,
+      "gold_n": 224,
+      "wall_s_single_pass": 3.466886534999503
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.9494505494505494,
+      "f1_standard": 0.9494505494505494,
+      "pred_n": 227,
+      "gold_n": 228,
+      "wall_s_single_pass": 3.4759118969996052
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.978494623655914,
+      "f1_standard": 0.978494623655914,
+      "pred_n": 190,
+      "gold_n": 182,
+      "wall_s_single_pass": 3.527725988999009
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.5565610859728507,
+      "f1_standard": 0.5565610859728507,
+      "pred_n": 255,
+      "gold_n": 187,
+      "wall_s_single_pass": 2.905996387999039
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.99880810488677,
+      "f1_standard": 0.99880810488677,
+      "pred_n": 420,
+      "gold_n": 419,
+      "wall_s_single_pass": 7.4992887640000845
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.9871645274212368,
+      "f1_standard": 0.9871645274212368,
+      "pred_n": 427,
+      "gold_n": 430,
+      "wall_s_single_pass": 6.914062779000233
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 3.481394343001739
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.7744807121661721,
+      "f1_standard": 0.7744807121661721,
+      "pred_n": 360,
+      "gold_n": 314,
+      "wall_s_single_pass": 3.2427855499990983
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9943820224719101,
+      "f1_standard": 0.9943820224719101,
+      "pred_n": 179,
+      "gold_n": 177,
+      "wall_s_single_pass": 2.8018240710007376
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.7115384615384616,
+      "f1_standard": 0.7115384615384616,
+      "pred_n": 232,
+      "gold_n": 184,
+      "wall_s_single_pass": 2.5542564339993987
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9911504424778761,
+      "f1_standard": 0.9918032786885246,
+      "pred_n": 122,
+      "gold_n": 122,
+      "wall_s_single_pass": 2.718624398999964
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.5691699604743083,
+      "f1_standard": 0.6007326007326007,
+      "pred_n": 150,
+      "gold_n": 123,
+      "wall_s_single_pass": 2.6157794809987536
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9984591679506933,
+      "f1_standard": 0.9985052316890882,
+      "pred_n": 335,
+      "gold_n": 334,
+      "wall_s_single_pass": 3.011864748001244
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6976047904191617,
+      "f1_standard": 0.7063953488372093,
+      "pred_n": 348,
+      "gold_n": 340,
+      "wall_s_single_pass": 2.7558110630016017
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9875378405510133,
+     "nopunct_all_lower": 0.7102030570263564
+    },
+    "total_wall_s": 67.45952230900002,
+    "delta_vs_fp32": {
+     "clean": 0.0,
+     "nopunct_all_lower": 0.0
+    }
+   },
+   "fp32_raw": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.951310861423221,
+      "f1_standard": 0.964769647696477,
+      "pred_n": 187,
+      "gold_n": 182,
+      "wall_s_single_pass": 2.598713551997207
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.5838150289017341,
+      "f1_standard": 0.6785714285714286,
+      "pred_n": 259,
+      "gold_n": 189,
+      "wall_s_single_pass": 2.3383496349997586
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.990228013029316,
+      "f1_standard": 0.990228013029316,
+      "pred_n": 154,
+      "gold_n": 153,
+      "wall_s_single_pass": 2.817815342998074
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5443425076452599,
+      "f1_standard": 0.5443425076452599,
+      "pred_n": 169,
+      "gold_n": 158,
+      "wall_s_single_pass": 2.596954354998161
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9786407766990292,
+      "f1_standard": 0.9786407766990292,
+      "pred_n": 261,
+      "gold_n": 254,
+      "wall_s_single_pass": 2.371360167999228
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.726643598615917,
+      "f1_standard": 0.726643598615917,
+      "pred_n": 316,
+      "gold_n": 262,
+      "wall_s_single_pass": 2.3414167179980723
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9955357142857143,
+      "f1_standard": 0.9955357142857143,
+      "pred_n": 224,
+      "gold_n": 224,
+      "wall_s_single_pass": 2.9325335419998737
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.9494505494505494,
+      "f1_standard": 0.9494505494505494,
+      "pred_n": 227,
+      "gold_n": 228,
+      "wall_s_single_pass": 2.822522325001046
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.978494623655914,
+      "f1_standard": 0.978494623655914,
+      "pred_n": 190,
+      "gold_n": 182,
+      "wall_s_single_pass": 2.663303069999529
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.5565610859728507,
+      "f1_standard": 0.5565610859728507,
+      "pred_n": 255,
+      "gold_n": 187,
+      "wall_s_single_pass": 2.3641699500003597
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.99880810488677,
+      "f1_standard": 0.99880810488677,
+      "pred_n": 420,
+      "gold_n": 419,
+      "wall_s_single_pass": 6.709097502000077
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.9871645274212368,
+      "f1_standard": 0.9871645274212368,
+      "pred_n": 427,
+      "gold_n": 430,
+      "wall_s_single_pass": 6.363671522998629
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 3.248442709998926
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.7744807121661721,
+      "f1_standard": 0.7744807121661721,
+      "pred_n": 360,
+      "gold_n": 314,
+      "wall_s_single_pass": 2.825385552001535
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9943820224719101,
+      "f1_standard": 0.9943820224719101,
+      "pred_n": 179,
+      "gold_n": 177,
+      "wall_s_single_pass": 2.5439297480006644
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.7115384615384616,
+      "f1_standard": 0.7115384615384616,
+      "pred_n": 232,
+      "gold_n": 184,
+      "wall_s_single_pass": 2.513640912999108
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9911504424778761,
+      "f1_standard": 0.9918032786885246,
+      "pred_n": 122,
+      "gold_n": 122,
+      "wall_s_single_pass": 2.5487709260014526
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.5691699604743083,
+      "f1_standard": 0.6007326007326007,
+      "pred_n": 150,
+      "gold_n": 123,
+      "wall_s_single_pass": 2.385852907998924
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9984591679506933,
+      "f1_standard": 0.9985052316890882,
+      "pred_n": 335,
+      "gold_n": 334,
+      "wall_s_single_pass": 2.86092782200285
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6976047904191617,
+      "f1_standard": 0.7063953488372093,
+      "pred_n": 348,
+      "gold_n": 340,
+      "wall_s_single_pass": 2.5950017220020527
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9875378405510133,
+     "nopunct_all_lower": 0.7100771222605651
+    },
+    "total_wall_s": 60.54308942500211,
+    "delta_vs_fp32": {
+     "clean": 0.0,
+     "nopunct_all_lower": -0.00012593476579136897
+    }
+   },
+   "pertensor": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.951310861423221,
+      "f1_standard": 0.964769647696477,
+      "pred_n": 187,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.258556396998756
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.5791044776119403,
+      "f1_standard": 0.6773455377574371,
+      "pred_n": 248,
+      "gold_n": 189,
+      "wall_s_single_pass": 1.2077343089986243
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.990228013029316,
+      "f1_standard": 0.990228013029316,
+      "pred_n": 154,
+      "gold_n": 153,
+      "wall_s_single_pass": 1.2964352460003283
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5534591194968553,
+      "f1_standard": 0.5534591194968553,
+      "pred_n": 160,
+      "gold_n": 158,
+      "wall_s_single_pass": 1.2911248710006475
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9767441860465116,
+      "f1_standard": 0.9767441860465116,
+      "pred_n": 262,
+      "gold_n": 254,
+      "wall_s_single_pass": 1.0727238159997796
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.7228070175438597,
+      "f1_standard": 0.7228070175438597,
+      "pred_n": 308,
+      "gold_n": 262,
+      "wall_s_single_pass": 1.0708296509983484
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9955357142857143,
+      "f1_standard": 0.9955357142857143,
+      "pred_n": 224,
+      "gold_n": 224,
+      "wall_s_single_pass": 1.3337554739991901
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.9517543859649122,
+      "f1_standard": 0.9517543859649122,
+      "pred_n": 228,
+      "gold_n": 228,
+      "wall_s_single_pass": 1.2765372549984022
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9732620320855615,
+      "f1_standard": 0.9732620320855615,
+      "pred_n": 192,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.2358223519986495
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.5412844036697247,
+      "f1_standard": 0.5412844036697247,
+      "pred_n": 249,
+      "gold_n": 187,
+      "wall_s_single_pass": 1.0955463579994102
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.99880810488677,
+      "f1_standard": 0.99880810488677,
+      "pred_n": 420,
+      "gold_n": 419,
+      "wall_s_single_pass": 3.0277960750026978
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.9848308051341891,
+      "f1_standard": 0.9848308051341891,
+      "pred_n": 427,
+      "gold_n": 430,
+      "wall_s_single_pass": 2.8585001210012706
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 1.4170799880012055
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.7685589519650655,
+      "f1_standard": 0.7685589519650655,
+      "pred_n": 373,
+      "gold_n": 314,
+      "wall_s_single_pass": 1.2622702029984794
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9915966386554622,
+      "f1_standard": 0.9915966386554622,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 1.1814238139995723
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.7030878859857482,
+      "f1_standard": 0.7030878859857482,
+      "pred_n": 237,
+      "gold_n": 184,
+      "wall_s_single_pass": 1.0965135030019155
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9911504424778761,
+      "f1_standard": 0.9918032786885246,
+      "pred_n": 122,
+      "gold_n": 122,
+      "wall_s_single_pass": 1.14582268400045
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.5691699604743083,
+      "f1_standard": 0.6007326007326007,
+      "pred_n": 150,
+      "gold_n": 123,
+      "wall_s_single_pass": 1.0758284319999802
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9984591679506933,
+      "f1_standard": 0.9985052316890882,
+      "pred_n": 335,
+      "gold_n": 334,
+      "wall_s_single_pass": 1.2742564770014724
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6787878787878788,
+      "f1_standard": 0.6882352941176471,
+      "pred_n": 340,
+      "gold_n": 340,
+      "wall_s_single_pass": 1.1852805640010047
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9865463839470816,
+     "nopunct_all_lower": 0.7052844886634483
+    },
+    "total_wall_s": 27.76648493399989,
+    "delta_vs_fp32": {
+     "clean": -0.0009914566039317396,
+     "nopunct_all_lower": -0.00491856836290816
+    }
+   },
+   "perchannel": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.9477611940298507,
+      "f1_standard": 0.9621621621621622,
+      "pred_n": 188,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.3039417959989805
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.5865102639296188,
+      "f1_standard": 0.6817155756207675,
+      "pred_n": 254,
+      "gold_n": 189,
+      "wall_s_single_pass": 1.224488632997236
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.987012987012987,
+      "f1_standard": 0.987012987012987,
+      "pred_n": 155,
+      "gold_n": 153,
+      "wall_s_single_pass": 1.369204840000748
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5454545454545454,
+      "f1_standard": 0.5454545454545454,
+      "pred_n": 161,
+      "gold_n": 158,
+      "wall_s_single_pass": 1.3604433799991966
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9786407766990292,
+      "f1_standard": 0.9786407766990292,
+      "pred_n": 261,
+      "gold_n": 254,
+      "wall_s_single_pass": 1.1564192169971648
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.7231833910034602,
+      "f1_standard": 0.7231833910034602,
+      "pred_n": 316,
+      "gold_n": 262,
+      "wall_s_single_pass": 1.1604249760021048
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9955357142857143,
+      "f1_standard": 0.9955357142857143,
+      "pred_n": 224,
+      "gold_n": 224,
+      "wall_s_single_pass": 1.4329796429992712
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.9513274336283186,
+      "f1_standard": 0.9513274336283186,
+      "pred_n": 224,
+      "gold_n": 228,
+      "wall_s_single_pass": 1.336057708998851
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9758713136729222,
+      "f1_standard": 0.9758713136729222,
+      "pred_n": 191,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.278367138998874
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.5409090909090909,
+      "f1_standard": 0.5409090909090909,
+      "pred_n": 253,
+      "gold_n": 187,
+      "wall_s_single_pass": 1.1484817470009148
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.99880810488677,
+      "f1_standard": 0.99880810488677,
+      "pred_n": 420,
+      "gold_n": 419,
+      "wall_s_single_pass": 3.122647975000291
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.9871645274212368,
+      "f1_standard": 0.9871645274212368,
+      "pred_n": 427,
+      "gold_n": 430,
+      "wall_s_single_pass": 3.0258946840003773
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 1.4796033889979299
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.7871720116618076,
+      "f1_standard": 0.7871720116618076,
+      "pred_n": 372,
+      "gold_n": 314,
+      "wall_s_single_pass": 1.3467520009980944
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9943820224719101,
+      "f1_standard": 0.9943820224719101,
+      "pred_n": 179,
+      "gold_n": 177,
+      "wall_s_single_pass": 1.2800757370023348
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.7061611374407583,
+      "f1_standard": 0.7061611374407583,
+      "pred_n": 238,
+      "gold_n": 184,
+      "wall_s_single_pass": 1.174181407001015
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9911504424778761,
+      "f1_standard": 0.9918032786885246,
+      "pred_n": 122,
+      "gold_n": 122,
+      "wall_s_single_pass": 1.236157154002285
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.5859375,
+      "f1_standard": 0.6159420289855072,
+      "pred_n": 153,
+      "gold_n": 123,
+      "wall_s_single_pass": 1.1726375149992236
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9984591679506933,
+      "f1_standard": 0.9985052316890882,
+      "pred_n": 335,
+      "gold_n": 334,
+      "wall_s_single_pass": 1.3563450259971432
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6918429003021148,
+      "f1_standard": 0.7008797653958945,
+      "pred_n": 342,
+      "gold_n": 340,
+      "wall_s_single_pass": 1.245709650000208
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9865990402117444,
+     "nopunct_all_lower": 0.7105662801750952
+    },
+    "total_wall_s": 29.321743877997505,
+    "delta_vs_fp32": {
+     "clean": -0.0009388003392689637,
+     "nopunct_all_lower": 0.00036322314873871164
+    }
+   },
+   "matmul_only": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.951310861423221,
+      "f1_standard": 0.964769647696477,
+      "pred_n": 187,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.3054044429991336
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.5739644970414202,
+      "f1_standard": 0.6727272727272727,
+      "pred_n": 251,
+      "gold_n": 189,
+      "wall_s_single_pass": 1.1982090109995625
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.990228013029316,
+      "f1_standard": 0.990228013029316,
+      "pred_n": 154,
+      "gold_n": 153,
+      "wall_s_single_pass": 1.2878686520016345
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5517241379310345,
+      "f1_standard": 0.5517241379310345,
+      "pred_n": 161,
+      "gold_n": 158,
+      "wall_s_single_pass": 1.3001612379994185
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9748549323017408,
+      "f1_standard": 0.9748549323017408,
+      "pred_n": 263,
+      "gold_n": 254,
+      "wall_s_single_pass": 1.0715984749986092
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.7194492254733219,
+      "f1_standard": 0.7194492254733219,
+      "pred_n": 319,
+      "gold_n": 262,
+      "wall_s_single_pass": 1.0639103639987297
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9955357142857143,
+      "f1_standard": 0.9955357142857143,
+      "pred_n": 224,
+      "gold_n": 224,
+      "wall_s_single_pass": 1.3338358590008283
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.949671772428884,
+      "f1_standard": 0.949671772428884,
+      "pred_n": 229,
+      "gold_n": 228,
+      "wall_s_single_pass": 1.3238096040004166
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9732620320855615,
+      "f1_standard": 0.9732620320855615,
+      "pred_n": 192,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.2186940540013893
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.5496535796766744,
+      "f1_standard": 0.5496535796766744,
+      "pred_n": 246,
+      "gold_n": 187,
+      "wall_s_single_pass": 1.1260290300015185
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.99880810488677,
+      "f1_standard": 0.99880810488677,
+      "pred_n": 420,
+      "gold_n": 419,
+      "wall_s_single_pass": 3.3043569559995376
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.985981308411215,
+      "f1_standard": 0.985981308411215,
+      "pred_n": 426,
+      "gold_n": 430,
+      "wall_s_single_pass": 3.230327858000237
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 1.4475579019999714
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.7748538011695907,
+      "f1_standard": 0.7748538011695907,
+      "pred_n": 370,
+      "gold_n": 314,
+      "wall_s_single_pass": 1.3911436140006117
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9943820224719101,
+      "f1_standard": 0.9943820224719101,
+      "pred_n": 179,
+      "gold_n": 177,
+      "wall_s_single_pass": 1.2787050500010082
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.7075471698113207,
+      "f1_standard": 0.7075471698113207,
+      "pred_n": 240,
+      "gold_n": 184,
+      "wall_s_single_pass": 1.1061062369990395
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9911504424778761,
+      "f1_standard": 0.9918032786885246,
+      "pred_n": 122,
+      "gold_n": 122,
+      "wall_s_single_pass": 1.257669786002225
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.5555555555555556,
+      "f1_standard": 0.5882352941176471,
+      "pred_n": 149,
+      "gold_n": 123,
+      "wall_s_single_pass": 1.3018148310002289
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9984591679506933,
+      "f1_standard": 0.9985052316890882,
+      "pred_n": 335,
+      "gold_n": 334,
+      "wall_s_single_pass": 1.4223917380004423
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6870229007633588,
+      "f1_standard": 0.6962962962962963,
+      "pred_n": 335,
+      "gold_n": 340,
+      "wall_s_single_pass": 1.308322936998593
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9866359969542493,
+     "nopunct_all_lower": 0.7055423948262376
+    },
+    "total_wall_s": 29.395160546002444,
+    "delta_vs_fp32": {
+     "clean": -0.0009018435967640404,
+     "nopunct_all_lower": -0.004660662200118848
+    }
+   }
+  },
+  "sat-1l-sm": {
+   "fp32": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.9304029304029304,
+      "f1_standard": 0.9493333333333334,
+      "pred_n": 193,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.077975060998142
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.3895131086142322,
+      "f1_standard": 0.5582655826558266,
+      "pred_n": 180,
+      "gold_n": 189,
+      "wall_s_single_pass": 0.9339285679998284
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.9741935483870968,
+      "f1_standard": 0.9741935483870968,
+      "pred_n": 157,
+      "gold_n": 153,
+      "wall_s_single_pass": 1.0723418819979997
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.308300395256917,
+      "f1_standard": 0.308300395256917,
+      "pred_n": 95,
+      "gold_n": 158,
+      "wall_s_single_pass": 1.0371081080011209
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9625246548323472,
+      "f1_standard": 0.9625246548323472,
+      "pred_n": 253,
+      "gold_n": 254,
+      "wall_s_single_pass": 0.8902568299999984
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.549800796812749,
+      "f1_standard": 0.549800796812749,
+      "pred_n": 240,
+      "gold_n": 262,
+      "wall_s_single_pass": 0.9069302909992984
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9911111111111112,
+      "f1_standard": 0.9911111111111112,
+      "pred_n": 226,
+      "gold_n": 224,
+      "wall_s_single_pass": 1.1187082569995255
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.8434237995824635,
+      "f1_standard": 0.8434237995824635,
+      "pred_n": 251,
+      "gold_n": 228,
+      "wall_s_single_pass": 1.078861906000384
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9680851063829787,
+      "f1_standard": 0.9680851063829787,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.0481047940011194
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.3235294117647059,
+      "f1_standard": 0.3235294117647059,
+      "pred_n": 153,
+      "gold_n": 187,
+      "wall_s_single_pass": 0.8907319320023817
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.9940688018979834,
+      "f1_standard": 0.9940688018979834,
+      "pred_n": 424,
+      "gold_n": 419,
+      "wall_s_single_pass": 2.4586694710014854
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.972027972027972,
+      "f1_standard": 0.972027972027972,
+      "pred_n": 428,
+      "gold_n": 430,
+      "wall_s_single_pass": 2.3419738539996615
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 1.180755726996722
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.5946902654867257,
+      "f1_standard": 0.5946902654867257,
+      "pred_n": 251,
+      "gold_n": 314,
+      "wall_s_single_pass": 1.0829799410021224
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9859943977591037,
+      "f1_standard": 0.9859943977591037,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 1.1028180190005514
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.4146341463414634,
+      "f1_standard": 0.4146341463414634,
+      "pred_n": 144,
+      "gold_n": 184,
+      "wall_s_single_pass": 0.937012398000661
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9699570815450643,
+      "f1_standard": 0.9721115537848606,
+      "pred_n": 129,
+      "gold_n": 122,
+      "wall_s_single_pass": 1.023476386002585
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.33513513513513515,
+      "f1_standard": 0.4,
+      "pred_n": 82,
+      "gold_n": 123,
+      "wall_s_single_pass": 0.9111006070015719
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.984375,
+      "f1_standard": 0.9848484848484849,
+      "pred_n": 326,
+      "gold_n": 334,
+      "wall_s_single_pass": 1.0719184759982454
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6097560975609756,
+      "f1_standard": 0.621301775147929,
+      "pred_n": 336,
+      "gold_n": 340,
+      "wall_s_single_pass": 0.9597293759979948
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9759081310948305,
+     "nopunct_all_lower": 0.5340811128583339
+    },
+    "total_wall_s": 23.357015524001326,
+    "delta_vs_fp32": {
+     "clean": 0.0,
+     "nopunct_all_lower": 0.0
+    }
+   },
+   "fp32_raw": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.9304029304029304,
+      "f1_standard": 0.9493333333333334,
+      "pred_n": 193,
+      "gold_n": 182,
+      "wall_s_single_pass": 1.0048609420009598
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.3880597014925373,
+      "f1_standard": 0.5567567567567567,
+      "pred_n": 181,
+      "gold_n": 189,
+      "wall_s_single_pass": 0.852558296002826
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.9741935483870968,
+      "f1_standard": 0.9741935483870968,
+      "pred_n": 157,
+      "gold_n": 153,
+      "wall_s_single_pass": 0.9988690930003941
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.308300395256917,
+      "f1_standard": 0.308300395256917,
+      "pred_n": 95,
+      "gold_n": 158,
+      "wall_s_single_pass": 0.9697003629989922
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9625246548323472,
+      "f1_standard": 0.9625246548323472,
+      "pred_n": 253,
+      "gold_n": 254,
+      "wall_s_single_pass": 0.8483093659997394
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.549800796812749,
+      "f1_standard": 0.549800796812749,
+      "pred_n": 240,
+      "gold_n": 262,
+      "wall_s_single_pass": 0.8695524220020161
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9911111111111112,
+      "f1_standard": 0.9911111111111112,
+      "pred_n": 226,
+      "gold_n": 224,
+      "wall_s_single_pass": 1.1660146379981597
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.8434237995824635,
+      "f1_standard": 0.8434237995824635,
+      "pred_n": 251,
+      "gold_n": 228,
+      "wall_s_single_pass": 1.0716475490007724
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9680851063829787,
+      "f1_standard": 0.9680851063829787,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.9588619360001758
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.3235294117647059,
+      "f1_standard": 0.3235294117647059,
+      "pred_n": 153,
+      "gold_n": 187,
+      "wall_s_single_pass": 0.8684331630029192
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.9940688018979834,
+      "f1_standard": 0.9940688018979834,
+      "pred_n": 424,
+      "gold_n": 419,
+      "wall_s_single_pass": 2.3999632809973264
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.972027972027972,
+      "f1_standard": 0.972027972027972,
+      "pred_n": 428,
+      "gold_n": 430,
+      "wall_s_single_pass": 2.3910220620018663
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 1.1136231349992158
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.5946902654867257,
+      "f1_standard": 0.5946902654867257,
+      "pred_n": 251,
+      "gold_n": 314,
+      "wall_s_single_pass": 1.0369156310007384
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9859943977591037,
+      "f1_standard": 0.9859943977591037,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 0.9302970239987189
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.4146341463414634,
+      "f1_standard": 0.4146341463414634,
+      "pred_n": 144,
+      "gold_n": 184,
+      "wall_s_single_pass": 0.8520657330009271
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9699570815450643,
+      "f1_standard": 0.9721115537848606,
+      "pred_n": 129,
+      "gold_n": 122,
+      "wall_s_single_pass": 0.8692510190012399
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.33513513513513515,
+      "f1_standard": 0.4,
+      "pred_n": 82,
+      "gold_n": 123,
+      "wall_s_single_pass": 0.8380758880011854
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.984375,
+      "f1_standard": 0.9848484848484849,
+      "pred_n": 326,
+      "gold_n": 334,
+      "wall_s_single_pass": 1.0616725119980401
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6097560975609756,
+      "f1_standard": 0.621301775147929,
+      "pred_n": 336,
+      "gold_n": 340,
+      "wall_s_single_pass": 0.9632330200001888
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9759081310948305,
+     "nopunct_all_lower": 0.5339357721461645
+    },
+    "total_wall_s": 22.18285409300006,
+    "delta_vs_fp32": {
+     "clean": 0.0,
+     "nopunct_all_lower": -0.00014534071216942834
+    }
+   },
+   "pertensor": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.927007299270073,
+      "f1_standard": 0.9468085106382979,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.5129190609986836
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.38661710037174724,
+      "f1_standard": 0.555256064690027,
+      "pred_n": 182,
+      "gold_n": 189,
+      "wall_s_single_pass": 0.40971268599969335
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.9741935483870968,
+      "f1_standard": 0.9741935483870968,
+      "pred_n": 157,
+      "gold_n": 153,
+      "wall_s_single_pass": 0.4809002429974498
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.304,
+      "f1_standard": 0.304,
+      "pred_n": 92,
+      "gold_n": 158,
+      "wall_s_single_pass": 0.5500028399983421
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9625246548323472,
+      "f1_standard": 0.9625246548323472,
+      "pred_n": 253,
+      "gold_n": 254,
+      "wall_s_single_pass": 0.4340444879999268
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.547244094488189,
+      "f1_standard": 0.547244094488189,
+      "pred_n": 246,
+      "gold_n": 262,
+      "wall_s_single_pass": 0.40342931499981205
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9911111111111112,
+      "f1_standard": 0.9911111111111112,
+      "pred_n": 226,
+      "gold_n": 224,
+      "wall_s_single_pass": 0.49559551299898885
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.8445378151260504,
+      "f1_standard": 0.8445378151260504,
+      "pred_n": 248,
+      "gold_n": 228,
+      "wall_s_single_pass": 0.44664951899903826
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9680851063829787,
+      "f1_standard": 0.9680851063829787,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.4396371459988586
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.3119266055045872,
+      "f1_standard": 0.3119266055045872,
+      "pred_n": 140,
+      "gold_n": 187,
+      "wall_s_single_pass": 0.3983925749998889
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.9940688018979834,
+      "f1_standard": 0.9940688018979834,
+      "pred_n": 424,
+      "gold_n": 419,
+      "wall_s_single_pass": 1.1616817530011758
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.972027972027972,
+      "f1_standard": 0.972027972027972,
+      "pred_n": 428,
+      "gold_n": 430,
+      "wall_s_single_pass": 1.0937512860000425
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 0.5105679589978536
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.5818181818181818,
+      "f1_standard": 0.5818181818181818,
+      "pred_n": 236,
+      "gold_n": 314,
+      "wall_s_single_pass": 0.46785455200006254
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9859943977591037,
+      "f1_standard": 0.9859943977591037,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 0.4615571149988682
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.4177215189873418,
+      "f1_standard": 0.4177215189873418,
+      "pred_n": 132,
+      "gold_n": 184,
+      "wall_s_single_pass": 0.42085892600152874
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9699570815450643,
+      "f1_standard": 0.9721115537848606,
+      "pred_n": 129,
+      "gold_n": 122,
+      "wall_s_single_pass": 0.4159263209985511
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.32044198895027626,
+      "f1_standard": 0.3880597014925373,
+      "pred_n": 78,
+      "gold_n": 123,
+      "wall_s_single_pass": 0.39848016500036465
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9827856025039123,
+      "f1_standard": 0.9833080424886191,
+      "pred_n": 325,
+      "gold_n": 334,
+      "wall_s_single_pass": 0.49157724299948313
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6128048780487805,
+      "f1_standard": 0.6242603550295858,
+      "pred_n": 336,
+      "gold_n": 340,
+      "wall_s_single_pass": 0.4338350609978079
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9754096282319361,
+     "nopunct_all_lower": 0.5299140155323127
+    },
+    "total_wall_s": 10.546304378000059,
+    "delta_vs_fp32": {
+     "clean": -0.0004985028628944344,
+     "nopunct_all_lower": -0.004167097326021274
+    }
+   },
+   "perchannel": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.927007299270073,
+      "f1_standard": 0.9468085106382979,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.5485996970019187
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.37735849056603776,
+      "f1_standard": 0.5504087193460491,
+      "pred_n": 178,
+      "gold_n": 189,
+      "wall_s_single_pass": 0.4344970669990289
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.9741935483870968,
+      "f1_standard": 0.9741935483870968,
+      "pred_n": 157,
+      "gold_n": 153,
+      "wall_s_single_pass": 0.5038595589976467
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.3125,
+      "f1_standard": 0.3125,
+      "pred_n": 98,
+      "gold_n": 158,
+      "wall_s_single_pass": 0.5563784820005822
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9625246548323472,
+      "f1_standard": 0.9625246548323472,
+      "pred_n": 253,
+      "gold_n": 254,
+      "wall_s_single_pass": 0.43165643400061526
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.5440313111545988,
+      "f1_standard": 0.5440313111545988,
+      "pred_n": 249,
+      "gold_n": 262,
+      "wall_s_single_pass": 0.40549157400164404
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9911111111111112,
+      "f1_standard": 0.9911111111111112,
+      "pred_n": 226,
+      "gold_n": 224,
+      "wall_s_single_pass": 0.500494495001476
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.8423236514522822,
+      "f1_standard": 0.8423236514522822,
+      "pred_n": 254,
+      "gold_n": 228,
+      "wall_s_single_pass": 0.4619863920015632
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9680851063829787,
+      "f1_standard": 0.9680851063829787,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.4493221190023178
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.32947976878612717,
+      "f1_standard": 0.32947976878612717,
+      "pred_n": 159,
+      "gold_n": 187,
+      "wall_s_single_pass": 0.39701047299968195
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.9940688018979834,
+      "f1_standard": 0.9940688018979834,
+      "pred_n": 424,
+      "gold_n": 419,
+      "wall_s_single_pass": 1.2059854920007638
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.972027972027972,
+      "f1_standard": 0.972027972027972,
+      "pred_n": 428,
+      "gold_n": 430,
+      "wall_s_single_pass": 1.0528440970010706
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 0.49033557399889105
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.5871886120996441,
+      "f1_standard": 0.5871886120996441,
+      "pred_n": 248,
+      "gold_n": 314,
+      "wall_s_single_pass": 0.45023561400012113
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9859943977591037,
+      "f1_standard": 0.9859943977591037,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 0.44263331800175365
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.417910447761194,
+      "f1_standard": 0.417910447761194,
+      "pred_n": 151,
+      "gold_n": 184,
+      "wall_s_single_pass": 0.398219020000397
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9658119658119658,
+      "f1_standard": 0.9682539682539683,
+      "pred_n": 130,
+      "gold_n": 122,
+      "wall_s_single_pass": 0.44699563500034856
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.3315508021390374,
+      "f1_standard": 0.3961352657004831,
+      "pred_n": 84,
+      "gold_n": 123,
+      "wall_s_single_pass": 0.4118949839976267
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9827856025039123,
+      "f1_standard": 0.9833080424886191,
+      "pred_n": 325,
+      "gold_n": 334,
+      "wall_s_single_pass": 0.47082405499895685
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.6057838660578386,
+      "f1_standard": 0.6174298375184638,
+      "pred_n": 337,
+      "gold_n": 340,
+      "wall_s_single_pass": 0.4130956189983408
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9749951166586263,
+     "nopunct_all_lower": 0.5320154922044732
+    },
+    "total_wall_s": 10.702783687996998,
+    "delta_vs_fp32": {
+     "clean": -0.0009130144362042847,
+     "nopunct_all_lower": -0.0020656206538607336
+    }
+   },
+   "matmul_only": {
+    "records": {
+     "English-EWT__clean": {
+      "f1_nonpara": 0.9304029304029304,
+      "f1_standard": 0.9493333333333334,
+      "pred_n": 193,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.5352851069983444
+     },
+     "English-EWT__nopunct_all_lower": {
+      "f1_nonpara": 0.3655913978494624,
+      "f1_standard": 0.5354330708661418,
+      "pred_n": 192,
+      "gold_n": 189,
+      "wall_s_single_pass": 0.41773074500088114
+     },
+     "French-GSD__clean": {
+      "f1_nonpara": 0.9741935483870968,
+      "f1_standard": 0.9741935483870968,
+      "pred_n": 157,
+      "gold_n": 153,
+      "wall_s_single_pass": 0.4760293450017343
+     },
+     "French-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.30708661417322836,
+      "f1_standard": 0.30708661417322836,
+      "pred_n": 96,
+      "gold_n": 158,
+      "wall_s_single_pass": 0.523864908998803
+     },
+     "German-GSD__clean": {
+      "f1_nonpara": 0.9625246548323472,
+      "f1_standard": 0.9625246548323472,
+      "pred_n": 253,
+      "gold_n": 254,
+      "wall_s_single_pass": 0.3969001900004514
+     },
+     "German-GSD__nopunct_all_lower": {
+      "f1_nonpara": 0.549407114624506,
+      "f1_standard": 0.549407114624506,
+      "pred_n": 244,
+      "gold_n": 262,
+      "wall_s_single_pass": 0.4271491670006071
+     },
+     "Hindi-HDTB__clean": {
+      "f1_nonpara": 0.9911111111111112,
+      "f1_standard": 0.9911111111111112,
+      "pred_n": 226,
+      "gold_n": 224,
+      "wall_s_single_pass": 0.5638784149996354
+     },
+     "Hindi-HDTB__nopunct_all_lower": {
+      "f1_nonpara": 0.8481012658227848,
+      "f1_standard": 0.8481012658227848,
+      "pred_n": 246,
+      "gold_n": 228,
+      "wall_s_single_pass": 0.4816054309994797
+     },
+     "Italian-ISDT__clean": {
+      "f1_nonpara": 0.9680851063829787,
+      "f1_standard": 0.9680851063829787,
+      "pred_n": 194,
+      "gold_n": 182,
+      "wall_s_single_pass": 0.4589240159984911
+     },
+     "Italian-ISDT__nopunct_all_lower": {
+      "f1_nonpara": 0.3072289156626506,
+      "f1_standard": 0.3072289156626506,
+      "pred_n": 145,
+      "gold_n": 187,
+      "wall_s_single_pass": 0.4048800710006617
+     },
+     "Korean-Kaist__clean": {
+      "f1_nonpara": 0.9940688018979834,
+      "f1_standard": 0.9940688018979834,
+      "pred_n": 424,
+      "gold_n": 419,
+      "wall_s_single_pass": 1.230184210002335
+     },
+     "Korean-Kaist__nopunct_all_lower": {
+      "f1_nonpara": 0.972027972027972,
+      "f1_standard": 0.972027972027972,
+      "pred_n": 428,
+      "gold_n": 430,
+      "wall_s_single_pass": 1.1412771590003103
+     },
+     "Polish-PDB__clean": {
+      "f1_nonpara": 0.99836867862969,
+      "f1_standard": 0.99836867862969,
+      "pred_n": 307,
+      "gold_n": 306,
+      "wall_s_single_pass": 0.5782135890003701
+     },
+     "Polish-PDB__nopunct_all_lower": {
+      "f1_nonpara": 0.5818181818181818,
+      "f1_standard": 0.5818181818181818,
+      "pred_n": 236,
+      "gold_n": 314,
+      "wall_s_single_pass": 0.5040712499976507
+     },
+     "Russian-SynTagRus__clean": {
+      "f1_nonpara": 0.9859943977591037,
+      "f1_standard": 0.9859943977591037,
+      "pred_n": 180,
+      "gold_n": 177,
+      "wall_s_single_pass": 0.4836276589994668
+     },
+     "Russian-SynTagRus__nopunct_all_lower": {
+      "f1_nonpara": 0.4236760124610592,
+      "f1_standard": 0.4236760124610592,
+      "pred_n": 137,
+      "gold_n": 184,
+      "wall_s_single_pass": 0.40457358499770635
+     },
+     "Spanish-AnCora__clean": {
+      "f1_nonpara": 0.9699570815450643,
+      "f1_standard": 0.9721115537848606,
+      "pred_n": 129,
+      "gold_n": 122,
+      "wall_s_single_pass": 0.41089759199894615
+     },
+     "Spanish-AnCora__nopunct_all_lower": {
+      "f1_nonpara": 0.32967032967032966,
+      "f1_standard": 0.39603960396039606,
+      "pred_n": 79,
+      "gold_n": 123,
+      "wall_s_single_pass": 0.42717834699942614
+     },
+     "Turkish-IMST__clean": {
+      "f1_nonpara": 0.9811912225705329,
+      "f1_standard": 0.9817629179331308,
+      "pred_n": 324,
+      "gold_n": 334,
+      "wall_s_single_pass": 0.5414672500010056
+     },
+     "Turkish-IMST__nopunct_all_lower": {
+      "f1_nonpara": 0.60882800608828,
+      "f1_standard": 0.620384047267356,
+      "pred_n": 337,
+      "gold_n": 340,
+      "wall_s_single_pass": 0.46388369600026635
+     }
+    },
+    "macro_nonpara": {
+     "clean": 0.9755897533518839,
+     "nopunct_all_lower": 0.5293435810198455
+    },
+    "total_wall_s": 11.005167849001737,
+    "delta_vs_fp32": {
+     "clean": -0.00031837774294662946,
+     "nopunct_all_lower": -0.004737531838488462
+    }
+   }
+  }
+ }
+}

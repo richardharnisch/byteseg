@@ -1,0 +1,436 @@
+[
+  {
+    "epoch": 0,
+    "steps_done": 50,
+    "train_loss": 0.5045271866023541,
+    "per_entry": {
+      "English-EWT__dev__clean": {
+        "f1": 0.6506137865911238,
+        "precision": 0.6165548098434005,
+        "recall": 0.688655672163918,
+        "pred": 2235,
+        "gold": 2001,
+        "f1_nonpara": 0.45945945945945943
+      },
+      "English-EWT__dev__nopunct_all_lower": {
+        "f1": 0.5448601525608426,
+        "precision": 0.9715025906735751,
+        "recall": 0.37859666834931854,
+        "pred": 772,
+        "gold": 1981,
+        "f1_nonpara": 0.004765687053216839
+      },
+      "English-GUM__dev__clean": {
+        "f1": 0.8195615514333896,
+        "precision": 0.8741007194244604,
+        "recall": 0.7714285714285715,
+        "pred": 1390,
+        "gold": 1575,
+        "f1_nonpara": 0.7081287506819421
+      },
+      "English-GUM__dev__nopunct_all_lower": {
+        "f1": 0.5281264528126453,
+        "precision": 0.9861111111111112,
+        "recall": 0.36063492063492064,
+        "pred": 576,
+        "gold": 1575,
+        "f1_nonpara": 0.003925417075564279
+      },
+      "French-GSD__dev__clean": {
+        "f1": 0.7326653306613226,
+        "precision": 0.8969578017664377,
+        "recall": 0.6192411924119241,
+        "pred": 1019,
+        "gold": 1476,
+        "f1_nonpara": 0.7326653306613226
+      },
+      "French-GSD__dev__nopunct_all_lower": {
+        "f1": 0.00528750826173166,
+        "precision": 0.10810810810810811,
+        "recall": 0.0027100271002710027,
+        "pred": 37,
+        "gold": 1476,
+        "f1_nonpara": 0.00528750826173166
+      },
+      "German-GSD__dev__clean": {
+        "f1": 0.6348228043143299,
+        "precision": 0.8256513026052105,
+        "recall": 0.5156445556946183,
+        "pred": 499,
+        "gold": 799,
+        "f1_nonpara": 0.6348228043143299
+      },
+      "German-GSD__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 4,
+        "gold": 799,
+        "f1_nonpara": 0.0
+      },
+      "Hindi-HDTB__dev__clean": {
+        "f1": 0.001122334455667789,
+        "precision": 0.008130081300813009,
+        "recall": 0.0006027727546714888,
+        "pred": 123,
+        "gold": 1659,
+        "f1_nonpara": 0.001122334455667789
+      },
+      "Hindi-HDTB__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 1,
+        "gold": 1659,
+        "f1_nonpara": 0.0
+      },
+      "Italian-ISDT__dev__clean": {
+        "f1": 0.6725468577728776,
+        "precision": 0.8892128279883382,
+        "recall": 0.5407801418439716,
+        "pred": 343,
+        "gold": 564,
+        "f1_nonpara": 0.6710963455149502
+      },
+      "Italian-ISDT__dev__nopunct_all_lower": {
+        "f1": 0.007042253521126761,
+        "precision": 0.5,
+        "recall": 0.0035460992907801418,
+        "pred": 4,
+        "gold": 564,
+        "f1_nonpara": 0.0
+      },
+      "Korean-Kaist__dev__clean": {
+        "f1": 0.8901449987711968,
+        "precision": 0.9041437843235147,
+        "recall": 0.8765730880929332,
+        "pred": 2003,
+        "gold": 2066,
+        "f1_nonpara": 0.8901449987711968
+      },
+      "Korean-Kaist__dev__nopunct_all_lower": {
+        "f1": 0.05918189730200174,
+        "precision": 0.29310344827586204,
+        "recall": 0.03291384317521781,
+        "pred": 232,
+        "gold": 2066,
+        "f1_nonpara": 0.05918189730200174
+      },
+      "Polish-PDB__dev__clean": {
+        "f1": 0.7693086857432262,
+        "precision": 0.8760092272202998,
+        "recall": 0.6857787810383748,
+        "pred": 1734,
+        "gold": 2215,
+        "f1_nonpara": 0.7693086857432262
+      },
+      "Polish-PDB__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 15,
+        "gold": 2215,
+        "f1_nonpara": 0.0
+      },
+      "Russian-SynTagRus__dev__clean": {
+        "f1": 0.8853728701040053,
+        "precision": 0.8726281352235551,
+        "recall": 0.8984953963620032,
+        "pred": 9170,
+        "gold": 8906,
+        "f1_nonpara": 0.8852713178294573
+      },
+      "Russian-SynTagRus__dev__nopunct_all_lower": {
+        "f1": 0.004224099599822143,
+        "precision": 0.2111111111111111,
+        "recall": 0.0021333932180552435,
+        "pred": 90,
+        "gold": 8906,
+        "f1_nonpara": 0.0024498886414253897
+      },
+      "Spanish-AnCora__dev__clean": {
+        "f1": 0.7612387612387612,
+        "precision": 0.8472942920681986,
+        "recall": 0.6910519951632407,
+        "pred": 1349,
+        "gold": 1654,
+        "f1_nonpara": 0.7339517625231912
+      },
+      "Spanish-AnCora__dev__nopunct_all_lower": {
+        "f1": 0.17472527472527472,
+        "precision": 0.9578313253012049,
+        "recall": 0.09613059250302297,
+        "pred": 166,
+        "gold": 1654,
+        "f1_nonpara": 0.006613756613756613
+      },
+      "Spanish-GSD__dev__clean": {
+        "f1": 0.7340854149879129,
+        "precision": 0.8419593345656192,
+        "recall": 0.6507142857142857,
+        "pred": 1082,
+        "gold": 1400,
+        "f1_nonpara": 0.7340854149879129
+      },
+      "Spanish-GSD__dev__nopunct_all_lower": {
+        "f1": 0.002828854314002829,
+        "precision": 0.14285714285714285,
+        "recall": 0.0014285714285714286,
+        "pred": 14,
+        "gold": 1400,
+        "f1_nonpara": 0.002828854314002829
+      },
+      "Turkish-BOUN__dev__clean": {
+        "f1": 0.7303679297089511,
+        "precision": 0.7897862232779097,
+        "recall": 0.6792645556690501,
+        "pred": 842,
+        "gold": 979,
+        "f1_nonpara": 0.7303679297089511
+      },
+      "Turkish-BOUN__dev__nopunct_all_lower": {
+        "f1": 0.004028197381671702,
+        "precision": 0.13333333333333333,
+        "recall": 0.002044989775051125,
+        "pred": 15,
+        "gold": 978,
+        "f1_nonpara": 0.004028197381671702
+      },
+      "Turkish-IMST__dev__clean": {
+        "f1": 0.800556586270872,
+        "precision": 0.8172348484848485,
+        "recall": 0.7845454545454545,
+        "pred": 1056,
+        "gold": 1100,
+        "f1_nonpara": 0.7875494071146245
+      },
+      "Turkish-IMST__dev__nopunct_all_lower": {
+        "f1": 0.11340206185567012,
+        "precision": 0.8918918918918919,
+        "recall": 0.060550458715596334,
+        "pred": 74,
+        "gold": 1090,
+        "f1_nonpara": 0.0
+      }
+    },
+    "mean_f1": 0.40485056401493946,
+    "mean_f1_nonpara": 0.3395021441696001
+  },
+  {
+    "epoch": 1,
+    "steps_done": 100,
+    "train_loss": 0.17539077401161193,
+    "per_entry": {
+      "English-EWT__dev__clean": {
+        "f1": 0.702214188883868,
+        "precision": 0.6408247422680412,
+        "recall": 0.7766116941529235,
+        "pred": 2425,
+        "gold": 2001,
+        "f1_nonpara": 0.5498633879781422
+      },
+      "English-EWT__dev__nopunct_all_lower": {
+        "f1": 0.5469774217042972,
+        "precision": 0.9816993464052287,
+        "recall": 0.37910146390711763,
+        "pred": 765,
+        "gold": 1981,
+        "f1_nonpara": 0.006389776357827476
+      },
+      "English-GUM__dev__clean": {
+        "f1": 0.8827278521351178,
+        "precision": 0.8861164427383237,
+        "recall": 0.8793650793650793,
+        "pred": 1563,
+        "gold": 1575,
+        "f1_nonpara": 0.8165503489531406
+      },
+      "English-GUM__dev__nopunct_all_lower": {
+        "f1": 0.5291103865859338,
+        "precision": 0.993006993006993,
+        "recall": 0.36063492063492064,
+        "pred": 572,
+        "gold": 1575,
+        "f1_nonpara": 0.003940886699507389
+      },
+      "French-GSD__dev__clean": {
+        "f1": 0.8810198300283286,
+        "precision": 0.9228486646884273,
+        "recall": 0.8428184281842819,
+        "pred": 1348,
+        "gold": 1476,
+        "f1_nonpara": 0.8810198300283286
+      },
+      "French-GSD__dev__nopunct_all_lower": {
+        "f1": 0.00398671096345515,
+        "precision": 0.10344827586206896,
+        "recall": 0.0020325203252032522,
+        "pred": 29,
+        "gold": 1476,
+        "f1_nonpara": 0.00398671096345515
+      },
+      "German-GSD__dev__clean": {
+        "f1": 0.8112449799196787,
+        "precision": 0.8719424460431655,
+        "recall": 0.7584480600750939,
+        "pred": 695,
+        "gold": 799,
+        "f1_nonpara": 0.8112449799196787
+      },
+      "German-GSD__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 2,
+        "gold": 799,
+        "f1_nonpara": 0.0
+      },
+      "Hindi-HDTB__dev__clean": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 135,
+        "gold": 1659,
+        "f1_nonpara": 0.0
+      },
+      "Hindi-HDTB__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 0,
+        "gold": 1659,
+        "f1_nonpara": 0.0
+      },
+      "Italian-ISDT__dev__clean": {
+        "f1": 0.7915831663326653,
+        "precision": 0.9101382488479263,
+        "recall": 0.700354609929078,
+        "pred": 434,
+        "gold": 564,
+        "f1_nonpara": 0.7907444668008049
+      },
+      "Italian-ISDT__dev__nopunct_all_lower": {
+        "f1": 0.0070546737213403885,
+        "precision": 0.6666666666666666,
+        "recall": 0.0035460992907801418,
+        "pred": 3,
+        "gold": 564,
+        "f1_nonpara": 0.0
+      },
+      "Korean-Kaist__dev__clean": {
+        "f1": 0.954920019389239,
+        "precision": 0.9563106796116505,
+        "recall": 0.9535333978702807,
+        "pred": 2060,
+        "gold": 2066,
+        "f1_nonpara": 0.954920019389239
+      },
+      "Korean-Kaist__dev__nopunct_all_lower": {
+        "f1": 0.01574803149606299,
+        "precision": 0.1827956989247312,
+        "recall": 0.008228460793804453,
+        "pred": 93,
+        "gold": 2066,
+        "f1_nonpara": 0.01574803149606299
+      },
+      "Polish-PDB__dev__clean": {
+        "f1": 0.8625349487418453,
+        "precision": 0.8911892152142513,
+        "recall": 0.8356659142212189,
+        "pred": 2077,
+        "gold": 2215,
+        "f1_nonpara": 0.8625349487418453
+      },
+      "Polish-PDB__dev__nopunct_all_lower": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "pred": 3,
+        "gold": 2215,
+        "f1_nonpara": 0.0
+      },
+      "Russian-SynTagRus__dev__clean": {
+        "f1": 0.8944869574931575,
+        "precision": 0.8899633211070357,
+        "recall": 0.8990568156299125,
+        "pred": 8997,
+        "gold": 8906,
+        "f1_nonpara": 0.8943925756135742
+      },
+      "Russian-SynTagRus__dev__nopunct_all_lower": {
+        "f1": 0.0022371364653243847,
+        "precision": 0.29411764705882354,
+        "recall": 0.0011228385358185494,
+        "pred": 34,
+        "gold": 8906,
+        "f1_nonpara": 0.0004482294935006723
+      },
+      "Spanish-AnCora__dev__clean": {
+        "f1": 0.8849716163728711,
+        "precision": 0.8747784997046663,
+        "recall": 0.8954050785973398,
+        "pred": 1693,
+        "gold": 1654,
+        "f1_nonpara": 0.8733135899967094
+      },
+      "Spanish-AnCora__dev__nopunct_all_lower": {
+        "f1": 0.17372182517866958,
+        "precision": 0.9575757575757575,
+        "recall": 0.09552599758162031,
+        "pred": 165,
+        "gold": 1654,
+        "f1_nonpara": 0.005294506949040371
+      },
+      "Spanish-GSD__dev__clean": {
+        "f1": 0.8669311215290298,
+        "precision": 0.875455207574654,
+        "recall": 0.8585714285714285,
+        "pred": 1373,
+        "gold": 1400,
+        "f1_nonpara": 0.8669311215290298
+      },
+      "Spanish-GSD__dev__nopunct_all_lower": {
+        "f1": 0.0028328611898017,
+        "precision": 0.16666666666666666,
+        "recall": 0.0014285714285714286,
+        "pred": 12,
+        "gold": 1400,
+        "f1_nonpara": 0.0028328611898017
+      },
+      "Turkish-BOUN__dev__clean": {
+        "f1": 0.8073107049608356,
+        "precision": 0.8258547008547008,
+        "recall": 0.7895812053115424,
+        "pred": 936,
+        "gold": 979,
+        "f1_nonpara": 0.8073107049608356
+      },
+      "Turkish-BOUN__dev__nopunct_all_lower": {
+        "f1": 0.0020366598778004076,
+        "precision": 0.25,
+        "recall": 0.0010224948875255625,
+        "pred": 4,
+        "gold": 978,
+        "f1_nonpara": 0.0020366598778004076
+      },
+      "Turkish-IMST__dev__clean": {
+        "f1": 0.8735733099209834,
+        "precision": 0.8446519524617997,
+        "recall": 0.9045454545454545,
+        "pred": 1178,
+        "gold": 1100,
+        "f1_nonpara": 0.8657968313140727
+      },
+      "Turkish-IMST__dev__nopunct_all_lower": {
+        "f1": 0.11418685121107268,
+        "precision": 1.0,
+        "recall": 0.060550458715596334,
+        "pred": 66,
+        "gold": 1090,
+        "f1_nonpara": 0.0
+      }
+    },
+    "mean_f1": 0.4465927405423607,
+    "mean_f1_nonpara": 0.38520386416355373
+  }
+]

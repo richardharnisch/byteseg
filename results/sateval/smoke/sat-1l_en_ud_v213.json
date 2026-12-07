@@ -1,0 +1,25 @@
+{
+  "model": "sat-1l",
+  "lang": "en",
+  "dataset": "ud",
+  "threshold": 0.025,
+  "n_sentences": 1096,
+  "n_chars": 100727,
+  "n_predicted": 1148,
+  "seconds": 130.5099173579947,
+  "exact_join": true,
+  "ours": {
+    "ours_k10": {
+      "f1": 0.8985221674876848,
+      "recall": 0.9249492900608519,
+      "precision": 0.8735632183908046
+    }
+  },
+  "wtpsplit_f1_k10": 0.8985221674876848,
+  "released": {
+    "model": "sat-1l",
+    "lang": "en",
+    "dataset": "ud",
+    "u": 0.8986653484923381
+  }
+}

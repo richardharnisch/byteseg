@@ -1,0 +1,21 @@
+  multi clean param=1e-06: macro dev F1 0.9487 (fit 81s)
+  multi clean param=1e-05: macro dev F1 0.9405 (fit 88s)
+  multi clean param=0.0001: macro dev F1 0.9279 (fit 95s)
+English-EWT clean lex_lr_multi: param 1e-06 thr 0.23 test F1 0.8546 AP 0.9043
+English-GUM clean lex_lr_multi: param 1e-06 thr 0.67 test F1 0.9506 AP 0.9854
+English-PUD clean lex_lr_multi: param 1e-06 thr 0.26 test F1 0.9742 AP 0.9991
+French-GSD clean lex_lr_multi: param 1e-06 thr 0.68 test F1 0.9631 AP 0.9926
+German-GSD clean lex_lr_multi: param 1e-06 thr 0.66 test F1 0.8917 AP 0.9580
+Hindi-HDTB clean lex_lr_multi: param 1e-06 thr 0.53 test F1 0.9961 AP 0.9963
+Italian-ISDT clean lex_lr_multi: param 1e-06 thr 0.09 test F1 0.9736 AP 0.9960
+Korean-Kaist clean lex_lr_multi: param 1e-06 thr 0.53 test F1 0.9991 AP 1.0000
+Polish-PDB clean lex_lr_multi: param 1e-06 thr 0.78 test F1 0.9729 AP 0.9941
+Russian-PUD clean lex_lr_multi: param 1e-06 thr 0.58 test F1 0.9942 AP 0.9996
+Russian-SynTagRus clean lex_lr_multi: param 1e-06 thr 0.58 test F1 0.9884 AP 0.9994
+Russian-Taiga clean lex_lr_multi: param 1e-06 thr 0.05 test F1 0.8142 AP 0.9709
+Spanish-AnCora clean lex_lr_multi: param 1e-06 thr 0.66 test F1 0.9891 AP 0.9973
+Spanish-GSD clean lex_lr_multi: param 1e-06 thr 0.61 test F1 0.9750 AP 0.9929
+Spanish-PUD clean lex_lr_multi: param 1e-06 thr 0.65 test F1 0.9731 AP 0.9932
+Turkish-BOUN clean lex_lr_multi: param 1e-06 thr 0.45 test F1 0.9318 AP 0.9761
+Turkish-IMST clean lex_lr_multi: param 1e-06 thr 0.62 test F1 0.9830 AP 0.9980
+records: 17 -> /home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/results/lexical/results__multi_clean.json

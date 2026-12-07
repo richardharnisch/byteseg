@@ -1,0 +1,104 @@
+=== English-EWT/dev: 126,855 chars, 2,001 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.83101 (fit 3s, 0.1s)
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/pysbd/segmenter.py:66: SyntaxWarning: invalid escape sequence '\s'
+  for match in re.finditer('{0}\s*'.format(re.escape(sent)), self.original_text):
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/pysbd/lang/arabic.py:29: SyntaxWarning: invalid escape sequence '\.'
+  txt = re.sub('(?<={0})\.'.format(am), '∯', txt)
+/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/pysbd/lang/persian.py:29: SyntaxWarning: invalid escape sequence '\.'
+  txt = re.sub('(?<={0})\.'.format(am), '∯', txt)
+  pysbd:   F1 0.90799 (0.7s)
+saved -> results/eval_raw.json
+=== English-EWT/test: 126,391 chars, 2,077 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.80307 (fit 3s, 0.1s)
+  pysbd:   F1 0.91080 (0.8s)
+saved -> results/eval_raw.json
+=== English-GUM/dev: 137,933 chars, 1,575 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.93140 (fit 3s, 0.1s)
+  pysbd:   F1 0.96683 (0.7s)
+saved -> results/eval_raw.json
+=== English-GUM/test: 144,371 chars, 1,464 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.92423 (fit 2s, 0.0s)
+  pysbd:   F1 0.96810 (0.5s)
+saved -> results/eval_raw.json
+=== English-PUD/test: 111,929 chars, 1,000 gold (need: ['punkt', 'pysbd'])
+  pysbd:   F1 0.99800 (0.3s)
+saved -> results/eval_raw.json
+=== French-GSD/dev: 182,961 chars, 1,476 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97746 (fit 3s, 0.0s)
+  pysbd:   F1 0.71724 (7.6s)
+saved -> results/eval_raw.json
+=== French-GSD/test: 49,638 chars, 416 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.96098 (fit 3s, 0.0s)
+  pysbd:   F1 0.61921 (0.6s)
+saved -> results/eval_raw.json
+=== German-GSD/dev: 72,740 chars, 799 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97304 (fit 3s, 0.0s)
+  pysbd:   F1 0.54919 (1.0s)
+saved -> results/eval_raw.json
+=== German-GSD/test: 98,021 chars, 977 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.91066 (fit 3s, 0.0s)
+  pysbd:   F1 0.79672 (1.8s)
+saved -> results/eval_raw.json
+=== Italian-ISDT/dev: 60,594 chars, 564 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.93492 (fit 2s, 0.0s)
+  pysbd:   F1 0.86301 (3.3s)
+saved -> results/eval_raw.json
+=== Italian-ISDT/test: 53,367 chars, 482 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.96603 (fit 3s, 0.0s)
+  pysbd:   F1 0.84954 (5.8s)
+saved -> results/eval_raw.json
+=== Polish-PDB/dev: 203,785 chars, 2,215 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.96812 (fit 3s, 0.1s)
+  pysbd:   F1 0.74199 (2.2s)
+saved -> results/eval_raw.json
+=== Polish-PDB/test: 196,170 chars, 2,215 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97312 (fit 3s, 0.1s)
+  pysbd:   F1 0.85062 (2.4s)
+saved -> results/eval_raw.json
+=== Russian-PUD/test: 118,312 chars, 1,000 gold (need: ['punkt', 'pysbd'])
+  pysbd:   F1 0.99155 (0.6s)
+saved -> results/eval_raw.json
+=== Russian-SynTagRus/dev: 891,365 chars, 8,906 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97656 (fit 11s, 0.3s)
+  pysbd:   F1 0.86468 (1197.6s)
+saved -> results/eval_raw.json
+=== Russian-SynTagRus/test: 903,087 chars, 8,800 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97541 (fit 17s, 0.4s)
+  pysbd:   F1 0.86535 (32459.4s)
+saved -> results/eval_raw.json
+=== Russian-Taiga/dev: 89,257 chars, 1,260 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.63158 (fit 22s, 0.0s)
+  pysbd: ERROR segment mismatch at text pos 7053: expected 'С', got 'Т' (context: 'на, мягкий текстиль и глянцевая мебель. Теплые, мягкие цвета')
+saved -> results/eval_raw.json
+=== Russian-Taiga/test: 82,790 chars, 1,217 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.82464 (fit 22s, 0.0s)
+  pysbd:   F1 0.88674 (2.5s)
+saved -> results/eval_raw.json
+=== Spanish-AnCora/dev: 277,373 chars, 1,654 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.97992 (fit 6s, 0.1s)
+  pysbd:   F1 0.97353 (3.0s)
+saved -> results/eval_raw.json
+=== Spanish-AnCora/test: 278,948 chars, 1,721 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.98522 (fit 5s, 0.1s)
+  pysbd:   F1 0.97231 (3.1s)
+saved -> results/eval_raw.json
+=== Spanish-GSD/dev: 192,575 chars, 1,400 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.98121 (fit 5s, 0.1s)
+  pysbd:   F1 0.53055 (83.7s)
+saved -> results/eval_raw.json
+=== Spanish-GSD/test: 62,068 chars, 427 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.96519 (fit 5s, 0.0s)
+  pysbd:   F1 0.85865 (9.2s)
+saved -> results/eval_raw.json
+=== Spanish-PUD/test: 124,449 chars, 1,000 gold (need: ['punkt', 'pysbd'])
+  pysbd:   F1 0.98897 (0.9s)
+saved -> results/eval_raw.json
+=== Turkish-IMST/dev: 64,239 chars, 1,100 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.94278 (fit 1s, 0.0s)
+  pysbd: ERROR Provide valid language ID i.e. ISO code. Available codes are : {'nl', 'fa', 'hi', 'fr', 'my', 'am', 'el', 'ja', 'en', 'ar', 'sk', 'da', 'mr', 'kk', 'bg', 'it', 'zh', 'ur', 'hy', 'ru', 'de', 'es', 'pl'}
+saved -> results/eval_raw.json
+=== Turkish-IMST/test: 59,815 chars, 1,100 gold (need: ['punkt', 'pysbd'])
+  punkt:   F1 0.94497 (fit 1s, 0.0s)
+  pysbd: ERROR Provide valid language ID i.e. ISO code. Available codes are : {'nl', 'fa', 'hi', 'fr', 'my', 'am', 'el', 'ja', 'en', 'ar', 'sk', 'da', 'mr', 'kk', 'bg', 'it', 'zh', 'ur', 'hy', 'ru', 'de', 'es', 'pl'}
+saved -> results/eval_raw.json
+done
