@@ -10,6 +10,7 @@
 #
 # Usage:   bash scripts/setup/make_envs.sh            # all environments
 #          bash scripts/setup/make_envs.sh main       # only .venv
+#          Unknown arguments are rejected with a usage message and exit 2.
 # Requires: uv (https://docs.astral.sh/uv/), network access, ~6 GB disk
 # for all environments (torch wheels included).
 set -euo pipefail
@@ -35,7 +36,35 @@ make_env () {  # make_env <env path> <requirements name> <python> [torch pin]
   echo "[ok]  $path"
 }
 
+ENVS="main ersatz nnsplit trankit fullpunct sateval corpus distill0_data"
+
+usage () {
+  cat <<'USAGE'
+Usage: bash scripts/setup/make_envs.sh [env]
+Environments: main ersatz nnsplit trankit fullpunct sateval corpus distill0_data
+No argument: all environments. -h/--help prints this help. Unknown
+arguments are rejected with this message and exit 2.
+USAGE
+}
+
+if [ $# -gt 1 ]; then
+  echo "make_envs.sh: too many arguments ($*)" >&2
+  echo >&2
+  usage
+  exit 2
+fi
 wanted="${1:-all}"
+case "$wanted" in
+  -h|--help) usage; exit 0 ;;
+  all) ;;
+  *) case " $ENVS " in
+       *" $wanted "*) ;;
+       *) echo "make_envs.sh: unknown environment '$wanted'" >&2
+          echo >&2
+          usage
+          exit 2 ;;
+     esac ;;
+esac
 
 want () { [ "$wanted" = "all" ] || [ "$wanted" = "$1" ]; }
 

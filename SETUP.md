@@ -21,8 +21,9 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 \
 ```
 
 `fetch_assets.sh` and `rebuild_caches.sh` take a section name to run a
-single part (e.g. `fetch_assets.sh sepp`, `rebuild_caches.sh decontam`);
-both are idempotent/resumable. `gh` (logged in) is required for the SEPP
+single part (e.g. `fetch_assets.sh sepp`, `rebuild_caches.sh decontam`;
+unknown arguments are rejected with a usage message and a non-zero exit,
+`--check` is an alias of `check`); both are idempotent/resumable. `gh` (logged in) is required for the SEPP
 release asset; `perl` for `scripts/check_port.py`; `unzip` for SEPP.
 
 ## Disk needs (approx., measured on the source machine 2026-12-07)

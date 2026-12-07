@@ -10,6 +10,7 @@
 #
 # Usage: bash scripts/setup/rebuild_caches.sh            # run all sections
 #        bash scripts/setup/rebuild_caches.sh <section>  # run one section
+#        Unknown arguments are rejected with a usage message and exit 2.
 # Sections: built corr-maps lexical-cache sepp-convert sepp-roundtrip
 #           decontam speed2-onnx distill0-smoke probes
 set -euo pipefail
@@ -17,7 +18,33 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/.venv/bin/python"
 
-WANT="${*:-}"
+CACHE_SECTIONS="built corr-maps lexical-cache sepp-convert sepp-roundtrip decontam speed2-onnx distill0-smoke probes"
+
+usage () {
+  cat <<'USAGE'
+Usage: bash scripts/setup/rebuild_caches.sh [section ...]
+Sections: built corr-maps lexical-cache sepp-convert sepp-roundtrip decontam
+          speed2-onnx distill0-smoke probes
+No argument: ALL sections, in dependency order (heavy). A leading '--' is
+accepted (e.g. --decontam == decontam); unknown arguments are rejected
+with this message and exit 2; -h/--help prints this help.
+USAGE
+}
+
+WANT=""
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+    --*) arg="${arg#--}" ;;
+  esac
+  case " $CACHE_SECTIONS " in
+    *" $arg "*) WANT="$WANT${WANT:+ }$arg" ;;
+    *) echo "rebuild_caches.sh: unknown argument '$arg'" >&2
+       echo >&2
+       usage
+       exit 2 ;;
+  esac
+done
 want () { [ "$WANT" = "" ] || case " $WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
 hdr () { echo; echo "=== $1 ==="; }
 

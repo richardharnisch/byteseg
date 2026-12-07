@@ -16,6 +16,11 @@
 #             HF API revision lookup, gh release view for release assets
 #   verify    sha256sum -c over everything downloaded
 #
+# Usage: bash scripts/setup/fetch_assets.sh [section ...] | check | verify
+#   Unknown arguments are rejected with a usage message and exit 2;
+#   --check is accepted as an alias of check; no argument = all download
+#   sections (check and verify are never run implicitly).
+#
 # HF_HOME: the 'hf' section downloads into the DEFAULT HF cache unless
 # HF_HOME is set (then into $HF_HOME) - a cluster can pre-download with
 #   HF_HOME=/path/to/hf_home bash scripts/setup/fetch_assets.sh hf
@@ -33,8 +38,42 @@ PY_SATEVAL="$ROOT/envs/sateval/bin/python"
 GH_REPO="richardharnisch/sat-cascade"
 RELEASE_TAG="artifacts-2026-12"
 
-WANT="${*:-}"
-want () { [ "$WANT" = "" ] || case " $WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
+DOWNLOAD_SECTIONS="git ud-tarballs eval-ud sepp hf hf-sateval trankit udpipe tweets stanza nltk home-models misc"
+SPECIAL_SECTIONS="check verify"
+
+usage () {
+  cat <<'USAGE'
+Usage: bash scripts/setup/fetch_assets.sh [section ...] | check | verify
+
+Sections (default when no argument is given: all download sections):
+  git ud-tarballs eval-ud sepp hf hf-sateval trankit udpipe tweets
+  stanza nltk home-models misc
+Special modes:
+  check    verify every pinned source resolves, no downloads (GitHub
+           commits/tags via gh api / git ls-remote, HTTP HEAD for URLs,
+           HF API revision lookup, gh release view for release assets)
+  verify   sha256sum -c over everything downloaded
+A leading '--' is accepted as an alias prefix (e.g. --check == check);
+unknown arguments are rejected. -h / --help prints this help.
+USAGE
+}
+
+WANT=""
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+    --*) arg="${arg#--}" ;;
+  esac
+  case " $DOWNLOAD_SECTIONS $SPECIAL_SECTIONS " in
+    *" $arg "*) WANT="$WANT${WANT:+ }$arg" ;;
+    *) echo "fetch_assets.sh: unknown argument '$arg'" >&2
+       echo >&2
+       usage
+       exit 2 ;;
+  esac
+done
+[ -n "$WANT" ] || WANT="$DOWNLOAD_SECTIONS"
+want () { case " $WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
 
 hf_snapshot () {  # hf_snapshot <repo id> <revision> [allow_patterns...]
   "$PY" - "$@" <<'PYEOF'
