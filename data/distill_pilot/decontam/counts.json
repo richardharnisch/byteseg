@@ -1,0 +1,242 @@
+{
+ "en": {
+  "n_sentences_ge30": 6032,
+  "sources": [
+   {
+    "treebank": "English-EWT",
+    "split": "dev",
+    "n_sentences": 2001
+   },
+   {
+    "treebank": "English-EWT",
+    "split": "test",
+    "n_sentences": 2077
+   },
+   {
+    "treebank": "English-GUM",
+    "split": "dev",
+    "n_sentences": 1575
+   },
+   {
+    "treebank": "English-GUM",
+    "split": "test",
+    "n_sentences": 1464
+   },
+   {
+    "treebank": "English-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "de": {
+  "n_sentences_ge30": 2623,
+  "sources": [
+   {
+    "treebank": "German-GSD",
+    "split": "dev",
+    "n_sentences": 799
+   },
+   {
+    "treebank": "German-GSD",
+    "split": "test",
+    "n_sentences": 977
+   },
+   {
+    "treebank": "German-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "fr": {
+  "n_sentences_ge30": 2843,
+  "sources": [
+   {
+    "treebank": "French-GSD",
+    "split": "dev",
+    "n_sentences": 1476
+   },
+   {
+    "treebank": "French-GSD",
+    "split": "test",
+    "n_sentences": 416
+   },
+   {
+    "treebank": "French-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "es": {
+  "n_sentences_ge30": 6022,
+  "sources": [
+   {
+    "treebank": "Spanish-AnCora",
+    "split": "dev",
+    "n_sentences": 1654
+   },
+   {
+    "treebank": "Spanish-AnCora",
+    "split": "test",
+    "n_sentences": 1721
+   },
+   {
+    "treebank": "Spanish-GSD",
+    "split": "dev",
+    "n_sentences": 1400
+   },
+   {
+    "treebank": "Spanish-GSD",
+    "split": "test",
+    "n_sentences": 427
+   },
+   {
+    "treebank": "Spanish-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "ru": {
+  "n_sentences_ge30": 18599,
+  "sources": [
+   {
+    "treebank": "Russian-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   },
+   {
+    "treebank": "Russian-SynTagRus",
+    "split": "dev",
+    "n_sentences": 8906
+   },
+   {
+    "treebank": "Russian-SynTagRus",
+    "split": "test",
+    "n_sentences": 8800
+   },
+   {
+    "treebank": "Russian-Taiga",
+    "split": "dev",
+    "n_sentences": 1260
+   },
+   {
+    "treebank": "Russian-Taiga",
+    "split": "test",
+    "n_sentences": 1217
+   }
+  ]
+ },
+ "pl": {
+  "n_sentences_ge30": 4952,
+  "sources": [
+   {
+    "treebank": "Polish-PDB",
+    "split": "dev",
+    "n_sentences": 2215
+   },
+   {
+    "treebank": "Polish-PDB",
+    "split": "test",
+    "n_sentences": 2215
+   },
+   {
+    "treebank": "Polish-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "it": {
+  "n_sentences_ge30": 1966,
+  "sources": [
+   {
+    "treebank": "Italian-ISDT",
+    "split": "dev",
+    "n_sentences": 564
+   },
+   {
+    "treebank": "Italian-ISDT",
+    "split": "test",
+    "n_sentences": 482
+   },
+   {
+    "treebank": "Italian-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "tr": {
+  "n_sentences_ge30": 3939,
+  "sources": [
+   {
+    "treebank": "Turkish-BOUN",
+    "split": "dev",
+    "n_sentences": 979
+   },
+   {
+    "treebank": "Turkish-BOUN",
+    "split": "test",
+    "n_sentences": 979
+   },
+   {
+    "treebank": "Turkish-IMST",
+    "split": "dev",
+    "n_sentences": 1100
+   },
+   {
+    "treebank": "Turkish-IMST",
+    "split": "test",
+    "n_sentences": 1100
+   },
+   {
+    "treebank": "Turkish-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "hi": {
+  "n_sentences_ge30": 4284,
+  "sources": [
+   {
+    "treebank": "Hindi-HDTB",
+    "split": "dev",
+    "n_sentences": 1659
+   },
+   {
+    "treebank": "Hindi-HDTB",
+    "split": "test",
+    "n_sentences": 1684
+   },
+   {
+    "treebank": "Hindi-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ },
+ "ko": {
+  "n_sentences_ge30": 4218,
+  "sources": [
+   {
+    "treebank": "Korean-Kaist",
+    "split": "dev",
+    "n_sentences": 2066
+   },
+   {
+    "treebank": "Korean-Kaist",
+    "split": "test",
+    "n_sentences": 2287
+   },
+   {
+    "treebank": "Korean-PUD",
+    "split": "test",
+    "n_sentences": 1000
+   }
+  ]
+ }
+}
