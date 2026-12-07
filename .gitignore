@@ -1,0 +1,53 @@
+# sat-cascade standalone repository.
+# Everything not ignored here is committed. The blocks below are either
+# recreatable with scripts/setup/make_envs.sh + fetch_assets.sh +
+# rebuild_caches.sh (see SETUP.md) or regenerable pipeline outputs.
+
+# --- Python environments (recreate with scripts/setup/make_envs.sh) ---
+.venv/
+envs/
+scripts/distill0/.venv_data/
+**/__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+
+# --- ephemeral run state ---
+*.pid
+
+# --- third-party downloads (re-fetch with scripts/setup/fetch_assets.sh,
+#     verify with ASSETS.sha256) ---
+data/ud/
+data/ud219/
+data/ud-tools/
+data/sateval/external/
+data/sateval/hf_home/
+data/sateval/wtpsplit_repo/
+data/cache/
+data/sepp/raw/
+data/sepp/extracted/
+results/baselines/trankit_models/
+results/baselines/udpipe_models/
+
+# --- regenerable caches and bulk outputs (scripts/setup/rebuild_caches.sh) ---
+results/lexical/cache/
+data/sepp/en/
+data/sepp/de/
+data/sepp/fr/
+data/sepp/it/
+results/sepp/roundtrip/preds/
+results/probes/stride64/
+results/speed2/int8/
+results/speed2/students/
+data/corpus/decontam/*.npy
+data/corpus/decontam/parts/
+
+# --- distill0 checkpoints and ONNX exports (JSON summaries stay in git;
+#     the .pt/.onnx files exceed the 50 MB file limit) ---
+results/distill0/**/*.pt
+results/distill0/**/onnx/
+
+# --- files over the 50 MB git limit, regenerable exactly:
+#     deterministic clean->corrupted index maps from the corpus text,
+#     scripts/distill0/rebuild_corr_maps.py ---
+data/distill_pilot/targets/*/corr_train_map.npz

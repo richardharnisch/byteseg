@@ -1,0 +1,37 @@
+# ersatz environment (envs/ersatz) - Python 3.9.23
+# torch is the CPU wheel: install with --index-url https://download.pytorch.org/whl/cpu (see scripts/setup/make_envs.sh)
+# Generated with: uv pip freeze --python envs/ersatz/bin/python
+absl-py==2.3.1
+cachetools==4.2.4
+certifi==2022.12.7
+charset-normalizer==2.1.1
+ersatz==1.0.0
+google-auth==1.35.0
+google-auth-oauthlib==0.4.6
+grpcio==1.80.1
+idna==3.4
+importlib-metadata==7.1.0
+markdown==3.9
+markupsafe==3.0.2
+numpy==1.26.4
+oauthlib==4.0.1
+packaging==24.1
+progressbar2==4.5.0
+protobuf==6.33.6
+pyasn1==0.6.5
+pyasn1-modules==0.4.2
+python-utils==3.9.1
+requests==2.28.1
+requests-oauthlib==2.0.0
+rsa==4.9.1
+sentencepiece==0.1.95
+setuptools==78.1.0
+six==1.17.0
+tensorboard==2.4.1
+tensorboard-plugin-wit==1.8.1
+torch==1.7.1+cpu
+typing-extensions==4.16.0
+urllib3==1.26.13
+werkzeug==3.1.9
+wheel==0.48.0
+zipp==3.19.2

@@ -1,0 +1,362 @@
+#!/usr/bin/env bash
+# Re-download every third-party asset that is excluded from git, at the
+# exact pinned version (commit / tag / hub revision / URL+SHA-256), into the
+# paths the code expects. Idempotent: an existing target is skipped, so the
+# script can be re-run after a partial download.
+#
+# Checksums: ASSETS.sha256 (repo-relative files) and ASSETS.home.sha256
+# (runtime model caches under $HOME).
+#
+# Sections (default: all download sections):
+#   git ud-tarballs eval-ud sepp hf hf-sateval trankit udpipe tweets
+#   stanza nltk home-models misc
+# Special modes:
+#   check     verify every source resolves (no full downloads):
+#             GitHub commit existence via gh api, HTTP HEAD for URLs,
+#             HF API revision lookup, gh release view for release assets
+#   verify    sha256sum -c over everything downloaded
+#
+# HF_HOME: the 'hf' section downloads into the DEFAULT HF cache unless
+# HF_HOME is set (then into $HF_HOME) - a cluster can pre-download with
+#   HF_HOME=/path/to/hf_home bash scripts/setup/fetch_assets.sh hf
+#
+# Sizes (on-disk, measured 2026-12-07): data/ud 0.7 GB, data/ud219 0.9 GB,
+# data/ud-tools 6 MB, wtpsplit_repo 92 MB, sateval/external 2.8 GB,
+# sateval/hf_home 2.3 GB, SEPP raw+extracted 2.5 GB, trankit_models 2.5 GB,
+# udpipe_models 0.2 GB, default-cache HF models ~10 GB, stanza ~8 GB,
+# $HOME ersatz+nnsplit models 0.1 GB.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+PY="$ROOT/.venv/bin/python"
+PY_SATEVAL="$ROOT/envs/sateval/bin/python"
+GH_REPO="richardharnisch/sat-cascade"
+RELEASE_TAG="artifacts-2026-12"
+
+WANT="${*:-}"
+want () { [ "$WANT" = "" ] || case " $WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
+
+hf_snapshot () {  # hf_snapshot <repo id> <revision> [allow_patterns...]
+  "$PY" - "$@" <<'PYEOF'
+import sys
+from huggingface_hub import snapshot_download
+repo, rev = sys.argv[1], sys.argv[2]
+allow = sys.argv[3:] or None
+print(f"[hf] {repo}@{rev[:12]} -> {snapshot_download(repo_id=repo, revision=rev, allow_patterns=allow)}")
+PYEOF
+}
+
+clone_at () {  # clone_at <dest> <url> <commit>
+  local dest="$1" url="$2" commit="$3"
+  if [ -e "$dest" ]; then echo "[skip] $dest"; return 0; fi
+  echo "[clone] $dest @ $commit"
+  mkdir -p "$(dirname "$dest")"
+  git clone --quiet "$url" "$dest"
+  git -C "$dest" checkout --quiet --detach "$commit"
+}
+
+fetch_url () {  # fetch_url <url> <dest>
+  local url="$1" dest="$2"
+  if [ -e "$dest" ]; then echo "[skip] $dest"; return 0; fi
+  mkdir -p "$(dirname "$dest")"
+  echo "[get] $url"
+  curl -fsSL --retry 3 --retry-delay 5 -o "$dest" "$url"
+}
+
+# =========================================================================
+if want git; then
+echo "== git-cloned sources (pinned commits) =="
+clone_at data/ud-tools https://github.com/UniversalDependencies/tools 41e70016dd96b88b9a6c3b78b9df4e93624ea024
+# --- data/ud: UD master clones (as of 2026-11-10; per-repo recorded commit) ---
+clone_at data/ud/UD_English-EWT https://github.com/UniversalDependencies/UD_English-EWT 491be069d36e378f67c29f183699eea88308ea42
+clone_at data/ud/UD_English-GUM https://github.com/UniversalDependencies/UD_English-GUM 8e168382a25686ca6253deb7c4ef839494ddb154
+clone_at data/ud/UD_English-PUD https://github.com/UniversalDependencies/UD_English-PUD a697bab43d4111073356de0df5802488bca3de7e
+clone_at data/ud/UD_French-GSD https://github.com/UniversalDependencies/UD_French-GSD 7110d4660ba088b630eb5928a6a1d35523898e05
+clone_at data/ud/UD_German-GSD https://github.com/UniversalDependencies/UD_German-GSD f223fbc336bcbf445ccc3a9c05d5833023cb6148
+clone_at data/ud/UD_Italian-ISDT https://github.com/UniversalDependencies/UD_Italian-ISDT 155bd688b87b02a0df4dfc36908546a3cf274688
+clone_at data/ud/UD_Polish-PDB https://github.com/UniversalDependencies/UD_Polish-PDB d5c68e37e7c927028907b5a8b7bbc6e77a0f393c
+clone_at data/ud/UD_Russian-PUD https://github.com/UniversalDependencies/UD_Russian-PUD 0e7758a9bb7f85c51c9aaef64a707df7ae321bdc
+clone_at data/ud/UD_Russian-SynTagRus https://github.com/UniversalDependencies/UD_Russian-SynTagRus 8b32a94d090be3f023c0c7bbd30804c84efe5f96
+clone_at data/ud/UD_Russian-Taiga https://github.com/UniversalDependencies/UD_Russian-Taiga 445ea57e47a3adae3146d0a42d2a8876214f2d20
+clone_at data/ud/UD_Spanish-AnCora https://github.com/UniversalDependencies/UD_Spanish-AnCora 3ea1f747220979d91787a6d04b85734a42bf22a4
+clone_at data/ud/UD_Spanish-GSD https://github.com/UniversalDependencies/UD_Spanish-GSD 1b694f5c6bbeed3b130c6eeae75d70836a360832
+clone_at data/ud/UD_Spanish-PUD https://github.com/UniversalDependencies/UD_Spanish-PUD 60d321d863e5863d3b3ef31766cdcdd0fb4ebddc
+clone_at data/ud/UD_Turkish-IMST https://github.com/UniversalDependencies/UD_Turkish-IMST 2301d245401cc5f90ee5491c9396ba6e451a146a
+# --- data/ud219: UD r2.19 clones (exact recorded commit per repo; some
+#     treebanks have no r2.19 tag and sit at their newest tag <= r2.19) ---
+clone_at data/ud219/UD_English-EWT https://github.com/UniversalDependencies/UD_English-EWT.git 6b021622f3ab7902730f313fa5955a8b8cdd52b8
+clone_at data/ud219/UD_English-GUM https://github.com/UniversalDependencies/UD_English-GUM.git e92f501b037ebd38387d7479b99aa2a0c45b779e
+clone_at data/ud219/UD_English-PUD https://github.com/UniversalDependencies/UD_English-PUD.git b476442618b0bd52c973bbc0235205397f765f03
+clone_at data/ud219/UD_French-GSD https://github.com/UniversalDependencies/UD_French-GSD.git 8759a998981de2e5e144d92c4fcdcee143ce99b2
+clone_at data/ud219/UD_French-PUD https://github.com/UniversalDependencies/UD_French-PUD.git 39795fdf1dfbe2c51a8a77256c41cd97c8107b01
+clone_at data/ud219/UD_German-GSD https://github.com/UniversalDependencies/UD_German-GSD.git 81d8c3612a88f5867fd089e9c0a5466ef230078b
+clone_at data/ud219/UD_German-PUD https://github.com/UniversalDependencies/UD_German-PUD.git 7240e319b194315c513aa922f1792d7338e1bee7
+clone_at data/ud219/UD_Hindi-HDTB https://github.com/UniversalDependencies/UD_Hindi-HDTB.git 54967649fa207179d8a2ff9a3c6acaa201445766
+clone_at data/ud219/UD_Hindi-PUD https://github.com/UniversalDependencies/UD_Hindi-PUD.git 7359d835b662849e1091007c8d57a81f2bb359eb
+clone_at data/ud219/UD_Italian-ISDT https://github.com/UniversalDependencies/UD_Italian-ISDT.git 4852011b996b9ec30d884a7a48e1118d0ce928f6
+clone_at data/ud219/UD_Italian-PUD https://github.com/UniversalDependencies/UD_Italian-PUD.git 85b341bc75e399cdaf278168fe5a9467ce8f7328
+clone_at data/ud219/UD_Korean-Kaist https://github.com/UniversalDependencies/UD_Korean-Kaist.git 1fbabb639c195dc246cecf436fffc96c49f3ec90
+clone_at data/ud219/UD_Korean-PUD https://github.com/UniversalDependencies/UD_Korean-PUD.git ff0088129730dde47c0b36004c64ac173df782f5
+clone_at data/ud219/UD_Polish-PDB https://github.com/UniversalDependencies/UD_Polish-PDB.git 52f3630b7a72d0ded5aa9be6b0d3263e6c6cf775
+clone_at data/ud219/UD_Polish-PUD https://github.com/UniversalDependencies/UD_Polish-PUD.git 4ef4759414902ce01a5c44de5cc94ecf02cd4bf7
+clone_at data/ud219/UD_Russian-PUD https://github.com/UniversalDependencies/UD_Russian-PUD.git 878b61922328a8cecdec890a4352de981fcae5da
+clone_at data/ud219/UD_Russian-SynTagRus https://github.com/UniversalDependencies/UD_Russian-SynTagRus.git 26a8054a4ec7262af0d962534ee69e3c47218419
+clone_at data/ud219/UD_Russian-Taiga https://github.com/UniversalDependencies/UD_Russian-Taiga.git 25ec1a29bedcb51b8ca48f31b26f2cd8818739db
+clone_at data/ud219/UD_Spanish-AnCora https://github.com/UniversalDependencies/UD_Spanish-AnCora.git bdb41b5f95db8e0a64217fcb8d15cd5ad38c34db
+clone_at data/ud219/UD_Spanish-GSD https://github.com/UniversalDependencies/UD_Spanish-GSD.git c262f3ca7897ea3b7719731d5958948614e3a214
+clone_at data/ud219/UD_Spanish-PUD https://github.com/UniversalDependencies/UD_Spanish-PUD.git e7ae2691ecf36988467016f57647dffb43d047bd
+clone_at data/ud219/UD_Turkish-BOUN https://github.com/UniversalDependencies/UD_Turkish-BOUN.git 0def94a229dcbc28d32192b0138b560c075c6d87
+clone_at data/ud219/UD_Turkish-IMST https://github.com/UniversalDependencies/UD_Turkish-IMST.git 64da444f835fdb32630ebd9c3f1f00760dbf3c53
+clone_at data/ud219/UD_Turkish-PUD https://github.com/UniversalDependencies/UD_Turkish-PUD.git c1eaa2fabb3c615451cd3f12b35390f45aefaa7f
+clone_at data/sateval/wtpsplit_repo https://github.com/segment-any-text/wtpsplit 3ef928c8e163d11dc6f6336ad610bff2ffe0bda4
+clone_at data/sateval/external/ersatz-test-suite https://github.com/rewicks/ersatz-test-suite 062b4dc8881f9d3fafde8c71e0157474404ff486
+clone_at data/sateval/external/MultiLegalSBD https://github.com/tobiasbrugger/MultiLegalSBD cd96f9790462e301d0eedf3f48a050c5f5319827
+clone_at data/sateval/external/code-switching/CanVEC https://github.com/Bak3rLi/CanVEC 7059d2a83622088ed9a607e52f636e26ca2a922f
+clone_at data/sateval/external/code-switching/Denglisch https://github.com/HaifaCLG/Denglisch 091013054fc4c5d40ede8c9692df572459a70832
+# es-en code-switching file (not in any UD tarball; SATEVAL.md section 1):
+fetch_url "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish_English-Miami/annotating/not-to-release/en-spa_codeswitched_sentences.conllu" \
+  data/sateval/external/code-switching/UD_Spanish_English-Miami/en-spa_codeswitched_sentences.conllu
+fi
+
+# =========================================================================
+if want ud-tarballs; then
+echo "== official UD tarballs (sha256 in ASSETS.sha256) =="
+fetch_url "https://universaldependencies.org/release2.10/ud-treebanks-v2.10.tgz" data/sateval/external/ud_official/ud-treebanks-v2.10.tgz
+fetch_url "https://universaldependencies.org/release2.13/ud-treebanks-v2.13.tgz" data/sateval/external/ud_official/ud-treebanks-v2.13.tgz
+fi
+
+# =========================================================================
+if want eval-ud; then
+echo "== per-treebank eval UD (v2.13 all languages + SAGT; v2.10 10-language subset) =="
+# Reuses the repo's own fetcher (GitHub release tarballs per treebank; reads
+# the treebank list from the pinned wtpsplit clone). Run 'git' section first.
+"$PY_SATEVAL" -I scripts/sateval/fetch_ud.py --version 2.13 --langs all
+"$PY_SATEVAL" -I scripts/sateval/fetch_ud.py --version 2.13 --test-only
+"$PY_SATEVAL" -I scripts/sateval/fetch_ud.py --version 2.10 --langs en de fr es ru pl it tr hi ko
+fi
+
+# =========================================================================
+if want sepp; then
+echo "== SEPP-NLG 2021 official data =="
+mkdir -p data/sepp/raw
+# Preferred: preserved release asset of THIS private repo (the SWITCHdrive
+# share is anonymous and public but under no availability guarantee).
+if [ ! -e data/sepp/raw/sepp_nlg_2021_data_v5.zip ]; then
+  echo "[release] downloading sepp_nlg_2021_data_v5.zip from $RELEASE_TAG"
+  gh release download "$RELEASE_TAG" --repo "$GH_REPO" \
+    --pattern "sepp_nlg_2021_data_v5.zip" --dir data/sepp/raw
+fi
+# The official SWITCHdrive share fills in everything else (scorer scripts,
+# results spreadsheet, classification reports) and extracts:
+#   scripts/sepp/download.sh   (skips files that already exist)
+bash scripts/sepp/download.sh
+fi
+
+# =========================================================================
+if want hf; then
+echo "== HF model snapshots (revisions pinned; respects \$HF_HOME) =="
+hf_snapshot segment-any-text/sat-1l     9a19799b04da9d9aea976d857da9d5ec97cf71a2
+hf_snapshot segment-any-text/sat-1l-sm  00a783439c201b20ee91ee1624dc817f1bf0e578
+hf_snapshot segment-any-text/sat-3l     a3b7ba6b61881d619989757aea971cde7d3d6a98
+hf_snapshot segment-any-text/sat-3l-sm  137da054051ad9f1eac42025f758db4ac9f22535
+hf_snapshot segment-any-text/sat-12l    ec70032f27b87a26e1ce2907a97eb9c9cf53eab1
+hf_snapshot segment-any-text/sat-12l-sm d70c72a9331b2d5a9e82baad00c64964a23a09bb
+hf_snapshot facebookAI/xlm-roberta-base e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+hf_snapshot oliverguhr/fullstop-punctuation-multilang-large 345e80adc07e761d3a35feafd20f2f44a151f453
+fi
+
+# =========================================================================
+if want hf-sateval; then
+echo "== HF snapshots into data/sateval/hf_home (what scripts/sateval uses) =="
+HF_HOME="$ROOT/data/sateval/hf_home" "$PY" - <<'PYEOF'
+import os
+from huggingface_hub import snapshot_download
+for repo, rev, pats in [
+    ("segment-any-text/sat-1l", "9a19799b04da9d9aea976d857da9d5ec97cf71a2", None),
+    ("segment-any-text/sat-1l-sm", "00a783439c201b20ee91ee1624dc817f1bf0e578", None),
+    ("facebookAI/xlm-roberta-base", "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+     ["config.json", "sentencepiece.bpe.model", "tokenizer_config.json", "tokenizer.json"]),
+]:
+    print(f"[hf-sateval] {repo}@{rev[:12]} -> {snapshot_download(repo_id=repo, revision=rev, allow_patterns=pats)}")
+PYEOF
+fi
+
+# =========================================================================
+if want trankit; then
+echo "== Trankit v1 adapter models (HF mirror uonlp/trankit at pinned revision;"
+echo "   host nlp.uoregon.edu is down - see results/baselines/AUDIT.md) =="
+# Pre-snapshot the pinned revision, then the committed downloader fills the
+# trankit cache layout from the HF cache.
+hf_snapshot uonlp/trankit 1add34e3909949dbb98523ed6cfcb4e9393e2c8e \
+  "models/v1.0.0/xlm-roberta-base/*.zip" || true
+"$PY" scripts/baselines/download_trankit_models.py
+fi
+
+if want udpipe; then
+echo "== UDPipe 1 models, UD 2.5 bundle 191206 (LINDAT handle 11234/1-3131) =="
+"$PY" scripts/baselines/download_udpipe_models.py
+fi
+
+# =========================================================================
+if want tweets; then
+echo "== short-sequence tweets sources (CLARIN.SI repository bitstreams) =="
+fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-train.conllu.gz?sequence=3&isAllowed=y" \
+  data/sateval/external/short-sequences/serbian/reldi-normtagner-sr-train.conllu.gz
+fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y" \
+  data/sateval/external/short-sequences/serbian/reldi-normtagner-sr-test.conllu.gz
+# Janes-Tag 3.0 (untrusted archive -> extract into its own new empty dir):
+if [ ! -e data/sateval/external/short-sequences/slovenian/Janes-Tag.3.0.CoNLL-U/janes-tag.ud.conllu ]; then
+  mkdir -p /tmp/opencode
+  TMP="$(mktemp -d /tmp/opencode/janes-XXXXXX)"
+  fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1732/Janes-Tag.3.0.CoNLL-U.zip?sequence=2&isAllowed=y" "$TMP/janes.zip"
+  mkdir -p data/sateval/external/short-sequences/slovenian
+  unzip -q "$TMP/janes.zip" -d data/sateval/external/short-sequences/slovenian/
+  rm -rf "$TMP"
+fi
+fi
+
+# =========================================================================
+if want stanza; then
+echo "== Stanza tokenize models (HF revisions pinned from the local snapshots) =="
+hf_snapshot stanfordnlp/stanza-en 03960e981a2e7e86151a898a8e675d2026cecc73
+hf_snapshot stanfordnlp/stanza-de e7acb8e5f0ff683032c9c60fe95c2a003c672a16
+hf_snapshot stanfordnlp/stanza-es d14af22f10ba89693231cacf1cbc073b5e56fe89
+hf_snapshot stanfordnlp/stanza-fr caeb7742148cb0368e4a0f2c68a0f7b09bc22880
+hf_snapshot stanfordnlp/stanza-it 56584df8218c8db87a8941383cd3ab9741bc28d2
+hf_snapshot stanfordnlp/stanza-pl 1930012370854bb19fb29e33e86203fef47c7941
+hf_snapshot stanfordnlp/stanza-ru 5cb6d5c9240c721af08c9a66edefdc9ea8dc4c0b
+hf_snapshot stanfordnlp/stanza-tr 3d689197d175200faaa98110542e2b507ccc3db1
+echo "[stanza] resources.json is fetched by stanza itself on first use"
+fi
+
+# =========================================================================
+if want nltk; then
+echo "== NLTK pretrained Punkt (punkt_tab) =="
+"$PY" -c "import nltk; nltk.download('punkt_tab')"
+fi
+
+# =========================================================================
+if want home-models; then
+echo "== runtime model caches under \$HOME (auto-downloaded on first use;"
+echo "   pre-fetched here and verified with ASSETS.home.sha256) =="
+mkdir -p "$HOME/.ersatz" "$HOME/.cache/nnsplit"
+for lang in en de es fr pl ru tr; do
+  fetch_url "https://github.com/rewicks/ersatz-models/raw/main/monolingual/$lang/01.Jun.21.$lang.gz" \
+    "$HOME/.ersatz/01.Jun.21.$lang.gz"
+done
+fetch_url "https://github.com/rewicks/ersatz-models/raw/main/multilingual/wmtlangs/01.Jun.21.multilingual.gz" \
+  "$HOME/.ersatz/01.Jun.21.multilingual.gz"
+for lang in de en fr ru tr; do
+  fetch_url "https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/$lang/model.onnx" \
+    "$HOME/.cache/nnsplit/$lang/model.onnx"
+done
+fi
+
+# =========================================================================
+if want misc; then
+cat <<'NOTE'
+== No bulk download needed (streaming or auto-download on first use) ==
+- OPUS100 / TED-2020 eval sources: re-acquired by rebuilding the eval sets
+      envs/sateval/bin/python -I scripts/sateval/build_evalsets.py --datasets opus100 ted2020 --langs all
+  (downloads into data/sateval/external/hf_cache/; per-file sha256 of the
+  built evalsets are in the committed data/sateval/evalsets/MANIFEST.json;
+  opus100 hub revision pinned: 805090dc28bf78897da9641cdf08b61287580df9;
+  TED-2020 .txt.gz sha256 in ASSETS.sha256.)
+- FineWeb / FineWeb-2 training streams (scripts/distill0/fetch_data.py):
+  streamed from HF, nothing kept on disk; the exact dataset revisions are
+  recorded in data/distill_pilot/raw/progress.json (in git):
+  fineweb 9bb295ddab0e05d785b879661af7260fed5140fc,
+  fineweb-2 af9c13333eb981300149d5ca60a8e9d659b276b9.
+- spaCy model wheels: installed by requirements/main.txt (direct GitHub
+  release URLs, version 3.8.0 - see the freeze entries).
+NOTE
+fi
+
+# =========================================================================
+if want verify; then
+echo "== checksum verification (repo-relative) =="
+sha256sum -c ASSETS.sha256
+echo "== checksum verification (\$HOME runtime models) =="
+( cd "$HOME" && sha256sum -c "$ROOT/ASSETS.home.sha256" )
+fi
+
+# =========================================================================
+if want check; then
+echo "== --check: verify every pinned source resolves (no downloads) =="
+fail=0
+ck () {  # ck <ok?> <description>
+  if [ "$1" = 0 ]; then echo "[ok]   $2"; else echo "[FAIL] $2"; fail=1; fi
+}
+check_gh_commit () {  # <owner/repo> <sha>
+  gh api "repos/$1/commits/$2" --jq .sha >/dev/null 2>&1
+  ck $? "GitHub commit $1 @ ${2:0:12}"
+}
+check_url () {  # <url> [curl extra args...]
+  local u="$1"; shift
+  curl -sIL -o /dev/null -w "%{http_code}" -m 30 "$@" "$u" 2>/dev/null | grep -q "^2\|^3"
+  ck $? "URL $u"
+}
+check_hf () {  # <repo id> <revision>
+  python3 - "$1" "$2" <<'PYEOF'
+import sys, urllib.request
+repo, rev = sys.argv[1], sys.argv[2]
+url = f"https://huggingface.co/api/models/{repo}/revision/{rev}"
+try:
+    with urllib.request.urlopen(url, timeout=30) as r:
+        sys.exit(0 if r.status == 200 else 1)
+except Exception:
+    sys.exit(1)
+PYEOF
+  ck $? "HF revision $1 @ ${2:0:12}"
+}
+check_hf_dataset () {  # <repo id> <revision>
+  python3 - "$1" "$2" <<'PYEOF'
+import sys, urllib.request
+repo, rev = sys.argv[1], sys.argv[2]
+url = f"https://huggingface.co/api/datasets/{repo}/revision/{rev}"
+try:
+    with urllib.request.urlopen(url, timeout=30) as r:
+        sys.exit(0 if r.status == 200 else 1)
+except Exception:
+    sys.exit(1)
+PYEOF
+  ck $? "HF dataset revision $1 @ ${2:0:12}"
+}
+for r in UD_English-EWT UD_English-GUM UD_English-PUD UD_French-GSD UD_German-GSD UD_Italian-ISDT UD_Polish-PDB UD_Russian-PUD UD_Russian-SynTagRus UD_Russian-Taiga UD_Spanish-AnCora UD_Spanish-GSD UD_Spanish-PUD UD_Turkish-IMST; do
+  check_gh_commit "UniversalDependencies/$r" "$(grep -o "clone_at data/ud/$r [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')"
+done
+for r in UD_English-EWT UD_English-GUM UD_English-PUD UD_French-GSD UD_French-PUD UD_German-GSD UD_German-PUD UD_Hindi-HDTB UD_Hindi-PUD UD_Italian-ISDT UD_Italian-PUD UD_Korean-Kaist UD_Korean-PUD UD_Polish-PDB UD_Polish-PUD UD_Russian-PUD UD_Russian-SynTagRus UD_Russian-Taiga UD_Spanish-AnCora UD_Spanish-GSD UD_Spanish-PUD UD_Turkish-BOUN UD_Turkish-IMST UD_Turkish-PUD; do
+  check_gh_commit "UniversalDependencies/$r" "$(grep -o "clone_at data/ud219/$r [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')"
+done
+check_gh_commit UniversalDependencies/tools 41e70016dd96b88b9a6c3b78b9df4e93624ea024
+check_gh_commit segment-any-text/wtpsplit 3ef928c8e163d11dc6f6336ad610bff2ffe0bda4
+check_gh_commit rewicks/ersatz-test-suite 062b4dc8881f9d3fafde8c71e0157474404ff486
+check_gh_commit tobiasbrugger/MultiLegalSBD cd96f9790462e301d0eedf3f48a050c5f5319827
+check_gh_commit Bak3rLi/CanVEC 7059d2a83622088ed9a607e52f636e26ca2a922f
+check_gh_commit HaifaCLG/Denglisch 091013054fc4c5d40ede8c9692df572459a70832
+check_url "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish_English-Miami/annotating/not-to-release/en-spa_codeswitched_sentences.conllu"
+check_url "https://universaldependencies.org/release2.10/ud-treebanks-v2.10.tgz"
+check_url "https://universaldependencies.org/release2.13/ud-treebanks-v2.13.tgz"
+check_url "https://drive.switch.ch/public.php/webdav/sepp_nlg_2021_data_v5.zip" -u "g3fMhMZU2uo32mf:"
+check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-train.conllu.gz?sequence=3&isAllowed=y"
+check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y"
+check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1732/Janes-Tag.3.0.CoNLL-U.zip?sequence=2&isAllowed=y"
+check_url "https://github.com/rewicks/ersatz-models/raw/main/monolingual/en/01.Jun.21.en.gz"
+check_url "https://github.com/rewicks/ersatz-models/raw/main/multilingual/wmtlangs/01.Jun.21.multilingual.gz"
+check_url "https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/en/model.onnx"
+for mr in segment-any-text/sat-1l segment-any-text/sat-1l-sm segment-any-text/sat-3l segment-any-text/sat-3l-sm segment-any-text/sat-12l segment-any-text/sat-12l-sm facebookAI/xlm-roberta-base oliverguhr/fullstop-punctuation-multilang-large stanfordnlp/stanza-en stanfordnlp/stanza-de stanfordnlp/stanza-es stanfordnlp/stanza-fr stanfordnlp/stanza-it stanfordnlp/stanza-pl stanfordnlp/stanza-ru stanfordnlp/stanza-tr uonlp/trankit; do
+  rev=$(grep -o "hf_snapshot $mr [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')
+  check_hf "$mr" "$rev"
+done
+check_hf_dataset HuggingFaceFW/fineweb 9bb295ddab0e05d785b879661af7260fed5140fc
+check_hf_dataset HuggingFaceFW/fineweb-2 af9c13333eb981300149d5ca60a8e9d659b276b9
+check_hf_dataset opus100 805090dc28bf78897da9641cdf08b61287580df9
+gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1
+ck $? "release $GH_REPO@$RELEASE_TAG (sepp_nlg_2021_data_v5.zip asset)"
+echo "== --check done (fail=$fail) =="
+[ "$fail" = 0 ]
+fi
+
+if ! want check && ! want verify; then
+  echo "fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify"
+fi

@@ -1,0 +1,15 @@
+# Python environment for the corpus pipeline on Snellius (scripts/corpus/).
+# Installed with venv+pip (documented, supported path on Snellius; see
+# research_notes/.../snellius_compute.md section 5). Versions are floating
+# deliberately: exact pins are recorded by `pip freeze` after setup.
+#
+# The pipeline needs no CUDA for sampling/decontamination. The teacher-
+# labelling job additionally needs torch/onnxruntime-gpu; install them in
+# the SAME venv via the PyTorch module or pip (see env_setup.sh).
+numpy
+zstandard
+xxhash
+datasets
+huggingface_hub
+orjson
+pytest
