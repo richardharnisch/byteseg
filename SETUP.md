@@ -66,7 +66,7 @@ git already.
 | MultiLegalSBD (`data/sateval/external/MultiLegalSBD/`) | 579 MB | F | GitHub @ `cd96f979` |
 | CanVEC, Denglisch (`.../code-switching/`) | 200 MB | F | GitHub @ `7059d2a8` / `09101305` |
 | Miami es-en conllu (`.../code-switching/UD_Spanish_English-Miami/`) | 1 MB | F | GitHub raw URL + sha256 |
-| UD v2.10 + v2.13 official tarballs (`.../ud_official/`) | 985 MB | F | universaldependencies.org + sha256 |
+| UD v2.10 + v2.13 official tarballs (`.../ud_official/`) | 985 MB | F | LINDAT handles 11234/1-4611, 11234/1-5160 + sha256 |
 | per-treebank eval UD (`.../ud/v2.10, v2.13`) | 666 MB | F | `scripts/sateval/fetch_ud.py` (GitHub tags r2.10 / r2.13) |
 | OPUS100 parquet (`.../hf_cache/`) | 160 MB | F | HF `opus100` @ `805090dc`; sha256 in `evalsets/MANIFEST.json` |
 | TED-2020 mono `.txt.gz` (`.../hf_cache/ted2020/`) | 190 MB | F | object.pouta.csc.fi + sha256 (`ASSETS.sha256`) |

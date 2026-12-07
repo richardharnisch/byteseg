@@ -55,6 +55,20 @@ clone_at () {  # clone_at <dest> <url> <commit>
   git -C "$dest" checkout --quiet --detach "$commit"
 }
 
+clone_at_tag () {  # clone_at_tag <dest> <url> <tag> <expected sha>
+  local dest="$1" url="$2" tag="$3" sha="$4"
+  if [ -e "$dest" ]; then echo "[skip] $dest"; return 0; fi
+  echo "[clone] $dest @ $tag ($sha)"
+  mkdir -p "$(dirname "$dest")"
+  git clone --quiet --branch "$tag" "$url" "$dest"
+  local got
+  got="$(git -C "$dest" rev-parse HEAD)"
+  if [ "$got" != "$sha" ]; then
+    echo "[FAIL] $dest: tag $tag moved: got $got, expected $sha" >&2
+    exit 1
+  fi
+}
+
 fetch_url () {  # fetch_url <url> <dest>
   local url="$1" dest="$2"
   if [ -e "$dest" ]; then echo "[skip] $dest"; return 0; fi
@@ -84,30 +98,30 @@ clone_at data/ud/UD_Spanish-PUD https://github.com/UniversalDependencies/UD_Span
 clone_at data/ud/UD_Turkish-IMST https://github.com/UniversalDependencies/UD_Turkish-IMST 2301d245401cc5f90ee5491c9396ba6e451a146a
 # --- data/ud219: UD r2.19 clones (exact recorded commit per repo; some
 #     treebanks have no r2.19 tag and sit at their newest tag <= r2.19) ---
-clone_at data/ud219/UD_English-EWT https://github.com/UniversalDependencies/UD_English-EWT.git 6b021622f3ab7902730f313fa5955a8b8cdd52b8
-clone_at data/ud219/UD_English-GUM https://github.com/UniversalDependencies/UD_English-GUM.git e92f501b037ebd38387d7479b99aa2a0c45b779e
-clone_at data/ud219/UD_English-PUD https://github.com/UniversalDependencies/UD_English-PUD.git b476442618b0bd52c973bbc0235205397f765f03
-clone_at data/ud219/UD_French-GSD https://github.com/UniversalDependencies/UD_French-GSD.git 8759a998981de2e5e144d92c4fcdcee143ce99b2
-clone_at data/ud219/UD_French-PUD https://github.com/UniversalDependencies/UD_French-PUD.git 39795fdf1dfbe2c51a8a77256c41cd97c8107b01
-clone_at data/ud219/UD_German-GSD https://github.com/UniversalDependencies/UD_German-GSD.git 81d8c3612a88f5867fd089e9c0a5466ef230078b
-clone_at data/ud219/UD_German-PUD https://github.com/UniversalDependencies/UD_German-PUD.git 7240e319b194315c513aa922f1792d7338e1bee7
-clone_at data/ud219/UD_Hindi-HDTB https://github.com/UniversalDependencies/UD_Hindi-HDTB.git 54967649fa207179d8a2ff9a3c6acaa201445766
-clone_at data/ud219/UD_Hindi-PUD https://github.com/UniversalDependencies/UD_Hindi-PUD.git 7359d835b662849e1091007c8d57a81f2bb359eb
-clone_at data/ud219/UD_Italian-ISDT https://github.com/UniversalDependencies/UD_Italian-ISDT.git 4852011b996b9ec30d884a7a48e1118d0ce928f6
-clone_at data/ud219/UD_Italian-PUD https://github.com/UniversalDependencies/UD_Italian-PUD.git 85b341bc75e399cdaf278168fe5a9467ce8f7328
-clone_at data/ud219/UD_Korean-Kaist https://github.com/UniversalDependencies/UD_Korean-Kaist.git 1fbabb639c195dc246cecf436fffc96c49f3ec90
-clone_at data/ud219/UD_Korean-PUD https://github.com/UniversalDependencies/UD_Korean-PUD.git ff0088129730dde47c0b36004c64ac173df782f5
-clone_at data/ud219/UD_Polish-PDB https://github.com/UniversalDependencies/UD_Polish-PDB.git 52f3630b7a72d0ded5aa9be6b0d3263e6c6cf775
-clone_at data/ud219/UD_Polish-PUD https://github.com/UniversalDependencies/UD_Polish-PUD.git 4ef4759414902ce01a5c44de5cc94ecf02cd4bf7
-clone_at data/ud219/UD_Russian-PUD https://github.com/UniversalDependencies/UD_Russian-PUD.git 878b61922328a8cecdec890a4352de981fcae5da
-clone_at data/ud219/UD_Russian-SynTagRus https://github.com/UniversalDependencies/UD_Russian-SynTagRus.git 26a8054a4ec7262af0d962534ee69e3c47218419
-clone_at data/ud219/UD_Russian-Taiga https://github.com/UniversalDependencies/UD_Russian-Taiga.git 25ec1a29bedcb51b8ca48f31b26f2cd8818739db
-clone_at data/ud219/UD_Spanish-AnCora https://github.com/UniversalDependencies/UD_Spanish-AnCora.git bdb41b5f95db8e0a64217fcb8d15cd5ad38c34db
-clone_at data/ud219/UD_Spanish-GSD https://github.com/UniversalDependencies/UD_Spanish-GSD.git c262f3ca7897ea3b7719731d5958948614e3a214
-clone_at data/ud219/UD_Spanish-PUD https://github.com/UniversalDependencies/UD_Spanish-PUD.git e7ae2691ecf36988467016f57647dffb43d047bd
-clone_at data/ud219/UD_Turkish-BOUN https://github.com/UniversalDependencies/UD_Turkish-BOUN.git 0def94a229dcbc28d32192b0138b560c075c6d87
-clone_at data/ud219/UD_Turkish-IMST https://github.com/UniversalDependencies/UD_Turkish-IMST.git 64da444f835fdb32630ebd9c3f1f00760dbf3c53
-clone_at data/ud219/UD_Turkish-PUD https://github.com/UniversalDependencies/UD_Turkish-PUD.git c1eaa2fabb3c615451cd3f12b35390f45aefaa7f
+clone_at_tag data/ud219/UD_English-EWT https://github.com/UniversalDependencies/UD_English-EWT.git r2.19 6b021622f3ab7902730f313fa5955a8b8cdd52b8
+clone_at_tag data/ud219/UD_English-GUM https://github.com/UniversalDependencies/UD_English-GUM.git r2.19 e92f501b037ebd38387d7479b99aa2a0c45b779e
+clone_at_tag data/ud219/UD_English-PUD https://github.com/UniversalDependencies/UD_English-PUD.git r2.19 b476442618b0bd52c973bbc0235205397f765f03
+clone_at_tag data/ud219/UD_French-GSD https://github.com/UniversalDependencies/UD_French-GSD.git r2.19 8759a998981de2e5e144d92c4fcdcee143ce99b2
+clone_at_tag data/ud219/UD_French-PUD https://github.com/UniversalDependencies/UD_French-PUD.git r2.19 39795fdf1dfbe2c51a8a77256c41cd97c8107b01
+clone_at_tag data/ud219/UD_German-GSD https://github.com/UniversalDependencies/UD_German-GSD.git r2.18 81d8c3612a88f5867fd089e9c0a5466ef230078b
+clone_at_tag data/ud219/UD_German-PUD https://github.com/UniversalDependencies/UD_German-PUD.git r2.19 7240e319b194315c513aa922f1792d7338e1bee7
+clone_at_tag data/ud219/UD_Hindi-HDTB https://github.com/UniversalDependencies/UD_Hindi-HDTB.git r2.19 54967649fa207179d8a2ff9a3c6acaa201445766
+clone_at_tag data/ud219/UD_Hindi-PUD https://github.com/UniversalDependencies/UD_Hindi-PUD.git r2.19 7359d835b662849e1091007c8d57a81f2bb359eb
+clone_at_tag data/ud219/UD_Italian-ISDT https://github.com/UniversalDependencies/UD_Italian-ISDT.git r2.17 4852011b996b9ec30d884a7a48e1118d0ce928f6
+clone_at_tag data/ud219/UD_Italian-PUD https://github.com/UniversalDependencies/UD_Italian-PUD.git r2.19 85b341bc75e399cdaf278168fe5a9467ce8f7328
+clone_at_tag data/ud219/UD_Korean-Kaist https://github.com/UniversalDependencies/UD_Korean-Kaist.git r2.19 1fbabb639c195dc246cecf436fffc96c49f3ec90
+clone_at_tag data/ud219/UD_Korean-PUD https://github.com/UniversalDependencies/UD_Korean-PUD.git r2.19 ff0088129730dde47c0b36004c64ac173df782f5
+clone_at_tag data/ud219/UD_Polish-PDB https://github.com/UniversalDependencies/UD_Polish-PDB.git r2.19 52f3630b7a72d0ded5aa9be6b0d3263e6c6cf775
+clone_at_tag data/ud219/UD_Polish-PUD https://github.com/UniversalDependencies/UD_Polish-PUD.git r2.19 4ef4759414902ce01a5c44de5cc94ecf02cd4bf7
+clone_at_tag data/ud219/UD_Russian-PUD https://github.com/UniversalDependencies/UD_Russian-PUD.git r2.19 878b61922328a8cecdec890a4352de981fcae5da
+clone_at_tag data/ud219/UD_Russian-SynTagRus https://github.com/UniversalDependencies/UD_Russian-SynTagRus.git r2.19 26a8054a4ec7262af0d962534ee69e3c47218419
+clone_at_tag data/ud219/UD_Russian-Taiga https://github.com/UniversalDependencies/UD_Russian-Taiga.git r2.19 25ec1a29bedcb51b8ca48f31b26f2cd8818739db
+clone_at_tag data/ud219/UD_Spanish-AnCora https://github.com/UniversalDependencies/UD_Spanish-AnCora.git r2.19 bdb41b5f95db8e0a64217fcb8d15cd3ad38c34db
+clone_at_tag data/ud219/UD_Spanish-GSD https://github.com/UniversalDependencies/UD_Spanish-GSD.git r2.19 c262f3ca7897ea3b7719731d5958948614e3a214
+clone_at_tag data/ud219/UD_Spanish-PUD https://github.com/UniversalDependencies/UD_Spanish-PUD.git r2.19 e7ae2691ecf36988467016f57647dffb43d047bd
+clone_at_tag data/ud219/UD_Turkish-BOUN https://github.com/UniversalDependencies/UD_Turkish-BOUN.git r2.18 0def94a229dcbc28d32192b0138b560c075c6d87
+clone_at_tag data/ud219/UD_Turkish-IMST https://github.com/UniversalDependencies/UD_Turkish-IMST.git r2.18 64da444f835fdb32630ebd9c3f1f00760dbf3c53
+clone_at_tag data/ud219/UD_Turkish-PUD https://github.com/UniversalDependencies/UD_Turkish-PUD.git r2.19 c1eaa2fabb3c615451cd3f12b35390f45aefaa7f
 clone_at data/sateval/wtpsplit_repo https://github.com/segment-any-text/wtpsplit 3ef928c8e163d11dc6f6336ad610bff2ffe0bda4
 clone_at data/sateval/external/ersatz-test-suite https://github.com/rewicks/ersatz-test-suite 062b4dc8881f9d3fafde8c71e0157474404ff486
 clone_at data/sateval/external/MultiLegalSBD https://github.com/tobiasbrugger/MultiLegalSBD cd96f9790462e301d0eedf3f48a050c5f5319827
@@ -121,8 +135,8 @@ fi
 # =========================================================================
 if want ud-tarballs; then
 echo "== official UD tarballs (sha256 in ASSETS.sha256) =="
-fetch_url "https://universaldependencies.org/release2.10/ud-treebanks-v2.10.tgz" data/sateval/external/ud_official/ud-treebanks-v2.10.tgz
-fetch_url "https://universaldependencies.org/release2.13/ud-treebanks-v2.13.tgz" data/sateval/external/ud_official/ud-treebanks-v2.13.tgz
+fetch_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-4611/ud-treebanks-v2.10.tgz" data/sateval/external/ud_official/ud-treebanks-v2.10.tgz
+fetch_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-5160/ud-treebanks-v2.13.tgz" data/sateval/external/ud_official/ud-treebanks-v2.13.tgz
 fi
 
 # =========================================================================
@@ -288,16 +302,31 @@ ck () {  # ck <ok?> <description>
   if [ "$1" = 0 ]; then echo "[ok]   $2"; else echo "[FAIL] $2"; fail=1; fi
 }
 check_gh_commit () {  # <owner/repo> <sha>
-  gh api "repos/$1/commits/$2" --jq .sha >/dev/null 2>&1
-  ck $? "GitHub commit $1 @ ${2:0:12}"
+  if gh api "repos/$1/commits/$2" --jq .sha >/dev/null 2>&1; then
+    ck 0 "GitHub commit $1 @ ${2:0:12}"
+  else
+    ck 1 "GitHub commit $1 @ ${2:0:12} (UNREACHABLE - pin a tag or update the pin)"
+  fi
+}
+check_gh_tag () {  # <owner/repo> <tag> <expected sha>
+  local got
+  got="$(git ls-remote "https://github.com/$1.git" "refs/tags/$2" 2>/dev/null | awk '{print $1}')"
+  if [ -n "$got" ] && [ "$got" = "$3" ]; then
+    ck 0 "GitHub tag $1 @ $2 == ${3:0:12}"
+  else
+    ck 1 "GitHub tag $1 @ $2 (got ${got:-none}, expected ${3:0:12})"
+  fi
 }
 check_url () {  # <url> [curl extra args...]
   local u="$1"; shift
-  curl -sIL -o /dev/null -w "%{http_code}" -m 30 "$@" "$u" 2>/dev/null | grep -q "^2\|^3"
-  ck $? "URL $u"
+  if curl -sIL -o /dev/null -w "%{http_code}" -m 30 "$@" "$u" 2>/dev/null | grep -q "^2\|^3"; then
+    ck 0 "URL $u"
+  else
+    ck 1 "URL $u"
+  fi
 }
 check_hf () {  # <repo id> <revision>
-  python3 - "$1" "$2" <<'PYEOF'
+  if python3 - "$1" "$2" <<'PYEOF'
 import sys, urllib.request
 repo, rev = sys.argv[1], sys.argv[2]
 url = f"https://huggingface.co/api/models/{repo}/revision/{rev}"
@@ -307,10 +336,14 @@ try:
 except Exception:
     sys.exit(1)
 PYEOF
-  ck $? "HF revision $1 @ ${2:0:12}"
+  then
+    ck 0 "HF revision $1 @ ${2:0:12}"
+  else
+    ck 1 "HF revision $1 @ ${2:0:12}"
+  fi
 }
 check_hf_dataset () {  # <repo id> <revision>
-  python3 - "$1" "$2" <<'PYEOF'
+  if python3 - "$1" "$2" <<'PYEOF'
 import sys, urllib.request
 repo, rev = sys.argv[1], sys.argv[2]
 url = f"https://huggingface.co/api/datasets/{repo}/revision/{rev}"
@@ -320,13 +353,19 @@ try:
 except Exception:
     sys.exit(1)
 PYEOF
-  ck $? "HF dataset revision $1 @ ${2:0:12}"
+  then
+    ck 0 "HF dataset revision $1 @ ${2:0:12}"
+  else
+    ck 1 "HF dataset revision $1 @ ${2:0:12}"
+  fi
 }
 for r in UD_English-EWT UD_English-GUM UD_English-PUD UD_French-GSD UD_German-GSD UD_Italian-ISDT UD_Polish-PDB UD_Russian-PUD UD_Russian-SynTagRus UD_Russian-Taiga UD_Spanish-AnCora UD_Spanish-GSD UD_Spanish-PUD UD_Turkish-IMST; do
   check_gh_commit "UniversalDependencies/$r" "$(grep -o "clone_at data/ud/$r [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')"
 done
 for r in UD_English-EWT UD_English-GUM UD_English-PUD UD_French-GSD UD_French-PUD UD_German-GSD UD_German-PUD UD_Hindi-HDTB UD_Hindi-PUD UD_Italian-ISDT UD_Italian-PUD UD_Korean-Kaist UD_Korean-PUD UD_Polish-PDB UD_Polish-PUD UD_Russian-PUD UD_Russian-SynTagRus UD_Russian-Taiga UD_Spanish-AnCora UD_Spanish-GSD UD_Spanish-PUD UD_Turkish-BOUN UD_Turkish-IMST UD_Turkish-PUD; do
-  check_gh_commit "UniversalDependencies/$r" "$(grep -o "clone_at data/ud219/$r [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')"
+  check_gh_tag "UniversalDependencies/$r" \
+    "$(grep -o "clone_at_tag data/ud219/$r [^ ]* [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $(NF-1)}')" \
+    "$(grep -o "clone_at_tag data/ud219/$r [^ ]* [^ ]* [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')"
 done
 check_gh_commit UniversalDependencies/tools 41e70016dd96b88b9a6c3b78b9df4e93624ea024
 check_gh_commit segment-any-text/wtpsplit 3ef928c8e163d11dc6f6336ad610bff2ffe0bda4
@@ -335,8 +374,8 @@ check_gh_commit tobiasbrugger/MultiLegalSBD cd96f9790462e301d0eedf3f48a050c5f531
 check_gh_commit Bak3rLi/CanVEC 7059d2a83622088ed9a607e52f636e26ca2a922f
 check_gh_commit HaifaCLG/Denglisch 091013054fc4c5d40ede8c9692df572459a70832
 check_url "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish_English-Miami/annotating/not-to-release/en-spa_codeswitched_sentences.conllu"
-check_url "https://universaldependencies.org/release2.10/ud-treebanks-v2.10.tgz"
-check_url "https://universaldependencies.org/release2.13/ud-treebanks-v2.13.tgz"
+check_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-4611/ud-treebanks-v2.10.tgz"
+check_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-5160/ud-treebanks-v2.13.tgz"
 check_url "https://drive.switch.ch/public.php/webdav/sepp_nlg_2021_data_v5.zip" -u "g3fMhMZU2uo32mf:"
 check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-train.conllu.gz?sequence=3&isAllowed=y"
 check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y"
@@ -345,14 +384,17 @@ check_url "https://github.com/rewicks/ersatz-models/raw/main/monolingual/en/01.J
 check_url "https://github.com/rewicks/ersatz-models/raw/main/multilingual/wmtlangs/01.Jun.21.multilingual.gz"
 check_url "https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/en/model.onnx"
 for mr in segment-any-text/sat-1l segment-any-text/sat-1l-sm segment-any-text/sat-3l segment-any-text/sat-3l-sm segment-any-text/sat-12l segment-any-text/sat-12l-sm facebookAI/xlm-roberta-base oliverguhr/fullstop-punctuation-multilang-large stanfordnlp/stanza-en stanfordnlp/stanza-de stanfordnlp/stanza-es stanfordnlp/stanza-fr stanfordnlp/stanza-it stanfordnlp/stanza-pl stanfordnlp/stanza-ru stanfordnlp/stanza-tr uonlp/trankit; do
-  rev=$(grep -o "hf_snapshot $mr [0-9a-f]*" scripts/setup/fetch_assets.sh | awk '{print $NF}')
+  rev=$(awk -v m="$mr" '$1=="hf_snapshot" && $2==m {print $3; exit}' scripts/setup/fetch_assets.sh)
   check_hf "$mr" "$rev"
 done
 check_hf_dataset HuggingFaceFW/fineweb 9bb295ddab0e05d785b879661af7260fed5140fc
 check_hf_dataset HuggingFaceFW/fineweb-2 af9c13333eb981300149d5ca60a8e9d659b276b9
 check_hf_dataset opus100 805090dc28bf78897da9641cdf08b61287580df9
-gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1
-ck $? "release $GH_REPO@$RELEASE_TAG (sepp_nlg_2021_data_v5.zip asset)"
+if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+  ck 0 "release $GH_REPO@$RELEASE_TAG (sepp_nlg_2021_data_v5.zip asset)"
+else
+  ck 1 "release $GH_REPO@$RELEASE_TAG (sepp_nlg_2021_data_v5.zip asset)"
+fi
 echo "== --check done (fail=$fail) =="
 [ "$fail" = 0 ]
 fi
