@@ -1,0 +1,553 @@
+[
+ {
+  "chars": 1012940,
+  "candidates": 180963,
+  "paragraph_ends": 2461,
+  "gold": 12544,
+  "gold_in_candidates": 12541,
+  "gold_in_paragraph_ends": 2461,
+  "candidate_recall": 0.9997608418367347,
+  "gold_missing_examples": [
+   [
+    "rsion showing revisions. Kay--"
+   ],
+   [
+    "nge County Register SACRAMENTO"
+   ],
+   [
+    "ttlement offer. \n\nThanks. Hi--"
+   ]
+  ],
+  "treebank": "English-EWT",
+  "split": "train",
+  "sentences": 12544,
+  "paragraphs": 2462
+ },
+ {
+  "chars": 126855,
+  "candidates": 22453,
+  "paragraph_ends": 749,
+  "gold": 2001,
+  "gold_in_candidates": 1999,
+  "gold_in_paragraph_ends": 749,
+  "candidate_recall": 0.999000499750125,
+  "gold_missing_examples": [
+   [
+    "you? Any news on Aunt Toni? LU"
+   ],
+   [
+    "and a very knowledgeable staff"
+   ]
+  ],
+  "treebank": "English-EWT",
+  "split": "dev",
+  "sentences": 2001,
+  "paragraphs": 750
+ },
+ {
+  "chars": 126391,
+  "candidates": 22233,
+  "paragraph_ends": 853,
+  "gold": 2077,
+  "gold_in_candidates": 2076,
+  "gold_in_paragraph_ends": 853,
+  "candidate_recall": 0.9995185363505056,
+  "gold_missing_examples": [
+   [
+    " WHY that would be a tragedy?\""
+   ]
+  ],
+  "treebank": "English-EWT",
+  "split": "test",
+  "sentences": 2077,
+  "paragraphs": 854
+ },
+ {
+  "chars": 987424,
+  "candidates": 170042,
+  "paragraph_ends": 4551,
+  "gold": 11314,
+  "gold_in_candidates": 11313,
+  "gold_in_paragraph_ends": 4551,
+  "candidate_recall": 0.9999116139296447,
+  "gold_missing_examples": [
+   [
+    "nel or strainer to hold filter"
+   ]
+  ],
+  "treebank": "English-GUM",
+  "split": "train",
+  "sentences": 11314,
+  "paragraphs": 4552
+ },
+ {
+  "chars": 137933,
+  "candidates": 24031,
+  "paragraph_ends": 566,
+  "gold": 1575,
+  "gold_in_candidates": 1575,
+  "gold_in_paragraph_ends": 566,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "English-GUM",
+  "split": "dev",
+  "sentences": 1575,
+  "paragraphs": 567
+ },
+ {
+  "chars": 144371,
+  "candidates": 24493,
+  "paragraph_ends": 562,
+  "gold": 1464,
+  "gold_in_candidates": 1464,
+  "gold_in_paragraph_ends": 562,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "English-GUM",
+  "split": "test",
+  "sentences": 1464,
+  "paragraphs": 563
+ },
+ {
+  "chars": 111929,
+  "candidates": 18483,
+  "paragraph_ends": 396,
+  "gold": 1000,
+  "gold_in_candidates": 1000,
+  "gold_in_paragraph_ends": 396,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "English-PUD",
+  "split": "test",
+  "sentences": 1000,
+  "paragraphs": 397
+ },
+ {
+  "chars": 1813896,
+  "candidates": 294310,
+  "paragraph_ends": 0,
+  "gold": 14450,
+  "gold_in_candidates": 14450,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "French-GSD",
+  "split": "train",
+  "sentences": 14450,
+  "paragraphs": 1
+ },
+ {
+  "chars": 182961,
+  "candidates": 29690,
+  "paragraph_ends": 0,
+  "gold": 1476,
+  "gold_in_candidates": 1476,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "French-GSD",
+  "split": "dev",
+  "sentences": 1476,
+  "paragraphs": 1
+ },
+ {
+  "chars": 49638,
+  "candidates": 8216,
+  "paragraph_ends": 0,
+  "gold": 416,
+  "gold_in_candidates": 416,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "French-GSD",
+  "split": "test",
+  "sentences": 416,
+  "paragraphs": 1
+ },
+ {
+  "chars": 1593140,
+  "candidates": 229147,
+  "paragraph_ends": 0,
+  "gold": 13813,
+  "gold_in_candidates": 13813,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "German-GSD",
+  "split": "train",
+  "sentences": 13813,
+  "paragraphs": 1
+ },
+ {
+  "chars": 72740,
+  "candidates": 10719,
+  "paragraph_ends": 0,
+  "gold": 799,
+  "gold_in_candidates": 799,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "German-GSD",
+  "split": "dev",
+  "sentences": 799,
+  "paragraphs": 1
+ },
+ {
+  "chars": 98021,
+  "candidates": 13896,
+  "paragraph_ends": 0,
+  "gold": 977,
+  "gold_in_candidates": 977,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "German-GSD",
+  "split": "test",
+  "sentences": 977,
+  "paragraphs": 1
+ },
+ {
+  "chars": 1419183,
+  "candidates": 221297,
+  "paragraph_ends": 25,
+  "gold": 13121,
+  "gold_in_candidates": 13120,
+  "gold_in_paragraph_ends": 25,
+  "candidate_recall": 0.9999237862967761,
+  "gold_missing_examples": [
+   [
+    "l'orrore nucleare, ha detto: \""
+   ]
+  ],
+  "treebank": "Italian-ISDT",
+  "split": "train",
+  "sentences": 13121,
+  "paragraphs": 26
+ },
+ {
+  "chars": 60594,
+  "candidates": 9496,
+  "paragraph_ends": 2,
+  "gold": 564,
+  "gold_in_candidates": 564,
+  "gold_in_paragraph_ends": 2,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Italian-ISDT",
+  "split": "dev",
+  "sentences": 564,
+  "paragraphs": 3
+ },
+ {
+  "chars": 53367,
+  "candidates": 8263,
+  "paragraph_ends": 2,
+  "gold": 482,
+  "gold_in_candidates": 482,
+  "gold_in_paragraph_ends": 2,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Italian-ISDT",
+  "split": "test",
+  "sentences": 482,
+  "paragraphs": 3
+ },
+ {
+  "chars": 1654091,
+  "candidates": 238142,
+  "paragraph_ends": 0,
+  "gold": 17722,
+  "gold_in_candidates": 17722,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Polish-PDB",
+  "split": "train",
+  "sentences": 17722,
+  "paragraphs": 1
+ },
+ {
+  "chars": 203785,
+  "candidates": 29274,
+  "paragraph_ends": 0,
+  "gold": 2215,
+  "gold_in_candidates": 2215,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Polish-PDB",
+  "split": "dev",
+  "sentences": 2215,
+  "paragraphs": 1
+ },
+ {
+  "chars": 196170,
+  "candidates": 28337,
+  "paragraph_ends": 0,
+  "gold": 2215,
+  "gold_in_candidates": 2215,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Polish-PDB",
+  "split": "test",
+  "sentences": 2215,
+  "paragraphs": 1
+ },
+ {
+  "chars": 118312,
+  "candidates": 16437,
+  "paragraph_ends": 396,
+  "gold": 1000,
+  "gold_in_candidates": 1000,
+  "gold_in_paragraph_ends": 396,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Russian-PUD",
+  "split": "test",
+  "sentences": 1000,
+  "paragraphs": 397
+ },
+ {
+  "chars": 7061066,
+  "candidates": 996290,
+  "paragraph_ends": 93,
+  "gold": 69631,
+  "gold_in_candidates": 69630,
+  "gold_in_paragraph_ends": 93,
+  "candidate_recall": 0.9999856385805173,
+  "gold_missing_examples": [
+   [
+    "\u043e\u043d\u043a\u0443\u0440\u0435\u043d\u0442\u043e\u0441\u043f\u043e\u0441\u043e\u0431\u0435\u043d, \u0430 \u043a\u0442\u043e - \u043d\u0435\u0442"
+   ]
+  ],
+  "treebank": "Russian-SynTagRus",
+  "split": "train",
+  "sentences": 69631,
+  "paragraphs": 94
+ },
+ {
+  "chars": 891365,
+  "candidates": 126101,
+  "paragraph_ends": 8,
+  "gold": 8906,
+  "gold_in_candidates": 8904,
+  "gold_in_paragraph_ends": 8,
+  "candidate_recall": 0.9997754322928363,
+  "gold_missing_examples": [
+   [
+    ", \u0434\u043e\u0441\u0442\u0438\u0433\u043b\u0438 \u043e\u043d\u0438 \u0432\u0435\u0440\u0448\u0438\u043d\u044b \u0438\u043b\u0438 \u043d\u0435\u0442"
+   ],
+   [
+    "\u0439 \u043f\u0441\u0438\u0445\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0443\u0434\u0430\u0440 \u0438\u043b\u0438 \u043d\u0435\u0442"
+   ]
+  ],
+  "treebank": "Russian-SynTagRus",
+  "split": "dev",
+  "sentences": 8906,
+  "paragraphs": 9
+ },
+ {
+  "chars": 903087,
+  "candidates": 130059,
+  "paragraph_ends": 10,
+  "gold": 8800,
+  "gold_in_candidates": 8798,
+  "gold_in_paragraph_ends": 10,
+  "candidate_recall": 0.9997727272727273,
+  "gold_missing_examples": [
+   [
+    "\u0441\u0442\u043e \u0442\u043e\u0433\u043e \u0447\u0442\u043e\u0431\u044b \u0443\u0445\u043e\u0434\u0438\u0442\u044c \u0432 \u043f\u044f\u0442\u0443\u044e"
+   ],
+   [
+    "\u043e\u0432 \u0443\u0431\u0438\u043b\u0438, \u043c\u044b \u0445\u043e\u0442\u0438\u043c \u0437\u043d\u0430\u0442\u044c, \u043a\u0442\u043e\""
+   ]
+  ],
+  "treebank": "Russian-SynTagRus",
+  "split": "test",
+  "sentences": 8800,
+  "paragraphs": 11
+ },
+ {
+  "chars": 9418084,
+  "candidates": 1399248,
+  "paragraph_ends": 5382,
+  "gold": 119490,
+  "gold_in_candidates": 119490,
+  "gold_in_paragraph_ends": 5382,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Russian-Taiga",
+  "split": "train",
+  "sentences": 119490,
+  "paragraphs": 5383
+ },
+ {
+  "chars": 89257,
+  "candidates": 13682,
+  "paragraph_ends": 56,
+  "gold": 1260,
+  "gold_in_candidates": 1260,
+  "gold_in_paragraph_ends": 56,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Russian-Taiga",
+  "split": "dev",
+  "sentences": 1260,
+  "paragraphs": 57
+ },
+ {
+  "chars": 82790,
+  "candidates": 12655,
+  "paragraph_ends": 460,
+  "gold": 1217,
+  "gold_in_candidates": 1217,
+  "gold_in_paragraph_ends": 460,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Russian-Taiga",
+  "split": "test",
+  "sentences": 1217,
+  "paragraphs": 461
+ },
+ {
+  "chars": 2355678,
+  "candidates": 393543,
+  "paragraph_ends": 1311,
+  "gold": 14287,
+  "gold_in_candidates": 14287,
+  "gold_in_paragraph_ends": 1311,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-AnCora",
+  "split": "train",
+  "sentences": 14287,
+  "paragraphs": 1312
+ },
+ {
+  "chars": 277373,
+  "candidates": 46373,
+  "paragraph_ends": 154,
+  "gold": 1654,
+  "gold_in_candidates": 1654,
+  "gold_in_paragraph_ends": 154,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-AnCora",
+  "split": "dev",
+  "sentences": 1654,
+  "paragraphs": 155
+ },
+ {
+  "chars": 278948,
+  "candidates": 46598,
+  "paragraph_ends": 167,
+  "gold": 1721,
+  "gold_in_candidates": 1721,
+  "gold_in_paragraph_ends": 167,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-AnCora",
+  "split": "test",
+  "sentences": 1721,
+  "paragraphs": 168
+ },
+ {
+  "chars": 1986833,
+  "candidates": 335222,
+  "paragraph_ends": 0,
+  "gold": 14186,
+  "gold_in_candidates": 14186,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-GSD",
+  "split": "train",
+  "sentences": 14186,
+  "paragraphs": 1
+ },
+ {
+  "chars": 192575,
+  "candidates": 32639,
+  "paragraph_ends": 0,
+  "gold": 1400,
+  "gold_in_candidates": 1400,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-GSD",
+  "split": "dev",
+  "sentences": 1400,
+  "paragraphs": 1
+ },
+ {
+  "chars": 62068,
+  "candidates": 10539,
+  "paragraph_ends": 0,
+  "gold": 427,
+  "gold_in_candidates": 427,
+  "gold_in_paragraph_ends": 0,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-GSD",
+  "split": "test",
+  "sentences": 427,
+  "paragraphs": 1
+ },
+ {
+  "chars": 124449,
+  "candidates": 20533,
+  "paragraph_ends": 396,
+  "gold": 1000,
+  "gold_in_candidates": 1000,
+  "gold_in_paragraph_ends": 396,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Spanish-PUD",
+  "split": "test",
+  "sentences": 1000,
+  "paragraphs": 397
+ },
+ {
+  "chars": 227014,
+  "candidates": 30361,
+  "paragraph_ends": 54,
+  "gold": 3435,
+  "gold_in_candidates": 3435,
+  "gold_in_paragraph_ends": 54,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Turkish-IMST",
+  "split": "train",
+  "sentences": 3435,
+  "paragraphs": 55
+ },
+ {
+  "chars": 64239,
+  "candidates": 8513,
+  "paragraph_ends": 66,
+  "gold": 1100,
+  "gold_in_candidates": 1100,
+  "gold_in_paragraph_ends": 66,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Turkish-IMST",
+  "split": "dev",
+  "sentences": 1100,
+  "paragraphs": 67
+ },
+ {
+  "chars": 59815,
+  "candidates": 8161,
+  "paragraph_ends": 46,
+  "gold": 1100,
+  "gold_in_candidates": 1100,
+  "gold_in_paragraph_ends": 46,
+  "candidate_recall": 1.0,
+  "gold_missing_examples": [],
+  "treebank": "Turkish-IMST",
+  "split": "test",
+  "sentences": 1100,
+  "paragraphs": 47
+ }
+]
