@@ -1,0 +1,64 @@
+{
+ "v219": {
+  "kind": "v219",
+  "globs": [
+   "data/v219/*/dev",
+   "data/v219/*/test"
+  ],
+  "lang_from": "parent_dir",
+  "lang_map": {
+   "English-EWT": "en",
+   "English-GUM": "en",
+   "English-PUD": "en",
+   "French-GSD": "fr",
+   "French-PUD": "fr",
+   "German-GSD": "de",
+   "German-PUD": "de",
+   "Hindi-HDTB": "hi",
+   "Hindi-PUD": "hi",
+   "Italian-ISDT": "it",
+   "Italian-PUD": "it",
+   "Korean-Kaist": "ko",
+   "Korean-PUD": "ko",
+   "Polish-PDB": "pl",
+   "Polish-PUD": "pl",
+   "Russian-PUD": "ru",
+   "Russian-SynTagRus": "ru",
+   "Russian-Taiga": "ru",
+   "Spanish-AnCora": "es",
+   "Spanish-GSD": "es",
+   "Spanish-PUD": "es",
+   "Turkish-BOUN": "tr",
+   "Turkish-IMST": "tr",
+   "Turkish-PUD": "tr"
+  },
+  "note": "UD 2.19 dev+test gold sentences incl. PUD; train not indexed (legitimate gold supervision)"
+ },
+ "sepp": {
+  "kind": "sepp",
+  "globs": [
+   "data/sepp/en/dev",
+   "data/sepp/en/test",
+   "data/sepp/en/surprise_test",
+   "data/sepp/de/dev",
+   "data/sepp/de/test",
+   "data/sepp/de/surprise_test",
+   "data/sepp/fr/dev",
+   "data/sepp/fr/test",
+   "data/sepp/fr/surprise_test",
+   "data/sepp/it/dev",
+   "data/sepp/it/test",
+   "data/sepp/it/surprise_test"
+  ],
+  "lang_from": "parent_dir",
+  "note": "SEPP-NLG dev/test/surprise docs+sentences (en/de/fr/it); train split is a permitted training source"
+ },
+ "sateval": {
+  "kind": "sateval",
+  "globs": [
+   "data/sateval/evalsets/*/*.jsonl"
+  ],
+  "lang_from": "parent_dir",
+  "note": "SaT evaluation suite (results/sateval/SATEVAL.md): clean ud/opus100/ersatz/code-switching/short-sequences files, all corrupted-asr variants (char/moses/mosesne) and the corrupted ted2020 files, per language directory. Corrupted variants indexed separately: measured on 8 languages, only 64% (char) / 80% (moses/mosesne) of corrupted sentences normalize to the same string as their clean source."
+ }
+}

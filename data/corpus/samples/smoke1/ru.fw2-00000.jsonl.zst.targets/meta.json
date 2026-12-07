@@ -1,0 +1,17 @@
+{
+ "teacher": "mock",
+ "quantization": "uint8: round(255*p); dequantize p = u8/255",
+ "n_docs": 241,
+ "n_chars": 1001849,
+ "probs_bytes": 1001849,
+ "offsets_bytes": 1936,
+ "probs_checksum": "xxh3_64:836c4ae0841b5319",
+ "shard": "ru.fw2-00000.jsonl.zst",
+ "shard_n_docs": 241,
+ "shard_n_chars": 1001849,
+ "created_at": 1795778650.0770338,
+ "engine": "mock",
+ "stride": null,
+ "batch": null,
+ "elapsed_s": 0.24
+}

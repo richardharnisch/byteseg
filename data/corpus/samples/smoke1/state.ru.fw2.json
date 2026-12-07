@@ -1,0 +1,23 @@
+{
+ "lang": "ru",
+ "source": "fw2",
+ "config": "rus_Cyrl",
+ "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+ "budget_chars": 2000000,
+ "min_chars": 500,
+ "max_nonletter": 0.25,
+ "hash_backend": "xxh3_64",
+ "seen": 485,
+ "accepted": 437,
+ "skipped_short": 48,
+ "skipped_junk": 0,
+ "skipped_dup": 0,
+ "skipped_contaminated": 0,
+ "contaminated_flagged": 0,
+ "chars": 2005067,
+ "n_docs_out": 437,
+ "done": true,
+ "elapsed_s": 27.94,
+ "dedup_hashes": 437,
+ "last_shard": "ru.fw2-00001.jsonl.zst"
+}

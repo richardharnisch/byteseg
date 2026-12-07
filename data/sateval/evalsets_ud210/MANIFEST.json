@@ -1,0 +1,229 @@
+{
+  "builds": [
+    {
+      "lang": "de",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 977,
+          "n_chars": 97042,
+          "sha256": "78a81ced37ac668f7a697cf598175689d788e18d654932c3ba540f423dd8e86d",
+          "treebank": "UD_German-GSD",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 977,
+          "n_chars": 95327,
+          "sha256": "1303b9e58c653f8e90e27e705f9c7b92b343107ad25eed037642601f54a1d50e",
+          "treebank": "UD_German-GSD",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 1096,
+          "n_chars": 99629,
+          "sha256": "e004fa89b10618ae64fd833d7a1d0db6fb3ce1c38fcbbc5f2daa22d2a727eb3d",
+          "treebank": "UD_English-GUM",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 1096,
+          "n_chars": 97179,
+          "sha256": "042db9d64c91ab74c586e18b9807984be4d5ee6e5d86b7675f3534285bfda9a8",
+          "treebank": "UD_English-GUM",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 1721,
+          "n_chars": 276762,
+          "sha256": "e43dafdc3aa41e8c28b02b101e6e10b604abf5301d0cd1bb8b536c8917834cb5",
+          "treebank": "UD_Spanish-AnCora",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 1721,
+          "n_chars": 271190,
+          "sha256": "c33a9f89818b49e03c2685742dbf5901b81c3443464e6c9fad87b012efbd5522",
+          "treebank": "UD_Spanish-AnCora",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 416,
+          "n_chars": 49220,
+          "sha256": "5a8e49b3c2c2d22bdb8e812ea3bc2e9ea620467a71aa23692d52a961efb42bca",
+          "treebank": "UD_French-GSD",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 416,
+          "n_chars": 47954,
+          "sha256": "c13f40fcadc019ef6079eae5a38efef58a717e2aa2371f83d23de551df5e66fc",
+          "treebank": "UD_French-GSD",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "hi",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 1684,
+          "n_chars": 167966,
+          "sha256": "f3e6b770015795ff9ae17b3d78001f69265339bd4a527e15673a0a72228bf178",
+          "treebank": "UD_Hindi-HDTB",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 1684,
+          "n_chars": 176151,
+          "sha256": "70bbc2fe9452db0adec6590d68adca7c8d9eb4252b86909d849f9072cdb9165d",
+          "treebank": "UD_Hindi-HDTB",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "it",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 482,
+          "n_chars": 52879,
+          "sha256": "3996f75655a5140173cb83c21c5cbf1f0eaf9a6ed73e5fa77d83c59890ad664f",
+          "treebank": "UD_Italian-ISDT",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 482,
+          "n_chars": 51832,
+          "sha256": "efad698d536c4cec68359e21d97ed4d3bc551d4966306a40358e1be7a104b17d",
+          "treebank": "UD_Italian-ISDT",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "ko",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 2287,
+          "n_chars": 105812,
+          "sha256": "23ccb5f9f1c6094c70bf9baf7a4ca1ca84dd4e4645aad8bd8f2a7cea04e1eaf1",
+          "treebank": "UD_Korean-Kaist",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 2287,
+          "n_chars": 81191,
+          "sha256": "027453b8320ea2377cdb1c461b9bd9e3c4c864dfe877b06a3fff3f089862509b",
+          "treebank": "UD_Korean-Kaist",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "pl",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 2215,
+          "n_chars": 193592,
+          "sha256": "079075f7117ce75f198e70ad03304dc8e6c24f8d82352418273f80bcaa9ebaff",
+          "treebank": "UD_Polish-PDB",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 2215,
+          "n_chars": 188353,
+          "sha256": "24ca387c1bf53bfbb4a9bedec859d1f05407aa6a68b10fcfab705dd444baf335",
+          "treebank": "UD_Polish-PDB",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "ru",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 881,
+          "n_chars": 52274,
+          "sha256": "2e226174e13d9121e72d831eeff853f6d571289fad7d19fe7c2802a94a64806f",
+          "treebank": "UD_Russian-Taiga",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 881,
+          "n_chars": 50091,
+          "sha256": "23ca33147a3917228052a82115947dbb364bb4168a0c5c064aa3069ece260a27",
+          "treebank": "UD_Russian-Taiga",
+          "corruption": "none"
+        }
+      }
+    },
+    {
+      "lang": "tr",
+      "ud_version": "2.10",
+      "datasets": {
+        "ud": {
+          "n_sentences": 983,
+          "n_chars": 60061,
+          "sha256": "d7a5a90f55916d052338544fb1f105ac4c62c57d4ec5e41e464da726e1ae8c8e",
+          "treebank": "UD_Turkish-IMST",
+          "version": "v2.10",
+          "source": "https://universaldependencies.org/",
+          "license": "per-treebank (see treebank README)"
+        },
+        "ud-corrupted-asr-none": {
+          "n_sentences": 983,
+          "n_chars": 58559,
+          "sha256": "cf13e1306dd4a8a605610290f6b6e0989abe10f60b0f34b8ba9c92eb1cbab89f",
+          "treebank": "UD_Turkish-IMST",
+          "corruption": "none"
+        }
+      }
+    }
+  ],
+  "punctuation_file": {
+    "path": "/home/richard/Documents/academics/1b/natural-language-processing-1/name-that-llm/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/data/punctuation.txt",
+    "sha256": "6d326fb38e804f2d927d1bfd2ac20d8f8e20a61de2f7cee1cc3d6a0902cb4d71",
+    "n_chars": 125
+  }
+}
