@@ -267,6 +267,53 @@ Reading:
 Macro average over the 14 test sets: **0.98834**; all six overlapping
 anySeg rows match within ~0.01 F1.
 
+## Install and use
+
+The repository is also the source of the `microsplit` inference package:
+`pip install .` installs it with only the inference dependencies (numpy,
+onnxruntime, tokenizers) - `import microsplit` never imports torch. A model
+directory is packaged from a trained student export or checkpoint with
+`scripts/release/package_model.py`; it holds `model.onnx`, `config.json`
+(architecture, threshold, tokenizer name + revision, precision, package
+version, sha256 - verified at load), the offline `tokenizer.json`, and a
+model card.
+
+```python
+from microsplit import Segmenter
+
+seg = Segmenter.load(model_dir, threads=1, threshold=None)
+seg.split("Hello world. This is a test")   # -> list[str]
+seg.split(["doc one", "doc two"])           # -> list[list[str]] (eager)
+seg.split_offsets("text")                   # -> list[(start, end)] spans
+seg.predict_proba("text")                   # one probability per character
+seg.threshold                               # the model's, unless overridden
+```
+
+Sentence strings follow wtpsplit `SaT.split`'s whitespace convention: the
+whitespace after a boundary attaches to the preceding sentence (so the
+first sentence keeps any leading and the last keeps trailing whitespace),
+and every input newline cuts (one trailing "\n" is dropped per non-final
+sentence; an empty line yields an empty sentence string). `split_offsets`
+instead returns one (start, end) span per model segment: consecutive spans
+tiling the text, `end` = position after the segment's last
+non-whitespace character. The package runs the same pre- and
+post-processing as the measured student code path
+(`microsplit.students.StudentS1.boundary_offsets`), so measured student
+speed applies to the installed package; parity is pinned by
+`tests/test_segmenter.py`.
+
+Command line:
+
+```bash
+echo "Hello world. This is a test" | microsplit split --model DIR
+microsplit split --model DIR --offsets FILE...   # JSON lines [start, end]
+```
+
+stdin is one document per blank-line-separated block; each FILE is one
+document; output is one sentence per line with a blank line between
+documents. Research use (training, ONNX export, the SaT pipelines) needs
+the extras: `pip install ".[research]"`.
+
 ## Reproduction
 
 ```bash
