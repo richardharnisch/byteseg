@@ -23,7 +23,9 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   decision:** subagents are headless Vibe Code runs (BRIEF Section 1,
   committed `ecceab5`); `delegate_task` is no longer used. Specs in
   `~/sat-cascade-staging/vibe/specs/`, runs in `.../vibe/runs/`.
-- **G0c stopped on a bug in `scripts/distill0/_common.py:savez_atomic`**
+- **FIXED 07:31 (`450b363`, reviewed: 5 new tests + 22 distill0 tests
+  pass; stray `.tmp.npz` deleted). G0c relaunches with `D0_THREADS=4`
+  when G0a ends.** Original entry: G0c stopped on a bug in `scripts/distill0/_common.py:savez_atomic`
   (01:47 UTC, teacher phase, language es). It passes
   `corr_train_map.npz.tmp` to `np.savez_compressed`, which appends `.npz`
   and writes `corr_train_map.npz.tmp.npz`; the following rename of
@@ -51,10 +53,12 @@ total reaches USD 200; then ask the owner.
 | Run | Started (UTC) | Task | Outcome | cost_usd |
 |---|---|---|---|---:|
 | smoke-1, smoke-2 | 2026-12-08 07:26 | owner's smoke tests | finished | (owner) |
-| q1-savez | 2026-12-08 07:35 | Q1 fix `savez_atomic` (unblocks G0c) | running | |
-| q2-compare-released | 2026-12-08 07:35 | Q2 `compare_released.py` stems + corrupted cells (G0a) | running | |
-| q4-bib | 2026-12-08 07:35 | Q4 enable the bibliography | running | |
-| **December total** | | | | **0.00** |
+| q1-savez | 2026-12-08 07:28 | Q1 fix `savez_atomic` (unblocks G0c) | finished, accepted (`450b363`) | 0.23 |
+| q2-compare-released | 2026-12-08 07:28 | Q2 `compare_released.py` stems + corrupted cells (G0a) | running | |
+| q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
+| q5-views-text | 2026-12-08 07:35 | Q5 views part (a): view text via the benchmark's Moses functions | running | |
+| q7-final-eval | 2026-12-08 07:35 | Q7 final-eval review fixes 1 to 7 | running | |
+| **December total** | | | | **0.36** |
 
 ## Log
 
