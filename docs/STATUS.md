@@ -21,25 +21,34 @@ Subagent routing:
 - `delegate_task`: not used (Mistral API exhausted; OpenRouter is
   pay-per-token and needs owner approval).
 
-Heavy-job queue (one at a time; ETA from current estimates):
-1. G0a sat-12l-sm finishing (~10:00 UTC).
-2. G0c relaunch, `D0_THREADS=4` (5 to 7 h): decides the noisy-text route;
-   its teacher phase also produces the sat-3l-sm clean-view targets P1a uses.
-3. G0b gate timing on an idle machine (no subagent runs during it): the
-   headline preset at 1 thread and 4 threads (4 physical cores = "all
-   cores"). The final speed protocol (P3) adds 8 threads (all hardware
-   threads) as a secondary line. `run_timing.py` defaults to `1 12`, so the
-   threads are passed explicitly.
-4. int8 per-channel sat-12l-sm (point B reference), then the G0a base-model
-   corrupted referee only if Q10 does not settle the corrupted half.
-5. P1a (point-A student, 10 languages), then P1b decisions on dev data.
+Schedule to the ARR deadline (written 13:11 UTC on Tue 8 Dec; 26 days to
+Mon 4 Jan 2027). Two machines, one heavy job each (D11: the desktop is
+exclusive to its job). Dates are targets; each line names what decides it.
 
-Light queue (Vibe, at most 3 at once; updated 12:33 UTC). Done: Q6, Q10,
-Q11, Q12, Q15, Q16, Q18, Q19. Stopped: Q20 (replaced by Q20b). Running:
-Q17 (GPU training and teacher labelling paths, `bench_gpu.sh` for after
-G0c), Q20b (corpus driver, check build). Next:
-- after G0c: `bench_gpu.sh` (Q17), then the full Phase-1 corpus build
-  (Q20b's command), then teacher labelling of it on the GPU;
+| When | Codeserver (CPU, 4 cores) | Desktop (GPU, 12 threads, 7.6 GB) | Decides |
+|---|---|---|---|
+| Tue 8 Dec | G0b timing (since 11:30, to about 16:00) | G0c attempt 2 (since 13:05, to about 15:30); then `bench_gpu.sh` (20 min, Q17b) | G0b and G0c verdicts; GPU rates for teacher fp32 and student training |
+| Tue 8 to Wed 9 | G0a corrupted-half referee or int8 sat-12l-sm (point-B reference) | full 85-language corpus, 9.6B characters, parallel samplers (Q21; estimate from its check build) | |
+| Wed 9 to Fri 11 | SaT frontier accuracy on dev; tool baselines on dev | sat-12l-sm targets (fp32 on the GPU), the Phase-1 prefix first; Phase-1 students (2 families x 2 sizes at most) | G1 on dev by Fri 11 |
+| Sat 12 to Fri 18 | P3 speed protocol rehearsal | targets for the rest of the corpus; main student, 3 seeds; 2 ablations at most | final configuration chosen on dev by Fri 18 |
+| Sat 19 to Mon 21 | P3 speed protocol (idle machine); the one logged test evaluation of each final configuration | idle during P3 (D7) | the claim |
+| Wed 9 to Sat 2 Jan | paper: sections drafted as results land; review round 1 by Wed 23 Dec, round 2 by Wed 30 Dec | | |
+| Sun 3 Jan | final checks (definition of done), HANDOFF | | |
+
+Compute check: the research plan budgets 50 to 100 A100-hours for about
+25 training runs; the GTX 1660 SUPER is several times slower, so the run
+count is cut to what `bench_gpu.sh`'s measured steps/s allow (at most
+about 10 runs). If the main student's 3 seeds do not fit by Fri 18, the
+Snellius request (owner item 1) becomes blocking and goes to the owner
+the same day.
+
+Light queue (Vibe, at most 3 at once; updated 13:11 UTC). Done: Q6, Q10,
+Q11, Q12, Q15, Q16, Q18, Q19, Q20b. Stopped: Q17 and Q20 (D11). Running:
+Q17b (GPU paths, codeserver only, `bench_gpu.sh`), Q21 (one corpus build
+for all 85 languages: tier budgets, parallel samplers, Phase-1 prefix
+view). Next:
+- Phase-1 training driver on the desktop (after Q17b): labels, training,
+  dev evaluation, resumable, exclusive-machine checks;
 - figure follow-up when real results exist: y-limits with a margin (the
   lowest marker sits on the panel's bottom edge in the placeholder);
 - SaT frontier and tool baselines through `final_eval` on the full
@@ -296,6 +305,7 @@ total reaches USD 200; then ask the owner.
 | q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | stopped by the lead 13:04:17 (SIGTERM to vibe PID 129160; its desktop profiler PIDs 12552/12553 killed) to keep the desktop exclusive for G0c (D11); uncommitted work kept for a follow-up run | 4.73 |
 | q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
 | q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | running | |
+| q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | running | |
 | **December total** | | | | **45.30** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
