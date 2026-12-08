@@ -514,7 +514,7 @@ total reaches USD 200; then ask the owner.
 | q27-test-suite-green | 2026-12-08 18:27 | Q27 the full test suite passes in one run (order-dependent failures in test_lexical and test_masked), `scripts/run_all_tests.sh`, `docs/TESTING.md` (max-price 5) | running | |
 | r3-byte-student-review | 2026-12-08 18:33 | R3 review of the byte student, its trainer and the Phase-1 driver before the first GPU runs (alignment, targets, views, train/inference parity, dev selection, resume), Mistral Large 4 high, export of `8f4686e` (max-price 3) | finished; filed, 1 major fixed `c81dfd2` | 0.80 |
 | q28-release-checks | 2026-12-08 19:08 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | finished; review pending | 2.18 |
-| q26b-sacrene | 2026-12-08 19:52 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | running | |
+| q26b-sacrene | 2026-12-08 19:40 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | running | |
 | **December total** | | | | **87.21** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
