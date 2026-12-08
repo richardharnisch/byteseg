@@ -183,6 +183,31 @@ stopped (th, km samplers and driver, by PID), the partial th and km
 outputs are moved aside; attempt 3 builds the 16 remaining word-unit
 languages at `c298810`; attempt 4 builds th, km, my at the commit that
 implements this rule. Phase-1 (which needs th) starts after attempt 4.
+Addendum 21:47 UTC (implemented, before any th/km/my sampling): the B8
+self-check showed that benchmark sentences of 13 to 37 characters
+embedded inside a longer fragment lost the protection the any-hit rule
+gave them, so for th, km and my every space-delimited span of 10 to 37
+normalized characters is also an exact-sentence candidate (these scripts
+space phrases and sentences; Khmer and Burmese sentence marks are not in
+the punctuation split). Drop rates with both channels (probe, same
+documents): Thai 4.3% of documents (10.7% of characters), Khmer 0.75%
+(3.2%), Burmese 4.5% (8.7%), in the range of zh (7.6%) and ja (13.8%).
+B8 (`results/corpus/d20_probe/selfcheck_b8_b9.json`, all th/km/my
+benchmark files, every variant): every sentence of at least 38
+characters is flagged when embedded between filler (th 31,291/31,291, km
+15,888/15,888, my 28,433/28,433); of the shorter ones, every sentence the
+index can protect standalone is also flagged embedded (th 12,669 of
+12,677, km 4,573 of 4,573, my 9,730 of 9,738; the rest are below the
+10-character eligibility). B9: the `sacrene` files (built after the v2
+index) have 209,955 of 291,717 normalized sentences in the index against
+209,910 for `mosesne`; 2,986 sacrene sentences (1.0%, mostly Indic
+scripts where the Perl build split viramas) are unindexed while their
+aligned clean or mosesne form is indexed. Web and gold training text is
+checked in its clean form, so the index is not rebuilt for sacrene; the
+dev mirror's sacrene files were checked against the test files' sacrene
+forms by q26b's build (0 matches). Code: `src/microsplit/corpus.py`
+(`RUN_RULE_LANGS`, `NGRAM_RUN_MIN`, `max_true_run`, the space-delimited
+candidates, `DECONTAM_RULES`), test `test_decontam_run_rule_th_km_my`.
 
 **D19 (21:13 UTC, applying the D19 rule below to q26b's SaT-only
 numbers; no student has been evaluated on any test cell): `sacrene`

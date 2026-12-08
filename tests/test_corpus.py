@@ -418,6 +418,63 @@ def test_decontam_thai_is_character_level(tmp_path):
             C.DecontamIndex(idx_dir)
 
 
+def test_decontam_run_rule_th_km_my(tmp_path):
+    """D20: for th, km and my a document is n-gram-contaminated only when it
+    holds a run of >= NGRAM_RUN_MIN consecutive hitting 13-character
+    windows (a >= 38-character span); a short shared phrase no longer drops
+    the document, while a longer copied span still does. Other languages
+    keep the any-hit rule. Invented sentences, not benchmark text."""
+    import microsplit.corpus as C
+
+    assert C.RUN_RULE_LANGS == frozenset({"th", "km", "my"})
+    assert C.NGRAM_RUN_MIN == 26
+    assert C.max_true_run([]) == 0
+    assert C.max_true_run([True, False, True, True, True, False]) == 3
+    assert "run>=26" in C.DECONTAM_RULES
+
+    th_sent = ("ระบบใหม่นี้ทำงานได้ดีมากในการทดสอบครั้งแรก"
+               "และทีมงานตัดสินใจใช้ต่อไปอีกหลายเดือนข้างหน้า")
+    short_sent = "นักเรียนกลับบ้านตอนเย็นแล้ว"   # 10..37 characters
+    assert C.EXACT_SENT_MIN_CHARS_NOWS <= len(short_sent) < 38
+    ev = tmp_path / "Thai-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(json.dumps([th_sent, short_sent]),
+                                       encoding="utf-8")
+    (ev / "text.txt").write_text(th_sent + " " + short_sent, encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"Thai-TEST": "th"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir, root=tmp_path)
+    idx = C.DecontamIndex(idx_dir)
+    filler = "ข้อความอื่นที่ไม่เกี่ยวข้องกับเรื่องนี้ " * 10
+
+    # a short benchmark sentence standing between spaces inside a long
+    # fragment (no punctuation): the space-delimited candidate channel
+    m = idx.measure(filler + short_sent + " " + filler, "th")
+    assert m["ngram_max_run"] < C.NGRAM_RUN_MIN
+    assert m["contaminated"] and m["reason"] == "exact_sentence"
+    # but not when glued to other text on both sides
+    assert not idx.measure(filler + "ก" + short_sent + "ข " + filler,
+                           "th")["contaminated"]
+
+    short = th_sent[4:24]                      # 20 characters: 8 windows
+    web = filler + short + " " + filler
+    m = idx.measure(web, "th")
+    assert m["ngram_hits"] > 0 and m["ngram_max_run"] < C.NGRAM_RUN_MIN
+    assert not m["contaminated"]
+    # the same document under a language that keeps the any-hit rule
+    assert idx.measure(web, "ja")["contaminated"]
+
+    long = th_sent[4:44]                       # 40 characters: 28 windows
+    m = idx.measure(filler + long + " " + filler, "th")
+    assert m["ngram_max_run"] >= C.NGRAM_RUN_MIN and m["contaminated"]
+    assert m["reason"] == "ngram13"
+    # the whole sentence embedded in a longer document is flagged
+    m = idx.measure(filler + th_sent + " " + filler, "th")
+    assert m["contaminated"]
+
+
 # ------------------------------------------------- Q22 / review R2 fixes --
 
 

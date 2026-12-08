@@ -25,6 +25,7 @@ not be mixed with the other; the backend is recorded in every manifest.
 
 from __future__ import annotations
 
+import bisect
 import io
 import json
 import os
@@ -94,6 +95,32 @@ CHAR_GRAM_LANGS = NO_WHITESPACE | frozenset({"th"})
 # punctuation handling - CHAR_GRAM_LANGS above is the fix. Kept as a
 # recorded fact about the language set (R2 minor 4).
 NO_PUNCTUATION = frozenset({"th"})
+
+# D20 (docs/STATUS.md): in Thai, Khmer and Burmese, combining vowels and
+# tone marks are code points, so 13 characters are about three words and
+# any single 13-gram hit flags common phrases: D12's rule dropped 96.7% of
+# Thai, 96.8% of Khmer and 54.3% of Burmese web documents
+# (results/corpus/d20_probe). For these languages the n-gram channel
+# flags a document only when it holds a run of at least NGRAM_RUN_MIN
+# consecutive 13-character windows that are all benchmark n-grams, i.e. a
+# span of NGRAM_RUN_MIN + 12 = 38 characters every 13-gram of which is in
+# the benchmark (about 8-9 words). Exact-document and exact-sentence rules
+# are unchanged. A measure-time rule: the index itself is unchanged.
+RUN_RULE_LANGS = frozenset({"th", "km", "my"})
+NGRAM_RUN_MIN = 26
+#: recorded with every sample's decontamination provenance
+DECONTAM_RULES = (f"ngram13 any-hit; run>={NGRAM_RUN_MIN} windows for "
+                  + ",".join(sorted(RUN_RULE_LANGS)) + " (D20)")
+
+
+def max_true_run(flags) -> int:
+    """Length of the longest run of consecutive True values."""
+    best = cur = 0
+    for f in flags:
+        cur = cur + 1 if f else 0
+        if cur > best:
+            best = cur
+    return best
 
 # SaT code -> FineWeb-2 config (ISO 639-3 + script). All values verified
 # against the FineWeb-2 config list (results/corpus/config_sizes.json;
@@ -844,6 +871,22 @@ def candidate_sentences(
             for k in range(EXACT_SENT_MIN_CHARS_NOWS, n_max):
                 if e - k >= 0:
                     out.append(joined[e - k : e])
+        if lang in RUN_RULE_LANGS:
+            # D20: the n-gram channel protects only spans of >= 38
+            # characters here, so every space-delimited span of
+            # EXACT_SENT_MIN_CHARS_NOWS..37 characters is an exact-sentence
+            # candidate (these scripts space phrases and sentences, and
+            # Khmer/Burmese sentence marks are not in RE_SENT_SPLIT).
+            max_len = NGRAM_RUN_MIN + n_max - 2
+            sp = [i for i, ch in enumerate(joined) if ch == " "]
+            starts = [0] + [i + 1 for i in sp]
+            stops = sp + [len(joined)]
+            for s in starts:
+                j = bisect.bisect_right(stops, s)
+                while j < len(stops) and stops[j] - s <= max_len:
+                    if stops[j] - s >= EXACT_SENT_MIN_CHARS_NOWS:
+                        out.append(joined[s : stops[j]])
+                    j += 1
     else:
         words: list[str] = []
         for n in norms:
@@ -1160,11 +1203,19 @@ class DecontamIndex:
         )[0]:
             reason = "exact_doc"
         n_hits = 0
+        max_run = 0
         grams = ngrams(norm, lang, self.NGRAM_N)
         if grams:
             gvals = np.asarray([hash64(g) for g in grams], dtype=np.uint64)
-            n_hits = int(self._contains(self.ngram_hashes, gvals).sum())
-            if n_hits and reason is None:
+            hit = self._contains(self.ngram_hashes, gvals)
+            n_hits = int(hit.sum())
+            if lang in RUN_RULE_LANGS:
+                # D20: a run of NGRAM_RUN_MIN consecutive hitting windows
+                max_run = max_true_run(hit.tolist()) if n_hits else 0
+                ngram_flag = max_run >= NGRAM_RUN_MIN
+            else:
+                ngram_flag = n_hits > 0
+            if ngram_flag and reason is None:
                 reason = "ngram13"
         n_sent_hits = 0
         if check_sentences and reason != "exact_doc":
@@ -1182,6 +1233,7 @@ class DecontamIndex:
             "exact_doc": reason == "exact_doc",
             "exact_sentence_hits": n_sent_hits,
             "ngram_hits": n_hits,
+            "ngram_max_run": max_run,
             "ngram_total": len(grams),
             "reason": reason,
             "contaminated": reason is not None,
