@@ -1,9 +1,21 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Item 0 is URGENT and
-blocks all implementation work. Items 1 and 2 do not block tonight's work.
+Written 8 December 2026 by the lead orchestrator. Item 0 is resolved.
+Items 1 and 2 do not block tonight's work.
 
-## 0. URGENT (01:25 UTC, 8 December): delegation provider out of credits
+## 0. RESOLVED (owner decision, 8 December 2026): delegation provider out of credits
+
+**Resolution.** The owner decided that subagents run as headless Mistral
+Vibe Code runs (Vibe 3.2.1, alias `glm-5-3-max` = GLM-5.3 at maximum
+thinking), billed against the owner's Vibe allowance, instead of Hermes
+`delegate_task`, whose traffic Mistral bills against the exhausted API
+allowance since 1 December. `BRIEF.md` Section 1 was updated accordingly
+(command template, spec and run directories, budget rule: stop and ask at
+an estimated USD 200 per calendar month; at most 3 runs at once). The
+orchestrator records every run's estimated cost in the "Vibe spend" table
+of `docs/STATUS.md`. No owner action is left for this item.
+
+The original request follows for the record.
 
 **What.** Credits on the Mistral account that serves the subagent model
 `zai-glm-5-3` (Hermes `delegation.provider: mistral`). Every subagent call
