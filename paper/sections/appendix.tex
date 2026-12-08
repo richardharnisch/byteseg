@@ -10,4 +10,41 @@
 % TODO: hyperparameters, schedule, data mixture, compute.
 
 \section{Additional baselines}
+\label{app:baselines}
+
+\paragraph{Training data of the baselines.}
+Several tools were trained on data that overlaps with the test sets, so
+their scores on Universal Dependencies are not comparable with those of
+tools trained elsewhere. UDPipe~1 uses one model per treebank, trained on
+that treebank's training split of UD~2.5. Trankit's default pipelines are
+trained on UD~2.5 treebanks that cover all eight languages of our baseline
+comparison. Stanza's default tokenizers are trained on UD treebanks of the
+same languages; its English model includes the English PUD treebank, which
+is a test set in our benchmark, so its English PUD score is contaminated.
+Of spaCy's per-language pipelines, those for Italian, Polish and Spanish
+are trained on the UD treebanks we test on; its multilingual sentence
+segmenter is trained on a UD~2.8 subset that includes five of our test
+treebanks, in English, French, German, Russian and Spanish. Punkt, when fitted per
+treebank, is trained without supervision on the training text of the same
+treebank. Our test treebanks come from a newer UD release (v2.13) than
+these tools used, so the overlap is with an earlier version of the same
+treebanks. PySBD, spaCy's sentencizer, blingfire and anySeg are rule
+based and use no training data. Ersatz is trained on news and Wikipedia
+text and nnsplit on undocumented corpora, with no known overlap.
+
+SaT's \texttt{-sm} models, including the teacher, were fine-tuned on the
+training splits of Universal Dependencies, OPUS-100, NLLB and Ersatz, in
+clean and corrupted form \citep{frohmann-etal-2024-segment}. The test sets
+of these corpora are therefore in domain for SaT and, through its targets,
+for the student. The test text itself was excluded from the student's
+web training data. After normalization (NFKC, case folding, punctuation
+removed), a web document was dropped if it equals a test document, if
+one of its sentences equals a test sentence of at least five words, or
+if it shares a word 13-gram with any test set (character 13-grams for
+Chinese, Japanese, Khmer and Burmese). On a held-out sample, this rule
+flags 99.83\% of the eligible test sentences.
+% Source: results/corpus/CORPUS.md ("Rules", "Recall self-audit").
+% TODO(scope): state the same for the UD training splits used as gold
+% data (disjoint from UD test by construction).
+
 % TODO: per-domain/per-language baseline results not in the main table.
