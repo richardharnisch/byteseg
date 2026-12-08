@@ -30,11 +30,13 @@ uncommitted and unreviewed.
    provider or model for subagents, that is your decision (it changes the
    BRIEF); write it here.
 
-**Meanwhile.** Work that needs no new code continues: the decisive
-experiment (gate G0c) runs from the committed, tested scripts; committed
-setup scripts download the remaining assets; the orchestrator writes the
-paper's prose sections that do not depend on results and keeps the plan
-current.
+**Meanwhile.** Work that needs no new code continues. Update 01:55 UTC:
+the decisive experiment (gate G0c) stopped on a one-line bug in a
+committed helper (`savez_atomic`, details in `docs/STATUS.md`); fixing it
+needs a subagent, so G0c also waits for the credits. The SaT reproduction
+(gate G0a) runs instead from committed scripts; setup scripts download
+the remaining assets; the orchestrator writes the paper's prose sections
+that do not depend on results.
 
 ## 1. Snellius access (GPU and CPU)
 
