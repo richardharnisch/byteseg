@@ -66,7 +66,14 @@ judging it on them would let test data steer the claim (BRIEF Sections 1,
   evaluation of these arms goes through the logged final evaluation.
 - Implementation: Vibe run q13-g0c-dev; G0c is relaunched only after it
   is reviewed (bash reads a running script incrementally, so the driver
-  must not be edited while it runs).
+  must not be edited while it runs). Done 08:02 (`27ef994`): 20 dev records
+  (10 treebanks x clean / nopunct_all_lower), cuts of the test-cut length,
+  395,747 characters; G0c relaunches when G0a ends.
+- For the no-test-influence log: before D1, the previous phase evaluated
+  on UD 2.19 test cuts in the speed study (`results/speed/tables.md`,
+  which set the operating points' reference numbers 98.8 / 71.0 and the
+  53.4 of sat-1l-sm) and in the distill0 smoke run. These are SaT-model
+  numbers that defined the targets; no student choice has used them.
 
 **D2 (07:54 UTC): G0b thread settings.** The plan's "1 and 12 laptop
 threads" referred to the previous 12-thread laptop. Here: 1 thread and 4
@@ -153,8 +160,8 @@ total reaches USD 200; then ask the owner.
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
 | q12-package | 2026-12-08 07:51 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | running | |
-| q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | running | |
-| **December total** | | | | **7.06** |
+| q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
+| **December total** | | | | **8.07** |
 
 ## Log
 
