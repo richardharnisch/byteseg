@@ -42,13 +42,16 @@ about 10 runs). If the main student's 3 seeds do not fit by Fri 18, the
 Snellius request (owner item 1) becomes blocking and goes to the owner
 the same day.
 
-Light queue (Vibe, at most 3 at once; updated 13:11 UTC). Done: Q6, Q10,
-Q11, Q12, Q15, Q16, Q18, Q19, Q20b. Stopped: Q17 and Q20 (D11). Running:
-Q17b (GPU paths, codeserver only, `bench_gpu.sh`), Q21 (one corpus build
-for all 85 languages: tier budgets, parallel samplers, Phase-1 prefix
-view). Next:
-- Phase-1 training driver on the desktop (after Q17b): labels, training,
-  dev evaluation, resumable, exclusive-machine checks;
+Light queue (Vibe, at most 3 at once; updated 16:33 UTC). Done: Q6, Q10,
+Q11, Q12, Q15, Q16, Q18, Q19, Q20b, R2. Stopped: Q17, Q20 (D11); Q17b, Q21
+(price limits; continued by Q17c, Q22). Running: Q22 (R2 fixes, D14 dev
+filter, parallel corpus driver), Q17c (GPU teacher labelling,
+`bench_gpu.sh`), Q23 (byte-level student trainer, D13). Desktop sequence
+once they land: final index rebuild (6 min, codeserver) and copy, the
+full 85-language corpus build (Q22's driver, `--jobs`), `bench_gpu.sh`,
+GPU teacher labelling of the Phase-1 prefix, byte-student training. Next:
+- Phase-1 training driver on the desktop (after Q17c and Q23): labels,
+  training, dev evaluation, resumable, exclusive-machine checks;
 - figure follow-up when real results exist: y-limits with a margin (the
   lowest marker sits on the panel's bottom edge in the placeholder);
 - SaT frontier and tool baselines through `final_eval` on the full
