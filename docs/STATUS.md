@@ -141,8 +141,10 @@ a Vibe run working on the desktop under my specs: Q17's spec allowed GPU
 smoke tests during G0c's teacher phases, and Q20b's allowed a check build
 whose memory guard pauses with SIGSTOP (a paused process keeps its
 memory). At 13:04 Q17 was running exactly such a process
-(`profile_teacher_gpu.py`, 2.2 GB), so Q17 is the likely source; the PID
-is not in either run's transcript. Q20b's guard log rules Q20b out: its
+(`profile_teacher_gpu.py`, 2.2 GB). Confirmed by Q17's own transcript
+(read 13:07): "the kernel OOM-killer killed G0c's teacher process (pid
+11097, 5.0 GB RSS) at 12:54:31 UTC - during my first smoke test's model
+load"; it then continued with further desktop runs. Q20b's guard log rules Q20b out: its
 guard refused to start the sampler while G0c held 5.8 to 7.0 GB, and its
 first sampler started at 12:54:36, after the kill (`results/corpus/P1_CORPUS.md`
 section 6). The error is the lead's: both specs let
@@ -293,6 +295,7 @@ total reaches USD 200; then ask the owner.
 | q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | finished, accepted (driver, test and `P1_CORPUS.md` committed with the lead's note; 14 tests re-run; check build en 3.00M chars / 911 docs, ru 3.00M / 649 docs, zero newlines, decontamination drops logged; full build about 4 h alone on the desktop) | 2.11 |
 | q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | stopped by the lead 13:04:17 (SIGTERM to vibe PID 129160; its desktop profiler PIDs 12552/12553 killed) to keep the desktop exclusive for G0c (D11); uncommitted work kept for a follow-up run | 4.73 |
 | q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
+| q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | running | |
 | **December total** | | | | **45.30** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
