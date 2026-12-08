@@ -5,8 +5,6 @@ All tests run on synthetic label/prediction arrays and tiny fake cell JSONs;
 no model inference, no eval data, seconds in total.
 """
 import json
-import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -15,9 +13,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts" / "final_eval"))
 
 from microsplit import final_eval as fe  # noqa: E402
 from microsplit import sateval  # noqa: E402
+import compare  # noqa: E402  (scripts/final_eval/compare.py)
+import run_eval  # noqa: E402  (scripts/final_eval/run_eval.py)
 
 
 # ---------------------------------------------------------------------------
@@ -103,8 +104,6 @@ def test_block_f1_equals_official_f1(seed):
 def test_self_bootstrap_zero_ci(tmp_path):
     sys_id = "wtpsplit:sat-1l-sm"
     write_fake_cells(tmp_path, sys_id, {"en": 12, "tr": 8, "de": 15})
-    sys.path.insert(0, str(ROOT / "scripts" / "final_eval"))
-    import compare  # noqa: E402
     cells = compare.load_system_cells(tmp_path, sys_id,
                                       ["en", "tr", "de"],
                                       ["ud"], ["clean"])
@@ -141,8 +140,6 @@ def test_known_difference_ci_covers_truth():
                                        "f1": f1_a, "n_blocks": n_blocks}}
     cells_b = {("en", "ud", "clean"): {"tp": tp_b, "fp": fp, "fn": fn_b,
                                        "f1": f1_b, "n_blocks": n_blocks}}
-    sys.path.insert(0, str(ROOT / "scripts" / "final_eval"))
-    import compare  # noqa: E402
     res = compare.paired_bootstrap_variant(cells_a, cells_b, ["en"], ["ud"],
                                            n=2000, seed=1)
     assert res["point"] == pytest.approx(truth)
@@ -255,17 +252,136 @@ def test_parse_system_student(tmp_path):
         fe.parse_system(f"student:{tmp_path / 'nope'}")
 
 
-def test_int8_missing_file_clear_error():
-    s = fe.SystemSpec("fastsat", "sat-1l-sm", stride=64, precision="int8")
-    os.environ["SAT_CASCADE_ROOT"] = str(tmp_root())
+def _write_int8_onnx(root: Path, model: str, variant: str) -> Path:
+    """Fake int8 export at the SPEED2_READY.md layout
+    <root>/results/speed2/int8/<model>.<variant>.onnx."""
+    p = Path(root) / "results" / "speed2" / "int8" / f"{model}.{variant}.onnx"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(b"fake-onnx")
+    return p
+
+
+def test_parse_system_int8_variants(tmp_path, monkeypatch):
+    """Item 1: int8pc (per-channel) and int8pt (per-tensor) are accepted
+    explicitly and resolve to their quantize_sat.py files; the old token
+    `int8` is an alias of int8pt and the system id names the variant."""
+    monkeypatch.setenv("SAT_CASCADE_ROOT", str(tmp_path))
+    pc = _write_int8_onnx(tmp_path, "sat-3l-sm", "perchannel")
+    pt = _write_int8_onnx(tmp_path, "sat-3l-sm", "pertensor")
+    # per-channel
+    s = fe.parse_system("fastsat:sat-3l-sm:s256:int8pc")
+    assert s.precision == "int8pc"
+    assert s.int8_variant == "perchannel"
+    assert s.system_id == "fastsat:sat-3l-sm:s256:int8pc"
+    assert Path(s._fastsat_onnx()) == pc
+    assert pc in s.model_files()
+    # per-tensor
+    s = fe.parse_system("fastsat:sat-3l-sm:s256:int8pt")
+    assert s.precision == "int8pt"
+    assert s.int8_variant == "pertensor"
+    assert s.system_id == "fastsat:sat-3l-sm:s256:int8pt"
+    assert Path(s._fastsat_onnx()) == pt
+    # old alias: int8 -> int8pt, system id names the resolved variant
+    s = fe.parse_system("fastsat:sat-3l-sm:s256:int8")
+    assert s.precision == "int8pt"
+    assert s.int8_variant == "pertensor"
+    assert s.system_id == "fastsat:sat-3l-sm:s256:int8pt"
+    assert Path(s._fastsat_onnx()) == pt
+    # fp32 has no int8 variant
+    s = fe.parse_system("fastsat:sat-3l-sm:s256:fp32")
+    assert s.int8_variant is None
+    # unknown precision token
+    with pytest.raises(ValueError, match="fp32\\|int8pc\\|int8pt"):
+        fe.parse_system("fastsat:sat-3l-sm:s256:int8x")
+
+
+def test_int8_missing_file_clear_error(tmp_path, monkeypatch):
+    monkeypatch.setenv("SAT_CASCADE_ROOT", str(tmp_path))
+    s = fe.parse_system("fastsat:sat-1l-sm:s64:int8pt")
     with pytest.raises(FileNotFoundError, match="quantize_sat"):
         s._fastsat_onnx()
-    os.environ.pop("SAT_CASCADE_ROOT", None)
+    # the error names the variant's file
+    s = fe.parse_system("fastsat:sat-1l-sm:s64:int8pc")
+    with pytest.raises(FileNotFoundError, match="sat-1l-sm\\.perchannel\\.onnx"):
+        s._fastsat_onnx()
+    with pytest.raises(FileNotFoundError, match="perchannel"):
+        s._fastsat_onnx()
 
 
-def tmp_root():
-    import tempfile
-    return Path(tempfile.mkdtemp())
+def test_write_cell_json_records_int8_variant(tmp_path, monkeypatch):
+    """Item 1: every cell JSON records the resolved variant and file, also
+    when the spec used the old `int8` alias."""
+    monkeypatch.setenv("SAT_CASCADE_ROOT", str(tmp_path))
+    pt = _write_int8_onnx(tmp_path, "sat-1l-sm", "pertensor")
+    pc = _write_int8_onnx(tmp_path, "sat-1l-sm", "perchannel")
+    evalset = tmp_path / "en_ud.jsonl"
+    evalset.write_text('{"text": "x."}\n', encoding="utf-8")
+    result = {"threshold": 0.25, "n_sentences": 10, "n_chars": 120,
+              "f1": 0.8, "precision": 0.75, "recall": 0.9, "seconds": 0.5,
+              "predicted_offsets": [120],
+              "blocks": [{"block": 0, "first_sentence": 0,
+                          "n_sentences": 10, "tp": 8, "fp": 2, "fn": 1}]}
+    key = fe.CellKey("en", "ud", "clean")
+
+    # old alias spec: resolved variant + file recorded, spec kept as-is
+    spec = fe.parse_system("fastsat:sat-1l-sm:s64:int8")
+    cpath = fe.cell_path(tmp_path, spec.system_id, key)
+    fe.write_cell_json(cpath, spec_str="fastsat:sat-1l-sm:s64:int8",
+                       system=spec, key=key, result=result, evalset=evalset)
+    doc = fe.load_cell_json(cpath)
+    assert doc["system"] == "fastsat:sat-1l-sm:s64:int8"
+    assert doc["system_id"] == "fastsat:sat-1l-sm:s64:int8pt"
+    assert doc["model_precision"] == "int8pt"
+    assert doc["int8_variant"] == "pertensor"
+    assert Path(doc["onnx_file"]) == pt
+    assert str(pt) in doc["model_files"]
+    # the precision METRIC stays a float, untouched by the variant fields
+    assert doc["precision"] == 0.75
+
+    # explicit per-channel spec
+    spec = fe.parse_system("fastsat:sat-1l-sm:s64:int8pc")
+    cpath = fe.cell_path(tmp_path, spec.system_id, key)
+    fe.write_cell_json(cpath, spec_str="fastsat:sat-1l-sm:s64:int8pc",
+                       system=spec, key=key, result=result, evalset=evalset)
+    doc = fe.load_cell_json(cpath)
+    assert doc["model_precision"] == "int8pc"
+    assert doc["int8_variant"] == "perchannel"
+    assert Path(doc["onnx_file"]) == pc
+
+
+def test_student_thresholds_do_not_mutate_s1_configs(tmp_path, monkeypatch):
+    """Item 2: building two students with different thresholds must leave
+    the module-global S1_CONFIGS unchanged and give each student its own
+    config copy."""
+    from microsplit import students
+    cfg_name = next(iter(students.S1_CONFIGS))
+    before = {name: cfg.threshold for name, cfg in students.S1_CONFIGS.items()}
+
+    built = []
+
+    class RecordingStudent:
+        def __init__(self, cfg, onnx_path, threads=2, batch=16):
+            self.cfg = cfg
+            built.append(cfg)
+
+    monkeypatch.setattr(students, "StudentS1", RecordingStudent)
+    for thr in (0.1, 0.9):
+        d = tmp_path / f"student_thr{thr}"
+        d.mkdir()
+        (d / "model.onnx").write_bytes(b"fake-onnx")
+        (d / "student.json").write_text(
+            json.dumps({"config": cfg_name, "threshold": thr}))
+        spec = fe.parse_system(f"student:{d}")
+        fe.system_boundary_segmenter(spec, threads=1)
+
+    after = {name: cfg.threshold for name, cfg in students.S1_CONFIGS.items()}
+    assert after == before, "S1_CONFIGS must not be mutated"
+    # each student got its own threshold on its own copy
+    assert [c.threshold for c in built] == [0.1, 0.9]
+    assert built[0] is not built[1]
+    assert all(c is not students.S1_CONFIGS[cfg_name] for c in built)
+    # the first student is unaffected by the second build
+    assert built[0].threshold == 0.1
 
 
 def test_offsets_roundtrip():
@@ -276,3 +392,190 @@ def test_offsets_roundtrip():
     assert "".join(segs) == text
     with pytest.raises(ValueError):
         fe._segments_from_positions(text, [0, 3])
+
+
+# ---------------------------------------------------------------------------
+# 6. evaluate_cell write-time check: block-sum F1/P/R == official scorer
+#    (review item 4)
+# ---------------------------------------------------------------------------
+
+def gold_label_positions(lang: str, sentences) -> list:
+    """Boundary positions of a perfect segmenter in the official label
+    convention: the boundary of sentence i sits at the first character of
+    sentence i+1, plus the final position len(text)."""
+    sep = sateval.separator_for(lang)
+    starts = [0]
+    for s in sentences[:-1]:
+        starts.append(starts[-1] + len(s) + len(sep))
+    text_len = starts[-1] + len(sentences[-1])
+    return sorted(starts[1:]) + [text_len]
+
+
+def test_evaluate_cell_metrics_match_official():
+    rng = np.random.default_rng(6)
+    lang = "en"
+    sentences = random_sentences(rng, 37)
+    positions = gold_label_positions(lang, sentences)
+    res = fe.evaluate_cell(lang, sentences, lambda t: list(positions),
+                           threshold=0.25)
+    tp = sum(b["tp"] for b in res["blocks"])
+    fp = sum(b["fp"] for b in res["blocks"])
+    fn = sum(b["fn"] for b in res["blocks"])
+    f1_b, prec_b, rec_b = fe.metrics_from_counts(tp, fp, fn)
+    # the write-time check passed inside evaluate_cell; recompute openly
+    assert (f1_b, prec_b, rec_b) == (res["f1"], res["precision"],
+                                     res["recall"])
+    # perfect segmenter: only masked positions are excluded
+    assert res["f1"] == 1.0 and res["precision"] == 1.0 and res["recall"] == 1.0
+
+
+def test_evaluate_cell_write_time_check_fires(monkeypatch):
+    """If the official scorer disagrees with the block sums (beyond 1e-12),
+    evaluate_cell must refuse to return a result."""
+    rng = np.random.default_rng(7)
+    lang = "tr"
+    sentences = random_sentences(rng, 23)
+    positions = gold_label_positions(lang, sentences)
+    real_evaluate = sateval.evaluate_sentences
+
+    def lying_evaluate(lang_code, sents, predicted, **kw):
+        f1, info = real_evaluate(lang_code, sents, predicted, **kw)
+        return f1 + 1e-9, info
+
+    monkeypatch.setattr(sateval, "evaluate_sentences", lying_evaluate)
+    with pytest.raises(AssertionError, match="official F1"):
+        fe.evaluate_cell(lang, sentences, lambda t: list(positions),
+                         threshold=0.25)
+
+
+# ---------------------------------------------------------------------------
+# 7. compare.py: missing cells, --allow-partial, <out>.md outputs
+#    (review items 3 and 5)
+# ---------------------------------------------------------------------------
+
+A_ID = "student:tiny"
+B_ID = "wtpsplit:sat-1l-sm"
+
+
+def _compare_argv(tmp_path, a, b, extra=()):
+    return ["compare.py", "--a", a, "--b", b,
+            "--results-root", str(tmp_path), "--split", "test",
+            "--langs", "en", "tr", "de", "fr", "--datasets", "ud",
+            "--variants", "clean", "--n", "50", "--seed", "0",
+            "--out", str(tmp_path / "cmp.json"), *extra]
+
+
+def test_compare_refuses_missing_cells(tmp_path, monkeypatch):
+    """Item 3: cells present for one system only are listed and make the
+    run exit non-zero unless --allow-partial is given."""
+    write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4, "de": 3})
+    write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4, "fr": 3}, seed=1)
+    monkeypatch.setattr(sys, "argv", _compare_argv(tmp_path, A_ID, B_ID))
+    with pytest.raises(SystemExit) as ei:
+        compare.main()
+    assert ei.value.code not in (0, None)
+    msg = str(ei.value)
+    # every missing cell of BOTH sides is listed
+    assert "de/ud" in msg and "present only for " + A_ID in msg
+    assert "fr/ud" in msg and "present only for " + B_ID in msg
+    assert "--allow-partial" in msg
+    # nothing was written
+    assert not (tmp_path / "cmp.json").exists()
+    assert not (tmp_path / "cmp.md").exists()
+
+
+def test_compare_allow_partial_records_grid_and_missing(tmp_path, monkeypatch):
+    """Item 3: with --allow-partial the common grid is compared and both
+    the compared grid and the missing cells are recorded in the JSON."""
+    write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4, "de": 3})
+    write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4, "fr": 3}, seed=1)
+    monkeypatch.setattr(sys, "argv",
+                        _compare_argv(tmp_path, A_ID, B_ID,
+                                      extra=("--allow-partial",)))
+    compare.main()
+    doc = json.loads((tmp_path / "cmp.json").read_text())
+    assert doc["allow_partial"] is True
+    assert doc["langs"] == ["en", "tr", "de", "fr"]
+    res = doc["variants"]["clean"]
+    assert res["compared_grid"] == [["en", "ud"], ["tr", "ud"]]
+    assert res["missing_cells"] == {"present_only_for_a": [["de", "ud"]],
+                                    "present_only_for_b": [["fr", "ud"]]}
+    # the markdown report warns about the partial grid
+    md = (tmp_path / "cmp.md").read_text()
+    assert "partial grid" in md and "de/ud" in md and "fr/ud" in md
+
+
+def test_compare_complete_grid_writes_md_only(tmp_path, monkeypatch):
+    """Item 5: the markdown table goes to <out>.md only -- no JSON inside
+    the .md file, no .table.md side file."""
+    write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4})
+    write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4}, seed=1)
+    monkeypatch.setattr(sys, "argv", _compare_argv(tmp_path, A_ID, B_ID))
+    compare.main()   # same grid for both systems: no refusal
+    out = tmp_path / "cmp.json"
+    md_path = tmp_path / "cmp.md"
+    assert out.is_file() and md_path.is_file()
+    md = md_path.read_text()
+    assert md.startswith("# Non-inferiority")
+    assert not md.lstrip().startswith("{")      # markdown, not JSON
+    assert "NON-INFERIOR" in md                  # the verdict table
+    assert not (tmp_path / "cmp.table.md").exists()
+    assert sorted(p.name for p in tmp_path.iterdir()
+                  if p.suffix in (".json", ".md")) == ["cmp.json", "cmp.md"]
+    doc = json.loads(out.read_text())
+    assert doc["allow_partial"] is False
+    res = doc["variants"]["clean"]
+    assert res["missing_cells"] == {"present_only_for_a": [],
+                                    "present_only_for_b": []}
+    assert res["compared_grid"] == [["en", "ud"], ["tr", "ud"]]
+
+
+# ---------------------------------------------------------------------------
+# 8. --langs all = the main-table macro language set (review item 6)
+# ---------------------------------------------------------------------------
+
+def test_langs_all_resolves_main_table_macro():
+    """The paper macro set, as defined by the harness: the 81 train+test
+    languages (sateval.LANGS_85 minus sateval.MACRO81_EXCLUDED)."""
+    assert len(fe.MAIN_TABLE_LANGS) == 81
+    assert fe.MAIN_TABLE_LANGS == [l for l in sateval.LANGS_85
+                                   if l not in sateval.MACRO81_EXCLUDED]
+    assert "en" in fe.MAIN_TABLE_LANGS
+    assert not (set(sateval.MACRO81_EXCLUDED) & set(fe.MAIN_TABLE_LANGS))
+    # compare.py and run_eval.py resolve --langs all to the same list and
+    # record/document it
+    langs, source = compare.resolve_langs(["all"])
+    assert langs == fe.MAIN_TABLE_LANGS
+    assert "81" in source
+    assert run_eval.resolve_langs(["all"]) == fe.MAIN_TABLE_LANGS
+    # explicit lists pass through
+    assert compare.resolve_langs(["en", "tr"]) == (
+        ["en", "tr"], compare.LANGS_EXPLICIT_SOURCE)
+    assert run_eval.resolve_langs(["en", "tr"]) == ["en", "tr"]
+    # 'all' cannot be mixed with explicit codes
+    with pytest.raises(SystemExit):
+        compare.resolve_langs(["all", "en"])
+    with pytest.raises(SystemExit):
+        run_eval.resolve_langs(["xx"])   # not a SaT language
+
+
+def test_compare_records_langs_set(tmp_path, monkeypatch):
+    """Item 6: the resolved language set (and its source) is recorded in
+    the output JSON."""
+    write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4})
+    write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4}, seed=1)
+    monkeypatch.setattr(sys, "argv",
+                        ["compare.py", "--a", A_ID, "--b", B_ID,
+                         "--results-root", str(tmp_path), "--split", "test",
+                         "--langs", "all", "--datasets", "ud",
+                         "--variants", "clean", "--n", "50", "--seed", "0",
+                         "--out", str(tmp_path / "cmp.json")])
+    compare.main()   # 'all' covers en/tr; the other languages are absent
+    # for BOTH systems, which is not a partial grid
+    doc = json.loads((tmp_path / "cmp.json").read_text())
+    assert doc["langs"] == fe.MAIN_TABLE_LANGS
+    assert "81" in doc["langs_source"]
+    res = doc["variants"]["clean"]
+    assert res["missing_cells"] == {"present_only_for_a": [],
+                                    "present_only_for_b": []}
+    assert res["compared_grid"] == [["en", "ud"], ["tr", "ud"]]

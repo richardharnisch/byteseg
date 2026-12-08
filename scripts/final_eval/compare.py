@@ -19,7 +19,11 @@ For each variant separately:
 - per-language differences with CIs.
 
 Inputs are the cell JSONs written by run_eval.py (per-block tp/fp/fn plus
-the official cell counts).  Output: JSON file + markdown table.
+the official cell counts).  Output: JSON at --out plus the markdown table
+at <out>.md (nothing else).  The compared (lang, dataset) grid must be the
+same for both systems; any cell present for one system only makes the run
+exit non-zero listing every such cell, unless --allow-partial is given
+(the JSON then records the compared grid and the missing cells).
 
 Example:
   OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python scripts/final_eval/compare.py \\
@@ -43,6 +47,26 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from microsplit import final_eval as fe  # noqa: E402
 
 MAIN_TABLE_DATASETS = ["ud", "opus100", "ersatz"]
+
+LANGS_ALL_SOURCE = (
+    "all -> SaT main-table macro language set: the 81 train+test languages "
+    "= sateval.LANGS_85 minus sateval.MACRO81_EXCLUDED "
+    "(fe.MAIN_TABLE_LANGS; sateval.macro_average default, SATEVAL.md)")
+LANGS_EXPLICIT_SOURCE = "explicit --langs list"
+
+
+def resolve_langs(langs_args: list[str]) -> tuple[list[str], str]:
+    """Resolve --langs into (language list, source note for the output JSON).
+
+    'all' (alone) is the language set of SaT's main-table macro: the 81
+    train+test languages (fe.MAIN_TABLE_LANGS), not the full 85.
+    """
+    if langs_args == ["all"]:
+        return list(fe.MAIN_TABLE_LANGS), LANGS_ALL_SOURCE
+    if "all" in langs_args:
+        raise SystemExit("--langs 'all' cannot be combined with explicit "
+                         "language codes")
+    return list(langs_args), LANGS_EXPLICIT_SOURCE
 
 
 # ---------------------------------------------------------------------------
@@ -223,15 +247,21 @@ def main():
                     help="non-inferiority margin in F1 points, clean variant")
     ap.add_argument("--margin-corrupted", type=float, default=-1.0,
                     help="non-inferiority margin in F1 points, corrupted variant")
-    ap.add_argument("--out", default=None, help="output JSON path")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="compare the (lang, dataset) cells present for BOTH "
+                         "systems even when one system has cells the other "
+                         "lacks; without this flag any such cell is an error "
+                         "(the paper claim needs the same grid for both)")
+    ap.add_argument("--out", default=None,
+                    help="output JSON path; the markdown table is written to "
+                         "<out>.md")
     args = ap.parse_args()
 
     results_root = (Path(args.results_root) if args.results_root else
                     Path(ROOT) / "results" / "final" / args.split)
     results_root = results_root.resolve()
 
-    from microsplit.sateval import LANGS_85
-    langs = list(LANGS_85) if args.langs == ["all"] else args.langs
+    langs, langs_source = resolve_langs(args.langs)
 
     doc = {
         "a": args.a, "b": args.b, "split": args.split,
@@ -239,18 +269,67 @@ def main():
         "margins": {"clean": args.margin_clean,
                     "corrupted": args.margin_corrupted},
         "results_root": str(results_root),
+        "langs": langs,
+        "langs_source": langs_source,
+        "datasets": list(args.datasets),
+        "allow_partial": bool(args.allow_partial),
         "variants": {},
     }
 
-    t0 = time.perf_counter()
+    # ---- load the cells of every variant and check the grid ------------
+    cells_by_variant = {}
+    missing_by_variant = {}
     for variant in args.variants:
         cells_a = load_system_cells(results_root, args.a, langs,
                                     args.datasets, [variant])
         cells_b = load_system_cells(results_root, args.b, langs,
                                     args.datasets, [variant])
+        cells_by_variant[variant] = (cells_a, cells_b)
+        grid_a = {(k[0], k[1]) for k in cells_a}
+        grid_b = {(k[0], k[1]) for k in cells_b}
+        missing_by_variant[variant] = {
+            "present_only_for_a": sorted(grid_a - grid_b),
+            "present_only_for_b": sorted(grid_b - grid_a),
+        }
+
+    if not args.allow_partial:
+        partial = {v: m for v, m in missing_by_variant.items()
+                   if m["present_only_for_a"] or m["present_only_for_b"]}
+        if partial:
+            lines = [
+                "REFUSING the comparison: the two systems do not cover the "
+                "same (lang, dataset) cells (pass --allow-partial to compare "
+                "the common grid anyway; the missing cells are then listed "
+                "in the output JSON):"]
+            for variant in args.variants:
+                if variant not in partial:
+                    continue
+                m = partial[variant]
+                for side, sysname in (("present_only_for_a", args.a),
+                                       ("present_only_for_b", args.b)):
+                    if m[side]:
+                        cells = ", ".join(f"{l}/{d}" for l, d in m[side])
+                        lines.append(
+                            f"  variant {variant}: {len(m[side])} cell(s) "
+                            f"present only for {sysname}: {cells}")
+            raise SystemExit("\n".join(lines))
+
+    t0 = time.perf_counter()
+    for variant in args.variants:
+        cells_a, cells_b = cells_by_variant[variant]
         res = paired_bootstrap_variant(cells_a, cells_b, langs,
                                        args.datasets, n=args.n,
                                        seed=args.seed)
+        # the grid actually compared and the cells missing on either side
+        # (the latter are non-empty only with --allow-partial)
+        grid = sorted({(k[0], k[1]) for k in cells_a}
+                      & {(k[0], k[1]) for k in cells_b})
+        m = missing_by_variant[variant]
+        res["compared_grid"] = [list(k) for k in grid]
+        res["missing_cells"] = {
+            "present_only_for_a": [list(k) for k in m["present_only_for_a"]],
+            "present_only_for_b": [list(k) for k in m["present_only_for_b"]],
+        }
         margin = (args.margin_clean if variant == "clean"
                   else args.margin_corrupted)
         res["margin_points"] = margin
@@ -266,12 +345,13 @@ def main():
         Path(ROOT) / "results" / "final" / f"compare_{_slug(args.a)}_vs_{_slug(args.b)}_{args.split}.json"
     fe.atomic_write_json(out_path, doc)
 
+    # markdown table to <out>.md ONLY: no JSON inside the .md file, no
+    # separate .table.md file
     md = render_markdown(doc)
     md_path = out_path.with_suffix(".md")
-    fe.atomic_write_json(md_path, {"markdown": md})
-    (md_path.with_suffix(".table.md")).write_text(md, encoding="utf-8")
+    fe.atomic_write_text(md_path, md)
     print(md)
-    print(f"\nJSON: {out_path}\nmarkdown: {md_path.with_suffix('.table.md')}")
+    print(f"\nJSON: {out_path}\nmarkdown: {md_path}")
 
 
 def _slug(s: str) -> str:
@@ -286,13 +366,25 @@ def render_markdown(doc: dict) -> str:
     lines.append(f"Paired bootstrap, {doc['n_resamples']} resamples, "
                  f"seed {doc['seed']}; blocks of 10 gold sentences; "
                  f"SaT aggregation (per-language mean over the common "
-                 f"datasets, macro over languages). "
+                 f"datasets, macro over languages; "
+                 f"{len(doc['langs'])} languages). "
                  f"Computing time: {doc['seconds']:.1f}s.")
     lines.append("")
     for variant, res in doc["variants"].items():
         margin = res["margin_points"]
         lines.append(f"## Variant: {variant}")
         lines.append("")
+        mc = res.get("missing_cells", {})
+        if mc.get("present_only_for_a") or mc.get("present_only_for_b"):
+            lines.append(f"**Warning: partial grid** (--allow-partial); "
+                         "cells below were NOT compared:")
+            lines.append("")
+            for side, sysname in (("present_only_for_a", a),
+                                  ("present_only_for_b", b)):
+                if mc.get(side):
+                    cells = ", ".join(f"{l}/{d}" for l, d in mc[side])
+                    lines.append(f"- present only for {sysname}: {cells}")
+            lines.append("")
         lines.append("| measure | value |")
         lines.append("|---|---|")
         lines.append(f"| macro F1 A ({a}) | {res['macro_a']*100:.2f} |")

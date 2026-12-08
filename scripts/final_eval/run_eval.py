@@ -4,7 +4,11 @@
 counts for the paired-bootstrap non-inferiority analysis.
 
 Systems (see microsplit.final_eval.SystemSpec):
-  fastsat:<model>:s<stride>:<fp32|int8>   optimized SaT pipeline
+  fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>  optimized SaT pipeline
+                                          (int8 = alias of int8pt for old
+                                          specs, resolved at parse time; the
+                                          resolved variant and file are
+                                          recorded in each cell JSON)
   wtpsplit:<model>                        library SaT.split defaults
   student:<dir>                           trained StudentS1 (model.onnx +
                                           student.json with config+threshold)
@@ -60,8 +64,11 @@ def git_commit() -> str:
 
 
 def resolve_langs(langs: list[str]) -> list[str]:
+    """--langs: ISO codes, or 'all' for the language set of SaT's main-table
+    macro (fe.MAIN_TABLE_LANGS: the 81 train+test languages, sateval's
+    LANGS_85 minus MACRO81_EXCLUDED, per SATEVAL.md)."""
     if langs == ["all"]:
-        return list(LANGS_85)
+        return list(fe.MAIN_TABLE_LANGS)
     for l in langs:
         if l not in LANGS_85:
             raise SystemExit(f"unknown language code {l!r} (not in the 85 SaT languages)")
@@ -72,9 +79,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--system", required=True,
-                    help="fastsat:<model>:s<stride>:<fp32|int8> | wtpsplit:<model> | student:<dir>")
+                    help="fastsat:<model>:s<stride>:<fp32|int8pc|int8pt> "
+                         "(int8 = alias of int8pt) | wtpsplit:<model> | "
+                         "student:<dir>")
     ap.add_argument("--langs", nargs="+", required=True,
-                    help="ISO codes or 'all'")
+                    help="ISO codes or 'all' (= the 81 main-table macro "
+                         "languages: LANGS_85 minus ceb/jv/mn/yo)")
     ap.add_argument("--datasets", nargs="+", default=fe.DEFAULT_DATASETS,
                     help="default: ud opus100 ersatz")
     ap.add_argument("--variants", nargs="+", default=fe.DEFAULT_VARIANTS,

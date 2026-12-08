@@ -30,7 +30,7 @@ import re
 import sys
 import tempfile
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, List, Optional, Sequence
 
@@ -42,6 +42,10 @@ __all__ = [
     "BLOCK_SIZE",
     "EXCLUDE_K",
     "CORRUPTED_SUFFIX",
+    "PRECISIONS",
+    "INT8_PRECISION_ALIASES",
+    "INT8_VARIANT_FILES",
+    "MAIN_TABLE_LANGS",
     "SystemSpec",
     "parse_system",
     "CellKey",
@@ -51,12 +55,16 @@ __all__ = [
     "system_boundary_segmenter",
     "block_counts",
     "evaluate_cell",
+    "metrics_from_counts",
+    "assert_counts_match_official",
+    "assert_metrics_match_official",
     "write_cell_json",
     "load_cell_json",
     "sha256_file",
     "log_test_access",
     "check_test_log",
     "atomic_write_json",
+    "atomic_write_text",
 ]
 
 # ---------------------------------------------------------------------------
@@ -75,6 +83,30 @@ DEFAULT_VARIANTS = ["clean", "corrupted"]
 # results/speed2/int8/<model>.<variant>.onnx  (variant: pertensor|perchannel|matmul_only)
 INT8_ROOT = os.path.join("results", "speed2", "int8")
 
+# fastsat precisions.  int8pc = per-channel dynamic quantization (the
+# accuracy winner per SPEED2_READY.md), int8pt = per-tensor.  The old spec
+# token `int8` stays an alias of int8pt for old specs; parse_system resolves
+# it, the system id names the resolved variant and every cell JSON records
+# the resolved variant and file.
+PRECISIONS = ("fp32", "int8pc", "int8pt")
+INT8_PRECISION_ALIASES = {"int8": "int8pt"}
+# spec precision -> quantization variant of the file name
+# (scripts/speed2/quantize_sat.py)
+INT8_VARIANT_FILES = {"int8pc": "perchannel", "int8pt": "pertensor"}
+
+# The language set of SaT's main-table macro, i.e. of the paper's headline
+# numbers: the 85 SaT languages minus the four whose supervised data comes
+# from the NLLB fallback only (ceb, jv, mn, yo) -- the 81 train+test
+# languages.  This is the harness's own definition (src/microsplit/
+# sateval.py): MACRO81_EXCLUDED plus macro_average's default language set,
+# verified against the 81 *_f.tex files of wtpsplit's main_table_mean
+# (results/sateval/SATEVAL.md, HANDOFF.md G0a).  `--langs all` in the
+# final-eval drivers resolves to this list.
+MAIN_TABLE_LANGS = [l for l in sateval.LANGS_85
+                    if l not in sateval.MACRO81_EXCLUDED]
+assert len(MAIN_TABLE_LANGS) == 81, (
+    f"expected 81 main-table languages, got {len(MAIN_TABLE_LANGS)}")
+
 
 # ---------------------------------------------------------------------------
 # System specs
@@ -85,8 +117,10 @@ class SystemSpec:
     """One segmenter configuration, parsed from a spec string.
 
     Specs:
-      fastsat:<model>:s<stride>:<fp32|int8>  -- microsplit.fastinfer.FastSat
-           (int8 resolves to results/speed2/int8/<model>.pertensor.onnx;
+      fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>  -- microsplit.fastinfer.FastSat
+           (int8pc/int8pt resolve to results/speed2/int8/<model>.perchannel.onnx
+            / <model>.pertensor.onnx built by scripts/speed2/quantize_sat.py;
+            the old token int8 is an alias of int8pt, resolved at parse time;
             fp32 uses the HF model_optimized.onnx)
       wtpsplit:<model>                       -- wtpsplit.SaT.split library
            defaults (stride 64, batch 32); the returned generator is consumed
@@ -98,7 +132,7 @@ class SystemSpec:
     kind: str                  # fastsat | wtpsplit | student
     model: str                 # HF model name / student dir / ""
     stride: int = 64
-    precision: str = "fp32"    # fp32 | int8  (fastsat only)
+    precision: str = "fp32"    # resolved: fp32 | int8pc | int8pt (fastsat only)
     extra: dict = field(default_factory=dict)   # student.json contents
 
     @property
@@ -110,6 +144,14 @@ class SystemSpec:
         if self.kind == "student":
             return f"student:{self.model}"
         raise ValueError(self.kind)
+
+    @property
+    def int8_variant(self) -> Optional[str]:
+        """The quantization variant of the int8 file (int8pc -> perchannel,
+        int8pt -> pertensor); None for fp32."""
+        if self.precision == "fp32":
+            return None
+        return INT8_VARIANT_FILES[self.precision]
 
     @property
     def threshold(self) -> float:
@@ -148,14 +190,17 @@ class SystemSpec:
         if self.precision == "fp32":
             from .fastinfer import resolve_onnx
             return str(resolve_onnx(self.model))
-        # int8: SPEED2_READY.md layout results/speed2/int8/<model>.pertensor.onnx
+        # int8: SPEED2_READY.md layout
+        # results/speed2/int8/<model>.<pertensor|perchannel>.onnx
+        variant = self.int8_variant
         root = Path(os.environ.get("SAT_CASCADE_ROOT", "."))
-        p = root / INT8_ROOT / f"{self.model}.pertensor.onnx"
+        p = root / INT8_ROOT / f"{self.model}.{variant}.onnx"
         if not p.is_file():
             raise FileNotFoundError(
-                f"int8 ONNX for {self.model} not found at {p}. "
-                "Per SPEED2_READY.md the int8 exports live at "
-                "results/speed2/int8/<model>.pertensor.onnx and are built by "
+                f"int8 ({self.precision}, {variant}) ONNX for {self.model} "
+                f"not found at {p}. Per SPEED2_READY.md the int8 exports "
+                "live at results/speed2/int8/<model>.<variant>.onnx "
+                "(pertensor|perchannel|matmul_only) and are built by "
                 "scripts/speed2/quantize_sat.py; run that script (or pass "
                 ":fp32) to evaluate this configuration."
             )
@@ -163,24 +208,29 @@ class SystemSpec:
 
 
 def parse_system(spec: str) -> SystemSpec:
-    """Parse `fastsat:<model>:s<stride>:<fp32|int8>`, `wtpsplit:<model>` or
-    `student:<dir>`; loads student.json for student specs."""
+    """Parse `fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>`,
+    `wtpsplit:<model>` or `student:<dir>`; loads student.json for student
+    specs.  The old precision token `int8` is accepted as an alias of
+    `int8pt` and resolved at parse time, so the system id and the cell JSON
+    always name the variant that actually ran."""
     parts = spec.split(":")
     if parts[0] == "fastsat":
         if len(parts) != 4 or not parts[2].startswith("s"):
             raise ValueError(
                 f"bad fastsat spec {spec!r}: expected "
-                "fastsat:<model>:s<stride>:<fp32|int8>")
+                "fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>")
         model = parts[1]
         try:
             stride = int(parts[2][1:])
         except ValueError:
             raise ValueError(f"bad stride in {spec!r}: {parts[2]!r}")
-        if parts[3] not in ("fp32", "int8"):
+        precision = INT8_PRECISION_ALIASES.get(parts[3], parts[3])
+        if precision not in PRECISIONS:
             raise ValueError(
-                f"bad precision {parts[3]!r} in {spec!r}: expected fp32|int8")
+                f"bad precision {parts[3]!r} in {spec!r}: expected "
+                "fp32|int8pc|int8pt (int8 = alias of int8pt)")
         return SystemSpec("fastsat", model, stride=stride,
-                          precision=parts[3])
+                          precision=precision)
     if parts[0] == "wtpsplit":
         if len(parts) != 2:
             raise ValueError(f"bad wtpsplit spec {spec!r}: expected wtpsplit:<model>")
@@ -323,8 +373,11 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
             raise ValueError(
                 f"unknown S1 config {cfg_name!r} in student.json; "
                 f"known: {sorted(S1_CONFIGS)}")
-        cfg = S1_CONFIGS[cfg_name]
-        cfg.threshold = float(spec.extra["threshold"])
+        # copy, never mutate the module-global S1_CONFIGS entry: two students
+        # built with different thresholds must not leak state into each
+        # other or into later runs
+        cfg = replace(S1_CONFIGS[cfg_name],
+                      threshold=float(spec.extra["threshold"]))
         student = StudentS1(cfg, Path(spec.model) / "model.onnx",
                             threads=threads)
         # StudentS1.boundary_offsets returns a set for single strings
@@ -397,16 +450,22 @@ def block_counts(lang: str, sentences: Sequence[str],
     """Official per-cell counts plus per-block (tp, fp, fn).
 
     Blocks are `block_size` consecutive gold sentences (the last may be
-    shorter).  A prediction/label character position p belongs to the block
-    containing the gold sentence that starts at or before p (positions in
-    the separator between sentences belong to the preceding sentence's
-    block, exactly the information-slicing evaluate_sentences would produce
-    if it scored sentence ranges independently).  All positions masked out
-    by exclude_every_k are excluded from every block.
+    shorter).  A character position p belongs to the block of the gold
+    sentence that starts at or before p; positions inside the separator
+    after sentence i belong to sentence i's block.  The boundary LABEL of
+    sentence i, however, sits (official get_labels convention: the
+    separator is charged to the preceding sentence) at the FIRST character
+    of sentence i+1, so it is counted in sentence i+1's block -- at a
+    block edge the last gold boundary of a block lands in the NEXT block.
+    Predicted positions use the same convention, so both systems' block
+    counts charge identical positions to identical blocks and the paired
+    difference is unbiased.  All positions masked out by exclude_every_k
+    are excluded from every block.
 
     The returned per-block counts sum exactly to the totals behind
     evaluate_sentences' official F1 (asserted by the caller via
-    `assert_counts_match_official`).
+    `assert_counts_match_official` and
+    `assert_metrics_match_official`).
     """
     separator = sateval.separator_for(lang)
     # char start of every gold sentence inside the joined text
@@ -463,6 +522,37 @@ def f1_from_counts(tp: int, fp: int, fn: int) -> float:
     return (2 * tp) / denom if denom > 0 else 0.0
 
 
+def metrics_from_counts(tp: int, fp: int, fn: int) -> tuple:
+    """(f1, precision, recall) from (tp, fp, fn), with the official
+    zero_division=0 semantics of sateval._binary_prf (0.0 on empty
+    denominators)."""
+    precision = tp / (tp + fp) if tp + fp > 0 else 0.0
+    recall = tp / (tp + fn) if tp + fn > 0 else 0.0
+    return f1_from_counts(tp, fp, fn), precision, recall
+
+
+def assert_metrics_match_official(blocks, f1, precision, recall,
+                                  tol: float = 1e-12) -> None:
+    """Write-time check against the official scorer itself: F1, precision
+    and recall recomputed from the SUMMED per-block counts must equal the
+    values sateval.evaluate_sentences returned for the same cell (the
+    blocks and the official score must come from the same label and
+    prediction arrays)."""
+    tp = sum(b["tp"] for b in blocks)
+    fp = sum(b["fp"] for b in blocks)
+    fn = sum(b["fn"] for b in blocks)
+    f1_b, prec_b, rec_b = metrics_from_counts(tp, fp, fn)
+    assert abs(f1_b - float(f1)) <= tol, (
+        f"block-sum F1 {f1_b!r} != official F1 from evaluate_sentences "
+        f"{float(f1)!r}")
+    assert abs(prec_b - float(precision)) <= tol, (
+        f"block-sum precision {prec_b!r} != official precision from "
+        f"evaluate_sentences {float(precision)!r}")
+    assert abs(rec_b - float(recall)) <= tol, (
+        f"block-sum recall {rec_b!r} != official recall from "
+        f"evaluate_sentences {float(recall)!r}")
+
+
 def assert_counts_match_official(lang, sentences, predicted_offsets,
                                   blocks, exclude_every_k=EXCLUDE_K):
     """Sum of per-block counts == official totals (the ones behind
@@ -487,7 +577,9 @@ def evaluate_cell(lang: str, sentences: Sequence[str],
                    block_size: int = BLOCK_SIZE,
                    exclude_every_k: int = EXCLUDE_K) -> dict:
     """Run the segmenter on the joined cell text, score officially, compute
-    per-block counts, and verify they sum to the official totals.
+    per-block counts, verify they sum to the official totals, and verify
+    that F1, precision and recall from the summed block counts equal the
+    values returned by sateval.evaluate_sentences (write-time check).
 
     ``segmenter`` returns boundary positions in the official label
     convention (cumsum of the predicted segment lengths; the final position
@@ -519,6 +611,10 @@ def evaluate_cell(lang: str, sentences: Sequence[str],
                       exclude_every_k=exclude_every_k)
     assert_counts_match_official(lang, sentences, positions, bc["blocks"],
                                  exclude_every_k=exclude_every_k)
+    # write-time check of F1/precision/recall against the official scorer
+    # itself (not just our reimplementation of its arrays)
+    assert_metrics_match_official(bc["blocks"], f1,
+                                   info["precision"], info["recall"])
 
     return {
         "f1": float(f1),
@@ -571,6 +667,23 @@ def atomic_write_json(path: Path, obj) -> None:
         raise
 
 
+def atomic_write_text(path: Path, text: str) -> None:
+    """Atomically write UTF-8 text (e.g. the markdown report)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, str(path))
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def sha256_file(path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -610,6 +723,13 @@ def write_cell_json(path: Path, *, spec_str: str, system: SystemSpec,
         "predicted_offsets": result["predicted_offsets"],
         "blocks": result["blocks"],
     }
+    if system.kind == "fastsat":
+        # resolved precision, int8 variant and ONNX file actually evaluated
+        # (names the variant even when the spec used the old `int8` alias).
+        # `precision` stays the cell's precision METRIC.
+        doc["model_precision"] = system.precision
+        doc["int8_variant"] = system.int8_variant
+        doc["onnx_file"] = str(system._fastsat_onnx())
     if extra:
         doc.update(extra)
     atomic_write_json(path, doc)
