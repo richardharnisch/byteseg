@@ -123,6 +123,17 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D9 (12:00 UTC): seeds and the scope of the CI, fixed before any test
+evaluation.** The main student is trained with three seeds; each seed is
+compared with SaT separately (paired bootstrap, `compare.py`); the
+non-inferiority claim holds only if all three seeds pass on both clean and
+noisy text. The paper reports all three intervals and their mean. The CI
+is conditional on the benchmark (languages and corpora fixed, blocks
+resampled within each cell); the paper states this and calls it a paired
+bootstrap with a percentile interval (one-sided test at 2.5%), not SaT's
+permutation test. Source: review R1
+(`docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`).
+
 **D8 (11:52 UTC): reviewers.** Codex's ChatGPT sign-in expired (11:50,
 token refresh refused; owner item 4, not blocking). Independent reviews go
 to Vibe with Mistral Large 4 at `--thinking high`, a different model
@@ -220,8 +231,8 @@ total reaches USD 200; then ask the owner.
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
 | q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | running | |
-| r1-stats-review | 2026-12-08 11:51 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | running | |
-| **December total** | | | | **23.32** |
+| r1-stats-review | 2026-12-08 11:52 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | finished: 4 major issues, all confirmed by the lead; filed `docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`; fixes in Q18 | 0.26 |
+| **December total** | | | | **23.58** |
 
 ## Log
 
