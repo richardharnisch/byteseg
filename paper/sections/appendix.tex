@@ -93,7 +93,9 @@ to 37 characters that equals a test sentence; this drops
 \DecontamThaiDropNew\% of Thai web documents and still flags
 \DecontamRunLongFlagged{} of the \DecontamRunLongTotal{} test sentences of
 at least 38 characters in these languages when each is embedded in
-unrelated text. Applied to a sample of
+unrelated text. The rule does not catch a shorter test sentence glued to
+other text with neither punctuation nor a space in between, nor a copy
+in which every span of 38 characters contains a changed character. Applied to a sample of
 \DecontamRecallEligible{}
 eligible test sentences, each treated as a document, the rule flags
 \DecontamRecallPct{}\% of them; the misses are short sentences that punctuation splits
