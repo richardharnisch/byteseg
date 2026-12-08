@@ -653,3 +653,90 @@ def test_analyze_defaults_to_dev_and_names_files_per_split():
         Path("e") / "A1_dev_bench_s64.json"
     assert analyze.eval_path(Path("e"), "A1", "test", "full", 256) == \
         Path("e") / "A1_test_full_s256.json"
+
+
+# ------------------------- Q15: --device flag (GPU training, D0_DEVICE) ----
+
+RUN_SMOKE = REPO / "scripts" / "distill0" / "run_smoke.sh"
+
+
+def test_train_device_flag_choices_and_default():
+    import train
+    args = train.build_parser().parse_args(["--arm", "A1"])
+    assert args.device == "cpu"            # default: codeserver unchanged
+    args = train.build_parser().parse_args(["--arm", "A1", "--device", "cuda"])
+    assert args.device == "cuda"
+    args = train.build_parser().parse_args(["--arm", "A1", "--device", "auto"])
+    assert args.device == "auto"
+    with pytest.raises(SystemExit):
+        train.build_parser().parse_args(["--arm", "A1", "--device", "tpu"])
+
+
+def test_train_resolve_device():
+    import torch
+    import train
+    assert train.resolve_device("cpu") == "cpu"
+    # auto: cuda when available, cpu otherwise (codeserver: cpu)
+    assert train.resolve_device("auto") == ("cuda"
+                                           if torch.cuda.is_available()
+                                           else "cpu")
+    if torch.cuda.is_available():
+        assert train.resolve_device("cuda") == "cuda"
+    else:
+        # an explicit cuda request on a machine without a GPU must fail
+        # loudly, not silently fall back (a wrong-machine run would
+        # otherwise look like a GPU run in its logs)
+        with pytest.raises(SystemExit):
+            train.resolve_device("cuda")
+
+
+def test_train_build_batch_cpu_path():
+    import torch
+    import train
+    rng = np.random.default_rng(0)
+    n, L = 4, 16
+    blocks = {
+        "ids": rng.integers(5, 1000, (n, L), dtype=np.int32),
+        "targets": rng.integers(0, 256, (n, L), dtype=np.uint8),
+    }
+    ids, att, tgt = train.build_batch(blocks, 1, 2, device="cpu")
+    assert ids.shape == (2, L + 2) and att.shape == (2, L + 2)
+    assert tgt.shape == (2, L)      # per-token targets, no CLS/SEP
+    assert ids.dtype == torch.int64 and att.dtype == torch.float32
+    assert tgt.dtype == torch.float32
+    assert int(ids[0, 0]) == 0 and int(ids[0, -1]) == 2   # CLS / SEP
+    assert np.array_equal(ids[:, 1:-1].numpy(), blocks["ids"][1:3])
+    assert np.allclose(att.numpy(), 1.0)
+    assert np.allclose(
+        tgt.numpy(), blocks["targets"][1:3].astype(np.float32) / 255.0)
+
+
+def test_run_full_d0_device_default_cpu_wired_to_train_phases_only():
+    text = RUN_FULL.read_text(encoding="utf-8")
+    # default cpu: codeserver behaviour unchanged when D0_DEVICE is unset
+    assert 'D0_DEVICE="${D0_DEVICE:-cpu}"' in text
+    # both training phases take the device; nothing else does (the teacher
+    # and the eval/export phases run ONNX Runtime on the CPU)
+    for phase in ("train_A1", "train_A2"):
+        m = re.search(rf'run_phase {phase} (.*?)\|\| exit 1', text, re.S)
+        assert m and '--device "$D0_DEVICE"' in m.group(1)
+    assert text.count('--device "$D0_DEVICE"') == 2
+    # hyperparameters untouched: batch/lr/warmup/seed still come from d0
+    assert "--batch" not in text and "--lr" not in text
+    assert '--threads "$D0_THREADS"' in text
+
+
+def test_run_smoke_output_overrides_and_device():
+    text = RUN_SMOKE.read_text(encoding="utf-8")
+    # defaults are the original, committed smoke locations
+    assert 'OUT="${D0_SMOKE_OUT:-$ROOT/results/distill0/smoke}"' in text
+    assert 'DATA="${D0_SMOKE_DATA:-$ROOT/data/distill_pilot/smoke}"' in text
+    # the training phases take the device (default cpu), and they are the
+    # only phases that do (teacher/export/eval have no --device)
+    assert 'D0_DEVICE="${D0_DEVICE:-cpu}"' in text
+    assert text.count('--device "$D0_DEVICE"') == 2
+    for line in text.splitlines():
+        if "scripts/distill0/teacher.py" in line \
+                or "scripts/distill0/eval_arm.py" in line \
+                or "scripts/distill0/export_student.py" in line:
+            assert "--device" not in line, line

@@ -6,14 +6,23 @@ set -u -o pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"          # sat-cascade/
-OUT="$ROOT/results/distill0/smoke"
-DATA="$ROOT/data/distill_pilot/smoke"
+# Output locations are overridable (D0_SMOKE_OUT / D0_SMOKE_DATA) so a
+# smoke run on another machine, or a second variant on the same machine
+# (e.g. GPU), never overwrites the committed smoke artifacts. The defaults
+# are the original locations.
+OUT="${D0_SMOKE_OUT:-$ROOT/results/distill0/smoke}"
+DATA="${D0_SMOKE_DATA:-$ROOT/data/distill_pilot/smoke}"
 STATE="$OUT/state"
 LOG="$OUT/SMOKE_LOG.txt"
 mkdir -p "$OUT" "$STATE"
 
 PY="$ROOT/.venv/bin/python"
 PYDATA="$HERE/.venv_data/bin/python"
+
+# D0_DEVICE: torch device for the training phases (default cpu, as before;
+# training is fp32 on every device). The teacher/export/eval phases run
+# sat-3l-sm / sat-1l-sm through ONNX Runtime on the CPU and take no device.
+D0_DEVICE="${D0_DEVICE:-cpu}"
 
 LANGS="en ru ko"
 TRAIN_CHARS=200000
@@ -61,6 +70,7 @@ if ! mark train_A1; then
   t0=$(date +%s)
   "$PY" scripts/distill0/train.py --arm A1 --data-root "$DATA" \
     --out "$OUT/A1" --langs $LANGS --max-steps 20 --eval-every 10 \
+    --device "$D0_DEVICE" \
     2>&1 | tee -a "$LOG" && done_phase train_A1 "train_A1_s=$(( $(date +%s) - t0 ))"
 else echo "skip train_A1" | tee -a "$LOG"; fi
 
@@ -80,6 +90,7 @@ if ! mark train_A2; then
   t0=$(date +%s)
   "$PY" scripts/distill0/train.py --arm A2 --data-root "$DATA" \
     --out "$OUT/A2" --langs $LANGS --max-steps 20 --eval-every 10 \
+    --device "$D0_DEVICE" \
     2>&1 | tee -a "$LOG" && done_phase train_A2 "train_A2_s=$(( $(date +%s) - t0 ))"
 else echo "skip train_A2" | tee -a "$LOG"; fi
 

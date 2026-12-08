@@ -46,8 +46,9 @@ def build_batch(blocks, i0, batch, device="cpu"):
     ids[:, -1] = 2           # SEP
     att = np.ones((n, L + 2), dtype=np.float32)
     tgt = d0.dequantize_u8(blocks["targets"][i0:i0 + batch])
-    return (torch.from_numpy(ids), torch.from_numpy(att),
-            torch.from_numpy(tgt))
+    to = (lambda t: t) if device == "cpu" else (lambda t: t.to(device))
+    return (to(torch.from_numpy(ids)), to(torch.from_numpy(att)),
+            to(torch.from_numpy(tgt)))
 
 
 def lr_lambda_factory(warmup: int, total: int):
@@ -89,13 +90,28 @@ def dev_macro(model, devs, eval_chars):
     }
 
 
-def main() -> None:
+def resolve_device(spec: str) -> str:
+    """Map {cpu, cuda, auto} to a concrete torch device string. Training is
+    fp32 on every device (no autocast, no half precision)."""
+    import torch
+    if spec == "auto":
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    if spec == "cuda" and not torch.cuda.is_available():
+        raise SystemExit(
+            "--device cuda: torch.cuda.is_available() is False")
+    return spec
+
+
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["A1", "A2"], required=True)
     ap.add_argument("--data-root", type=Path, default=c.DATA_ROOT)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--langs", nargs="+", default=d0.LANGS)
     ap.add_argument("--threads", type=int, default=10)
+    ap.add_argument("--device", choices=["cpu", "cuda", "auto"], default="cpu",
+                    help="torch device for training and dev evaluation "
+                         "(fp32 either way; default cpu)")
     ap.add_argument("--batch", type=int, default=d0.TRAIN_BATCH)
     ap.add_argument("--lr", type=float, default=d0.LR)
     ap.add_argument("--warmup", type=int, default=d0.WARMUP_STEPS)
@@ -103,13 +119,23 @@ def main() -> None:
     ap.add_argument("--dev-chars", type=int, default=d0.DEV_EVAL_CHARS)
     ap.add_argument("--max-steps", type=int, default=0,
                     help="smoke runs only: cap the number of steps")
-    args = ap.parse_args()
+    return ap
+
+
+def main() -> None:
+    args = build_parser().parse_args()
     c.set_thread_env(args.threads)
     out = args.out or (c.RESULTS / args.arm)
     out.mkdir(parents=True, exist_ok=True)
 
     import torch
     torch.set_num_threads(args.threads)
+    device = resolve_device(args.device)
+    if device == "cuda":
+        print(f"device cuda: {torch.cuda.get_device_name(0)} "
+              f"(torch {torch.__version__})", flush=True)
+    else:
+        print(f"device {device} (torch {torch.__version__})", flush=True)
     torch.manual_seed(d0.SEED)
     rng_perm = np.random.default_rng(d0.SEED)
 
@@ -138,7 +164,7 @@ def main() -> None:
           f"(batch {args.batch})", flush=True)
 
     # ------------------------------------------------------- model / optim --
-    model = d0.load_student_torch()
+    model = d0.load_student_torch().to(device)
     n_frozen = d0.freeze_input_embeddings(model)
     n_trainable = sum(p.numel() for p in model.parameters()
                      if p.requires_grad)
@@ -213,7 +239,7 @@ def main() -> None:
     losses = []
     for step in range(start_step, n_steps):
         i0 = step * args.batch
-        ids, att, tgt = build_batch(blocks, i0, args.batch)
+        ids, att, tgt = build_batch(blocks, i0, args.batch, device=device)
         t_s = time.perf_counter()
         logits = model(input_ids=ids, attention_mask=att).logits
         loss = bce(logits[:, 1:-1, 0], tgt)
@@ -250,7 +276,7 @@ def main() -> None:
         "trainable_params": n_trainable,
         "langs": args.langs, "batch": args.batch, "lr": args.lr,
         "warmup": args.warmup, "seed": d0.SEED,
-        "max_steps_cap": args.max_steps,
+        "max_steps_cap": args.max_steps, "device": device,
     }
     c.dump_json_atomic(out / "train_summary.json", summary)
     print(f"done: {summary['s_per_step']:.2f}s/step, best step "

@@ -31,6 +31,12 @@ LANGS="en de fr es ru pl it tr hi ko"
 # --threads argument and thread-pin internally via _common.set_thread_env.
 D0_THREADS="${D0_THREADS:-10}"
 
+# Device override: D0_DEVICE (default cpu = original behaviour). Passed to
+# the train.py phases only (torch training, fp32 on every device; the
+# teacher runs sat-3l-sm through ONNX Runtime on the CPU and has no
+# --device flag; export/eval are ONNX on the CPU as well).
+D0_DEVICE="${D0_DEVICE:-cpu}"
+
 cd "$ROOT"
 echo "driver start $(date -Is) pid $$ threads $D0_THREADS"
 
@@ -61,13 +67,13 @@ run_phase blocks "$PY" scripts/distill0/blocks.py --data-root "$DATA" || exit 1
 
 # --------------------------------------------------------------- arm A1 --
 run_phase train_A1 "$PY" scripts/distill0/train.py --arm A1 --data-root "$DATA" \
-  --threads "$D0_THREADS" --out "$RES/A1" || exit 1
+  --threads "$D0_THREADS" --device "$D0_DEVICE" --out "$RES/A1" || exit 1
 
 # --------------------------------------------------------------- arm A2 --
 run_phase teacher_corr "$PY" scripts/distill0/teacher.py --view corr --data-root "$DATA" --threads "$D0_THREADS" || exit 1
 run_phase blocks_a2 "$PY" scripts/distill0/blocks.py --data-root "$DATA" --a2 || exit 1
 run_phase train_A2 "$PY" scripts/distill0/train.py --arm A2 --data-root "$DATA" \
-  --threads "$D0_THREADS" --out "$RES/A2" || exit 1
+  --threads "$D0_THREADS" --device "$D0_DEVICE" --out "$RES/A2" || exit 1
 
 # ----------------------------------------------------------- export/eval --
 run_phase export_A1 "$PY" scripts/distill0/export_student.py \
