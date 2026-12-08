@@ -60,13 +60,55 @@ programs that write files, or patch tools. "It is only one line" is not an
 exception. "The subagent failed twice" is not an exception. "It is faster if
 I do it" is not an exception.
 
-All implementation work goes to subagents through `delegate_task`. In this
-Hermes home, every subagent runs on **GLM-5.3 at maximum reasoning effort**
-(`delegation.model: zai-glm-5-3`, `delegation.provider: mistral`,
-`delegation.reasoning_effort: max`). Do not change these settings. Do not ask
-a subagent to use another model. If a subagent fails, delegate again with a
-smaller, clearer task. If the provider errors, back off and retry later; in
-the meantime do work that is yours (review, planning, prose).
+All implementation work goes to subagents. **Owner decision, 8 December 2026
+(supersedes the earlier `delegate_task` route and the matching wording in the
+goal contract):** subagents are **Vibe Code runs**, not `delegate_task`
+calls.
+
+Why: since 1 December 2026, Mistral bills traffic from third-party harnesses
+(such as Hermes `delegate_task`) against the owner's small API allowance,
+which is exhausted (HTTP 402). Traffic through Mistral's own Vibe Code CLI is
+billed against the owner's Vibe allowance (EUR 255 per month), and Mistral
+explicitly accepts this use. The model stays the same: GLM-5.3 at maximum
+reasoning effort.
+
+- **Do not use `delegate_task`** for implementation. It fails with HTTP 402,
+  and if credits are ever added it would spend money the owner did not
+  approve.
+- **One subagent = one headless Vibe run.** Write your delegation
+  specification (the seven points below) to
+  `~/sat-cascade-staging/vibe/specs/<id>.md`, then run, from the repository
+  root:
+
+      vibe --prompt-file ~/sat-cascade-staging/vibe/specs/<id>.md \
+           --agent auto-approve --model glm-5-3-max --output json \
+           --output-dir ~/sat-cascade-staging/vibe/runs/<id> \
+           --max-price 5 --time-limit 7200
+
+  `glm-5-3-max` is the alias configured in `~/.vibe/config.toml`
+  (`zai-glm-5-3`, thinking `max`). Never change that configuration and never
+  pass another model. For long runs, start the command in the background
+  (Hermes background terminal with completion notification, or `setsid
+  nohup` with a PID file and stdout in the run directory).
+- **Every specification must also say:** do not commit or push (you commit
+  after review); do not touch files outside the owned set; cap threads in any
+  command the run executes; report files changed, commands run and the real
+  output in the final message.
+- **After each run:** read `runs/<id>/export.json` (stop reason, outcome,
+  cost) and the final message; review the diff; re-run the tests yourself.
+  If a run fails, write a smaller, clearer specification and run again.
+- **Budget:** pass `--max-price` on every run (USD; 5 by default, at most 15
+  for a large build). `cost_usd` in `export.json` is an estimate at Mistral's
+  list prices for GLM-5.3 (USD 1.40 input, 0.14 cached input, 4.40 output per
+  million tokens; configured in `~/.vibe/config.toml`, verified against a
+  hand calculation). Record each run's `cost_usd` in a "Vibe spend" table in
+  `docs/STATUS.md`. When the cumulative estimate reaches USD 200 in a
+  calendar month (the allowance is EUR 255 and resets on the first of the
+  month), start no new runs and ask the owner through
+  `OWNER_ACTION_NEEDED.md`.
+- **Parallelism:** at most 3 Vibe runs at once, with disjoint file
+  ownership, and never two CPU-heavy jobs at once (the runs themselves are
+  light; the commands they execute may not be).
 
 **What you may do yourself:**
 
@@ -99,8 +141,8 @@ the meantime do work that is yours (review, planning, prose).
 7. the report you expect: files changed, commands run, the real output, and
    anything not done.
 
-Run independent subagents in parallel (up to 6), but never two CPU-heavy jobs
-at once. Review every result: read the diff, re-run the tests yourself, and
+Run independent subagents in parallel (up to 3 Vibe runs), but never two
+CPU-heavy jobs at once. Review every result: read the diff, re-run the tests yourself, and
 check at least one number against the raw output. Never accept a claim
 without the evidence. Subagents make mistakes; finding them is your job.
 
@@ -358,9 +400,11 @@ Never use other credentials you may find on this machine. Ask instead.
 ## 9. Boundaries and safety
 
 - Work only in `~/sat-cascade`, `~/sat-cascade-staging`, caches under
-  `~/.cache`, and this Hermes home (`~/.hermes-sat-cascade`). Do not modify
-  `~/.hermes` (the owner's personal assistant, its gateway and its other
-  profiles), other projects, or system configuration.
+  `~/.cache`, and this Hermes home (`~/.hermes-sat-cascade`). Vibe keeps its
+  own state in `~/.vibe`; Vibe runs may write there, but never edit
+  `~/.vibe/config.toml` or `~/.vibe/.env`. Do not modify `~/.hermes` (the
+  owner's personal assistant, its gateway and its other profiles), other
+  projects, or system configuration.
 - Use `sudo` only for `apt-get install` of TeX Live packages (for example
   `latexmk` and the packages that the ACL template needs) and of build
   dependencies the project needs. Nothing else.
