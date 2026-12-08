@@ -295,7 +295,7 @@ fi
 LABEL_ENV=()
 if [ "$LABEL_ENGINE" = onnxgpu ]; then
   _site=$("$LABEL_PY" -c "import site; print(site.getsitepackages()[0])" 2>/dev/null || true)
-  _nv=$(ls -d "$_site"/nvidia/*/lib 2>/dev/null | tr '\n' ':')
+  _nv=$(ls -d "$_site"/nvidia/*/lib 2>/dev/null | tr '\n' ':' || true)
   LABEL_ENV=(env "LD_LIBRARY_PATH=${_nv}${LD_LIBRARY_PATH:-}")
   if [ "$DRY_RUN" != 1 ] && ! "${LABEL_ENV[@]}" "$LABEL_PY" -c "import onnxruntime as o, sys; sys.exit(0 if 'CUDAExecutionProvider' in o.get_available_providers() else 1)" 2>/dev/null; then
     log "REFUSING: --label-engine onnxgpu but $LABEL_PY has no CUDAExecutionProvider (set PHASE1_LABEL_PY to the onnxruntime-gpu venv)"
