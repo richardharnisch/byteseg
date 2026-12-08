@@ -34,16 +34,14 @@ Heavy-job queue (one at a time; ETA from current estimates):
    corrupted referee only if Q10 does not settle the corrupted half.
 5. P1a (point-A student, 10 languages), then P1b decisions on dev data.
 
-Light queue (Vibe, at most 3 at once; updated 12:04 UTC). Done: Q6, Q10,
-Q11, Q12, Q16 (tables and figure generators). Running: Q15 (desktop setup,
-G0c on the GPU), Q18 (review R1 fixes). Next:
-- Q17 GPU paths for student training and teacher labelling, with measured
-  desktop throughput (spec written; starts after Q15 is reviewed);
-- Q19 after Q18: tables read the compared-language count and the overall
-  claim field from `compare.py`'s new output (`make_tables.py:1017` reads
-  the requested `langs`, the same defect as R1 M4); figure width
-  `\columnwidth` (219 pt = 3.03 in, not 3.3 in); lower panel title
-  overlaps the upper panel; watermark clipped at the top right;
+Light queue (Vibe, at most 3 at once; updated 12:33 UTC). Done: Q6, Q10,
+Q11, Q12, Q15, Q16, Q18, Q19. Stopped: Q20 (replaced by Q20b). Running:
+Q17 (GPU training and teacher labelling paths, `bench_gpu.sh` for after
+G0c), Q20b (corpus driver, check build). Next:
+- after G0c: `bench_gpu.sh` (Q17), then the full Phase-1 corpus build
+  (Q20b's command), then teacher labelling of it on the GPU;
+- figure follow-up when real results exist: y-limits with a margin (the
+  lowest marker sits on the panel's bottom edge in the placeholder);
 - SaT frontier and tool baselines through `final_eval` on the full
   benchmark (heavy, behind the gates);
 - model-size reduction (the point-A student is 207 MB fp32 / 52 MB int8,
@@ -266,12 +264,12 @@ total reaches USD 200; then ask the owner.
 | q20-p1-corpus | 2026-12-08 12:10 | Q20 Phase-1 corpus on the desktop (D10): driver with memory guard, tmux, manifest; verify en and one non-Latin language, then hand over (max-price 6) | stopped by the lead 12:29:56 (SIGTERM to its vibe PID 122221) before it sampled anything, because G0c took the desktop at 12:29; its driver script is continued by Q20b | 1.31 |
 | q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | running | |
 | q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | running | |
-| q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | running | |
-| **December total** | | | | **35.76** |
+| q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
+| **December total** | | | | **38.46** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
-USD 0.006 together. Cross-check 12:05 UTC: the sum of `cost_usd` over all
-18 `export.json` files is 29.63 (the table rounds per row).
+USD 0.006 together. Cross-check 12:33 UTC: the sum of `cost_usd` over all
+22 `export.json` files is 38.46, equal to the table (summed by command).
 
 ## Log
 
