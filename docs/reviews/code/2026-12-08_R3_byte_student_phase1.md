@@ -343,7 +343,7 @@ reading.
 | 5 | minor | **Fixed.** The web budget is per language across shards: each shard gets the remainder, a spent budget ends the language. With the exact language total (what `phase1_data.py` writes) nothing is dropped. Needed for the data-size ablation (D18 (2)). | `test_chars_cap_is_per_language_across_shards` |
 | 6 | minor | **No change.** The recorded checks for `bytefc_2x` and `bytefc_4x` pass (4x: 130,977 chars/s on 1 thread, floor 73,000); a refused record should stop training until it is re-measured, which is the gate's purpose. | `results/student/byte_speedcheck/` |
 | 7 | minor | **Fixed.** Staging skips `*.targets/ids.json`. | `test_stage_leaves_target_ids_behind` |
-| 8 | minor | **Deferred to after Q26** (which owns `build_evalsets.py` right now): resolve wtpsplit's data files from the installed package instead of a constructed `.venv` path. | follow-up |
+| 8 | minor | **Deferred to after Q26** (which owns `build_evalsets.py` right now): resolve wtpsplit's data files from the installed package instead of a constructed `.venv` path. | follow-up; **resolved** in `1027c7c` (Q26b): `_wtpsplit_data_file` uses `importlib.util.find_spec("wtpsplit")` (lead check, 8 Dec 23:41 UTC) |
 
 Tests after the fixes: `tests/test_byte_student.py tests/test_phase1.py
 tests/test_triggers.py` 38 passed; `tests/test_r3_fixes.py` 4 passed.
