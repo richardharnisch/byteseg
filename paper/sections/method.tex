@@ -1,2 +1,55 @@
 \section{Method}
-% TODO: teacher (SaT), student architecture, distillation objective, inference (ONNX Runtime).
+
+\paragraph{Teacher and targets.}
+The teacher is a SaT model run through our batched ONNX pipeline, which
+returns the same boundaries as the reference library (\S\ref{sec:setup}).
+For every training text it produces a boundary probability for each
+character of the \emph{clean} text. The student is trained on the clean
+text and on corrupted views of it. A view removes punctuation, lowercases,
+or both, with the corruption SaT's benchmark uses: Moses tokenization
+without HTML escaping, removal of punctuation tokens, detokenization
+\citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}. We record for
+every character of a view the clean character it comes from, and the view
+inherits the clean-text probability of that character; where removed
+punctuation leaves several clean positions behind one view position, the
+view takes their maximum. For example, the teacher's boundary after
+``home.'' in the clean text lands on the final ``e'' of ``home'' in the
+unpunctuated view, where a teacher reading the view itself may miss it.
+The student thus learns the teacher's clean-text decisions from the
+evidence that survives the corruption.
+% TODO(results): name the teacher per operating point (sat-3l-sm for A,
+% sat-12l-sm for B) once fixed; stride and storage precision from config.
+
+Gold sentences from the training splits of Universal Dependencies
+\citep{nivre-etal-2020-universal} are mixed in with hard labels, joined as
+SaT's evaluation joins sentences. We remove from all training text every
+document that contains a sentence of any evaluation set.
+% TODO(verify): state the exact decontamination rule actually applied to
+% the final training data (distill0: exact substring of any UD dev/test
+% sentence of >= 30 chars; corpus pipeline: exact hash + 13-gram overlap
+% against every evaluation set, results/corpus/CORPUS.md section 3).
+% TODO(results): mixing ratios, data sizes, languages, decontamination
+% statistics from the data manifest.
+
+\paragraph{Student.}
+The student keeps SaT's subword tokenizer, so that a token's boundary
+probability can be read off at the last character of its span, as SaT
+does. Its embedding table is the projection of SaT's table onto its first
+$d$ principal components; the table costs memory but no arithmetic. On top
+sit $L$ pre-norm transformer layers of width $d$ whose attention is
+restricted to a window of $W$ tokens around each position
+\citep{beltagy2020longformerlongdocumenttransformer}, and a linear
+classifier. The loss is binary cross-entropy against the soft targets.
+% TODO(results): (L, d, W) per operating point and their MFLOPs per
+% character from results/speed2/students.json.
+
+\paragraph{One-pass inference.}
+SaT scores text in windows of 512 tokens that overlap and averages the
+overlapping predictions; at the default stride of 64 every token is
+scored up to eight times. The student cuts text into chunks of $C$ tokens
+that overlap by $W-1$ tokens and keeps from each chunk only the positions
+whose full attention window lies inside it. Every token is scored exactly
+once, and the overlap serves as context only. Pre- and post-processing
+(one tokenizer call per batch, vectorized mapping from tokens to
+characters and from probabilities to sentence ends) is shared with our
+SaT pipeline, so measured speed differences come from the models.
