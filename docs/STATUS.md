@@ -112,6 +112,17 @@ session) and resumed per cell with
 `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`.
 sat-12l-sm TED results stay as computed (en, de, fr).
 
+**D5 (11:17 UTC): two machines.** The owner added `desktop` (i5-12400,
+12 threads, 7.6 GB RAM, GTX 1660 SUPER 6 GB, CUDA in WSL; BRIEF Section 3).
+One heavy job per machine. G0c moves to the desktop (training on the GPU in
+fp32 with unchanged hyperparameters; teacher on CPU or GPU, whichever
+works without system packages); its arms A0/A1/A2 are all evaluated there,
+so the comparison stays within one machine. Codeserver takes G0b (timing,
+the paper's speed hardware) as soon as G0a ends. Student training (P1a and
+later) and large-scale teacher labelling go to the desktop GPU. Setup:
+Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
+gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
@@ -171,10 +182,14 @@ total reaches USD 200; then ask the owner.
 | q6-views-map | 2026-12-08 07:46 | Q6+Q8 alignment for every view kind; lazy pyarrow import; student-data glue, provenance, no silent fallback; toy block build (max-price 8) | running | |
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
-| q12-package | 2026-12-08 07:51 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | running | |
+| q12-package | 2026-12-08 07:52 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | finished, accepted (`cf34c81`; config parses, inference-only deps, 10 fast tests re-run; parity test 12/12 in the run) | 1.90 |
+| q6 (result) | | see q6-views-map row | finished, accepted (`b2af17d`; 287 tests re-run) | 3.45 |
+| q14 (result) | | see q14-tool-baselines row | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
+| q15-desktop-g0c | 2026-12-08 11:17 | Q15 desktop env + data staging + `--device` for distill0 training + smoke + launch file (max-price 10) | running | |
+| q11-gold-decontam-uddev | 2026-12-08 11:17 | Q11 gold UD decontamination, UD dev in selection, batched views (max-price 8) | running | |
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | running | |
-| **December total** | | | | **8.07** |
+| **December total** | | | | **19.76** |
 
 ## Log
 
