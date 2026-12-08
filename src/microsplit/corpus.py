@@ -108,7 +108,8 @@ NO_PUNCTUATION = frozenset({"th"})
 # are unchanged. A measure-time rule: the index itself is unchanged.
 RUN_RULE_LANGS = frozenset({"th", "km", "my"})
 NGRAM_RUN_MIN = 26
-#: recorded with every sample's decontamination provenance
+#: recorded in the sampler's state.json and in decontam_provenance()
+#: (student_data), so a cache or sample built under other rules is visible
 DECONTAM_RULES = (f"ngram13 any-hit; run>={NGRAM_RUN_MIN} windows for "
                   + ",".join(sorted(RUN_RULE_LANGS)) + " (D20)")
 
@@ -709,6 +710,10 @@ def sample_documents(
         "min_chars": min_chars,
         "max_nonletter": max_nonletter,
         "hash_backend": HASH_BACKEND,
+        # D20: measure-time rules, recorded because they changed without
+        # an index rebuild (None: no decontamination)
+        "decontam_rules": (DECONTAM_RULES if decontam_index is not None
+                           else None),
         "seen": 0,
         "accepted": 0,
         "skipped_short": 0,

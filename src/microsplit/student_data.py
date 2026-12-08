@@ -477,12 +477,17 @@ def load_decontam_index(index_dir: Path):
 
 def decontam_provenance(index) -> dict:
     """Manifest record for the index used: directory, ``built_at``
-    timestamp from index.json and the sha256 of index.json itself."""
+    timestamp from index.json, the sha256 of index.json itself, and the
+    measure-time rules (D20: they changed without an index rebuild, so the
+    index hash alone does not identify what was filtered)."""
+    from .corpus import DECONTAM_RULES
+
     index_dir = Path(index.index_dir)
     return {
         "index_dir": str(index_dir),
         "index_built_at": index.meta.get("built_at"),
         "index_sha256": sha256_of_file(index_dir / "index.json"),
+        "measure_rules": DECONTAM_RULES,
     }
 
 
