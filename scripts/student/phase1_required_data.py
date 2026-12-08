@@ -152,6 +152,16 @@ def main(argv=None) -> int:
                      "dev evaluation uses the devsets cells)")
 
     # ---- devsets cells -----------------------------------------------------
+    # cells the Q25 build records as missing by design (no validation split,
+    # no dev conllu, no Ersatz dev file) are never required: they cannot
+    # exist, and the dev phase scores the language on its other cells
+    dev_missing = {}
+    manifest = args.devsets_root / "MANIFEST.json"
+    if manifest.exists():
+        for ds_name, entries in json.loads(manifest.read_text())\
+                .get("dev_missing", {}).items():
+            for e in entries:
+                dev_missing[(ds_name, e["lang"])] = e.get("reason", "")
     for lang in args.langs:
         has_dev = bool(sorted((args.ud_root / ud_treebank_for_lang(lang))
                               .glob("*-ud-dev.conllu"))) \
@@ -170,6 +180,9 @@ def main(argv=None) -> int:
                 note = f"{lang} dev cell {ds}/{var}"
                 if ds == "ud" and not has_dev:
                     note += " (no UD dev conllu for the language)"
+                if (ds, lang) in dev_missing:
+                    required = False
+                    note += f" (missing by design: {dev_missing[(ds, lang)]})"
                 add("file", p, required=required, note=note)
 
     # ---- D14 filter inputs (evalsets, read only through microsplit.devsets)
