@@ -58,10 +58,11 @@ total reaches USD 200; then ask the owner.
 | q3-assets | 2026-12-08 07:34 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | finished, accepted (`4d382cf`; refs equal pins, Polish model sha256 matches manifest, checked by me) | 0.99 |
 | q10-ted-check | 2026-12-08 07:43 | Q10 TED-2020 corrupted column as G0a referee for -sm models; ko +0.067 | running | |
 | q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
-| q5-views-text | 2026-12-08 07:32 | Q5 views part (a): view text via the benchmark's Moses functions | running | |
+| q5-views-text | 2026-12-08 07:32 | Q5 views part (a): view text via the benchmark's Moses functions | finished, accepted (`9b938f2`; 94 tests re-run; ko spot check 200/200 by me; pyarrow stub to be removed in Q6) | 1.00 |
+| q6-views-map | 2026-12-08 07:50 | Q6+Q8 alignment for every view kind; lazy pyarrow import; student-data glue, provenance, no silent fallback; toy block build (max-price 8) | running | |
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | running | |
-| **December total** | | | | **3.06** |
+| **December total** | | | | **4.06** |
 
 ## Log
 
