@@ -51,7 +51,6 @@ import re
 import sys
 import unicodedata
 
-import pyarrow.parquet as pq
 import requests
 from mosestokenizer import MosesDetokenizer, MosesTokenizer
 
@@ -180,6 +179,8 @@ def build_ud(lang, treebank, ud_root):
 
 def build_opus100(lang, pair, cache_dir):
     """HF opus100 <pair> test split with the authors' parallel-sample filter."""
+    import pyarrow.parquet as pq
+
     from huggingface_hub import HfApi, hf_hub_download
 
     other = set(pair.split("-")) - {lang}

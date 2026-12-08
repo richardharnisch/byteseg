@@ -11,7 +11,13 @@ Per language, writes <out>/<lang>.npz (atomically):
     view    uint8 [N]   (index into manifest['view_kinds'])
     source  uint8 [N]   (0 web, 1 gold)
 plus <out>/manifest.json (counts per view/source, chars, tokens, seeds,
-input file sha256s, the exact command).
+input file sha256s, the exact command, and per view kind the
+implementation that produced the blocks - microsplit.views and the git
+commit of views.py, or "uncommitted"; review items 7-9).
+
+microsplit.views is REQUIRED (review item 9): the distill0 fallback was
+removed, so if it cannot be imported the script refuses to run instead
+of silently building G0c-corruption blocks.
 
 Example (the pilot mix, task spec):
     OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 \\
@@ -26,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -43,6 +50,48 @@ def set_thread_env(threads: int) -> None:
     for v in THREAD_ENV:
         os.environ[v] = str(int(threads))
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+
+def import_views_or_exit():
+    """microsplit.views, or exit: building without it is refused.
+
+    Review item 9: the corrupted views must come from microsplit.views
+    (SaT's Moses corruption); the distill0 fallback (the G0c
+    corruption) was removed, so an import failure must stop the build
+    rather than silently change what the blocks contain.
+    """
+    try:
+        from microsplit import views
+    except Exception as exc:        # ImportError, but also a broken module
+        raise SystemExit(
+            f"refusing to build: microsplit.views is required (the "
+            f"distill0 fallback was removed, review item 9) and could "
+            f"not be imported: {exc!r}")
+    return views
+
+
+def views_provenance(kinds) -> dict:
+    """{kind: implementation record} for the manifest: the module plus
+    the git commit of src/microsplit/views.py (``git log -1 --format=%H
+    -- src/microsplit/views.py``), or "uncommitted" when the working
+    tree file differs from HEAD, or "unknown (git unavailable)"
+    outside a repository."""
+    rel = "src/microsplit/views.py"
+    try:
+        commit = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", rel], cwd=ROOT,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip() or "uncommitted"
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--", rel], cwd=ROOT,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        if status:
+            commit = "uncommitted"
+    except Exception:
+        commit = "unknown (git unavailable)"
+    return {k: {"module": "microsplit.views", "commit": commit}
+            for k in kinds}
 
 
 def main() -> None:
@@ -81,21 +130,20 @@ def main() -> None:
 
     import numpy as np  # noqa: F401
 
+    views = import_views_or_exit()
+
     from microsplit import student_data as sd
 
     corpus_root = args.corpus_root
     targets_root = args.targets_root
-    views = sd.parse_view_weights(args.views)
-    kinds = sd.view_kinds_order(views)
-    supported = sd.available_view_kinds()
-    missing = [k for k in kinds if k not in supported]
-    if missing:
-        print(f"WARNING: view kinds {missing} are not available yet "
-              f"(microsplit.views missing or incomplete); proceeding "
-              f"would misrepresent the requested mix.", file=sys.stderr)
+    views_w = sd.parse_view_weights(args.views)
+    kinds = sd.view_kinds_order(views_w)
+    unknown = [k for k in kinds if k not in views.VIEW_KINDS]
+    if unknown:
         raise SystemExit(
-            f"refusing to build with unavailable views {missing}; "
-            f"available: {supported}")
+            f"refusing to build: view kinds {unknown} are not provided by "
+            f"microsplit.views (available: {list(views.VIEW_KINDS)})")
+    view_impl = views_provenance(kinds)
 
     gold_files: dict[str, list[Path]] = {}
     if args.gold_ud != "none":
@@ -113,8 +161,9 @@ def main() -> None:
         "langs": args.langs,
         "corpus_root": str(corpus_root),
         "targets_root": str(targets_root),
-        "views": {k: float(v) for k, v in views.items()},
+        "views": {k: float(v) for k, v in views_w.items()},
         "view_kinds": kinds,
+        "view_impl": view_impl,
         "piece_chars": args.piece_chars,
         "block_tokens": args.block_tokens,
         "chars_per_lang": args.chars_per_lang,
@@ -132,7 +181,7 @@ def main() -> None:
             lang=lang,
             corpus_root=corpus_root,
             targets_root=targets_root,
-            views=views,
+            views=views_w,
             piece_chars=args.piece_chars,
             block_tokens=args.block_tokens,
             chars_cap=args.chars_per_lang,
@@ -153,6 +202,7 @@ def main() -> None:
             key = f"gold/{lang}/{f.name}"
             manifest["inputs_sha256"][key] = sd.sha256_of_file(f)
         sd.savez_atomic(out / f"{lang}.npz", **arrays)
+        lang_manifest["view_impl"] = view_impl
         manifest["per_lang"][lang] = lang_manifest
         manifest["totals"]["blocks"] += int(arrays["ids"].shape[0])
         manifest["totals"]["tokens"] += int(arrays["ids"].size)

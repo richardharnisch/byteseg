@@ -1,8 +1,10 @@
 """Tests for the student training pipeline (student_data, student_train).
 
-All tests pass WITHOUT microsplit.views (the fallback view path is
-exercised); when views.py exists they also pass (the same fallback
-adapters are used unless a test injects its own make_view).
+microsplit.views is REQUIRED by student_data now (review items 7-9: the
+one fixed path, no distill0 fallback); the distill0 oracle
+(``sd._fallback_make_view``) is still exercised where tests compare
+against it, and build_blocks.py's refusal to run without views is
+tested here too.
 
 Coverage (task spec):
 - block-builder target mapping on a toy text: a known boundary lands
@@ -14,7 +16,10 @@ Coverage (task spec):
   parameters, bitwise);
 - edge-mask positions;
 - export parity for the toy model (fp32 < 1e-4, int8 reported);
-- dev evaluation runs on a tiny dev text.
+- dev evaluation runs on a tiny dev text;
+- the block-builder CLI (build_blocks.py) runs end to end on toy data
+  with all five view kinds and records the view implementation
+  provenance in its manifest.
 
 Run (light job rules: 2 threads):
     OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python -m pytest \\
@@ -22,7 +27,10 @@ Run (light job rules: 2 threads):
 """
 from __future__ import annotations
 
+import importlib.util
+import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -141,7 +149,7 @@ def test_boundary_lands_on_right_token_clean():
     # targets through the block-builder path
     v_text, v_targ = sd.piece_targets(text, 0, len(text), t_u8,
                                        sd._fallback_make_view,
-                                       None, "clean", "en")
+                                       "clean", "en")
     assert v_text == text
     _i2, _s2, ends_v = d0.tokenize(v_text)
     ends_v = np.asarray(ends_v)
@@ -160,7 +168,7 @@ def test_boundary_lands_on_right_token_nopunct_lower():
     t_u8 = toy_targets_u8(text)
     v_text, v_targ = sd.piece_targets(text, 0, len(text), t_u8,
                                       sd._fallback_make_view,
-                                      None, "nopunct_lower", "en")
+                                      "nopunct_lower", "en")
     assert v_text == "cats sleep dogs run"
     _ids, _starts, ends = d0.tokenize(v_text)
     ends = np.asarray(ends)
@@ -294,6 +302,80 @@ def test_gold_weights_are_respected(tmp_path):
                                views, 200, 64, None, [f], 2.0, 0)
     if (a2["source"] == 1).any():
         assert m2["gold"]["repetitions"] >= 2.0
+
+
+# ---------------------------------------------------------------------------
+# build_blocks.py CLI: refusal without views, provenance, end to end
+# ---------------------------------------------------------------------------
+BUILD_BLOCKS_PATH = ROOT / "scripts" / "student" / "build_blocks.py"
+
+
+def _load_build_blocks():
+    """Import the CLI script as a module (main() is guarded)."""
+    spec = importlib.util.spec_from_file_location("build_blocks_script",
+                                                 BUILD_BLOCKS_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_build_blocks_refuses_without_views(monkeypatch):
+    """Review item 9: microsplit.views is required; the script exits
+    with a clear message instead of falling back to distill0."""
+    import microsplit
+    bb = _load_build_blocks()
+    monkeypatch.delattr(microsplit, "views", raising=False)
+    monkeypatch.setitem(sys.modules, "microsplit.views", None)
+    with pytest.raises(SystemExit, match="refusing to build"):
+        bb.import_views_or_exit()
+
+
+def test_views_provenance_records_commit_or_uncommitted():
+    """Per view kind: module + the git commit of views.py, or
+    "uncommitted" when the working tree differs from HEAD."""
+    bb = _load_build_blocks()
+    prov = bb.views_provenance(["clean", "moses_lower"])
+    assert set(prov) == {"clean", "moses_lower"}
+    for kind, rec in prov.items():
+        assert rec["module"] == "microsplit.views"
+        assert (rec["commit"] == "uncommitted"
+                or len(rec["commit"]) == 40), (kind, rec)
+
+
+def test_build_blocks_cli_end_to_end(tmp_path):
+    """The CLI runs on toy data with all five view kinds, writes blocks
+    and a manifest that records, per view kind, the implementation
+    that produced it."""
+    _out, root = write_toy_data(tmp_path)
+    out = tmp_path / "student" / "cli"
+    views_spec = ("clean:0.2,moses_lower:0.2,nopunct_lower:0.2,lower:0.2,"
+                  "moses_nopunct:0.2")
+    r = subprocess.run(
+        [sys.executable, str(BUILD_BLOCKS_PATH), "--langs", "en",
+         "--corpus-root", str(root / "corpus"),
+         "--targets-root", str(root / "targets"),
+         "--views", views_spec,
+         "--piece-chars", "100", "--block-tokens", "32",
+         "--gold-ud", "none", "--seed", "0", "--threads", "2",
+         "--out", str(out)],
+        capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stdout + r.stderr
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert set(manifest["view_impl"]) == set(
+        sd.parse_view_weights(views_spec))
+    for rec in manifest["view_impl"].values():
+        assert rec["module"] == "microsplit.views"
+        assert rec["commit"]
+    assert manifest["view_impl"] == manifest["per_lang"]["en"]["view_impl"]
+    with np.load(out / "en.npz") as z:
+        view = z["view"]
+        ids = z["ids"]
+    kinds = manifest["view_kinds"]
+    assert ids.ndim == 2 and ids.shape[1] == 32
+    # every requested view kind produced at least one block
+    for vid in range(len(kinds)):
+        assert (view == vid).sum() >= 1, kinds[vid]
+    assert manifest["totals"]["blocks"] == len(view)
 
 
 # ---------------------------------------------------------------------------

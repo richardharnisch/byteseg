@@ -25,20 +25,24 @@ Design (task spec, PHASE1_CPU_PLAN.md section 3):
   to the previous piece's last kept character, so no target is lost.
 
 - **Target mapping.**  For each piece the view is applied
-  (``make_view(text, kind, lang) -> CorruptView``, default
-  ``microsplit.views.make_view`` when importable; fallback: 'clean' =
-  identity, 'nopunct_lower' = ``distill0.corrupt_text``).  The
-  canonical clean-view per-character targets (space fallback included,
-  uint8 = round(p*255)) are dequantized to float, mapped onto the view
-  and re-quantized.  Mapping: ``distill0.map_clean_probs`` (boundary
-  after clean char i -> last kept non-space char at or before i;
-  merged positions take the max) when only the CorruptView alignment
-  arrays are available; ``microsplit.views.map_clean_probs_view`` when
-  the sibling module provides it.  ``spread_full`` (the space fallback)
-  is applied in BOTH cases - it is idempotent, so this is correct
-  whether or not the module-level variant already spreads.  This is
-  exactly the distill0 convention ("mapped in float, quantized
-  afterwards").
+  (``make_view(text, kind, lang)``, default ``microsplit.views.make_view``;
+  the alignment arrays come with the view) and the canonical clean-view
+  per-character targets (space fallback included, uint8 = round(p*255))
+  are dequantized to float, mapped onto the view and re-quantized.
+  Mapping is the ONE fixed path (review items 7-9): kind-agnostic
+  ``microsplit.views.map_clean_probs_view`` (distill0's boundary rule -
+  boundary after clean char i -> last kept non-space view char at or
+  before i; merged positions take the max - correct also for repeated
+  ``kept_clean_idx`` entries, i.e. one clean character expanded into
+  several view characters, where the merged maximum must land only on
+  the LAST view character of the expansion).  ``spread_full`` (the
+  space fallback) is applied afterwards - it is idempotent, so this is
+  correct whether or not the view already spreads.  Mapping happens in
+  float and is quantized once at the end, the distill0 convention.
+  There is no distill0 fallback any more: ``microsplit.views`` is
+  required (it raises on import if missing); ``_fallback_make_view``
+  survives only as the test oracle that checks views.py against
+  distill0.
 
 - **Token targets.**  The view text is tokenized with the XLM-R
   tokenizer exactly as distill0 does (``probes.tokenize_text``:
@@ -76,12 +80,12 @@ Design (task spec, PHASE1_CPU_PLAN.md section 3):
 from __future__ import annotations
 
 import hashlib
-import inspect
 from pathlib import Path
 
 import numpy as np
 
 from . import distill0 as d0
+from . import views as views_module
 
 # ---------------------------------------------------------------------------
 # constants
@@ -94,12 +98,21 @@ SOURCE_GOLD = 1
 
 
 # ---------------------------------------------------------------------------
-# views: microsplit.views.make_view when importable, distill0 fallback
+# views: the one fixed path, microsplit.views (review items 7-9)
 # ---------------------------------------------------------------------------
 def _fallback_make_view(text: str, kind: str, lang: str):
+    """distill0 oracle for the TESTS (review item 9): 'clean' = identity
+    over the non-space characters, 'nopunct_lower' =
+    ``distill0.corrupt_text``.
+
+    NOT a runtime fallback - the build path always uses
+    ``microsplit.views`` (see :func:`_load_view_fn`); tests compare
+    views.py's output against this to prove the two agree.
+    """
     if kind == "clean":
-        n = len(text)
-        return d0.CorruptView(text, np.arange(n), np.arange(n), 0)
+        keep = np.flatnonzero(np.fromiter(
+            (not c.isspace() for c in text), dtype=bool, count=len(text)))
+        return d0.CorruptView(text, keep, keep, 0)
     if kind == "nopunct_lower":
         return d0.corrupt_text(text, turkish=lang in d0.TURKISH)
     raise ValueError(
@@ -107,82 +120,22 @@ def _fallback_make_view(text: str, kind: str, lang: str):
         f"importable; only 'clean' and 'nopunct_lower' are available")
 
 
-def _fallback_map_view(clean_probs, view, n_clean, kind, lang):
-    if kind == "clean":
-        return d0.spread_full(clean_probs, view.text)
-    return d0.spread_full(
-        d0.map_clean_probs(clean_probs, view, n_clean), view.text)
-
-
-def _probe_kinds(make_view) -> list[str]:
-    supported = []
-    for kind in VIEW_KINDS:
-        try:
-            make_view("Abc. Def!", kind, "en")
-            supported.append(kind)
-        except Exception:
-            continue
-    return supported
-
-
 def _load_view_fn():
-    """(make_view, map_clean_probs_view | None, supported kinds).
+    """(make_view, map_clean_probs_view, supported kinds): the ONE fixed
+    view path, ``microsplit.views`` (review items 7-9).
 
-    Primary: microsplit.views.make_view (sibling module) for kinds
-    'clean', 'nopunct_lower', 'moses_lower', 'lower', 'moses_nopunct'.
-    Fallback (module missing or 'clean'/'nopunct_lower' unsupported):
-    'clean' = identity and 'nopunct_lower' = distill0.corrupt_text.
+    No signature guessing, no distill0 fallback: the ImportError
+    propagates if ``microsplit.views`` is missing, so every caller
+    (build_language, student_train.load_dev_pack, build_blocks.py)
+    refuses to run instead of silently changing the corruption.
     """
-    try:
-        from . import views
-
-        if not callable(getattr(views, "make_view", None)):
-            raise ImportError("views.make_view missing")
-        supported = _probe_kinds(views.make_view)
-        if "clean" not in supported or "nopunct_lower" not in supported:
-            raise ImportError(f"views.make_view incomplete: {supported}")
-        mapper = getattr(views, "map_clean_probs_view", None)
-        return views.make_view, mapper, supported
-    except ImportError:
-        return _fallback_make_view, None, ["clean", "nopunct_lower"]
+    return (views_module.make_view, views_module.map_clean_probs_view,
+            list(views_module.VIEW_KINDS))
 
 
 def available_view_kinds() -> list[str]:
-    """View kinds usable right now (views.py present or not)."""
+    """View kinds usable right now: all of microsplit.views.VIEW_KINDS."""
     return list(_load_view_fn()[2])
-
-
-def _call_module_mapper(mapper, clean_probs, view, n_clean, kind, lang):
-    """Adapt the sibling's map_clean_probs_view to our calling convention.
-
-    Its signature is not fixed yet, so bind by what it accepts:
-    (clean_probs, view, n_clean) or (clean_probs, view, n_clean, kind,
-    lang).  Returns the raw mapped array; the caller always applies
-    spread_full afterwards (idempotent), so both possible return
-    conventions (kept positions only, or already spread) are handled.
-    """
-    try:
-        params = inspect.signature(mapper).parameters
-        kwargs = {}
-        names = list(params)
-        for cand, val in (("clean_probs", clean_probs), ("probs", None),
-                          ("view", view), ("n_clean", n_clean),
-                          ("kind", kind), ("lang", lang)):
-            if cand in params and val is not None:
-                kwargs[cand] = val
-        if "probs" in params and "clean_probs" not in params:
-            kwargs["probs"] = clean_probs
-        if kwargs:
-            missing = [p for p in params if p not in kwargs and
-                       params[p].default is inspect.Parameter.empty and
-                       params[p].kind in (inspect.Parameter.POSITIONAL_ONLY,
-                                          inspect.Parameter.POSITIONAL_OR_KEYWORD)]
-            if not missing:
-                return mapper(**kwargs)
-    except (TypeError, ValueError):
-        pass
-    # last resort: plain positional
-    return mapper(clean_probs, view, n_clean)
 
 
 # ---------------------------------------------------------------------------
@@ -288,7 +241,7 @@ def sha256_of_file(path: Path, chunk: int = 1 << 20) -> str:
 
 def piece_targets(text: str, start: int, end: int,
                   clean_targets_full: np.ndarray,
-                  make_view, map_probs_view, kind: str, lang: str
+                  make_view, kind: str, lang: str
                   ) -> tuple[str, np.ndarray]:
     """View one piece [start, end) of `text` and map the canonical
     clean-view targets onto the view.
@@ -297,7 +250,9 @@ def piece_targets(text: str, start: int, end: int,
     fallback included) over the WHOLE text; the piece's slice is used.
     Dequantize -> map in float (max over merged positions) ->
     spread_full -> quantize: the distill0 rule, float throughout and
-    quantized once at the end.
+    quantized once at the end.  The mapping is the one fixed path:
+    ``views.map_clean_probs_view`` (correct also for expansions, see
+    its docstring) for every kind.
 
     Returns (view_text, uint8 targets over the view text).
     """
@@ -305,16 +260,10 @@ def piece_targets(text: str, start: int, end: int,
     view = make_view(piece, kind, lang)
     probs = d0.dequantize_u8(
         np.asarray(clean_targets_full[start:end], dtype=np.uint8))
-    if map_probs_view is not None:
-        mapped = _call_module_mapper(map_probs_view, probs, view,
-                                     len(piece), kind, lang)
-    elif kind == "clean":
-        mapped = probs
-    else:
-        mapped = d0.map_clean_probs(probs, view, len(piece))
+    mapped = views_module.map_clean_probs_view(probs, view, len(piece))
     # spread_full is idempotent: safe whether `mapped` is already
-    # spread (module variant) or holds values only at kept positions
-    # (distill0.map_clean_probs convention).
+    # spread or holds values only at kept positions (the
+    # map_clean_probs_view convention).
     full = d0.spread_full(np.asarray(mapped, dtype=np.float64), view.text)
     return view.text, d0.quantize_u8(full)
 
@@ -454,25 +403,21 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
                    views: dict[str, float], piece_chars: int,
                    block_tokens: int, chars_cap: int | None,
                    gold_files, gold_weight: float, seed: int,
-                   make_view=None, map_probs_view=None):
+                   make_view=None):
     """Build all blocks for one language.
 
     Returns (arrays dict {ids, targets, view, source}, manifest dict).
 
     Web text uses the canonical clean-view targets; gold UD (hard
     labels) enters with ``gold_weight`` = target gold:web char ratio.
-    View kinds not supported by the loaded view function raise
-    ValueError; pass make_view/map_probs_view explicitly to use a
-    custom view implementation (tests do this).
+    The view path is fixed (review items 7-9): ``microsplit.views``
+    (make_view + map_clean_probs_view) for every kind; pass
+    ``make_view`` explicitly only to inject a different implementation
+    (tests do, with the distill0 oracle).
     """
     kinds = view_kinds_order(views)
     if make_view is None:
-        make_view, map_probs_view, supported = _load_view_fn()
-        missing = [k for k in kinds if k not in supported]
-        if missing:
-            raise ValueError(
-                f"view kinds {missing} not available (have {supported}); "
-                f"microsplit.views is required for the Moses/lower views")
+        make_view = views_module.make_view
 
     rng = np.random.default_rng(seed)
     view_ids = {k: i for i, k in enumerate(kinds)}
@@ -500,7 +445,7 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
     for (s, e), vid in zip(pieces, vids):
         kind = kinds[vid]
         vtext, vtarg = piece_targets(text, s, e, clean_u8, make_view,
-                                      map_probs_view, kind, lang)
+                                      kind, lang)
         streams[kind].add(vtext, vtarg)
 
     # ---- gold pieces (hard labels), repeated to the gold:web ratio
@@ -527,8 +472,7 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
                 for (s, e), vid in zip(gpieces, gvids):
                     kind = kinds[vid]
                     vt, vtarg = piece_targets(gtext, s, e, gtargets,
-                                              make_view, map_probs_view,
-                                              kind, lang)
+                                              make_view, kind, lang)
                     gold_streams[kind].add(vt, vtarg)
             if frac > 0:
                 gvids = draw_views_for_pieces(len(gpieces), views, kinds,
@@ -539,8 +483,7 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
                         continue
                     kind = kinds[vid]
                     vt, vtarg = piece_targets(gtext, s, e, gtargets,
-                                              make_view, map_probs_view,
-                                              kind, lang)
+                                              make_view, kind, lang)
                     gold_streams[kind].add(vt, vtarg)
 
     # ---- assemble blocks
