@@ -64,6 +64,17 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   for 8 languages instead of the tokenizers only); disk is fine (297 GB
   free). Optional subagent task: restrict to tokenizer files.
 - Provider probes 03:21 and 04:13 UTC: still HTTP 402.
+- Cache rebuilds done 04:32 (decontam, sepp-convert, speed2-onnx: int8
+  sat-1l-sm and sat-3l-sm in four variants; student ONNX fp32 + int8).
+  No int8 sat-12l-sm yet (needed for the point-B frontier).
+- G0a sat-3l-sm finished (~04:30). Hand spot-check against the released
+  `sat-sm-3l.json` (u values), 9 cells: en ud .9724/.9668 (+.0056),
+  opus100 .9451/.9456, ersatz .9831/.9827; de ud .9781/.9781, opus100
+  .8707/.8694, ersatz .9724/.9724; ru ud .9211/.9243, opus100 .8466/.8412
+  (+.0054), ersatz .9883/.9877. Per-language means within 0.2 points
+  (en +0.18, ru +0.10, de +0.04); two single cells just above 0.5 points.
+  The scripted comparison needs `--released-stem` (pending provider).
+  sat-12l-sm is running; at the measured rate about 7 h (ETA ~11:30 UTC).
 
 ### 2026-12-08 02:50 UTC: first G0a evidence; referee gap for corrupted cells
 
