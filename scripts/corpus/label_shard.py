@@ -17,7 +17,22 @@ Engines:
             per document batch (the library path; the optimized batched
             ONNX engine of the speed workstream replaces it transparently
             since it must return the same per-character probabilities).
-  onnx      microsplit.fastinfer (speed workstream) if importable.
+  onnx      microsplit.fastinfer.FastSat (speed workstream): the same
+            per-character probabilities as wtpsplit, batched ONNX on the
+            CPU.
+  onnxgpu   microsplit.fastinfer_gpu.FastSatGPU: the same tokenization,
+            chunk plan and fp32 window averaging as the onnx engine, run
+            through onnxruntime-gpu's CUDAExecutionProvider with the
+            fp32-CONVERTED model (the SaT exports are fp16 and this GPU
+            family has no fp16 tensor cores; batched chunk rows across
+            documents; needs onnxruntime-gpu with the pip CUDA
+            libraries - refuses to run without a CUDA session).
+            Same per-character probabilities as the CPU engines (fp32
+            accumulation; see fastinfer_gpu's docstring).  Output is
+            byte-identical in format to the CPU engines (the same
+            writer).  MICROSPLIT_ONNXGPU_PROVIDERS=CPUExecutionProvider
+            is a codeserver validation hook for the CPU part of this
+            engine (tests); left unset it changes nothing.
 
 Every document's probability array must be exactly len(text) long - the
 newline policy guarantees stored text == teacher input alignment.
@@ -30,6 +45,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -71,10 +87,16 @@ def quantize(p) -> np.ndarray:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--shard", type=Path, help="text shard (jsonl.zst)")
-    ap.add_argument("--engine", default="mock", choices=["mock", "wtpsplit", "onnx"])
+    ap.add_argument("--engine", default="mock",
+                    choices=["mock", "wtpsplit", "onnx", "onnxgpu"])
     ap.add_argument("--model", default="sat-12l-sm")
     ap.add_argument("--stride", type=int, default=128)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--ort-batch", type=int, default=128,
+                    help="onnxgpu only: chunk rows per ORT run")
+    ap.add_argument("--tok-workers", type=int, default=0,
+                    help="onnxgpu only: piece-tokenizer worker "
+                         "processes (0 = tokenize in-process)")
     ap.add_argument(
         "--out", type=Path, default=None,
         help="targets dir (default <shard>.targets)",
@@ -110,10 +132,45 @@ def main() -> int:
         elif args.engine == "onnx":
             from microsplit import fastinfer
 
-            def teacher_fn(texts):
-                return fastinfer.predict_proba_batched(
-                    texts, model=args.model, stride=args.stride
-                )
+            fast = fastinfer.FastSat(args.model, stride=args.stride,
+                                     onnx_batch=args.ort_batch)
+
+            def teacher_fn(texts, _fast=fast):
+                return _fast.predict_proba(texts)
+        elif args.engine == "onnxgpu":
+            from microsplit.fastinfer_gpu import CUDA_PROVIDERS, FastSatGPU
+
+            # Production: the CUDA execution provider (dtype auto ->
+            # the fp32-converted model).  MICROSPLIT_ONNXGPU_PROVIDERS
+            # is a validation hook for CPU-only machines (codeserver
+            # tests run this engine's CPU part end to end through the
+            # stock fp16 file); left unset it changes nothing and the
+            # engine refuses to run without a CUDA session.
+            override = [p for p in
+                        os.environ.get("MICROSPLIT_ONNXGPU_PROVIDERS",
+                                       "").split(",") if p]
+            providers = override or CUDA_PROVIDERS
+            gpu = FastSatGPU(
+                args.model, providers=providers,
+                onnx_batch=args.ort_batch, stride=args.stride,
+                tok_workers=args.tok_workers)
+            eff = gpu.sess.get_providers()
+            if "CUDAExecutionProvider" not in eff and not override:
+                gpu.close()
+                raise SystemExit(
+                    "onnxgpu: no CUDAExecutionProvider in the ONNX "
+                    f"session (providers {eff}) - onnxruntime-gpu "
+                    "with the pip CUDA libraries is required")
+            if override:
+                print(f"onnxgpu: VALIDATION providers {eff} "
+                      "(MICROSPLIT_ONNXGPU_PROVIDERS is set; output "
+                      "format is testable, numbers are CPU numbers)",
+                      flush=True)
+            else:
+                print(f"onnxgpu: providers {eff}", flush=True)
+
+            def teacher_fn(texts, _gpu=gpu):
+                return _gpu.predict_proba(texts)
 
     writer = TargetStoreWriter(out, teacher=engine_meta["teacher"],
                                shard_meta=shard_meta)
@@ -157,6 +214,10 @@ def main() -> int:
         "stride": args.stride if args.engine != "mock" else None,
         "batch": args.batch if args.engine != "mock" else None,
         "elapsed_s": round(time.time() - t0, 2),
+        **({"ort_batch": args.ort_batch}
+           if args.engine in ("onnx", "onnxgpu") else {}),
+        ** ({"tok_workers": args.tok_workers}
+            if args.engine == "onnxgpu" else {}),
     })
     print(f"labelled {meta['n_docs']} docs / {meta['n_chars']:,} chars "
           f"({meta['probs_bytes']:,} bytes targets) in {meta['elapsed_s']}s "

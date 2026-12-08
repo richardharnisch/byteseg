@@ -94,11 +94,33 @@ Design decisions (documented; task spec + PHASE1_CPU_PLAN.md):
   --dev-chars (default 120_000 = distill0's DEV_EVAL_CHARS).  Peak RSS
   is dominated by the model (250k x d embedding) + AdamW states + one
   batch of blocks.
+
+- **Device (fp32; CPU default).**  ``train(..., device=...)`` keeps the
+  model, batches, loss and the dev evaluation's forward passes on one
+  torch device ("cpu" or "cuda"; fp32 everywhere, never fp16 - the
+  desktop GPU has no tensor cores).  Block reads run in ONE background
+  reader thread that stays ``prefetch`` batches ahead of the optimizer
+  step (the GPU must not wait for npz reads); reads are pure functions
+  of (seed, step), so training results are bitwise unchanged.  The
+  per-step time spent waiting for the reader is logged
+  (``data_wait_s``) and summarized (``data_wait_s_total`` in
+  train_summary.json) - the direct starvation metric behind the GPU
+  utilisation measured outside (nvidia-smi).  Position-offset draws
+  stay on the CPU RNG on every device, so the RNG stream is identical
+  on CPU and CUDA; on CUDA the checkpoint additionally stores the CUDA
+  RNG state.  ``TrainState.restore`` loads with ``map_location="cpu"``
+  and ``Optimizer.load_state_dict`` casts optimizer state to the
+  parameter device, so checkpoints resume on either device (the
+  arithmetic itself differs between devices, as expected - fp32
+  matmul order - but the block order, RNG streams and schedule are
+  device-independent).
 """
 from __future__ import annotations
 
 import json
 import math
+import queue
+import threading
 import time
 from pathlib import Path
 
@@ -274,12 +296,30 @@ def make_lr_lambda(warmup: int, total: int, schedule: str = "cosine"):
 # checkpoint state
 # ---------------------------------------------------------------------------
 class TrainState:
-    """Model + optimizer + scheduler + RNG states, saved atomically."""
+    """Model + optimizer + scheduler + RNG states, saved atomically.
+
+    On CPU nothing changes.  On CUDA the checkpoint additionally stores
+    the CUDA RNG state (``cuda_rng``); ``restore`` loads everything to
+    CPU (map_location) and lets ``load_state_dict`` cast to the target
+    device, so a checkpoint written on one device resumes on the other.
+    """
 
     def __init__(self, model, optimizer, scheduler):
         self.model = model
         self.optimizer = optimizer
         self.scheduler = scheduler
+
+    @staticmethod
+    def _cuda_index(model):
+        import torch
+
+        try:
+            p = next(model.parameters())
+        except StopIteration:
+            return None
+        if p.device.type == "cuda":
+            return p.device.index or torch.cuda.current_device()
+        return None
 
     def save(self, path: Path, step: int, extra: dict | None = None):
         import torch
@@ -294,6 +334,9 @@ class TrainState:
             "torch_rng": torch.get_rng_state(),
             "numpy_rng": np.random.get_state(),
         }
+        cuda_i = self._cuda_index(self.model)
+        if cuda_i is not None:
+            doc["cuda_rng"] = torch.cuda.get_rng_state(cuda_i)
         if extra:
             doc.update(extra)
         tmp = path.with_name(path.name + ".tmp")
@@ -309,6 +352,9 @@ class TrainState:
         self.scheduler.load_state_dict(st["scheduler"])
         torch.set_rng_state(st["torch_rng"])
         np.random.set_state(st["numpy_rng"])
+        cuda_i = self._cuda_index(self.model)
+        if cuda_i is not None and st.get("cuda_rng") is not None:
+            torch.cuda.set_rng_state(st["cuda_rng"], cuda_i)
         return int(st["step"])
 
 
@@ -316,13 +362,14 @@ def soft_bce_loss(logits, targets_u8, scored: np.ndarray | None):
     """BCE with soft targets (targets/255) over scored positions.
 
     logits: torch (B, T); targets_u8: numpy (B, T) uint8; scored: bool
-    (T,) edge mask (None = all positions scored).
+    (T,) edge mask (None = all positions scored).  The target tensor is
+    built on the logits' device (CPU or CUDA, fp32 either way).
     """
     import torch
     import torch.nn.functional as F
 
     tgt = torch.from_numpy(
-        np.asarray(targets_u8, dtype=np.float32) / 255.0)
+        np.asarray(targets_u8, dtype=np.float32) / 255.0).to(logits.device)
     if scored is not None:
         keep = torch.from_numpy(np.asarray(scored, dtype=bool))
         logits = logits[:, keep]
@@ -589,14 +636,17 @@ def student_char_probs_torch(model, text: str, batch: int = 16):
     (students.local_chunk_plan), in torch - the exact inference scheme.
 
     Returns float32 [len(text)]: sigmoid(logit) at the last character of
-    each token's span (0 where no token ends).  Keeps the model's
-    train/eval mode unchanged on return.
+    each token's span (0 where no token ends).  Runs on whatever device
+    the model lives on (CPU or CUDA fp32); results come back as a CPU
+    numpy array either way.  Keeps the model's train/eval mode
+    unchanged on return.
     """
     import torch
 
     from .students import local_chunk_plan
 
     cfg = model.cfg
+    device = next(model.parameters()).device
     ids, starts, ends = d0.tokenize(text)
     if len(ids) == 0:
         return np.zeros(len(text), dtype=np.float32)
@@ -616,10 +666,10 @@ def student_char_probs_torch(model, text: str, batch: int = 16):
         with torch.inference_mode():
             for b0 in range(0, len(plans), batch):
                 b1 = min(b0 + batch, len(plans))
-                t_ids = torch.from_numpy(rows_ids[b0:b1])
-                t_mask = torch.from_numpy(rows_mask[b0:b1])
+                t_ids = torch.from_numpy(rows_ids[b0:b1]).to(device)
+                t_mask = torch.from_numpy(rows_mask[b0:b1]).to(device)
                 logits = model(t_ids, t_mask)
-                probs = torch.sigmoid(logits.float()).numpy()
+                probs = torch.sigmoid(logits.float()).cpu().numpy()
                 for j in range(b0, b1):
                     s, e, kl, kh = plans[j]
                     p = probs[j - b0, kl - s:kh - s]
@@ -822,6 +872,36 @@ def build_model(cfg, embed_init: str = "pca", seed: int = 0):
     return model
 
 
+def _step_batches(store: BlockStore, order: BlockOrder, start: int,
+                  total_steps: int, batch: int, depth: int):
+    """Background block reader: yields (step, ids, targets, ...) from a
+    queue so npz reads overlap the GPU step (depth = batches read
+    ahead).  Reads are pure functions of (seed, step) - the reader only
+    decides WHEN they happen, never what they return - so training
+    results are bitwise identical to the synchronous loop.  Returns
+    (queue, thread); the queue yields per-step tuples, then None (end)
+    or an exception (re-raised by the consumer).
+    """
+    q: "queue.Queue" = queue.Queue(maxsize=max(1, depth))
+
+    def reader():
+        try:
+            for step in range(start, total_steps):
+                lo = step * batch
+                hi = min((step + 1) * batch, store.n_blocks)
+                if lo >= store.n_blocks:
+                    break
+                blocks = order.blocks_for(lo, hi)
+                q.put((step,) + store.get(blocks))
+            q.put(None)
+        except BaseException as e:      # re-raised in the consumer
+            q.put(e)
+
+    th = threading.Thread(target=reader, name="block-reader", daemon=True)
+    th.start()
+    return q, th
+
+
 # ---------------------------------------------------------------------------
 # training loop
 # ---------------------------------------------------------------------------
@@ -831,7 +911,8 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
           edge_mask_on: bool, pos_offsets: bool, save_every: int,
           eval_every: int, eval_fn=None, resume: bool = True,
           log_fn=print, freeze_embed_steps: int = 0,
-          start_step: int | None = None):
+          start_step: int | None = None, device: str | None = None,
+          prefetch: int = 1):
     """The training loop.  Returns (last step run, summary dict).
 
     eval_fn(step) -> {"criterion", "threshold", ...} (called at step 0
@@ -845,6 +926,14 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
     Step semantics: step k processes global shuffled positions
     [k*batch, min((k+1)*batch, n_blocks)); blocks whose shuffled
     positions fall there are read (in shuffled order) and trained on.
+
+    device: None = wherever the model lives (as built/moved by the
+    caller); "cpu"/"cuda" move each batch to that device.  fp32 only.
+    prefetch: batches read ahead by the background reader thread (1 =
+    double buffering; 0 = synchronous reads, the pre-GPU behaviour).
+    The per-step time blocked on the reader is logged as data_wait_s
+    (the starvation metric; GPU utilisation is sampled outside with
+    nvidia-smi).
     """
     import torch
 
@@ -853,6 +942,8 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
     np.random.seed(seed % (2 ** 32))
+    device = torch.device(device) if device is not None \
+        else next(model.parameters()).device
 
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay,
@@ -919,7 +1010,11 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
 
     order = BlockOrder(store.n_blocks, seed)
     n_scored = int(scored_np.sum()) if scored_np is not None else B
+    if prefetch and prefetch > 0:
+        rq, rth = _step_batches(store, order, start, total_steps, batch,
+                                prefetch)
     t_tokens = 0
+    t_wait = 0.0
     t0 = time.perf_counter()
     last = start
     for step in range(start, total_steps):
@@ -927,14 +1022,27 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
         hi = min((step + 1) * batch, store.n_blocks)
         if lo >= store.n_blocks:
             break
-        blocks = order.blocks_for(lo, hi)
-        ids, tgt, view, source = store.get(blocks)
-        ids_t = torch.from_numpy(ids)
+        tw0 = time.perf_counter()
+        if prefetch and prefetch > 0:
+            item = rq.get()
+            if item is None:
+                break
+            if isinstance(item, BaseException):
+                raise item
+            r_step, ids, tgt, view, source = item
+            assert r_step == step, (r_step, step)
+        else:
+            blocks = order.blocks_for(lo, hi)
+            ids, tgt, view, source = store.get(blocks)
+        t_wait += time.perf_counter() - tw0
+        ids_t = torch.from_numpy(ids).to(device)
         mask_t = torch.ones_like(ids_t, dtype=torch.float32)
         pos_off = None
         if pos_offsets and pos_max > 0:
+            # drawn on the CPU RNG on every device (the RNG stream is
+            # part of the reproducible training state), then moved
             pos_off = torch.randint(0, pos_max + 1, (ids_t.shape[0],),
-                                    dtype=torch.int64)
+                                    dtype=torch.int64).to(device)
         logits = model.forward_pos(ids_t, mask_t, pos_off)
         loss = soft_bce_loss(logits, tgt, scored_np)
         opt.zero_grad()
@@ -945,6 +1053,8 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
             model.embed.weight.grad = None
         opt.step()
         sched.step()
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
         n_tok = int(ids_t.numel())
         t_tokens += n_tok
         last = step + 1
@@ -954,6 +1064,7 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
             "lr": float(sched.get_last_lr()[0]), "tokens": n_tok,
             "tokens_per_s": (t_tokens / dt) if dt > 0 else 0.0,
             "elapsed_s": dt, "scored_positions_per_block": n_scored,
+            "data_wait_s": round(t_wait, 6),
         })
         if (step + 1) % 50 == 0 or step == total_steps - 1:
             log_fn(f"step {step + 1}/{total_steps} loss {float(loss):.4f} "
@@ -964,11 +1075,25 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
         if save_every > 0 and ((step + 1) % save_every == 0
                                or step == total_steps - 1):
             state.save(out / "last.pt", step + 1)
+    if prefetch and prefetch > 0:
+        # drain the reader (it stops itself at total_steps/end of data)
+        while True:
+            item = rq.get()
+            if item is None or isinstance(item, BaseException):
+                if isinstance(item, BaseException):
+                    raise item
+                break
+        rth.join(timeout=5.0)
     if last > start or start == 0:
         state.save(out / "last.pt", last)
+    steps_run = max(0, last - start)
     summary = {"steps": total_steps, "steps_run": last,
                "blocks": store.n_blocks, "batch": batch, "seed": seed,
-               "threads": threads, "best": best}
+               "threads": threads, "best": best,
+               "device": str(device), "prefetch": int(prefetch),
+               "data_wait_s_total": round(t_wait, 6),
+               "data_wait_s_per_step": (round(t_wait / steps_run, 6)
+                                        if steps_run else 0.0)}
     (out / "train_summary.json").write_text(
         json.dumps(summary, indent=1, ensure_ascii=False),
         encoding="utf-8")
