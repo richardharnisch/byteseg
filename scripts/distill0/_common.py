@@ -64,12 +64,25 @@ def save_u8_atomic(path: Path, arr) -> None:
 
 
 def savez_atomic(path: Path, **arrays) -> None:
-    """np.savez_compressed to the final name atomically."""
+    """np.savez_compressed to the final name atomically.
+
+    numpy's savez appends '.npz' to filenames that lack it, so the tmp
+    file must already end in '.npz' before the rename (a plain '.tmp'
+    suffix breaks it - the rename then raises FileNotFoundError).  The
+    data goes through an open file handle, which savez never renames.
+    A failed write removes the tmp file and re-raises; the final path is
+    only ever replaced by a complete archive.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp = path.with_name(path.name + ".tmp.npz")
     import numpy as np
-    np.savez_compressed(tmp, **arrays)
+    try:
+        with open(tmp, "wb") as f:
+            np.savez_compressed(f, **arrays)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     tmp.replace(path)
 
 
