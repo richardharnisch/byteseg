@@ -20,8 +20,14 @@ PYDATA="$HERE/.venv_data/bin/python"
 DATA="$ROOT/data/distill_pilot"
 LANGS="en de fr es ru pl it tr hi ko"
 
+# Thread override: D0_THREADS (default 10 = original behaviour). Passed to
+# every phase script that accepts --threads (teacher.py, train.py,
+# eval_arm.py, export_student.py); the other phase scripts have no
+# --threads argument and thread-pin internally via _common.set_thread_env.
+D0_THREADS="${D0_THREADS:-10}"
+
 cd "$ROOT"
-echo "driver start $(date -Is) pid $$"
+echo "driver start $(date -Is) pid $$ threads $D0_THREADS"
 
 mark() { [ -f "$STATE/$1.done" ]; }
 run_phase() {  # name cmd...
@@ -45,35 +51,35 @@ run_phase fetch "$PYDATA" -I scripts/distill0/fetch_data.py --langs $LANGS \
   --train-chars 5000000 --dev-chars 500000 \
   --out "$DATA/raw" --decontam "$DATA/decontam" || exit 1
 run_phase assemble "$PY" scripts/distill0/assemble.py --data-root "$DATA" || exit 1
-run_phase teacher_clean "$PY" scripts/distill0/teacher.py --view clean --data-root "$DATA" || exit 1
+run_phase teacher_clean "$PY" scripts/distill0/teacher.py --view clean --data-root "$DATA" --threads "$D0_THREADS" || exit 1
 run_phase blocks "$PY" scripts/distill0/blocks.py --data-root "$DATA" || exit 1
 
 # --------------------------------------------------------------- arm A1 --
 run_phase train_A1 "$PY" scripts/distill0/train.py --arm A1 --data-root "$DATA" \
-  --out "$RES/A1" || exit 1
+  --threads "$D0_THREADS" --out "$RES/A1" || exit 1
 
 # --------------------------------------------------------------- arm A2 --
-run_phase teacher_corr "$PY" scripts/distill0/teacher.py --view corr --data-root "$DATA" || exit 1
+run_phase teacher_corr "$PY" scripts/distill0/teacher.py --view corr --data-root "$DATA" --threads "$D0_THREADS" || exit 1
 run_phase blocks_a2 "$PY" scripts/distill0/blocks.py --data-root "$DATA" --a2 || exit 1
 run_phase train_A2 "$PY" scripts/distill0/train.py --arm A2 --data-root "$DATA" \
-  --out "$RES/A2" || exit 1
+  --threads "$D0_THREADS" --out "$RES/A2" || exit 1
 
 # ----------------------------------------------------------- export/eval --
 run_phase export_A1 "$PY" scripts/distill0/export_student.py \
-  --ckpt "$RES/A1/best.pt" --out "$RES/A1/onnx" || exit 1
+  --threads "$D0_THREADS" --ckpt "$RES/A1/best.pt" --out "$RES/A1/onnx" || exit 1
 run_phase export_A2 "$PY" scripts/distill0/export_student.py \
-  --ckpt "$RES/A2/best.pt" --out "$RES/A2/onnx" || exit 1
+  --threads "$D0_THREADS" --ckpt "$RES/A2/best.pt" --out "$RES/A2/onnx" || exit 1
 
 for ARM_MODEL in "A0:sat-1l-sm" "A1:$RES/A1/onnx" "A2:$RES/A2/onnx"; do
   ARM="${ARM_MODEL%%:*}"; MODEL="${ARM_MODEL#*:}"
   run_phase "eval_${ARM}_bench_s256" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --cut bench --stride 256 --oracle || exit 1
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut bench --stride 256 --oracle || exit 1
   run_phase "eval_${ARM}_bench_s64" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --cut bench --stride 64 || exit 1
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut bench --stride 64 || exit 1
   run_phase "eval_${ARM}_full_s256" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --cut full --stride 256 || exit 1
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut full --stride 256 || exit 1
   run_phase "eval_${ARM}_full_s64" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --cut full --stride 64 || exit 1
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut full --stride 64 || exit 1
 done
 
 run_phase analyze "$PY" scripts/distill0/analyze.py || exit 1

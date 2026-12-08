@@ -1,8 +1,40 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Two items need you; neither
-blocks tonight's work. Everything else continues without you (see "What
-happens meanwhile").
+Written 8 December 2026 by the lead orchestrator. Item 0 is URGENT and
+blocks all implementation work. Items 1 and 2 do not block tonight's work.
+
+## 0. URGENT (01:25 UTC, 8 December): delegation provider out of credits
+
+**What.** Credits on the Mistral account that serves the subagent model
+`zai-glm-5-3` (Hermes `delegation.provider: mistral`). Every subagent call
+now fails with:
+
+    HTTP 402: API budget exhausted. Mistral reported that billing, credits,
+    or account entitlement is exhausted for zai-glm-5-3.
+
+A one-word probe delegation at 01:25 UTC failed the same way, so this is
+not a transient error of one task.
+
+**Why it blocks.** The orchestrator does not write code; all implementation
+goes to these subagents, and the BRIEF forbids changing the delegation
+model or provider. Three pipeline builders died mid-task (final evaluation
+driver, training views, asset setup); their partial files are on disk,
+uncommitted and unreviewed.
+
+**Steps.**
+
+1. Add credits or raise the budget limit at https://console.mistral.ai/billing
+   for the account whose key Hermes uses in `~/.hermes-sat-cascade`.
+2. Nothing else is needed: the session retries delegation periodically and
+   resumes on its own once a probe succeeds. If you prefer a different
+   provider or model for subagents, that is your decision (it changes the
+   BRIEF); write it here.
+
+**Meanwhile.** Work that needs no new code continues: the decisive
+experiment (gate G0c) runs from the committed, tested scripts; committed
+setup scripts download the remaining assets; the orchestrator writes the
+paper's prose sections that do not depend on results and keeps the plan
+current.
 
 ## 1. Snellius access (GPU and CPU)
 
