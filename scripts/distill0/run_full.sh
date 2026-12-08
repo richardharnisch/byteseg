@@ -4,6 +4,11 @@
 # heavy phases (teacher, train) are additionally resumable per language /
 # per checkpoint. The driver writes its own PID to results/distill0/driver.pid
 # and removes it at the end. Logs: results/distill0/logs/<phase>.log.
+# Decision D1 (docs/STATUS.md): the arms are evaluated on the UD 2.19
+# DEV splits of the ten benchmark treebanks; the test splits overlap the
+# final benchmark's test sets and must not steer the claim. The test-split
+# evaluation is reachable only through D0_EVAL_TEST=1 (diagnostics with a
+# warning; not part of G0c).
 set -u -o pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -70,17 +75,40 @@ run_phase export_A1 "$PY" scripts/distill0/export_student.py \
 run_phase export_A2 "$PY" scripts/distill0/export_student.py \
   --threads "$D0_THREADS" --ckpt "$RES/A2/best.pt" --out "$RES/A2/onnx" || exit 1
 
+# ----------------------------------------------------------- arm eval (dev)
+# D1: G0c is judged on the UD 2.19 dev splits. The phase names carry the
+# split, so no done marker of an earlier layout is ever reused.
 for ARM_MODEL in "A0:sat-1l-sm" "A1:$RES/A1/onnx" "A2:$RES/A2/onnx"; do
   ARM="${ARM_MODEL%%:*}"; MODEL="${ARM_MODEL#*:}"
-  run_phase "eval_${ARM}_bench_s256" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut bench --stride 256 --oracle || exit 1
-  run_phase "eval_${ARM}_bench_s64" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut bench --stride 64 || exit 1
-  run_phase "eval_${ARM}_full_s256" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut full --stride 256 || exit 1
-  run_phase "eval_${ARM}_full_s64" "$PY" scripts/distill0/eval_arm.py \
-    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --cut full --stride 64 || exit 1
+  run_phase "eval_${ARM}_dev_bench_s256" "$PY" scripts/distill0/eval_arm.py \
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split dev --cut bench --stride 256 --oracle || exit 1
+  run_phase "eval_${ARM}_dev_bench_s64" "$PY" scripts/distill0/eval_arm.py \
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split dev --cut bench --stride 64 || exit 1
+  run_phase "eval_${ARM}_dev_full_s256" "$PY" scripts/distill0/eval_arm.py \
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split dev --cut full --stride 256 || exit 1
+  run_phase "eval_${ARM}_dev_full_s64" "$PY" scripts/distill0/eval_arm.py \
+    --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split dev --cut full --stride 64 || exit 1
 done
+
+# ------------------------------------- arm eval (test; opt-in diagnostics)
+# D1: these runs are NOT part of G0c. Any later test evaluation of the
+# arms goes through the logged final evaluation.
+if [ "${D0_EVAL_TEST:-0}" = "1" ]; then
+  echo "WARNING: D0_EVAL_TEST=1 - evaluating the arms on the UD 2.19 TEST splits."
+  echo "WARNING: decision D1 judges G0c on the dev splits only; treat these"
+  echo "WARNING: runs as diagnostics that must not steer the claim."
+  for ARM_MODEL in "A0:sat-1l-sm" "A1:$RES/A1/onnx" "A2:$RES/A2/onnx"; do
+    ARM="${ARM_MODEL%%:*}"; MODEL="${ARM_MODEL#*:}"
+    run_phase "eval_${ARM}_test_bench_s256" "$PY" scripts/distill0/eval_arm.py \
+      --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split test --cut bench --stride 256 --oracle || exit 1
+    run_phase "eval_${ARM}_test_bench_s64" "$PY" scripts/distill0/eval_arm.py \
+      --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split test --cut bench --stride 64 || exit 1
+    run_phase "eval_${ARM}_test_full_s256" "$PY" scripts/distill0/eval_arm.py \
+      --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split test --cut full --stride 256 || exit 1
+    run_phase "eval_${ARM}_test_full_s64" "$PY" scripts/distill0/eval_arm.py \
+      --arm "$ARM" --model "$MODEL" --threads "$D0_THREADS" --split test --cut full --stride 64 || exit 1
+  done
+fi
 
 run_phase analyze "$PY" scripts/distill0/analyze.py || exit 1
 

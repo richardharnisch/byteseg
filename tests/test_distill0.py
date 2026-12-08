@@ -4,8 +4,15 @@ Focus (per task): the clean->corrupted probability mapping (deleted
 sentence-final punctuation, quotes, multi-byte scripts, Turkish casing),
 the corruption semantics against microsplit.variants, the token-target
 rule, view splitting, and the statistics helpers.
+
+Q13 (decision D1, docs/STATUS.md): G0c is evaluated on the UD 2.19 dev
+splits, never on the test splits. Tests here cover the dev-split
+resolution and cutting in scripts/distill0/eval_arm.py, the default-run
+guard in scripts/distill0/run_full.sh (test only via D0_EVAL_TEST=1)
+and the D1 gate verdict in scripts/distill0/analyze.py.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,7 +24,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from microsplit import distill0 as d0  # noqa: E402
 from microsplit import metrics2  # noqa: E402
 
-DATA = (Path(__file__).resolve().parents[1] / "data" / "v219")
+REPO = Path(__file__).resolve().parents[1]
+DATA = REPO / "data" / "v219"
+
+sys.path.insert(0, str(REPO / "scripts" / "distill0"))
+import analyze  # noqa: E402  (distill0 analysis: D1 verdict)
+import eval_arm  # noqa: E402  (distill0 arm evaluation: D1 dev split)
 
 
 # ------------------------------------------------------------- corruption --
@@ -350,3 +362,294 @@ def test_predict_proba_torch_matches_onnx():
     # fp16 ONNX vs fp32 torch: agreement to ~1e-2 on probabilities
     assert np.abs(p_onnx - p_torch).max() < 2e-2
     assert p_torch.shape == (len(text),)
+
+
+# --------------------------------- Q13: G0c on the dev splits (D1) --------
+
+SENT = "wwwwwwww."          # 9 chars: a one-word sentence
+RUN_FULL = REPO / "scripts" / "distill0" / "run_full.sh"
+TEST_GUARD = 'if [ "${D0_EVAL_TEST:-0}" = "1" ]; then'
+
+
+def _build_text(paras):
+    """text + gold sentence-end offsets from paragraphs of sentences."""
+    text = ""
+    gold = []
+    for pi, para in enumerate(paras):
+        if pi:
+            text += "\n\n"
+        for si, sent in enumerate(para):
+            if si:
+                text += " "
+            text += sent
+            gold.append(len(text))
+    return text, gold
+
+
+def _mk_v219(root, tb, split, paras_by_variant):
+    """Tiny synthetic v219 layout (build_v219 conventions): per variant
+    text.txt/gold.json/para.json, per split a meta.json whose units are
+    the sentence spans tiling the text (unit_spans of the gold ends)."""
+    from microsplit import triggers
+
+    units_by_variant = {}
+    for variant, paras in paras_by_variant.items():
+        d = root / tb / split / variant
+        d.mkdir(parents=True, exist_ok=True)
+        text, gold = _build_text(paras)
+        para_ends = sorted(triggers.paragraph_end_offsets(text))
+        (d / "text.txt").write_text(text, encoding="utf-8")
+        (d / "gold.json").write_text(json.dumps(gold), encoding="utf-8")
+        (d / "para.json").write_text(json.dumps(para_ends),
+                                     encoding="utf-8")
+        units = []
+        start = 0
+        for g in gold:
+            units.append([start, g])
+            start = g
+        if not units:
+            units = [[0, len(text)]]
+        else:
+            units[-1][1] = len(text)
+        units_by_variant[variant] = units
+    (root / tb / split / "meta.json").write_text(
+        json.dumps({"units": units_by_variant, "unit_type": "sentence"}),
+        encoding="utf-8")
+    return units_by_variant
+
+
+def test_eval_arm_dev_split_resolution_and_cut(tmp_path):
+    tb = "TB-para"
+    paras = [[SENT] * 3, [SENT] * 3]     # 29 + "\n\n" + 29 = 60 chars
+    _mk_v219(tmp_path, tb, "dev",
+             {"clean": paras, "nopunct_all_lower": paras})
+    _mk_v219(tmp_path, tb, "test",
+             {"clean": paras, "nopunct_all_lower": paras})
+    bench = {"treebank": tb, "variant": "clean", "cut": 40,
+             "cut_mode": "paragraph"}
+
+    # dev longer than the test cut: the project cut rule (compute_slice)
+    # finds the paragraph boundary at 29 (within the last 1000 chars of
+    # the limit 40) and cuts right after the blank line
+    text, gold, para, units, info = eval_arm.resolve_case(
+        tmp_path, "dev", "bench", bench)
+    assert (info["cut"], info["cut_mode"]) == (31, "paragraph")
+    assert info["file_chars"] == 60 and info["test_cut"] == 40
+    assert info["dev_shorter_than_test_cut"] is False
+    assert info["file"].endswith(f"{tb}/dev/clean/text.txt")
+    assert len(text) == 31 and text.endswith("\n\n")
+    assert gold == {9, 19, 29}           # ends 40, 50, 60 are >= cut
+    assert para == {29}
+    # probes.load_set's cut surgery drops the unit spanning the cut (the
+    # tail before the cut is covered by no unit) - the same protocol the
+    # test-split bench cuts use (smoke eval EWT clean: 13 units vs 14 in
+    # bench_text.json), so dev must behave identically
+    assert units == [[0, 9], [9, 19], [19, 29]]
+
+    # no paragraph boundary anywhere near the limit -> whitespace cut
+    tb2 = "TB-flat"
+    flat = [[SENT] * 6]                   # 59 chars, no blank line
+    _mk_v219(tmp_path, tb2, "dev",
+             {"clean": flat, "nopunct_all_lower": flat})
+    bench_ws = {"treebank": tb2, "variant": "clean", "cut": 40,
+                "cut_mode": "whitespace"}
+    text, gold, para, units, info = eval_arm.resolve_case(
+        tmp_path, "dev", "bench", bench_ws)
+    assert (info["cut"], info["cut_mode"]) == (40, "whitespace")
+    assert len(text) == 40 and text[39] == " "
+    assert gold == {9, 19, 29, 39}
+    assert para == set()
+    # the unit [39, 49) spans the cut 40 and is dropped, not truncated
+    assert units == [[0, 9], [9, 19], [19, 29], [29, 39]]
+
+    # dev text shorter than the test cut -> the whole dev text
+    bench_big = {"treebank": tb, "variant": "clean", "cut": 200,
+                 "cut_mode": "paragraph"}
+    text, gold, para, units, info = eval_arm.resolve_case(
+        tmp_path, "dev", "bench", bench_big)
+    assert (info["cut"], info["cut_mode"]) == (60, "full")
+    assert info["dev_shorter_than_test_cut"] is True
+    assert len(text) == 60
+    # load_set keeps gold ends strictly below the cut, so the final end
+    # (== len(text) == cut here) is dropped - existing semantics
+    assert gold == {9, 19, 29, 40, 50}
+
+    # --cut full: the whole dev text, no test-cut bookkeeping
+    text, gold, para, units, info = eval_arm.resolve_case(
+        tmp_path, "dev", "full", bench)
+    assert info["cut"] is None and info["cut_mode"] == "full"
+    assert "test_cut" not in info and len(text) == 60
+
+    # the test split keeps the fixed bench cut, unchanged
+    text, gold, para, units, info = eval_arm.resolve_case(
+        tmp_path, "test", "bench", bench)
+    assert (info["cut"], info["cut_mode"]) == (40, "paragraph")
+    assert info["file"].endswith(f"{tb}/test/clean/text.txt")
+    assert gold == {9, 19, 29}
+    assert "dev_shorter_than_test_cut" not in info
+
+
+def test_eval_arm_list_records(tmp_path, capsys):
+    tb = "TB-list"
+    paras = [[SENT] * 3, [SENT] * 3]
+    _mk_v219(tmp_path, tb, "dev",
+             {"clean": paras, "nopunct_all_lower": paras})
+    bench = {"records": {f"{tb}__clean": {
+        "treebank": tb, "variant": "clean", "cut": 40,
+        "cut_mode": "paragraph"}}}
+    eval_arm.list_records(bench, "dev", "bench", tmp_path)
+    out = capsys.readouterr().out
+    assert "split dev cut bench records 1" in out
+    assert f"treebank={tb} variant=clean" in out
+    assert "chars=60 cut=31 cut_mode=paragraph" in out
+    assert "test_cut=40" in out
+    assert "dev_shorter_than_test_cut=False" in out
+    assert "total evaluated chars: 31" in out
+
+
+def test_eval_arm_defaults_and_output_name():
+    args = eval_arm.build_parser().parse_args(
+        ["--arm", "A0", "--model", "sat-1l-sm"])
+    assert args.split == "dev" and args.cut == "bench"
+    assert args.list is False and args.oracle is False
+    assert eval_arm.out_name(args) == "A0_dev_bench_s256.json"
+    # --list needs neither --arm nor --model
+    args = eval_arm.build_parser().parse_args(["--list"])
+    assert args.split == "dev" and args.list is True
+
+
+def test_run_full_default_run_never_references_test_split():
+    text = RUN_FULL.read_text(encoding="utf-8")
+    assert TEST_GUARD in text
+    before, after = text.split(TEST_GUARD, 1)
+    # default run: dev evaluation only, never the test splits
+    assert "--split dev" in before
+    assert "--split test" not in before
+    for name in re.findall(r'run_phase "(eval_[^"]+)"', before):
+        assert "_dev_" in name, name
+    # the test split is reachable only behind D0_EVAL_TEST=1, with a
+    # warning, and those phases carry the split in their names
+    assert "--split test" in after
+    assert "WARNING" in after
+    for name in re.findall(r'run_phase "(eval_[^"]+)"', after):
+        assert "_test_" in name, name
+    # no other phase changed: same names, same analyze command (which
+    # now defaults to the dev split in analyze.py)
+    for phase in ("prep_decontam", "fetch", "assemble", "teacher_clean",
+                  "blocks", "train_A1", "teacher_corr", "blocks_a2",
+                  "train_A2", "export_A1", "export_A2", "analyze"):
+        assert f"run_phase {phase} " in text
+    assert ('run_phase analyze "$PY" scripts/distill0/analyze.py'
+            ' || exit 1') in text
+    # eval_arm.py defaults to the dev split too
+    esrc = (REPO / "scripts" / "distill0" / "eval_arm.py"
+            ).read_text(encoding="utf-8")
+    assert 'choices=["dev", "test"], default="dev"' in esrc
+
+
+def test_analyze_gate_verdict():
+    # PASS: noisy +12 points, clean unchanged
+    v = analyze.gate_verdict(0.90, 0.53, 0.90, 0.65)
+    assert v["verdict"] == "PASS"
+    assert v["noisy_gain_points"] == pytest.approx(12.0, abs=1e-9)
+    assert v["clean_within_slack"] is True
+    # FAIL: noisy gain below 5 points
+    v = analyze.gate_verdict(0.90, 0.53, 0.90, 0.56)
+    assert v["verdict"] == "FAIL"
+    assert v["noisy_gain_points"] < 5.0
+    # CONTINUE: noisy gain between 5 and 10 points
+    v = analyze.gate_verdict(0.90, 0.53, 0.90, 0.60)
+    assert v["verdict"] == "CONTINUE"
+    assert 5.0 <= v["noisy_gain_points"] < 10.0
+    assert "P1a" in v["reason"]
+    # the clean -0.3 condition: a large noisy gain is not a PASS when
+    # the clean drop exceeds 0.3 points
+    v = analyze.gate_verdict(0.90, 0.53, 0.895, 0.65)
+    assert v["verdict"] == "CONTINUE"
+    assert v["clean_within_slack"] is False
+    assert v["noisy_gain_points"] >= 10.0
+    # ... and it is a PASS when the drop stays within the slack
+    v = analyze.gate_verdict(0.90, 0.53, 0.8971, 0.65)
+    assert v["verdict"] == "PASS"
+    assert v["clean_delta_points"] >= -0.3
+
+
+def _mk_eval_doc(arm, variant_counts):
+    """Synthetic eval_arm output doc: one treebank, two variants, one
+    set per variant with a single unit of the given (tp, fp, fn)."""
+    records = {}
+    for variant, (tp, fp, fn) in variant_counts.items():
+        f1 = metrics2.f1_from_counts(np.array([tp]), np.array([fp]),
+                                     np.array([fn]))
+        records[f"TB-x__{variant}"] = {
+            "treebank": "TB-x", "variant": variant, "split": "dev",
+            "file": f"TB-x/dev/{variant}/text.txt", "file_chars": 60,
+            "cut": 31, "cut_mode": "paragraph", "chars": 31,
+            "gold_n": 3, "para_n": 1, "units_n": 4, "n_segments": 3,
+            "wall_s_single_pass": 0.0,
+            "counts": {
+                "standard": {"f1": f1, "tp": [tp], "fp": [fp],
+                             "fn": [fn]},
+                "nonpara": {"f1": f1, "tp": [tp], "fp": [fp],
+                            "fn": [fn]},
+            },
+        }
+    return {"arm": arm, "model": "synthetic", "split": "dev",
+            "cut": "bench", "stride": 256, "threshold": 0.25,
+            "sat_split_kwargs": {}, "threads": 1, "macro": {},
+            "records": records, "total_wall_s": 0.0}
+
+
+def test_analyze_dev_tables_and_verdict_end_to_end(tmp_path, capsys):
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    # A0: clean F1 1.0, noisy 2*2/(2*2+2) = 2/3
+    # A1: clean F1 1.0, noisy 1.0 -> gain 33.3 points, clean 0 -> PASS
+    for arm, counts in (
+            ("A0", {"clean": (2, 0, 0), "nopunct_all_lower": (2, 0, 2)}),
+            ("A1", {"clean": (2, 0, 0), "nopunct_all_lower": (2, 0, 0)})):
+        doc = _mk_eval_doc(arm, counts)
+        (eval_dir / f"{arm}_dev_bench_s256.json").write_text(
+            json.dumps(doc), encoding="utf-8")
+    # poison: a test-split result file that is not valid JSON; reading
+    # it would raise, so it proves the dev analysis never touches it
+    (eval_dir / "A0_test_bench_s256.json").write_text(
+        "{not json", encoding="utf-8")
+
+    analyze.main(["--eval-dir", str(eval_dir), "--out-prefix",
+                  str(tmp_path), "--cuts", "bench", "--strides", "256",
+                  "--n", "50"])
+    out = capsys.readouterr().out
+    assert "split dev: tables ['bench_s256']" in out
+    assert ("macro nonpara clean: A0 100.00 [100.00, 100.00]"
+            "  A1 100.00 [100.00, 100.00]" in out)
+    assert ("macro nonpara nopunct_all_lower: A0 66.67 [66.67, 66.67]"
+            "  A1 100.00 [100.00, 100.00]" in out)
+    assert "TB-x__clean" in out and "TB-x__nopunct_all_lower" in out
+    assert ("gate verdict D1 (bench cut, stride 256): PASS"
+            in out)
+
+    tables = json.loads(
+        (tmp_path / "tables_dev.json").read_text(encoding="utf-8"))
+    v = tables["bench_s256"]["verdict"]
+    assert v["verdict"] == "PASS" and v["stride"] == 256
+    assert v["a0_clean"] == pytest.approx(1.0)
+    assert v["a0_noisy"] == pytest.approx(2 / 3)
+    assert v["a1_clean"] == pytest.approx(1.0)
+    assert v["a1_noisy"] == pytest.approx(1.0)
+    assert v["noisy_gain_points"] == pytest.approx(100 * (1 - 2 / 3))
+    md = (tmp_path / "tables_dev.md").read_text(encoding="utf-8")
+    assert "gate verdict (D1)" in md and "**PASS**" in md
+    assert "TB-x__clean" in md
+    # the poison file is still there, unread
+    assert (eval_dir / "A0_test_bench_s256.json"
+            ).read_text(encoding="utf-8") == "{not json"
+
+
+def test_analyze_defaults_to_dev_and_names_files_per_split():
+    args = analyze.build_parser().parse_args([])
+    assert args.split == "dev"
+    assert analyze.eval_path(Path("e"), "A1", "dev", "bench", 64) == \
+        Path("e") / "A1_dev_bench_s64.json"
+    assert analyze.eval_path(Path("e"), "A1", "test", "full", 256) == \
+        Path("e") / "A1_test_full_s256.json"
