@@ -1,0 +1,74 @@
+{
+  "sat-3l|hi|ud-corrupted-asr": {
+    "f1": 0.9266177451634423,
+    "recall": 0.9168316831683169,
+    "precision": 0.9366149696561025,
+    "n_sentences": 1684,
+    "n_chars": 165118,
+    "seconds": 104.96722469900851,
+    "done": true
+  },
+  "sat-3l|hi|opus100-corrupted-asr": {
+    "f1": 0.5365050320219579,
+    "recall": 0.8254504504504504,
+    "precision": 0.39739766874491733,
+    "n_sentences": 1974,
+    "n_chars": 135811,
+    "seconds": 88.7298228199943,
+    "done": true
+  },
+  "sat-3l|hi|ersatz-corrupted-asr": {
+    "f1": 0.8250294233032561,
+    "recall": 0.9272486772486772,
+    "precision": 0.7431095406360424,
+    "n_sentences": 2521,
+    "n_chars": 290063,
+    "seconds": 211.96302161499625,
+    "done": true
+  },
+  "sat-3l|ko|ud-corrupted-asr": {
+    "f1": 0.9825665859564164,
+    "recall": 0.9859086491739553,
+    "precision": 0.9792471042471043,
+    "n_sentences": 2287,
+    "n_chars": 104639,
+    "seconds": 138.38084085199807,
+    "done": true
+  },
+  "sat-3l|ko|opus100-corrupted-asr": {
+    "f1": 0.7065120428189117,
+    "recall": 0.8898876404494382,
+    "precision": 0.5857988165680473,
+    "n_sentences": 1978,
+    "n_chars": 39178,
+    "seconds": 48.85295417299494,
+    "done": true
+  },
+  "sat-3l|ru|ud-corrupted-asr": {
+    "f1": 0.4841542573501336,
+    "recall": 0.8005050505050505,
+    "precision": 0.3470169677066229,
+    "n_sentences": 881,
+    "n_chars": 50294,
+    "seconds": 27.556540656994912,
+    "done": true
+  },
+  "sat-3l|ru|opus100-corrupted-asr": {
+    "f1": 0.5026412678085481,
+    "recall": 0.8940774487471527,
+    "precision": 0.34958806501892675,
+    "n_sentences": 1952,
+    "n_chars": 339827,
+    "seconds": 149.39814970899897,
+    "done": true
+  },
+  "sat-3l|ru|ersatz-corrupted-asr": {
+    "f1": 0.5715302491103202,
+    "recall": 0.9012345679012346,
+    "precision": 0.4184471078686816,
+    "n_sentences": 991,
+    "n_chars": 104421,
+    "seconds": 64.83306121500209,
+    "done": true
+  }
+}

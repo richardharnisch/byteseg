@@ -1,0 +1,146 @@
+{
+  "hi|ud": {
+    "n_sentences": 1684,
+    "sacre": {
+      "path": "data/sateval/q26_variants/hi/ud-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "1567/1684",
+      "identical_to_mosesne": "121/1684"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/hi/ud-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "1567/1684",
+      "identical_to_mosesne": "121/1684"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/hi/ud-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "119/1684",
+      "identical_to_mosesne": "1684/1684"
+    }
+  },
+  "hi|opus100": {
+    "n_sentences": 1974,
+    "sacre": {
+      "path": "data/sateval/q26_variants/hi/opus100-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "1733/1974",
+      "identical_to_mosesne": "632/1974"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/hi/opus100-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "1733/1974",
+      "identical_to_mosesne": "632/1974"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/hi/opus100-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "570/1974",
+      "identical_to_mosesne": "1881/1974"
+    }
+  },
+  "hi|ersatz": {
+    "n_sentences": 2521,
+    "sacre": {
+      "path": "data/sateval/q26_variants/hi/ersatz-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "1979/2521",
+      "identical_to_mosesne": "130/2521"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/hi/ersatz-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "1979/2521",
+      "identical_to_mosesne": "130/2521"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/hi/ersatz-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "127/2521",
+      "identical_to_mosesne": "2236/2521"
+    }
+  },
+  "ko|ud": {
+    "n_sentences": 2287,
+    "sacre": {
+      "path": "data/sateval/q26_variants/ko/ud-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "2207/2287",
+      "identical_to_mosesne": "2/2287"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/ko/ud-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "2207/2287",
+      "identical_to_mosesne": "2/2287"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/ko/ud-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "2/2287",
+      "identical_to_mosesne": "2287/2287"
+    }
+  },
+  "ko|opus100": {
+    "n_sentences": 1978,
+    "sacre": {
+      "path": "data/sateval/q26_variants/ko/opus100-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "1755/1978",
+      "identical_to_mosesne": "194/1978"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/ko/opus100-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "1755/1978",
+      "identical_to_mosesne": "195/1978"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/ko/opus100-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "157/1978",
+      "identical_to_mosesne": "1961/1978"
+    }
+  },
+  "ru|ud": {
+    "n_sentences": 881,
+    "sacre": {
+      "path": "data/sateval/q26_variants/ru/ud-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "666/881",
+      "identical_to_mosesne": "872/881"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/ru/ud-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "666/881",
+      "identical_to_mosesne": "871/881"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/ru/ud-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "735/881",
+      "identical_to_mosesne": "798/881"
+    }
+  },
+  "ru|opus100": {
+    "n_sentences": 1952,
+    "sacre": {
+      "path": "data/sateval/q26_variants/ru/opus100-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "1348/1952",
+      "identical_to_mosesne": "1898/1952"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/ru/opus100-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "1348/1952",
+      "identical_to_mosesne": "1898/1952"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/ru/opus100-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "1665/1952",
+      "identical_to_mosesne": "1594/1952"
+    }
+  },
+  "ru|ersatz": {
+    "n_sentences": 991,
+    "sacre": {
+      "path": "data/sateval/q26_variants/ru/ersatz-corrupted-asr-sacre.jsonl",
+      "identical_to_char": "769/991",
+      "identical_to_mosesne": "968/991"
+    },
+    "sacrneo": {
+      "path": "data/sateval/q26_variants/ru/ersatz-corrupted-asr-sacrneo.jsonl",
+      "identical_to_char": "769/991",
+      "identical_to_mosesne": "968/991"
+    },
+    "mosesne-nohyph": {
+      "path": "data/sateval/q26_variants/ru/ersatz-corrupted-asr-mosesne-nohyph.jsonl",
+      "identical_to_char": "935/991",
+      "identical_to_mosesne": "831/991"
+    }
+  }
+}

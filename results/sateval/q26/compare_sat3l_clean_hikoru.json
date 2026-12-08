@@ -1,0 +1,146 @@
+{
+  "results_path": "/home/richard/sat-cascade/results/sateval/q26/referee_sat3l_clean_hikoru.json",
+  "released_dir": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
+  "released_metric": "u",
+  "our_metric": "f1",
+  "datasets": [
+    "ud",
+    "opus100",
+    "ersatz"
+  ],
+  "within_points": 0.005,
+  "units": "F1 values are fractions on the 0-1 scale; per-language means and macros are also printed as points (x100)",
+  "models": {
+    "sat-3l": {
+      "released_stem": "sat-3l",
+      "released_path": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-3l.json",
+      "candidate_stems": [
+        "sat-3l"
+      ],
+      "candidates_identical": null,
+      "variants": {
+        "clean": {
+          "our_ds_to_released_key": {
+            "ud": "ud",
+            "opus100": "opus100",
+            "ersatz": "ersatz"
+          },
+          "our_cells": 8,
+          "n_cells": 8,
+          "cells": [
+            {
+              "lang": "hi",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9553805774278216,
+              "released": 0.9546946815495733,
+              "delta": 0.0006858958782482993
+            },
+            {
+              "lang": "hi",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.6295746785361028,
+              "released": 0.6293532338308458,
+              "delta": 0.000221444705256979
+            },
+            {
+              "lang": "hi",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9617771969944463,
+              "released": 0.9620915032679739,
+              "delta": -0.0003143062735275759
+            },
+            {
+              "lang": "ko",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.7220956719817767,
+              "released": 0.723721998851235,
+              "delta": -0.0016263268694582944
+            },
+            {
+              "lang": "ko",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9968469560999272,
+              "released": 0.996361872422993,
+              "delta": 0.00048508367693422816
+            },
+            {
+              "lang": "ru",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.972972972972973,
+              "released": 0.9723943661971831,
+              "delta": 0.0005786067757899138
+            },
+            {
+              "lang": "ru",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.8271039305522064,
+              "released": 0.8281212121212121,
+              "delta": -0.0010172815690057124
+            },
+            {
+              "lang": "ru",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.8254486133768353,
+              "released": 0.8267108167770421,
+              "delta": -0.001262203400206774
+            }
+          ],
+          "max_abs_delta": 0.0016263268694582944,
+          "n_cells_within": 8,
+          "share_cells_within": 1.0,
+          "per_language": {
+            "hi": {
+              "n_cells": 3,
+              "ours": 0.8489108176527903,
+              "released": 0.8487131395494644,
+              "delta": 0.00019767810332593783
+            },
+            "ko": {
+              "n_cells": 2,
+              "ours": 0.859471314040852,
+              "released": 0.8600419356371141,
+              "delta": -0.0005706215962620886
+            },
+            "ru": {
+              "n_cells": 3,
+              "ours": 0.8751751723006715,
+              "released": 0.8757421316984791,
+              "delta": -0.0005669593978075982
+            }
+          },
+          "n_langs": 3,
+          "n_langs_within": 3,
+          "share_langs_within": 1.0,
+          "excluded_from_macro": [],
+          "macro_langs": [
+            "hi",
+            "ko",
+            "ru"
+          ],
+          "macro_ours": 0.8611857679981046,
+          "macro_released": 0.8614990689616858,
+          "macro_delta": -0.00031330096358117565
+        },
+        "corrupted": {
+          "our_ds_to_released_key": {
+            "ud-corrupted-asr": "ud-corrupted-asr",
+            "opus100-corrupted-asr": "opus100-corrupted-asr",
+            "ersatz-corrupted-asr": "ersatz-corrupted-asr"
+          },
+          "our_cells": 0,
+          "n_cells": 0,
+          "cells": [],
+          "note": "no our cells for the corrupted variant in the results file (our dataset keys: 'ersatz-corrupted-asr' / 'opus100-corrupted-asr' / 'ud-corrupted-asr')"
+        }
+      }
+    }
+  }
+}
