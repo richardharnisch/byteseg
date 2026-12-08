@@ -151,7 +151,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
-| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55 | `results/sateval/repro/subset10_main.pid`, Hermes proc_8b2afc92d4a8 | (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
+| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55, stopped gracefully 08:15 after es/ud, resumed 08:16 without TED-2020 (D4) | PID 84823 (`results/sateval/repro/subset10_main.pid`, written by `run_repro.py` itself: never write it from the launcher), Hermes proc_70f5c9262a74 | 08:16 command: same as below with `HF_HUB_OFFLINE=1` and `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`. Earlier: (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 
 ## Vibe spend
 

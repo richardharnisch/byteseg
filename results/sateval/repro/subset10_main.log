@@ -1,0 +1,209 @@
+Traceback (most recent call last):
+  File "/home/richard/sat-cascade/scripts/sateval/run_repro.py", line 210, in <module>
+    main()
+  File "/home/richard/sat-cascade/scripts/sateval/run_repro.py", line 113, in main
+    li = read_language_info()
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/scripts/sateval/run_repro.py", line 53, in read_language_info
+    with open(LANGINFO_CSV, newline="", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/data/language_info.csv'
+=== relaunch 2026-12-08T01:52:05+00:00 after cloning wtpsplit_repo @3ef928c8
+[done] sat-1l-sm|en|ud: f1=0.9287 (11.5s, 100727 chars)
+[done] sat-1l-sm|en|opus100: f1=0.8905 (10.0s, 76371 chars)
+[done] sat-1l-sm|en|ersatz: f1=0.8265 (144.5s, 995998 chars)
+[done] sat-1l-sm|en|ud-corrupted-asr: f1=0.4302 (14.0s, 98143 chars)
+[done] sat-1l-sm|en|opus100-corrupted-asr: f1=0.5947 (11.2s, 73751 chars)
+[done] sat-1l-sm|en|ersatz-corrupted-asr: f1=0.2260 (136.5s, 972142 chars)
+[done] sat-1l-sm|en|ted2020-corrupted-asr: f1=0.4281 (123.9s, 886461 chars)
+[done] sat-1l-sm|de|ud: f1=0.9310 (13.9s, 98016 chars)
+[done] sat-1l-sm|de|opus100: f1=0.7507 (23.9s, 158131 chars)
+[done] sat-1l-sm|de|ersatz: f1=0.9523 (31.8s, 222802 chars)
+[done] sat-1l-sm|de|ud-corrupted-asr: f1=0.4268 (13.2s, 95789 chars)
+[done] sat-1l-sm|de|opus100-corrupted-asr: f1=0.3493 (22.5s, 152853 chars)
+[done] sat-1l-sm|de|ersatz-corrupted-asr: f1=0.4298 (31.6s, 218238 chars)
+[done] sat-1l-sm|de|ted2020-corrupted-asr: f1=0.4367 (116.3s, 849556 chars)
+[done] sat-1l-sm|fr|ud: f1=0.9589 (7.7s, 49635 chars)
+[done] sat-1l-sm|fr|opus100: f1=0.8657 (28.2s, 175451 chars)
+[done] sat-1l-sm|fr|ersatz: f1=0.9612 (31.9s, 209619 chars)
+[done] sat-1l-sm|fr|ud-corrupted-asr: f1=0.3513 (7.2s, 48310 chars)
+[done] sat-1l-sm|fr|opus100-corrupted-asr: f1=0.2840 (25.5s, 170698 chars)
+[done] sat-1l-sm|fr|ersatz-corrupted-asr: f1=0.3092 (40.6s, 204900 chars)
+[done] sat-1l-sm|fr|ted2020-corrupted-asr: f1=0.3591 (134.6s, 924241 chars)
+[done] sat-1l-sm|es|ud: f1=0.9734 (49.0s, 278482 chars)
+[done] sat-1l-sm|es|opus100: f1=0.8887 (26.3s, 159761 chars)
+[done] sat-1l-sm|es|ersatz: f1=0.9557 (70.4s, 372189 chars)
+[done] sat-1l-sm|es|ud-corrupted-asr: f1=0.2790 (47.0s, 271955 chars)
+[done] sat-1l-sm|es|opus100-corrupted-asr: f1=0.3557 (21.4s, 155458 chars)
+[done] sat-1l-sm|es|ersatz-corrupted-asr: f1=0.3205 (47.9s, 363768 chars)
+[done] sat-1l-sm|es|ted2020-corrupted-asr: f1=0.3796 (112.2s, 854178 chars)
+[done] sat-1l-sm|ru|ud: f1=0.8495 (9.3s, 53154 chars)
+[done] sat-1l-sm|ru|opus100: f1=0.8126 (47.7s, 348341 chars)
+[done] sat-1l-sm|ru|ersatz: f1=0.9439 (15.9s, 107670 chars)
+[done] sat-1l-sm|ru|ud-corrupted-asr: f1=0.3869 (7.8s, 50772 chars)
+[done] sat-1l-sm|ru|opus100-corrupted-asr: f1=0.2969 (52.9s, 341059 chars)
+[done] sat-1l-sm|ru|ersatz-corrupted-asr: f1=0.4158 (14.0s, 104707 chars)
+[done] sat-1l-sm|pl|ud: f1=0.9824 (33.7s, 195806 chars)
+[done] sat-1l-sm|pl|opus100: f1=0.9336 (15.1s, 92006 chars)
+[done] sat-1l-sm|pl|ersatz: f1=0.9485 (17.5s, 112340 chars)
+[done] sat-1l-sm|pl|ud-corrupted-asr: f1=0.3839 (28.6s, 190275 chars)
+[done] sat-1l-sm|pl|opus100-corrupted-asr: f1=0.4823 (13.0s, 88550 chars)
+[done] sat-1l-sm|pl|ersatz-corrupted-asr: f1=0.2628 (16.0s, 109434 chars)
+[done] sat-1l-sm|it|ud: f1=0.9819 (7.4s, 53360 chars)
+[done] sat-1l-sm|it|opus100: f1=0.8655 (21.8s, 146292 chars)
+[done] sat-1l-sm|it|ud-corrupted-asr: f1=0.3947 (6.8s, 52164 chars)
+[done] sat-1l-sm|it|opus100-corrupted-asr: f1=0.3678 (18.9s, 141470 chars)
+[done] sat-1l-sm|it|ted2020-corrupted-asr: f1=0.3962 (116.0s, 859663 chars)
+[done] sat-1l-sm|tr|ud: f1=0.9819 (15.3s, 59677 chars)
+[done] sat-1l-sm|tr|opus100: f1=0.9393 (21.3s, 79046 chars)
+[done] sat-1l-sm|tr|ersatz: f1=0.9509 (64.9s, 355548 chars)
+[done] sat-1l-sm|tr|ud-corrupted-asr: f1=0.6663 (12.8s, 57915 chars)
+[done] sat-1l-sm|tr|opus100-corrupted-asr: f1=0.6141 (14.7s, 76320 chars)
+[done] sat-1l-sm|tr|ersatz-corrupted-asr: f1=0.7319 (51.9s, 348574 chars)
+[done] sat-1l-sm|hi|ud: f1=0.9967 (33.1s, 169649 chars)
+[done] sat-1l-sm|hi|opus100: f1=0.6377 (38.7s, 140685 chars)
+[done] sat-1l-sm|hi|ersatz: f1=0.9075 (76.8s, 296553 chars)
+[done] sat-1l-sm|hi|ud-corrupted-asr: f1=0.8713 (50.6s, 177776 chars)
+[done] sat-1l-sm|hi|opus100-corrupted-asr: f1=0.4843 (34.9s, 146398 chars)
+[done] sat-1l-sm|hi|ersatz-corrupted-asr: f1=0.7306 (79.9s, 316046 chars)
+[done] sat-1l-sm|hi|ted2020-corrupted-asr: f1=0.4729 (205.0s, 863838 chars)
+[done] sat-1l-sm|ko|ud: f1=0.9990 (45.1s, 108098 chars)
+[done] sat-1l-sm|ko|opus100: f1=0.6784 (19.4s, 41160 chars)
+[done] sat-1l-sm|ko|ud-corrupted-asr: f1=0.9843 (51.7s, 83257 chars)
+[done] sat-1l-sm|ko|opus100-corrupted-asr: f1=0.5488 (13.7s, 32329 chars)
+[done] sat-1l-sm|ko|ted2020-corrupted-asr: f1=0.8423 (186.5s, 371958 chars)
+[done] sat-3l-sm|en|ud: f1=0.9724 (42.8s, 100727 chars)
+[done] sat-3l-sm|en|opus100: f1=0.9451 (34.3s, 76371 chars)
+[done] sat-3l-sm|en|ersatz: f1=0.9831 (414.6s, 995998 chars)
+[done] sat-3l-sm|en|ud-corrupted-asr: f1=0.6462 (37.7s, 98143 chars)
+[done] sat-3l-sm|en|opus100-corrupted-asr: f1=0.7338 (29.9s, 73751 chars)
+[done] sat-3l-sm|en|ersatz-corrupted-asr: f1=0.5901 (401.6s, 972142 chars)
+[done] sat-3l-sm|en|ted2020-corrupted-asr: f1=0.5920 (359.4s, 886461 chars)
+[done] sat-3l-sm|de|ud: f1=0.9781 (40.4s, 98016 chars)
+[done] sat-3l-sm|de|opus100: f1=0.8707 (69.8s, 158131 chars)
+[done] sat-3l-sm|de|ersatz: f1=0.9724 (91.0s, 222802 chars)
+[done] sat-3l-sm|de|ud-corrupted-asr: f1=0.6959 (39.4s, 95789 chars)
+[done] sat-3l-sm|de|opus100-corrupted-asr: f1=0.6404 (65.6s, 152853 chars)
+[done] sat-3l-sm|de|ersatz-corrupted-asr: f1=0.7196 (90.9s, 218238 chars)
+[done] sat-3l-sm|de|ted2020-corrupted-asr: f1=0.6438 (342.7s, 849556 chars)
+[done] sat-3l-sm|fr|ud: f1=0.9828 (22.7s, 49635 chars)
+[done] sat-3l-sm|fr|opus100: f1=0.9252 (81.4s, 175451 chars)
+[done] sat-3l-sm|fr|ersatz: f1=0.9853 (89.6s, 209619 chars)
+[done] sat-3l-sm|fr|ud-corrupted-asr: f1=0.6356 (20.9s, 48310 chars)
+[done] sat-3l-sm|fr|opus100-corrupted-asr: f1=0.6526 (73.4s, 170698 chars)
+[done] sat-3l-sm|fr|ersatz-corrupted-asr: f1=0.6550 (84.4s, 204900 chars)
+[done] sat-3l-sm|fr|ted2020-corrupted-asr: f1=0.6259 (405.2s, 924241 chars)
+[done] sat-3l-sm|es|ud: f1=0.9936 (119.6s, 278482 chars)
+[done] sat-3l-sm|es|opus100: f1=0.9517 (69.4s, 159761 chars)
+[done] sat-3l-sm|es|ersatz: f1=0.9946 (158.5s, 372189 chars)
+[done] sat-3l-sm|es|ud-corrupted-asr: f1=0.6374 (113.2s, 271955 chars)
+[done] sat-3l-sm|es|opus100-corrupted-asr: f1=0.6302 (61.2s, 155458 chars)
+[done] sat-3l-sm|es|ersatz-corrupted-asr: f1=0.6250 (139.0s, 363768 chars)
+[done] sat-3l-sm|es|ted2020-corrupted-asr: f1=0.5869 (333.1s, 854178 chars)
+[done] sat-3l-sm|ru|ud: f1=0.9211 (27.6s, 53154 chars)
+[done] sat-3l-sm|ru|opus100: f1=0.8466 (143.4s, 348341 chars)
+[done] sat-3l-sm|ru|ersatz: f1=0.9883 (47.5s, 107670 chars)
+[done] sat-3l-sm|ru|ud-corrupted-asr: f1=0.5522 (23.8s, 50772 chars)
+[done] sat-3l-sm|ru|opus100-corrupted-asr: f1=0.5629 (128.6s, 341059 chars)
+[done] sat-3l-sm|ru|ersatz-corrupted-asr: f1=0.6987 (42.1s, 104707 chars)
+[done] sat-3l-sm|pl|ud: f1=0.9925 (97.5s, 195806 chars)
+[done] sat-3l-sm|pl|opus100: f1=0.9553 (45.8s, 92006 chars)
+[done] sat-3l-sm|pl|ersatz: f1=0.9832 (53.5s, 112340 chars)
+[done] sat-3l-sm|pl|ud-corrupted-asr: f1=0.6207 (87.4s, 190275 chars)
+[done] sat-3l-sm|pl|opus100-corrupted-asr: f1=0.6709 (38.5s, 88550 chars)
+[done] sat-3l-sm|pl|ersatz-corrupted-asr: f1=0.6213 (48.8s, 109434 chars)
+[done] sat-3l-sm|it|ud: f1=0.9875 (22.5s, 53360 chars)
+[done] sat-3l-sm|it|opus100: f1=0.9096 (66.0s, 146292 chars)
+[done] sat-3l-sm|it|ud-corrupted-asr: f1=0.6580 (21.4s, 52164 chars)
+[done] sat-3l-sm|it|opus100-corrupted-asr: f1=0.5725 (57.1s, 141470 chars)
+[done] sat-3l-sm|it|ted2020-corrupted-asr: f1=0.5656 (349.4s, 859663 chars)
+[done] sat-3l-sm|tr|ud: f1=0.9915 (27.2s, 59677 chars)
+[done] sat-3l-sm|tr|opus100: f1=0.9466 (36.9s, 79046 chars)
+[done] sat-3l-sm|tr|ersatz: f1=0.9745 (149.9s, 355548 chars)
+[done] sat-3l-sm|tr|ud-corrupted-asr: f1=0.7326 (23.8s, 57915 chars)
+[done] sat-3l-sm|tr|opus100-corrupted-asr: f1=0.6968 (31.7s, 76320 chars)
+[done] sat-3l-sm|tr|ersatz-corrupted-asr: f1=0.8142 (138.3s, 348574 chars)
+[done] sat-3l-sm|hi|ud: f1=0.9987 (79.6s, 169649 chars)
+[done] sat-3l-sm|hi|opus100: f1=0.7282 (85.4s, 140685 chars)
+[done] sat-3l-sm|hi|ersatz: f1=0.9811 (160.8s, 296553 chars)
+[done] sat-3l-sm|hi|ud-corrupted-asr: f1=0.9446 (138.9s, 177776 chars)
+[done] sat-3l-sm|hi|opus100-corrupted-asr: f1=0.5766 (118.9s, 146398 chars)
+[done] sat-3l-sm|hi|ersatz-corrupted-asr: f1=0.8203 (254.7s, 316046 chars)
+[done] sat-3l-sm|hi|ted2020-corrupted-asr: f1=0.5493 (655.1s, 863838 chars)
+[done] sat-3l-sm|ko|ud: f1=1.0000 (104.5s, 108098 chars)
+[done] sat-3l-sm|ko|opus100: f1=0.7896 (39.8s, 41160 chars)
+[done] sat-3l-sm|ko|ud-corrupted-asr: f1=0.9968 (107.7s, 83257 chars)
+[done] sat-3l-sm|ko|opus100-corrupted-asr: f1=0.8503 (39.2s, 32329 chars)
+[done] sat-3l-sm|ko|ted2020-corrupted-asr: f1=0.9144 (476.2s, 371958 chars)
+Traceback (most recent call last):
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 424, in cached_files
+    hf_hub_download(
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1014, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1121, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1653, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/richard/sat-cascade/scripts/sateval/run_repro.py", line 210, in <module>
+    main()
+  File "/home/richard/sat-cascade/scripts/sateval/run_repro.py", line 143, in main
+    sat_cache[model_name] = SaT(model_name)
+                            ^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/wtpsplit/__init__.py", line 798, in __init__
+    AutoModelForTokenClassification.from_pretrained(model_name_to_fetch, **effective_kwargs)
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 531, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1114, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 590, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 649, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 266, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 491, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+=== relaunch 2026-12-08T04:55:51+00:00 online (refs/main missing for pinned downloads; Hub main == pinned sha d70c72a9 verified)
+[done] sat-12l-sm|en|ud: f1=0.9786 (151.8s, 100727 chars)
+[done] sat-12l-sm|en|opus100: f1=0.9610 (135.5s, 76371 chars)
+[done] sat-12l-sm|en|ersatz: f1=0.9867 (1634.7s, 995998 chars)
+[done] sat-12l-sm|en|ud-corrupted-asr: f1=0.8170 (147.5s, 98143 chars)
+[done] sat-12l-sm|en|opus100-corrupted-asr: f1=0.8584 (116.8s, 73751 chars)
+[done] sat-12l-sm|en|ersatz-corrupted-asr: f1=0.8314 (1495.1s, 972142 chars)
+[done] sat-12l-sm|en|ted2020-corrupted-asr: f1=0.7613 (1376.5s, 886461 chars)
+[done] sat-12l-sm|de|ud: f1=0.9850 (170.4s, 98016 chars)
+[done] sat-12l-sm|de|opus100: f1=0.9060 (302.1s, 158131 chars)
+[done] sat-12l-sm|de|ersatz: f1=0.9952 (400.4s, 222802 chars)
+[done] sat-12l-sm|de|ud-corrupted-asr: f1=0.8824 (176.5s, 95789 chars)
+[done] sat-12l-sm|de|opus100-corrupted-asr: f1=0.8095 (287.7s, 152853 chars)
+[done] sat-12l-sm|de|ersatz-corrupted-asr: f1=0.8999 (350.7s, 218238 chars)
+[done] sat-12l-sm|de|ted2020-corrupted-asr: f1=0.8111 (1328.8s, 849556 chars)
+[done] sat-12l-sm|fr|ud: f1=0.9840 (87.4s, 49635 chars)
+[done] sat-12l-sm|fr|opus100: f1=0.9407 (312.8s, 175451 chars)
+[done] sat-12l-sm|fr|ersatz: f1=0.9821 (343.3s, 209619 chars)
+[done] sat-12l-sm|fr|ud-corrupted-asr: f1=0.8184 (78.6s, 48310 chars)
+[done] sat-12l-sm|fr|opus100-corrupted-asr: f1=0.8088 (282.0s, 170698 chars)
+[done] sat-12l-sm|fr|ersatz-corrupted-asr: f1=0.8168 (351.9s, 204900 chars)
+[done] sat-12l-sm|fr|ted2020-corrupted-asr: f1=0.7679 (1800.2s, 924241 chars)
+=== 2026-12-08T08:06:09+00:00 stopped by orchestrator after fr TED cell (decision D4)
+[done] sat-12l-sm|es|ud: f1=0.9929 (634.5s, 278482 chars)
+stopped; results saved (resume by re-running)
+=== relaunch 2026-12-08T08:15:44+00:00 without TED-2020 (decision D4)
+another run appears active (pid 84299); refusing to start
+=== relaunch 2026-12-08T08:16:54+00:00 without TED-2020 (decision D4); previous attempt refused because the launcher overwrote the pid file
