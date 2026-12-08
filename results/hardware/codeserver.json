@@ -1,0 +1,29 @@
+{
+  "architecture": "x86_64",
+  "avx512_vnni": true,
+  "cores": 4,
+  "cores_per_socket": 4,
+  "cpu_model": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+  "hardware_threads": 8,
+  "kernel": "7.0.0-44-generic",
+  "mem_total_kib": 16105512,
+  "os": "Ubuntu 24.04.5 LTS",
+  "packages": {
+    "onnxruntime": "1.32.0",
+    "pytorch": "2.7.1+cpu",
+    "transformers": "4.51.3"
+  },
+  "python": "3.12.9",
+  "ram_gb": 16.5,
+  "ram_gib": 15.36,
+  "recorded_at": "2026-12-08T07:43:47+00:00",
+  "sockets": 1,
+  "sources": {
+    "cpu": "lscpu",
+    "memory": "/proc/meminfo (MemTotal)",
+    "os": "/etc/os-release (PRETTY_NAME), uname -r",
+    "packages": "importlib.metadata.version()",
+    "python": "platform.python_version()"
+  },
+  "threads_per_core": 2
+}

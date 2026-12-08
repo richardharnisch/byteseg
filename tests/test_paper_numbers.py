@@ -1,0 +1,504 @@
+"""Tests for the paper number pipeline (scripts/paper/).
+
+make_numbers.py, check_numbers.py and record_hardware.py are exercised on
+synthetic temporary result files and a synthetic mini-paper; no real result
+file is read except in the final smoke test, which pins the actual repo
+state (the checker must exit 0 on the committed paper).
+"""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts" / "paper"))
+
+import check_numbers  # noqa: E402
+import make_numbers  # noqa: E402
+import record_hardware  # noqa: E402
+
+
+# --------------------------------------------------------------------- helpers
+CORPUS_MD = """\
+# Corpus report
+
+Some prose with 1,234 documents that the parser must NOT pick up.
+
+**Recall self-audit** (each sampled eval sentence measured as a standalone
+document): **4,958/5,000 = 99.16%** of eligible eval sentences are flagged.
+
+**Recall self-audit on the extended index** (30 files per source, up to
+100 sentences per file, seeded): **6,054/6,067 = 99.79%** of eligible eval
+sentences are flagged.
+"""
+
+HW_JSON = {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz",
+    "cores": 2,
+    "hardware_threads": 4,
+    "ram_gb": 16.5,
+    "avx512_vnni": True,
+    "os": "Test OS 1.2",
+    "kernel": "1.2.3-test",
+    "python": "3.11.0",
+    "packages": {"onnxruntime": "9.9.9", "pytorch": "1.0", "transformers": "2.0"},
+}
+
+ALLOWLIST = """\
+literal\tfile\treason\tsource
+512\tpaper/sections/intro.tex\tSaT window (protocol constant)\tsrc/microsplit/fastinfer.py MAX_BLOCK
+64\tpaper/sections/intro.tex\tstride (protocol constant)\tscripts/speed2/run_timing.py
+1\tpaper/sections/method.tex\tconstant in the formula $W-1$\tsrc/microsplit/students.py
+100\tpaper/sections/method.txt\tplaceholder\tplaceholder
+"""
+
+INTRO_TEX = """\
+\\section{Intro}
+SaT covers \\SatNumLanguages{} languages \\citep{frohmann-etal-2024-segment}.
+The window is 512 tokens at stride 64; see \\S\\ref{sec:fake}.
+% TODO(results): 99.83 hidden in a comment must be ignored
+The audit flagged \\DecontamRecallPct{}\\% of \\DecontamRecallEligible{} sentences
+on a machine with \\HwCores{} cores and ONNX Runtime \\HwOnnxRuntimeVersion{}.
+"""
+
+METHOD_TEX = """\
+\\section{Method}
+Chunks overlap by $W-1$ tokens; sat-3l-sm and i7-1195G7 are identifiers,
+and 1.5em plus \\hspace{2ex} are lengths, never literals.
+The protocol input is about \\SpeedProtoCharsApprox{} characters; latency
+uses 100-char strings.
+"""
+
+
+def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.Sources:
+    """Synthetic repo: result files, a rendered numbers.tex, an allowlist,
+    and two section files whose literals are allowlisted."""
+    (tmp_path / "results/corpus").mkdir(parents=True)
+    (tmp_path / "results/speed").mkdir(parents=True)
+    (tmp_path / "results/hardware").mkdir(parents=True)
+    corpus_md = tmp_path / "results/corpus/CORPUS.md"
+    corpus_md.write_text(CORPUS_MD, encoding="utf-8")
+    config_sizes = tmp_path / "results/corpus/config_sizes.json"
+    config_sizes.write_text(
+        json.dumps({"languages": {"en": {}, "de": {}, "fr": {}}, "missing": []}),
+        encoding="utf-8",
+    )
+    bench = tmp_path / "results/speed/bench_text.json"
+    records = {
+        f"Lang{i}-TB__clean": {"chars": 2000 if i else 1948} for i in range(10)
+    }
+    records["Lang0-TB__nopunct_all_lower"] = {"chars": 99999}  # must be ignored
+    bench.write_text(json.dumps({"records": records}), encoding="utf-8")
+    hardware = tmp_path / "results/hardware/codeserver.json"
+    hardware.write_text(json.dumps(HW_JSON), encoding="utf-8")
+
+    sources = make_numbers.Sources(
+        root=tmp_path,
+        corpus_md=corpus_md,
+        config_sizes=config_sizes,
+        bench_text=bench,
+        hardware=hardware,
+    )
+    sections = tmp_path / "paper/sections"
+    sections.mkdir(parents=True)
+    (sections / "intro.tex").write_text(INTRO_TEX, encoding="utf-8")
+    (sections / "method.tex").write_text(METHOD_TEX, encoding="utf-8")
+    allowlist = tmp_path / "paper/number_allowlist.tsv"
+    allowlist.write_text(
+        ALLOWLIST.replace(
+            "100\tpaper/sections/method.txt\tplaceholder\tplaceholder",
+            "100\tpaper/sections/method.tex\tlatency prefix length\t"
+            "scripts/speed2/run_timing.py",
+        ),
+        encoding="utf-8",
+    )
+    if commit_numbers:
+        text = make_numbers.render_numbers_tex(make_numbers.collect_macros(sources))
+        (tmp_path / "paper/numbers.tex").write_text(text, encoding="utf-8")
+    return sources
+
+
+# ------------------------------------------------------------- make_numbers
+def test_collect_macros_synthetic(tmp_path):
+    macros = {m.name: m.value for m in make_numbers.collect_macros(build_repo(tmp_path))}
+    assert macros["SatNumLanguages"] == "3"
+    assert macros["DecontamRecallEligible"] == "5{,}000"
+    assert macros["DecontamRecallFlagged"] == "4{,}958"
+    assert macros["DecontamRecallPct"] == "99.16"
+    assert macros["SpeedProtoChars"] == "19{,}948"
+    assert macros["SpeedProtoCharsApprox"] == "20{,}000"
+    assert macros["HwCpuModel"] == "i7-1195G7"
+    assert macros["HwCores"] == "2"
+    assert macros["HwThreads"] == "4"
+    assert macros["HwRamGb"] == "16.5"
+    assert macros["HwAvxVnni"] == "true"
+    assert macros["HwOs"] == "Test OS 1.2"
+    assert macros["HwOnnxRuntimeVersion"] == "9.9.9"
+    assert macros["HwPyTorchVersion"] == "1.0"
+    assert macros["HwTransformersVersion"] == "2.0"
+
+
+def test_recall_audit_anchored_to_first_self_audit(tmp_path):
+    # 4,958/5,000 must win over the extended-index decoy 6,054/6,067
+    sources = build_repo(tmp_path)
+    flagged, eligible, _ = make_numbers.decontam_recall(sources.corpus_md)
+    assert (flagged, eligible) == (4958, 5000)
+
+
+def test_render_keeps_header_and_records_sources(tmp_path):
+    sources = build_repo(tmp_path)
+    text = make_numbers.render_numbers_tex(make_numbers.collect_macros(sources))
+    assert text.startswith(make_numbers.HEADER.rstrip("\n"))
+    assert "GENERATED FILE -- DO NOT EDIT BY HAND." in text
+    line = [ln for ln in text.splitlines() if "DecontamRecallPct" in ln][0]
+    assert line == (
+        "\\newcommand{\\DecontamRecallPct}{99.16}"
+        " % results/corpus/CORPUS.md: Recall self-audit: flagged/eligible"
+        " x 100, 2 decimals"
+    )
+
+
+def test_make_numbers_main_writes_idempotently(tmp_path):
+    sources = build_repo(tmp_path)
+    out = tmp_path / "paper/numbers.tex"
+    assert make_numbers.main(["--root", str(tmp_path), "--out", str(out)]) == 0
+    first = out.read_text(encoding="utf-8")
+    assert make_numbers.main(["--root", str(tmp_path), "--out", str(out)]) == 0
+    assert out.read_text(encoding="utf-8") == first
+    assert "\\newcommand{\\SatNumLanguages}{3}" in first
+    # --check mode: matches after writing, fails after a hand edit
+    assert make_numbers.main(
+        ["--root", str(tmp_path), "--out", str(out), "--check"]
+    ) == 0
+    out.write_text(first.replace("99.16", "99.99"), encoding="utf-8")
+    assert make_numbers.main(
+        ["--root", str(tmp_path), "--out", str(out), "--check"]
+    ) == 1
+
+
+def test_recall_pct_inconsistent_raises(tmp_path):
+    sources = build_repo(tmp_path)
+    sources.corpus_md.write_text(
+        CORPUS_MD.replace("99.16%", "99.99%"), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="disagrees"):
+        make_numbers.collect_macros(sources)
+
+
+def test_recall_anchor_missing_raises(tmp_path):
+    sources = build_repo(tmp_path)
+    sources.corpus_md.write_text("no audit here\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="recall self-audit line not found"):
+        make_numbers.collect_macros(sources)
+
+
+def test_bench_slice_count_raises(tmp_path):
+    sources = build_repo(tmp_path)
+    data = json.loads(sources.bench_text.read_text(encoding="utf-8"))
+    data["records"].pop("Lang9-TB__clean")
+    sources.bench_text.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="found 9"):
+        make_numbers.collect_macros(sources)
+
+
+def test_missing_result_file_raises(tmp_path):
+    sources = build_repo(tmp_path)
+    sources.hardware.unlink()
+    with pytest.raises(ValueError, match="committed result file not found"):
+        make_numbers.collect_macros(sources)
+
+
+def test_formatters():
+    assert make_numbers.fmt_int(18314) == "18{,}314"
+    assert make_numbers.fmt_int(85) == "85"
+    assert make_numbers.fmt_pct(99.82543) == "99.83"
+    assert make_numbers.fmt_float(16.5, 1) == "16.5"
+    assert make_numbers.fmt_float(16.0, 1) == "16"
+    assert make_numbers.approx_chars(199448) == 200000
+    assert make_numbers.approx_chars(19948) == 20000
+
+
+# --------------------------------------------------------- literal detection
+def test_find_literals_ignores_and_flags():
+    tex = "\n".join(
+        [
+            r"% TODO(results): 99.83 hidden in a comment",
+            r"sat-3l-sm and i7-1195G7 are identifiers, not literals",
+            r"the audit flagged 18,314 of them, i.e. 99.83\% (v2.13, UD~2.5)",
+            r"the 2.5th percentile with margins $-0.5$ and $-1.0$",
+            r"OPUS-100 has 10,000 docs; see \ref{sec:x} and \citep{key2020}",
+            r"a length of 1em and \hspace{2ex} are not literals",
+            r"ONNX Runtime 1.32.0 at stride 512",
+        ]
+    )
+    found = check_numbers.find_literals(tex)
+    assert found == [
+        (3, "18,314"),
+        (3, "99.83"),
+        (3, "2.13"),
+        (3, "2.5"),
+        (4, "2.5"),
+        (4, "0.5"),
+        (4, "1.0"),
+        (5, "100"),
+        (5, "10,000"),
+        (7, "1.32.0"),
+        (7, "512"),
+    ]
+
+
+def test_used_and_glued_macros():
+    text = (
+        r"a \SatNumLanguages{} languages \citep{x} "
+        r"b \MadeUp c \HwCores" + "\nfoo"
+    )
+    assert check_numbers.used_macros(text) == {
+        "SatNumLanguages",
+        "MadeUp",
+        "HwCores",
+    }
+    glued = check_numbers.GLUED_MACRO_RE.findall(
+        check_numbers.COMMENT_RE.sub(" ", text)
+    )
+    # \MadeUp c and \HwCores\nfoo glue (TeX eats the space after the macro
+    # name); \SatNumLanguages{} is protected by its braces
+    assert set(glued) == {"MadeUp", "HwCores"}
+    # a macro mentioned only in a comment (e.g. a % TODO plan) is not used
+    commented = "% TODO(results): \\PlannedMacro later\nreal \\SatNumLanguages{}\n"
+    stripped = check_numbers.COMMENT_RE.sub(" ", commented)
+    assert check_numbers.used_macros(stripped) == {"SatNumLanguages"}
+
+
+# ---------------------------------------------------------------- the checker
+def test_check_passes_on_synthetic_repo(tmp_path):
+    sources = build_repo(tmp_path)
+    failures, ok = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert failures == []
+    assert len(ok) == 4
+
+
+def test_check_fails_on_unallowlisted_literal(tmp_path):
+    sources = build_repo(tmp_path)
+    intro = tmp_path / "paper/sections/intro.tex"
+    intro.write_text(
+        intro.read_text(encoding="utf-8") + "The count is 42.\n", encoding="utf-8"
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert any("42" in f and "intro.tex" in f for f in failures)
+    assert any("not in" in f and "allowlist" in f for f in failures)
+
+
+def test_check_fails_on_stale_allowlist_entry(tmp_path):
+    sources = build_repo(tmp_path)
+    allowlist = tmp_path / "paper/number_allowlist.tsv"
+    allowlist.write_text(
+        allowlist.read_text(encoding="utf-8")
+        + "999\tpaper/sections/intro.tex\tgone\tremoved script\n",
+        encoding="utf-8",
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", allowlist, tmp_path
+    )
+    assert any("stale" in f and "999" in f for f in failures)
+
+
+def test_check_fails_on_changed_result_value(tmp_path):
+    sources = build_repo(tmp_path)
+    sources.corpus_md.write_text(
+        CORPUS_MD.replace("4,958/5,000 = 99.16%", "4,900/5,000 = 98.00%"),
+        encoding="utf-8",
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert any("does not match a fresh regeneration" in f for f in failures)
+    assert any(
+        "\\DecontamRecallPct" in f and "99.16" in f and "98.00" in f
+        for f in failures
+    )
+    assert any("\\DecontamRecallFlagged" in f for f in failures)
+
+
+def test_check_fails_on_undefined_macro(tmp_path):
+    sources = build_repo(tmp_path)
+    intro = tmp_path / "paper/sections/intro.tex"
+    intro.write_text(
+        intro.read_text(encoding="utf-8") + "Speed: \\MadeUpSpeed{} x.\n",
+        encoding="utf-8",
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert any("\\MadeUpSpeed" in f and "not defined" in f for f in failures)
+
+
+def test_check_fails_on_missing_macro_source_file(tmp_path):
+    sources = build_repo(tmp_path)
+    numbers = tmp_path / "paper/numbers.tex"
+    numbers.write_text(
+        numbers.read_text(encoding="utf-8").replace(
+            "results/speed/bench_text.json", "results/speed/missing.json"
+        ),
+        encoding="utf-8",
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert any(
+        "missing.json" in f and "SpeedProtoChars" in f for f in failures
+    )
+
+
+def test_check_fails_on_hand_edited_numbers_tex(tmp_path):
+    sources = build_repo(tmp_path)
+    numbers = tmp_path / "paper/numbers.tex"
+    numbers.write_text(
+        numbers.read_text(encoding="utf-8")
+        + "\\newcommand{\\Bogus}{1} % results/nowhere.json: x\n",
+        encoding="utf-8",
+    )
+    failures, _ = check_numbers.run_check(
+        sources, tmp_path / "paper", tmp_path / "paper/number_allowlist.tsv",
+        tmp_path,
+    )
+    assert any("does not match a fresh regeneration" in f for f in failures)
+    assert any("\\Bogus" in f for f in failures)
+
+
+def test_allowlist_validation(tmp_path):
+    allowlist = tmp_path / "allowlist.tsv"
+    allowlist.write_text("a\tb\n1\tx\treason\tsource\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="header"):
+        check_numbers.load_allowlist(allowlist)
+    allowlist.write_text(
+        "literal\tfile\treason\tsource\n1\tx\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="4 tab-separated"):
+        check_numbers.load_allowlist(allowlist)
+    allowlist.write_text(
+        "literal\tfile\treason\tsource\n# comment row is skipped\n"
+        "1\tfile.tex\tr\ts\n",
+        encoding="utf-8",
+    )
+    rows = check_numbers.load_allowlist(allowlist)
+    assert len(rows) == 1 and rows[0]["literal"] == "1"
+
+
+def test_check_exit_code_via_main(tmp_path):
+    build_repo(tmp_path)
+    rc = check_numbers.main(
+        ["--paper-dir", str(tmp_path / "paper"),
+         "--allowlist", str(tmp_path / "paper/number_allowlist.tsv"),
+         "--root", str(tmp_path)]
+    )
+    assert rc == 0
+
+
+# --------------------------------------------------------- record_hardware
+LSCPU_SAMPLE = """\
+Architecture:        x86_64
+CPU(s):              4
+Model name:          11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz
+Thread(s) per core:  2
+Core(s) per socket:  2
+Socket(s):           1
+NUMA node(s):        1
+Flags:               fpu mmx sse sse2 avx avx2 avx512f avx512_vnni avx512bw
+"""
+
+MEMINFO_SAMPLE = "MemTotal:       16105512 kB\nMemFree:         4521932 kB\n"
+OS_RELEASE_SAMPLE = 'NAME="Test"\nPRETTY_NAME="Ubuntu 24.04.5 LTS"\n'
+
+
+def test_parse_lscpu_and_flag_detection():
+    cpu = record_hardware.parse_lscpu(LSCPU_SAMPLE)
+    assert cpu["cpu_model"] == "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+    assert cpu["cores"] == 2
+    assert cpu["hardware_threads"] == 4
+    assert cpu["avx512_vnni"] is True
+    without_vnni = record_hardware.parse_lscpu(
+        LSCPU_SAMPLE.replace(" avx512_vnni", "")
+    )
+    assert without_vnni["avx512_vnni"] is False
+    with pytest.raises(ValueError, match="Model name"):
+        record_hardware.parse_lscpu("CPU(s): 4\n")
+
+
+def test_parse_meminfo_and_os_release():
+    kib = record_hardware.parse_meminfo(MEMINFO_SAMPLE)
+    assert kib == 16105512
+    assert record_hardware.mem_to_gb(kib) == 16.5
+    assert record_hardware.mem_to_gib(kib) == 15.36
+    with pytest.raises(ValueError, match="MemTotal"):
+        record_hardware.parse_meminfo("MemFree: 1 kB\n")
+    assert (
+        record_hardware.parse_os_release(OS_RELEASE_SAMPLE) == "Ubuntu 24.04.5 LTS"
+    )
+
+
+def test_build_record_packages_and_write(tmp_path):
+    record = record_hardware.build_record(
+        cpu=record_hardware.parse_lscpu(LSCPU_SAMPLE),
+        mem_total_kib=record_hardware.parse_meminfo(MEMINFO_SAMPLE),
+        os_pretty=record_hardware.parse_os_release(OS_RELEASE_SAMPLE),
+        kernel="1.2.3-test",
+        python_version="3.12.9",
+        package_versions={
+            "onnxruntime": "1.32.0",
+            "torch": "2.7.1+cpu",
+            "transformers": "4.51.3",
+        },
+        recorded_at="2026-12-08T00:00:00+00:00",
+    )
+    assert record["packages"] == {
+        "onnxruntime": "1.32.0",
+        "pytorch": "2.7.1+cpu",
+        "transformers": "4.51.3",
+    }
+    assert record["ram_gb"] == 16.5 and record["ram_gib"] == 15.36
+    assert record["cores"] == 2 and record["hardware_threads"] == 4
+    out = tmp_path / "hw.json"
+    out.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+    loaded = json.loads(out.read_text(encoding="utf-8"))
+    assert loaded["cpu_model"].startswith("11th Gen")
+    with pytest.raises(ValueError, match="missing package versions"):
+        record_hardware.build_record(
+            cpu=record_hardware.parse_lscpu(LSCPU_SAMPLE),
+            mem_total_kib=1,
+            os_pretty="x",
+            kernel="k",
+            python_version="p",
+            package_versions={"onnxruntime": "1"},
+            recorded_at="t",
+        )
+
+
+# ------------------------------------------------------------- real repo
+def test_real_repo_check_passes():
+    """The committed paper must satisfy its own number gate."""
+    failures, ok = check_numbers.run_check(
+        make_numbers.default_sources(),
+        REPO / "paper",
+        REPO / "paper/number_allowlist.tsv",
+        REPO,
+    )
+    assert failures == []
+    assert any("matches a fresh regeneration" in line for line in ok)
+
+
+def test_real_repo_numbers_tex_is_fresh():
+    text = make_numbers.render_numbers_tex(
+        make_numbers.collect_macros(make_numbers.default_sources())
+    )
+    committed = (REPO / "paper/numbers.tex").read_text(encoding="utf-8")
+    assert committed == text

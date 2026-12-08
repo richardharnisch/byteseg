@@ -8,7 +8,7 @@ boundaries in speech transcripts, user-generated text and other input
 that lacks them. SaT
 \citep{frohmann-etal-2024-segment} removes that dependence: an XLM-R-based
 subword model trained to find sentence boundaries with and without
-punctuation, in 85 languages. It is accurate and slow. At its default
+punctuation, in \SatNumLanguages{} languages. It is accurate and slow. At its default
 settings SaT scores every token in up to eight overlapping windows of 512
 tokens, and its recommended three-layer model segments only
 % TODO(results): \satDefaultOneThreadCps{} from the speed protocol

@@ -8,7 +8,7 @@
 
 Each configuration (system, precision, stride, batch size and thread
 count) runs in a separate operating-system process, one after the other.
-The input is the clean test text of ten languages (about 200,000
+The input is the clean test text of ten languages (about \SpeedProtoCharsApprox{}
 characters, in Latin, Cyrillic, Devanagari and Hangul script); the time of
 every language slice is recorded in every repetition, so throughput per
 script comes from the same runs as the total. A run consists of one
@@ -62,9 +62,10 @@ web training data. After normalization (NFKC, case folding, punctuation
 removed), a web document was dropped if it equals a test document, if
 one of its sentences equals a test sentence of at least five words, or
 if it shares a word 13-gram with any test set (character 13-grams for
-Chinese, Japanese, Khmer and Burmese). Applied to a sample of 18,314
+Chinese, Japanese, Khmer and Burmese). Applied to a sample of
+\DecontamRecallEligible{}
 eligible test sentences, each treated as a document, the rule flags
-99.83\% of them; the misses are short sentences that punctuation splits
+\DecontamRecallPct{}\% of them; the misses are short sentences that punctuation splits
 into three or more fragments.
 % Source: results/corpus/CORPUS.md ("Rules", "Recall self-audit").
 % TODO(scope): state the same for the UD training splits used as gold

@@ -12,3 +12,28 @@
 % committed numbers.tex matches a fresh regeneration and that the section
 % files contain no hand-typed numeric literals.
 % ============================================================================
+
+% --- Corpus --------------------------------------------------------------
+\newcommand{\SatNumLanguages}{85} % results/corpus/config_sizes.json: languages (number of SaT languages with a corpus budget)
+
+% --- Decontamination -----------------------------------------------------
+\newcommand{\DecontamRecallEligible}{18{,}314} % results/corpus/CORPUS.md: Recall self-audit: eligible sampled eval sentences
+\newcommand{\DecontamRecallFlagged}{18{,}282} % results/corpus/CORPUS.md: Recall self-audit: flagged of eligible
+\newcommand{\DecontamRecallPct}{99.83} % results/corpus/CORPUS.md: Recall self-audit: flagged/eligible x 100, 2 decimals
+
+% --- Speed ---------------------------------------------------------------
+\newcommand{\SpeedProtoChars}{199{,}448} % results/speed/bench_text.json: records -> sum of chars over the 10 __clean slices (speed-protocol input text)
+\newcommand{\SpeedProtoCharsApprox}{200{,}000} % results/speed/bench_text.json: same sum, rounded to the nearest 10,000 (the prose's 'about')
+
+% --- Hardware ------------------------------------------------------------
+\newcommand{\HwCpuModel}{i7-1195G7} % results/hardware/codeserver.json: cpu_model (lscpu 'Model name', marketing name extracted)
+\newcommand{\HwCores}{4} % results/hardware/codeserver.json: cores (lscpu sockets x cores per socket)
+\newcommand{\HwThreads}{8} % results/hardware/codeserver.json: hardware_threads (lscpu CPU(s))
+\newcommand{\HwRamGb}{16.5} % results/hardware/codeserver.json: ram_gb (MemTotal / 1e9, one decimal)
+\newcommand{\HwAvxVnni}{true} % results/hardware/codeserver.json: avx512_vnni (lscpu Flags)
+\newcommand{\HwOs}{Ubuntu 24.04.5 LTS} % results/hardware/codeserver.json: os (/etc/os-release PRETTY_NAME)
+\newcommand{\HwKernel}{7.0.0-44-generic} % results/hardware/codeserver.json: kernel (uname -r)
+\newcommand{\HwPythonVersion}{3.12.9} % results/hardware/codeserver.json: python (interpreter version)
+\newcommand{\HwOnnxRuntimeVersion}{1.32.0} % results/hardware/codeserver.json: packages.onnxruntime (installed version)
+\newcommand{\HwPyTorchVersion}{2.7.1+cpu} % results/hardware/codeserver.json: packages.pytorch (installed version)
+\newcommand{\HwTransformersVersion}{4.51.3} % results/hardware/codeserver.json: packages.transformers (installed version)
