@@ -123,7 +123,7 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
-**D7 (11:55 UTC): which timings count.** G0b runs while light subagent
+**D7 (11:50 UTC): which timings count.** G0b runs while light subagent
 work (reviews, tests at `nice -n 19`) shares codeserver; its idle gate
 waits on load before each repetition, but a single-thread neighbour can
 still shift a 1-thread timing by a few percent. G0b is a go/no-go gate
