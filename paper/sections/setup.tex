@@ -1,3 +1,61 @@
 \section{Experimental Setup}
 \label{sec:setup}
-% TODO: data (UD v2, OPUS-100, SEPP-NLG 2021, FineWeb/FineWeb2), baselines (SaT, WtP, Stanza, UDPipe, Trankit, PySBD, Punkt, spaCy, nnsplit, blingfire), metrics, CPU speed protocol, significance tests.
+
+\paragraph{Benchmark.}
+We rebuilt SaT's evaluation data from the authors' scripts: the test sets
+of Universal Dependencies v2.13, OPUS-100 \citep{zhang-etal-2020-improving}
+and the Ersatz test suite \citep{wicks-post-2021-unified}. As in SaT's main
+table, a sentence-boundary F1 is computed per language and corpus with
+every tenth boundary excluded, averaged over the corpora of a language,
+and macro-averaged over languages. The corrupted variant removes
+punctuation tokens and casing as described in \S3. Our rebuild matches the
+authors' released per-language results
+% TODO(results): G0a reproduction numbers (macro deltas, share of
+% languages within 0.5) from results/sateval/repro/.
+before any of our models is evaluated. We also report the SEPP-NLG
+surprise test set with its official scorer
+\citep{tuggener-aghaebrahimian-2021-sepp}, and short sequences (sentence
+pairs and tweets). Every model uses one decision threshold for all
+corpora: 0.25 for SaT, as in its library, and for the student the value
+that maximizes F1 on development data. Model, checkpoint and threshold
+selection use development data only; each final configuration was run
+on the test sets once, and the log of these runs is released.
+% TODO(scope): languages covered by the claim and why (CPU-only training).
+
+\paragraph{Statistics.}
+Confidence intervals come from a paired bootstrap with 10,000 resamples
+\citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical}. The
+resampling unit is a block of ten consecutive test sentences, drawn
+within each language and corpus; both systems are scored on the same
+blocks, and the macro difference is recomputed in every resample. A
+student is non-inferior to a SaT configuration if the 2.5th percentile of
+the difference lies above $-0.5$ F1 points on clean text and above $-1.0$
+on corrupted text. The main student is trained with three seeds; we report
+their mean and standard deviation, and the bootstrap for each seed.
+
+\paragraph{Baselines.}
+The SaT frontier contains sat-1l-sm, sat-3l-sm, sat-12l-sm and sat-3l at
+strides 64, 128, 256 and 512, in ONNX Runtime with 32-bit weights and with
+per-channel 8-bit dynamic quantization, at a tuned batch size, all inside
+the pipeline that the student uses. We also run Punkt, PySBD, spaCy's
+sentencizer and senter, Stanza, UDPipe~1, nnsplit, Ersatz, blingfire and,
+for Russian and Spanish, anySeg
+\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire}.
+Several of these tools were trained on the training splits of the
+treebanks we test on, which favours them on UD; the appendix lists the
+overlap per tool.
+% TODO(bib): anySeg entry; cite per tool once the bib entry exists.
+
+\paragraph{Speed.}
+Throughput is measured end to end, from an input string to sentence end
+offsets, including tokenization. Each configuration runs in its own
+process on an otherwise idle machine (one-minute load average below 1.5
+before every repetition), with one warm-up pass and five timed
+repetitions; we report the median and the range, measured with a
+monotonic high-resolution clock. The machine is an Intel Core i7-1195G7
+laptop CPU (4 cores, 8 hardware threads) with ONNX Runtime 1.32.0
+\citep{onnxruntime}; we report one thread and all cores, throughput per
+script (Latin, Cyrillic, Devanagari, Hangul, CJK), latency for inputs of
+100 and 1,000 characters, peak memory, model size and load time.
+% TODO(results): "all cores" = the thread count that is fastest for each
+% system (4 or 8), as measured; state it.
