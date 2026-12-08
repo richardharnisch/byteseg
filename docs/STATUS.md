@@ -123,6 +123,15 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D7 (11:55 UTC): which timings count.** G0b runs while light subagent
+work (reviews, tests at `nice -n 19`) shares codeserver; its idle gate
+waits on load before each repetition, but a single-thread neighbour can
+still shift a 1-thread timing by a few percent. G0b is a go/no-go gate
+with a 15x bar, so this does not change its verdict. The paper's speed
+table comes only from the final speed protocol (P3), run with no other
+process of this project on codeserver, the desktop idle or unused, and
+the activity log committed.
+
 **D6 (11:36 UTC): gold UD source and dev overlap rule.** Gold supervision
 uses the UD **v2.13** train splits (`data/sateval/external/ud/v2.13`,
 `build_blocks.py --gold-ud`), the same release as the benchmark's UD test
