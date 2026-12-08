@@ -84,6 +84,7 @@ regex==2026.11.19
 requests==2.28.1
 rich==15.0.0
 ru-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl
+sacremoses==0.1.0
 safetensors==0.8.0
 scikit-learn==1.9.1
 scipy==1.18.1
@@ -124,3 +125,4 @@ wrapt==2.5.2
 wtpsplit==2.2.2
 xx-sent-ud-sm @ https://github.com/explosion/spacy-models/releases/download/xx_sent_ud_sm-3.8.0/xx_sent_ud_sm-3.8.0-py3-none-any.whl
 xxhash==4.1.0
+zstandard==0.25.0
