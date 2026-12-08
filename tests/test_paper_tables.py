@@ -5,10 +5,20 @@ in tmp_path, in the exact formats of the real result files (per-cell JSONs,
 coverage JSONs, compare JSONs, per-config timing JSONs): the committed
 placeholder mode (inputs.kind == "synthetic", the seeded tree written by
 make_tables itself) and the real-results mode (inputs.kind == "results", a
-hand-built minimal tree).  The last tests pin the real repository state:
-every committed placeholder must regenerate byte for byte.
+hand-built minimal tree).  scripts/final_eval/compare.py is itself run on a
+tiny synthetic cell tree and its real output is fed to make_tables.py (no
+hand-written compare JSON there), pinning the compare shape the synthetic
+writer must emit exactly.  The figure tests assert the ACL column width
+(219.08 pt), the height budget and that no text bounding box (titles, tick
+labels, axis labels, legend, watermark) overlaps another.  The last tests
+pin the real repository state: every committed placeholder must regenerate
+byte for byte.
 """
+import itertools
 import json
+import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,6 +31,8 @@ import check_numbers  # noqa: E402
 import make_figures  # noqa: E402
 import make_numbers  # noqa: E402
 import make_tables as mt  # noqa: E402
+
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 # ------------------------------------------------------------- test configs
@@ -205,6 +217,12 @@ def test_main_table_copies_compare_json_exactly(tmp_path):
     # the synthetic compare file is format-faithful
     assert cmp_doc["a"] == STU and cmp_doc["b"] == SAT
     assert clean["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
+    assert cmp_doc["partial"] is False
+    assert cmp_doc["n_compared_langs"] == len(LANGS)
+    assert cmp_doc["compared_langs"] == sorted(LANGS)
+    assert cmp_doc["claim"] in ("NON-INFERIOR", "NOT SHOWN")
+    assert cmp_doc["variants"]["clean"]["seed"] == 0
+    assert cmp_doc["variants"]["corrupted"]["seed"] == 1
     sat1 = json.loads((tree / "timing" / f"{SAT_TIMING}__t1.json")
                       .read_text("utf-8"))
     stu1 = json.loads((tree / "timing" / f"{STU_TIMING}__t1.json")
@@ -226,6 +244,13 @@ def test_main_table_copies_compare_json_exactly(tmp_path):
                           noisy["ci_high"]) in tex
     assert mt.fmt_verdict(clean["verdict"]) in tex
     assert mt.fmt_verdict(noisy["verdict"]) in tex
+    # the overall claim column is copied verbatim from the compare JSON's
+    # claim field, never recomputed from the per-variant verdicts
+    assert "Overall" in tex
+    assert f"& {mt.fmt_claim(cmp_doc['claim'])} &" in tex
+    # the caption's language count is the COMPARED count (never the
+    # requested list 'langs')
+    assert f"{cmp_doc['n_compared_langs']}-language" in tex
     # margins in the caption come from the compare JSON, never recomputed
     assert mt.fmt_margin(clean["margin_points"]) in tex
     assert mt.fmt_margin(noisy["margin_points"]) in tex
@@ -234,6 +259,193 @@ def test_main_table_copies_compare_json_exactly(tmp_path):
             f"{mt.fmt_speedup(stu4['chars_per_s_median'] / sat4['chars_per_s_median'])}") in tex
     # the point-A row names the configured systems
     assert "SaT-3L" in tex and "Student A" in tex
+    # a complete comparison carries no dagger note
+    assert "dagger" not in tex
+
+
+# --------------------------------------- the real compare.py as the input
+def write_eval_cell(cells_root: Path, system_id: str, lang: str,
+                    dataset: str, variant: str, *, tp: int = 80,
+                    fp: int = 4, fn: int = 4, n_blocks: int = 3,
+                    threshold: float = 0.25, git_commit: str = "testcommit"):
+    """One per-cell JSON in the format of final_eval.write_cell_json that
+    compare.py accepts: the identity fields must match the path, the
+    bootstrap protocol constants must be 10/10, and the block sums must
+    reproduce the official f1."""
+    blocks = [{"block": b, "first_sentence": b * 10, "n_sentences": 10,
+               "tp": tp, "fp": fp, "fn": fn} for b in range(n_blocks)]
+    stp, sfp, sfn = (sum(bl[k] for bl in blocks) for k in ("tp", "fp", "fn"))
+    doc = {
+        "system": system_id, "system_id": system_id, "lang": lang,
+        "dataset": dataset, "variant": variant, "threshold": threshold,
+        "evalset": f"synthetic/evalsets/{lang}/{dataset}__{variant}.jsonl",
+        "evalset_sha256": f"sha256:{lang}:{dataset}:{variant}",
+        "n_sentences": 10 * n_blocks, "n_chars": 1000,
+        "f1": 2 * stp / (2 * stp + sfp + sfn),
+        "precision": stp / (stp + sfp), "recall": stp / (stp + sfn),
+        "seconds": 0.1, "exclude_every_k": 10, "block_size": 10,
+        "model_files": {}, "predicted_offsets": [], "blocks": blocks,
+        "split": "test", "git_commit": git_commit,
+        "command_line": "test cell tree for compare.py",
+    }
+    p = cells_root / system_id / lang / f"{dataset}__{variant}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+
+
+def test_compare_py_output_feeds_make_tables(tmp_path):
+    """scripts/final_eval/compare.py itself runs on a tiny synthetic cell
+    tree (inside tmp_path; nothing under results/ is touched) and its real
+    output feeds make_tables.py -- no hand-written compare JSON anywhere
+    in this test.  Pins both that the main table copies compare.py's
+    numbers verbatim (count, verdicts, overall claim) and that the
+    synthetic placeholder compare file carries exactly the same shape as
+    the real output."""
+    cells_root = tmp_path / "results" / "final" / "test"
+    for lang in LANGS:
+        for ds in DATASETS:
+            for variant in ("clean", "corrupted"):
+                # the student is slightly worse than SaT, more so on
+                # noisy text (the verdict is compare.py's, not the test's)
+                tp = 80 if variant == "clean" else 60
+                fp = 4 if variant == "clean" else 6
+                fn = 4 if variant == "clean" else 5
+                write_eval_cell(cells_root, STU, lang, ds, variant,
+                                tp=tp, fp=fp, fn=fn)
+                write_eval_cell(cells_root, SAT, lang, ds, variant,
+                                tp=tp + 2, fp=fp, fn=fn)
+    compare_dir = tmp_path / "compare"
+    compare_json = compare_dir / "student_vs_sat.json"
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+    proc = subprocess.run(
+        [sys.executable, str(REPO / "scripts" / "final_eval" / "compare.py"),
+         "--a", STU, "--b", SAT, "--split", "test",
+         "--results-root", str(cells_root),
+         "--langs", *LANGS, "--datasets", *DATASETS,
+         "--n", "200", "--out", str(compare_json)],
+        capture_output=True, text=True, env=env, timeout=300)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    real = json.loads(compare_json.read_text("utf-8"))
+    # compare.py's own output: the compared languages, never the request
+    assert real["partial"] is False
+    assert real["n_compared_langs"] == len(LANGS)
+    assert real["compared_langs"] == sorted(LANGS)
+    assert real["claim"] in ("NON-INFERIOR", "NOT SHOWN")
+    for i, variant in enumerate(("clean", "corrupted")):
+        v = real["variants"][variant]
+        assert v["seed"] == i          # --seed 0 + the variant's index
+        assert v["cells"] == sorted([[l, d, variant]
+                                      for l in LANGS for d in DATASETS])
+        assert v["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
+        assert v["margin_points"] == (-0.5 if variant == "clean" else -1.0)
+    assert real["provenance"][STU]["threshold"] == 0.25
+    assert real["provenance"][SAT]["git_commits"] == ["testcommit"]
+
+    # a results-mode config built around that real output only
+    timing_dir = tmp_path / "timing"
+    for t in (1, 4):
+        write_timing(timing_dir, SAT_TIMING, t, 2200 * t / 2)
+        write_timing(timing_dir, STU_TIMING, t, 24800 * t / 2)
+    doc = build_doc(kind="results")
+    doc["config"]["inputs"]["results"] = {
+        "cells_root": str(cells_root), "compare_dir": str(compare_dir),
+        "timing_dir": str(timing_dir)}
+    doc["config"]["tables"] = {"main": {"points": {"A": {
+        "sat": {"system": SAT, "timing": SAT_TIMING},
+        "student": {"system": STU, "timing": STU_TIMING},
+        "compare": "student_vs_sat.json"}}}}
+    out = tmp_path / "tables"
+    mt.generate_tables(doc["config"], tmp_path, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    clean, noisy = real["variants"]["clean"], real["variants"]["corrupted"]
+    # every compare-derived cell is copied from the real output verbatim
+    assert (f"{mt.fmt_f1(clean['macro_b'])} & "
+            f"{mt.fmt_f1(noisy['macro_b'])}") in tex
+    assert (f"{mt.fmt_f1(clean['macro_a'])} & "
+            f"{mt.fmt_f1(noisy['macro_a'])}") in tex
+    assert mt.fmt_diff_ci(clean["point"], clean["ci_low"],
+                          clean["ci_high"]) in tex
+    assert mt.fmt_diff_ci(noisy["point"], noisy["ci_low"],
+                           noisy["ci_high"]) in tex
+    assert mt.fmt_verdict(clean["verdict"]) in tex
+    assert mt.fmt_verdict(noisy["verdict"]) in tex
+    assert f"& {mt.fmt_claim(real['claim'])} &" in tex
+    assert f"{real['n_compared_langs']}-language" in tex
+
+    # the synthetic placeholder compare file has EXACTLY the shape of the
+    # real compare.py output: the same keys in the same order, the same
+    # types, the same nested structure
+    syn_doc = build_doc()
+    tree = materialize(syn_doc, tmp_path / "syn")
+    synth = json.loads((tree / "compare" / "student_a_vs_sat_a.json")
+                       .read_text("utf-8"))
+    assert list(synth) == list(real), "top-level keys differ"
+    for key in real:
+        assert type(synth[key]) is type(real[key]), key
+    assert list(synth["provenance"][STU]) == list(real["provenance"][STU])
+    for variant in ("clean", "corrupted"):
+        assert list(synth["variants"][variant]) == \
+            list(real["variants"][variant])
+        pl_synth = synth["variants"][variant]["per_language"]
+        pl_real = real["variants"][variant]["per_language"]
+        assert pl_synth and pl_real
+        assert list(next(iter(pl_synth.values()))) == \
+            list(next(iter(pl_real.values())))
+    # and the same semantics for the fields the tables read
+    assert synth["partial"] is False
+    assert synth["claim"] in ("NON-INFERIOR", "NOT SHOWN")
+    assert synth["n_compared_langs"] == len(syn_doc["config"]["inputs"]
+                                            ["synthetic"]["langs"])
+
+
+def test_partial_compare_needs_allow_partial(tmp_path, results_repo):
+    """A compare JSON with partial: true fails the generation with an error
+    naming the file, unless the config entry sets allow_partial: true, in
+    which case the table shows the compared count with a dagger and the
+    caption says so (main table and ablations alike)."""
+    doc, root = results_repo
+    compare_dir = root / "results" / "final" / "compare"
+    write_compare(compare_dir, "student_a_vs_sat_a.json", STU, SAT, LANGS,
+                  partial=True)
+    with pytest.raises(ValueError,
+                       match=r"student_a_vs_sat_a.json.*partial comparison"):
+        mt.generate_tables(doc["config"], root, tmp_path / "out")
+
+    doc["config"]["tables"]["main"]["points"]["A"]["allow_partial"] = True
+    out = tmp_path / "out"
+    mt.generate_tables(doc["config"], root, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    real = json.loads((compare_dir / "student_a_vs_sat_a.json")
+                      .read_text("utf-8"))
+    # the compared count with a dagger, the caption saying so
+    assert f"{real['n_compared_langs']}$^{{\\dagger}}$-language" in tex
+    assert "dagger marks a partial comparison" in tex
+    assert f"{len(LANGS)}-language" not in tex
+
+    # the ablations table applies the same gate
+    write_compare(compare_dir, "student_a_clean_vs_student_a.json",
+                  "student:syn/student_a_clean", STU, LANGS, partial=True)
+    with pytest.raises(
+            ValueError,
+            match=r"student_a_clean_vs_student_a.json.*partial comparison"):
+        mt.generate_tables(doc["config"], root, tmp_path / "out2")
+    doc["config"]["tables"]["ablations"]["rows"][0]["allow_partial"] = True
+    mt.generate_tables(doc["config"], root, tmp_path / "out3")
+    abl = (tmp_path / "out3" / "ablations.tex").read_text(encoding="utf-8")
+    assert "clean-view targets only$^{\\dagger}$" in abl
+    assert "dagger marks a partial comparison" in abl
+
+
+def test_claim_null_is_an_error_for_the_main_table(tmp_path, results_repo):
+    """compare.py writes claim: null when fewer than both variants were
+    compared; the main table must not show an overall verdict then."""
+    doc, root = results_repo
+    write_compare(root / "results" / "final" / "compare",
+                  "student_a_vs_sat_a.json", STU, SAT, LANGS,
+                  variants_compared=("clean",))
+    with pytest.raises(ValueError, match=r"student_a_vs_sat_a.json.*"
+                       r"overall claim is None"):
+        mt.generate_tables(doc["config"], root, tmp_path / "out")
 
 
 def test_speed_table_from_timing_jsons(tmp_path):
@@ -430,6 +642,110 @@ def test_figure_sidecar_and_deterministic_pdf(tmp_path):
     assert stu["f1_clean"] > 50 and stu["f1_noisy"] > 50
 
 
+def test_figure_pdf_is_acl_columnwidth(tmp_path):
+    """The PDF page is exactly the ACL \\columnwidth wide (219.08 pt) and
+    at most 3.6 in tall."""
+    doc = build_doc()
+    out = tmp_path / "fig"
+    make_figures.generate_figure(doc["config"], tmp_path, out)
+    pdf = (out / "speed_accuracy.pdf").read_bytes()
+    m = re.search(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]", pdf)
+    assert m, "the PDF carries no MediaBox"
+    assert float(m.group(1)) == pytest.approx(219.08)
+    assert float(m.group(2)) <= 3.6 * 72.0
+    side = json.loads((out / "speed_accuracy.json").read_text("utf-8"))
+    assert side["figure_size_pt"][0] == pytest.approx(219.08)
+    assert side["figure_size_pt"][1] == pytest.approx(float(m.group(2)))
+
+
+@pytest.mark.parametrize("mode", ["small-config", "real-config"])
+def test_figure_layout_no_overlapping_text(tmp_path, mode):
+    """No text bounding box overlaps another: panel titles, tick labels,
+    axis labels, the legend and the SYNTHETIC watermark are all pairwise
+    disjoint (get_window_extent), the lower panel's title is clear of the
+    upper panel's x-axis, the legend sits outside the data, and the
+    watermark is fully inside the axes area of EACH panel without covering
+    a point.  Checked on the small test config and on the committed
+    paper/generated.json (the figure the paper actually ships)."""
+    if mode == "real-config":
+        doc = mt.load_config(REPO / "paper" / "generated.json")
+        root = REPO
+    else:
+        doc = build_doc()
+        root = tmp_path
+    fig, sidecar, synthetic = make_figures.build_figure(doc["config"], root)
+    assert synthetic is True
+    try:
+        assert fig.get_size_inches()[0] == pytest.approx(219.08 / 72.0)
+        assert fig.get_size_inches()[1] <= 3.6
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        panels = fig.axes
+        assert len(panels) == 2
+        texts = []                     # (name, bbox) of every text element
+        for i, (ax, key) in enumerate(zip(panels, ("f1_clean", "f1_noisy"))):
+            texts.append((f"panel {i} title",
+                          ax.title.get_window_extent(renderer)))
+            if ax.get_xlabel():
+                texts.append((f"panel {i} xlabel",
+                              ax.xaxis.label.get_window_extent(renderer)))
+            if ax.get_ylabel():
+                texts.append((f"panel {i} ylabel",
+                              ax.yaxis.label.get_window_extent(renderer)))
+            # only the tick labels actually drawn (inside the view limits)
+            for axis, lo, hi in ((ax.xaxis, *ax.get_xlim()),
+                                 (ax.yaxis, *ax.get_ylim())):
+                for loc, lab in zip(axis.get_ticklocs(),
+                                    axis.get_ticklabels()):
+                    if lab.get_text() and lo <= loc <= hi:
+                        texts.append((f"panel {i} tick {lab.get_text()}",
+                                      lab.get_window_extent(renderer)))
+            # the SYNTHETIC watermark: one per panel, fully inside that
+            # panel's axes area, covering no plotted point
+            wms = [t for t in ax.texts
+                   if t.get_text() == make_figures.WATERMARK_TEXT]
+            assert len(wms) == 1
+            wb = wms[0].get_window_extent(renderer)
+            texts.append((f"panel {i} watermark", wb))
+            ab = ax.get_window_extent(renderer)
+            assert ab.x0 <= wb.x0 and ab.y0 <= wb.y0, \
+                f"panel {i}: the watermark sticks out of the axes"
+            assert wb.x1 <= ab.x1 and wb.y1 <= ab.y1, \
+                f"panel {i}: the watermark sticks out of the axes"
+            for p in sidecar["points"]:
+                if p[key] is None:
+                    continue
+                px, py = ax.transData.transform((p["chars_per_s"], p[key]))
+                assert not (wb.x0 <= px <= wb.x1 and wb.y0 <= py <= wb.y1), \
+                    f"panel {i}: the watermark covers {p['label']}"
+        # one legend, outside both panels' data areas
+        assert len(fig.legends) == 1
+        lb = fig.legends[0].get_window_extent(renderer)
+        texts.append(("legend", lb))
+        for i, ax in enumerate(panels):
+            ab = ax.get_window_extent(renderer)
+            assert lb.y1 <= ab.y0, f"the legend overlaps panel {i}"
+            for p in sidecar["points"]:
+                for key in ("f1_clean", "f1_noisy"):
+                    if p[key] is None:
+                        continue
+                    px, py = ax.transData.transform(
+                        (p["chars_per_s"], p[key]))
+                    assert not (lb.x0 <= px <= lb.x1 and lb.y0 <= py <= lb.y1), \
+                        f"the legend covers {p['label']}"
+        # the lower panel's title is clear of the upper panel's x-axis
+        upper = panels[0].get_window_extent(renderer)
+        lower_title = panels[1].title.get_window_extent(renderer)
+        assert lower_title.y1 <= upper.y0
+        # and no two text bounding boxes overlap each other
+        for (na, ba), (nb, bb) in itertools.combinations(texts, 2):
+            assert not (ba.x0 < bb.x1 and bb.x0 < ba.x1
+                        and ba.y0 < bb.y1 and bb.y0 < ba.y1), \
+                f"{na} overlaps {nb}"
+    finally:
+        plt.close(fig)
+
+
 # ------------------------------------------------------------------ checker
 def commit_generated(doc: dict, root: Path) -> Path:
     """Generate every table and figure into root/paper (the committed
@@ -538,24 +854,52 @@ def write_coverage(cells: Path, system_id: str, supported: list[str],
 
 def write_compare(compare_dir: Path, name: str, a: str, b: str,
                   langs: list[str], verdicts=("NON-INFERIOR",
-                                               "NOT NON-INFERIOR")):
+                                               "NOT NON-INFERIOR"),
+                  *, partial: bool = False,
+                  variants_compared=("clean", "corrupted")):
+    """A compare JSON in the shape scripts/final_eval/compare.py writes
+    (test_compare_py_output_feeds_make_tables runs compare.py itself and
+    pins that shape against the synthetic writer).  partial drops the last
+    requested language from the compared grid, as compare.py does with
+    --allow-partial; variants_compared limits the variants, in which case
+    no overall claim is written (claim: null)."""
+    compared = langs[:-1] if partial else list(langs)
     variants = {}
-    for variant, verdict in zip(("clean", "corrupted"), verdicts):
+    for variant, verdict in zip(variants_compared, verdicts):
         margin = -0.5 if variant == "clean" else -1.0
         point = -0.001 if verdict == "NON-INFERIOR" else -0.05
         variants[variant] = {
             "macro_a": 0.940, "macro_b": 0.941, "point": point,
             "ci_low": point - 0.002, "ci_high": point + 0.002,
+            "n_resamples": 10000,
+            "seed": ("clean", "corrupted").index(variant),
+            "cells": [[l, d, variant] for l in compared for d in DATASETS],
+            "compared_grid": [[l, d] for l in compared for d in DATASETS],
+            "missing_cells": {"present_only_for_a": [],
+                              "present_only_for_b": []},
             "margin_points": margin, "verdict": verdict,
-            "compared_grid": [[l, d] for l in langs for d in DATASETS],
             "per_language": {},
         }
-    doc = {"a": a, "b": b, "langs": langs, "datasets": DATASETS,
+    claim = None
+    if {"clean", "corrupted"} <= set(variants):
+        claim = ("NON-INFERIOR" if all(v["verdict"] == "NON-INFERIOR"
+                                       for v in variants.values())
+                 else "NOT SHOWN")
+    doc = {"a": a, "b": b, "split": "test", "n_resamples": 10000, "seed": 0,
            "margins": {"clean": -0.5, "corrupted": -1.0},
-           "variants": variants}
+           "results_root": "results/final/test", "langs": langs,
+           "langs_source": "explicit --langs list", "datasets": DATASETS,
+           "allow_partial": partial,
+           "compared_langs": sorted(compared),
+           "n_compared_langs": len(compared),
+           "partial": partial,
+           "provenance": {a: {"git_commits": ["test"], "threshold": 0.25},
+                          b: {"git_commits": ["test"], "threshold": 0.25}},
+           "variants": variants, "seconds": 1.0, "claim": claim}
     p = compare_dir / name
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    return doc
 
 
 def write_timing(timing_dir: Path, timing_id: str, threads: int,
@@ -714,6 +1058,16 @@ def test_verdict_must_be_known():
         mt.fmt_verdict("MAYBE")
     assert mt.fmt_verdict("NON-INFERIOR") == "yes"
     assert mt.fmt_verdict("NOT NON-INFERIOR") == "no"
+
+
+def test_claim_must_be_known():
+    # the Overall cell is a 1:1 mapping of the compare JSON's claim field
+    with pytest.raises(ValueError, match="unknown overall claim"):
+        mt.fmt_claim("MAYBE")
+    with pytest.raises(ValueError, match="unknown overall claim"):
+        mt.fmt_claim(None)
+    assert mt.fmt_claim("NON-INFERIOR") == "yes"
+    assert mt.fmt_claim("NOT SHOWN") == "no"
 
 
 # ------------------------------------------------------------- real repo

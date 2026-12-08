@@ -70,11 +70,17 @@ contain a single number that differs from the committed result files.**
   `paper/generated.json`); builds the paper's booktabs tables into
   `paper/tables/` and rewrites the manifest's `outputs.tables`:
   - **main** (full width, `table*`): per operating point, the SaT reference
-    and the student; macro F1 clean/noisy, the student-minus-SaT difference
-    with its 95% CI and the non-inferiority verdict — all **copied from the
-    paired-bootstrap compare JSON, never recomputed** (margins included) —
-    and the throughput speed-up at 1 thread and all cores from the timing
-    JSONs;
+    and the student; macro F1 clean/noisy over the compared languages (the
+    compare JSON's `n_compared_langs` / `compared_langs` — never its
+    `langs` list, which is only the request), the student-minus-SaT
+    difference with its 95% CI, the per-variant non-inferiority verdicts
+    and the overall claim — all **copied from the paired-bootstrap compare
+    JSON, never recomputed** (margins included; `claim: null` is an error
+    for this table) — and the throughput speed-up at 1 thread and all cores
+    from the timing JSONs. A compare JSON with `partial: true` fails the
+    build with an error naming the file unless the config entry for it sets
+    `allow_partial: true` (the compared count is then shown with a dagger
+    and the caption says so);
   - **speed** (column): chars/s at 1 and 4 threads, per-script rates
     (Latin, Cyrillic, Devanagari, Hangul, CJK), 100- and 1,000-character
     latency, peak RSS, model size, load time, per system;
@@ -88,18 +94,26 @@ contain a single number that differs from the committed result files.**
     this file): per language and dataset, SaT vs student F1 clean and
     noisy; the languages without spaces in a separate block;
   - **ablations**: one row per compare JSON (an ablation vs the main
-    student): clean/noisy macro and the difference to the main student.
+    student): clean/noisy macro and the difference to the main student;
+    partial compare JSONs are gated exactly like the main table's
+    (`allow_partial: true` shows a dagger the caption explains).
   Every cell value is formatted by the `fmt_*` functions at the top of the
   script (one place); every table file starts with a comment listing its
   inputs and their sha256. `--check` compares without writing.
 - **`make_figures.py`** — the speed-accuracy Pareto figure
   (`paper/figures/speed_accuracy.pdf` + a JSON sidecar with every plotted
   value): x = chars/s on a log scale at the configured thread count, y =
-  macro F1, two panels for the clean and noisy variants, points for the
-  SaT frontier configurations, the wtpsplit default, the tools and the
-  students, and the Pareto front of the SaT frontier as a step line. ACL
-  column width (3.3 in), Type 42 fonts embedded (no Type 3), fixed PDF
-  metadata — byte-deterministic, so the checker can compare it exactly.
+  macro F1, two stacked panels for the clean and noisy variants, points for
+  the SaT frontier configurations, the wtpsplit default, the tools and the
+  students, and the Pareto front of the SaT frontier as a step line. The
+  page is exactly the ACL `\columnwidth` wide (219.08 pt) and at most
+  3.6 in tall; constrained layout keeps every text element clear of every
+  other (the lower panel's title clear of the upper panel's x-axis, the
+  legend outside the data below both panels, the SYNTHETIC watermark fully
+  inside the axes area of each panel) — a test asserts with
+  `get_window_extent` that no text bounding box overlaps another. Type 42
+  fonts embedded (no Type 3), fixed PDF metadata — byte-deterministic, so
+  the checker can compare it exactly.
 - **`check_numbers.py`** — CI gate; exit 0 only if all of these pass:
   1. regenerating `numbers.tex` into a temporary file reproduces the
      committed `paper/numbers.tex` byte for byte;
@@ -147,8 +161,10 @@ contain a single number that differs from the committed result files.**
    `\includegraphics{figures/speed_accuracy.pdf}`.
 4. Run `check_numbers.py`; it must exit 0.
    Tests: `tests/test_paper_tables.py` (synthetic inputs in `tmp_path`,
-   both placeholder and real-results modes; the last two tests pin the
-   real repo state).
+   both placeholder and real-results modes; `compare.py` itself runs on a
+   tiny cell tree and its real output feeds `make_tables.py`, pinning the
+   compare JSON shape the synthetic writer must emit exactly; the last two
+   tests pin the real repo state).
 
 ## Rules
 

@@ -49,6 +49,9 @@ TABLES_DIR = PAPER_DIR / "tables"
 TABLE_NAMES = ("main", "speed", "baselines", "perlang", "ablations")
 VARIANTS = ("clean", "corrupted")          # cell variants (corrupted = "noisy")
 VARIANT_LABELS = {"clean": "clean", "corrupted": "noisy"}
+# compare.py's --seed default; per-variant bootstrap seed = --seed + the
+# variant's index in its VARIANT_ORDER ("clean", "corrupted") == VARIANTS
+SYNTH_COMPARE_SEED = 0
 CONTAMINATION_MARKER = "test treebank overlap"   # substring of the cell JSON's
 # contamination field that marks a tool as trained on the eval treebanks
 
@@ -93,6 +96,23 @@ def fmt_verdict(verdict: str) -> str:
             f"unknown non-inferiority verdict {verdict!r} in the compare JSON "
             "(expected NON-INFERIOR or NOT NON-INFERIOR as written by "
             "scripts/final_eval/compare.py)"
+        ) from None
+
+
+def fmt_claim(claim: str) -> str:
+    """The compare JSON's overall claim as the main table's Overall cell
+    (a total 1:1 mapping, never recomputed; an unknown claim string is an
+    error, not a guess -- the caption states the criterion)."""
+    try:
+        return {
+            "NON-INFERIOR": "yes",
+            "NOT SHOWN": "no",
+        }[claim]
+    except KeyError:
+        raise ValueError(
+            f"unknown overall claim {claim!r} in the compare JSON (expected "
+            "NON-INFERIOR or NOT SHOWN as written by "
+            "scripts/final_eval/compare.py when both variants were compared)"
         ) from None
 
 
@@ -680,8 +700,16 @@ def write_synthetic_inputs(dest: Path, config: dict) -> Path:
 
 def _synth_compare_doc(cells_root: Path, name: str, a: str, b: str,
                        config: dict) -> dict:
-    """One compare JSON in the format of scripts/final_eval/compare.py, with
-    macros computed from the synthetic cells (so cells and compare agree)."""
+    """One compare JSON in the exact output format of
+    scripts/final_eval/compare.py (key for key, in the order its main()
+    writes them, so the placeholder tables exercise the real shape):
+    compared_langs/n_compared_langs/partial from the grids actually
+    present for both systems (never the requested list), provenance (the
+    sorted git commits and the one threshold per system), per-variant
+    cells/compared_grid/missing_cells, a per-variant seed of --seed plus
+    the variant's index in (clean, corrupted), and the overall claim,
+    emitted exactly as compare.py emits it.  Macros and CIs are computed
+    from the synthetic cells (so cells and compare agree)."""
     if not a or not b:
         raise ValueError(
             f"the synthetic tree cannot provide compare file {name!r}: the "
@@ -692,20 +720,63 @@ def _synth_compare_doc(cells_root: Path, name: str, a: str, b: str,
     variants = list(syn.get("variants") or VARIANTS)
     cells_a = _load_cells_unlogged(cells_root, a, langs, datasets, variants)
     cells_b = _load_cells_unlogged(cells_root, b, langs, datasets, variants)
+    # the (lang, dataset) grids actually present for both systems, per
+    # variant, and the cells missing on either side (compare.py computes
+    # the same grid intersection before it bootstraps)
+    grids = {}
+    missing = {}
+    for variant in variants:
+        ga = {(l, d) for (l, d, v) in cells_a if v == variant}
+        gb = {(l, d) for (l, d, v) in cells_b if v == variant}
+        grids[variant] = sorted(ga & gb)
+        missing[variant] = {
+            "present_only_for_a": [list(k) for k in sorted(ga - gb)],
+            "present_only_for_b": [list(k) for k in sorted(gb - ga)],
+        }
+    # the compared languages come from the grids, not from the config
+    compared_langs = sorted({l for v in variants for (l, d) in grids[v]})
+    partial = set(compared_langs) != set(langs)
+    if partial:
+        absent = [l for l in langs if l not in set(compared_langs)]
+        raise ValueError(
+            f"cannot build the synthetic compare {name!r}: only "
+            f"{len(compared_langs)} of the {len(langs)} configured "
+            "languages have cells for both systems ("
+            + ", ".join(absent) + "); compare.py refuses such a grid "
+            "without --allow-partial, and the synthetic tree refuses it "
+            "too (give both systems a complete cell grid)")
+    # provenance per system: the sorted git commits and the ONE threshold
+    # across all its cells (compare.py refuses mixed thresholds)
+    provenance = {}
+    for sid, cells in ((a, cells_a), (b, cells_b)):
+        commits = sorted({c.get("git_commit") for c in cells.values()},
+                         key=lambda v: (v is None, str(v)))
+        thresholds = {c.get("threshold") for c in cells.values()}
+        if len(thresholds) > 1:
+            raise ValueError(
+                f"cannot build the synthetic compare {name!r}: system "
+                f"{sid!r} has {len(thresholds)} different thresholds "
+                "across its cells (compare.py requires one threshold per "
+                "system)")
+        provenance[sid] = {
+            "git_commits": commits,
+            "threshold": next(iter(thresholds)) if len(thresholds) == 1
+            else None,
+        }
     variants_out = {}
     for variant in variants:
         macro_a = _aggregate(cells_a, langs, datasets, variant)
         macro_b = _aggregate(cells_b, langs, datasets, variant)
         if macro_a is None or macro_b is None:
-            missing = a if macro_a is None else b
+            missing_sys = a if macro_a is None else b
             raise ValueError(
                 f"cannot build the synthetic compare {name!r}: system "
-                f"{missing!r} has no cells for variant {variant!r}")
+                f"{missing_sys!r} has no cells for variant {variant!r}")
         point = macro_a - macro_b
         w = 0.0004 + 0.06 * abs(point)
         margin = -0.5 if variant == "clean" else -1.0
-        grid = sorted({(l, d) for (l, d, v) in cells_a if v == variant}
-                      & {(l, d) for (l, d, v) in cells_b if v == variant})
+        common = sorted(k for k in cells_a
+                        if k in cells_b and k[2] == variant)
         per_language = {}
         for lang in langs:
             pl_a = _aggregate(cells_a, [lang], datasets, variant)
@@ -717,32 +788,44 @@ def _synth_compare_doc(cells_root: Path, name: str, a: str, b: str,
             per_language[lang] = {
                 "macro_a": pl_a, "macro_b": pl_b, "point": d,
                 "ci_low": d - pw, "ci_high": d + pw,
-                "datasets": [dts for (l, dts, v) in cells_a
-                             if l == lang and v == variant],
+                "datasets": [d for (l, d) in grids[variant] if l == lang],
             }
         variants_out[variant] = {
             "macro_a": macro_a, "macro_b": macro_b, "point": point,
             "ci_low": point - w, "ci_high": point + w,
-            "n_resamples": 10000, "seed": 0,
-            "cells": [[l, d] for (l, d) in grid],
-            "compared_grid": [[l, d] for (l, d) in grid],
-            "missing_cells": {"present_only_for_a": [],
-                              "present_only_for_b": []},
+            "n_resamples": 10000,
+            "seed": SYNTH_COMPARE_SEED + VARIANTS.index(variant),
+            "cells": [list(k) for k in common],
+            "compared_grid": [list(k) for k in grids[variant]],
+            "missing_cells": missing[variant],
             "margin_points": margin,
             "verdict": ("NON-INFERIOR" if (point - w) * 100 > margin
                         else "NOT NON-INFERIOR"),
             "per_language": per_language,
         }
+    # the overall claim needs BOTH variants, exactly as compare.py emits it
+    claim = None
+    if {"clean", "corrupted"} <= set(variants_out):
+        claim = ("NON-INFERIOR"
+                 if all(v["verdict"] == "NON-INFERIOR"
+                        for v in variants_out.values())
+                 else "NOT SHOWN")
     return {
-        "a": a, "b": b, "split": "test", "n_resamples": 10000, "seed": 0,
+        "a": a, "b": b, "split": "test", "n_resamples": 10000,
+        "seed": SYNTH_COMPARE_SEED,
         "margins": {"clean": -0.5, "corrupted": -1.0},
         "results_root": "synthetic/cells",
         "langs": langs,
-        "langs_source": "synthetic placeholder",
+        "langs_source": "explicit --langs list",
         "datasets": datasets,
         "allow_partial": False,
+        "compared_langs": compared_langs,
+        "n_compared_langs": len(compared_langs),
+        "partial": partial,
+        "provenance": provenance,
         "variants": variants_out,
         "seconds": 12.3,
+        "claim": claim,
     }
 
 
@@ -996,17 +1079,60 @@ TABLE_VALIDATORS = {
 }
 
 
+def compare_lang_count(cmp_doc: dict, name: str, *, allow_partial: bool) -> int:
+    """The number of compared languages of a compare JSON: n_compared_langs
+    (compared_langs), NEVER len(langs) -- 'langs' is the REQUESTED list.
+    A partial comparison (partial: true, written when compare.py needed
+    --allow-partial) is an error naming the file unless the config entry
+    for it sets allow_partial: true."""
+    n = cmp_doc.get("n_compared_langs")
+    if isinstance(n, bool) or not isinstance(n, int) or n < 0:
+        raise ValueError(
+            f"{name}: the compare JSON has no integer n_compared_langs "
+            "(expected the output of scripts/final_eval/compare.py, which "
+            "records the languages actually compared; the requested list "
+            "'langs' is never a language count)")
+    if cmp_doc.get("partial") and not allow_partial:
+        raise ValueError(
+            f"{name}: partial comparison -- only {n} of the "
+            f"{len(cmp_doc.get('langs') or [])} requested languages have "
+            "cells for both systems (compare.py was run with "
+            "--allow-partial); refusing to build a table from it (set "
+            "allow_partial: true for this entry to show the compared "
+            "languages with a dagger)")
+    return n
+
+
+def compare_claim(cmp_doc: dict, name: str) -> str:
+    """The overall claim of a compare JSON, copied verbatim; null (compare.py
+    writes it only when BOTH the clean and the corrupted variant were
+    compared) is an error for the main table, which states the overall
+    verdict -- it must not be recomputed from the per-variant verdicts."""
+    claim = cmp_doc.get("claim")
+    if claim not in ("NON-INFERIOR", "NOT SHOWN"):
+        raise ValueError(
+            f"{name}: the overall claim is {claim!r}; the main table needs "
+            "the compare JSON's overall claim (NON-INFERIOR or NOT SHOWN), "
+            "which scripts/final_eval/compare.py writes only when BOTH the "
+            "clean and the corrupted variant were compared -- re-run it "
+            "with both variants")
+    return claim
+
+
 def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
     """Main table (full width): per operating point, the SaT reference and
-    the student; macro F1 clean/noisy; the student-minus-SaT difference with
-    its 95% CI and the non-inferiority verdict, all copied from the compare
-    JSON; the throughput speed-up at 1 thread and all cores from the timing
-    JSONs."""
+    the student; macro F1 clean/noisy over the compared languages
+    (n_compared_langs of the compare JSON, never the requested list); the
+    student-minus-SaT difference with its 95% CI, the per-variant
+    non-inferiority verdicts and the overall claim, all copied from the
+    compare JSON; the throughput speed-up at 1 thread and all cores from the
+    timing JSONs."""
     threads_one = config["threads"]["one"]
     threads_all = config["threads"]["all_cores"]
     blocks = []
     margins_used = {}
     n_langs = None
+    any_partial = False
     for point_name, point in cfg["points"].items():
         cmp_doc = inputs.compare(point["compare"])
         for side, key in (("student", "a"), ("sat", "b")):
@@ -1014,7 +1140,19 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
                 raise ValueError(
                     f"{point['compare']}: compares {cmp_doc.get(key)!r}, "
                     f"config says the {side} is {point[side]['system']!r}")
-        n_langs = len(cmp_doc.get("langs", [])) or n_langs
+        n_cmp = compare_lang_count(
+            cmp_doc, point["compare"],
+            allow_partial=bool(point.get("allow_partial")))
+        claim = compare_claim(cmp_doc, point["compare"])
+        if n_langs is None:
+            n_langs = n_cmp
+        elif n_cmp != n_langs:
+            raise ValueError(
+                f"{point['compare']}: compares {n_cmp} languages, but an "
+                f"earlier point of this table compares {n_langs}; the "
+                "caption states one compared-language count for the whole "
+                "table")
+        any_partial = any_partial or bool(cmp_doc.get("partial"))
         sat_label = point["sat"].get("label") or point["sat"]["system"]
         stu_label = point["student"].get("label") or point["student"]["system"]
         sat1 = inputs.timing(point["sat"]["timing"], threads_one)
@@ -1032,13 +1170,15 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         sat_row = (
             f"\\multirow{{2}}{{*}}{{{tex_escape(point_name)}}} & "
             f"{tex_escape(sat_label)} & {fmt_f1(clean['macro_b'])} & "
-            f"{fmt_f1(noisy['macro_b'])} & -- & -- & -- & -- & -- & -- \\\\")
+            f"{fmt_f1(noisy['macro_b'])} & -- & -- & -- & -- & -- & -- "
+            "& -- \\\\")
         stu_row = (
             f" & {tex_escape(stu_label)} & {fmt_f1(clean['macro_a'])} & "
             f"{fmt_f1(noisy['macro_a'])} & "
             f"{fmt_diff_ci(clean['point'], clean['ci_low'], clean['ci_high'])} & "
             f"{fmt_diff_ci(noisy['point'], noisy['ci_low'], noisy['ci_high'])} & "
             f"{fmt_verdict(clean['verdict'])} & {fmt_verdict(noisy['verdict'])} & "
+            f"{fmt_claim(claim)} & "
             f"{fmt_speedup(cps(stu1) / cps(sat1))} & "
             f"{fmt_speedup(cps(stu4) / cps(sat4))} \\\\")
         blocks.append("\n".join([sat_row, stu_row]))
@@ -1046,23 +1186,31 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
     margin_noisy = margins_used["corrupted"]
     synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
                       if inputs.synthetic else "")
-    langs_note = (f"{n_langs}-language" if n_langs else "main-table")
+    if any_partial:
+        langs_note = f"{n_langs}$^{{\\dagger}}$-language"
+        partial_note = (" A dagger marks a partial comparison: only the "
+                        f"{n_langs} languages with cells for both systems "
+                        "were compared (compare.py --allow-partial), not "
+                        "all requested languages.")
+    else:
+        langs_note = (f"{n_langs}-language" if n_langs else "main-table")
+        partial_note = ""
     body = "\n".join([
         _header("main", inputs),
         "\\begin{table*}[t]",
         "\\centering",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{2.5pt}",
-        "\\begin{tabular}{llrrrrrrrr}",
+        "\\begin{tabular}{llrrrrrrrrr}",
         "\\toprule",
         " & & \\multicolumn{2}{c}{Macro F1} & "
         "\\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
-        "\\multicolumn{2}{c}{Non-inf.} & "
+        "\\multicolumn{2}{c}{Non-inf.} & Overall & "
         "\\multicolumn{2}{c}{Speed-up ($\\times$)} \\\\",
         "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6} "
-        "\\cmidrule(lr){7-8} \\cmidrule(lr){9-10}",
+        "\\cmidrule(lr){7-8} \\cmidrule(lr){10-11}",
         "Point & System & Clean & Noisy & Clean & Noisy & Clean & Noisy & "
-        f"1\\,thread & {threads_all}\\,threads \\\\",
+        f"Overall & 1\\,thread & {threads_all}\\,threads \\\\",
         "\\midrule",
         "\n\\midrule\n".join(blocks),
         "\\bottomrule",
@@ -1073,15 +1221,19 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "(corrupted) variants of SaT's benchmark. $\\Delta$ is the student "
         "minus the SaT reference with its 95\\% confidence interval from a "
         "paired bootstrap over blocks of ten sentences. "
-        "The Non-inf.\\ columns give that bootstrap's verdict: yes iff "
-        "the lower bound of the confidence interval exceeds the margin of "
+        "The Non-inf.\\ columns give that bootstrap's verdict per variant: "
+        "yes iff the lower bound of the confidence interval exceeds the "
+        "margin of "
         f"{fmt_margin(margin_clean)} points on clean and "
-        f"{fmt_margin(margin_noisy)} points on noisy text. "
+        f"{fmt_margin(margin_noisy)} points on noisy text. Overall gives "
+        "the comparison's overall claim (yes: NON-INFERIOR; no: NOT "
+        "SHOWN), which is emitted only when both variants were compared. "
         "Speed-up is end-to-end throughput (characters per second) "
         "relative to the SaT reference at 1 thread and at all cores "
         f"({threads_all} threads). Differences, confidence intervals, "
-        "verdicts and margins are copied from the paired-bootstrap output, "
-        "never recomputed.}",
+        "verdicts, the overall claim and margins are copied from the "
+        "paired-bootstrap output, never recomputed."
+        + partial_note + "}",
         "\\label{tab:main}",
         "\\end{table*}",
         "",
@@ -1371,13 +1523,16 @@ def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
 def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
     """Ablations table: one row per compare JSON (an ablation against the
     main student), columns the ablation's clean/noisy macro F1 and the
-    difference to the main student, all copied from the compare JSONs."""
+    difference to the main student, all copied from the compare JSONs. A
+    partial compare JSON needs allow_partial: true on its row and is then
+    marked with a dagger the caption explains."""
     rows = cfg["rows"]
     if not rows:
         raise ValueError("config tables.ablations.rows is empty")
     ref_label = cfg.get("main_student", {}).get("label", "Main student")
     ref_row = None
     lines_rows = []
+    any_partial = False
     for row in rows:
         cmp_doc = inputs.compare(row["compare"])
         for side, key in (("a", "a"), ("b", "b")):
@@ -1385,14 +1540,21 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
                 raise ValueError(
                     f"{row['compare']}: compares {cmp_doc.get(key)!r}, "
                     f"config says {side} is {row[side]!r}")
+        compare_lang_count(
+            cmp_doc, row["compare"],
+            allow_partial=bool(row.get("allow_partial")))
+        if cmp_doc.get("partial"):
+            any_partial = True
         clean = cmp_doc["variants"]["clean"]
         noisy = cmp_doc["variants"]["corrupted"]
         if ref_row is None:
             ref_row = (ref_label, clean["macro_b"], noisy["macro_b"])
+        label = row.get("label") or row["compare"]
         lines_rows.append(
-            (row.get("label") or row["compare"],
+            (label,
              clean["macro_a"], noisy["macro_a"],
-             clean["point"], noisy["point"]))
+             clean["point"], noisy["point"],
+             bool(cmp_doc.get("partial"))))
     synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
                       if inputs.synthetic else "")
     out = [
@@ -1409,9 +1571,10 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         f"{fmt_f1(ref_row[2])} & -- & -- \\\\",
         "\\midrule",
     ]
-    for label, clean, noisy, dclean, dnoisy in lines_rows:
+    for label, clean, noisy, dclean, dnoisy, dagger in lines_rows:
+        marker = "$^{\\dagger}$" if dagger else ""
         out.append(
-            f"{tex_escape(label)} & {fmt_f1(clean)} & {fmt_f1(noisy)} & "
+            f"{tex_escape(label)}{marker} & {fmt_f1(clean)} & {fmt_f1(noisy)} & "
             f"{fmt_diff(dclean)} & {fmt_diff(dnoisy)} \\\\")
     out += [
         "\\bottomrule",
@@ -1420,7 +1583,11 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "Ablations: macro F1 of each ablated configuration and its "
         "difference to the main student (row 1), copied from the "
         "paired-bootstrap comparison of the ablation against the main "
-        "student; negative differences are worse.}",
+        "student; negative differences are worse."
+        + (" A dagger marks a partial comparison: only the languages "
+           "with cells for both systems were compared "
+           "(compare.py --allow-partial)." if any_partial else "")
+        + "}",
         "\\label{tab:ablations}",
         "\\end{table}",
         "",

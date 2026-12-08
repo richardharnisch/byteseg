@@ -16,7 +16,8 @@ per group; the Pareto front of the SaT frontier is drawn as a step line.
 A JSON sidecar next to the PDF records every plotted value.
 
 The PDF is deterministic (fixed metadata, Type 42 fonts embedded, no Type 3),
-so check_numbers.py can regenerate it and compare byte for byte.
+so check_numbers.py can regenerate it and compare byte for byte.  The page
+is exactly the ACL \\columnwidth wide (219.08 pt) and at most 3.6 in tall.
 
 Usage:
     python scripts/paper/make_figures.py              # write paper/figures/
@@ -43,7 +44,15 @@ GENERATED_JSON = PAPER_DIR / "generated.json"
 FIGURES_DIR = PAPER_DIR / "figures"
 
 FIGURE_NAME = "speed_accuracy"
-FIGURE_SIZE_IN = (3.3, 4.4)      # ACL column width
+# the ACL template's \columnwidth: 219.08 pt (a4paper, 2.5 cm margins, 0.6 cm
+# column separation); the figure must be exactly one column wide.  Height is
+# capped at 3.6 in so the two stacked panels plus the outside legend stay
+# legible within one column.
+FIGURE_WIDTH_PT = 219.08
+PT_PER_IN = 72.0
+FIGURE_HEIGHT_IN = 3.6
+FIGURE_SIZE_IN = (FIGURE_WIDTH_PT / PT_PER_IN, FIGURE_HEIGHT_IN)
+WATERMARK_TEXT = "synthetic placeholder -- not results"
 PDF_METADATA = {                 # fixed: the PDF must be byte-deterministic
     "Title": "Speed-accuracy Pareto plot",
     "Author": "",
@@ -147,6 +156,8 @@ def build_sidecar(fig_cfg: dict, inputs: mt.Inputs, records: list[dict],
                    "scale": "log"},
         "y_axis": {"metric": "macro F1 (main-table macro) in points"},
         "figure_size_in": list(FIGURE_SIZE_IN),
+        "figure_size_pt": [FIGURE_WIDTH_PT,
+                           round(FIGURE_HEIGHT_IN * PT_PER_IN, 2)],
         "pareto_group": pareto_group,
         "groups": [{"name": gname,
                     "label": next(r["group_label"] for r in records
@@ -163,7 +174,16 @@ def build_sidecar(fig_cfg: dict, inputs: mt.Inputs, records: list[dict],
 
 
 def render_figure(fig_cfg: dict, records: list[dict],
-                  fronts: dict) -> "matplotlib.figure.Figure":
+                  fronts: dict, synthetic: bool = False
+                  ) -> "matplotlib.figure.Figure":
+    """Render the two stacked panels at the ACL column width.
+
+    Layout rules (asserted by tests/test_paper_tables.py): constrained
+    layout keeps every text element clear of every other (in particular the
+    lower panel's title clear of the upper panel's x-axis); the legend sits
+    outside the data below both panels; the SYNTHETIC watermark (if any) is
+    drawn fully inside the axes area of EACH panel, in the empty lower-left
+    corner so it covers no point."""
     threads = int(fig_cfg.get("threads_for_x", 1))
     groups = list(fig_cfg["groups"])
     styles = {g: GROUP_STYLES[i % len(GROUP_STYLES)]
@@ -185,7 +205,7 @@ def render_figure(fig_cfg: dict, records: list[dict],
     })
     fig, (ax_clean, ax_noisy) = plt.subplots(
         2, 1, figsize=FIGURE_SIZE_IN, sharex=True,
-        gridspec_kw={"height_ratios": [1, 1], "hspace": 0.10})
+        constrained_layout=True)
     front_plotted = False
     for ax, key, title in ((ax_clean, "f1_clean", "Clean text"),
                            (ax_noisy, "f1_noisy", "Noisy (corrupted) text")):
@@ -216,19 +236,20 @@ def render_figure(fig_cfg: dict, records: list[dict],
         ax.grid(True, which="both", axis="x", linewidth=0.3, alpha=0.4)
         ax.grid(True, which="major", axis="y", linewidth=0.3, alpha=0.4)
         ax.set_axisbelow(True)
+        if synthetic:
+            ax.text(0.02, 0.04, WATERMARK_TEXT, transform=ax.transAxes,
+                    ha="left", va="bottom", fontsize=5.0, color="0.45")
     ax_noisy.set_xlabel(
         f"Characters per second ({threads} thread{'s' if threads > 1 else ''})")
     handles, labels = ax_clean.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3,
-               bbox_to_anchor=(0.5, -0.002), handletextpad=0.3,
-               columnspacing=0.9)
-    fig.subplots_adjust(left=0.145, right=0.98, top=0.94, bottom=0.185)
+    fig.legend(handles, labels, loc="outside lower center", ncol=3,
+               handletextpad=0.3, columnspacing=0.9)
     return fig
 
 
-def generate_figure(config: dict, root: Path, out_dir: Path) -> list[dict]:
-    """Build the figure, write PDF and sidecar into out_dir, return the
-    manifest entries (paths relative to the repo root)."""
+def build_figure(config: dict, root: Path):
+    """Resolve the config's inputs and render the figure in memory (no
+    files written); returns (figure, sidecar, synthetic)."""
     if FIGURE_NAME not in config.get("figures", {}):
         raise ValueError(f"config figures: no entry for {FIGURE_NAME!r}")
     fig_cfg = config["figures"][FIGURE_NAME]
@@ -248,11 +269,14 @@ def generate_figure(config: dict, root: Path, out_dir: Path) -> list[dict]:
                   "noisy": front_vertices(front_noisy)}
         sidecar = build_sidecar(fig_cfg, inputs, records, fronts)
         synthetic = inputs.synthetic
+    fig = render_figure(fig_cfg, records, fronts, synthetic=synthetic)
+    return fig, sidecar, synthetic
 
-    fig = render_figure(fig_cfg, records, fronts)
-    if synthetic:
-        fig.text(0.985, 0.988, "synthetic placeholder -- not results",
-                 ha="right", va="top", fontsize=5.5, color="0.45")
+
+def generate_figure(config: dict, root: Path, out_dir: Path) -> list[dict]:
+    """Build the figure, write PDF and sidecar into out_dir, return the
+    manifest entries (paths relative to the repo root)."""
+    fig, sidecar, synthetic = build_figure(config, root)
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = out_dir / f"{FIGURE_NAME}.pdf"
     fig.savefig(pdf_path, format="pdf", metadata=PDF_METADATA)
