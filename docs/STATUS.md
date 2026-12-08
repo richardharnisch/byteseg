@@ -531,6 +531,25 @@ The desktop environment needs `xxhash==4.1.0` as well (added to
 AVX-512 VNNI), 15 GB RAM, no GPU, about 385 GB free disk, Ubuntu. Repository
 clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
+`desktop` (BRIEF Section 3): i5-12400, 7.6 GB RAM in WSL2, GTX 1660 SUPER
+6 GB; clone at `/home/richard/sat-cascade-src`; reached through `dsh`,
+`dpush`, `dpull`. Copied verbatim from BRIEF Section 3 (owner's addition,
+8 December 2026):
+
+> **Availability.** The desktop stands in the owner's bedroom. The owner
+> switches it off at night and whenever it is in the way, without warning, and
+> switches it on again later (usually the next morning). It is not available
+> while it is off, and nothing can wake it remotely. Consequences:
+>
+> - Before using it, check that it answers: `dsh <<< true` fails within about
+>   10 seconds when it is off.
+> - A shutdown kills everything running in WSL. Anything you run there must
+>   checkpoint and resume, as on codeserver after a reboot. tmux sessions do
+>   not survive either.
+> - When it is off, do not wait for it: continue with work on codeserver
+>   (CPU jobs, evaluation, writing, reviews), and resume the desktop work once
+>   `dsh` reaches it again.
+
 ## Gates
 
 | Gate | Item | Pass criterion (research plan Section 5) | Status |
