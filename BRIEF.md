@@ -82,17 +82,71 @@ probes) is paused. Its results can support the analysis or the appendix.
 `codeserver`: Intel Core i7-1195G7 (4 cores, 8 threads), 15 GB RAM, no GPU,
 about 280 GB free disk on 8 December, Ubuntu. The owner authorizes experiments on this
 machine (this overrides the sentence in `HANDOFF.md` that requires the
-owner's go-ahead). Large-scale distillation needs a GPU; Snellius access is an
-open owner item.
+owner's go-ahead). Snellius access is still an open owner item, but a GPU
+machine is now available (see below).
 
 - Git: `gh` on this machine belongs to a different GitHub account and cannot
   see the repository. Pull and push through the deploy-key SSH alias
   `git@github-sat-cascade:richardharnisch/sat-cascade.git`.
-- Reboots: a `@reboot` cron hook (`~/sat-cascade-staging/watchdog.sh`)
-  relaunches this session with `~/sat-cascade-staging/goal_prompt.md`. It
-  stops once `~/sat-cascade-staging/HANDOFF_DONE` exists. Processes do not
-  survive a reboot.
 - `uv` is at `~/.local/bin/uv`.
+
+### Second machine: `desktop`
+
+Since 8 December you also have `ssh desktop` (Tailscale). It is the owner's
+own desktop: Windows 11 with WSL2 Ubuntu 26.04, user `richard` inside WSL.
+Treat it as a shared personal machine: check that it is free before heavy
+work, and expect it to be used or to reboot.
+
+| | |
+|---|---|
+| CPU | Intel i5-12400, 6 cores / 12 threads |
+| RAM | 7.6 GB (plus 2 GB swap) |
+| GPU | NVIDIA GTX 1660 SUPER, 6 GB, Turing (compute 7.5), CUDA works in WSL |
+| Disk | 955 GB free |
+| Software | python3.14, git, curl, rsync, tmux, `uv` at `~/.local/bin/uv`; no sudo, no Docker, no `nvcc` |
+
+Measured on 8 December with torch 2.5.1+cu121 (4096x4096 matmul): fp32
+4.8 TFLOP/s, bf16 2.7, fp16 0.6. The card has no tensor cores, so prefer
+fp32 (or bf16) over fp16 for training and inference there.
+
+The Windows login shell is PowerShell, so plain `ssh desktop '<unix command>'`
+is parsed by PowerShell. Three helpers are on `PATH` here and avoid that:
+
+- `dsh < script.sh` runs a bash script from stdin inside WSL.
+- `dpush SRC_DIR DEST_DIR` copies a local directory tree to the desktop.
+- `dpull SRC_DIR DEST_DIR` copies a desktop directory tree here.
+
+A fresh clone of this repository is at `~/sat-cascade-src` on the desktop
+(2.1 GB checkout, no `data/`). The link from codeserver runs at about
+1.8 MB/s, so stage only what you need, or let the desktop download public
+data itself (its internet is about 70 Mbit/s). To update the clone, serve the
+repository read-only from here for the duration of the fetch:
+
+    IP=$(tailscale ip -4)
+    git daemon --base-path=$HOME --export-all --reuseaddr --listen=$IP --port=9418 & D=$!
+    printf 'git -C /home/richard/sat-cascade-src pull git://%s:9418/sat-cascade main\n' "$IP" | dsh
+    kill $D
+
+Use it for work that needs a GPU (teacher labelling, student training) and
+for CPU-heavy runs that would compete with jobs here: one heavy job per
+machine at a time. Timing measurements that go into the paper should state
+the hardware; this machine is shared, so prefer `codeserver`, or record that
+the desktop was idle, when you produce the official numbers.
+
+### Keeping this session alive
+
+Your Claude subscription has a 5-hour window (and a weekly one). When the
+window is exhausted, no turn can run. A supervisor,
+`~/sat-cascade-staging/supervisor.sh`, runs continuously and from `@reboot`:
+
+- relaunches this session with `--resume latest` if the process dies;
+- after a usage-limit pause, sends `/goal resume` once the window reopens;
+- if the goal is active but nothing has happened for 20 minutes with no
+  background job running, sends one short nudge;
+- exits when `~/sat-cascade-staging/HANDOFF_DONE` exists.
+
+Leave it running and do not edit it. A nudge in the transcript comes from it.
+Processes do not survive a reboot: make long jobs resumable as before.
 
 ### Subagents
 
@@ -195,7 +249,9 @@ start; you are responsible for what your subagents do.
   `~/.vibe/config.toml`. Do not change any login or credential file
   (`~/.vibe/.env`, the Codex and Claude logins). Do not modify `~/.hermes`
   (the owner's personal assistant, its gateway and its other profiles), other
-  projects, or system configuration.
+  projects, or system configuration. On `desktop`, work only under
+  `/home/richard`; do not install system packages, change Windows or WSL
+  settings, or copy the SSH key in `~/sat-cascade-staging/keys` anywhere else.
 - **Money.** Spend only prepaid allowances: Vibe, the ChatGPT subscription,
   the Claude subscription. Any pay-per-token spend (OpenRouter, Mistral API
   credits, anything else) needs the owner's approval first. Keep a running
