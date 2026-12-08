@@ -67,7 +67,7 @@ DEVSETS_ROOT="$ROOT/data/sateval/devsets"
 # frozen decontamination index; "none" disables it (logged; ablations only)
 DECONTAM_INDEX="$ROOT/data/corpus/decontam"
 DECONTAM_SET=0
-CORRUPT_VARIANT="mosesne"
+CORRUPT_VARIANT="sacrene"   # D19 (was mosesne, D16)
 THREADS=4
 DEVICE="cuda"
 RUNS_FILE=""

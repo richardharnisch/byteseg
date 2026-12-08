@@ -12,10 +12,12 @@ Conventions (results/sateval/SATEVAL.md):
   exactly as scripts/sateval/run_repro.py calls it (one joined text per cell);
 - thresholds: fixed per model (SaT -sm models: 0.25, as SATEVAL.md uses;
   student: from student.json), never tuned on test data;
-- variants: "clean" and "corrupted" (the mosesne build, the released
-  benchmark's decision) are the test-tree default; the dev phase can also
-  name the corrupted builds explicitly ("mosesne", "moses", "sacrene")
-  to evaluate them against the same scorer;
+- variants: "clean" and "corrupted" are the test-tree default;
+  "corrupted" is the ADOPTED corrupted build, which is the sacrene build
+  since D19 (docs/STATUS.md; it was the mosesne build under D16, and no
+  "corrupted" cell was ever written under that mapping). The builds can
+  also be named explicitly ("mosesne", "moses", "sacrene"); every cell
+  records its evalset file and sha256;
 - aggregation: per-language mean over the available datasets, macro over
   languages (sateval.per_language_score / macro_average).
 
@@ -87,7 +89,7 @@ __all__ = [
 
 BLOCK_SIZE = 10        # gold sentences per bootstrap block (last may be short)
 EXCLUDE_K = 10          # evaluate_sentences exclude_every_k (SATEVAL.md)
-CORRUPTED_SUFFIX = "-corrupted-asr-mosesne"   # SATEVAL.md section 4 decision
+CORRUPTED_SUFFIX = "-corrupted-asr-sacrene"   # adopted build: D19 (was mosesne, D16)
 SAT_SM_THRESHOLD = 0.25  # fixed threshold of every "-sm" SaT model (SATEVAL.md)
 
 DEFAULT_DATASETS = ["ud", "opus100", "ersatz"]
@@ -790,12 +792,12 @@ class CellKey:
 def dataset_filename(dataset: str, variant: str) -> str:
     if variant == "clean":
         return f"{dataset}.jsonl"
-    if variant in ("corrupted", "mosesne"):
-        # "corrupted" (the default) is the mosesne build (SATEVAL.md
-        # section 4); "mosesne"/"moses"/"sacrene" name the build
-        # explicitly so the dev phase can evaluate the corrupted
-        # variants side by side
+    if variant == "corrupted":
+        # the adopted build (D19: sacrene); "mosesne"/"moses"/"sacrene"
+        # name a build explicitly
         return f"{dataset}{CORRUPTED_SUFFIX}.jsonl"
+    if variant == "mosesne":
+        return f"{dataset}-corrupted-asr-mosesne.jsonl"
     if variant == "moses":
         return f"{dataset}-corrupted-asr-moses.jsonl"
     if variant == "sacrene":

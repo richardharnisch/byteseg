@@ -64,8 +64,9 @@ MAIN_TABLE_DATASETS = ["ud", "opus100", "ersatz"]
 # the bootstrap seed per variant: --seed + the variant's index here, so the
 # clean and corrupted CIs are driven by independent random streams
 # (mosesne / moses / sacrene are the corrupted builds named explicitly;
-# "corrupted" shares the mosesne build's stream, moses and sacrene get
-# their own so the builds' CIs stay independent)
+# "corrupted" is the adopted build - the sacrene FILES since D19 - and
+# keeps stream index 1, the index make_tables.py assumes for it; the
+# explicitly named builds keep their own streams)
 VARIANT_ORDER = ("clean", "corrupted", "mosesne", "moses", "sacrene")
 VARIANT_SEED_INDEX = {"clean": 0, "corrupted": 1, "mosesne": 1, "moses": 2,
                       "sacrene": 3}

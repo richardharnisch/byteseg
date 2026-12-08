@@ -294,8 +294,11 @@ def test_target_rule_is_the_same_under_the_perl_backend(backend):
 def test_final_eval_dataset_names():
     assert fe.dataset_filename("ud", "sacrene") == \
         "ud-corrupted-asr-sacrene.jsonl"
+    # D19: "corrupted" is the adopted build, sacrene (was mosesne, D16)
+    assert fe.dataset_filename("ud", "corrupted") == \
+        fe.dataset_filename("ud", "sacrene") == \
+        "ud-corrupted-asr-sacrene.jsonl"
     assert fe.dataset_filename("ud", "mosesne") == \
-        fe.dataset_filename("ud", "corrupted") == \
         "ud-corrupted-asr-mosesne.jsonl"
     assert fe.dataset_filename("ud", "moses") == \
         "ud-corrupted-asr-moses.jsonl"

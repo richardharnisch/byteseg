@@ -81,7 +81,8 @@ def synthetic_devsets(root: Path, langs=("en", "th")) -> Path:
         d.mkdir(parents=True)
         for ds in ("ud", "opus100"):
             for suffix in ("", "-corrupted-asr-mosesne",
-                           "-corrupted-asr-moses"):
+                           "-corrupted-asr-moses",
+                           "-corrupted-asr-sacrene"):
                 name = f"{ds}{suffix}.jsonl"
                 with open(d / name, "w", encoding="utf-8") as f:
                     for s in sents[lang]:
@@ -386,7 +387,8 @@ def test_phase1_smoke_chain_end_to_end(tmp_path):
     # dev cells for the run + the candidate-recall record
     cells = list((work / "dev/cells").rglob("*.json"))
     assert any(c.name == "ud__clean.json" for c in cells)
-    assert any(c.name == "opus100__mosesne.json" for c in cells)
+    # D19: the driver's default corrupted variant is sacrene
+    assert any(c.name == "opus100__sacrene.json" for c in cells)
     recall = json.loads((work / "dev/candidate_recall.json").read_text())
     assert recall["records"]
     # the staged dir: results but no corpus text and no last.pt
@@ -486,7 +488,7 @@ def test_phase1_dry_run_prints_commands(tmp_path):
     assert "--engine onnxgpu" in out
     assert "--ort-batch 64" in out
     assert "--stride 256" in out          # D21: labels at the reference stride
-    assert "--moses-backend perl" in out  # mosesne default -> Perl views
+    assert "--moses-backend sacre" in out  # D19: sacrene default -> sacremoses views
     assert "train_byte_student.py" in out
     assert "--size 2x" in out and "--device cuda" in out
     assert "export_byte_student.py" in out

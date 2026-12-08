@@ -194,12 +194,12 @@ def main():
     ap.add_argument("--variants", nargs="+", default=fe.DEFAULT_VARIANTS,
                     choices=["clean", "corrupted", "mosesne", "moses",
                              "sacrene"],
-                    help="corrupted = the -corrupted-asr-mosesne files "
-                         "(the released benchmark's decision); mosesne / "
-                         "moses / sacrene name the corrupted builds "
-                         "explicitly (dev phase; -corrupted-asr-mosesne / "
-                         "-corrupted-asr-moses / -corrupted-asr-sacrene "
-                         "files)")
+                    help="corrupted = the adopted corrupted build, the "
+                         "-corrupted-asr-sacrene files since D19 (the "
+                         "test-tree default with clean); mosesne / moses / "
+                         "sacrene name a build explicitly "
+                         "(-corrupted-asr-mosesne / -corrupted-asr-moses / "
+                         "-corrupted-asr-sacrene files)")
     ap.add_argument("--split", choices=["test", "dev"], default="test",
                     help="test reads data/sateval/evalsets (the real test "
                          "tree: always logged to the real log); dev reads "

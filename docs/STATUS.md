@@ -154,6 +154,27 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D22 (23:25 UTC, before any test-set evaluation of a final
+configuration): the code follows D19, and the SaT references are
+evaluated on test at night.** (1) `final_eval`'s variant "corrupted" (the
+test-tree default with "clean", and the name `compare.py`'s claim and
+`make_tables.py` key on) now reads the sacrene files
+(`CORRUPTED_SUFFIX = -corrupted-asr-sacrene`); it read the mosesne files
+under D16, but no "corrupted" cell was ever written (`find results -name
+'*__corrupted.json'` is empty), so nothing changes meaning. "mosesne",
+"moses" and "sacrene" still name a build explicitly; every cell records
+its evalset file and sha256. On dev the students and the references use
+the explicit name "sacrene" (the dev references already do). (2)
+`phase1.sh --corrupt-variant` defaults to sacrene. (3) The owner's quiet
+hours make codeserver's nights accuracy-only and its days timing-first,
+so the logged test evaluation of the three SaT references fixed by D2,
+D13 and D17 (fastsat sat-3l-sm s256 fp32, the same in int8pc, sat-12l-sm
+s256 fp32; 81 main-table languages, ud/opus100/ersatz, clean and
+corrupted) runs on nights, one language per call, after the dev
+references, stopping before 06:40 UTC and resuming the next night
+(TEST_ACCESS A10). Nothing is selected on these numbers; they are needed
+for the final paired comparison and the main table either way.
+
 **D21 (22:37 UTC, before any Phase-1 label exists): teacher labels at
 stride 256; the GPU labeller's slowdown is open.** Phase-1 leg 1 started
 on the desktop at 22:17:53 UTC (`bd05996`) and was stopped twice by the
