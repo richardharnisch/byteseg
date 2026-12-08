@@ -19,8 +19,9 @@ final segment end for free) and reports, COUNTS ONLY (no text):
   - candidates per character under both rules.
 
 The corrupted variants are the cells' own files (-corrupted-asr-mosesne /
--corrupted-asr-moses): the same builds the dev phase evaluates, so the
-recall numbers describe exactly the data the Phase-1 students are scored on.
+-corrupted-asr-moses / -corrupted-asr-sacrene): the same builds the dev
+phase evaluates, so the recall numbers describe exactly the data the
+Phase-1 students are scored on.
 
 Also used by the Phase-1 driver (scripts/desktop/phase1.sh) as its
 candidate-recall step; --out writes the JSON the driver stages.

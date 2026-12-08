@@ -36,13 +36,17 @@ obtained:
 - ``clean``         identity (value-identical; the identity alignment).
 - ``nopunct_lower`` the G0c corruption: ``distill0.corrupt_text`` - its
                     own exact alignment arrays.
-- ``moses_lower``   SaT's benchmark corruption verbatim:
+- ``moses_lower``   SaT's benchmark corruption verbatim, under the
+                    backend ``MOSES_BACKEND``: ``"perl"`` (default) =
                     ``corrupt_asr_moses(texts, lang, no_escape=True)``
-                    imported from ``build_evalsets``.  Equals the
+                    imported from ``build_evalsets`` — equals the
                     ``-corrupted-asr-mosesne`` eval sets sentence for
                     sentence (verified on all ud/opus100/ersatz files
-                    of en de ru tr hi ko zh).  Alignment computed by
-                    :func:`_align_view`.
+                    of en de ru tr hi ko zh); ``"sacre"`` =
+                    ``corrupt_asr_sacrene(texts, lang)`` — the
+                    ``-corrupted-asr-sacrene`` eval sets (Q26b), which
+                    keep the Devanagari conjuncts and the Korean spaces.
+                    Alignment computed by :func:`_align_view` either way.
 - ``lower``         exactly the lowercasing step the benchmark
                     corruption uses: ``text.lower()`` (Python's
                     whole-string lower, so Turkish ``İ`` becomes the
@@ -52,8 +56,8 @@ obtained:
                     lowercase of the clean text, so every expansion of
                     clean character i maps back to i.
 - ``moses_nopunct`` the same Moses steps as ``moses_lower`` without the
-                    final ``.lower()``; alignment via
-                    :func:`_align_view`.
+                    final ``.lower()`` (under ``MOSES_BACKEND``); alignment
+                    via :func:`_align_view`.
 
 The alignment scan (:func:`_align_view`) compares the view's NON-SPACE
 characters to the clean text under the per-character key
@@ -116,6 +120,16 @@ _BUILD_EVALSETS_PATH = _REPO_ROOT / "scripts" / "sateval" / "build_evalsets.py"
 #: View kinds, in student_data.VIEW_KINDS order.
 VIEW_KINDS = ("clean", "nopunct_lower", "moses_lower", "lower",
               "moses_nopunct")
+
+#: Which Moses implementation the Moses view kinds (``moses_lower``,
+#: ``moses_nopunct``) use: ``"perl"`` = the mosestokenizer Perl wrapper,
+#: i.e. the ``mosesne`` build (D16's decided corrupted benchmark; the
+#: default, unchanged) or ``"sacre"`` = sacremoses 0.1.0 without
+#: escaping, i.e. the ``sacrene`` build (Q26b; keeps Devanagari
+#: conjuncts and Korean spaces).  The trainer overrides this module
+#: constant (``train_byte_student.py --moses-backend``); the lead decides
+#: the default (D16 keeps ``"perl"``).
+MOSES_BACKEND = "perl"
 
 _builder = None  # cached build_evalsets module (see _load_builder)
 
@@ -519,6 +533,33 @@ def _moses_nopunct(texts: list[str], lang: str) -> list[str]:
     return out
 
 
+def _moses_backend_texts(texts: list, lang: str, kind: str) -> list[str]:
+    """The Moses corruption of one view kind under ``MOSES_BACKEND``.
+
+    ``moses_lower`` runs the benchmark corruption verbatim (perl =
+    ``corrupt_asr_moses(no_escape=True)``, the mosesne build; sacre =
+    ``corrupt_asr_sacrene``, the sacrene build); ``moses_nopunct`` the
+    same pipeline minus the final ``.lower()``.
+    """
+    backend = MOSES_BACKEND
+    if backend == "perl":
+        if kind == "moses_lower":
+            return _load_builder().corrupt_asr_moses(texts, lang,
+                                                     no_escape=True)
+        if kind == "moses_nopunct":
+            return _moses_nopunct(texts, lang)
+    elif backend == "sacre":
+        be = _load_builder()
+        if kind == "moses_lower":
+            return be.corrupt_asr_sacrene(texts, lang)
+        if kind == "moses_nopunct":
+            return be.corrupt_asr_sacrene(texts, lang, lower=False)
+    else:
+        raise ValueError(
+            f"unknown MOSES_BACKEND {backend!r}: expected 'perl' or 'sacre'")
+    raise AssertionError(f"unreachable: kind={kind!r} backend={backend!r}")
+
+
 def make_views(texts, kind: str, lang: str) -> list[str]:
     """Apply one view kind to every text; ONE batched call per (kind, lang).
 
@@ -544,13 +585,13 @@ def make_views(texts, kind: str, lang: str) -> list[str]:
                                 cv.corr_pos_of_kept))
         return out
     if kind == "moses_lower":
-        # SaT's benchmark corruption (the mosesne variant), verbatim.
-        out = _load_builder().corrupt_asr_moses(texts, lang,
-                                                no_escape=True)
+        # SaT's benchmark corruption verbatim, under MOSES_BACKEND
+        # (perl = the mosesne build; sacre = the sacrene build).
+        out = _moses_backend_texts(texts, lang, kind)
         return [_with_alignment(c, v, lang, kind)
                 for c, v in zip(texts, out)]
     if kind == "moses_nopunct":
-        out = _moses_nopunct(texts, lang)
+        out = _moses_backend_texts(texts, lang, kind)
         return [_with_alignment(c, v, lang, kind)
                 for c, v in zip(texts, out)]
     raise ValueError(

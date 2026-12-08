@@ -85,9 +85,11 @@ def main():
     ap.add_argument("--mode", choices=["main", "pairs"], default="main")
     ap.add_argument("--datasets", nargs="+", default=None,
                     help="main mode default: ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr ted2020-corrupted-asr")
-    ap.add_argument("--corrupt-suffix", default="mosesne", choices=["char", "moses", "mosesne"],
+    ap.add_argument("--corrupt-suffix", default="mosesne",
+                    choices=["char", "moses", "mosesne", "sacrene"],
                     help="which corruption variant to use; mosesne = Moses without HTML escaping, "
-                         "verified against the released corrupted cells (see SATEVAL.md)")
+                         "verified against the released corrupted cells (see SATEVAL.md); "
+                         "sacrene = sacremoses 0.1.0, no escaping (Q26b)")
     ap.add_argument("--evalsets-root", default=os.path.join(ROOT, "data", "sateval", "evalsets"))
     ap.add_argument("--results", required=True)
     ap.add_argument("--threads", type=int, default=2)

@@ -119,7 +119,11 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$WORK" ] || { echo "usage: phase1.sh <work_dir> [options]" >&2; exit 2; }
-case "$CORRUPT_VARIANT" in mosesne|moses) ;; *) echo "--corrupt-variant must be mosesne or moses" >&2; exit 2 ;; esac
+case "$CORRUPT_VARIANT" in mosesne|moses|sacrene) ;; *) echo "--corrupt-variant must be mosesne, moses or sacrene" >&2; exit 2 ;; esac
+# the training views' Moses implementation follows the corrupted benchmark
+# build (D19): sacrene = sacremoses without escaping; mosesne/moses = the
+# Perl wrapper (views never escape)
+case "$CORRUPT_VARIANT" in sacrene) MOSES_BACKEND=sacre ;; *) MOSES_BACKEND=perl ;; esac
 case "$LABEL_ENGINE" in mock|onnx|onnxgpu) ;; *) echo "--label-engine must be mock, onnx or onnxgpu" >&2; exit 2 ;; esac
 
 # ---- smoke scales everything down ----------------------------------------
@@ -169,7 +173,7 @@ if [ -e "$PID_FILE" ]; then
 fi
 echo $$ > "$PID_FILE"
 log "Phase-1 driver start pid=$$ root=$ROOT work=$WORK smoke=$SMOKE dry_run=$DRY_RUN force=$FORCE"
-log "options: teachers='$TEACHERS' label_chars=$LABEL_CHARS engine=$LABEL_ENGINE ort_batch='$ORT_BATCH_SPEC' device=$DEVICE threads=$THREADS corrupt_variant=$CORRUPT_VARIANT"
+log "options: teachers='$TEACHERS' label_chars=$LABEL_CHARS engine=$LABEL_ENGINE ort_batch='$ORT_BATCH_SPEC' device=$DEVICE threads=$THREADS corrupt_variant=$CORRUPT_VARIANT moses_backend=$MOSES_BACKEND"
 # smoke runs are hermetic: no index unless one is passed explicitly
 if [ "$SMOKE" = 1 ] && [ "$DECONTAM_SET" = 0 ]; then DECONTAM_INDEX="none"; fi
 log "data roots: p1_view=$P1_VIEW ud_root=$UD_ROOT devsets=$DEVSETS_ROOT decontam_index=$DECONTAM_INDEX"
@@ -338,6 +342,7 @@ EOF
         --eval-every "$EVAL_EVERY" --save-every "$SAVE_EVERY" \
         --ud-root "$UD_ROOT" \
         "${decontam_args[@]}" \
+        --moses-backend "$MOSES_BACKEND" \
         --dev-views $DEV_VIEWS --dev-criterion "$DEV_CRITERION" \
         "${treebank_args[@]}" \
         --out "$WORK/runs"
@@ -405,7 +410,7 @@ if [ "$DRY_RUN" = 1 ]; then
   log "[dry-run] train + dev (per runs-file line):"
   while read -r name size teacher steps batch window lr seed variant extra; do
     case "$name" in ""|\#*) continue ;; esac
-    echo "  $PY scripts/student/train_byte_student.py --size $size --variant $variant --name $name --data $WORK/data/$teacher.data.json --device $DEVICE --threads $THREADS --steps ${STEPS_OVERRIDE:-$steps} --batch $batch --window $window --lr $lr --seed $seed --eval-every $EVAL_EVERY --save-every $SAVE_EVERY --ud-root $UD_ROOT --dev-views $DEV_VIEWS --dev-criterion $DEV_CRITERION --out $WORK/runs" | tee -a "$DRIVER_LOG"
+    echo "  $PY scripts/student/train_byte_student.py --size $size --variant $variant --name $name --data $WORK/data/$teacher.data.json --device $DEVICE --threads $THREADS --steps ${STEPS_OVERRIDE:-$steps} --batch $batch --window $window --lr $lr --seed $seed --eval-every $EVAL_EVERY --save-every $SAVE_EVERY --ud-root $UD_ROOT --decontam-index $DECONTAM_INDEX --moses-backend $MOSES_BACKEND --dev-views $DEV_VIEWS --dev-criterion $DEV_CRITERION --out $WORK/runs" | tee -a "$DRIVER_LOG"
     echo "  $PY scripts/student/export_byte_student.py $WORK/runs/$name/best.pt $WORK/runs/$name/export" | tee -a "$DRIVER_LOG"
     echo "  $PY scripts/final_eval/run_eval.py --system bytestudent:$WORK/runs/$name/export --langs $LANGS --datasets $DATASETS --variants clean $CORRUPT_VARIANT --split dev --evalsets-root $DEVSETS_ROOT --out-root $WORK/dev/cells --threads $THREADS" | tee -a "$DRIVER_LOG"
   done < "${RUNS_FILE:-/dev/null}"

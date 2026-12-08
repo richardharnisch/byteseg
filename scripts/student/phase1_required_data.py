@@ -43,7 +43,7 @@ from microsplit.student_train import ud_treebank_for_lang  # noqa: E402
 P1_LANGS = ("en de fr es ru pl it tr hi ko zh ja th ar fa he el vi fi ta"
             ).split()
 DEV_DATASETS = ("ud", "opus100", "ersatz")
-DEV_VARIANTS = ("clean", "mosesne", "moses")
+DEV_VARIANTS = ("clean", "mosesne", "moses", "sacrene")
 
 
 def rel(p: Path) -> str:
@@ -172,8 +172,10 @@ def main(argv=None) -> int:
                 name = f"{ds}{suffix}.jsonl"
                 p = args.devsets_root / lang / name
                 # the driver reads clean + --corrupt-variant (mosesne by
-                # default) of every dataset; the moses build and ersatz are
-                # extra (measured by the candidate-recall step / optional)
+                # default) of every dataset; the moses and sacrene builds
+                # and ersatz are extra (measured by the candidate-recall
+                # step / optional; sacrene exists wherever mosesne does,
+                # Q26b)
                 required = (var in ("clean", "mosesne") and ds != "ersatz")
                 if ds == "ud" and not has_dev:
                     required = False   # no UD dev conllu -> no ud cells exist

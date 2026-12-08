@@ -154,6 +154,32 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D19 (21:13 UTC, applying the D19 rule below to q26b's SaT-only
+numbers; no student has been evaluated on any test cell): `sacrene`
+defines the corrupted benchmark and the training views.** sat-3l at
+0.025 on the 28 corrupted test cells of the 10 reproduction languages
+(`results/sateval/compare/referee_sat3l_{mosesne,sacrene}.json`, mean
+|delta| to the released cells computed by the lead from the cell lists):
+all 28 cells mosesne 1.79, sacrene 1.17 points (condition 1 holds); the
+20 cells of the 7 languages other than hi, ko, ru mosesne 0.58, sacrene
+0.55 (condition 2 holds). Macro over the 10 languages: released 60.40,
+mosesne 62.20 (+1.79), sacrene 61.18 (+0.78). Per corpus mean |delta|
+(within 0.5): ud 1.01 (4/10), opus100 1.92 (4/10), ersatz 0.45 (6/8).
+What still does not reproduce: hi ud -3.79, hi opus100 +9.44 (above the
+released cell under every variant tried), ko opus100 +3.22, ru opus100
++2.46. Consequences: (1) the corrupted test and dev cells of every system
+(SaT references and students alike) are the `-corrupted-asr-sacrene`
+files; mosesne results stay on disk as a recorded variant; (2) the
+student's corrupted training views use sacremoses
+(`train_byte_student.py --moses-backend sacre`, passed by `phase1.sh`
+when `--corrupt-variant sacrene`, lead fix in the q26b commit); (3) G0a's
+corrupted half stays FAILED as a reproduction (hi, ko and ru OPUS100
+cells); the paper claims reproduction for clean text only, reports the
+corrupted residual per cell in the appendix and states it in the
+Limitations; both systems are always scored on the same rebuilt files, so
+the student-vs-SaT comparison does not depend on it. (4) The SaT dev
+references are completed with the sacrene dev cells.
+
 **D19 rule (20:38 UTC, written while q26b's SaT runs are in progress and
 before their results are read): which corruption build defines the
 corrupted benchmark and the training views.** The `sacrene` build
@@ -456,7 +482,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 |---|---|---|---|
 | G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | **FAIL** (D13): noisy gain +1.00 (bench s256), +0.46 (bench s64), +2.88 / +2.86 (full); clean -0.23 (bench s256). Attempt 2, 13:05:10 to 15:17:19 UTC on the desktop, exit 0, scripts = `a9efbb2`; attempt 1 lost to an OOM kill (D11). Results `results/distill0_desktop/` |
 | G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | **PASS only through the byte-level family** (D13): ByteFC pilot 412,678 / 977,549 chars/s (1 / 4 threads) against int8 sat-3l-sm 7,303 / 14,946 (56x / 65x) and fp32 2,866 / 6,737; best subword student 19,002 / 38,097 (2.6x / 2.5x int8 SaT). 11:30 to 15:39:56 UTC, 64 configurations, no failures; `results/speed2/timing/summary.json` |
-| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half FAILS as measured (D16, 18:20 UTC):** base sat-3l with the closest build (mosesne) 62.20 vs 60.40 macro (+1.79), 4 of 10 languages within 0.5; hi +6.46, ko +7.24, ru +1.52, the other seven +0.09 to +0.58. Investigation Q26 |
+| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half FAILS as measured (D16, 18:20 UTC):** base sat-3l with the closest build (mosesne) 62.20 vs 60.40 macro (+1.79), 4 of 10 languages within 0.5; hi +6.46, ko +7.24, ru +1.52, the other seven +0.09 to +0.58. Investigation Q26, Q26b. **Still FAILED with the adopted build (D19, 21:13 UTC):** sacrene 61.18 vs 60.40 (+0.78), 4 of 10 within 0.5 (en +0.50 and de +0.51 just over); residual hi ud -3.79 / opus100 +9.44, ko opus100 +3.22, ru opus100 +2.46. The paper claims clean reproduction only. |
 
 ## Blockers
 

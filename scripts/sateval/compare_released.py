@@ -13,14 +13,14 @@ Two variants are compared per model:
                the released file under the same dataset key;
   corrupted -- the ASR-corrupted counterparts of those corpora. run_repro.py
                keys our corrupted cells "<corpus>-corrupted-asr" (the
-               corruption variant, mosesne, is a build-time choice and not
-               part of the key); the released files key the same corpus
-               "<corpus>-corrupted-asr". Each of our corrupted keys is mapped
-               to the released key of the same corpus and the match is
-               printed. The -sm released files carry no corrupted cells for
-               the main-table corpora (only the base-model released files do),
-               so for the -sm models the corrupted variant prints a note
-               instead of numbers.
+               corruption variant, mosesne / moses / sacrene, is a
+               build-time choice and not part of the key); the released
+               files key the same corpus "<corpus>-corrupted-asr". Each of
+               our corrupted keys is mapped to the released key of the same
+               corpus and the match is printed. The -sm released files
+               carry no corrupted cells for the main-table corpora (only
+               the base-model released files do), so for the -sm models
+               the corrupted variant prints a note instead of numbers.
 
 Released-stem mapping (our keys are the HF model names; the released stems
 swap the -sm suffix to a prefix):

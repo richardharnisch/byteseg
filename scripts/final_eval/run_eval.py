@@ -192,12 +192,14 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=fe.DEFAULT_DATASETS,
                     help="default: ud opus100 ersatz")
     ap.add_argument("--variants", nargs="+", default=fe.DEFAULT_VARIANTS,
-                    choices=["clean", "corrupted", "mosesne", "moses"],
+                    choices=["clean", "corrupted", "mosesne", "moses",
+                             "sacrene"],
                     help="corrupted = the -corrupted-asr-mosesne files "
                          "(the released benchmark's decision); mosesne / "
-                         "moses name the two corrupted builds explicitly "
-                         "(dev phase; -corrupted-asr-mosesne / "
-                         "-corrupted-asr-moses files)")
+                         "moses / sacrene name the corrupted builds "
+                         "explicitly (dev phase; -corrupted-asr-mosesne / "
+                         "-corrupted-asr-moses / -corrupted-asr-sacrene "
+                         "files)")
     ap.add_argument("--split", choices=["test", "dev"], default="test",
                     help="test reads data/sateval/evalsets (the real test "
                          "tree: always logged to the real log); dev reads "

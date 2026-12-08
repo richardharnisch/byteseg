@@ -14,8 +14,8 @@ Conventions (results/sateval/SATEVAL.md):
   student: from student.json), never tuned on test data;
 - variants: "clean" and "corrupted" (the mosesne build, the released
   benchmark's decision) are the test-tree default; the dev phase can also
-  name the corrupted builds explicitly ("mosesne", "moses") to evaluate both
-  against the same scorer;
+  name the corrupted builds explicitly ("mosesne", "moses", "sacrene")
+  to evaluate them against the same scorer;
 - aggregation: per-language mean over the available datasets, macro over
   languages (sateval.per_language_score / macro_average).
 
@@ -792,14 +792,17 @@ def dataset_filename(dataset: str, variant: str) -> str:
         return f"{dataset}.jsonl"
     if variant in ("corrupted", "mosesne"):
         # "corrupted" (the default) is the mosesne build (SATEVAL.md
-        # section 4); "mosesne"/"moses" name the build explicitly so the
-        # dev phase can evaluate both corrupted variants side by side
+        # section 4); "mosesne"/"moses"/"sacrene" name the build
+        # explicitly so the dev phase can evaluate the corrupted
+        # variants side by side
         return f"{dataset}{CORRUPTED_SUFFIX}.jsonl"
     if variant == "moses":
         return f"{dataset}-corrupted-asr-moses.jsonl"
+    if variant == "sacrene":
+        return f"{dataset}-corrupted-asr-sacrene.jsonl"
     raise ValueError(
         f"unknown variant {variant!r}: expected clean|corrupted|"
-        "mosesne|moses")
+        "mosesne|moses|sacrene")
 
 
 def evalset_path(root: Path, lang: str, dataset: str, variant: str) -> Path:

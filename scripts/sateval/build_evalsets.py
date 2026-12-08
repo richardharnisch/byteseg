@@ -28,6 +28,25 @@ repo commit 3ef928c):
                               wtpsplit punctuation.txt -> lower
                            Both apply preprocess_sentence afterwards, as
                            extract_all_data.py does.
+- corrupt_asr sacrene     (Q26b) sacremoses 0.1.0, no escaping, the authors'
+                           pipeline shape with sacremoses objects:
+                           MosesTokenizer(lang).tokenize(s, escape=False)
+                           -> drop punctuation tokens ->
+                           MosesDetokenizer(lang).detokenize(kept,
+                           return_str=True, unescape=False) -> lower ->
+                           preprocess_sentence.  Languages whose separator
+                           is "" (ja km my zh, extract_all_data.py:84-92)
+                           use character removal, as in the authors' code;
+                           a language whose sacremoses objects fail to
+                           construct falls back to character removal (the
+                           language is printed).  sacremoses keeps the
+                           Devanagari conjuncts intact and the Korean
+                           inter-word spaces (results/sateval/q26/
+                           Q26_CORRUPTED.md), which our Perl-Moses
+                           mosesne build does not.  Files are named
+                           -corrupted-asr-sacrene; --add-corruption
+                           sacrene adds them to an existing tree without
+                           touching any existing file.
 - TED2020 extraction      (extract_all_data.py:338-365, OPUS mono .txt.gz,
                            first 20000 lines, test = second half)
 
@@ -51,9 +70,9 @@ built by the same code:
 - Ersatz: the suite's dev files (`*.dev.*` under segmented/<lang>/,
   e.g. newscrawl.2019.dev.<lang>); languages whose only files are test
   files have no dev cell;
-- every corrupted variant the test side has (char, moses, mosesne) is
-  produced from the dev clean sentences by the same functions, so the
-  variants stay aligned sentence by sentence;
+- every corrupted variant the test side has (char, moses, mosesne,
+  sacrene) is produced from the dev clean sentences by the same
+  functions, so the variants stay aligned sentence by sentence;
 - D14 (docs/STATUS.md): before writing, every sentence whose normalized
   form occurs in ANY benchmark file of the language is removed from all
   variants of the dataset (clean pass with
@@ -68,11 +87,13 @@ import argparse
 import conllu
 import gzip
 import hashlib
+import importlib.util
 import json
 import os
 import random
 import re
 import sys
+import time
 import unicodedata
 
 import requests
@@ -81,8 +102,27 @@ from mosestokenizer import MosesDetokenizer, MosesTokenizer
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATA_ROOT = os.path.join(REPO_ROOT, "data", "sateval")
 EXTERNAL = os.path.join(DATA_ROOT, "external")
-WTPSPLIT_INSTALLED = os.path.join(REPO_ROOT, ".venv", "lib", "python3.12", "site-packages", "wtpsplit")
-PUNCTUATION_FILE = os.path.join(WTPSPLIT_INSTALLED, "data", "punctuation.txt")
+
+
+def _wtpsplit_data_file(name):
+    """Path of one of wtpsplit's bundled data files (e.g. punctuation.txt).
+
+    Resolved from the INSTALLED package via importlib.util.find_spec, not
+    from a constructed ``.venv/lib/python3.12/...`` path (review R3 issue 8:
+    the hard-coded venv layout is why every Moses-view code path failed in
+    the R3 export snapshot, which has no .venv).
+    """
+    spec = importlib.util.find_spec("wtpsplit")
+    if spec is None or not spec.submodule_search_locations:
+        raise ImportError(
+            "the wtpsplit package is not importable, but its data file "
+            f"{name!r} is required; install wtpsplit (e.g. pip install "
+            "wtpsplit==2.2.2) into the running environment")
+    pkg_root = list(spec.submodule_search_locations)[0]
+    return os.path.join(pkg_root, "data", name)
+
+
+PUNCTUATION_FILE = _wtpsplit_data_file("punctuation.txt")
 
 # ---------------------------------------------------------------------------
 # Faithful ports of the authors' functions.
@@ -106,6 +146,13 @@ def load_punctuation_chars():
 
 
 PUNCT_CHARS = set(load_punctuation_chars())
+
+# Languages whose SaT separator is "" (wtpsplit Constants.SEPARATORS /
+# language_info.csv no_whitespace == True: ja, km, my, zh).  The authors'
+# corrupt_asr applies character removal to them (extract_all_data.py:84-92)
+# instead of Moses tokenization; microsplit.sateval._NO_WHITESPACE is the
+# same set.
+NO_WHITESPACE_LANGS = frozenset({"ja", "km", "my", "zh"})
 
 # ERSATZ_TEST_DATASETS, verbatim from extract_all_data.py:25-49.
 ERSATZ_TEST_DATASETS = {
@@ -170,6 +217,75 @@ def corrupt_asr_moses(sentences, lang, no_escape=False):
         tokens = tokenizer(s)
         kept = [t for t in tokens if t not in PUNCT_CHARS]
         corrupted.append(preprocess_sentence(detokenizer(kept).lower()))
+
+    return corrupted
+
+
+def corrupt_asr_sacrene(sentences, lang, lower=True, _cache={}):
+    """sacrene corruption (Q26b): sacremoses 0.1.0, no escaping.
+
+    The authors' pipeline shape (extract_all_data.py:80-113) with the
+    sacremoses objects Q26 probed (results/sateval/q26/build_variants.py,
+    variant ``sacre``): ``MosesTokenizer(lang).tokenize(s, escape=False)``
+    -> drop tokens in wtpsplit's punctuation list ->
+    ``MosesDetokenizer(lang).detokenize(kept, return_str=True,
+    unescape=False)`` (the 0.1.0 method name; it duck-types ``tokenize``)
+    -> lowercase -> ``preprocess_sentence``.  Unlike our Perl-Moses
+    mosesne build this keeps Devanagari conjuncts intact (VIRAMAS+NUKTAS
+    are in sacremoses' IsAlnum) and keeps Korean inter-word spaces (the
+    CJK left-shift only applies to zh/ja, not ko).
+
+    As in the authors' code: languages whose separator is ""
+    (NO_WHITESPACE_LANGS) use character removal, and a language whose
+    sacremoses objects fail to construct falls back to character removal
+    (the language is printed).  ``lower=False`` walks the same pipeline
+    without the final ``.lower()`` (the moses_nopunct training view under
+    the sacre backend, microsplit/views.py; the eval sets always
+    lowercase).  The tokenizer/detokenizer pair is cached per language
+    (module import is lazy: environments without sacremoses can still
+    import this module for the other variants).
+    """
+    if sentences is None:
+        return None
+    if lang in NO_WHITESPACE_LANGS:
+        if lower:
+            return corrupt_asr_char(sentences, lang)
+        return [preprocess_sentence(
+            "".join(c for c in s if c not in PUNCT_CHARS)) for s in sentences]
+    try:
+        pair = _cache.get(lang)
+    except TypeError:                        # unhashable lang: no cache
+        pair = None
+    if pair is None:
+        try:
+            from sacremoses.tokenize import (
+                MosesDetokenizer as SacreDetokenizer,
+                MosesTokenizer as SacreTokenizer,
+            )
+            pair = (SacreTokenizer(lang=lang), SacreDetokenizer(lang=lang))
+            try:
+                _cache[lang] = pair
+            except TypeError:
+                pass
+        except Exception as e:
+            print(f"[sacrene {lang}] sacremoses objects failed to construct "
+                  f"({type(e).__name__}: {e}); falling back to character "
+                  f"removal, as in the authors' code")
+            if lower:
+                return corrupt_asr_char(sentences, lang)
+            return [preprocess_sentence(
+                "".join(c for c in s if c not in PUNCT_CHARS))
+                for s in sentences]
+    tokenizer, detokenizer = pair
+
+    corrupted = []
+    for s in sentences:
+        tokens = tokenizer.tokenize(s, escape=False)
+        kept = [t for t in tokens if t not in PUNCT_CHARS]
+        detoked = detokenizer.detokenize(kept, return_str=True, unescape=False)
+        if lower:
+            detoked = detoked.lower()
+        corrupted.append(preprocess_sentence(detoked))
 
     return corrupted
 
@@ -489,6 +605,8 @@ def corrupt_evalset(cr, sentences, lang):
         return corrupt_asr_moses(sentences, lang, no_escape=False)
     if cr == "mosesne":
         return corrupt_asr_moses(sentences, lang, no_escape=True)
+    if cr == "sacrene":
+        return corrupt_asr_sacrene(sentences, lang)
     raise ValueError(cr)
 
 
@@ -767,6 +885,207 @@ def main_dev(args):
     print(f"manifest -> {manifest_path}")
 
 
+# ---------------------------------------------------------------------------
+# --add-corruption: add ONE variant's files to an existing tree (Q26b)
+# ---------------------------------------------------------------------------
+
+CORRUPTION_VARIANTS = ("char", "moses", "mosesne", "sacrene")
+
+
+def _read_cell_jsonl(path):
+    """Parse one JSONL cell: ('sentences', [str]) or ('docs', [[str]]).
+
+    Document-mode files (short-sequences) hold one JSON array of
+    sentences per line; every other cell holds one JSON string per line.
+    """
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    if rows and isinstance(rows[0], list):
+        return "docs", rows
+    return "sentences", rows
+
+
+def _sacremoses_version():
+    try:
+        from importlib.metadata import version
+        return version("sacremoses")
+    except Exception:
+        return None
+
+
+def main_add_corruption(args):
+    """--add-corruption VARIANT: add ONE corruption variant's files for
+    every cell of the split's tree that already has a
+    -corrupted-asr-mosesne file, corrupting the EXISTING clean files; no
+    existing file is modified, and the manifest only GAINS the new
+    variant's entries (every existing entry is kept as is).  The written
+    files are aligned sentence by sentence with the mosesne files of the
+    same cells (the sentence counts must match; a mismatch aborts).
+
+    The corruption language of a code-switching cell is the cell's
+    recorded corrupt_lang; every other cell uses the language directory.
+    --datasets and --corruptions do not apply (the cell set is the
+    mosesne inventory); --langs selects languages or 'all'."""
+    variant = args.add_corruption
+    if variant not in CORRUPTION_VARIANTS:
+        sys.exit(f"unknown corruption variant {variant!r}: expected one of "
+                 f"{CORRUPTION_VARIANTS}")
+
+    out_root = os.path.join(DATA_ROOT,
+                            "evalsets" if args.split == "test" else "devsets")
+    if args.out_root:
+        out_root = args.out_root if os.path.isabs(args.out_root) \
+            else os.path.join(REPO_ROOT, args.out_root)
+    manifest_path = os.path.join(out_root, "MANIFEST.json")
+    if not os.path.exists(manifest_path):
+        sys.exit(f"no tree to add to: {manifest_path} does not exist "
+                 f"(--add-corruption adds to a built tree)")
+    manifest = json.load(open(manifest_path, encoding="utf-8"))
+    builds = {b.get("lang"): b for b in manifest.get("builds", [])}
+
+    if args.langs == ["all"]:
+        langs = sorted(d for d in os.listdir(out_root)
+                       if os.path.isdir(os.path.join(out_root, d)))
+    else:
+        langs = list(args.langs)
+        missing = [l for l in langs if not os.path.isdir(os.path.join(out_root, l))]
+        if missing:
+            sys.exit(f"no language directory for {missing} under {out_root}")
+
+    # D14 check for the dev tree: the sacrene forms of the kept dev
+    # sentences must not hit the benchmark (the same corrupted-form pass
+    # the normal dev build runs for its variants).  Counts only: the
+    # add-only build never removes (its files must stay aligned with the
+    # existing variants), so a nonzero count is reported, not acted on.
+    devsets = _load_devsets() if args.split == "dev" else None
+    norms_cache = {}
+
+    added, existed, no_clean = [], [], []
+    t0 = time.time()
+    for lang in langs:
+        lang_dir = os.path.join(out_root, lang)
+        for fname in sorted(os.listdir(lang_dir)):
+            m = re.match(r"^(.*)-corrupted-asr-mosesne\.jsonl$", fname)
+            if not m:
+                continue
+            name = m.group(1)
+            clean_path = os.path.join(lang_dir, f"{name}.jsonl")
+            out_path = os.path.join(lang_dir,
+                                    f"{name}-corrupted-asr-{variant}.jsonl")
+            if os.path.exists(out_path):
+                existed.append(out_path)
+                continue
+            if not os.path.exists(clean_path):
+                # ted2020 cells were never given a clean file (the test
+                # build writes only their corrupted variants) and the
+                # OPUS source is not cached; skip with a clear reason
+                # instead of aborting the whole run.
+                no_clean.append((lang, name))
+                continue
+
+            corrupt_lang = lang
+            build = builds.get(lang)
+            if name == "code-switching" and build is not None:
+                corrupt_lang = build["datasets"].get("code-switching", {}) \
+                    .get("corrupt_lang") or lang
+
+            mode, rows = _read_cell_jsonl(clean_path)
+            _, ref_rows = _read_cell_jsonl(os.path.join(lang_dir, fname))
+            if mode == "docs":
+                flat = [s for doc in rows for s in doc]
+                corrupted = corrupt_evalset(variant, flat, corrupt_lang)
+                out_rows, k = [], 0
+                for doc in rows:
+                    out_rows.append(corrupted[k:k + len(doc)])
+                    k += len(doc)
+                stats = write_docs_jsonl(out_path, out_rows)
+                ref_n_docs, ref_n_sents = len(ref_rows), sum(len(d) for d in ref_rows)
+                if (stats["n_documents"], stats["n_sentences"]) != \
+                        (ref_n_docs, ref_n_sents):
+                    sys.exit(f"[{lang} {name}] doc/sentence counts "
+                             f"{stats['n_documents']}/{stats['n_sentences']} "
+                             f"!= mosesne {ref_n_docs}/{ref_n_sents}")
+            else:
+                corrupted = corrupt_evalset(variant, rows, corrupt_lang)
+                stats = write_jsonl(out_path, corrupted)
+                if stats["n_sentences"] != len(ref_rows):
+                    sys.exit(f"[{lang} {name}] {stats['n_sentences']} "
+                             f"sentences != mosesne {len(ref_rows)}")
+
+            d14_extra = 0
+            if devsets is not None:
+                from microsplit.corpus import normalize_eval_text
+                if lang not in norms_cache:
+                    norms_cache[lang] = devsets.benchmark_norms(
+                        lang, os.path.join(DATA_ROOT, "evalsets"))
+                norms = norms_cache[lang]
+                for s in ([x for d in out_rows for x in d] if mode == "docs"
+                          else corrupted):
+                    n = normalize_eval_text(s)
+                    if n and n in norms:
+                        d14_extra += 1
+                if d14_extra:
+                    print(f"[{lang} {name}] WARNING: {d14_extra} sacrene "
+                          f"forms match benchmark norms (kept: the add-only "
+                          f"build stays aligned with the existing variants)")
+
+            entry = dict(build["datasets"][f"{name}-corrupted-asr-mosesne"]) \
+                if build is not None and \
+                f"{name}-corrupted-asr-mosesne" in build["datasets"] else {}
+            entry.update(stats)
+            entry["corruption"] = variant
+            entry["corrupted_from"] = {
+                "file": os.path.relpath(clean_path, REPO_ROOT),
+                "sha256": hashlib.sha256(
+                    open(clean_path, "rb").read()).hexdigest(),
+            }
+            if d14_extra:
+                entry["d14_sacrene_form_matches"] = d14_extra
+            if build is None:
+                print(f"[{lang}] no manifest build entry; file written but "
+                      f"not recorded in the manifest")
+            else:
+                build["datasets"][f"{name}-corrupted-asr-{variant}"] = entry
+            added.append((lang, name, mode, stats, d14_extra))
+            print(f"[{lang} {name}] {variant}: "
+                  f"{stats['n_sentences']} sentences, "
+                  f"{stats['n_chars']} chars -> {out_path}")
+
+    if added:
+        backends = manifest.setdefault("corruption_backends", {})
+        if variant == "sacrene":
+            backends["sacrene"] = {
+                "package": "sacremoses",
+                "version": _sacremoses_version(),
+                "pipeline": "MosesTokenizer(lang).tokenize(s, escape=False) "
+                            "-> drop punctuation.txt tokens -> "
+                            "MosesDetokenizer(lang).detokenize(kept, "
+                            "return_str=True, unescape=False) -> lower -> "
+                            "preprocess_sentence; languages whose separator "
+                            "is '' (ja km my zh) and sacremoses construction "
+                            "failures use character removal (authors' code)",
+                "added_by": f"--add-corruption sacrene --split {args.split}",
+            }
+        json.dump(manifest, open(manifest_path, "w", encoding="utf-8"),
+                  indent=2, ensure_ascii=False)
+
+    n_docs = sum(1 for a in added if a[2] == "docs")
+    n_d14 = sum(a[4] for a in added)
+    print(f"--add-corruption {variant} --split {args.split}: added "
+          f"{len(added)} files ({n_docs} doc-mode, "
+          f"{len(added) - n_docs} sentence-mode), {len(existed)} already "
+          f"present, {len(no_clean)} skipped without a clean file "
+          f"({', '.join(f'{l}/{n}' for l, n in no_clean[:8])}"
+          f"{'...' if len(no_clean) > 8 else ''}), "
+          f"{n_d14} sacrene-form benchmark matches; "
+          f"{time.time() - t0:.1f}s")
+    print(f"manifest -> {manifest_path}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", nargs="+", required=True, help="ISO codes, or 'all'")
@@ -787,14 +1106,25 @@ def main():
     ap.add_argument("--tweets-seed", type=int, default=42,
                     help="shuffle seed for the Slovenian tweets 50/50 split (authors: unseeded)")
     ap.add_argument("--corruptions", nargs="+", default=None,
-                    choices=["char", "moses", "mosesne", "none"],
-                    help="default: char moses (test) / char moses mosesne (dev "
-                         "= every corrupted variant the test tree has)")
+                    choices=["char", "moses", "mosesne", "sacrene", "none"],
+                    help="default: char moses (test) / char moses mosesne "
+                         "sacrene (dev = every corrupted variant the test "
+                         "tree has)")
+    ap.add_argument("--add-corruption", default=None, metavar="VARIANT",
+                    help="add ONE corruption variant's files (Q26b: sacrene) "
+                         "for every cell of the split's tree that already "
+                         "has a -corrupted-asr-mosesne file, corrupting the "
+                         "EXISTING clean files: no existing file is "
+                         "modified, the manifest only gains the new entries, "
+                         "and --datasets/--corruptions do not apply")
     ap.add_argument("--out-root", "--out", default=None,
                     help="default: data/sateval/evalsets (test) / "
                          "data/sateval/devsets (dev); use a separate root for "
                          "UD-version comparisons")
     args = ap.parse_args()
+
+    if args.add_corruption:
+        return main_add_corruption(args)
 
     if args.split == "dev":
         if args.datasets is None:
@@ -805,7 +1135,7 @@ def main():
                      f"tweets and code-switching are dropped from the main "
                      f"table by D4): refused {bad}")
         if args.corruptions is None:
-            args.corruptions = ["char", "moses", "mosesne"]
+            args.corruptions = ["char", "moses", "mosesne", "sacrene"]
         if "none" in args.corruptions:
             sys.exit("--split dev builds every corrupted variant the test side "
                      "has: --corruptions none is not valid for the dev mirror")

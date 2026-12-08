@@ -381,6 +381,13 @@ def run_training(args, cfg, out: Path) -> int:
     from microsplit.student_data import parse_view_weights
     from microsplit.student_train import make_lr_lambda
 
+    # the Moses view kinds' backend (Q26b): recorded in config.json and
+    # run_spec; microsplit.views.MOSES_BACKEND is what make_views
+    # dispatches on (the module default stays "perl"; the lead decides)
+    import microsplit.views as views_module
+    views_module.MOSES_BACKEND = args.moses_backend
+    print(f"moses backend: {views_module.MOSES_BACKEND}")
+
     threads = int(args.threads)
     os.environ["OMP_NUM_THREADS"] = str(threads)
     torch.set_num_threads(threads)
@@ -484,6 +491,7 @@ def run_training(args, cfg, out: Path) -> int:
         "seed": seed, "weight_decay": float(args.weight_decay),
         "views": str(args.views), "gold_weight": float(args.gold_weight),
         "piece_chars": int(args.piece_chars),
+        "moses_backend": str(args.moses_backend),
         "data_sha256": hashlib.sha256(_data_bytes(args.data)).hexdigest(),
         "decontam_index": (str(args.decontam_index)
                            if args.decontam_index else None),
@@ -646,12 +654,22 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--variant", choices=["res", "gate"], default="res",
                     help="res = the pilot ByteFC (default); gate = the "
                     "two-sided gated residual variant")
+    ap.add_argument("--moses-backend", choices=["perl", "sacre"],
+                    default="perl",
+                    help="backend of the Moses view kinds (moses_lower / "
+                         "moses_nopunct): perl = the mosesne build "
+                         "(mosestokenizer Perl wrapper; default, D16), "
+                         "sacre = the sacrene build (sacremoses 0.1.0, no "
+                         "escaping; Q26b); recorded in config.json and "
+                         "run_spec; the module default in microsplit.views "
+                         "stays 'perl'")
     ap.add_argument("--data", help="JSON file or string: "
                     '{"web": [{"lang", "shards": [{"targets_dir", '
                     '"text_shard"}], "chars"}], "gold": [{"lang", '
                     '"files": [conllu]}]}')
     ap.add_argument("--views", default=DEFAULT_VIEWS,
-                    help="view mixing weights (student_data convention)")
+                    help="view mix, 'kind:weight' comma-separated (weights "
+                         "normalized); the Moses kinds follow --moses-backend")
     ap.add_argument("--piece-chars", type=int, default=3000)
     ap.add_argument("--gold-weight", type=float, default=0.1,
                     help="target gold:web char ratio per language")
