@@ -55,13 +55,9 @@
 \input{sections/limitations}
 \input{sections/ethics}
 
-% The bibliography is commented out until the first \cite lands in the
-% section files: with ZERO citations BibTeX errors ("I found no \citation
-% commands") and the resulting empty thebibliography is a fatal LaTeX
-% error. references.bib itself is verified by the \nocite{*} smoke test
-% (see paper/BIB_SOURCES.md). Uncomment the next line once any section
-% cites something; latexmkrc is already configured for BibTeX.
-%\bibliography{references}
+% The bibliography is enabled: the section files now cite, and every
+% cited key resolves in references.bib (see paper/BIB_SOURCES.md).
+\bibliography{references}
 
 \input{sections/appendix}
 
