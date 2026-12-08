@@ -262,10 +262,13 @@ documents): Thai 4.3% of documents (10.7% of characters), Khmer 0.75%
 B8 (`results/corpus/d20_probe/selfcheck_b8_b9.json`, all th/km/my
 benchmark files, every variant): every sentence of at least 38
 characters is flagged when embedded between filler (th 31,291/31,291, km
-15,888/15,888, my 28,433/28,433); of the shorter ones, every sentence the
-index can protect standalone is also flagged embedded (th 12,669 of
-12,677, km 4,573 of 4,573, my 9,730 of 9,738; the rest are below the
-10-character eligibility). B9: the `sacrene` files (built after the v2
+15,888/15,888, my 28,433/28,433); of the shorter ones (th 13,614, km
+7,221, my 11,492), those flagged standalone are flagged embedded too,
+except 8 in th and 8 in my (th 12,669 of 12,677, km 4,573 of 4,573, my
+9,730 of 9,738; corrected 23:49 UTC after review R4, which found the
+earlier wording "every sentence ... is also flagged" contradicted by
+these counts; the remaining short sentences are not flagged standalone
+either, their cause, e.g. the 10-character eligibility, is not counted). B9: the `sacrene` files (built after the v2
 index) have 209,955 of 291,717 normalized sentences in the index against
 209,910 for `mosesne`; 2,986 sacrene sentences (1.0%, mostly Indic
 scripts where the Perl build split viramas) are unindexed while their
@@ -723,9 +726,9 @@ total reaches USD 200; then ask the owner.
 | q28-release-checks | 2026-12-08 19:04 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | finished; accepted with the lead's decisions `0a163f7` (`check_all.sh` PASS) | 2.18 |
 | q26b-sacrene | 2026-12-08 19:40 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | finished; accepted `1027c7c` (D19: sacrene adopted) | 6.01 |
 | q30-speed-final-harness | 2026-12-08 20:51 | Q30 the final speed harness: `--bytestudent` systems in `run_timing.py` with offset parity to `final_eval`, int8 export of byte students (D18 ablation 4), CJK speed slices, a `final` preset over the SaT frontier (1l/3l/12l-sm, 3l; strides; fp32/int8pc; batch sweep; threads 1/4/8) with a duration estimate, `summarize_final.py`; no timing taken on the busy machine (max-price 6) | finished; accepted with a lead fix `9c69c32` | 4.09 |
-| r4-d20-decontam-review | 2026-12-08 23:12 | R4 independent review of D20 (run rule and space-delimited candidates for th/km/my, self-check, provenance) and the two small lead fixes of tonight (FastSatGPU persistent ORT thread, run_timing CPU-cap guard), Mistral Large 4 high, export of `bc01db8` (max-price 3) | running | |
+| r4-d20-decontam-review | 2026-12-08 23:12 | R4 independent review of D20 (run rule and space-delimited candidates for th/km/my, self-check, provenance) and the two small lead fixes of tonight (FastSatGPU persistent ORT thread, run_timing CPU-cap guard), Mistral Large 4 high, export of `bc01db8` (max-price 3) | finished; filed `docs/reviews/code/2026-12-08_R4_d20_decontam.md`: 3 major (2 confirmed -> Q31; 1 partly rejected with evidence, residuals documented) | 0.33 |
 | q29-memmap-corpus | 2026-12-08 21:20 | Q29 the byte trainer's corpus on disk (memmapped flat arrays, `lmask` derived from `enc`, cache manifest incl. the Moses backend, atomic writes), bitwise-equal batches to the in-memory corpus, RSS and steps/s measurements; for Phase 2 (81 languages x 20M chars about 8.7 GB of arrays in RAM, desktop 7.6 GB) (max-price 7) | finished; accepted `cf06d83` | 1.94 |
-| **December total** | | | | **102.65** |
+| **December total** | | | | **102.98** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
