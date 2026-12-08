@@ -35,9 +35,11 @@ times faster on CPU, and XtremeDistil reports 51 times lower
 batch-inference latency for named-entity recognition in 41 languages at
 95\% of the teacher's F1 \citep{mukherjee-hassan-awadallah-2020-xtremedistil}.
 Both teachers have twelve layers. SaT's recommended model has three, so a
-tenfold gain has to come from scoring each token once instead of in
-overlapping windows and from a narrower encoder; our student uses local
-attention \citep{beltagy2020longformerlongdocumenttransformer} for the
-first. Its targets are the teacher's predictions on clean text while it
-reads corrupted text. SaT's own training rests on the same idea, with
-newlines as labels.
+tenfold gain cannot come from fewer layers alone; it has to remove the
+subword tokenizer as well, whose cost does not shrink with the model. Our
+student reads bytes with dilated convolutions
+\citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
+model reads characters \citep{minixhofer-etal-2023-wheres}, and scores
+each position once. Its targets are the teacher's predictions on clean
+text while it reads corrupted text. SaT's own training rests on the same
+idea, with newlines as labels.

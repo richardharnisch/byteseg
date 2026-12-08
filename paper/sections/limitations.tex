@@ -5,8 +5,7 @@ All speed measurements come from one laptop CPU with four cores and AVX-512
 VNNI instructions. Ratios between models depend on the hardware: 8-bit
 inference in particular gains less on processors without integer
 dot-product instructions, and a server with many cores parallelizes
-differently. We make no claim about GPU throughput, where the host-side
-tokenizer is likely to dominate for small models.
+differently. We make no claim about GPU throughput.
 
 \paragraph{Training compute and coverage.}
 All teacher labelling and student training ran on one consumer GPU with
@@ -14,8 +13,9 @@ All teacher labelling and student training ran on one consumer GPU with
 number of architectures we could train, and the number of seeds.
 % TODO(scope): languages, characters per language, and what the claim
 % does and does not cover; per-language results are in the appendix.
-Languages with little web text or poor coverage by the XLM-R vocabulary
-may lose more accuracy than the macro average shows.
+Languages with little web text, and scripts whose characters take
+several bytes, so that a byte model sees fewer of them within its
+receptive field, may lose more accuracy than the macro average shows.
 
 \paragraph{Statistical scope.}
 Our confidence intervals come from a paired bootstrap over blocks of
