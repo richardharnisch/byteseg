@@ -55,12 +55,13 @@ total reaches USD 200; then ask the owner.
 | smoke-1, smoke-2 | 2026-12-08 07:26 | owner's smoke tests | finished | (owner) |
 | q1-savez | 2026-12-08 07:28 | Q1 fix `savez_atomic` (unblocks G0c) | finished, accepted (`450b363`) | 0.23 |
 | q2-compare-released | 2026-12-08 07:28 | Q2 `compare_released.py` stems + corrupted cells (G0a) | finished, accepted (`ded9306`) | 0.75 |
-| q3-assets | 2026-12-08 07:45 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | running | |
+| q3-assets | 2026-12-08 07:45 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | finished, accepted (`4d382cf`; refs equal pins, Polish model sha256 matches manifest, checked by me) | 0.99 |
+| q10-ted-check | 2026-12-08 08:05 | Q10 TED-2020 corrupted column as G0a referee for -sm models; ko +0.067 | running | |
 | q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
 | q5-views-text | 2026-12-08 07:35 | Q5 views part (a): view text via the benchmark's Moses functions | running | |
 | q7-final-eval | 2026-12-08 07:35 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:55 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | running | |
-| **December total** | | | | **2.07** |
+| **December total** | | | | **3.06** |
 
 ## Log
 
