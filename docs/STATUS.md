@@ -154,7 +154,7 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
-**D18 (19:05 UTC, before any student exists): the ablations of BRIEF
+**D18 (18:53 UTC, before any student exists): the ablations of BRIEF
 section 4, mapped to the byte family.** All on the Phase-1 languages and
 dev cells, one seed, the Phase-1 winner's size and schedule, each against
 the same-seed winner: (1) targets from the clean view only vs clean plus
