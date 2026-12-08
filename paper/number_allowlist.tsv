@@ -47,3 +47,6 @@ literal	file	reason	source
 6	paper/sections/limitations.tex	GPU memory of the training machine, "6 GB" (hardware fact, not a measurement)	docs/STATUS.md D5 (desktop GTX 1660 SUPER, 6 GB; nvidia-smi 6144 MiB)
 8	paper/sections/method.tex	encoding name "UTF-8" (identifier, not a measurement)	external: Unicode standard encoding name
 100	paper/sections/limitations.tex	part of the corpus name "OPUS-100" (reproduction caveat)	external: OPUS-100 corpus (zhang-etal-2020-improving)
+38	paper/sections/appendix.tex	D20 rule constant: span of NGRAM_RUN_MIN + 12 = 38 characters (th, km, my)	src/microsplit/corpus.py NGRAM_RUN_MIN = 26 (docs/STATUS.md D20)
+10	paper/sections/appendix.tex	D20 rule constant: shortest space-delimited exact-sentence candidate, 10 characters	src/microsplit/corpus.py EXACT_SENT_MIN_CHARS_NOWS = 10
+37	paper/sections/appendix.tex	D20 rule constant: longest space-delimited exact-sentence candidate, 37 characters	src/microsplit/corpus.py (NGRAM_RUN_MIN + NGRAM_N - 2)

@@ -9,7 +9,8 @@ character of the \emph{clean} text. The student is trained on the clean
 text and on corrupted views of it. A view removes punctuation, lowercases,
 or both, with the corruption SaT's benchmark uses: Moses tokenization
 without HTML escaping, removal of punctuation tokens, detokenization
-\citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}. We record for
+\citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}, in the
+sacremoses build we evaluate with (\S\ref{sec:setup}). We record for
 every character of a view the clean character it comes from, and the view
 inherits the clean-text probability of that character; where removed
 punctuation leaves several clean positions behind one view position, the

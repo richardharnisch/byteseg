@@ -261,6 +261,41 @@ def _rel(path: Path, root: Path) -> str:
 
 
 # ------------------------------------------------------------------- collect
+D20_SELFCHECK = Path("results/corpus/d20_probe/selfcheck_b8_b9.json")
+D20_PROBE_OLD = Path("results/corpus/d20_probe/probe_drop_rates.json")
+D20_PROBE_NEW = Path(
+    "results/corpus/d20_probe/probe_run_thresholds_with_space_candidates.json")
+
+
+def d20_macros(root: Path) -> list[Macro]:
+    """D20 (docs/STATUS.md): the run rule for th/km/my - the self-check
+    over every th/km/my benchmark sentence of >= 38 characters embedded in
+    filler, and the Thai web-document drop rate before/after."""
+    sc = _read_json(root / D20_SELFCHECK)["B8"]
+    tot = sum(int(v.get("long", 0)) for v in sc.values())
+    flg = sum(int(v.get("long_flag_embedded", 0)) for v in sc.values())
+    old = _read_json(root / D20_PROBE_OLD)["langs"]["th"]
+    old_drop = 1.0 - old["reasons"].get("kept", 0) / old["docs"]
+    new = _read_json(root / D20_PROBE_NEW)["langs"]["th"]
+    new_drop = float(new["drop_by_run_threshold"]["26"]["docs_dropped"])
+    return [
+        Macro("DecontamRunLongTotal", fmt_int(tot), str(D20_SELFCHECK),
+              "B8: th/km/my benchmark sentences of >= 38 chars (all files)",
+              "Decontamination"),
+        Macro("DecontamRunLongFlagged", fmt_int(flg), str(D20_SELFCHECK),
+              "B8: of those, flagged when embedded between filler",
+              "Decontamination"),
+        Macro("DecontamThaiDropOld", fmt_pct(100.0 * old_drop, 1),
+              str(D20_PROBE_OLD),
+              "Thai web documents dropped by D12's any-hit rule, %",
+              "Decontamination"),
+        Macro("DecontamThaiDropNew", fmt_pct(100.0 * new_drop, 1),
+              str(D20_PROBE_NEW),
+              "Thai web documents dropped under D20 (run >= 26 + space "
+              "candidates), %", "Decontamination"),
+    ]
+
+
 def collect_macros(sources: Sources) -> list[Macro]:
     macros: list[Macro] = []
     root = sources.root
@@ -321,6 +356,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     ]
 
     macros += hardware_macros(sources.hardware, root)
+    macros += d20_macros(root)
 
     seen: set[str] = set()
     for macro in macros:

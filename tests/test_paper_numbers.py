@@ -92,6 +92,19 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
     bench.write_text(json.dumps({"records": records}), encoding="utf-8")
     hardware = tmp_path / "results/hardware/codeserver.json"
     hardware.write_text(json.dumps(HW_JSON), encoding="utf-8")
+    # D20 result files (synthetic values)
+    d20 = tmp_path / "results/corpus/d20_probe"
+    d20.mkdir(parents=True)
+    (d20 / "selfcheck_b8_b9.json").write_text(json.dumps({"B8": {
+        "th/ud.jsonl": {"long": 7, "long_flag_embedded": 7},
+        "km/opus100.jsonl": {"long": 3, "long_flag_embedded": 3}}}),
+        encoding="utf-8")
+    (d20 / "probe_drop_rates.json").write_text(json.dumps({"langs": {
+        "th": {"docs": 40, "reasons": {"kept": 2, "ngram13": 38}}}}),
+        encoding="utf-8")
+    (d20 / "probe_run_thresholds_with_space_candidates.json").write_text(
+        json.dumps({"langs": {"th": {"drop_by_run_threshold": {
+            "26": {"docs_dropped": 0.05}}}}}), encoding="utf-8")
 
     sources = make_numbers.Sources(
         root=tmp_path,
