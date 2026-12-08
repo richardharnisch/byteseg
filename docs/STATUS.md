@@ -41,7 +41,6 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55 | `results/sateval/repro/subset10_main.pid`, Hermes proc_8b2afc92d4a8 | (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
-| decontam index rebuild (nice 19, 2 threads) | 2026-12-08 06:28 UTC | Hermes proc_0fa8c6a53d45 | `rebuild_caches.sh decontam` (rerun after sepp-convert) | `results/setup_codeserver/rebuild_caches.log` |
 
 ## Log
 
@@ -56,6 +55,10 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   rebuild rerun started 06:28 (first rerun at 06:17 was killed by my
   tool's 10-minute timeout, nothing written). Acceptance: the new
   `index.json` must equal the committed one except `built_at`.
+  **Resolved 06:41:** rerun rc=0, self-check "32/32 eligible eval
+  sentences flagged"; `git diff` of `index.json` against the committed
+  laptop index: only `built_at` differs. Kept the committed file; the
+  `.npy` arrays on disk are the verified rebuild.
 - The setup rebuild had rewritten the committed laptop records
   `results/speed2/quantize.json` and `students.json` (paths and timings
   only; sizes and graphs identical; ONNX parity diffs 1e-6 scale).
