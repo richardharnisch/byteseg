@@ -53,7 +53,7 @@ that do not depend on results.
 
 ## 1. Snellius access (GPU and CPU)
 
-**Update 8 December, 20:00 UTC: no longer needed for the paper's claim;
+**Update 8 December, 20:22 UTC: no longer needed for the paper's claim;
 nothing to do unless you want it for later work.** The main line is now
 a byte-level student (`docs/STATUS.md` D13) of about 0.2 million
 parameters, far smaller than the subword students this request was sized
