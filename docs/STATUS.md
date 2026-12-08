@@ -201,6 +201,7 @@ total reaches USD 200; then ask the owner.
 | q11-gold-decontam-uddev | 2026-12-08 11:17 | Q11 gold UD decontamination, UD dev in selection, batched views (max-price 8) | finished, accepted (`0d813ef`; 275 tests re-run; xxhash added to `.venv` and `requirements/main.txt` by the lead, `9d0dd9e`) | 3.56 |
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
+| q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | running | |
 | **December total** | | | | **23.32** |
 
 ## Log
