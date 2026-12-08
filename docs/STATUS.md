@@ -3,6 +3,45 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
+## Plan (07:52 UTC, under the owner's revised BRIEF of 07:41)
+
+The BRIEF no longer prescribes how to work: no blanket no-code rule;
+implementation goes to the cheapest subagent that does it well, the lead
+keeps judgement, review and the paper prose. Changes to gates or claims are
+recorded here, with reasons, before any test result they could affect.
+
+Subagent routing:
+- Vibe, GLM-5.3 `max`: implementation tasks (bounded specs in
+  `~/sat-cascade-staging/vibe/specs/`). Flash models only for mechanical
+  tasks with a test that decides correctness.
+- Codex (`codex exec`, ChatGPT subscription, read-only sandbox): independent
+  reviewer for the statistics code, the views alignment, and the paper's
+  two review rounds (a different model family from the implementer).
+- Claude Code: not used (it draws on the lead's own subscription).
+- `delegate_task`: not used (Mistral API exhausted; OpenRouter is
+  pay-per-token and needs owner approval).
+
+Heavy-job queue (one at a time; ETA from current estimates):
+1. G0a sat-12l-sm finishing (~10:00 UTC).
+2. G0c relaunch, `D0_THREADS=4` (5 to 7 h): decides the noisy-text route;
+   its teacher phase also produces the sat-3l-sm clean-view targets P1a uses.
+3. G0b gate timing on an idle machine (no subagent runs during it): the
+   headline preset at 1 thread and 4 threads (4 physical cores = "all
+   cores"). The final speed protocol (P3) adds 8 threads (all hardware
+   threads) as a secondary line. `run_timing.py` defaults to `1 12`, so the
+   threads are passed explicitly.
+4. int8 per-channel sat-12l-sm (point B reference), then the G0a base-model
+   corrupted referee only if Q10 does not settle the corrupted half.
+5. P1a (point-A student, 10 languages), then P1b decisions on dev data.
+
+Light queue (Vibe, at most 3 at once): Q6 views alignment (running) ->
+Q11 gold UD decontamination + UD dev selection; Q10 TED referee check
+(running); Q12 inference package (running); next: SaT frontier and tool
+baselines through `final_eval` on the full benchmark (heavy runs, queued
+behind the gates), `make_tables.py` / `make_figures.py` once result formats
+are fixed, model-size reduction (the point-A student is 207 MB fp32 /
+52 MB int8, almost all of it the 250k-entry XLM-R embedding table).
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
@@ -62,6 +101,7 @@ total reaches USD 200; then ask the owner.
 | q6-views-map | 2026-12-08 07:46 | Q6+Q8 alignment for every view kind; lazy pyarrow import; student-data glue, provenance, no silent fallback; toy block build (max-price 8) | running | |
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
+| q12-package | 2026-12-08 07:51 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | running | |
 | **December total** | | | | **5.84** |
 
 ## Log
