@@ -154,6 +154,34 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D21 (22:37 UTC, before any Phase-1 label exists): teacher labels at
+stride 256; the GPU labeller's slowdown is open.** Phase-1 leg 1 started
+on the desktop at 22:17:53 UTC (`bd05996`) and was stopped twice by the
+lead (22:24:23, 22:28 UTC) in its first label unit (en, 20M characters):
+the label process held 5,841 to 5,890 MiB of the 6 GB card at ort batch
+64 and at 32, the GPU was 1 to 28% busy and targets were written at
+about 10k to 18k characters per second, against 131k to 136k in the D15
+sweep. A diagnostic (one fresh process per setting, the same engine
+`FastSatGPU` on the first 300 documents, 1.04M characters, of the same
+cut; `~/.hermes-sat-cascade/cache/scratch/gpu_label_diag.py`, 22:28 to
+22:29:41 UTC) ran at full speed: stride 128 ort batch 32, 32 documents
+per call: 94,084 chars/s, 3,906 MiB; stride 256 ort batch 32: 143,448
+chars/s, 3,906 MiB; stride 128 with all 300 documents in one call:
+94,333 chars/s, 2,886 MiB; stride 256 ort batch 64, one call: 139,580
+chars/s, 4,866 MiB. So the engine is fast on these documents and the
+slowdown comes from something in the full run that the diagnostic does
+not reproduce (candidates: GPU memory growth over many calls with
+varying shapes until WSL pages GPU memory, or very long documents
+later in the cut); it is diagnosed when the desktop is back. Decision:
+the teacher labels at stride 256, the configuration of the accuracy
+reference (fastsat sat-3l-sm s256), instead of `label_shard.py`'s
+default 128 that Q24's driver inherited: the student then learns the
+outputs of the exact system it is compared with, at 1.5x the label
+throughput. `phase1_label.py --stride` (default 256; a done unit
+labelled at another stride is refused), `phase1.sh --label-stride`
+(default 256). The desktop was switched off by the owner at about 22:35
+UTC for the night (BRIEF Section 3, Availability); nothing runs there.
+
 **D20 (21:34 UTC, before any Thai, Khmer or Burmese training text is
 used; the build had written about 2,000 Thai and fewer Khmer documents
 under the old rule, which are moved aside, not used): the n-gram rule for
@@ -584,7 +612,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0b gate timing (codeserver, heavy): FINISHED 15:39:56 UTC | 2026-12-08 11:30 UTC (queued 11:18; started when G0a finished) | `run_timing.py` PID 106303 (its own PID file `results/speed2/timing/PID`), chain Hermes proc_17c8a0f56589 | `nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset headline --threads 1 4 --reps 5` (64 configs, resumable per config, idle gate) | `results/speed2/timing_g0b.log`, per-config JSON in `results/speed2/timing/` |
-| Phase-1 leg 1 (DESKTOP, exclusive per D11; D17, D19, D20): sat-3l-sm GPU labels for the 20 Phase-1 languages x 20M chars, then byte-4x-t3l and byte-2x-t3l (12,000 steps each), export, dev evaluation on clean + sacrene | 2026-12-08 22:17:53 UTC, commit `bd05996` (smoke on the real data roots passed 22:12 to 22:15:38: GPU labels, sacre views, decontam index, train, export, dev) | tmux `phase1`, driver PID 56075 (`results/phase1/leg1.pid`) | `results/phase1/launch_leg1.sh` = `phase1.sh results/phase1 --commit bd05996... --teachers sat-3l-sm --ort-batch sat-3l-sm=64 --label-chars 20000000 --runs-file results/phase1/runs_leg1_t3l.txt --threads 6 --corrupt-variant sacrene` | desktop `results/phase1/{driver.log,logs/,leg1_launcher.log,leg1_mem.log}` |
+| Phase-1 leg 1 (DESKTOP, exclusive per D11; D17, D19, D20): STOPPED by the lead in its first label unit (attempt 1 22:17:53 to 22:24:24, attempt 2 22:24:49 to about 22:28 UTC; GPU labeller far below the D15 rate, D21); the desktop is off for the night; resumes when `dsh <<< true` answers. Plan: sat-3l-sm GPU labels for the 20 Phase-1 languages x 20M chars, then byte-4x-t3l and byte-2x-t3l (12,000 steps each), export, dev evaluation on clean + sacrene | 2026-12-08 22:17:53 UTC, commit `bd05996` (smoke on the real data roots passed 22:12 to 22:15:38: GPU labels, sacre views, decontam index, train, export, dev) | tmux `phase1`, driver PID 56075 (`results/phase1/leg1.pid`) | `results/phase1/launch_leg1.sh` = `phase1.sh results/phase1 --commit bd05996... --teachers sat-3l-sm --ort-batch sat-3l-sm=64 --label-chars 20000000 --runs-file results/phase1/runs_leg1_t3l.txt --threads 6 --corrupt-variant sacrene` | desktop `results/phase1/{driver.log,logs/,leg1_launcher.log,leg1_mem.log}` |
 | Full 85-language corpus build (DESKTOP, exclusive per D11): FINISHED 85/85 at 21:59:45 UTC (attempt 2 stopped 21:34:25 for D20; attempt 3, 16 word-unit languages, 21:35:12 to 21:51:40 exit 0 at `c298810`; attempt 4, th km my under D20, 21:53:47 to 21:59:45 exit 0 at `0518941`: th 100.0M chars 33,671 docs, 1,182 contaminated of 40,005 seen; km 50.0M, 248; my 50.0M, 1,159) | attempt 2 since 2026-12-08 17:53:57 UTC (attempt 1 17:49:26 to 17:53:04: stopped by the lead, see below) | tmux session `corpus` on the desktop; launcher PID file `data/corpus/full/launcher_driver.pid` in the clone | `bash /home/richard/p1_driver/build_p1_corpus.sh --root <clone> --plan full --jobs 2 --out <clone>/data/corpus/full --p1-view <clone>/data/corpus/p1_view` (clone at `c298810`, staged driver sha256 checked against it, index pins checked). Attempt 1 ran `--jobs 4`: each sampler reached 2.0 to 2.5 GB RSS within 3 minutes (Q22 had estimated 1.1 GB from invented documents), the desktop had 77 MiB free and 1.6 GB of swap in use when the lead sent TERM to the driver and the 8 sampler processes (17:53:04; all exited, launcher EXIT 143). Attempt 2 resumed the partial languages; its samplers level off at 3.0 to 3.2 GB (5.2 GB used). Measured: ar 200M chars done 17:58 (47,915 docs kept of 52,580 seen; dup 12,966, short 4,631, contaminated 9); expected about 3.5 h in total | desktop `data/corpus/full/{launch.log,build.log,MANIFEST.json,mem_desktop.log}` |
 | GPU bench (DESKTOP, exclusive per D11): FINISHED; run 1 17:19:51 to 17:25:33 (fp32 failed on `import onnx`), run 2 17:27:27 to 17:36:08 UTC exit 0, sweep 17:48:21 to 17:49:13 | 2026-12-08 17:19:51 UTC | tmux session `bench` on the desktop | `bash scripts/desktop/bench_gpu.sh results/gpu_bench_desktop --inputs results/gpu` in the clone at `db92cd0` (fast-forwarded from a git bundle 17:19; its earlier local changes saved under `/home/richard/desktop_localmods/`) | desktop `results/gpu_bench_desktop/bench_gpu.{log,json}`, `/tmp/bench_launch.log` |
 | SaT dev references (codeserver, heavy; D17, D19): sat-3l-sm s256 fp32 clean + mosesne FINISHED 20:26 UTC (84 cells, 36 missing by design, `177c40b`); since 21:20 UTC: fp32 sacrene, then int8pc and sat-12l-sm fp32 on clean + sacrene (Hermes proc_3b6531d98f75) | 2026-12-08 19:41 UTC | run_eval PID 235098 (its wrapper script stopped by the lead at 19:41: launched with a stale argument list) | `run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs <20 Phase-1> --datasets ud opus100 ersatz --variants clean mosesne --split dev --threads 4`, `OMP_NUM_THREADS=4 nice -n 10` | `results/final/dev_refs.log`, cells under `results/final/dev/` |

@@ -485,6 +485,8 @@ def test_phase1_dry_run_prints_commands(tmp_path):
     assert "label_shard.py" in out
     assert "--engine onnxgpu" in out
     assert "--ort-batch 64" in out
+    assert "--stride 256" in out          # D21: labels at the reference stride
+    assert "--moses-backend perl" in out  # mosesne default -> Perl views
     assert "train_byte_student.py" in out
     assert "--size 2x" in out and "--device cuda" in out
     assert "export_byte_student.py" in out

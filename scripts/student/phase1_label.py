@@ -171,9 +171,13 @@ def plan_units(view_path: Path, work: Path, teachers: list[str],
 
 
 def unit_cmd(teacher: str, unit: dict, engine: str, ort_batch: int,
-             tok_workers: int, batch: int) -> list[str]:
+             tok_workers: int, batch: int,
+             stride: int | None = None) -> list[str]:
     cmd = [sys.executable, str(LABEL_SHARD), "--shard", unit["cut"],
            "--engine", engine, "--model", teacher, "--batch", str(batch)]
+    if stride is not None and engine != "mock":
+        # D21: the teacher labels at the accuracy reference's stride
+        cmd += ["--stride", str(stride)]
     if engine in ("onnx", "onnxgpu"):
         cmd += ["--ort-batch", str(ort_batch)]
     if engine == "onnxgpu":
@@ -200,6 +204,10 @@ def main(argv=None) -> int:
                          "sat-3l-sm)")
     ap.add_argument("--tok-workers", type=int, default=0)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--stride", type=int, default=256,
+                    help="teacher stride in tokens (D21: 256, the "
+                         "configuration of the accuracy reference fastsat "
+                         "sat-3l-sm s256; label_shard's own default is 128)")
     ap.add_argument("--allow-missing", action="store_true",
                     help="label the languages the view has even when "
                          "requested ones are missing (default: refuse)")
@@ -246,6 +254,14 @@ def main(argv=None) -> int:
             marker = state / teacher / u["lang"] / f"{u['unit']:03d}.done"
             targets = Path(u["targets"])
             if marker.is_file() and (targets / "meta.json").is_file():
+                done_stride = json.loads(
+                    (targets / "meta.json").read_text(encoding="utf-8")
+                ).get("stride")
+                if args.engine != "mock" and done_stride is not None and \
+                        int(done_stride) != args.stride:
+                    sys.exit(f"error: {targets} was labelled at stride "
+                             f"{done_stride}, this run asks for "
+                             f"{args.stride}; use another --work")
                 n_done += 1
                 print(f"[skip] {teacher} {u['lang']} unit {u['unit']} "
                       "(done marker + targets present)")
@@ -256,7 +272,8 @@ def main(argv=None) -> int:
                 print("[dry-run] label:",
                       " ".join(unit_cmd(teacher, u, args.engine,
                                         ort_batches[teacher],
-                                        args.tok_workers, args.batch)))
+                                        args.tok_workers, args.batch,
+                                        args.stride)))
                 continue
             # 1. the cut (idempotent: an existing complete cut is kept)
             cut = Path(u["cut"])
@@ -277,7 +294,7 @@ def main(argv=None) -> int:
                       f"({time.time() - t0:.1f}s)", flush=True)
             # 2. label: ONE subprocess per (teacher, shard)
             cmd = unit_cmd(teacher, u, args.engine, ort_batches[teacher],
-                           args.tok_workers, args.batch)
+                           args.tok_workers, args.batch, args.stride)
             print(f"[label] {teacher} {u['lang']} unit {u['unit']}: "
                   + " ".join(cmd[1:]), flush=True)
             t0 = time.time()
@@ -302,6 +319,7 @@ def main(argv=None) -> int:
                 "engine": args.engine,
                 "ort_batch": ort_batches[teacher] if args.engine in
                 ("onnx", "onnxgpu") else None,
+                "stride": args.stride if args.engine != "mock" else None,
                 "probs_sha256": (sha256_of_file(probs)
                                 if probs.is_file() else None),
                 "elapsed_s": round(time.time() - t0, 1),

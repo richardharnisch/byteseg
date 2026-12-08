@@ -57,6 +57,7 @@ TEACHERS="sat-3l-sm"
 LABEL_CHARS=20000000
 ORT_BATCH_SPEC="sat-3l-sm=64"
 TOK_WORKERS=0
+LABEL_STRIDE=256   # D21: the accuracy reference's stride (fastsat sat-3l-sm s256)
 LABEL_ENGINE="onnxgpu"
 LANGS="$P1_LANGS"
 P1_VIEW="$ROOT/data/corpus/p1_view/p1_view.json"
@@ -93,6 +94,7 @@ while [ $# -gt 0 ]; do
     --ort-batch) ORT_BATCH_SPEC="$2"; shift ;;
     --tok-workers) TOK_WORKERS="$2"; shift ;;
     --label-engine) LABEL_ENGINE="$2"; shift ;;
+    --label-stride) LABEL_STRIDE="$2"; shift ;;
     --langs) LANGS="$2"; shift ;;
     --p1-view) P1_VIEW="$2"; shift ;;
     --ud-root) UD_ROOT="$2"; shift ;;
@@ -173,7 +175,7 @@ if [ -e "$PID_FILE" ]; then
 fi
 echo $$ > "$PID_FILE"
 log "Phase-1 driver start pid=$$ root=$ROOT work=$WORK smoke=$SMOKE dry_run=$DRY_RUN force=$FORCE"
-log "options: teachers='$TEACHERS' label_chars=$LABEL_CHARS engine=$LABEL_ENGINE ort_batch='$ORT_BATCH_SPEC' device=$DEVICE threads=$THREADS corrupt_variant=$CORRUPT_VARIANT moses_backend=$MOSES_BACKEND"
+log "options: teachers='$TEACHERS' label_chars=$LABEL_CHARS engine=$LABEL_ENGINE ort_batch='$ORT_BATCH_SPEC' label_stride=$LABEL_STRIDE device=$DEVICE threads=$THREADS corrupt_variant=$CORRUPT_VARIANT moses_backend=$MOSES_BACKEND"
 # smoke runs are hermetic: no index unless one is passed explicitly
 if [ "$SMOKE" = 1 ] && [ "$DECONTAM_SET" = 0 ]; then DECONTAM_INDEX="none"; fi
 log "data roots: p1_view=$P1_VIEW ud_root=$UD_ROOT devsets=$DEVSETS_ROOT decontam_index=$DECONTAM_INDEX"
@@ -310,6 +312,7 @@ label_phase() {
     --teachers $TEACHERS --langs $LANGS \
     --label-chars "$LABEL_CHARS" --engine "$LABEL_ENGINE" \
     --ort-batch "$ORT_BATCH_SPEC" --tok-workers "$TOK_WORKERS" \
+    --stride "$LABEL_STRIDE" \
     "${LABEL_ALLOW_MISSING[@]}" \
     >> "$LOGS/label.log" 2>&1
 }
@@ -429,7 +432,7 @@ if [ "$DRY_RUN" = 1 ]; then
   "$PY" scripts/student/phase1_label.py --p1-view "$P1_VIEW" \
     --work "$WORK" --teachers $TEACHERS --langs $LANGS \
     --label-chars "$LABEL_CHARS" --engine "$LABEL_ENGINE" \
-    --ort-batch "$ORT_BATCH_SPEC" --allow-missing --dry-run 2>&1 | tee -a "$DRIVER_LOG" | sed 's/^/  /' || true
+    --ort-batch "$ORT_BATCH_SPEC" --stride "$LABEL_STRIDE" --allow-missing --dry-run 2>&1 | tee -a "$DRIVER_LOG" | sed 's/^/  /' || true
   log "[dry-run] data:"
   echo "  $PY scripts/student/phase1_data.py --work $WORK --teachers $TEACHERS --ud-root $UD_ROOT" | tee -a "$DRIVER_LOG"
   log "[dry-run] train + dev (per runs-file line):"
