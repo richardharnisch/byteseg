@@ -38,6 +38,30 @@ licences, sizes, checksums).
 Run with the isolated environment and -I (reads downloaded data):
     envs/sateval/bin/python -I scripts/sateval/build_evalsets.py \
         --langs en de --datasets ersatz ud opus100
+
+--split dev (Q25) builds the DEVELOPMENT mirror of the benchmark at
+data/sateval/devsets: the same languages, datasets, file names, formats
+and corrupted variants as the test tree, from the development splits and
+built by the same code:
+- UD: the *-ud-dev.conllu of the SAME v2.13 treebanks (a treebank with
+  no dev file contributes nothing; official UD v2.13 has none for the
+  nine treebanks listed in the manifest's dev_missing.ud);
+- OPUS100: the pair's `validation` split with the authors' filter, NO
+  fallback to train (a pair without a validation split has no dev cell);
+- Ersatz: the suite's dev files (`*.dev.*` under segmented/<lang>/,
+  e.g. newscrawl.2019.dev.<lang>); languages whose only files are test
+  files have no dev cell;
+- every corrupted variant the test side has (char, moses, mosesne) is
+  produced from the dev clean sentences by the same functions, so the
+  variants stay aligned sentence by sentence;
+- D14 (docs/STATUS.md): before writing, every sentence whose normalized
+  form occurs in ANY benchmark file of the language is removed from all
+  variants of the dataset (clean pass with
+  microsplit.devsets.filter_selection_sentences, then the same removal
+  for indices whose CORRUPTED form matches, so every written file is
+  overlap-free); assert_no_benchmark_overlap runs on every written file;
+- TED-2020, tweets and code-switching are not built (D4: not in the main
+  table).
 """
 
 import argparse
@@ -166,10 +190,40 @@ def build_ersatz(lang, external_ersatz):
         return [preprocess_sentence(line.rstrip("\n")) for line in f]
 
 
-def build_ud(lang, treebank, ud_root):
+def find_ersatz_dev_file(lang, external_ersatz):
+    """The Ersatz test suite's dev file of `lang`: the single file under
+    segmented/<lang>/ whose name has `dev` as a dot-separated component
+    (e.g. newscrawl.2019.dev.et, news-commentary-v15.dev.ar,
+    wikimatrix.dev.km). Most languages' only files are test files
+    (wmt20.<pair>.<lang> etc.) - they have no dev data."""
+    d = os.path.join(external_ersatz, "segmented", lang)
+    if not os.path.isdir(d):
+        return None
+    cands = sorted(f for f in os.listdir(d)
+                   if f.startswith("dev.") or ".dev." in f or f.endswith(".dev"))
+    if not cands:
+        return None
+    if len(cands) > 1:
+        raise SystemExit(f"[ersatz {lang}] ambiguous dev files: {cands}")
+    return cands[0]
+
+
+def build_ersatz_dev(lang, external_ersatz):
+    fname = find_ersatz_dev_file(lang, external_ersatz)
+    if fname is None:
+        return None
+    path = os.path.join(external_ersatz, "segmented", lang, fname)
+    with open(path, encoding="utf-8") as f:
+        return [preprocess_sentence(line.rstrip("\n")) for line in f], fname
+
+
+def build_ud(lang, treebank, ud_root, split="test"):
+    """conllu metadata["text"] of the treebank's split file (the authors'
+    extract_all_data.py globs *-ud-test.conllu; --split dev uses the
+    *-ud-dev.conllu of the same treebank)."""
     import glob
 
-    matches = sorted(glob.glob(os.path.join(ud_root, treebank, "*-ud-test.conllu")))
+    matches = sorted(glob.glob(os.path.join(ud_root, treebank, f"*-ud-{split}.conllu")))
     if not matches:
         return None
     with open(matches[0], encoding="utf-8") as f:
@@ -177,11 +231,28 @@ def build_ud(lang, treebank, ud_root):
     return [preprocess_sentence(sentence.metadata["text"]) for sentence in data]
 
 
-def build_opus100(lang, pair, cache_dir):
-    """HF opus100 <pair> test split with the authors' parallel-sample filter."""
+def _opus100_load_split(pair, lang, other, split, revision, cache_dir):
+    """Download (via the HF cache) and read one opus100 parquet split of
+    `pair`, keeping only samples where the two languages differ after
+    .strip() - the authors' filter (extract_all_data.py:217-254). Returns
+    (sentences, parquet_file, parquet_sha256)."""
     import pyarrow.parquet as pq
 
-    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub import hf_hub_download
+
+    fname = f"{pair}/{split}-00000-of-00001.parquet"
+    local = hf_hub_download(
+        "opus100", fname, repo_type="dataset", revision=revision, cache_dir=cache_dir
+    )
+    tbl = pq.read_table(local)
+    col = tbl.column("translation").to_pylist()
+    kept = [preprocess_sentence(row[lang]) for row in col if row[lang].strip() != row[other].strip()]
+    return kept, os.path.basename(local), hashlib.sha256(open(local, "rb").read()).hexdigest()
+
+
+def build_opus100(lang, pair, cache_dir):
+    """HF opus100 <pair> test split with the authors' parallel-sample filter."""
+    from huggingface_hub import HfApi
 
     other = set(pair.split("-")) - {lang}
     assert len(other) == 1, pair
@@ -190,25 +261,62 @@ def build_opus100(lang, pair, cache_dir):
     api = HfApi()
     rev = api.dataset_info("opus100").sha
 
-    def load_split(split):
-        fname = f"{pair}/{split}-00000-of-00001.parquet"
-        local = hf_hub_download(
-            "opus100", fname, repo_type="dataset", revision=rev, cache_dir=cache_dir
-        )
-        tbl = pq.read_table(local)
-        col = tbl.column("translation").to_pylist()
-        kept = [preprocess_sentence(row[lang]) for row in col if row[lang].strip() != row[other].strip()]
-        return kept, os.path.basename(local), hashlib.sha256(open(local, "rb").read()).hexdigest()
-
     try:
-        sentences, fname, sha = load_split("test")
+        sentences, fname, sha = _opus100_load_split(pair, lang, other, "test", rev, cache_dir)
         split_used = "test"
     except Exception as e:  # no test split: authors load train instead
         print(f"[opus100 {pair}] test split failed ({type(e).__name__}: {e}); using train split")
-        sentences, fname, sha = load_split("train")
+        sentences, fname, sha = _opus100_load_split(pair, lang, other, "train", rev, cache_dir)
         split_used = "train"
     return sentences, {"pair": pair, "split_used": split_used, "parquet_file": fname,
                        "parquet_sha256": sha, "hub_revision": rev}
+
+
+class Opus100NoValidationSplit(Exception):
+    """The pair has no validation split (no fallback to train for dev)."""
+
+
+def build_opus100_dev(lang, pair, cache_dir, revision=None, repo_files=None):
+    """HF opus100 <pair> VALIDATION split with the authors' filter; no
+    fallback to train (Q25): a pair without a validation split raises
+    Opus100NoValidationSplit and the language gets no opus100 dev cell."""
+    other = set(pair.split("-")) - {lang}
+    assert len(other) == 1, pair
+    other = other.pop()
+
+    if repo_files is None:
+        revision, repo_files = opus100_repo_files(revision)
+    elif revision is None:
+        revision = opus100_repo_files(revision)[0]
+    shards = sorted(f for f in repo_files
+                    if f.startswith(f"{pair}/validation-") and f.endswith(".parquet"))
+    if not shards:
+        raise Opus100NoValidationSplit(
+            f"opus100 pair {pair} has no validation split "
+            f"({len(repo_files)} files at revision {revision[:12]})")
+
+    sentences = []
+    parquet_files, parquet_shas = [], []
+    for fname in shards:  # one shard per pair in opus100; loop is defensive
+        local_base = os.path.basename(fname)
+        import pyarrow.parquet as pq
+        from huggingface_hub import hf_hub_download
+        local = hf_hub_download("opus100", fname, repo_type="dataset",
+                                revision=revision, cache_dir=cache_dir)
+        tbl = pq.read_table(local)
+        col = tbl.column("translation").to_pylist()
+        sentences.extend(
+            preprocess_sentence(row[lang]) for row in col
+            if row[lang].strip() != row[other].strip())
+        parquet_files.append(local_base)
+        parquet_shas.append(hashlib.sha256(open(local, "rb").read()).hexdigest())
+    meta = {"pair": pair, "split_used": "validation",
+            "parquet_file": parquet_files[0], "parquet_sha256": parquet_shas[0],
+            "hub_revision": revision}
+    if len(parquet_files) > 1:
+        meta["parquet_files"] = parquet_files
+        meta["parquet_sha256s"] = parquet_shas
+    return sentences, meta
 
 
 def build_ted2020(lang, cache_dir):
@@ -384,21 +492,329 @@ def corrupt_evalset(cr, sentences, lang):
     raise ValueError(cr)
 
 
+# ---------------------------------------------------------------------------
+# --split dev: the development mirror (Q25), with the D14 filter
+# ---------------------------------------------------------------------------
+
+def _load_devsets():
+    """microsplit.devsets (D14 filter) + microsplit.corpus helpers.
+
+    Normally a plain import; in envs/sateval (no onnxruntime) the
+    microsplit package __init__ cannot run (it imports .segmenter ->
+    .fastinfer -> onnxruntime), so register a bare package module with
+    the microsplit source directory on its __path__ and import only the
+    two submodules the filter needs (microsplit.corpus needs numpy only).
+    Both paths run the same filter code."""
+    import types
+
+    if "microsplit.devsets" in sys.modules:
+        return sys.modules["microsplit.devsets"]
+    try:
+        import microsplit.devsets  # noqa: F401
+        return sys.modules["microsplit.devsets"]
+    except ImportError:
+        mp = os.path.join(REPO_ROOT, "src", "microsplit")
+        if "microsplit" not in sys.modules:
+            pkg = types.ModuleType("microsplit")
+            pkg.__path__ = [mp]
+            sys.modules["microsplit"] = pkg
+        import microsplit.corpus  # noqa: F401
+        import microsplit.devsets  # noqa: F401
+        return sys.modules["microsplit.devsets"]
+
+
+_OPUS100_LISTING = {}
+
+
+def opus100_repo_files(revision=None):
+    """(revision, file list) of the HF opus100 dataset, fetched once per
+    process (the dev build needs the file list to decide which pairs have
+    a validation split; one API call, not one per language)."""
+    if "files" not in _OPUS100_LISTING:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
+        rev = revision or api.dataset_info("opus100").sha
+        _OPUS100_LISTING["rev"] = rev
+        _OPUS100_LISTING["files"] = api.list_repo_files(
+            "opus100", repo_type="dataset", revision=rev)
+    return _OPUS100_LISTING["rev"], _OPUS100_LISTING["files"]
+
+
+def write_dev_cell(lang, dataset, clean, out_dir, corruptions, norms, devsets):
+    """D14-filter one dev cell and write clean + corrupted variants.
+
+    The removal decision is made ONCE per sentence and applied to every
+    variant, so the written files stay aligned sentence by sentence:
+    1. clean pass: filter_selection_sentences removes every dev sentence
+       whose normalized form occurs in any benchmark file of the language
+       (eligible or short);
+    2. corrupted pass: among the kept sentences, remove additionally
+       every index whose CORRUPTED form occurs in the benchmark norms
+       (normalize_eval_text replaces punctuation with spaces while the
+       corruptions delete it, so the corrupted view of a dev sentence can
+       equal the corrupted view of a benchmark sentence without the clean
+       forms matching; D14 covers every sentence of the selection set).
+    Returns {file dataset name: stats}; every entry carries the filter
+    counts (n_input, n_kept, n_removed, removed_eligible, removed_short,
+    removed_by_corrupted_form, n_benchmark_norms) plus write_jsonl's
+    n_sentences / n_chars / sha256."""
+    from microsplit.corpus import _exact_sent_eligible, normalize_eval_text
+
+    kept, rep = devsets.filter_selection_sentences(clean, lang, norms=norms)
+
+    variants = {cr: corrupt_evalset(cr, kept, lang) for cr in corruptions}
+    bad = set()
+    for vlist in variants.values():
+        for j, s in enumerate(vlist):
+            n = normalize_eval_text(s)
+            if n and n in norms:
+                bad.add(j)
+    extra_eligible = extra_short = 0
+    if bad:
+        for j in sorted(bad):
+            n = normalize_eval_text(kept[j])
+            if _exact_sent_eligible(n, lang):
+                extra_eligible += 1
+            else:
+                extra_short += 1
+        kept = [s for j, s in enumerate(kept) if j not in bad]
+        variants = {cr: [s for j, s in enumerate(v) if j not in bad]
+                    for cr, v in variants.items()}
+
+    # D14 assertion on every written file (clean AND corrupted: after the
+    # union removal none of them may hold a benchmark sentence)
+    devsets.assert_no_benchmark_overlap(kept, lang, norms=norms)
+    for vlist in variants.values():
+        devsets.assert_no_benchmark_overlap(vlist, lang, norms=norms)
+
+    filt = {
+        "n_input": rep["n_input"],
+        "n_kept": len(kept),
+        "n_removed": rep["n_removed"] + len(bad),
+        "removed_eligible": rep["removed_eligible"] + extra_eligible,
+        "removed_short": rep["removed_short"] + extra_short,
+        "removed_by_corrupted_form": len(bad),
+        "n_benchmark_norms": rep["n_benchmark_norms"],
+    }
+
+    blocks = {}
+    st = write_jsonl(os.path.join(out_dir, f"{dataset}.jsonl"), kept)
+    blocks[dataset] = {**st, **filt}
+    for cr in corruptions:
+        cst = write_jsonl(os.path.join(out_dir, f"{dataset}-corrupted-asr-{cr}.jsonl"),
+                          variants[cr])
+        blocks[f"{dataset}-corrupted-asr-{cr}"] = {**cst, "corruption": cr, **filt}
+    return blocks
+
+
+def _print_dev_cell(dataset, lang, f0):
+    print(f"[{dataset} {lang}] dev {f0['n_input']} sentences, D14 kept "
+          f"{f0['n_kept']} (removed {f0['n_removed']}: "
+          f"{f0['removed_eligible']} eligible, {f0['removed_short']} short, "
+          f"{f0['removed_by_corrupted_form']} by corrupted form)")
+
+
+def main_dev(args):
+    """Build data/sateval/devsets: the development mirror of the benchmark
+    (same languages, datasets, file names, formats and corrupted variants
+    as the test tree, from the development splits, D14-filtered)."""
+    li = read_language_info()
+    langs = [l for l in li.keys() if args.langs == ["all"] or l in args.langs]
+    if args.langs != ["all"]:
+        missing = [l for l in args.langs if l not in li]
+        if missing:
+            sys.exit(f"unknown languages: {missing}")
+
+    out_root = os.path.join(DATA_ROOT, "devsets")
+    if args.out_root:
+        out_root = args.out_root if os.path.isabs(args.out_root) else os.path.join(REPO_ROOT, args.out_root)
+    manifest_path = os.path.join(out_root, "MANIFEST.json")
+    manifest = {"split": "dev", "builds": [], "punctuation_file": {
+        "path": PUNCTUATION_FILE,
+        "sha256": hashlib.sha256(open(PUNCTUATION_FILE, "rb").read()).hexdigest(),
+        "n_chars": len(PUNCT_CHARS),
+    }, "d14": {
+        "rule": "every sentence whose normalized form occurs in ANY benchmark "
+                "file of the language is removed from all variants of the "
+                "dataset (docs/STATUS.md D14); clean pass with "
+                "microsplit.devsets.filter_selection_sentences, plus the "
+                "same removal for indices whose corrupted form matches",
+    }}
+    if os.path.exists(manifest_path):
+        manifest = json.load(open(manifest_path, encoding="utf-8"))
+        manifest["split"] = "dev"
+        manifest.setdefault("builds", [])
+
+    devsets = _load_devsets()
+    from microsplit.corpus import EVAL_NORM_VERSION
+    manifest["d14"]["eval_norm_version"] = EVAL_NORM_VERSION
+    # the benchmark tree the D14 filter runs against (the REAL test tree;
+    # read only through microsplit.devsets - hash-level, no test sentence
+    # is printed, copied or stored)
+    evalsets_dir = os.path.join(DATA_ROOT, "evalsets")
+
+    os.makedirs(out_root, exist_ok=True)
+    ud_root = os.path.join(EXTERNAL, "ud", f"v{args.ud_version}")
+    hf_cache = os.path.join(DATA_ROOT, "hf_home")   # dev downloads (Q25)
+    dev_missing = manifest.setdefault(
+        "dev_missing", {"ud": [], "opus100": [], "ersatz": []})
+
+    for lang in langs:
+        row = li[lang]
+        lang_dir = os.path.join(out_root, lang)
+        built = {"lang": lang, "ud_version": args.ud_version, "split": "dev",
+                 "datasets": {}}
+        norms = None   # benchmark norms of the language, read once
+
+        def get_norms():
+            nonlocal norms
+            if norms is None:
+                norms = devsets.benchmark_norms(lang, evalsets_dir)
+            return norms
+
+        if "ud" in args.datasets and (row.get("ud") or "").strip():
+            tb = row["ud"].strip()
+            sents = build_ud(lang, tb, ud_root, split="dev")
+            if sents is None:
+                rec = {"lang": lang, "treebank": tb,
+                       "reason": "no *-ud-dev.conllu in the treebank "
+                                 f"(v{args.ud_version}); contributes nothing"}
+                if rec not in dev_missing["ud"]:
+                    dev_missing["ud"].append(rec)
+                print(f"[ud {lang}] treebank {tb} has no dev split")
+            else:
+                import glob as _g
+                devf = sorted(_g.glob(os.path.join(ud_root, tb, "*-ud-dev.conllu")))[0]
+                blocks = write_dev_cell(lang, "ud", sents, lang_dir,
+                                        args.corruptions, get_norms(), devsets)
+                for name, blk in blocks.items():
+                    built["datasets"][name] = {
+                        **blk, "treebank": tb,
+                        "version": f"v{args.ud_version}",
+                        "source": "https://universaldependencies.org/",
+                        "license": "per-treebank (see treebank README)",
+                        "split": "dev",
+                        "source_file": os.path.relpath(devf, REPO_ROOT),
+                        "corruption": name.split("-corrupted-asr-")[-1]
+                                      if "-corrupted-asr-" in name else "clean",
+                    }
+                _print_dev_cell("ud", lang, blocks["ud"])
+
+        if "opus100" in args.datasets and (row.get("opus100") or "").strip():
+            pair = row["opus100"].strip()
+            try:
+                sents, meta = build_opus100_dev(lang, pair, hf_cache)
+            except Opus100NoValidationSplit as e:
+                rec = {"lang": lang, "pair": pair, "reason": str(e)}
+                if rec not in dev_missing["opus100"]:
+                    dev_missing["opus100"].append(rec)
+                print(f"[opus100 {lang}] {e}")
+                sents = None
+            except Exception as e:
+                print(f"[opus100 {lang}] FAILED: {type(e).__name__}: {e}")
+                sents = None
+            if sents is not None:
+                blocks = write_dev_cell(lang, "opus100", sents, lang_dir,
+                                        args.corruptions, get_norms(), devsets)
+                for name, blk in blocks.items():
+                    built["datasets"][name] = {
+                        **blk, **meta,
+                        "source": "https://huggingface.co/datasets/opus100",
+                        "license": "see HF dataset card (OPUS100, CC-BY-SA "
+                                   "per Zhang et al. 2020; unverified)",
+                        "split": "dev",
+                        "corruption": name.split("-corrupted-asr-")[-1]
+                                      if "-corrupted-asr-" in name else "clean",
+                    }
+                _print_dev_cell("opus100", lang, blocks["opus100"])
+
+        if "ersatz" in args.datasets and lang in ERSATZ_TEST_DATASETS:
+            res = build_ersatz_dev(lang, os.path.join(EXTERNAL, "ersatz-test-suite"))
+            if res is None:
+                rec = {"lang": lang,
+                       "test_file": ERSATZ_TEST_DATASETS[lang],
+                       "reason": "the Ersatz test suite provides no dev file "
+                                 "for this language (only test files)"}
+                if rec not in dev_missing["ersatz"]:
+                    dev_missing["ersatz"].append(rec)
+                print(f"[ersatz {lang}] no dev file in the test suite")
+            else:
+                sents, devf = res
+                blocks = write_dev_cell(lang, "ersatz", sents, lang_dir,
+                                        args.corruptions, get_norms(), devsets)
+                for name, blk in blocks.items():
+                    built["datasets"][name] = {
+                        **blk, "dev_file": devf,
+                        "source": "https://github.com/rewicks/ersatz-test-suite (commit 062b4dc)",
+                        "license": "no LICENSE file in repo; derived from WMT "
+                                   "news test sets (research use)",
+                        "split": "dev",
+                        "corruption": name.split("-corrupted-asr-")[-1]
+                                      if "-corrupted-asr-" in name else "clean",
+                    }
+                _print_dev_cell("ersatz", lang, blocks["ersatz"])
+
+        if built["datasets"]:
+            manifest["builds"] = [b for b in manifest["builds"]
+                                  if b.get("lang") != lang]
+            manifest["builds"].append(built)
+        # write the manifest after every language, also when the language
+        # contributed nothing but dev_missing entries
+        json.dump(manifest, open(manifest_path, "w", encoding="utf-8"),
+                  indent=2, ensure_ascii=False)
+
+    print(f"manifest -> {manifest_path}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", nargs="+", required=True, help="ISO codes, or 'all'")
     ap.add_argument("--ud-version", default="2.13", choices=["2.10", "2.13"])
-    ap.add_argument("--datasets", nargs="+", default=["ud", "opus100", "ersatz", "ted2020"],
-                    choices=["ud", "opus100", "ersatz", "ted2020", "tweets", "code-switching"])
+    ap.add_argument("--split", choices=["test", "dev"], default="test",
+                    help="test = the benchmark tree (data/sateval/evalsets, the "
+                         "authors' test splits; default, unchanged); dev = the "
+                         "development mirror (data/sateval/devsets: UD dev "
+                         "conllu, opus100 validation, the Ersatz dev files, "
+                         "D14-filtered against the benchmark)")
+    ap.add_argument("--datasets", nargs="+", default=None,
+                    choices=["ud", "opus100", "ersatz", "ted2020", "tweets", "code-switching"],
+                    help="default: ud opus100 ersatz ted2020 (test) / "
+                         "ud opus100 ersatz (dev; TED-2020, tweets and "
+                         "code-switching are not part of the dev mirror, D4)")
     ap.add_argument("--code-switching-pairs", nargs="+", default=["es-en", "tr-de"],
                     choices=["es-en", "tr-de"])
     ap.add_argument("--tweets-seed", type=int, default=42,
                     help="shuffle seed for the Slovenian tweets 50/50 split (authors: unseeded)")
-    ap.add_argument("--corruptions", nargs="+", default=["char", "moses"],
-                    choices=["char", "moses", "mosesne", "none"])
-    ap.add_argument("--out-root", default=None,
-                    help="default: data/sateval/evalsets (use a separate root for UD-version comparisons)")
+    ap.add_argument("--corruptions", nargs="+", default=None,
+                    choices=["char", "moses", "mosesne", "none"],
+                    help="default: char moses (test) / char moses mosesne (dev "
+                         "= every corrupted variant the test tree has)")
+    ap.add_argument("--out-root", "--out", default=None,
+                    help="default: data/sateval/evalsets (test) / "
+                         "data/sateval/devsets (dev); use a separate root for "
+                         "UD-version comparisons")
     args = ap.parse_args()
+
+    if args.split == "dev":
+        if args.datasets is None:
+            args.datasets = ["ud", "opus100", "ersatz"]
+        bad = [d for d in args.datasets if d not in ("ud", "opus100", "ersatz")]
+        if bad:
+            sys.exit(f"--split dev builds only ud/opus100/ersatz (TED-2020, "
+                     f"tweets and code-switching are dropped from the main "
+                     f"table by D4): refused {bad}")
+        if args.corruptions is None:
+            args.corruptions = ["char", "moses", "mosesne"]
+        if "none" in args.corruptions:
+            sys.exit("--split dev builds every corrupted variant the test side "
+                     "has: --corruptions none is not valid for the dev mirror")
+        return main_dev(args)
+
+    if args.datasets is None:
+        args.datasets = ["ud", "opus100", "ersatz", "ted2020"]
+    if args.corruptions is None:
+        args.corruptions = ["char", "moses"]
 
     li = read_language_info()
     langs = [l for l in li.keys() if args.langs == ["all"] or l in args.langs]
