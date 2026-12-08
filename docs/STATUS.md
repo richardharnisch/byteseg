@@ -164,7 +164,8 @@ size as more layers or as wider channels); (4) int8 vs fp32 of the final
 student (accuracy on dev and speed, no training); (5) the BRIEF's
 "embedding initialization" has no counterpart in a byte model with a
 256-row embedding table and no tokenizer; it is replaced by soft teacher
-targets vs hard teacher labels (thresholded at the teacher's 0.025),
+targets vs hard teacher labels (thresholded at the -sm teacher's library
+threshold 0.25),
 which tests the distillation choice the paper makes. Reported with
 paired-bootstrap CIs on dev; the test set is not used for ablations.
 
