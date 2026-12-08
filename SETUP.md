@@ -67,19 +67,19 @@ git already.
 | MultiLegalSBD (`data/sateval/external/MultiLegalSBD/`) | 579 MB | F | GitHub @ `cd96f979` |
 | CanVEC, Denglisch (`.../code-switching/`) | 200 MB | F | GitHub @ `7059d2a8` / `09101305` |
 | Miami es-en conllu (`.../code-switching/UD_Spanish_English-Miami/`) | 1 MB | F | GitHub raw URL + sha256 |
-| UD v2.10 + v2.13 official tarballs (`.../ud_official/`) | 985 MB | F | LINDAT handles 11234/1-4611, 11234/1-5160 + sha256 |
+| UD v2.10 + v2.13 official tarballs (`.../ud_official/`) | 985 MB | F | LINDAT bitstream content URLs, handles 11234/1-4758 (v2.10), 11234/1-5287 (v2.13) + sha256 |
 | per-treebank eval UD (`.../ud/v2.10, v2.13`) | 666 MB | F | `scripts/sateval/fetch_ud.py` (GitHub tags r2.10 / r2.13) |
 | OPUS100 parquet (`.../hf_cache/`) | 160 MB | F | HF `opus100` @ `805090dc`; sha256 in `evalsets/MANIFEST.json` |
 | TED-2020 mono `.txt.gz` (`.../hf_cache/ted2020/`) | 190 MB | F | object.pouta.csc.fi + sha256 (`ASSETS.sha256`) |
 | tweets sr/sl (`.../short-sequences/`) | 40 MB | F | CLARIN.SI bitstream URLs (handles 11356/1794, 11356/1732) + sha256 |
 | SEPP-NLG official zip (`data/sepp/raw/`) | 482 MB | **A** | `gh release download artifacts-2026-12` (fallback: SWITCHdrive WebDAV, `scripts/sepp/download.sh`) |
 | SEPP extracted TSVs (`data/sepp/extracted/`) | 2.0 GB | R | `scripts/sepp/download.sh` (unzips the zip) |
-| sat-{1l,3l,12l}{,-sm} HF models (default HF cache) | 7 GB | F | HF revisions pinned in `fetch_assets.sh hf` (respects `HF_HOME`) |
+| sat-{1l,3l,12l}{,-sm} HF models (default HF cache) | 7 GB | F | HF revisions pinned in `fetch_assets.sh hf` (respects `HF_HOME`); also writes `refs/main` while the Hub `main` == the pin, so `HF_HUB_OFFLINE=1` loads that resolve `main` work |
 | sat-1l, sat-1l-sm, xlm-roberta-base files (`data/sateval/hf_home/`) | 2.3 GB | F | `fetch_assets.sh hf-sateval` (pinned revisions) |
 | fullstop-punctuation model (`oliverguhr/fullstop-...`) | 1.3 GB | F | HF @ `345e80ad` (envs/fullpunct) |
 | stanza models, 8 languages | 8 GB | F | HF @ pinned revisions (`fetch_assets.sh stanza`) |
 | trankit adapter models (`results/baselines/trankit_models/`) | 2.5 GB | F | `download_trankit_models.py` from HF `uonlp/trankit` @ `1add34e` |
-| UDPipe 1 models (`results/baselines/udpipe_models/`) | 216 MB | F | LINDAT handle 11234/1-3131 + sha256 |
+| UDPipe 1 models (`results/baselines/udpipe_models/`) | 216 MB | F | LINDAT bitstream content URLs, handle 11234/1-3131 + sha256 |
 | NLTK punkt_tab (`~/nltk_data/`) | 1 MB | F | `nltk.download('punkt_tab')` |
 | spaCy model wheels (8 models) | 500 MB | F | direct GitHub URLs inside `requirements/main.txt` |
 | ersatz runtime models (`~/.ersatz/`) | 99 MB | F | rewicks/ersatz-models + sha256 (`ASSETS.home.sha256`) |

@@ -98,6 +98,43 @@ print(f"[hf] {repo}@{rev[:12]} -> {snapshot_download(repo_id=repo, revision=rev,
 PYEOF
 }
 
+hf_refs_main () {  # hf_refs_main <repo id> <pinned sha>
+  # A snapshot downloaded at a pinned commit sha leaves no refs/main in the
+  # HF cache, so a later load with HF_HUB_OFFLINE=1 (which resolves the
+  # revision 'main') fails with "couldn't find them in the cached files".
+  # Write refs/main containing the pinned sha ONLY when the Hub's current
+  # main commit IS the pinned sha; otherwise warn with both shas and write
+  # nothing. If the Hub cannot be reached, warn and continue.
+  "$PY" - "$@" <<'PYEOF'
+import os
+import sys
+from huggingface_hub import HfApi, constants
+
+repo, pinned = sys.argv[1], sys.argv[2]
+ref_path = os.path.join(
+    constants.HF_HUB_CACHE, "models--" + repo.replace("/", "--"), "refs", "main"
+)
+try:
+    main_sha = HfApi().model_info(repo_id=repo, revision="main").sha
+except Exception as e:  # noqa: BLE001
+    print(f"[hf-refs] WARNING {repo}: cannot reach the Hub to look up 'main' "
+          f"({type(e).__name__}: {e}); refs/main not written")
+    sys.exit(0)
+if main_sha != pinned:
+    print(f"[hf-refs] WARNING {repo}: Hub main is {main_sha} but the pinned "
+          f"snapshot is {pinned}; refs/main NOT written (offline loads that "
+          f"resolve 'main' will not find this snapshot)")
+    sys.exit(0)
+if os.path.exists(ref_path) and open(ref_path).read() == pinned:
+    print(f"[hf-refs] {repo}: refs/main already -> {pinned}")
+    sys.exit(0)
+os.makedirs(os.path.dirname(ref_path), exist_ok=True)
+with open(ref_path, "w") as f:
+    f.write(pinned)
+print(f"[hf-refs] {repo}: wrote refs/main -> {pinned} (Hub main == pinned)")
+PYEOF
+}
+
 clone_at () {  # clone_at <dest> <url> <commit>
   local dest="$1" url="$2" commit="$3"
   if [ -e "$dest" ]; then echo "[skip] $dest"; return 0; fi
@@ -187,8 +224,17 @@ fi
 # =========================================================================
 if want ud-tarballs; then
 echo "== official UD tarballs (sha256 in ASSETS.sha256) =="
-fetch_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-4611/ud-treebanks-v2.10.tgz" data/sateval/external/ud_official/ud-treebanks-v2.10.tgz
-fetch_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-5160/ud-treebanks-v2.13.tgz" data/sateval/external/ud_official/ud-treebanks-v2.13.tgz
+# LINDAT moved to DSpace 7: the old .../repository/xmlui/bitstream/handle/...
+# URLs now answer with the repository web app (HTTP 200, text/html) instead
+# of the file, and the v2.10 tarball sits under a different handle than the
+# one previously pinned (11234/1-4611 is "Universal Dependencies 2.9").
+# Fetch each tarball from its bitstream content URL instead, found via the
+# handle pages: v2.10 = hdl.handle.net/11234/1-4758 ("Universal Dependencies
+# 2.10"), v2.13 = hdl.handle.net/11234/1-5287 ("Universal Dependencies 2.13").
+fetch_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/446344b2-9352-4807-9099-6612418521fb/content" \
+  data/sateval/external/ud_official/ud-treebanks-v2.10.tgz
+fetch_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/b1705579-4ecd-4a7a-854b-438227bc9c67/content" \
+  data/sateval/external/ud_official/ud-treebanks-v2.13.tgz
 fi
 
 # =========================================================================
@@ -221,14 +267,25 @@ fi
 # =========================================================================
 if want hf; then
 echo "== HF model snapshots (revisions pinned; respects \$HF_HOME) =="
+# Each hf_snapshot is followed by hf_refs_main: pinned-sha snapshots get no
+# refs/main from the Hub, which breaks later HF_HUB_OFFLINE=1 loads that
+# resolve 'main' (hf_refs_main writes it only while main == the pin).
 hf_snapshot segment-any-text/sat-1l     9a19799b04da9d9aea976d857da9d5ec97cf71a2
+hf_refs_main segment-any-text/sat-1l    9a19799b04da9d9aea976d857da9d5ec97cf71a2
 hf_snapshot segment-any-text/sat-1l-sm  00a783439c201b20ee91ee1624dc817f1bf0e578
+hf_refs_main segment-any-text/sat-1l-sm 00a783439c201b20ee91ee1624dc817f1bf0e578
 hf_snapshot segment-any-text/sat-3l     a3b7ba6b61881d619989757aea971cde7d3d6a98
+hf_refs_main segment-any-text/sat-3l    a3b7ba6b61881d619989757aea971cde7d3d6a98
 hf_snapshot segment-any-text/sat-3l-sm  137da054051ad9f1eac42025f758db4ac9f22535
+hf_refs_main segment-any-text/sat-3l-sm 137da054051ad9f1eac42025f758db4ac9f22535
 hf_snapshot segment-any-text/sat-12l    ec70032f27b87a26e1ce2907a97eb9c9cf53eab1
+hf_refs_main segment-any-text/sat-12l   ec70032f27b87a26e1ce2907a97eb9c9cf53eab1
 hf_snapshot segment-any-text/sat-12l-sm d70c72a9331b2d5a9e82baad00c64964a23a09bb
+hf_refs_main segment-any-text/sat-12l-sm d70c72a9331b2d5a9e82baad00c64964a23a09bb
 hf_snapshot facebookAI/xlm-roberta-base e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+hf_refs_main facebookAI/xlm-roberta-base e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
 hf_snapshot oliverguhr/fullstop-punctuation-multilang-large 345e80adc07e761d3a35feafd20f2f44a151f453
+hf_refs_main oliverguhr/fullstop-punctuation-multilang-large 345e80adc07e761d3a35feafd20f2f44a151f453
 fi
 
 # =========================================================================
@@ -260,7 +317,31 @@ fi
 
 if want udpipe; then
 echo "== UDPipe 1 models, UD 2.5 bundle 191206 (LINDAT handle 11234/1-3131) =="
-"$PY" scripts/baselines/download_udpipe_models.py
+# LINDAT moved to DSpace 7 (2026): the .../xmlui/bitstream/handle/... URLs
+# used by scripts/baselines/download_udpipe_models.py now answer with the
+# repository web app instead of the file (the polish-pdb download failed
+# that way). Fetch each model from its bitstream content URL instead, as
+# linked on the handle page
+# https://lindat.mff.cuni.cz/repository/handle/11234/1-3131 ; the
+# per-bitstream UUIDs are pinned here and the sha256s stay in ASSETS.sha256.
+for spec in \
+  "english-ewt-ud-2.5-191206.udpipe 8d51e3d3-1f87-47fe-8975-c197ddf7907b" \
+  "english-gum-ud-2.5-191206.udpipe ecd50243-9b53-4254-b4b7-3e8480a060aa" \
+  "french-gsd-ud-2.5-191206.udpipe 75091a21-f175-4a57-8bbd-8f9a12a7d417" \
+  "german-gsd-ud-2.5-191206.udpipe 9aacee5d-a347-42ac-89cf-f509511f8592" \
+  "italian-isdt-ud-2.5-191206.udpipe ee10c62a-01c5-42cb-a8b6-b7751c5da12c" \
+  "polish-pdb-ud-2.5-191206.udpipe 3da49192-d502-483b-8592-66eb503b8e60" \
+  "russian-syntagrus-ud-2.5-191206.udpipe f612687b-e000-4493-b078-b2d8fd9e008c" \
+  "russian-taiga-ud-2.5-191206.udpipe 6a63cf59-05ee-4f51-a26a-12b32e1b152b" \
+  "spanish-ancora-ud-2.5-191206.udpipe 52474ca8-939b-4fcf-80b0-228679464582" \
+  "spanish-gsd-ud-2.5-191206.udpipe 57283bec-66b7-4662-bfc7-c5901f14d1ba" \
+  "turkish-imst-ud-2.5-191206.udpipe 9308edfd-6a11-4774-8dac-c64f13778d2a" \
+; do
+  fname="${spec%% *}"
+  uuid="${spec##* }"
+  fetch_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/$uuid/content" \
+    "results/baselines/udpipe_models/$fname"
+done
 fi
 
 # =========================================================================
@@ -457,8 +538,23 @@ check_gh_commit tobiasbrugger/MultiLegalSBD cd96f9790462e301d0eedf3f48a050c5f531
 check_gh_commit Bak3rLi/CanVEC 7059d2a83622088ed9a607e52f636e26ca2a922f
 check_gh_commit HaifaCLG/Denglisch 091013054fc4c5d40ede8c9692df572459a70832
 check_url "https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish_English-Miami/annotating/not-to-release/en-spa_codeswitched_sentences.conllu"
-check_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-4611/ud-treebanks-v2.10.tgz"
-check_url "https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-5160/ud-treebanks-v2.13.tgz"
+check_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/446344b2-9352-4807-9099-6612418521fb/content"  # ud-treebanks-v2.10.tgz (11234/1-4758)
+check_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/b1705579-4ecd-4a7a-854b-438227bc9c67/content"  # ud-treebanks-v2.13.tgz (11234/1-5287)
+for spec in \
+  "english-ewt-ud-2.5-191206.udpipe 8d51e3d3-1f87-47fe-8975-c197ddf7907b" \
+  "english-gum-ud-2.5-191206.udpipe ecd50243-9b53-4254-b4b7-3e8480a060aa" \
+  "french-gsd-ud-2.5-191206.udpipe 75091a21-f175-4a57-8bbd-8f9a12a7d417" \
+  "german-gsd-ud-2.5-191206.udpipe 9aacee5d-a347-42ac-89cf-f509511f8592" \
+  "italian-isdt-ud-2.5-191206.udpipe ee10c62a-01c5-42cb-a8b6-b7751c5da12c" \
+  "polish-pdb-ud-2.5-191206.udpipe 3da49192-d502-483b-8592-66eb503b8e60" \
+  "russian-syntagrus-ud-2.5-191206.udpipe f612687b-e000-4493-b078-b2d8fd9e008c" \
+  "russian-taiga-ud-2.5-191206.udpipe 6a63cf59-05ee-4f51-a26a-12b32e1b152b" \
+  "spanish-ancora-ud-2.5-191206.udpipe 52474ca8-939b-4fcf-80b0-228679464582" \
+  "spanish-gsd-ud-2.5-191206.udpipe 57283bec-66b7-4662-bfc7-c5901f14d1ba" \
+  "turkish-imst-ud-2.5-191206.udpipe 9308edfd-6a11-4774-8dac-c64f13778d2a" \
+; do
+  check_url "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/${spec##* }/content"  # ${spec%% *} (11234/1-3131)
+done
 check_url "https://drive.switch.ch/public.php/webdav/sepp_nlg_2021_data_v5.zip" -u "g3fMhMZU2uo32mf:"
 check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-train.conllu.gz?sequence=3&isAllowed=y"
 check_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y"
