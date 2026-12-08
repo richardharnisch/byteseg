@@ -58,8 +58,9 @@ total reaches USD 200; then ask the owner.
 | q3-assets | 2026-12-08 07:45 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | running | |
 | q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
 | q5-views-text | 2026-12-08 07:35 | Q5 views part (a): view text via the benchmark's Moses functions | running | |
-| q7-final-eval | 2026-12-08 07:35 | Q7 final-eval review fixes 1 to 7 | running | |
-| **December total** | | | | **1.11** |
+| q7-final-eval | 2026-12-08 07:35 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
+| q9-paper-numbers | 2026-12-08 07:55 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | running | |
+| **December total** | | | | **2.07** |
 
 ## Log
 
