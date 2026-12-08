@@ -154,6 +154,24 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D19 rule (20:45 UTC, written while q26b's SaT runs are in progress and
+before their results are read): which corruption build defines the
+corrupted benchmark and the training views.** The `sacrene` build
+(sacremoses 0.1.0, no escaping) replaces `mosesne` if, on the 28
+corrupted test cells of the 10 reproduction languages with base sat-3l
+(threshold 0.025), its mean |delta| to the released cells is below
+mosesne's (1.79 points over the same 28 cells) AND its mean |delta| on
+the 7 languages other than hi, ko and ru is at most 0.3 points above
+mosesne's on those languages. Reason for the second condition: the two
+builds should agree where the Perl artefacts (Devanagari conjuncts split
+at viramas, Korean words joined; `results/sateval/q26/Q26_CORRUPTED.md`)
+do not apply, so a larger gap there would point to another difference.
+If adopted: the corrupted test and dev cells, the reported noisy numbers
+and the student's corrupted training views all use `sacrene`; `mosesne`
+stays a recorded variant. If not adopted: `mosesne` stays and the paper
+states the artefacts in its Limitations. The outcome is recorded below
+as D19 with the numbers.
+
 **D18 (18:53 UTC, before any student exists): the ablations of BRIEF
 section 4, mapped to the byte family.** All on the Phase-1 languages and
 dev cells, one seed, the Phase-1 winner's size and schedule, each against
