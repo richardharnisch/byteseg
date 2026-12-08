@@ -1,0 +1,313 @@
+# RELEASE: pre-release checks and checklist (Q28)
+
+Written 8 December 2026 (Q28). The definition of done (BRIEF section 9)
+requires that the repository stays private, that no secret is committed
+in any commit of the history (not only the tip), and that the paper is
+anonymous for ARR review. This document describes the four checks that
+make those properties checkable by one command, their current results
+on the real repository, and the release checklist.
+
+## One command before release and before submission
+
+```bash
+bash scripts/release/check_all.sh
+```
+
+It prints one summary line per check and exits non-zero if any fails.
+The full reports go to the terminal (JSON on stdout, human summary on
+stderr) and, for a failing check, to a log file whose path is printed.
+Heavy commands run under `nice -n 19`; expect roughly 3.5 to 8 minutes,
+almost all of it in the secrets scan (5.4k blobs, 1.85 GB of content).
+
+## A. `scripts/release/check_secrets.py`
+
+Scans every blob reachable from any ref (`git rev-list --objects
+--all`, each blob once) for credential patterns, in every commit of
+the history, not only the tip. Blobs larger than 20 MB are skipped but
+listed. The rules:
+
+| rule | what it matches |
+|---|---|
+| `private_key` | `-----BEGIN ... PRIVATE KEY-----` blocks |
+| `github_token` | `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_` tokens |
+| `hf_token` | `hf_` + 30+ alphanumerics |
+| `sk_key` | `sk-`, `sk-ant-`, `sk-proj-` style keys |
+| `assigned_secret` | long base62 values in `*_API_KEY` / `*_TOKEN` / `*_SECRET` / `password`-style variables (OpenAI/Anthropic/Mistral-style keys, also the "config.toml with keys" case) |
+| `aws_key` | `AKIA`/`ASIA`/`ABIA`/`ACCA` + 16 |
+| `url_credentials` | `scheme://user:pass@host` |
+| `filename:...` | login files by name: `.env`, `.netrc`, `id_rsa*`, `*.pem`, `*.p12`, `auth.json`, `credentials.json`, `.credentials.json` |
+| `corpus_text` | tracked files under `data/corpus/` that contain corpus text (JSON `text`/`content`/`body` records or raw natural-language text, raw or zstd/gzip/xz/bzip2-compressed); the corpus is not redistributed, and a corpus file that cannot be decoded is reported as well (fail closed) |
+
+Secret values are never printed: every excerpt is the first 4
+characters of the matched value followed by `***`. Each finding shows
+the rule, the path, the line, the blob sha, the commit that introduced
+it, and whether the blob is in HEAD. Informational sections (never
+affect the exit code): the 20 largest blobs, files over 50 MB in HEAD,
+and the skipped large blobs.
+
+```bash
+.venv/bin/python scripts/release/check_secrets.py            # JSON to stdout
+.venv/bin/python scripts/release/check_secrets.py --json r.json
+.venv/bin/python scripts/release/check_secrets.py --repo DIR  # e.g. a clone
+.venv/bin/python scripts/release/check_secrets.py --no-commits  # faster
+```
+
+Exit status: 0 clean, 1 non-allow-listed findings, 2 operational
+error. Runtime on this repository: about 210 s (5,375 blobs, 5,371
+scanned, 1.85 GB).
+
+### Allow-list
+
+`scripts/release/secrets_allowlist.json` is a JSON array; each entry
+needs the blob sha, the rule name and a reason:
+
+```json
+[{"blob": "<40/64-hex sha>", "rule": "github_token",
+  "reason": "reviewed: fake token in a test fixture"}]
+```
+
+A finding is suppressed only when both blob and rule match an entry;
+stale entries are reported. The list is empty: nothing has been
+reviewed yet. Only the lead adds entries after reviewing the finding
+(the report's masked excerpt plus the file and line are enough to
+decide; never paste the full value into the reason).
+
+## B. `scripts/release/check_anonymity.py`
+
+Scans every `.tex`, `.bib` and `.sty` file under `paper/` (recursive)
+and `paper/main.pdf` for:
+
+- the owner's names and handles (`Richard`, `Harnisch`,
+  `richardharnisch`), case-insensitive, word-bounded (`Richardson`
+  does not match `Richard`);
+- e-mail addresses (masked in the report);
+- the GitHub repository URL (github.com URLs naming the owner's
+  handle or the repository);
+- `/home/` paths (and `/Users/`, the same leak on macOS);
+- machine names (`codeserver`, `DESKTOP-<id>`);
+- "our previous work"-style self-citation phrasing, flagged for
+  review;
+- `\author` content other than the ACL anonymous default (empty,
+  "Anonymous ...", or the template's placeholder block that acl.sty
+  replaces in review mode);
+- an acknowledgements section;
+- the PDF metadata (Author, Creator, Producer, Title, ... via
+  `pdfinfo`, falling back to `pypdf`): a non-anonymous Author or any
+  identifying value is a finding;
+- the PDF text (`pdftotext`, falling back to `pypdf`), page by page.
+
+```bash
+.venv/bin/python scripts/release/check_anonymity.py
+.venv/bin/python scripts/release/check_anonymity.py --paper-dir DIR
+```
+
+Every finding is printed as `file:line` (for the PDF text,
+`file:p<page>`). Exit status: 0 clean, 1 findings, 2 operational
+error. There is no allow-list: anything it reports must be resolved in
+the paper or explicitly accepted by the lead (record the decision
+under "Open findings" below). Runtime: under 1 s.
+
+## C. `scripts/release/check_private.py`
+
+Makes exactly the two unauthenticated HTTPS requests the release
+process allows (`https://github.com/richardharnisch/sat-cascade` and
+`https://api.github.com/repos/richardharnisch/sat-cascade`; no token,
+no cookie, no git credentials). GitHub answers 404 to an anonymous
+request for a private repository and 200 for a public one. Prints
+`PRIVATE (404 to anonymous)` or `PUBLIC` and exits 1 if public (2 if
+the answer could not be determined). Runtime: about 1 s.
+
+## D. `scripts/release/check_all.sh`
+
+Runs A, B, C and the paper number check
+(`scripts/paper/check_numbers.py`), one summary line each, and exits
+non-zero if any fails. The log of a failing check is kept and its path
+printed.
+
+## Current results (8 December 2026, HEAD `0830a271ee`)
+
+A snapshot: the paper and results were being edited by other tasks on
+the same day, so re-run the gate before relying on these numbers.
+`scripts/release/secrets_allowlist.json` is empty, so every finding
+below is live. Nothing was fixed or rewritten; the findings are listed
+for the lead.
+
+### A. check_secrets: FAIL, 8 findings (0 allow-listed)
+
+Scanned 5,375 blobs (5,371; 4 skipped over 20 MB), 208.2 s.
+
+| # | rule | where | blob | commit | in HEAD | excerpt |
+|---|---|---|---|---|---|---|
+| 1 | `assigned_secret` | `data/distill_pilot/corpus/ko/train.txt:1` | `8b293fdd47da` | `a585c2202d` | yes | `f5a2***` |
+| 2 | `assigned_secret` | `data/distill_pilot/raw/ko.jsonl:874` | `c276d768b01b` | `a585c2202d` | yes | `f5a2***` |
+| 3 | `corpus_text` | `data/corpus/samples/smoke1/ru.fw2-00000.jsonl.zst:1` | `efbdeed4ad6c` | `286d36640b` | yes | `Добр***` |
+| 4 | `corpus_text` | `data/corpus/samples/smoke1/ru.fw2-00001.jsonl.zst:1` | `81be938c2253` | `286d36640b` | yes | `- Вы***` |
+| 5 | `corpus_text` | `data/corpus/samples/smoke1/tr.fw2-00000.jsonl.zst:1` | `dff93e2efd5b` | `286d36640b` | yes | `Epil***` |
+| 6 | `corpus_text` | `data/corpus/samples/smoke1/tr.fw2-00001.jsonl.zst:1` | `3a8d276e93d4` | `286d36640b` | yes | `EPDK***` |
+| 7 | `corpus_text` | `data/corpus/samples/smoke1/xh.fw2-00000.jsonl.zst:1` | `78ea4da8fa84` | `286d36640b` | yes | `INKC***` |
+| 8 | `corpus_text` | `data/corpus/samples/smoke1/xh.fw2-00001.jsonl.zst:1` | `e757a1160f9e` | `286d36640b` | yes | `D'An***` |
+
+Informational: no file over 50 MB in HEAD; the 20 largest blobs are 15
+to 23 MiB (results JSONs and the Russian-Taiga training views); the 4
+skipped blobs are `results/runs/pilot-aug/dev_probs.json` (23.2 MiB),
+`results/pilot/eval/micro_cnn.json` (22.7 MiB),
+`results/runs/pilot-aug-smoke/dev_probs.json` (22.5 MiB) and
+`results/pilot/eval/aug.json` (22.3 MiB), all in HEAD.
+
+### B. check_anonymity: FAIL, 15 findings
+
+Scanned 21 source files (19 tex, 1 bib, 1 sty) and `main.pdf` (7
+pages; metadata: Author and Title empty, Creator `LaTeX with
+hyperref`, Producer `pdfTeX-1.40.25`). No GitHub URL, no e-mail, no
+`/home/` path, no self-citation phrasing, and the PDF metadata is
+clean.
+
+| rule | where | excerpt |
+|---|---|---|
+| `acknowledgements` | `paper/acl_latex_example.tex:343` | `\section*{Acknowledgments}` |
+| `author_field` | `paper/acl_latex_example.tex:69` | template placeholder tokens (commented example block) |
+| `machine_name` | `paper/numbers.tex:29`-`39` (11 lines) | `codeserver` |
+| `identity` | `paper/references.bib:403` | `Richard` (cited author "Richard Zens", Moses toolkit paper) |
+| `identity` | `paper/main.pdf:p4` | `Richard` (the same "Richard Zens" citation rendered in the references) |
+
+### C. check_private: PASS
+
+```
+github.com status: 404  api.github.com status: 404
+PRIVATE (404 to anonymous)
+```
+
+### D. check_all: FAIL (A and B red, C and the number check green)
+
+```
+[check_secrets] FAIL 8 finding(s) (0 allow-listed)
+       details: /home/richard/.hermes-sat-cascade/cache/scratch/release_check_check_secrets_taqQQN.log
+[check_anonymity] FAIL 15 finding(s)
+       details: /home/richard/.hermes-sat-cascade/cache/scratch/release_check_check_anonymity_PV9lAM.log
+[check_private] PASS the repository is private
+[check_numbers] PASS All paper numbers match the committed result files.
+RESULT: FAIL at least one release check failed
+```
+
+Exit status 1 (A and B have findings). Wall time of the whole gate:
+136 s with a warm page cache (the standalone cold secrets scan took
+208 s; runtimes are indicative, the machine is shared).
+
+## Lead's decisions on the findings below (8 Dec 2026, 19:50 UTC)
+
+1. and 2. **Allow-listed with reasons** in
+   `scripts/release/secrets_allowlist.json` (8 blobs). The two
+   `assigned_secret` hits are a sample key printed in a public Korean
+   Rails tutorial (Copycopter initializer) inside the pilot's scraped web
+   text: not a credential of this project, and never tested (found
+   credentials are never used). The six `corpus_text` hits are FineWeb-2
+   (ODC-By) smoke fixtures. Nothing is deleted (BRIEF section 6: no
+   deletion of earlier results, no history rewrite). **For the owner
+   before any public release:** decide whether `data/distill_pilot/` and
+   `data/corpus/samples/` are published; the history keeps them either
+   way, so a public release would be a fresh export of the tree, not the
+   private repository itself.
+3. **Rule refined:** machine names are checked outside TeX comments (the
+   rendered paper is what reviewers see; `codeserver` is a generic host
+   name in the provenance comments of `numbers.tex`).
+4. **Rule refined:** the identity rule checks the full name, the surname
+   and the handle; the first name alone matched a cited author.
+5. **Scope refined:** TeX sources are `main.tex` and the files it inputs;
+   the template example file is not part of the submission.
+
+After these changes `check_anonymity.py` reports 0 findings (19:42 UTC).
+
+## Open findings (as reported by Q28 before the lead's decisions)
+
+From check A (all in HEAD, so a `git rm` + release note would remove
+them from the tip, but the history keeps them; the release is a
+private hand-over, not a public archive):
+
+1. `data/distill_pilot/{corpus/ko/train.txt,raw/ko.jsonl}` contain a
+   quoted Ruby configuration snippet inside scraped Korean web text:
+   `config.api_key = "f5a2..."` (32 characters, masked above). It is a
+   tutorial-style key in public web text, almost certainly not a live
+   credential, but it IS a secret-shaped string committed in two
+   tracked files. Decide: remove the quoted snippet from the corpus
+   files and re-derive, or verify the key is dead (e.g. against the
+   service's docs) and allow-list both blobs with the reason.
+2. The six `data/corpus/samples/smoke1/*.jsonl.zst` files contain real
+   FineWeb-2 document text (about 100 k characters per language,
+   Russian, Turkish, Xhosa). The corpus is not redistributed, so
+   tracked corpus text is a release-policy question, not a licensing
+   hole per se (FineWeb-2 is ODC-By). Decide: keep the smoke samples
+   as committed test fixtures and allow-list the six blobs, or stop
+   tracking them. They are also reachable in the history regardless.
+
+From check B (the paper itself is anonymous; the PDF author block
+renders "Anonymous ACL submission", metadata is clean, and no finding
+names the owner):
+
+3. `paper/numbers.tex:29`-`39` mention the machine name `codeserver`
+   in the provenance comments of the hardware macros
+   (`% results/hardware/codeserver.json: ...`). The rendered PDF does
+   not contain the string (the macros' values are used, the comments
+   are not), but ARR gets the source. `numbers.tex` is generated by
+   `scripts/paper/make_numbers.py`, so the fix, if wanted, belongs
+   there (e.g. record the hardware file without the hostname) or the
+   finding is accepted as a non-identifying generic host name.
+4. `paper/references.bib:403` and `paper/main.pdf:p4`: the cited author
+   "Richard Zens" (Koehn et al. 2007, Moses) matches the owner's first
+   name. This is a third-party citation, not an identity leak. The
+   check flags any `Richard` by design (the owner's first name is the
+   specified pattern); either accept the finding as reviewed noise or
+   have the check refined (e.g. skip author fields in `.bib` and
+   reference pages) with the decision recorded here.
+5. `paper/acl_latex_example.tex` is the official ACL template example
+   file, not part of the compiled paper (`main.tex` does not input
+   it). It contains the template's `\section*{Acknowledgments}`
+   example (line 343) and a commented multi-author block (line 69)
+   whose placeholder tokens ("ninth tenth ...") the author rule does
+   not know. Decide: exclude the template files from the submission
+   source tarball (they are documented in `paper/TEMPLATE_SOURCE.md`),
+   or refine the check's file scope, or accept the two findings.
+
+The two `assigned_secret` findings and the six corpus findings are
+allow-listable in `scripts/release/secrets_allowlist.json` once
+reviewed; check B has no allow-list by design.
+
+## Release checklist (BRIEF section 9 item 5, plus the items these
+checks gate)
+
+Section 9 item 5 (Artefacts): Section 8 complete; `pip install .` and
+the reproduction command tested in a fresh clone.
+
+- [ ] Model packaged with `scripts/release/package_model.py` (fp32
+      and int8 students with config, tokenizer and model card),
+      written OUTSIDE the repository (e.g. `$TMPDIR/models`).
+- [ ] Model card TODO fields (training data, results, licence) filled.
+- [ ] Licence decided (compatible with SaT's MIT and the training
+      data terms; `docs/ARR_CHECKLIST.md` B2 TODO).
+- [ ] `pip install .` works in a fresh clone of the released tree.
+- [ ] The one-command reproduction of the main table and the speed
+      table from the released checkpoints passes in that clone.
+- [ ] Release checks green: `bash scripts/release/check_all.sh`
+      (A secrets, B anonymity, C private, paper numbers).
+- [ ] BRIEF section 9 item 6: all tests pass; everything committed and
+      pushed; repository still private (C); `docs/STATUS.md` and
+      `HANDOFF.md` describe the final state; no secrets committed (A)
+      with every finding allow-listed with a reason or removed from
+      the tip.
+
+## Notes and uncertainties
+
+- The 20 MB scan cap means the four 22-23 MiB results JSONs were not
+  pattern-scanned (they are listed). If the release should be
+  paranoid about them, inspect them manually or lower
+  `MAX_SCAN_BYTES`.
+- The secrets scan reads 1.85 GB of blob content; expect ~210 s idle,
+  more under load (it runs at `nice -n 19`).
+- `check_private.py` reports INDETERMINATE (exit 2) on network errors
+  or unexpected statuses (e.g. API rate limiting): re-run before
+  treating that as a result.
+- Tests: `tests/test_release_checks.py` (16 tests) plants fake
+  secrets in old commits of synthetic repositories and checks the
+  masking, the allow-list, the filename rules, the size reporting and
+  the corpus-text rules; the anonymity tests use synthetic LaTeX and
+  hand-crafted PDFs; check C is tested offline through its
+  status-to-verdict mapping. No test touches the network.
