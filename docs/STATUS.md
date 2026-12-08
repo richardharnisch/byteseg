@@ -139,6 +139,55 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D13 (16:24 UTC, before any student has been evaluated on test data):
+G0c FAIL and G0b's numbers move the main line to byte-level students and
+to BRIEF Section 9.1's fallback claim.**
+
+- G0c (`results/distill0_desktop/tables_dev.md`, desktop run of 13:05 to
+  15:17 UTC, exit 0): FAIL under D1 on every cut. Noisy dev F1 A0 -> A1:
+  bench s256 53.08 -> 54.08 (+1.00), bench s64 53.61 -> 54.07 (+0.46),
+  full s256 50.91 -> 53.79 (+2.88), full s64 51.21 -> 54.07 (+2.86); all
+  below +5. Clean: 97.14 -> 96.91 (bench s256). A2 is no better. The run
+  was the specified one (50,552 blocks, one epoch, 1,579 steps, batch 32,
+  lr 3e-5, 7.5M trainable parameters, fp32 on the GPU), and its noisy dev
+  curve is flat after step 250 (51.9, peak 52.9, end 52.2): a capacity
+  limit, matching the previous phase's pilot (`results/pilot/PILOT.md`,
+  "context-or-knowledge framing"). Noisy-text non-inferiority is no longer
+  the primary target.
+- G0b (`results/speed2/timing/summary.json`, 64 configurations, no
+  failures, 15:39:56 UTC): SaT's best matching configuration at point A is
+  int8 per-channel sat-3l-sm, which keeps the accuracy (clean 98.66,
+  noisy 71.06 against fp32 98.75 / 71.02 on the 10-set cut,
+  `results/speed2/int8_accuracy.json`): 7,303 chars/s at 1 thread, 14,946
+  at 4 threads; the 10x bar is therefore about 73,000 and 149,000
+  chars/s. Subword students (XLM-R tokenizer; families s1, s2) peak at
+  19,002 and 38,097 chars/s (s1 4L d256 w128 int8): tokenizer-bound,
+  below the bar at any size. The byte-level ByteFC pilot (54k parameters,
+  0.23 MB) runs at 412,678 and 977,549 chars/s, 5.6x and 6.5x above the
+  bar. G0b passes only through the byte-level family.
+- Accuracy evidence for that family: the pilot, trained on gold data only
+  without teacher targets, scored clean 97.05 against SaT-3L-sm 98.33 on
+  10 UD dev sets, paired difference -1.49 [-1.76, -1.25]; noisy -47.17.
+- Decisions: (1) the main student is byte-level (no tokenizer), sized
+  within the 10x bar at both thread counts, distilled from SaT teacher
+  targets on the web corpus plus gold UD, with corrupted views in
+  training; subword students are kept only as an ablation ("why bytes").
+  (2) The claim pursued is the BRIEF Section 9.1 fallback: at least 10x
+  the end-to-end throughput of int8 sat-3l-sm, clean-text non-inferiority
+  against fp32 sat-3l-sm at stride 256 (the stricter accuracy reference),
+  and the noisy-text gap measured and reported with paired-bootstrap CIs,
+  with the paper explaining why the primary claim failed (G0c, the pilot).
+  If a student also passes on noisy text, the primary claim is reported.
+  (3) Point B is not pursued (clean target 99.2, noisy 83 to 85). (4) The
+  section 7 router (unpunctuated spans to SaT) is optional, decided on dev
+  after Phase 1. (5) Phase 1 compares byte-level sizes and teacher
+  (sat-3l-sm vs sat-12l-sm targets) on dev only.
+- G0b timing note: configuration 20 (`teacher__sat-12l-sm__s256b64__t1`,
+  a point-B reference) ran from 12:59 to about 13:30 while codeserver had
+  repeated OOM kills of subagent processes and the lead's index rebuild
+  (D12); its number is not used for any verdict here, and the paper's
+  speed table comes only from P3 (D7).
+
 **D12 (13:16 UTC, before any Thai training text has been sampled or
 labelled): Thai is decontaminated at character level; the index is rebuilt
 before the full corpus build.** The index's 13-gram and exact-sentence
@@ -264,8 +313,8 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Gate | Item | Pass criterion (research plan Section 5) | Status |
 |---|---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | RUNNING on the desktop, attempt 2 since 13:05:10 UTC (tmux `g0c`, driver PID 12669, `D0_THREADS=12 D0_DEVICE=cuda`; scripts byte-identical to `a9efbb2`; log `results/distill0/driver_desktop.log` there; Q15 estimate 2.5 to 3 h, teacher_corr about 50 min dominates). Attempt 1 (12:29:19) was lost to an OOM kill at 12:54:32 (D11) |
-| G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | RUNNING on codeserver since 11:30 UTC (`run_timing.py` PID 106303, headline preset, 64 configs, `--threads 1 4`, about 4 to 5 h) |
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | **FAIL** (D13): noisy gain +1.00 (bench s256), +0.46 (bench s64), +2.88 / +2.86 (full); clean -0.23 (bench s256). Attempt 2, 13:05:10 to 15:17:19 UTC on the desktop, exit 0, scripts = `a9efbb2`; attempt 1 lost to an OOM kill (D11). Results `results/distill0_desktop/` |
+| G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | **PASS only through the byte-level family** (D13): ByteFC pilot 412,678 / 977,549 chars/s (1 / 4 threads) against int8 sat-3l-sm 7,303 / 14,946 (56x / 65x) and fp32 2,866 / 6,737; best subword student 19,002 / 38,097 (2.6x / 2.5x int8 SaT). 11:30 to 15:39:56 UTC, 64 configurations, no failures; `results/speed2/timing/summary.json` |
 | G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half open:** the -sm released files have no main-table corrupted cells; referee = base-model runs with both Moses variants (D3), queued after G0b on codeserver or on the desktop GPU |
 
 ## Blockers

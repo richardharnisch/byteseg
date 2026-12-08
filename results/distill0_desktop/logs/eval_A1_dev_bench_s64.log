@@ -1,0 +1,22 @@
+English-EWT__clean: nonpara F1 0.9357 (std 0.9450) wall 1.4s
+English-EWT__nopunct_all_lower: nonpara F1 0.3392 (std 0.4406) wall 1.2s
+French-GSD__clean: nonpara F1 0.9789 (std 0.9789) wall 1.5s
+French-GSD__nopunct_all_lower: nonpara F1 0.5083 (std 0.5083) wall 1.5s
+German-GSD__clean: nonpara F1 0.9621 (std 0.9621) wall 1.2s
+German-GSD__nopunct_all_lower: nonpara F1 0.5645 (std 0.5645) wall 1.2s
+Hindi-HDTB__clean: nonpara F1 0.9867 (std 0.9867) wall 1.5s
+Hindi-HDTB__nopunct_all_lower: nonpara F1 0.8740 (std 0.8740) wall 1.5s
+Italian-ISDT__clean: nonpara F1 0.9235 (std 0.9235) wall 1.4s
+Italian-ISDT__nopunct_all_lower: nonpara F1 0.3392 (std 0.3392) wall 1.2s
+Korean-Kaist__clean: nonpara F1 0.9987 (std 0.9987) wall 3.1s
+Korean-Kaist__nopunct_all_lower: nonpara F1 0.9877 (std 0.9877) wall 3.5s
+Polish-PDB__clean: nonpara F1 0.9968 (std 0.9968) wall 1.8s
+Polish-PDB__nopunct_all_lower: nonpara F1 0.6273 (std 0.6273) wall 1.5s
+Russian-SynTagRus__clean: nonpara F1 0.9490 (std 0.9490) wall 1.4s
+Russian-SynTagRus__nopunct_all_lower: nonpara F1 0.2847 (std 0.2847) wall 1.2s
+Spanish-AnCora__clean: nonpara F1 0.9871 (std 0.9882) wall 1.6s
+Spanish-AnCora__nopunct_all_lower: nonpara F1 0.3300 (std 0.3964) wall 1.3s
+Turkish-IMST__clean: nonpara F1 0.9759 (std 0.9775) wall 1.6s
+Turkish-IMST__nopunct_all_lower: nonpara F1 0.5526 (std 0.5860) wall 1.2s
+MACRO nonpara (dev, bench): clean 0.9694 nopunct_all_lower 0.5407
+wrote /home/richard/sat-cascade-src/results/distill0/eval/A1_dev_bench_s64.json

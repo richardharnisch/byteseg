@@ -1,0 +1,85 @@
+{
+ "kind": "teacher",
+ "model": "sat-3l-sm",
+ "stride": 256,
+ "batch": 64,
+ "threads": 1,
+ "reps": 5,
+ "texts": "bench10clean_onecall",
+ "onnx": "fp32",
+ "id": "teacher__sat-3l-sm__s256b64__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "model_info": {
+  "type": "fastsat+teacher",
+  "model": "sat-3l-sm",
+  "onnx": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+  "onnx_size_mb": 427.756189,
+  "load_s": 3.5194817609954043
+ },
+ "chars": 199448,
+ "warmup_perf_s": 65.47259438000037,
+ "reps_perf_s": [
+  64.5651233430035,
+  64.30834862399934,
+  65.41250367400062,
+  76.56781266100006,
+  74.91452618299809
+ ],
+ "median_perf_s": 65.41250367400062,
+ "min_perf_s": 64.30834862399934,
+ "max_perf_s": 76.56781266100006,
+ "chars_per_s_median": 3049.0806619174587,
+ "chars_per_s_min": 2604.8543515673546,
+ "chars_per_s_max": 3101.432461998685,
+ "per_slice_median_s": {
+  "bench10clean_onecall": 65.41249930299819
+ },
+ "per_slice_chars": {
+  "bench10clean_onecall": 199448
+ },
+ "per_script_chars_per_s": {},
+ "latency_ms": null,
+ "suspends": [],
+ "gates": [
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.20361269175210694
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24829167223404003
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.08648205219650196
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.055664343083271284
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.40320780307351467
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b64__t1 rep5",
+   "waited_s": 15.0,
+   "n_polls": 2,
+   "last_external": 1.4297768122922112
+  }
+ ],
+ "peak_rss_kb": 5996128
+}

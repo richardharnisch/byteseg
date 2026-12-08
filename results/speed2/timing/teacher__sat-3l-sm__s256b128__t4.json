@@ -1,0 +1,85 @@
+{
+ "kind": "teacher",
+ "model": "sat-3l-sm",
+ "stride": 256,
+ "batch": 128,
+ "threads": 4,
+ "reps": 5,
+ "texts": "bench10clean_onecall",
+ "onnx": "fp32",
+ "id": "teacher__sat-3l-sm__s256b128__t4",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "model_info": {
+  "type": "fastsat+teacher",
+  "model": "sat-3l-sm",
+  "onnx": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+  "onnx_size_mb": 427.756189,
+  "load_s": 3.6731393419977394
+ },
+ "chars": 199448,
+ "warmup_perf_s": 30.11611410399928,
+ "reps_perf_s": [
+  31.039461858999857,
+  29.9357428229996,
+  30.650272983999457,
+  30.349334737999015,
+  29.817385075999482
+ ],
+ "median_perf_s": 30.349334737999015,
+ "min_perf_s": 29.817385075999482,
+ "max_perf_s": 31.039461858999857,
+ "chars_per_s_median": 6571.742073485396,
+ "chars_per_s_min": 6425.626865118162,
+ "chars_per_s_max": 6688.983607772469,
+ "per_slice_median_s": {
+  "bench10clean_onecall": 30.34932950700022
+ },
+ "per_slice_chars": {
+  "bench10clean_onecall": 199448
+ },
+ "per_script_chars_per_s": {},
+ "latency_ms": null,
+ "suspends": [],
+ "gates": [
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.27554111388071734
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.3132375991419658
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.23400901944587016
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24203866102961236
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.30557353877093796
+  },
+  {
+   "label": "teacher__sat-3l-sm__s256b128__t4 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2894047860292135
+  }
+ ],
+ "peak_rss_kb": 10779188
+}

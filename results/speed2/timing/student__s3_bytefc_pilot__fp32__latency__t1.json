@@ -1,0 +1,265 @@
+{
+ "kind": "student",
+ "student": "s3_bytefc_pilot",
+ "onnx_file": "/home/richard/sat-cascade/results/speed2/students/s3_bytefc_pilot.onnx",
+ "ckpt": "/home/richard/sat-cascade/results/runs/pilot-aug/best.pt",
+ "threads": 1,
+ "reps": 30,
+ "texts": "latency",
+ "onnx": "fp32",
+ "id": "student__s3_bytefc_pilot__fp32__latency__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "model_info": {
+  "type": "student",
+  "student": "s3_bytefc_pilot",
+  "onnx": "/home/richard/sat-cascade/results/speed2/students/s3_bytefc_pilot.onnx",
+  "onnx_size_mb": 0.225296,
+  "load_s": 0.856662600999698
+ },
+ "chars": 1100,
+ "warmup_perf_s": 0.004431496003235225,
+ "reps_perf_s": [
+  0.0023137009993661195,
+  0.002208998004789464,
+  0.002295682999829296,
+  0.0022816600030637346,
+  0.0023833110026316717,
+  0.002357798999582883,
+  0.0023497410002164543,
+  0.0024081899973680265,
+  0.0024597690062364563,
+  0.00243264500022633,
+  0.0025575050021870993,
+  0.0023558009997941554,
+  0.002350255999772344,
+  0.002534831997763831,
+  0.002374304000113625,
+  0.0023513990017818287,
+  0.0023437000054400414,
+  0.0024288309941766784,
+  0.0023917590006021783,
+  0.002394276001723483,
+  0.0024368739977944642,
+  0.002465892001055181,
+  0.002467084996169433,
+  0.0024167200026568025,
+  0.0024858480028342456,
+  0.0024970230006147176,
+  0.0024705670002731495,
+  0.0024191720003727823,
+  0.002438822004478425,
+  0.0024512059972039424
+ ],
+ "median_perf_s": 0.0024167200026568025,
+ "min_perf_s": 0.002208998004789464,
+ "max_perf_s": 0.0025575050021870993,
+ "chars_per_s_median": null,
+ "chars_per_s_min": null,
+ "chars_per_s_max": null,
+ "per_slice_median_s": {
+  "prefix100": 0.0005221960018388927,
+  "prefix1000": 0.0018804770006681792
+ },
+ "per_slice_chars": {
+  "prefix100": 100,
+  "prefix1000": 1000
+ },
+ "per_script_chars_per_s": {},
+ "latency_ms": {
+  "prefix100": 0.5221960018388927,
+  "prefix1000": 1.8804770006681792
+ },
+ "suspends": [],
+ "gates": [
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2476615808991336
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24766981735455784
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24768202277488927
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24769497064603208
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24770784448097827
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24772076432676005
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep6",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24773357515064276
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep7",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24774679649931408
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep8",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24776011005677034
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep9",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24777332005186992
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep10",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24778697272771155
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep11",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24780054381255745
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep12",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2478140137786421
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep13",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24782789626740076
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep14",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24784110393385206
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep15",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2478553027570104
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep16",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24786920894501774
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep17",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24788246999236518
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep18",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24789570145536666
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep19",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24790911799161486
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep20",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24792276892673626
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep21",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2479368748043448
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep22",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2479503725086437
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep23",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24796416077010652
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep24",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24797865592804758
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep25",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24799204823077914
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep26",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2480058639032925
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep27",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24801940532421074
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep28",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24803671653674608
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep29",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24805066838248557
+  },
+  {
+   "label": "student__s3_bytefc_pilot__fp32__latency__t1 rep30",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24806448704560635
+  }
+ ],
+ "peak_rss_kb": 242400
+}

@@ -1,0 +1,97 @@
+split dev: tables ['bench_s256', 'bench_s64', 'full_s256', 'full_s64']
+== bench_s256 (arms: A0, A1, A2) ==
+macro nonpara clean: A0 97.14 [92.57, 97.92]  A1 96.91 [92.72, 97.71]  A2 96.94 [93.08, 97.72]
+macro nonpara nopunct_all_lower: A0 53.08 [48.09, 54.55]  A1 54.08 [48.89, 55.64]  A2 54.87 [49.26, 56.44]
+  English-EWT__clean: A0 93.02  A1 93.57  A2 93.57
+  French-GSD__clean: A0 97.89  A1 97.89  A2 97.89
+  German-GSD__clean: A0 96.59  A1 96.21  A2 96.21
+  Hindi-HDTB__clean: A0 98.67  A1 98.67  A2 98.67
+  Italian-ISDT__clean: A0 93.03  A1 92.57  A2 92.57
+  Korean-Kaist__clean: A0 99.62  A1 99.87  A2 99.87
+  Polish-PDB__clean: A0 99.68  A1 99.68  A2 99.68
+  Russian-SynTagRus__clean: A0 96.42  A1 94.60  A2 94.60
+  Spanish-AnCora__clean: A0 99.15  A1 98.71  A2 98.71
+  Turkish-IMST__clean: A0 97.35  A1 97.36  A2 97.59
+  English-EWT__nopunct_all_lower: A0 33.86  A1 35.06  A2 37.43
+  French-GSD__nopunct_all_lower: A0 48.63  A1 50.79  A2 41.67
+  German-GSD__nopunct_all_lower: A0 54.21  A1 54.62  A2 57.61
+  Hindi-HDTB__nopunct_all_lower: A0 87.43  A1 87.80  A2 87.87
+  Italian-ISDT__nopunct_all_lower: A0 31.91  A1 31.12  A2 35.91
+  Korean-Kaist__nopunct_all_lower: A0 98.51  A1 98.77  A2 98.64
+  Polish-PDB__nopunct_all_lower: A0 60.31  A1 61.51  A2 61.95
+  Russian-SynTagRus__nopunct_all_lower: A0 28.46  A1 31.83  A2 34.98
+  Spanish-AnCora__nopunct_all_lower: A0 32.56  A1 34.45  A2 34.55
+  Turkish-IMST__nopunct_all_lower: A0 54.90  A1 54.83  A2 58.11
+gate verdict D1 (bench cut, stride 256): FAIL - noisy gain +1.00 points (< +5)
+== bench_s64 (arms: A0, A1, A2) ==
+macro nonpara clean: A0 97.21 [92.62, 97.98]  A1 96.94 [92.73, 97.74]  A2 96.94 [93.08, 97.73]
+macro nonpara nopunct_all_lower: A0 53.61 [48.46, 55.10]  A1 54.07 [48.86, 55.61]  A2 54.91 [49.33, 56.50]
+  English-EWT__clean: A0 92.75  A1 93.57  A2 93.57
+  French-GSD__clean: A0 97.89  A1 97.89  A2 97.89
+  German-GSD__clean: A0 96.59  A1 96.21  A2 96.21
+  Hindi-HDTB__clean: A0 98.67  A1 98.67  A2 98.67
+  Italian-ISDT__clean: A0 93.03  A1 92.35  A2 92.35
+  Korean-Kaist__clean: A0 99.87  A1 99.87  A2 99.87
+  Polish-PDB__clean: A0 99.68  A1 99.68  A2 99.68
+  Russian-SynTagRus__clean: A0 96.10  A1 94.90  A2 94.90
+  Spanish-AnCora__clean: A0 100.00  A1 98.71  A2 98.71
+  Turkish-IMST__clean: A0 97.47  A1 97.59  A2 97.59
+  English-EWT__nopunct_all_lower: A0 33.52  A1 33.92  A2 38.23
+  French-GSD__nopunct_all_lower: A0 49.46  A1 50.83  A2 42.19
+  German-GSD__nopunct_all_lower: A0 57.08  A1 56.45  A2 56.80
+  Hindi-HDTB__nopunct_all_lower: A0 87.50  A1 87.40  A2 88.05
+  Italian-ISDT__nopunct_all_lower: A0 34.88  A1 33.92  A2 37.02
+  Korean-Kaist__nopunct_all_lower: A0 98.76  A1 98.77  A2 98.77
+  Polish-PDB__nopunct_all_lower: A0 60.93  A1 62.73  A2 62.82
+  Russian-SynTagRus__nopunct_all_lower: A0 25.40  A1 28.47  A2 35.10
+  Spanish-AnCora__nopunct_all_lower: A0 32.54  A1 33.00  A2 32.12
+  Turkish-IMST__nopunct_all_lower: A0 56.06  A1 55.26  A2 58.05
+gate verdict D1 (bench cut, stride 64): FAIL - noisy gain +0.46 points (< +5)
+== full_s256 (arms: A0, A1, A2) ==
+macro nonpara clean: A0 96.96 [96.22, 97.37]  A1 96.44 [95.71, 96.90]  A2 96.48 [95.75, 96.94]
+macro nonpara nopunct_all_lower: A0 50.91 [48.78, 53.22]  A1 53.79 [51.57, 55.84]  A2 52.90 [50.73, 54.70]
+  English-EWT__clean: A0 87.56  A1 87.65  A2 87.67
+  French-GSD__clean: A0 97.91  A1 97.88  A2 97.88
+  German-GSD__clean: A0 97.94  A1 97.57  A2 97.57
+  Hindi-HDTB__clean: A0 99.49  A1 98.80  A2 98.89
+  Italian-ISDT__clean: A0 96.64  A1 96.05  A2 96.14
+  Korean-Kaist__clean: A0 99.78  A1 99.90  A2 99.88
+  Polish-PDB__clean: A0 97.89  A1 96.10  A2 96.18
+  Russian-SynTagRus__clean: A0 98.41  A1 97.55  A2 97.69
+  Spanish-AnCora__clean: A0 97.22  A1 96.78  A2 96.78
+  Turkish-IMST__clean: A0 96.73  A1 96.09  A2 96.09
+  English-EWT__nopunct_all_lower: A0 40.65  A1 43.08  A2 44.08
+  French-GSD__nopunct_all_lower: A0 42.59  A1 48.25  A2 34.53
+  German-GSD__nopunct_all_lower: A0 51.99  A1 52.83  A2 54.75
+  Hindi-HDTB__nopunct_all_lower: A0 86.10  A1 88.21  A2 87.90
+  Italian-ISDT__nopunct_all_lower: A0 37.53  A1 36.76  A2 39.38
+  Korean-Kaist__nopunct_all_lower: A0 97.60  A1 97.52  A2 97.44
+  Polish-PDB__nopunct_all_lower: A0 39.33  A1 41.92  A2 43.84
+  Russian-SynTagRus__nopunct_all_lower: A0 32.88  A1 41.09  A2 41.62
+  Spanish-AnCora__nopunct_all_lower: A0 30.78  A1 38.60  A2 33.93
+  Turkish-IMST__nopunct_all_lower: A0 49.67  A1 49.67  A2 51.51
+== full_s64 (arms: A0, A1, A2) ==
+macro nonpara clean: A0 97.02 [96.29, 97.43]  A1 96.45 [95.67, 96.95]  A2 96.47 [95.73, 96.96]
+macro nonpara nopunct_all_lower: A0 51.21 [49.02, 53.44]  A1 54.07 [51.80, 56.14]  A2 52.82 [50.61, 54.66]
+  English-EWT__clean: A0 87.90  A1 87.90  A2 88.02
+  French-GSD__clean: A0 97.95  A1 97.88  A2 97.92
+  German-GSD__clean: A0 97.75  A1 97.57  A2 97.57
+  Hindi-HDTB__clean: A0 99.46  A1 99.01  A2 99.06
+  Italian-ISDT__clean: A0 96.55  A1 95.97  A2 95.97
+  Korean-Kaist__clean: A0 99.88  A1 99.90  A2 99.88
+  Polish-PDB__clean: A0 97.93  A1 96.21  A2 96.16
+  Russian-SynTagRus__clean: A0 98.50  A1 97.51  A2 97.60
+  Spanish-AnCora__clean: A0 97.45  A1 96.81  A2 96.78
+  Turkish-IMST__clean: A0 96.88  A1 95.79  A2 95.74
+  English-EWT__nopunct_all_lower: A0 41.25  A1 44.24  A2 44.68
+  French-GSD__nopunct_all_lower: A0 43.00  A1 48.27  A2 33.91
+  German-GSD__nopunct_all_lower: A0 52.92  A1 52.96  A2 54.55
+  Hindi-HDTB__nopunct_all_lower: A0 86.35  A1 88.62  A2 88.20
+  Italian-ISDT__nopunct_all_lower: A0 38.56  A1 37.22  A2 38.47
+  Korean-Kaist__nopunct_all_lower: A0 97.70  A1 97.54  A2 97.42
+  Polish-PDB__nopunct_all_lower: A0 38.96  A1 42.70  A2 43.94
+  Russian-SynTagRus__nopunct_all_lower: A0 31.98  A1 41.06  A2 41.81
+  Spanish-AnCora__nopunct_all_lower: A0 31.04  A1 38.20  A2 33.56
+  Turkish-IMST__nopunct_all_lower: A0 50.36  A1 49.92  A2 51.68
+wrote /home/richard/sat-cascade-src/results/distill0/tables_dev.json
+wrote /home/richard/sat-cascade-src/results/distill0/tables_dev.md

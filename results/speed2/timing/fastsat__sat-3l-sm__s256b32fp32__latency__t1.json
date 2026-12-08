@@ -1,0 +1,265 @@
+{
+ "kind": "fastsat",
+ "model": "sat-3l-sm",
+ "stride": 256,
+ "batch": 32,
+ "threads": 1,
+ "reps": 30,
+ "texts": "latency",
+ "onnx": "fp32",
+ "id": "fastsat__sat-3l-sm__s256b32fp32__latency__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "model_info": {
+  "type": "fastsat",
+  "model": "sat-3l-sm",
+  "onnx": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+  "onnx_size_mb": 427.756189,
+  "load_s": 3.45059761399898
+ },
+ "chars": 1100,
+ "warmup_perf_s": 0.19232700100110378,
+ "reps_perf_s": [
+  0.13546301400492666,
+  0.13797481700021308,
+  0.13859310899715638,
+  0.13936504800221883,
+  0.13336407599854283,
+  0.13772775300458306,
+  0.13835463499708567,
+  0.13730583999858936,
+  0.1381113839961472,
+  0.1373554109959514,
+  0.14053721299569588,
+  0.13753651199658634,
+  0.13758989400230348,
+  0.13733278000290738,
+  0.13783397000224795,
+  0.13729870699899038,
+  0.13777137600118294,
+  0.13556354800675763,
+  0.1385727310043876,
+  0.13816257799771847,
+  0.1375684610029566,
+  0.13778706299490295,
+  0.1381388590016286,
+  0.13778826099587604,
+  0.14003515199874528,
+  0.13792647299851524,
+  0.1377063889958663,
+  0.1377351830014959,
+  0.13737701300124172,
+  0.13732068999524927
+ ],
+ "median_perf_s": 0.13777137600118294,
+ "min_perf_s": 0.13336407599854283,
+ "max_perf_s": 0.14053721299569588,
+ "chars_per_s_median": null,
+ "chars_per_s_min": null,
+ "chars_per_s_max": null,
+ "per_slice_median_s": {
+  "prefix100": 0.014616249995015096,
+  "prefix1000": 0.12310442199668614
+ },
+ "per_slice_chars": {
+  "prefix100": 100,
+  "prefix1000": 1000
+ },
+ "per_script_chars_per_s": {},
+ "latency_ms": {
+  "prefix100": 14.616249995015096,
+  "prefix1000": 123.10442199668614
+ },
+ "suspends": [],
+ "gates": [
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16417543846445315
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16391357861660483
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1637321324961165
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16354844215400266
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1633648005973498
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1631804551745717
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep6",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16300467028132948
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep7",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16282323175217617
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep8",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1626412376391082
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep9",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16246104464894662
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep10",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16228020393928866
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep11",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1621007345423794
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep12",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16191793538502486
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep13",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16173974023088522
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep14",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16156155464186128
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep15",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1613839301638017
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep16",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1612062248994609
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep17",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16102957896010883
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep18",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1608531320655664
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep19",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1606795680233717
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep20",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16050283350713224
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep21",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16032698879174645
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep22",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1601522449621583
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep23",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1599774072487521
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep24",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15980254109900538
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep25",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15962901901259197
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep26",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15945292080299878
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep27",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15928021523148128
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep28",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15910841726459746
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep29",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15893705396384028
+  },
+  {
+   "label": "fastsat__sat-3l-sm__s256b32fp32__latency__t1 rep30",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15876656662024824
+  }
+ ],
+ "peak_rss_kb": 1184212
+}
