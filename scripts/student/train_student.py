@@ -1,0 +1,196 @@
+#!/usr/bin/env python
+"""Train the S1 student (LocalSubwordTransformer) on view-mixed blocks.
+
+CLI over microsplit/student_train.py.  Data: data/student/<name>/<lang>.npz
+(built by scripts/student/build_blocks.py).  Loss: BCE with soft targets
+(target/255) over unmasked (edge-masked) positions.  Optimizer AdamW with
+linear warm-up then cosine decay.  Dev evaluation every --eval-every steps
+on held-out web dev text (teacher clean-view boundaries as gold) in the
+views clean/nopunct_lower/moses_lower through the one-pass inference chunk
+plan; criterion = mean over languages of (clean F1 + mean noisy F1)/2 at
+the single best threshold of the 0.05..0.95 grid.  Resumable via last.pt.
+
+Logs into <out>: train_log.jsonl, dev_log.jsonl, best.pt, best.json,
+last.pt, train_summary.json.
+
+Example:
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 \\
+        .venv/bin/python scripts/student/train_student.py \\
+        --config s1_8L_d192_w128 --data data/student/pilot \\
+        --out results/student/p1a --seed 0 --threads 2 --batch 16 \\
+        --lr 6e-4 --warmup 1000 --epochs 1 --eval-every 500 \\
+        --dev-langs en de fr --dev-chars 60000
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+THREAD_ENV = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+              "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+
+
+def set_thread_env(threads: int) -> None:
+    for v in THREAD_ENV:
+        os.environ[v] = str(int(threads))
+    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(
+        description="Train the S1 student (LocalSubwordTransformer) on "
+                    "view-mixed blocks (see module docstring)")
+    ap.add_argument("--config", required=True,
+                    help="key of students.S1_CONFIGS")
+    ap.add_argument("--data", type=Path, required=True,
+                    help="data/student/<name> (with <lang>.npz files)")
+    ap.add_argument("--out", type=Path, required=True,
+                    help="results/student/<run>/ output directory")
+    ap.add_argument("--langs", nargs="+", default=None,
+                    help="train languages (default: all in the manifest)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--batch", type=int, default=16,
+                    help="blocks per step")
+    ap.add_argument("--lr", type=float, default=6e-4)
+    ap.add_argument("--warmup", type=int, default=1000)
+    ap.add_argument("--max-steps", type=int, default=0,
+                    help="override the step count (smoke/probe runs)")
+    ap.add_argument("--epochs", type=float, default=1.0,
+                    help="passes over the block set (with --max-steps "
+                         "0; default 1)")
+    ap.add_argument("--weight-decay", type=float, default=0.01)
+    ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--embed-init", choices=["pca", "random"],
+                    default="pca")
+    ap.add_argument("--freeze-embed-steps", type=int, default=0)
+    ap.add_argument("--edge-mask", dest="edge_mask",
+                    action=argparse.BooleanOptionalAction, default=True,
+                    help="exclude the first W//2 and last W-1-W//2 "
+                         "positions of every block from the loss "
+                         "(default on)")
+    ap.add_argument("--schedule", choices=["cosine", "linear"],
+                    default="cosine")
+    ap.add_argument("--pos-offsets", dest="pos_offsets",
+                    action=argparse.BooleanOptionalAction, default=True,
+                    help="random per-row position-offset augmentation "
+                         "(default on)")
+    ap.add_argument("--eval-every", type=int, default=500)
+    ap.add_argument("--save-every", type=int, default=500)
+    ap.add_argument("--dev-langs", nargs="+", default=None)
+    ap.add_argument("--dev-chars", type=int, default=120_000)
+    ap.add_argument("--dev-views", nargs="+",
+                    default=["clean", "nopunct_lower", "moses_lower"])
+    ap.add_argument("--dev-batch", type=int, default=16)
+    ap.add_argument("--resume", action="store_true",
+                    help="resume from <out>/last.pt (default: auto if it "
+                         "exists)")
+    ap.add_argument("--fresh", action="store_true",
+                    help="ignore/delete existing state and start over")
+    args = ap.parse_args()
+
+    set_thread_env(args.threads)
+
+    import numpy as np
+    import torch
+
+    from microsplit import student_data as sdata
+    from microsplit import student_train as st
+    from microsplit.students import S1_CONFIGS
+
+    torch.set_num_threads(args.threads)
+    torch.manual_seed(args.seed)
+
+    cfg = S1_CONFIGS[args.config]
+    data_dir = Path(args.data)
+    manifest_path = data_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    langs = args.langs or [l for l in manifest["langs"]
+                           if (data_dir / f"{l}.npz").exists()]
+    block_tokens = manifest["block_tokens"]
+
+    # ---- block store (lazy per-step reads) --------------------------
+    specs = [(lang, data_dir / f"{lang}.npz") for lang in langs]
+    store = st.BlockStore(specs, block_tokens)
+    n_blocks = store.n_blocks
+    steps_per_epoch = max(1, (n_blocks + args.batch - 1) // args.batch)
+    if args.max_steps > 0:
+        total_steps = args.max_steps
+    else:
+        total_steps = int(steps_per_epoch * args.epochs)
+    print(f"{args.config}: {n_blocks} blocks over {len(langs)} langs, "
+          f"batch {args.batch} -> {total_steps} steps", flush=True)
+
+    # ---- model -------------------------------------------------------
+    t0 = time.perf_counter()
+    model = st.build_model(cfg, embed_init=args.embed_init, seed=args.seed)
+    print(f"model built ({time.perf_counter() - t0:.1f}s, "
+          f"embed-init {args.embed_init})", flush=True)
+
+    # ---- dev packs ---------------------------------------------------
+    # data_root = the dir containing corpus/<lang>/ and targets/<lang>/
+    # (the distill_pilot tree that build_blocks used)
+    data_root = Path(manifest["corpus_root"]).parent
+    dev_packs = {}
+    dev_langs = args.dev_langs or []
+    for lang in dev_langs:
+        dev_packs[lang] = st.load_dev_pack(
+            data_root, lang, args.dev_chars, views=args.dev_views)
+
+    def eval_fn(step: int) -> dict:
+        if not dev_packs:
+            return {"criterion": -1.0, "threshold": None}
+        res = st.evaluate_dev(model, dev_packs,
+                              grid=st.THRESHOLD_GRID)
+        return {"criterion": res["criterion"],
+                "threshold": res["threshold"],
+                "views_summary": res["views_summary"],
+                "f1_by_threshold": res["criterion_by_threshold"],
+                "grid": res["grid"]}
+
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    if args.fresh:
+        for f in ("last.pt", "best.pt", "best.json",
+                  "train_log.jsonl", "dev_log.jsonl",
+                  "train_summary.json"):
+            (out / f).unlink(missing_ok=True)
+
+    # persist the run configuration next to the logs
+    run_cfg = {**vars(args), "config_name": args.config,
+               "block_tokens": block_tokens, "n_blocks": n_blocks,
+               "total_steps": total_steps, "langs": langs,
+               "view_kinds": manifest.get("view_kinds"),
+               "views": manifest.get("views")}
+    run_cfg.pop("data", None)
+    run_cfg["data"] = str(args.data)
+    (out / "run_config.json").write_text(
+        json.dumps(run_cfg, indent=1, ensure_ascii=False, default=str),
+        encoding="utf-8")
+
+    t0 = time.perf_counter()
+    last, summary = st.train(
+        model, store, out, seed=args.seed, threads=args.threads,
+        batch=args.batch, lr=args.lr, warmup=args.warmup,
+        schedule=args.schedule, weight_decay=args.weight_decay,
+        clip=args.clip, total_steps=total_steps,
+        edge_mask_on=args.edge_mask, pos_offsets=args.pos_offsets,
+        save_every=args.save_every, eval_every=args.eval_every,
+        eval_fn=eval_fn if dev_packs else None,
+        resume=not args.fresh, freeze_embed_steps=args.freeze_embed_steps)
+    wall = time.perf_counter() - t0
+    print(f"done: {last} steps in {wall / 60:.1f} min; best "
+          f"{summary['best']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

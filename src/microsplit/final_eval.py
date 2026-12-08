@@ -1,0 +1,669 @@
+"""Final evaluation: any segmenter on SaT's own benchmark, per (lang, dataset,
+variant) cell, with the official scorer and per-block counts for the paired
+bootstrap (paper claim: student NON-INFERIOR to SaT iff the lower bound of the
+95% CI of (student macro F1 - SaT macro F1) is above -0.5 points on clean text
+and -1.0 points on corrupted text; paired bootstrap over evaluation units).
+
+Conventions (results/sateval/SATEVAL.md):
+- eval data: data/sateval/evalsets/<lang>/<dataset>.jsonl; corrupted variant =
+  the `-corrupted-asr-mosesne` files (Moses-noescape, decided by the smoke
+  tests against the authors' released numbers);
+- scorer: microsplit.sateval.evaluate_sentences with exclude_every_k=10,
+  exactly as scripts/sateval/run_repro.py calls it (one joined text per cell);
+- thresholds: fixed per model (SaT -sm models: 0.25, as SATEVAL.md uses;
+  student: from student.json), never tuned on test data;
+- aggregation: per-language mean over the available datasets, macro over
+  languages (sateval.per_language_score / macro_average).
+
+Evaluation units for the bootstrap: BLOCKS of 10 consecutive gold sentences
+(the last block may be shorter).  Block counts (tp, fp, fn) are computed from
+the SAME label/prediction character arrays and the SAME exclude_every_k mask
+that produce the official F1, so summing the block counts reproduces the
+official cell totals exactly (asserted at write time).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, List, Optional, Sequence
+
+import numpy as np
+
+from . import sateval
+
+__all__ = [
+    "BLOCK_SIZE",
+    "EXCLUDE_K",
+    "CORRUPTED_SUFFIX",
+    "SystemSpec",
+    "parse_system",
+    "CellKey",
+    "cell_path",
+    "evalset_path",
+    "load_sentences",
+    "system_boundary_segmenter",
+    "block_counts",
+    "evaluate_cell",
+    "write_cell_json",
+    "load_cell_json",
+    "sha256_file",
+    "log_test_access",
+    "check_test_log",
+    "atomic_write_json",
+]
+
+# ---------------------------------------------------------------------------
+# Protocol constants
+# ---------------------------------------------------------------------------
+
+BLOCK_SIZE = 10        # gold sentences per bootstrap block (last may be short)
+EXCLUDE_K = 10          # evaluate_sentences exclude_every_k (SATEVAL.md)
+CORRUPTED_SUFFIX = "-corrupted-asr-mosesne"   # SATEVAL.md section 4 decision
+SAT_SM_THRESHOLD = 0.25  # fixed threshold of every "-sm" SaT model (SATEVAL.md)
+
+DEFAULT_DATASETS = ["ud", "opus100", "ersatz"]
+DEFAULT_VARIANTS = ["clean", "corrupted"]
+
+# int8 ONNX layout from SPEED2_READY.md / scripts/speed2/quantize_sat.py:
+# results/speed2/int8/<model>.<variant>.onnx  (variant: pertensor|perchannel|matmul_only)
+INT8_ROOT = os.path.join("results", "speed2", "int8")
+
+
+# ---------------------------------------------------------------------------
+# System specs
+# ---------------------------------------------------------------------------
+
+@dataclass
+class SystemSpec:
+    """One segmenter configuration, parsed from a spec string.
+
+    Specs:
+      fastsat:<model>:s<stride>:<fp32|int8>  -- microsplit.fastinfer.FastSat
+           (int8 resolves to results/speed2/int8/<model>.pertensor.onnx;
+            fp32 uses the HF model_optimized.onnx)
+      wtpsplit:<model>                       -- wtpsplit.SaT.split library
+           defaults (stride 64, batch 32); the returned generator is consumed
+      student:<dir>                          -- dir holds model.onnx plus
+           student.json {"config": <S1 config name>, "threshold": <float>};
+           inference via microsplit.students.StudentS1
+    """
+
+    kind: str                  # fastsat | wtpsplit | student
+    model: str                 # HF model name / student dir / ""
+    stride: int = 64
+    precision: str = "fp32"    # fp32 | int8  (fastsat only)
+    extra: dict = field(default_factory=dict)   # student.json contents
+
+    @property
+    def system_id(self) -> str:
+        if self.kind == "fastsat":
+            return f"fastsat:{self.model}:s{self.stride}:{self.precision}"
+        if self.kind == "wtpsplit":
+            return f"wtpsplit:{self.model}"
+        if self.kind == "student":
+            return f"student:{self.model}"
+        raise ValueError(self.kind)
+
+    @property
+    def threshold(self) -> float:
+        """The system's fixed threshold for all corpora."""
+        if self.kind == "student":
+            return float(self.extra["threshold"])
+        # SaT -sm models: 0.25 (SATEVAL.md; wtpsplit's own default)
+        if "-sm" in self.model:
+            return SAT_SM_THRESHOLD
+        # non-sm SaT models keep the library defaults (0.025 / 0.01)
+        from .sat_windows import sat_default_threshold
+        return float(sat_default_threshold(self.model))
+
+    def model_files(self) -> List[Path]:
+        """Model files whose sha256 is recorded in each cell JSON."""
+        files: List[Path] = []
+        if self.kind == "fastsat":
+            files.append(Path(self._fastsat_onnx()))
+        elif self.kind == "wtpsplit":
+            # the HF snapshot dir the library resolves to (config + onnx)
+            snap = _hf_snapshot_dir(self.model)
+            if snap is not None:
+                for name in ("model_optimized.onnx", "config.json"):
+                    p = snap / name
+                    if p.is_file():
+                        files.append(p)
+        elif self.kind == "student":
+            files.append(Path(self.model) / "model.onnx")
+            sj = Path(self.model) / "student.json"
+            if sj.is_file():
+                files.append(sj)
+        return [f for f in files if f.is_file()]
+
+    # -- fastsat helpers ----------------------------------------------------
+    def _fastsat_onnx(self) -> str:
+        if self.precision == "fp32":
+            from .fastinfer import resolve_onnx
+            return str(resolve_onnx(self.model))
+        # int8: SPEED2_READY.md layout results/speed2/int8/<model>.pertensor.onnx
+        root = Path(os.environ.get("SAT_CASCADE_ROOT", "."))
+        p = root / INT8_ROOT / f"{self.model}.pertensor.onnx"
+        if not p.is_file():
+            raise FileNotFoundError(
+                f"int8 ONNX for {self.model} not found at {p}. "
+                "Per SPEED2_READY.md the int8 exports live at "
+                "results/speed2/int8/<model>.pertensor.onnx and are built by "
+                "scripts/speed2/quantize_sat.py; run that script (or pass "
+                ":fp32) to evaluate this configuration."
+            )
+        return str(p)
+
+
+def parse_system(spec: str) -> SystemSpec:
+    """Parse `fastsat:<model>:s<stride>:<fp32|int8>`, `wtpsplit:<model>` or
+    `student:<dir>`; loads student.json for student specs."""
+    parts = spec.split(":")
+    if parts[0] == "fastsat":
+        if len(parts) != 4 or not parts[2].startswith("s"):
+            raise ValueError(
+                f"bad fastsat spec {spec!r}: expected "
+                "fastsat:<model>:s<stride>:<fp32|int8>")
+        model = parts[1]
+        try:
+            stride = int(parts[2][1:])
+        except ValueError:
+            raise ValueError(f"bad stride in {spec!r}: {parts[2]!r}")
+        if parts[3] not in ("fp32", "int8"):
+            raise ValueError(
+                f"bad precision {parts[3]!r} in {spec!r}: expected fp32|int8")
+        return SystemSpec("fastsat", model, stride=stride,
+                          precision=parts[3])
+    if parts[0] == "wtpsplit":
+        if len(parts) != 2:
+            raise ValueError(f"bad wtpsplit spec {spec!r}: expected wtpsplit:<model>")
+        return SystemSpec("wtpsplit", parts[1])
+    if parts[0] == "student":
+        if len(parts) != 2:
+            raise ValueError(f"bad student spec {spec!r}: expected student:<dir>")
+        d = Path(parts[1])
+        if not d.is_dir():
+            raise FileNotFoundError(f"student dir not found: {d}")
+        onnx = d / "model.onnx"
+        if not onnx.is_file():
+            raise FileNotFoundError(f"no model.onnx in student dir {d}")
+        sj = d / "student.json"
+        if not sj.is_file():
+            raise FileNotFoundError(
+                f"no student.json in student dir {d} (needs at least "
+                '{"config": <S1 config name>, "threshold": <float>})')
+        try:
+            extra = json.loads(sj.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"invalid JSON in {sj}: {e}")
+        for key in ("config", "threshold"):
+            if key not in extra:
+                raise ValueError(f"{sj} misses required key {key!r}")
+        return SystemSpec("student", parts[1], extra=extra)
+    raise ValueError(
+        f"unknown system kind {parts[0]!r} in {spec!r}: expected "
+        "fastsat:... | wtpsplit:... | student:...")
+
+
+# ---------------------------------------------------------------------------
+# HF snapshot helper (model file hashing for wtpsplit systems)
+# ---------------------------------------------------------------------------
+
+def _hf_snapshot_dir(model: str) -> Optional[Path]:
+    """Local HF snapshot dir of `segment-any-text/<model>`, if cached."""
+    cache = Path(os.environ.get("HF_HUB_CACHE")
+                 or os.path.expanduser("~/.cache/huggingface/hub"))
+    d = cache / f"models--segment-any-text--{model}"
+    refs = d / "refs" / "main"
+    if not refs.is_file():
+        return None
+    rev = refs.read_text().strip()
+    snap = d / "snapshots" / rev
+    return snap if snap.is_dir() else None
+
+
+# ---------------------------------------------------------------------------
+# Cell addressing / data
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class CellKey:
+    lang: str
+    dataset: str
+    variant: str
+
+    @property
+    def name(self) -> str:
+        return f"{self.dataset}__{self.variant}"
+
+
+def dataset_filename(dataset: str, variant: str) -> str:
+    if variant == "clean":
+        return f"{dataset}.jsonl"
+    if variant == "corrupted":
+        return f"{dataset}{CORRUPTED_SUFFIX}.jsonl"
+    raise ValueError(f"unknown variant {variant!r}: expected clean|corrupted")
+
+
+def evalset_path(root: Path, lang: str, dataset: str, variant: str) -> Path:
+    return Path(root) / lang / dataset_filename(dataset, variant)
+
+
+def cell_path(out_root: Path, system_id: str, key: CellKey) -> Path:
+    return Path(out_root) / system_id / key.lang / f"{key.name}.json"
+
+
+def load_sentences(path: Path) -> List[str]:
+    sents = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                sents.append(json.loads(line))
+    return sents
+
+
+# ---------------------------------------------------------------------------
+# System construction
+# ---------------------------------------------------------------------------
+
+def system_boundary_segmenter(spec: SystemSpec, threads: int,
+                              ) -> Callable[[str], List[int]]:
+    """Build a `text -> boundary positions` callable for the spec.
+
+    The returned positions are in the OFFICIAL scorer's label convention:
+    the boundary label of a predicted segment sits at the segment's cumsum
+    position (sateval.evaluate_sentences sets predictions[cumsum] = 1),
+    i.e. at the FIRST character of the next segment with the separator
+    charged to the preceding segment -- exactly the positions the gold
+    labels use (sateval.get_labels).
+    """
+    if spec.kind == "wtpsplit":
+        from wtpsplit import SaT
+        sat = SaT(spec.model)
+        try:
+            import torch
+            torch.set_num_threads(int(threads))
+        except Exception:
+            pass
+
+        def seg(text: str) -> List[int]:
+            # library defaults (stride 64, batch 32); consume the generator
+            segments = list(sat.split(text, threshold=spec.threshold,
+                                      verbose=False))
+            if "".join(segments) != text:
+                segments = sateval.reconstruct_sentences(text, segments)
+            # official label positions == cumsum of the segment lengths
+            return [int(x) for x in np.cumsum(
+                [len(s) for s in segments])]
+        return seg
+
+    if spec.kind == "fastsat":
+        from .fastinfer import FastSat
+        fs = FastSat(spec.model, onnx_path=spec._fastsat_onnx(),
+                     threads=threads, stride=spec.stride,
+                     threshold=spec.threshold)
+
+        def seg(text: str) -> List[int]:
+            return offsets_to_label_positions(text,
+                                              fs.boundary_offsets(text))
+        return seg
+
+    if spec.kind == "student":
+        from .students import S1_CONFIGS, StudentS1
+        cfg_name = spec.extra["config"]
+        if cfg_name not in S1_CONFIGS:
+            raise ValueError(
+                f"unknown S1 config {cfg_name!r} in student.json; "
+                f"known: {sorted(S1_CONFIGS)}")
+        cfg = S1_CONFIGS[cfg_name]
+        cfg.threshold = float(spec.extra["threshold"])
+        student = StudentS1(cfg, Path(spec.model) / "model.onnx",
+                            threads=threads)
+        # StudentS1.boundary_offsets returns a set for single strings
+        def seg(text: str) -> List[int]:
+            return offsets_to_label_positions(text,
+                                              student.boundary_offsets(text))
+        return seg
+
+    raise ValueError(spec.kind)
+
+
+def offsets_to_label_positions(text: str, raw_offsets) -> List[int]:
+    """FastSat/Student offsets (position AFTER the last non-whitespace
+    character of each predicted segment) -> official label positions.
+
+    wtpsplit's ``indices_to_sentences`` attaches the whitespace run after
+    a boundary character to the LEFT segment, so the segment's cumsum
+    position (the official prediction label) is the first character of the
+    NEXT segment: skip the whitespace run following each raw offset.  The
+    final segment always ends at ``len(text)`` (the last cumsum equals
+    len(text), masked out by evaluate_sentences' last-position rule but
+    needed for the exact re-segmentation).
+    """
+    n = len(text)
+    out = set()
+    for o in sorted(set(int(x) for x in raw_offsets)):
+        j = o
+        while j < n and text[j].isspace():
+            j += 1
+        out.add(j)
+    out.add(n)
+    return sorted(o for o in out if 0 < o <= n)
+
+
+# ---------------------------------------------------------------------------
+# Official scoring with per-block counts
+# ---------------------------------------------------------------------------
+
+def _char_arrays(lang: str, sentences: Sequence[str],
+                 predicted_offsets: Sequence[int]):
+    """Labels and prediction arrays of the official metric path
+    (sateval.get_labels + cumsum of predicted segment lengths), BEFORE the
+    exclude_every_k mask."""
+    labels = sateval.get_labels(lang, sentences)
+    predictions = np.zeros_like(labels)
+    # a predicted boundary at end-offset i is the label at position i
+    # (evaluate_sentences sets predictions[cumsum(len)] = 1 where cumsum is
+    # exactly the end offset of each predicted segment)
+    offs = np.asarray(sorted(set(int(o) for o in predicted_offsets)), dtype=np.int64)
+    keep = (offs >= 0) & (offs < len(predictions))
+    predictions[offs[keep]] = 1
+    return labels, predictions
+
+
+def _exclude_mask(labels: np.ndarray, exclude_every_k: int) -> np.ndarray:
+    """The keep-mask of evaluate_sentences' exclude_every_k branch."""
+    mask = np.ones_like(labels, dtype=bool)
+    if exclude_every_k > 0:
+        true_ends = np.where(labels == 1)[0]
+        remove = true_ends[exclude_every_k - 1::exclude_every_k]
+        mask[remove] = False
+        mask[-1] = False   # last position always excluded
+    return mask
+
+
+def block_counts(lang: str, sentences: Sequence[str],
+                 predicted_offsets: Sequence[int],
+                 block_size: int = BLOCK_SIZE,
+                 exclude_every_k: int = EXCLUDE_K) -> dict:
+    """Official per-cell counts plus per-block (tp, fp, fn).
+
+    Blocks are `block_size` consecutive gold sentences (the last may be
+    shorter).  A prediction/label character position p belongs to the block
+    containing the gold sentence that starts at or before p (positions in
+    the separator between sentences belong to the preceding sentence's
+    block, exactly the information-slicing evaluate_sentences would produce
+    if it scored sentence ranges independently).  All positions masked out
+    by exclude_every_k are excluded from every block.
+
+    The returned per-block counts sum exactly to the totals behind
+    evaluate_sentences' official F1 (asserted by the caller via
+    `assert_counts_match_official`).
+    """
+    separator = sateval.separator_for(lang)
+    # char start of every gold sentence inside the joined text
+    starts = np.cumsum(np.concatenate(
+        [[0], [len(s) + len(separator) for s in sentences[:-1]]]))
+    starts = np.asarray(starts, dtype=np.int64)
+    labels, predictions = _char_arrays(lang, sentences, predicted_offsets)
+    mask = _exclude_mask(labels, exclude_every_k)
+    n_positions = len(labels)
+
+    # sentence index of every char position: positions before the first
+    # sentence start (none, starts[0]==0) belong to sentence 0; position p in
+    # the separator after sentence i belongs to sentence i.
+    sent_idx = np.searchsorted(starts, np.arange(n_positions),
+                               side="right") - 1
+    sent_idx = np.clip(sent_idx, 0, len(sentences) - 1)
+    block_idx = sent_idx // block_size
+
+    active = mask  # positions kept by the exclude mask
+    tp = (labels == 1) & (predictions == 1)
+    fp = (labels == 0) & (predictions == 1)
+    fn = (labels == 1) & (predictions == 0)
+
+    n_blocks = (len(sentences) + block_size - 1) // block_size
+    blocks = []
+    for b in range(n_blocks):
+        sel = active & (block_idx == b)
+        blocks.append({
+            "block": b,
+            "first_sentence": b * block_size,
+            "n_sentences": int(min(block_size, len(sentences) - b * block_size)),
+            "tp": int(np.count_nonzero(sel & tp)),
+            "fp": int(np.count_nonzero(sel & fp)),
+            "fn": int(np.count_nonzero(sel & fn)),
+        })
+    return {
+        "labels": labels,
+        "predictions": predictions,
+        "mask": mask,
+        "blocks": blocks,
+        "starts": starts,
+    }
+
+
+def counts_from_arrays(labels, predictions, mask):
+    tp = int(np.count_nonzero(mask & (labels == 1) & (predictions == 1)))
+    fp = int(np.count_nonzero(mask & (labels == 0) & (predictions == 1)))
+    fn = int(np.count_nonzero(mask & (labels == 1) & (predictions == 0)))
+    return tp, fp, fn
+
+
+def f1_from_counts(tp: int, fp: int, fn: int) -> float:
+    denom = 2 * tp + fp + fn
+    return (2 * tp) / denom if denom > 0 else 0.0
+
+
+def assert_counts_match_official(lang, sentences, predicted_offsets,
+                                  blocks, exclude_every_k=EXCLUDE_K):
+    """Sum of per-block counts == official totals (the ones behind
+    evaluate_sentences' F1)."""
+    labels, predictions = _char_arrays(lang, sentences, predicted_offsets)
+    mask = _exclude_mask(labels, exclude_every_k)
+    tp, fp, fn = counts_from_arrays(labels, predictions, mask)
+    btp = sum(b["tp"] for b in blocks)
+    bfp = sum(b["fp"] for b in blocks)
+    bfn = sum(b["fn"] for b in blocks)
+    assert (btp, bfp, bfn) == (tp, fp, fn), (
+        f"block counts {(btp, bfp, bfn)} != official totals {(tp, fp, fn)}")
+
+
+# ---------------------------------------------------------------------------
+# Cell evaluation
+# ---------------------------------------------------------------------------
+
+def evaluate_cell(lang: str, sentences: Sequence[str],
+                   segmenter: Callable[[str], List[int]],
+                   threshold: float,
+                   block_size: int = BLOCK_SIZE,
+                   exclude_every_k: int = EXCLUDE_K) -> dict:
+    """Run the segmenter on the joined cell text, score officially, compute
+    per-block counts, and verify they sum to the official totals.
+
+    ``segmenter`` returns boundary positions in the official label
+    convention (cumsum of the predicted segment lengths; the final position
+    ``len(text)`` may or may not be included -- it is masked out by the
+    scorer's last-position rule either way).
+    """
+    separator = sateval.separator_for(lang)
+    text = separator.join(sentences)
+
+    t0 = time.perf_counter()
+    positions = segmenter(text)
+    elapsed = time.perf_counter() - t0
+    positions = sorted(set(int(o) for o in positions))
+    # the final cumsum position len(text) completes the re-segmentation but
+    # is never a scored boundary; strip a leading 0 (empty first segment)
+    positions = [p for p in positions if 0 < p <= len(text)]
+    if not positions or positions[-1] != len(text):
+        positions = sorted(set(positions) | {len(text)})
+
+    # predictions as segments for the OFFICIAL scorer call
+    predicted_sentences = _segments_from_positions(text, positions)
+
+    # official score, exactly as run_repro.py computes it
+    f1, info = sateval.evaluate_sentences(
+        lang, sentences, predicted_sentences, exclude_every_k=exclude_every_k)
+
+    # per-block counts from the same label/prediction arrays
+    bc = block_counts(lang, sentences, positions, block_size=block_size,
+                      exclude_every_k=exclude_every_k)
+    assert_counts_match_official(lang, sentences, positions, bc["blocks"],
+                                 exclude_every_k=exclude_every_k)
+
+    return {
+        "f1": float(f1),
+        "precision": float(info["precision"]),
+        "recall": float(info["recall"]),
+        "n_sentences": len(sentences),
+        "n_chars": len(text),
+        "predicted_offsets": positions,
+        "blocks": bc["blocks"],
+        "seconds": elapsed,
+        "threshold": float(threshold),
+    }
+
+
+def _segments_from_positions(text: str, positions: Sequence[int]) -> List[str]:
+    """Exact re-segmentation of `text` cut at the given cumsum positions
+    (official label convention: position p ends a segment at text[:p])."""
+    out = []
+    prev = 0
+    for o in sorted(set(int(x) for x in positions)):
+        if o <= prev or o > len(text):
+            raise ValueError(f"position {o} out of range (prev {prev}, len {len(text)})")
+        out.append(text[prev:o])
+        prev = o
+    if prev != len(text):
+        out.append(text[prev:])
+    # de-dup guard: ''.join(out) == text by construction
+    assert "".join(out) == text
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Cell JSON I/O (atomic)
+# ---------------------------------------------------------------------------
+
+def atomic_write_json(path: Path, obj) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        os.replace(tmp, str(path))
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_cell_json(path: Path, *, spec_str: str, system: SystemSpec,
+                    key: CellKey, result: dict, evalset: Path,
+                    extra: Optional[dict] = None) -> None:
+    model_files = {}
+    for f in system.model_files():
+        try:
+            model_files[str(f)] = {"sha256": sha256_file(f),
+                                   "bytes": f.stat().st_size}
+        except OSError as e:
+            model_files[str(f)] = {"error": str(e)}
+    doc = {
+        "system": spec_str,
+        "system_id": system.system_id,
+        "lang": key.lang,
+        "dataset": key.dataset,
+        "variant": key.variant,
+        "threshold": result["threshold"],
+        "evalset": str(evalset),
+        "evalset_sha256": sha256_file(evalset) if Path(evalset).is_file() else None,
+        "n_sentences": result["n_sentences"],
+        "n_chars": result["n_chars"],
+        "f1": result["f1"],
+        "precision": result["precision"],
+        "recall": result["recall"],
+        "seconds": result["seconds"],
+        "exclude_every_k": EXCLUDE_K,
+        "block_size": BLOCK_SIZE,
+        "model_files": model_files,
+        "predicted_offsets": result["predicted_offsets"],
+        "blocks": result["blocks"],
+    }
+    if extra:
+        doc.update(extra)
+    atomic_write_json(path, doc)
+
+
+def load_cell_json(path: Path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# Test-set access log (one logged test evaluation per configuration)
+# ---------------------------------------------------------------------------
+
+def check_test_log(log_path: Path, system_id: str, key: CellKey,
+                    rerun_reason: Optional[str]) -> None:
+    """Refuse if `system_id` already has an entry for this cell, unless a
+    rerun reason is given."""
+    if rerun_reason:
+        return
+    if not Path(log_path).is_file():
+        return
+    cell_name = f"{key.lang}/{key.name}"
+    with open(log_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if rec.get("system_id") == system_id and rec.get("cell") == cell_name:
+                raise SystemExit(
+                    f"REFUSING to re-evaluate test cell {cell_name} for "
+                    f"system {system_id}: already logged at "
+                    f"{rec.get('timestamp')} (research standard: evaluate "
+                    "each final configuration on test once). Pass "
+                    '--rerun-reason "..." to override; the reason is logged.')
+
+
+def log_test_access(log_path: Path, *, system_id: str, spec: str,
+                    key: CellKey, git_commit: str, command_line: str,
+                    rerun_reason: Optional[str] = None) -> None:
+    """Append one JSON line per evaluated test cell."""
+    rec = {
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "system_id": system_id,
+        "spec": spec,
+        "cell": f"{key.lang}/{key.name}",
+        "git_commit": git_commit,
+        "command_line": command_line,
+    }
+    if rerun_reason:
+        rec["rerun_reason"] = rerun_reason
+    Path(log_path).parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")

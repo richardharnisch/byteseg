@@ -1,0 +1,173 @@
+#!/usr/bin/env python
+"""Build S1 student training blocks from distill0-format teacher targets.
+
+Turns data/distill_pilot/{corpus,targets}/<lang>/ into view-mixed,
+source-labeled token blocks for the S1 student (see
+microsplit/student_data.py for the design; this script is the CLI).
+
+Per language, writes <out>/<lang>.npz (atomically):
+    ids     int32 [N, block_tokens]
+    targets uint8 [N, block_tokens]
+    view    uint8 [N]   (index into manifest['view_kinds'])
+    source  uint8 [N]   (0 web, 1 gold)
+plus <out>/manifest.json (counts per view/source, chars, tokens, seeds,
+input file sha256s, the exact command).
+
+Example (the pilot mix, task spec):
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 \\
+        .venv/bin/python scripts/student/build_blocks.py \\
+        --langs en de fr \\
+        --views clean:0.34,moses_lower:0.33,nopunct_lower:0.17,lower:0.08,moses_nopunct:0.08 \\
+        --piece-chars 3000 --block-tokens 512 \\
+        --gold-ud none --seed 0 --out data/student/pilot
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+THREAD_ENV = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+              "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+
+
+def set_thread_env(threads: int) -> None:
+    for v in THREAD_ENV:
+        os.environ[v] = str(int(threads))
+    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(
+        description="Build S1 student training blocks from distill0-format "
+                    "teacher targets (see module docstring)")
+    ap.add_argument("--langs", nargs="+", required=True)
+    ap.add_argument("--corpus-root", type=Path,
+                    default=ROOT / "data" / "distill_pilot" / "corpus")
+    ap.add_argument("--targets-root", type=Path,
+                    default=ROOT / "data" / "distill_pilot" / "targets",
+                    help="with the defaults, --corpus-root/--targets-root "
+                         "combine into the distill_pilot data root")
+    ap.add_argument("--views", default="clean:0.34,moses_lower:0.33,"
+                    "nopunct_lower:0.17,lower:0.08,moses_nopunct:0.08",
+                    help="mixing weights, name:weight comma list, "
+                         "normalized to 1")
+    ap.add_argument("--piece-chars", type=int, default=3000)
+    ap.add_argument("--block-tokens", type=int, default=512)
+    ap.add_argument("--chars-per-lang", type=int, default=0,
+                    help="cap on train chars per language (prefix; the "
+                         "data-size ablation subsets); 0 = no cap")
+    ap.add_argument("--gold-ud", default="none",
+                    help="directory of UD v2.13 conllu train files "
+                         "(layouts: UD_<Language>-<TB>/** or <lang>/**), "
+                         "or 'none' to skip gold supervision")
+    ap.add_argument("--gold-weight", type=float, default=0.1,
+                    help="target gold:web character ratio")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--out", type=Path, required=True,
+                    help="output directory, e.g. data/student/<name>")
+    args = ap.parse_args()
+
+    set_thread_env(args.threads)
+
+    import numpy as np  # noqa: F401
+
+    from microsplit import student_data as sd
+
+    corpus_root = args.corpus_root
+    targets_root = args.targets_root
+    views = sd.parse_view_weights(args.views)
+    kinds = sd.view_kinds_order(views)
+    supported = sd.available_view_kinds()
+    missing = [k for k in kinds if k not in supported]
+    if missing:
+        print(f"WARNING: view kinds {missing} are not available yet "
+              f"(microsplit.views missing or incomplete); proceeding "
+              f"would misrepresent the requested mix.", file=sys.stderr)
+        raise SystemExit(
+            f"refusing to build with unavailable views {missing}; "
+            f"available: {supported}")
+
+    gold_files: dict[str, list[Path]] = {}
+    if args.gold_ud != "none":
+        gold_files = sd.find_gold_files(Path(args.gold_ud), args.langs)
+        for lang in args.langs:
+            if not gold_files.get(lang):
+                print(f"WARNING: no gold conllu train files found for "
+                      f"{lang} under {args.gold_ud}", file=sys.stderr)
+
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    cmd = " ".join([sys.executable] + sys.argv[1:])
+    manifest = {
+        "command": cmd,
+        "langs": args.langs,
+        "corpus_root": str(corpus_root),
+        "targets_root": str(targets_root),
+        "views": {k: float(v) for k, v in views.items()},
+        "view_kinds": kinds,
+        "piece_chars": args.piece_chars,
+        "block_tokens": args.block_tokens,
+        "chars_per_lang": args.chars_per_lang,
+        "gold_ud": args.gold_ud,
+        "gold_weight": args.gold_weight,
+        "seed": args.seed,
+        "per_lang": {},
+        "inputs_sha256": {},
+        "totals": {"blocks": 0, "tokens": 0},
+    }
+
+    for lang in args.langs:
+        t_lang = time.perf_counter()
+        arrays, lang_manifest = sd.build_language(
+            lang=lang,
+            corpus_root=corpus_root,
+            targets_root=targets_root,
+            views=views,
+            piece_chars=args.piece_chars,
+            block_tokens=args.block_tokens,
+            chars_cap=args.chars_per_lang,
+            gold_files=gold_files.get(lang, []),
+            gold_weight=args.gold_weight,
+            seed=args.seed,
+        )
+        # record input hashes (train.txt + clean_train_targets.u8)
+        for rel in (
+            f"corpus/{lang}/train.txt",
+            f"targets/{lang}/clean_train_targets.u8",
+        ):
+            key = f"{lang}/{Path(rel).name}"
+            if key not in manifest["inputs_sha256"]:
+                p = corpus_root.parent / rel
+                manifest["inputs_sha256"][key] = sd.sha256_of_file(p)
+        for f in (gold_files.get(lang) or []):
+            key = f"gold/{lang}/{f.name}"
+            manifest["inputs_sha256"][key] = sd.sha256_of_file(f)
+        sd.savez_atomic(out / f"{lang}.npz", **arrays)
+        manifest["per_lang"][lang] = lang_manifest
+        manifest["totals"]["blocks"] += int(arrays["ids"].shape[0])
+        manifest["totals"]["tokens"] += int(arrays["ids"].size)
+        dt = time.perf_counter() - t_lang
+        print(f"{lang}: {arrays['ids'].shape[0]} blocks "
+              f"({lang_manifest['totals']['source_block_counts']}), "
+              f"{dt:.1f}s", flush=True)
+
+    tmp = out / "manifest.json.tmp"
+    tmp.write_text(json.dumps(manifest, indent=1, ensure_ascii=False),
+                   encoding="utf-8")
+    tmp.replace(out / "manifest.json")
+    print(f"wrote {out}/manifest.json "
+          f"({manifest['totals']['blocks']} blocks total)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

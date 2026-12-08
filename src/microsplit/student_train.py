@@ -1,0 +1,646 @@
+"""Student training: S1 LocalSubwordTransformer from view-mixed blocks.
+
+Trains the S1 student (``students.LocalSubwordTransformer``) on the block
+npz files produced by ``microsplit.student_data`` (via
+``scripts/student/build_blocks.py``): BCE with soft targets (target/255)
+over the unmasked positions of every block, AdamW, linear warm-up then
+cosine decay (documented below), resumable checkpoints, seed-controlled
+block order, and a dev evaluation that runs the student through the
+SAME one-pass chunk plan as inference.
+
+Design decisions (documented; task spec + PHASE1_CPU_PLAN.md):
+
+- **Edge mask (default on).**  A training block of B tokens is a slice
+  of a token stream; its first ``W//2`` and last ``W-1-W//2`` positions
+  lack the full local context that every KEPT token of an inference
+  chunk has (students.local_chunk_plan guarantees full windows inside
+  the chunk).  The loss therefore excludes those positions of every
+  block, so every scored token is scored with exactly the context it
+  would have at inference.  Scored positions per block: B - W + 1.
+
+- **Position handling.**  A block of B tokens is fed at a per-row
+  uniform random offset in [0, max(0, C - B)] on the position axis
+  (``LocalSubwordTransformer.forward_pos``; the S1 configs' chunks are
+  1024/2048 > 512 = B).  Sliding-window attention is translation-
+  equivariant, so the relative window structure is unchanged; the
+  augmentation makes training see every absolute position id the
+  one-pass inference plan uses (kept tokens sit at chunk-local
+  positions [W//2, C - R)).  Disable with --no-pos-offsets (B == C
+  degenerates to offset 0 automatically).
+
+- **Block order (memory-bounded, reproducible).**  All blocks of all
+  languages form one logical concatenation (per-language npz paths +
+  counts).  The order is an affine pseudo-shuffle: block i goes to
+  position (a*i + b) mod N with a coprime to N, a and b drawn from a
+  seeded RNG.  It is computed per step from the shuffled-position range
+  [step*batch, (step+1)*batch) via the modular inverse - the full
+  permutation array is never materialized, and resume needs no replay.
+  Only ``--batch`` blocks are read per step from the UNCOMPRESSED npz
+  (each member read is a direct zip-range read).
+
+- **Optimizer / schedule.**  AdamW (lr --lr, weight_decay
+  --weight-decay, betas (0.9, 0.95)), gradients clipped at --clip
+  (clip_grad_norm_, 0 = off).  Schedule: linear warm-up over --warmup
+  steps then COSINE decay to 0 over the remaining steps (0.5*(1+cos(
+  pi*t)) - the standard transformer choice); --schedule linear
+  switches to linear decay (distill0's schedule).
+
+- **Freeze-embed-steps.**  --freeze-embed-steps K keeps the embedding
+  table frozen (grad zeroed) for the first K steps, then trainable.  A
+  PCA-initialized table benefits from a short freeze while the rest of
+  the model adapts; 0 = never frozen (default).
+
+- **Determinism.**  Given the seed: torch/numpy RNG states are set at
+  start and saved/restored on resume; the block order is a pure
+  function of (seed, n_blocks); the only per-step torch RNG use is the
+  position-offset draw (restored exactly).  Resume equivalence (2+2 ==
+  4 steps, identical parameters) is tested.
+
+- **Dev evaluation (checkpoint selection + threshold).**  On the
+  held-out web dev text of each --dev-langs language (corpus/<lang>/
+  dev.txt, gold = teacher clean-view boundaries thresholded at 0.25 in
+  targets/<lang>/dev_gold.json, exactly what distill0's dev_f1 uses),
+  in the views clean, nopunct_lower and moses_lower (whichever are
+  available), the student runs through the SAME one-pass chunk plan as
+  inference (``students.local_chunk_plan``) in torch; F1 is computed on
+  a threshold grid 0.05..0.95 step 0.05 (metrics2 nonpara counts over
+  10k-char units, distill0.counts_for_offsets).  Dev criterion = mean
+  over languages of (clean F1 + mean noisy F1)/2, evaluated at every
+  threshold on the grid; the criterion reported/logged is its value at
+  the SINGLE threshold that maximizes it, and that threshold is
+  exported with the model.  Logs: train_log.jsonl (step, loss, lr,
+  tokens, tokens/s by perf_counter, elapsed) and dev_log.jsonl.
+
+- **Memory.**  The training data is never loaded whole: blocks are
+  read per step from uncompressed npz.  Dev texts are capped by
+  --dev-chars (default 120_000 = distill0's DEV_EVAL_CHARS).  Peak RSS
+  is dominated by the model (250k x d embedding) + AdamW states + one
+  batch of blocks.
+"""
+from __future__ import annotations
+
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import distill0 as d0
+from . import student_data as sdata
+
+# ---------------------------------------------------------------------------
+# threshold grid
+# ---------------------------------------------------------------------------
+THRESHOLD_GRID = [round(0.05 * k, 2) for k in range(1, 20)]  # 0.05..0.95
+DEV_VIEWS = ("clean", "nopunct_lower", "moses_lower")
+
+
+# ---------------------------------------------------------------------------
+# block order: reproducible affine pseudo-shuffle, lazily materialized
+# ---------------------------------------------------------------------------
+def _coprime_multiplier(m: int, rng: np.random.Generator) -> int:
+    """A random a in [1, m) coprime to m (so a*i+b mod m is a bijection)."""
+    if m <= 2:
+        return 1
+    while True:
+        a = int(rng.integers(1, m))
+        if math.gcd(a, m) == 1:
+            return a
+
+
+class BlockOrder:
+    """Reproducible pseudo-shuffle of [0, n): block i sits at position
+    (a*i + b) % n (a coprime to n, a/b seeded).
+
+    The full permutation array is never materialized: ``blocks_for``'
+    maps a shuffled-position range back to block indices via the
+    modular inverse of a.  This keeps resume trivial (positions are
+    step*batch + 0..batch) and memory O(batch).
+    """
+
+    def __init__(self, n: int, seed: int):
+        self.n = int(n)
+        rng = np.random.default_rng(np.uint64(seed ^ 0x5EEDB10C))
+        if self.n <= 1:
+            self.a, self.b, self.a_inv = 1, 0, 1
+            return
+        self.a = _coprime_multiplier(self.n, rng)
+        self.b = int(rng.integers(0, self.n))
+        self.a_inv = pow(self.a, -1, self.n)
+
+    def position_of(self, block: int) -> int:
+        return int((self.a * block + self.b) % self.n)
+
+    def block_at(self, pos: int) -> int:
+        return int((self.a_inv * (pos - self.b)) % self.n)
+
+    def blocks_for(self, lo: int, hi: int) -> np.ndarray:
+        """Block indices for shuffled positions [lo, hi), in position
+        order (the training step order)."""
+        pos = np.arange(lo, hi, dtype=np.int64)
+        return (self.a_inv * (pos - self.b)) % self.n
+
+
+class BlockStore:
+    """Lazy per-step block reader over the per-language npz files.
+
+    ``specs``: list of (lang, npz path).  Block k of the global
+    concatenation lives in the npz whose range covers k.  npz files are
+    opened once (uncompressed npz members read directly per access;
+    ``np.load`` returns a lazy NpzFile, so only the requested rows are
+    ever in memory).
+    """
+
+    def __init__(self, specs: list[tuple[str, Path]], block_tokens: int):
+        self.specs = [(str(l), Path(p)) for l, p in specs]
+        self.block_tokens = int(block_tokens)
+        self._z: dict[int, "np.lib.npyio.NpzFile"] = {}
+        self.ranges: list[tuple[int, int, int]] = []   # (spec_i, start, n)
+        start = 0
+        for i, (lang, path) in enumerate(self.specs):
+            with np.load(path) as z:
+                n = int(z["ids"].shape[0])
+                bt = int(z["ids"].shape[1])
+            if bt != self.block_tokens:
+                raise ValueError(
+                    f"{path}: block_tokens {bt} != {self.block_tokens}")
+            self.ranges.append((i, start, n))
+            start += n
+        self.n_blocks = start
+
+    def _file(self, i: int):
+        if i not in self._z:
+            self._z[i] = np.load(self.specs[i][1])
+        return self._z[i]
+
+    def get(self, blocks: np.ndarray):
+        """(ids int64 [k, B], targets uint8 [k, B], view uint8 [k],
+        source uint8 [k]) for the given GLOBAL block indices (any
+        order; the caller's order is preserved)."""
+        blocks = np.asarray(blocks, dtype=np.int64)
+        out_ids, out_tgt, out_v, out_s = [], [], [], []
+        by_file: dict[int, list[int]] = {}
+        order_by_file: dict[int, list[int]] = {}
+        for j, b in enumerate(blocks.tolist()):
+            for i, start, n in self.ranges:
+                if start <= b < start + n:
+                    by_file.setdefault(i, []).append(b - start)
+                    order_by_file.setdefault(i, []).append(j)
+                    break
+            else:
+                raise IndexError(f"block {b} out of range")
+        k = blocks.shape[0]
+        ids = np.zeros((k, self.block_tokens), dtype=np.int64)
+        tgt = np.zeros((k, self.block_tokens), dtype=np.uint8)
+        view = np.zeros(k, dtype=np.uint8)
+        source = np.zeros(k, dtype=np.uint8)
+        for i, loc in by_file.items():
+            z = self._file(i)
+            loc_arr = np.asarray(loc, dtype=np.int64)
+            sel_ids = z["ids"][loc_arr]
+            sel_tgt = z["targets"][loc_arr]
+            idx_out = np.asarray(order_by_file[i], dtype=np.int64)
+            ids[idx_out] = sel_ids
+            tgt[idx_out] = sel_tgt
+            view[idx_out] = z["view"][loc_arr]
+            source[idx_out] = z["source"][loc_arr]
+        return ids, tgt, view, source
+
+
+# ---------------------------------------------------------------------------
+# edge mask
+# ---------------------------------------------------------------------------
+def edge_mask(block_tokens: int, window: int) -> np.ndarray:
+    """bool [block_tokens]: True where the loss is scored.
+
+    Excludes the first window//2 and last window-1-window//2 positions
+    of every block, so every scored token has full local context as at
+    inference (one-pass chunks keep [W//2, C-R), each with its full
+    window inside the chunk).
+    """
+    L = window // 2
+    R = window - 1 - window // 2
+    m = np.ones(block_tokens, dtype=bool)
+    m[:L] = False
+    if R:
+        m[block_tokens - R:] = False
+    return m
+
+
+# ---------------------------------------------------------------------------
+# LR schedule
+# ---------------------------------------------------------------------------
+def make_lr_lambda(warmup: int, total: int, schedule: str = "cosine"):
+    """LambdaLR factor: linear warm-up then cosine/linear decay to 0.
+
+    warmup == 0 -> no warm-up.  total <= warmup -> the decay leg is
+    empty (lr holds at 1.0 * base... see lam: t is clamped to [0, 1])."""
+    if schedule not in ("cosine", "linear"):
+        raise ValueError(f"unknown schedule {schedule!r}")
+
+    def lam(step: int) -> float:
+        if warmup > 0 and step < warmup:
+            return step / warmup
+        t = (step - warmup) / max(1, total - warmup)
+        t = min(1.0, t)
+        if schedule == "cosine":
+            return 0.5 * (1.0 + math.cos(math.pi * t))
+        return 1.0 - t
+
+    return lam
+
+
+# ---------------------------------------------------------------------------
+# checkpoint state
+# ---------------------------------------------------------------------------
+class TrainState:
+    """Model + optimizer + scheduler + RNG states, saved atomically."""
+
+    def __init__(self, model, optimizer, scheduler):
+        self.model = model
+        self.optimizer = optimizer
+        self.scheduler = scheduler
+
+    def save(self, path: Path, step: int, extra: dict | None = None):
+        import torch
+
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        doc = {
+            "model": self.model.state_dict(),
+            "optimizer": self.optimizer.state_dict(),
+            "scheduler": self.scheduler.state_dict(),
+            "step": int(step),
+            "torch_rng": torch.get_rng_state(),
+            "numpy_rng": np.random.get_state(),
+        }
+        if extra:
+            doc.update(extra)
+        tmp = path.with_name(path.name + ".tmp")
+        torch.save(doc, tmp)
+        tmp.replace(path)
+
+    def restore(self, path: Path) -> int:
+        import torch
+
+        st = torch.load(path, map_location="cpu", weights_only=False)
+        self.model.load_state_dict(st["model"])
+        self.optimizer.load_state_dict(st["optimizer"])
+        self.scheduler.load_state_dict(st["scheduler"])
+        torch.set_rng_state(st["torch_rng"])
+        np.random.set_state(st["numpy_rng"])
+        return int(st["step"])
+
+
+def soft_bce_loss(logits, targets_u8, scored: np.ndarray | None):
+    """BCE with soft targets (targets/255) over scored positions.
+
+    logits: torch (B, T); targets_u8: numpy (B, T) uint8; scored: bool
+    (T,) edge mask (None = all positions scored).
+    """
+    import torch
+    import torch.nn.functional as F
+
+    tgt = torch.from_numpy(
+        np.asarray(targets_u8, dtype=np.float32) / 255.0)
+    if scored is not None:
+        keep = torch.from_numpy(np.asarray(scored, dtype=bool))
+        logits = logits[:, keep]
+        tgt = tgt[:, keep]
+    return F.binary_cross_entropy_with_logits(logits, tgt)
+
+
+# ---------------------------------------------------------------------------
+# dev evaluation: one-pass chunk plan in torch + threshold-grid F1
+# ---------------------------------------------------------------------------
+def load_dev_pack(data_root: Path, lang: str, dev_chars: int,
+                  views=DEV_VIEWS, make_view=None):
+    """Dev texts + gold per (lang, view): {view: {text, gold}}.
+
+    Gold = the teacher clean-view boundaries of the CLEAN dev text
+    (targets/<lang>/dev_gold.json: gold_clean, i.e. teacher clean-view
+    probabilities thresholded at 0.25 - exactly what distill0's dev_f1
+    uses), restricted to the first dev_chars characters, and mapped
+    onto each noisy view via distill0's offset mapping.
+    """
+    corpus = Path(data_root) / "corpus" / lang
+    tdir = Path(data_root) / "targets" / lang
+    gold_doc = json.loads(
+        (tdir / "dev_gold.json").read_text(encoding="utf-8"))
+    clean_text = (corpus / "dev.txt").read_text(encoding="utf-8")[:dev_chars]
+    gold_clean = [g for g in gold_doc["gold_clean"]
+                  if g <= len(clean_text)]
+    if make_view is None:
+        make_view, _mapper, supported = sdata._load_view_fn()
+    else:
+        supported = views
+    pack = {}
+    for view in views:
+        if view == "clean":
+            pack["clean"] = {"text": clean_text, "gold": gold_clean}
+            continue
+        if view not in supported:
+            continue
+        v = make_view(clean_text, view, lang)
+        mapped = d0.map_offsets_clean_to_corr(gold_clean, v,
+                                              len(clean_text))
+        pack[view] = {"text": v.text, "gold": mapped}
+    return pack
+
+
+def student_char_probs_torch(model, text: str, batch: int = 16):
+    """Per-character probabilities through the one-pass chunk plan
+    (students.local_chunk_plan), in torch - the exact inference scheme.
+
+    Returns float32 [len(text)]: sigmoid(logit) at the last character of
+    each token's span (0 where no token ends).  Keeps the model's
+    train/eval mode unchanged on return.
+    """
+    import torch
+
+    from .students import local_chunk_plan
+
+    cfg = model.cfg
+    ids, starts, ends = d0.tokenize(text)
+    if len(ids) == 0:
+        return np.zeros(len(text), dtype=np.float32)
+    ends = np.asarray(ends, dtype=np.int64)
+    plans = local_chunk_plan(len(ids), cfg.chunk, cfg.window)
+    out = np.zeros(len(text), dtype=np.float32)
+    if not plans:
+        return out
+    was_training = model.training
+    model.eval()
+    rows_ids = np.zeros((len(plans), cfg.chunk), dtype=np.int64)
+    rows_mask = np.zeros((len(plans), cfg.chunk), dtype=np.float32)
+    for k, (s, e, kl, kh) in enumerate(plans):
+        rows_ids[k, : e - s] = ids[s:e]
+        rows_mask[k, : e - s] = 1.0
+    try:
+        with torch.inference_mode():
+            for b0 in range(0, len(plans), batch):
+                b1 = min(b0 + batch, len(plans))
+                t_ids = torch.from_numpy(rows_ids[b0:b1])
+                t_mask = torch.from_numpy(rows_mask[b0:b1])
+                logits = model(t_ids, t_mask)
+                probs = torch.sigmoid(logits.float()).numpy()
+                for j in range(b0, b1):
+                    s, e, kl, kh = plans[j]
+                    p = probs[j - b0, kl - s:kh - s]
+                    out[ends[kl:kh] - 1] = p
+    finally:
+        if was_training:
+            model.train()
+    return out
+
+
+def dev_grid_f1(model, pack: dict, grid=THRESHOLD_GRID,
+                unit_chars: int = d0.UNIT_CHARS):
+    """Threshold-grid F1 for one language over its dev views.
+
+    Returns {view: {"chars", "f1_by_threshold"}} - the F1 at every
+    threshold of the grid, computed from a single one-pass probability
+    run per view.
+    """
+    from .metrics2 import f1_from_counts
+
+    res = {}
+    for view, entry in pack.items():
+        text = entry["text"]
+        gold = entry["gold"]
+        probs = student_char_probs_torch(model, text)
+        f1s = []
+        for thr in grid:
+            pred = d0.boundary_offsets(probs, thr)
+            tp, fp, fn = d0.counts_for_offsets(pred, gold, len(text),
+                                                unit_chars)
+            f1s.append(float(f1_from_counts(tp, fp, fn)))
+        res[view] = {"chars": len(text), "f1_by_threshold": f1s}
+    return res
+
+
+def dev_criterion(per_lang_grid: dict, grid=THRESHOLD_GRID) -> dict:
+    """Dev criterion from per-language threshold-grid results.
+
+    criterion(t) = mean over languages of (clean F1(t) + mean noisy
+    F1(t))/2.  The reported criterion is its value at the argmax
+    threshold; that threshold is what the export carries.
+    """
+    if not per_lang_grid:
+        raise ValueError("no languages")
+    per_thr = []
+    for ti, _thr in enumerate(grid):
+        vals = []
+        for lang, views in per_lang_grid.items():
+            clean = views.get("clean")
+            if clean is None:
+                raise ValueError(f"{lang}: no clean view in dev pack")
+            c_f1 = clean["f1_by_threshold"][ti]
+            noisy = [v["f1_by_threshold"][ti]
+                     for k, v in views.items() if k != "clean"]
+            n_f1 = float(np.mean(noisy)) if noisy else c_f1
+            vals.append(0.5 * (c_f1 + n_f1))
+        per_thr.append(float(np.mean(vals)))
+    best_i = int(np.argmax(per_thr))
+    return {"criterion": per_thr[best_i], "threshold": grid[best_i],
+            "criterion_by_threshold": per_thr, "threshold_grid": grid}
+
+
+def evaluate_dev(model, dev_packs: dict, grid=THRESHOLD_GRID):
+    """Full dev evaluation: per-language per-view grid F1 + criterion.
+
+    dev_packs: {lang: {view: {text, gold}}}.  Returns a JSON-ready dict
+    (per_lang raw grids, criterion, selected threshold, and a flat
+    best/selected F1 summary per lang/view for logging).
+    """
+    per_lang = {}
+    for lang, pack in dev_packs.items():
+        per_lang[lang] = dev_grid_f1(model, pack, grid=grid)
+    crit = dev_criterion(per_lang, grid=grid)
+    sel_i = grid.index(crit["threshold"])
+    summary = {}
+    for lang, views in per_lang.items():
+        for view, r in views.items():
+            f1s = r["f1_by_threshold"]
+            summary[f"{lang}/{view}"] = {
+                "best_f1": float(max(f1s)),
+                "f1_at_selected_threshold": f1s[sel_i],
+                "chars": r["chars"],
+            }
+    return {"per_lang": per_lang, "criterion": crit["criterion"],
+            "threshold": crit["threshold"],
+            "criterion_by_threshold": crit["criterion_by_threshold"],
+            "grid": crit["threshold_grid"], "views_summary": summary}
+
+
+# ---------------------------------------------------------------------------
+# model construction
+# ---------------------------------------------------------------------------
+def build_model(cfg, embed_init: str = "pca", seed: int = 0):
+    """S1 student with PCA (default) or random embedding init.
+
+    PCA: students.init_s1_embeddings_from_sat from sat-3l-sm - the
+    teacher's 768-d embedding table projected to d by PCA of a seeded
+    row subsample (deterministic given the seed).
+    """
+    import torch
+
+    from .students import LocalSubwordTransformer
+
+    torch.manual_seed(seed)
+    model = LocalSubwordTransformer(cfg)
+    if embed_init == "pca":
+        from .students import init_s1_embeddings_from_sat
+
+        init_s1_embeddings_from_sat(model, "sat-3l-sm", seed=seed)
+    elif embed_init != "random":
+        raise ValueError(f"unknown embed-init {embed_init!r}")
+    return model
+
+
+# ---------------------------------------------------------------------------
+# training loop
+# ---------------------------------------------------------------------------
+def train(model, store: BlockStore, out: Path, seed: int, threads: int,
+          batch: int, lr: float, warmup: int, schedule: str,
+          weight_decay: float, clip: float, total_steps: int,
+          edge_mask_on: bool, pos_offsets: bool, save_every: int,
+          eval_every: int, eval_fn=None, resume: bool = True,
+          log_fn=print, freeze_embed_steps: int = 0,
+          start_step: int | None = None):
+    """The training loop.  Returns (last step run, summary dict).
+
+    eval_fn(step) -> {"criterion", "threshold", ...} (called at step 0
+    before training, every eval_every steps, and at the final step);
+    its "criterion" drives best.pt.  Checkpoints: last.pt every
+    save_every steps and at exit (model, optimizer, scheduler, RNG
+    states, step); best.pt on criterion improvement.  Resume: when
+    out/last.pt exists and resume=True, all states + the step cursor
+    are restored.
+
+    Step semantics: step k processes global shuffled positions
+    [k*batch, min((k+1)*batch, n_blocks)); blocks whose shuffled
+    positions fall there are read (in shuffled order) and trained on.
+    """
+    import torch
+
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(threads)
+    torch.manual_seed(seed)
+    np.random.seed(seed % (2 ** 32))
+
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay,
+                            betas=(0.9, 0.95))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, make_lr_lambda(warmup, total_steps, schedule))
+    state = TrainState(model, opt, sched)
+
+    B = store.block_tokens
+    cfg = model.cfg
+    scored_np = edge_mask(B, cfg.window) if edge_mask_on else None
+    pos_max = max(0, cfg.chunk - B)
+
+    best = {"criterion": -1.0, "step": -1}
+    if (out / "best.json").exists():
+        try:
+            best = json.loads(
+                (out / "best.json").read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    start = 0
+    if resume and (out / "last.pt").exists():
+        start = state.restore(out / "last.pt")
+        log_fn(f"resumed from step {start}")
+    if start_step is not None:
+        start = start_step
+
+    train_log = out / "train_log.jsonl"
+    dev_log = out / "dev_log.jsonl"
+
+    def append_log(path: Path, rec: dict) -> None:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    def run_eval(step: int) -> dict:
+        nonlocal best
+        res = eval_fn(step) if eval_fn is not None else \
+            {"criterion": -1.0, "threshold": None}
+        append_log(dev_log, {"step": step, **res})
+        log_fn(f"dev @ step {step}: criterion {res.get('criterion')} "
+               f"threshold {res.get('threshold')}")
+        if res.get("criterion", -1.0) > best["criterion"]:
+            best = {"criterion": float(res["criterion"]),
+                    "threshold": res.get("threshold"),
+                    "step": int(step)}
+            torch.save({"model": model.state_dict(), "step": int(step),
+                        "criterion": float(res["criterion"]),
+                        "threshold": res.get("threshold")},
+                       str(out / "best.pt.tmp"))
+            (out / "best.pt.tmp").replace(out / "best.pt")
+            (out / "best.json").write_text(
+                json.dumps(best, indent=1), encoding="utf-8")
+        return res
+
+    if start == 0 and eval_fn is not None and not dev_log.exists():
+        run_eval(0)
+
+    order = BlockOrder(store.n_blocks, seed)
+    n_scored = int(scored_np.sum()) if scored_np is not None else B
+    t_tokens = 0
+    t0 = time.perf_counter()
+    last = start
+    for step in range(start, total_steps):
+        lo = step * batch
+        hi = min((step + 1) * batch, store.n_blocks)
+        if lo >= store.n_blocks:
+            break
+        blocks = order.blocks_for(lo, hi)
+        ids, tgt, view, source = store.get(blocks)
+        ids_t = torch.from_numpy(ids)
+        mask_t = torch.ones_like(ids_t, dtype=torch.float32)
+        pos_off = None
+        if pos_offsets and pos_max > 0:
+            pos_off = torch.randint(0, pos_max + 1, (ids_t.shape[0],),
+                                    dtype=torch.int64)
+        logits = model.forward_pos(ids_t, mask_t, pos_off)
+        loss = soft_bce_loss(logits, tgt, scored_np)
+        opt.zero_grad()
+        loss.backward()
+        if clip > 0:
+            torch.nn.utils.clip_grad_norm_(params, clip)
+        if freeze_embed_steps and step < freeze_embed_steps:
+            model.embed.weight.grad = None
+        opt.step()
+        sched.step()
+        n_tok = int(ids_t.numel())
+        t_tokens += n_tok
+        last = step + 1
+        dt = time.perf_counter() - t0
+        append_log(train_log, {
+            "step": step, "loss": float(loss),
+            "lr": float(sched.get_last_lr()[0]), "tokens": n_tok,
+            "tokens_per_s": (t_tokens / dt) if dt > 0 else 0.0,
+            "elapsed_s": dt, "scored_positions_per_block": n_scored,
+        })
+        if (step + 1) % 50 == 0 or step == total_steps - 1:
+            log_fn(f"step {step + 1}/{total_steps} loss {float(loss):.4f} "
+                   f"lr {float(sched.get_last_lr()[0]):.2e}")
+        if eval_fn is not None and eval_every > 0 \
+                and (step + 1) % eval_every == 0 and step != total_steps - 1:
+            run_eval(step + 1)
+        if save_every > 0 and ((step + 1) % save_every == 0
+                               or step == total_steps - 1):
+            state.save(out / "last.pt", step + 1)
+    if last > start or start == 0:
+        state.save(out / "last.pt", last)
+    summary = {"steps": total_steps, "steps_run": last,
+               "blocks": store.n_blocks, "batch": batch, "seed": seed,
+               "threads": threads, "best": best}
+    (out / "train_summary.json").write_text(
+        json.dumps(summary, indent=1, ensure_ascii=False),
+        encoding="utf-8")
+    return last, summary

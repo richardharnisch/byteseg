@@ -211,6 +211,32 @@ class LocalSubwordTransformer(nn.Module):
             x = layer(x)
         return self.head(self.norm(x)).squeeze(-1)
 
+    def forward_pos(self, ids: torch.Tensor, mask: torch.Tensor,
+                    pos_offset: torch.Tensor | None = None) -> torch.Tensor:
+        """forward() with explicit per-row position offsets (ADDITIVE; the
+        default forward is untouched and forward_pos(ids, mask, None) is
+        numerically identical to forward(ids, mask)).
+
+        Training-time chunk-offset augmentation: a training block of B < C
+        tokens is fed at a uniform random offset in [0, C - B] on the
+        position axis, so every position id the one-pass inference plan
+        ever uses (chunk-local [W//2, C - R) for kept tokens) is seen in
+        training with the same relative window structure (sliding-window
+        attention is translation-equivariant; only the absolute position
+        embedding differs).  pos_offset: (B,) int64 tensor or None (= 0).
+        """
+        B, T = ids.shape
+        pos = torch.arange(T, device=ids.device)
+        if pos_offset is None:
+            x = self.embed(ids) + self.pos(pos)[None]
+        else:
+            x = self.embed(ids) + self.pos(
+                pos_offset[:, None] + pos[None, :])
+        x = x * mask[..., None]
+        for layer in self.layers:
+            x = layer(x)
+        return self.head(self.norm(x)).squeeze(-1)
+
 
 # ===========================================================================
 # S2: byte stem + pooled word transformer
