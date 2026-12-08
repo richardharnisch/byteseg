@@ -35,6 +35,24 @@ exclusive to its job). Dates are targets; each line names what decides it.
 | Wed 9 to Sat 2 Jan | paper: sections drafted as results land; review round 1 by Wed 23 Dec, round 2 by Wed 30 Dec | | |
 | Sun 3 Jan | final checks (definition of done), HANDOFF | | |
 
+Schedule revision (23:43 UTC, Tue 8 Dec; owner notes of 22:35 and 22:55
+UTC, BRIEF Section 3 "Availability" and "Quiet hours"): the desktop is
+off at night (from about 22:35 UTC until the owner switches it on, usually
+the next morning), so GPU work runs in daytime only and every desktop job
+resumes after a shutdown (labels: one done marker per language unit;
+training: `last.pt` every 500 steps, `--resume` by default; the driver is
+re-run when `dsh <<< true` answers). Codeserver's CPU is capped from
+22:49 to 07:00 UTC on quiet nights, so its nights carry accuracy jobs
+only (the SaT references on test, D22/A10; then the tool baselines on
+test; then the SaT stride frontier on dev, which also justifies stride
+256 on dev) and its days carry timing first (the final presets, about
+15 h, then the student timing). Phase 1 resumes on Wed 9 when the desktop
+answers; G1 stays Fri 11 (the sat-3l-sm labels take under an hour once
+the GPU memory leak is fixed, D21). If the GPU is short by Fri 18, the
+SaT test references may move to it only if its outputs equal the CPU
+pipeline's on every cell (D15 measured boundary agreement 1.000 on six
+scripts, not cell-for-cell identity).
+
 Compute check: the research plan budgets 50 to 100 A100-hours for about
 25 training runs; the GTX 1660 SUPER is several times slower, so the run
 count is cut to what `bench_gpu.sh`'s measured steps/s allow (at most
