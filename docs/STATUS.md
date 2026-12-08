@@ -133,8 +133,8 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Gate | Item | Pass criterion (research plan Section 5) | Status |
 |---|---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | noisy F1 of A1 >= 63 (from 53) with clean F1 >= A0 - 0.3; gain < 5 points = FAIL (Phase 1 then targets point B and the clean claim) | BLOCKED by a code bug (Q1); en/de/fr targets intact; estimated 5 to 7 h CPU here once fixed |
-| G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores | not run; int8 and student ONNX rebuilt 04:32; runs on the idle machine after G0a (`--threads 1 4`, 58 configs, estimated 5 to 9 h) |
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | bug fixed (Q1, `450b363`); dev evaluation (Q13, `27ef994`); moving to the desktop GPU (D5, Q15 running); es onwards still to label (en/de/fr targets done) |
+| G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | RUNNING on codeserver since 11:30 UTC (`run_timing.py` PID 106303, headline preset, 64 configs, `--threads 1 4`, about 4 to 5 h) |
 | G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half open:** the -sm released files have no main-table corrupted cells; referee = base-model runs with both Moses variants (D3), queued after G0b on codeserver or on the desktop GPU |
 
 ## Blockers
