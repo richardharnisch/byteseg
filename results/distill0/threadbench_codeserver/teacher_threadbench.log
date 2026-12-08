@@ -1,0 +1,6 @@
+text: 150000 chars of es/train.txt; loadavg(1min) at start: 0.12
+[4 threads] warm-up 16.4s; reps ['16.7s', '17.0s'] -> 8904 chars/s
+[6 threads] warm-up 20.7s; reps ['20.7s', '20.7s'] -> 7247 chars/s
+[8 threads] warm-up 19.3s; reps ['19.0s', '19.0s'] -> 7876 chars/s
+wrote /home/richard/sat-cascade/results/distill0/threadbench_codeserver/teacher_threadbench.json
+exit 0

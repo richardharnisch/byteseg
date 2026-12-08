@@ -13,15 +13,90 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Gate | Item | Status |
 |---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | teacher targets en, de, fr in git; resume pending setup |
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | RUNNING since 01:36 UTC (teacher phase, es onward) |
 | G0b | timing of students against optimized SaT | not run |
 | G0a | SaT reproduction, 10-language subset | not run |
 
+## Blockers
+
+- **Delegation provider out of credits** (HTTP 402 from Mistral for
+  `zai-glm-5-3`, since 01:24 UTC). All subagents died; a probe failed the
+  same way. Owner item 0 in `OWNER_ACTION_NEEDED.md`. Retry a probe
+  delegation every hour or so.
+
 ## Running jobs
 
-None.
+| Job | Started | PID / handle | Command | Log |
+|---|---|---|---|---|
+| G0c driver (heavy, 4 threads) | 2026-12-08 01:36 UTC | driver 37727 (`results/distill0/driver.pid`), Hermes proc_974405a70c1b | `D0_THREADS=4 HF_HUB_OFFLINE=1 bash scripts/distill0/run_full.sh` | `results/distill0/driver_codeserver.log`, `results/distill0/logs/<phase>.log` |
+| setup chain (light, nice 19) | 2026-12-08 01:38 UTC | Hermes proc_d24efc81f9f1 | fetch_assets hf hf-sateval; make_envs fullpunct sateval corpus trankit; fetch_assets git ud-tarballs eval-ud sepp trankit udpipe tweets stanza nltk home-models misc (NLTK_DATA and ERSATZ under ~/.cache) | `results/setup_codeserver/setup_chain.log` |
 
 ## Log
+
+### 2026-12-08 01:40 UTC: provider outage; G0c launched
+
+- 01:24 UTC: Mistral returned HTTP 402 "API budget exhausted" for
+  `zai-glm-5-3`; every subagent died, a one-word probe failed too. Owner
+  item 0 added and pushed (`da4b38a`).
+- Results recovered before the outage:
+  - Paper skeleton (verified by me: `latexmk` exit 0, no undefined
+    references, anonymous): committed `9f1bc82`. ACL template commit
+    `d5adc823`; 29 verified bib entries.
+  - G0c setup: `.venv`, `scripts/distill0/.venv_data`, sat-1l-sm and
+    sat-3l-sm in the HF cache, `corr_train_map.npz` rebuilt for en/de/fr
+    (dev maps verified identical), thread override `D0_THREADS` in
+    `run_full.sh` (reviewed, committed `da4b38a`). Test suite: 293 passed,
+    4 skipped (2 need `zstandard`, only in the corpus env, by design; 1
+    needs the ud219 clone, downloading; 1 as in SETUP.md).
+  - Teacher thread benchmark (run by me, idle machine, load 0.12;
+    `results/distill0/threadbench_codeserver/teacher_threadbench.json`):
+    sat-3l-sm predict_proba, 150k es chars: 4 threads 8,904 chars/s,
+    6 threads 7,247, 8 threads 7,876. Four physical cores beat
+    hyperthreading; G0c runs with `D0_THREADS=4`. (The script needed
+    `PYTHONPATH=src`; the training benchmark script was never run.)
+  - Student-training throughput probe (2 threads, contended machine;
+    `results/student/probe/THROUGHPUT.json`): s1_8L_d192_w128 about
+    2,570 tokens/s, s1_6L_d384_w256 about 1,390 tokens/s, batch 16 x 512,
+    peak RSS 5.3 GB. Student training on CPU is cheap; teacher labelling
+    and Phase 0 dominate the CPU budget.
+  - Asset setup: SEPP zip staged at `data/sepp/raw/` (sha256 verified);
+    fixes reviewed and kept: `scripts/sepp/download.sh` (`sha256sum .`
+    aborted before extraction), `fetch_assets.sh` (NLTK_DATA / ERSATZ
+    overrides, verified against `ersatz/utils.py:23`; Janes-Tag temp dir
+    via `mktemp -d`), SETUP.md note. Environments ersatz and nnsplit
+    import; trankit was half-installed and is being rebuilt.
+- Uncommitted, unreviewed partial work of the dead builders (kept on disk,
+  not trusted): `src/microsplit/final_eval.py`, `scripts/final_eval/`,
+  `tests/test_final_eval.py`, `results/final/validation/`,
+  `src/microsplit/student_{data,train}.py`, `scripts/student/`,
+  `tests/test_student_train.py`, additive change in
+  `src/microsplit/students.py`. The views builder created no file.
+- Paper: Related Work drafted (`paper/sections/related.tex`). Citations
+  render only after `\bibliography{references}` is enabled in `main.tex`
+  (subagent work, pending provider).
+
+Next three actions:
+
+1. Monitor G0c (no polling loops); when the provider returns, re-dispatch
+   the three builders, each first reviewing the partial files left on disk.
+2. Draft the introduction's problem statement and the method section's
+   fixed parts (teacher, clean-view targets, views) in prose.
+3. Plan G0b and G0a to run back to back after G0c.
+
+### 2026-12-08 01:05 UTC: Phase 1 pipeline builders dispatched
+
+- Resume check (watchdog relaunch attempt, session alive): no job had died.
+- HF downloads run at about 2.2 MB/s; G0c waits for sat-1l-sm and
+  sat-3l-sm.
+- Three more subagents (light CPU, disjoint new files): training views
+  incl. SaT's Moses-noescape corruption with exact clean->view maps
+  (`src/microsplit/views.py`); final evaluation driver + paired bootstrap +
+  test-access log (`src/microsplit/final_eval.py`, `scripts/final_eval/`);
+  student training pipeline (`src/microsplit/student_{data,train}.py`,
+  `scripts/student/`).
+- Setup subagent found a bug in `scripts/sepp/download.sh` (hashes a
+  directory and aborts before extraction); it is fixing it within its
+  owned files.
 
 ### 2026-12-08 01:00 UTC: setup dispatched, Phase 1 plan written
 

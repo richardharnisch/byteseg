@@ -25,6 +25,19 @@
 # HF_HOME is set (then into $HF_HOME) - a cluster can pre-download with
 #   HF_HOME=/path/to/hf_home bash scripts/setup/fetch_assets.sh hf
 #
+# ERSATZ / NNSPLIT_CACHE / NLTK_DATA: machine-specific locations for the
+# three runtime model caches that live under $HOME by default (ersatz
+# models in $HOME/.ersatz, nnsplit models in $HOME/.cache/nnsplit, NLTK
+# punkt_tab in $HOME/nltk_data). On a machine where $HOME must stay
+# read-only except for ~/.cache, export
+#   ERSATZ=~/.cache/sat-cascade-home/.ersatz
+#   NNSPLIT_CACHE=~/.cache/nnsplit        (already the default)
+#   NLTK_DATA=~/.cache/nltk_data
+# before running the 'nltk' / 'home-models' sections (and 'verify');
+# baseline runs must export the same variables. Defaults with the
+# variables unset are unchanged ($HOME locations). See SETUP.md, section
+# "Home-directory caches on restricted machines".
+#
 # Sizes (on-disk, measured 2026-12-07): data/ud 0.7 GB, data/ud219 0.9 GB,
 # data/ud-tools 6 MB, wtpsplit_repo 92 MB, sateval/external 2.8 GB,
 # sateval/hf_home 2.3 GB, SEPP raw+extracted 2.5 GB, trankit_models 2.5 GB,
@@ -257,10 +270,11 @@ fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/re
   data/sateval/external/short-sequences/serbian/reldi-normtagner-sr-train.conllu.gz
 fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y" \
   data/sateval/external/short-sequences/serbian/reldi-normtagner-sr-test.conllu.gz
-# Janes-Tag 3.0 (untrusted archive -> extract into its own new empty dir):
+# Janes-Tag 3.0 (untrusted archive -> extract into its own new empty dir;
+# plain mktemp -d honours $TMPDIR so restricted machines can keep the
+# scratch inside an allowed location):
 if [ ! -e data/sateval/external/short-sequences/slovenian/Janes-Tag.3.0.CoNLL-U/janes-tag.ud.conllu ]; then
-  mkdir -p /tmp/opencode
-  TMP="$(mktemp -d /tmp/opencode/janes-XXXXXX)"
+  TMP="$(mktemp -d)"
   fetch_url "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1732/Janes-Tag.3.0.CoNLL-U.zip?sequence=2&isAllowed=y" "$TMP/janes.zip"
   mkdir -p data/sateval/external/short-sequences/slovenian
   unzip -q "$TMP/janes.zip" -d data/sateval/external/short-sequences/slovenian/
@@ -285,23 +299,40 @@ fi
 # =========================================================================
 if want nltk; then
 echo "== NLTK pretrained Punkt (punkt_tab) =="
-"$PY" -c "import nltk; nltk.download('punkt_tab')"
+# NLTK_DATA redirects the download dir away from the default ~/nltk_data.
+# nltk downloads into $NLTK_DATA when the variable is set AND the directory
+# exists and is not group/world-writable (modern nltk refuses those; hence
+# the mkdir + chmod). Default (NLTK_DATA unset) is unchanged: ~/nltk_data.
+# Baseline runs that use Punkt must export the same NLTK_DATA - see
+# SETUP.md, section "Home-directory caches on restricted machines".
+NLTK_DIR="${NLTK_DATA:-$HOME/nltk_data}"
+mkdir -p "$NLTK_DIR" && chmod go-w "$NLTK_DIR"
+NLTK_DATA="$NLTK_DIR" "$PY" -c "import nltk; nltk.download('punkt_tab')"
 fi
 
 # =========================================================================
 if want home-models; then
-echo "== runtime model caches under \$HOME (auto-downloaded on first use;"
+echo "== runtime model caches (auto-downloaded on first use;"
 echo "   pre-fetched here and verified with ASSETS.home.sha256) =="
-mkdir -p "$HOME/.ersatz" "$HOME/.cache/nnsplit"
+# ersatz honours an ERSATZ env var for its model cache (ersatz.utils:
+# ERSATZ_DIR = os.environ.get("ERSATZ", ~/.ersatz)); nnsplit caches under
+# $HOME/.cache/nnsplit by default. ERSATZ / NNSPLIT_CACHE override those
+# locations (e.g. ERSATZ=~/.cache/sat-cascade-home/.ersatz on machines
+# where $HOME must stay read-only except for ~/.cache); baseline runs must
+# export the same variables. Defaults unset are unchanged. See SETUP.md,
+# section "Home-directory caches on restricted machines".
+ERSATZ_DIR="${ERSATZ:-$HOME/.ersatz}"
+NNSPLIT_DIR="${NNSPLIT_CACHE:-$HOME/.cache/nnsplit}"
+mkdir -p "$ERSATZ_DIR" "$NNSPLIT_DIR"
 for lang in en de es fr pl ru tr; do
   fetch_url "https://github.com/rewicks/ersatz-models/raw/main/monolingual/$lang/01.Jun.21.$lang.gz" \
-    "$HOME/.ersatz/01.Jun.21.$lang.gz"
+    "$ERSATZ_DIR/01.Jun.21.$lang.gz"
 done
 fetch_url "https://github.com/rewicks/ersatz-models/raw/main/multilingual/wmtlangs/01.Jun.21.multilingual.gz" \
-  "$HOME/.ersatz/01.Jun.21.multilingual.gz"
+  "$ERSATZ_DIR/01.Jun.21.multilingual.gz"
 for lang in de en fr ru tr; do
   fetch_url "https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/$lang/model.onnx" \
-    "$HOME/.cache/nnsplit/$lang/model.onnx"
+    "$NNSPLIT_DIR/$lang/model.onnx"
 done
 fi
 
@@ -329,8 +360,21 @@ fi
 if want verify; then
 echo "== checksum verification (repo-relative) =="
 sha256sum -c ASSETS.sha256
-echo "== checksum verification (\$HOME runtime models) =="
-( cd "$HOME" && sha256sum -c "$ROOT/ASSETS.home.sha256" )
+echo "== checksum verification (runtime models) =="
+# ASSETS.home.sha256 lists paths relative to $HOME. When the ERSATZ /
+# NNSPLIT_CACHE overrides (see home-models above) are in effect, the
+# .ersatz/ and .cache/nnsplit/ entries are checked at the override
+# locations instead; every other entry is checked under $HOME as before.
+# The committed checksums are untouched - only the checked path changes.
+ERSATZ_CHECK="${ERSATZ:-$HOME/.ersatz}"
+NNSPLIT_CHECK="${NNSPLIT_CACHE:-$HOME/.cache/nnsplit}"
+sed -e "s#^\([0-9a-f]\{64\}  \)\.ersatz/#\1$ERSATZ_CHECK/#" \
+    -e "s#^\([0-9a-f]\{64\}  \)\.cache/nnsplit/#\1$NNSPLIT_CHECK/#" \
+    "$ROOT/ASSETS.home.sha256" \
+  | ( cd "$HOME" && sha256sum -c - )
+if [ -n "${ERSATZ:-}" ] || [ -n "${NNSPLIT_CACHE:-}" ]; then
+  echo "[note] .ersatz/ and .cache/nnsplit/ entries were checked at the ERSATZ/NNSPLIT_CACHE override locations"
+fi
 fi
 
 # =========================================================================

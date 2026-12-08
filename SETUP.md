@@ -106,6 +106,37 @@ index (`download.pytorch.org/whl/cpu`) because the pins are `+cpu` builds.
 `main` = `.venv` (tests, most scripts); the others exist because of
 conflicting pins (see `results/baselines/AUDIT.md` "Install commands").
 
+## Home-directory caches on restricted machines
+
+Three baseline tools auto-download their models into the user's home
+directory by default, and `fetch_assets.sh` pre-fetches them there
+(`nltk` and `home-models` sections, checksums in `ASSETS.home.sha256`).
+On a machine where `$HOME` must stay read-only except for `~/.cache`,
+redirect all three into `~/.cache` - both for `fetch_assets.sh` AND for
+every baseline run that uses these tools (the tools and the fetcher must
+agree on the location):
+
+```bash
+export NLTK_DATA=~/.cache/nltk_data          # Punkt (nltk), default ~/nltk_data
+export ERSATZ=~/.cache/sat-cascade-home/.ersatz   # ersatz, default ~/.ersatz
+# nnsplit already caches under ~/.cache/nnsplit (no variable needed);
+# NNSPLIT_CACHE overrides it if ever required.
+```
+
+- **nltk** (`adapter_nltk_punkt.py`): `nltk.download` honours `NLTK_DATA`;
+  the directory must exist and must not be group/world-writable (modern
+  nltk refuses such locations; `chmod go-w` it). Lookups search
+  `nltk.data.path`, which starts with `$NLTK_DATA`, so the export is
+  enough for Punkt baselines.
+- **ersatz** (`adapter_ersatz.py`): the package reads
+  `ERSATZ_DIR = os.environ.get("ERSATZ", ~/.ersatz)` at import time, so
+  `ERSATZ` is the supported override (no `HOME` trick needed); export it
+  whenever the ersatz adapter runs.
+- `fetch_assets.sh`'s `nltk` / `home-models` sections honour the same
+  variables (defaults unchanged), and `fetch_assets.sh verify` rewrites
+  the `.ersatz/` and `.cache/nnsplit/` paths of `ASSETS.home.sha256` to
+  the override locations, so checksum verification works there too.
+
 ## Tests and known environment-dependent behaviour
 
 - `.venv/bin/python -m pytest tests -q` (2 threads): **294 passed, 3
