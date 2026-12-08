@@ -534,6 +534,7 @@ total reaches USD 200; then ask the owner.
 | r3-byte-student-review | 2026-12-08 18:33 | R3 review of the byte student, its trainer and the Phase-1 driver before the first GPU runs (alignment, targets, views, train/inference parity, dev selection, resume), Mistral Large 4 high, export of `8f4686e` (max-price 3) | finished; filed, 1 major fixed `c81dfd2` | 0.80 |
 | q28-release-checks | 2026-12-08 19:04 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | finished; accepted with the lead's decisions `0a163f7` (`check_all.sh` PASS) | 2.18 |
 | q26b-sacrene | 2026-12-08 19:40 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | running | |
+| q30-speed-final-harness | 2026-12-08 20:51 | Q30 the final speed harness: `--bytestudent` systems in `run_timing.py` with offset parity to `final_eval`, int8 export of byte students (D18 ablation 4), CJK speed slices, a `final` preset over the SaT frontier (1l/3l/12l-sm, 3l; strides; fp32/int8pc; batch sweep; threads 1/4/8) with a duration estimate, `summarize_final.py`; no timing taken on the busy machine (max-price 6) | running | |
 | **December total** | | | | **90.61** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
