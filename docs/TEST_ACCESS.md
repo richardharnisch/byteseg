@@ -1,0 +1,46 @@
+# Test-set access log (no-test-influence record)
+
+Every time any test text was read by this project: what read it, why,
+which systems were involved, and whether anything we trained or selected
+could have been influenced. The rule (BRIEF Section 6): model, threshold
+and checkpoint selection on dev data only; each final configuration is
+evaluated on the test sets once, logged.
+
+From the first final evaluation on, `results/final/TEST_LOG.jsonl` is the
+machine log (one `start` and one `done` line per system and cell, with git
+commit, command line and evalset sha256; `scripts/final_eval/README.md`).
+This file records everything before that, and any test access outside
+`run_eval.py`.
+
+Started 8 December 2026, 12:15 UTC, from the repository history, run logs
+and `docs/STATUS.md`.
+
+## A. Model evaluations on test data
+
+| # | When (UTC) | What | Systems | Test data | Used for | Influence on our models |
+|---|---|---|---|---|---|---|
+| A1 | before 7 Dec (previous phase) | speed study | released SaT models (sat-1l/3l/12l-sm, several strides and precisions) | UD 2.19 test cuts (`results/speed/bench_text.json`, 10 treebanks, clean and `nopunct_all_lower`) | defined the operating points' reference F1 (98.8 / 71.0 at point A) and sat-1l-sm's noisy 53.4 (`results/speed/tables.md`) | reference numbers only; they describe SaT, not a model we train |
+| A2 | 7 Dec, previous phase | distill0 smoke run | A0 = released sat-1l-sm; A1 = a smoke-scale fine-tune of it (20 training steps; `results/distill0/SMOKE.md`) | the same UD 2.19 test cuts (`results/distill0/smoke/eval/`) | checked that the harness reproduces A1's numbers (A0: 97.59 / 53.41, equal to the speed study) | no later setting is documented as following from the A1 smoke numbers. From D1 (8 Dec 07:54) G0c and every student choice use dev data only (`docs/STATUS.md` D1); the G0c test phases run only behind `D0_EVAL_TEST=1` and are not run |
+| A3 | 8 Dec 01:24 | `run_eval.py` validation run, `--out-root results/final/validation/` | released sat-1l-sm (`wtpsplit:sat-1l-sm`) | started on `data/sateval/evalsets/en/ud.jsonl` (clean); the process died during the first cell | pipeline check | none: no result was written (`results/final/validation/wtpsplit_sat-1l-sm.run.log`), SaT model only. This path is what review R1 M1 found; since `e37e886` the real test tree always logs to the real log |
+| A4 | 8 Dec 01:52 to 11:29 | gate G0a, reproduction of SaT's published numbers | released sat-1l-sm, sat-3l-sm, sat-12l-sm | SaT benchmark test sets for 10 languages: UD v2.13, OPUS100, Ersatz, clean and corrupted; TED-2020 corrupted cells before D4 dropped TED (7 languages each for sat-1l-sm and sat-3l-sm, 3 for sat-12l-sm) (`results/sateval/repro/subset10_main.json`, 185 cells) | harness validation against the authors' released numbers (G0a) | SaT models only; compared with published numbers, not used to choose anything of ours |
+| A5 | 8 Dec, Vibe run q10 | TED-2020 referee check | released SaT -sm models (earlier G0a cells and released files) | TED-2020 corrupted test cells | whether the corrupted benchmark variant matches the authors' (D3) | SaT models only |
+
+## B. Test text read without any model
+
+| # | When | What | Why | Influence |
+|---|---|---|---|---|
+| B1 | built 27 Nov 2026 20:26 (previous phase; `built_at` in `index.json`) | decontamination index (`data/corpus/decontam/`, hashes of every evaluation sentence, document and 13-gram; sources in `sources.json`) | to remove evaluation text from all training data | test text is only excluded; the index holds hashes, no text |
+| B2 | 8 Dec, Vibe runs q5 and q6 | the corruption and view code was checked against the benchmark's own corrupted files (40,463 test sentences, 20 files) | to prove our training-time corruption is SaT's exactly | text processing only; no model was run, no setting chosen from scores |
+| B3 | 8 Dec, Vibe run q11 | UD dev vs test overlap assertion (hash comparison) | to guarantee dev selection data contains no eligible test sentence | hashes only |
+
+## C. Rules from here on
+
+- Student selection, thresholds, checkpoints, arms and hyperparameters:
+  dev data only (UD dev splits, held-out web dev text).
+- The gates' and the claim's decision rules were fixed before the results
+  they decide (`docs/STATUS.md` D1, D9, and the gate table).
+- Each final configuration (three seeds of the main student, the SaT
+  references, the tool baselines) is evaluated on the test sets once
+  through `scripts/final_eval/run_eval.py`; reruns need a logged reason
+  and keep the earlier result.
+- Any other test access is added to this file the same day.
