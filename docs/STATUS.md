@@ -40,7 +40,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
-| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC | `results/sateval/repro/subset10_main.pid`, Hermes proc_4bb647632da4 | `HF_HOME=~/.cache/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
+| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55 | `results/sateval/repro/subset10_main.pid`, Hermes proc_8b2afc92d4a8 | (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 | cache rebuilds (light, nice 19, 2 threads) | 2026-12-08 04:13 UTC | Hermes proc_8eee5737544f | `rebuild_caches.sh` decontam, sepp-convert, speed2-onnx (one call each) | `results/setup_codeserver/rebuild_caches.log` |
 
 ## Log
@@ -74,7 +74,16 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   (+.0054), ersatz .9883/.9877. Per-language means within 0.2 points
   (en +0.18, ru +0.10, de +0.04); two single cells just above 0.5 points.
   The scripted comparison needs `--released-stem` (pending provider).
-  sat-12l-sm is running; at the measured rate about 7 h (ETA ~11:30 UTC).
+- 04:50 G0a crashed at the first sat-12l-sm cell: offline
+  (`HF_HUB_OFFLINE=1`) `from_pretrained` needs `refs/main`, which
+  `fetch_assets.sh hf` does not write because it downloads by commit hash;
+  only sat-1l-sm and sat-3l-sm had refs (from an earlier online load).
+  Checked via the Hub API that `main` == the pinned sha for sat-1l, sat-3l,
+  sat-12l and sat-12l-sm, then relaunched G0a ONLINE at 04:55 (resumes at
+  cell 127; refs/main written, same snapshot, no new download). Any later
+  run of sat-1l / sat-3l / sat-12l must also start online once (or a
+  subagent makes `fetch_assets.sh hf` write refs/main). ETA of sat-12l-sm
+  about 7 h.
 
 ### 2026-12-08 02:50 UTC: first G0a evidence; referee gap for corrupted cells
 
