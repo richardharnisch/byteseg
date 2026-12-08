@@ -73,6 +73,26 @@ threads" referred to the previous 12-thread laptop. Here: 1 thread and 4
 threads (the 4 physical cores) for the gate; the final speed protocol
 adds 8 threads (all hardware threads) as a secondary line.
 
+**D3 (08:00 UTC): corrupted-benchmark variant and the G0a corrupted
+referee.** Q10 (`results/sateval/ted_check/TED_CHECK.md`, `3ee65ae`) found
+that the TED-2020 corrupted column only corroborates (with ko excluded,
+sat-3l-sm is still +0.58 over five languages) and that Korean and Hindi
+corrupted texts depend on the Moses wrapper: our `mosesne` build glues
+Korean words (Moses CJK detokenization; split-at-every-space already gives
+F1 0.845 on TED-ko), and the TED evidence points to the authors' text
+keeping more spaces (an escaped-like build), against the Ersatz evidence
+behind `mosesne` in `SATEVAL.md` Section 4. Rule:
+- The referee for the corrupted half of G0a is the base models' released
+  ud/opus100/ersatz corrupted cells. Run `run_repro.py --models sat-3l`
+  (then `sat-1l` if needed) on the ten languages, corrupted datasets only,
+  once with `--corrupt-suffix mosesne` and once with `moses`, into separate
+  result files. Heavy job; queued after G0c.
+- The variant whose numbers match the released cells (per corpus) defines
+  the corrupted benchmark; if the corpora disagree, each corpus takes its
+  matching variant and the paper says so. The training views follow the
+  decided variant. This is decided from SaT models against SaT's released
+  numbers only, before any student is evaluated on a test set.
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
@@ -126,7 +146,7 @@ total reaches USD 200; then ask the owner.
 | q1-savez | 2026-12-08 07:28 | Q1 fix `savez_atomic` (unblocks G0c) | finished, accepted (`450b363`) | 0.23 |
 | q2-compare-released | 2026-12-08 07:28 | Q2 `compare_released.py` stems + corrupted cells (G0a) | finished, accepted (`ded9306`) | 0.75 |
 | q3-assets | 2026-12-08 07:34 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | finished, accepted (`4d382cf`; refs equal pins, Polish model sha256 matches manifest, checked by me) | 0.99 |
-| q10-ted-check | 2026-12-08 07:43 | Q10 TED-2020 corrupted column as G0a referee for -sm models; ko +0.067 | running | |
+| q10-ted-check | 2026-12-08 07:43 | Q10 TED-2020 corrupted column as G0a referee for -sm models; ko +0.067 | finished, accepted (`3ee65ae`): corroborating only; see D3 | 1.22 |
 | q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
 | q5-views-text | 2026-12-08 07:32 | Q5 views part (a): view text via the benchmark's Moses functions | finished, accepted (`9b938f2`; 94 tests re-run; ko spot check 200/200 by me; pyarrow stub to be removed in Q6) | 1.00 |
 | q6-views-map | 2026-12-08 07:46 | Q6+Q8 alignment for every view kind; lazy pyarrow import; student-data glue, provenance, no silent fallback; toy block build (max-price 8) | running | |
@@ -134,7 +154,7 @@ total reaches USD 200; then ask the owner.
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
 | q12-package | 2026-12-08 07:51 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | running | |
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | running | |
-| **December total** | | | | **5.84** |
+| **December total** | | | | **7.06** |
 
 ## Log
 
