@@ -106,6 +106,11 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
         json.dumps({"langs": {"th": {"drop_by_run_threshold": {
             "26": {"docs_dropped": 0.05}}}}}), encoding="utf-8")
 
+    # G0b summary row of SaT's library defaults (synthetic value)
+    (tmp_path / "results/speed2/timing").mkdir(parents=True)
+    (tmp_path / "results/speed2/timing/summary.json").write_text(json.dumps(
+        {"rows": [{"id": "wtpsplit__sat-3l-sm__s64b32__t1",
+                   "chars_per_s_median": 797.4}]}), encoding="utf-8")
     # G0a compare_released outputs (synthetic values)
     repro = tmp_path / "results/sateval/repro"
     repro.mkdir(parents=True)

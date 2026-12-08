@@ -346,6 +346,24 @@ def g0a_macros(root: Path) -> list[Macro]:
     ]
 
 
+G0B_SUMMARY = Path("results/speed2/timing/summary.json")
+
+
+def sat_default_speed_macros(root: Path) -> list[Macro]:
+    """SaT's library defaults (wtpsplit SaT.split, sat-3l-sm, stride 64,
+    batch 32) on one thread, G0b timing (bench10clean). To be re-pointed
+    at the final timing (results/speed2/timing_final) once it exists."""
+    doc = _read_json(root / G0B_SUMMARY)
+    rid = "wtpsplit__sat-3l-sm__s64b32__t1"
+    rows = [r for r in doc["rows"] if r["id"] == rid]
+    if len(rows) != 1:
+        raise ValueError(f"{G0B_SUMMARY}: expected one row {rid}")
+    cps = float(rows[0]["chars_per_s_median"])
+    return [Macro("SatDefaultOneThreadCps", fmt_int(int(round(cps))),
+                  str(G0B_SUMMARY), f"rows[id={rid}].chars_per_s_median",
+                  "Speed")]
+
+
 def collect_macros(sources: Sources) -> list[Macro]:
     macros: list[Macro] = []
     root = sources.root
@@ -408,6 +426,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += hardware_macros(sources.hardware, root)
     macros += d20_macros(root)
     macros += g0a_macros(root)
+    macros += sat_default_speed_macros(root)
 
     seen: set[str] = set()
     for macro in macros:

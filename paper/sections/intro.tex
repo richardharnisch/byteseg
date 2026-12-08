@@ -11,8 +11,9 @@ subword model trained to find sentence boundaries with and without
 punctuation, in \SatNumLanguages{} languages. It is accurate and slow. At its default
 settings SaT scores every token in up to eight overlapping windows of 512
 tokens, and its recommended three-layer model segments only
-% TODO(results): \satDefaultOneThreadCps{} from the speed protocol
-a few thousand characters per second on one CPU thread. Corpora of
+\SatDefaultOneThreadCps{} characters per second on one CPU thread.
+% TODO(results): re-point SatDefaultOneThreadCps at the final timing
+% (results/speed2/timing_final) when it exists; now G0b. Corpora of
 billions of characters either pay that cost or fall back to rules.
 
 A speed-up is only meaningful against a SaT configured for speed. With a
