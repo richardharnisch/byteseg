@@ -9,6 +9,7 @@ from __future__ import annotations
 import common
 
 NAME = "razdel"
+TOOL_VERSION_PACKAGES = ["razdel"]
 LANGS = {"ru"}
 
 
@@ -27,3 +28,15 @@ def load(variant: str, lang: str, treebank: str):
         return {common.snap_end(text, s.stop) for s in razdel.sentenize(text)}
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    bench = list(bench_langs) if bench_langs is not None else []
+    return [l for l in bench if l in LANGS]
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, model_files); rule-based, no model files."""
+    return load(variant, lang, None), []

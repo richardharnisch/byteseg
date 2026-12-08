@@ -12,6 +12,18 @@ Systems (see microsplit.final_eval.SystemSpec):
   wtpsplit:<model>                        library SaT.split defaults
   student:<dir>                           trained StudentS1 (model.onnx +
                                           student.json with config+threshold)
+  tool:<adapter>:<variant>                common-tool baseline
+                                          (scripts/baselines/adapter_<adapter>
+                                          .py, run in the environment AUDIT.md
+                                          assigns to the tool, one worker
+                                          subprocess per (tool, language)
+                                          batch, e.g. tool:pysbd:default,
+                                          tool:spacy:senter,
+                                          tool:punkt:pretrained).  A tool is
+                                          evaluated only on the (language,
+                                          dataset) cells it supports;
+                                          unsupported languages are listed as
+                                          "not supported" and never scored.
 
 Cells: <out-root>/<system_id>/<lang>/<dataset>__<variant>.json, ONE JSON per
 cell written atomically; existing cell JSONs are skipped (resumable).  A PID
@@ -26,6 +38,13 @@ Example (validation-grade, light CPU):
       scripts/final_eval/run_eval.py --system wtpsplit:sat-1l-sm \\
       --langs en tr --datasets ud --variants clean corrupted --split test \\
       --out-root results/final/validation/
+
+Example (tool baseline on a synthetic/dev evalsets tree in $TMPDIR; never
+on data/sateval/evalsets, whose files are the benchmark test sets):
+  TMP=$(mktemp -d) && ... build $TMP/evalsets/<lang>/ud.jsonl ...
+  ... run_eval.py --system tool:pysbd:default --langs en de --datasets ud \\
+      --variants clean --split test --evalsets-root $TMP/evalsets \\
+      --out-root $TMP/out
 """
 from __future__ import annotations
 
@@ -81,7 +100,7 @@ def main():
     ap.add_argument("--system", required=True,
                     help="fastsat:<model>:s<stride>:<fp32|int8pc|int8pt> "
                          "(int8 = alias of int8pt) | wtpsplit:<model> | "
-                         "student:<dir>")
+                         "student:<dir> | tool:<adapter>:<variant>")
     ap.add_argument("--langs", nargs="+", required=True,
                     help="ISO codes or 'all' (= the 81 main-table macro "
                          "languages: LANGS_85 minus ceb/jv/mn/yo)")
@@ -95,6 +114,12 @@ def main():
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--out-root", default=None,
                     help="default results/final/<split>/")
+    ap.add_argument("--evalsets-root", default=None,
+                    help="override the evalsets tree (default: data/sateval/"
+                         "evalsets for --split test).  Validation/synthetic "
+                         "runs point this at their own tree in $TMPDIR "
+                         "instead of reading the benchmark test files; the "
+                         "test-access log still follows --out-root")
     ap.add_argument("--rerun-reason", default=None,
                     help="required to re-evaluate an already-logged test cell")
     ap.add_argument("--test-log", default=None,
@@ -102,7 +127,9 @@ def main():
     args = ap.parse_args()
 
     # ---- split root (dev must fail clearly) ----------------------------
-    if args.split == "dev":
+    if args.evalsets_root:
+        evalsets_root = Path(args.evalsets_root)
+    elif args.split == "dev":
         if not DEVSETS_ROOT.is_dir():
             raise SystemExit(
                 f"--split dev needs the devsets directory {DEVSETS_ROOT}, "
@@ -163,9 +190,49 @@ def main():
 
     # ---- evaluate cells -------------------------------------------------
     try:
+        # tool systems: resolve the supported languages once (the adapter
+        # probes its own registry/model cache inside the tool's env) and
+        # record the per-tool coverage; a tool is never scored as zero on a
+        # language it does not support - the cells are listed and skipped
+        supported_set = None
+        if spec.kind == "tool":
+            all_supported = fe.tool_supported_langs(
+                spec.model, spec.variant, sateval.LANGS_85)
+            supported_set = set(all_supported)
+            coverage = {
+                "system_id": system_id, "spec": args.system,
+                "tool": spec.model, "variant": spec.variant,
+                "tool_version": spec.extra["version"],
+                "tool_versions": spec.extra["versions"],
+                "venv": spec.extra["venv"],
+                "interpreter": spec.extra["interpreter"],
+                "benchmark_langs": list(sateval.LANGS_85),
+                "supported": all_supported,
+                "not_supported": [l for l in sateval.LANGS_85
+                                  if l not in supported_set],
+                "requested": langs,
+            }
+            cpath_cov = out_root / f"{system_id.replace(':', '_')}.coverage.json"
+            fe.atomic_write_json(cpath_cov, coverage)
+            runlog(f"tool coverage: {len(all_supported)}/85 benchmark "
+                   f"languages supported -> {cpath_cov.name}")
+            print(f"tool {spec.model}/{spec.variant}: {len(all_supported)}/85 "
+                  f"benchmark languages supported", flush=True)
+
         segmenter = None
-        done, skipped, missing = 0, 0, 0
+        done, skipped, missing, unsupported = 0, 0, 0, 0
         for lang in langs:
+            if supported_set is not None and lang not in supported_set:
+                cells = ", ".join(f"{d}/{v}" for d in args.datasets
+                                  for v in args.variants)
+                msg = (f"[not supported] {system_id} {lang}: {cells} - "
+                       f"{spec.model}/{spec.variant} does not support this "
+                       f"language (supported: "
+                       f"{len(supported_set)}/85 benchmark languages)")
+                print(msg, flush=True)
+                runlog(msg)
+                unsupported += len(args.datasets) * len(args.variants)
+                continue
             for dataset in args.datasets:
                 for variant in args.variants:
                     key = fe.CellKey(lang, dataset, variant)
@@ -187,20 +254,41 @@ def main():
                                           args.rerun_reason)
                     if segmenter is None:
                         runlog(f"loading system {args.system} "
-                               f"(threads={args.threads})")
+                               f"(threads={args.threads}, lang={lang})")
                         segmenter = fe.system_boundary_segmenter(
-                            spec, threads=args.threads)
+                            spec, threads=args.threads,
+                            lang=lang if spec.kind == "tool" else None)
 
                     runlog(f"cell {key.lang}/{key.name} evalset={path}")
                     sentences = fe.load_sentences(path)
                     result = fe.evaluate_cell(
                         lang, sentences, segmenter,
                         threshold=spec.threshold)
+                    extra = {"split": args.split, "git_commit": commit,
+                             "command_line": command_line}
+                    if spec.kind == "tool":
+                        tool_files = {}
+                        for f in segmenter.model_files:
+                            try:
+                                tool_files[str(f)] = {
+                                    "sha256": fe.sha256_file(f),
+                                    "bytes": os.stat(f).st_size}
+                            except OSError as e:
+                                tool_files[str(f)] = {"error": str(e)}
+                        extra.update({
+                            "tool": spec.model,
+                            "tool_variant": spec.variant,
+                            "tool_version": spec.extra["version"],
+                            "tool_versions": spec.extra["versions"],
+                            "tool_env": spec.extra["venv"],
+                            "tool_interpreter": spec.extra["interpreter"],
+                            "tool_model_files": tool_files,
+                            "contamination": fe.tool_contamination(
+                                spec.model, spec.variant, lang),
+                        })
                     fe.write_cell_json(
                         cpath, spec_str=args.system, system=spec, key=key,
-                        result=result, evalset=path,
-                        extra={"split": args.split, "git_commit": commit,
-                               "command_line": command_line})
+                        result=result, evalset=path, extra=extra)
                     if test_log is not None:
                         fe.log_test_access(
                             test_log, system_id=system_id, spec=args.system,
@@ -212,9 +300,15 @@ def main():
                           f"f1={result['f1']:.4f} "
                           f"({result['seconds']:.1f}s, {result['n_chars']} chars)",
                           flush=True)
+            # one worker subprocess per (tool, language) batch: close it
+            # before the next language starts
+            if spec.kind == "tool" and segmenter is not None:
+                segmenter.close()
+                segmenter = None
         runlog(f"finished: {done} done, {skipped} skipped (existing), "
-               f"{missing} missing evalsets")
-        print(f"cells: {done} evaluated, {skipped} skipped, {missing} missing")
+               f"{missing} missing evalsets, {unsupported} unsupported")
+        print(f"cells: {done} evaluated, {skipped} skipped, {missing} missing"
+              f"{', ' + str(unsupported) + ' unsupported' if unsupported else ''}")
         if test_log is not None:
             print(f"test-set access log: {test_log}")
     finally:

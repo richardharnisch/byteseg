@@ -12,6 +12,7 @@ from __future__ import annotations
 import common
 
 NAME = "blingfire"
+TOOL_VERSION_PACKAGES = ["blingfire"]
 LANGS = {"en", "de", "fr", "it", "pl", "ru", "es", "tr"}  # one generic model
 
 
@@ -32,3 +33,16 @@ def load(variant: str, lang: str, treebank: str):
         return common.check_map(text, sents)
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    """One generic model, no language selection (AUDIT.md): every benchmark
+    language."""
+    return list(bench_langs) if bench_langs is not None else []
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, model_files); generic sbd.bin, no per-language files."""
+    return load(variant, lang, None), []

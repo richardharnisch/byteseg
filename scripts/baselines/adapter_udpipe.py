@@ -15,12 +15,19 @@ Native offsets: model.newTokenizer(Model.TOKENIZER_RANGES); word.getTokenRangeSt
 are CHARACTER offsets into the original text (verified empirically: 2-byte
 chars span 1 range unit), so the sentence-end offset = last word's
 getTokenRangeEnd().
+
+final_eval path (additive): bench_langs()/bench_load() key everything by the
+BENCHMARK language; the model is the UD 2.5 bundle model of the language's
+evalset treebank (data/sateval/evalsets/MANIFEST.json, UD 2.13) - the same
+treebank-matched choice the smoke protocol makes where the treebank is the
+same (e.g. en->english-gum for the GUM evalset).
 """
 from __future__ import annotations
 
 import common
 
 NAME = "udpipe"
+TOOL_VERSION_PACKAGES = ["ufal.udpipe"]
 
 # treebank -> udpipe model short name (UD 2.5 bundle file names use these)
 TREEBANK_MODEL = {
@@ -40,6 +47,21 @@ TREEBANK_MODEL = {
     "Turkish-IMST": "turkish-imst",
 }
 INFO: dict[str, str] = {}
+
+# benchmark language -> the UD 2.5 bundle model of its evalset treebank
+# (data/sateval/evalsets/MANIFEST.json; every benchmark treebank of the
+# languages below ships a model in the downloaded bundle)
+BENCH_MODEL = {
+    "en": "english-gum", "de": "german-gsd", "fr": "french-gsd",
+    "it": "italian-isdt", "pl": "polish-pdb", "ru": "russian-taiga",
+    "es": "spanish-ancora", "tr": "turkish-imst",
+}
+
+
+def _model_file(short: str):
+    fname = short + "-ud-2.5-191206.udpipe"
+    fpath = common.OUT / "udpipe_models" / fname
+    return fpath
 
 
 def variants() -> list[str]:
@@ -84,3 +106,25 @@ def load(variant: str, lang: str, treebank: str):
         return {common.snap_end(text, o) for o in offs}
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    bench = list(bench_langs) if bench_langs is not None else []
+    return [l for l in bench if l in BENCH_MODEL
+            and _model_file(BENCH_MODEL[l]).exists()]
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, [model_file]) with the language's evalset-treebank
+    model (the smoke protocol's segment function, unchanged)."""
+    short = BENCH_MODEL.get(lang)
+    if short is None:
+        raise ValueError(f"no benchmark udpipe model mapping for {lang!r}")
+    fpath = _model_file(short)
+    if not fpath.exists():
+        raise FileNotFoundError(f"model file missing: {fpath}")
+    treebank = next((tb for tb, s in TREEBANK_MODEL.items() if s == short),
+                    f"{short} (benchmark)")
+    return load(variant, lang, treebank), [str(fpath)]

@@ -9,6 +9,7 @@ from __future__ import annotations
 import common
 
 NAME = "segtok"
+TOOL_VERSION_PACKAGES = ["segtok"]
 LANGS = {"en", "de", "fr", "it", "pl", "ru", "es", "tr"}  # regexes are latin-script oriented
 
 
@@ -28,3 +29,16 @@ def load(variant: str, lang: str, treebank: str):
         return common.check_map(text, sents)
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    """Hand-written regexes with no language selection (AUDIT.md): runs on
+    every benchmark language (latin-script oriented, noted there)."""
+    return list(bench_langs) if bench_langs is not None else []
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, model_files); regexes, no model files."""
+    return load(variant, lang, None), []

@@ -15,6 +15,7 @@ from __future__ import annotations
 import common
 
 NAME = "syntok"
+TOOL_VERSION_PACKAGES = ["syntok"]
 LANGS = {"en", "de", "fr", "it", "pl", "ru", "es", "tr"}
 
 
@@ -43,3 +44,16 @@ def load(variant: str, lang: str, treebank: str):
         return {common.snap_end(text, o) for o in offs}
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    """One generic rule set, no language selection (AUDIT.md): every
+    benchmark language."""
+    return list(bench_langs) if bench_langs is not None else []
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, model_files); hand-written rules, no model files."""
+    return load(variant, lang, None), []

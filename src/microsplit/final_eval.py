@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -46,8 +47,16 @@ __all__ = [
     "INT8_PRECISION_ALIASES",
     "INT8_VARIANT_FILES",
     "MAIN_TABLE_LANGS",
+    "TOOL_VENVS",
+    "TOOL_CONTAMINATION",
     "SystemSpec",
     "parse_system",
+    "tool_contamination",
+    "tool_info",
+    "tool_interpreter",
+    "tool_supported_langs",
+    "tool_worker_path",
+    "ToolSegmenter",
     "CellKey",
     "cell_path",
     "evalset_path",
@@ -109,6 +118,187 @@ assert len(MAIN_TABLE_LANGS) == 81, (
 
 
 # ---------------------------------------------------------------------------
+# Common-tool baselines (`tool:<adapter>:<variant>` systems)
+# ---------------------------------------------------------------------------
+
+# adapter module (scripts/baselines/adapter_<name>.py, no prefix) -> the venv
+# it must run in ("" = the main .venv, i.e. the interpreter of this process;
+# otherwise a directory under <repo>/envs/).  Results/baselines/AUDIT.md
+# records why ersatz/nnsplit/trankit need their own environments
+# (conflicting torch/numpy/onnxruntime pins).
+TOOL_VENVS = {
+    "pysbd": "",
+    "punkt": "",
+    "spacy": "",
+    "stanza": "",
+    "udpipe": "",
+    "blingfire": "",
+    "syntok": "",
+    "segtok": "",
+    "razdel": "",
+    "anyseg": "",
+    "ersatz": "ersatz",
+    "nnsplit": "nnsplit",
+    "trankit": "trankit",
+}
+
+# spec name -> adapter module suffix under scripts/baselines/ (default: the
+# spec name itself, i.e. adapter_<name>.py; punkt lives in adapter_nltk_punkt)
+TOOL_ADAPTER_MODULES = {
+    "punkt": "nltk_punkt",
+}
+
+
+def tool_adapter_module(adapter: str) -> str:
+    """The scripts/baselines module name of the adapter (e.g.
+    "pysbd" -> "adapter_pysbd", "punkt" -> "adapter_nltk_punkt")."""
+    return "adapter_" + TOOL_ADAPTER_MODULES.get(adapter, adapter)
+
+# AUDIT.md contamination notes per (adapter, variant) and language.
+# "_default" is the note for every supported language without its own entry.
+# UD evalset treebanks per language from data/sateval/evalsets/MANIFEST.json
+# (en->GUM, de/fr->GSD, it->ISDT, pl->PDB, ru->Taiga, es->AnCora, tr->IMST).
+TOOL_CONTAMINATION = {
+    ("pysbd", "default"): {
+        "_default": "none - rule-based (Pragmatic Segmenter port, AUDIT.md)"},
+    ("punkt", "pretrained"): {
+        "_default": "NLTK-distributed Punkt pickles (Kiss & Strunk 2006); "
+                    "training corpora per language undocumented - unverified "
+                    "(AUDIT.md)"},
+    ("punkt", "fit"): {
+        "_default": "PunktTrainer fit unsupervised on the evalset treebank's "
+                    "own train text (AUDIT.md recipe, fit_punkt.py): "
+                    "UD-trained model, test treebank overlap (fit on the UD "
+                    "master clone, evalset is UD 2.13)"},
+    ("spacy", "sentencizer"): {
+        "_default": "no training data - punctuation rules (AUDIT.md)"},
+    ("spacy", "senter"): {
+        "_default": "spaCy per-language *_sm model; no UD overlap "
+                    "(AUDIT.md sources)",
+        "en": "trained on OntoNotes 5 (AUDIT.md); eval treebank GUM - no UD "
+              "overlap",
+        "de": "trained on TIGER (AUDIT.md); eval treebank GSD - no UD overlap",
+        "fr": "trained on UD-Sequoia 2.8 (AUDIT.md); eval treebank GSD - no "
+              "direct overlap",
+        "it": "trained on UD-ISDT 2.8 (AUDIT.md) == eval treebank ISDT - "
+              "UD-trained model, test treebank overlap",
+        "pl": "trained on UD-PDB 2.8 (AUDIT.md) == eval treebank PDB - "
+              "UD-trained model, test treebank overlap",
+        "ru": "trained on Nerus (AUDIT.md); eval treebank Taiga - no UD "
+              "overlap",
+        "es": "trained on UD-AnCora 2.8 (AUDIT.md) == eval treebank AnCora - "
+              "UD-trained model, test treebank overlap",
+    },
+    ("spacy", "pipeline"): None,       # same notes as ("spacy", "senter")
+    ("spacy", "xx_sent_ud"): {
+        "_default": "senter trained on a UD v2.8 subset (AUDIT.md); no "
+                    "overlap with this language's eval treebank",
+        "de": "senter trained on UD 2.8 subset incl. German-GSD (AUDIT.md) "
+              "== eval treebank GSD - UD-trained model, test treebank overlap",
+        "fr": "senter trained on UD 2.8 subset incl. French-GSD (AUDIT.md) == "
+              "eval treebank GSD - UD-trained model, test treebank overlap",
+        "ru": "senter trained on UD 2.8 subset incl. Russian-Taiga "
+              "(AUDIT.md) == eval treebank Taiga - UD-trained model, test "
+              "treebank overlap",
+    },
+    ("stanza", "tokenize"): {
+        "_default": "UD-trained stanza tokenizer (AUDIT.md)",
+        "en": "combined tokenizer trained on EWT+GUM+GUMReddit+PUD+Pronouns "
+              "(AUDIT.md) includes eval treebank GUM - UD-trained model, "
+              "test treebank overlap",
+        "de": "combined tokenizer trained on GSD (AUDIT.md) == eval treebank "
+              "GSD - UD-trained model, test treebank overlap",
+        "fr": "combined tokenizer trained on GSD+ParisStories+Rhapsodie+"
+              "Sequoia (AUDIT.md) includes eval treebank GSD - UD-trained "
+              "model, test treebank overlap",
+        "it": "combined tokenizer trained on ISDT+VIT+PoSTWITA+TWITTIRO "
+              "(AUDIT.md) includes eval treebank ISDT - UD-trained model, "
+              "test treebank overlap",
+        "es": "combined tokenizer trained on AnCora+GSD (AUDIT.md) includes "
+              "eval treebank AnCora - UD-trained model, test treebank "
+              "overlap",
+        "pl": "PDB tokenizer (AUDIT.md) == eval treebank PDB - UD-trained "
+              "model, test treebank overlap",
+        "ru": "SynTagRus tokenizer (AUDIT.md); eval treebank Taiga - same "
+              "language, different treebank",
+        "tr": "IMST tokenizer (AUDIT.md) == eval treebank IMST - UD-trained "
+              "model, test treebank overlap",
+    },
+    ("udpipe", "tokenize"): {
+        "_default": "UD 2.5 model trained solely on the evalset treebank's "
+                    "train split (AUDIT.md): UD-trained model, test treebank "
+                    "overlap (evalset is UD 2.13; same treebank, later "
+                    "release generation)"},
+    ("blingfire", "default"): {
+        "_default": "pattern-based sbd.bin; no published training corpus - "
+                    "unverified (AUDIT.md)"},
+    ("syntok", "default"): {
+        "_default": "no training data - hand-written rules (AUDIT.md)"},
+    ("segtok", "default"): {
+        "_default": "no training data - hand-written regexes, latin-script "
+                    "oriented (AUDIT.md)"},
+    ("razdel", "default"): {
+        "_default": "rule-based, tuned to mimic SynTagRus/OpenCorpora/GICRYA/"
+                    "RNC segmentation; no trained model (AUDIT.md)"},
+    ("anyseg", "default"): {
+        "_default": "rules + per-language lists, follows UD conventions; no "
+                    "trained model (AUDIT.md)"},
+    ("ersatz", "default"): {
+        "_default": "documented non-UD training data (AUDIT.md); no UD "
+                    "treebank overlap",
+        "en": "monolingual model trained on English News Commentary "
+              "(AUDIT.md); no UD treebank overlap",
+        "de": "monolingual model trained on German NC+Wikipedia (AUDIT.md); "
+              "no UD treebank overlap",
+        "es": "monolingual model trained on Spanish NC (AUDIT.md); no UD "
+              "treebank overlap",
+        "fr": "monolingual model trained on French NC+Wikipedia (AUDIT.md); "
+              "no UD treebank overlap",
+        "it": "default-multilingual model (wmtlangs, AUDIT.md); no UD "
+              "treebank overlap",
+        "pl": "monolingual model trained on Polish News Crawl+Global Voices"
+              "+Wikipedia (AUDIT.md); no UD treebank overlap",
+        "ru": "monolingual model trained on Russian NC+Wikipedia (AUDIT.md); "
+              "no UD treebank overlap",
+        "tr": "monolingual model trained on Turkish Global Voices+Wikipedia"
+              "+News Crawl (AUDIT.md); no UD treebank overlap",
+    },
+    ("nnsplit", "default"): {
+        "_default": "byte-level RNN; training corpora undocumented - "
+                    "unverified (AUDIT.md)"},
+    ("trankit", "sentence_split"): {
+        "_default": "UD 2.5 adapter per language (AUDIT.md)",
+        "en": "UD 2.5 EWT adapter (AUDIT.md); eval treebank GUM - same "
+              "language, different treebank",
+        "de": "UD 2.5 GSD adapter (AUDIT.md) == eval treebank GSD - "
+              "UD-trained model, test treebank overlap",
+        "fr": "UD 2.5 GSD adapter (AUDIT.md) == eval treebank GSD - "
+              "UD-trained model, test treebank overlap",
+        "it": "UD 2.5 ISDT adapter (AUDIT.md) == eval treebank ISDT - "
+              "UD-trained model, test treebank overlap",
+        "pl": "UD 2.5 PDB adapter (AUDIT.md) == eval treebank PDB - "
+              "UD-trained model, test treebank overlap",
+        "ru": "UD 2.5 SynTagRus adapter (AUDIT.md); eval treebank Taiga - "
+              "same language, different treebank",
+        "es": "UD 2.5 AnCora adapter (AUDIT.md) == eval treebank AnCora - "
+              "UD-trained model, test treebank overlap",
+        "tr": "UD 2.5 IMST adapter (AUDIT.md) == eval treebank IMST - "
+              "UD-trained model, test treebank overlap",
+    },
+}
+
+
+def tool_contamination(adapter: str, variant: str, lang: str) -> str:
+    """The AUDIT.md contamination note for (tool, variant, language)."""
+    table = TOOL_CONTAMINATION.get((adapter, variant))
+    if table is None:
+        table = TOOL_CONTAMINATION.get((adapter, "senter"))  # spacy pipeline
+    if table is None:
+        return "no contamination note recorded (see results/baselines/AUDIT.md)"
+    return table.get(lang, table["_default"])
+
+
+# ---------------------------------------------------------------------------
 # System specs
 # ---------------------------------------------------------------------------
 
@@ -127,13 +317,27 @@ class SystemSpec:
       student:<dir>                          -- dir holds model.onnx plus
            student.json {"config": <S1 config name>, "threshold": <float>};
            inference via microsplit.students.StudentS1
+      tool:<adapter>:<variant>               -- common-tool baseline via its
+           scripts/baselines/adapter_<adapter>.py in the environment AUDIT.md
+           assigns to the tool (own venv or the main .venv); the variant is
+           the adapter's variant (e.g. tool:pysbd:default, tool:spacy:senter,
+           tool:punkt:pretrained).  The tool runs as ONE worker subprocess
+           per (tool, language) batch (scripts/final_eval/tool_worker.py);
+           texts travel over a pipe, thread caps via --threads.  The system
+           id names tool, variant and the tool version read in the tool's
+           environment, e.g. tool:pysbd:default:pysbd-0.3.4.
     """
 
-    kind: str                  # fastsat | wtpsplit | student
-    model: str                 # HF model name / student dir / ""
+    kind: str                  # fastsat | wtpsplit | student | tool
+    model: str                 # HF model name / student dir / adapter / ""
     stride: int = 64
     precision: str = "fp32"    # resolved: fp32 | int8pc | int8pt (fastsat only)
-    extra: dict = field(default_factory=dict)   # student.json contents
+    extra: dict = field(default_factory=dict)   # student.json / tool fields
+
+    @property
+    def variant(self) -> str:
+        """The adapter variant of a tool system ("" for other kinds)."""
+        return str(self.extra.get("variant", "")) if self.kind == "tool" else ""
 
     @property
     def system_id(self) -> str:
@@ -143,6 +347,8 @@ class SystemSpec:
             return f"wtpsplit:{self.model}"
         if self.kind == "student":
             return f"student:{self.model}"
+        if self.kind == "tool":
+            return f"tool:{self.model}:{self.variant}:{self.extra['version']}"
         raise ValueError(self.kind)
 
     @property
@@ -154,8 +360,11 @@ class SystemSpec:
         return INT8_VARIANT_FILES[self.precision]
 
     @property
-    def threshold(self) -> float:
-        """The system's fixed threshold for all corpora."""
+    def threshold(self) -> Optional[float]:
+        """The system's fixed threshold for all corpora (None for tools:
+        rule/model-based baselines have no decision threshold)."""
+        if self.kind == "tool":
+            return None
         if self.kind == "student":
             return float(self.extra["threshold"])
         # SaT -sm models: 0.25 (SATEVAL.md; wtpsplit's own default)
@@ -183,6 +392,11 @@ class SystemSpec:
             sj = Path(self.model) / "student.json"
             if sj.is_file():
                 files.append(sj)
+        elif self.kind == "tool":
+            # the tool's model files are recorded per cell from the worker's
+            # ready line (extra["tool_model_files"]), not here: they are
+            # per-language and live in the tool's environment
+            pass
         return [f for f in files if f.is_file()]
 
     # -- fastsat helpers ----------------------------------------------------
@@ -209,10 +423,16 @@ class SystemSpec:
 
 def parse_system(spec: str) -> SystemSpec:
     """Parse `fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>`,
-    `wtpsplit:<model>` or `student:<dir>`; loads student.json for student
-    specs.  The old precision token `int8` is accepted as an alias of
-    `int8pt` and resolved at parse time, so the system id and the cell JSON
-    always name the variant that actually ran."""
+    `wtpsplit:<model>`, `student:<dir>` or `tool:<adapter>:<variant>`;
+    loads student.json for student specs.  The old precision token `int8`
+    is accepted as an alias of `int8pt` and resolved at parse time, so the
+    system id and the cell JSON always name the variant that actually ran.
+
+    For `tool:<adapter>:<variant>` the adapter must exist in TOOL_VENVS and
+    declare the variant; the tool version is read ONCE in the tool's own
+    environment (a short-lived tool_worker.py --info subprocess) and cached,
+    so the system id names the tool, the variant and the version that will
+    actually run."""
     parts = spec.split(":")
     if parts[0] == "fastsat":
         if len(parts) != 4 or not parts[2].startswith("s"):
@@ -257,9 +477,29 @@ def parse_system(spec: str) -> SystemSpec:
             if key not in extra:
                 raise ValueError(f"{sj} misses required key {key!r}")
         return SystemSpec("student", parts[1], extra=extra)
+    if parts[0] == "tool":
+        if len(parts) != 3 or not parts[1] or not parts[2]:
+            raise ValueError(
+                f"bad tool spec {spec!r}: expected tool:<adapter>:<variant> "
+                "(e.g. tool:pysbd:default, tool:spacy:senter)")
+        adapter, variant = parts[1], parts[2]
+        if adapter not in TOOL_VENVS:
+            raise ValueError(
+                f"unknown tool adapter {adapter!r}: expected one of "
+                f"{sorted(TOOL_VENVS)}")
+        info = tool_info(adapter)
+        if variant not in info["variants"]:
+            raise ValueError(
+                f"unknown variant {variant!r} of tool {adapter!r}: "
+                f"adapter declares {info['variants']}")
+        return SystemSpec(
+            "tool", adapter,
+            extra={"variant": variant, "versions": dict(info["versions"]),
+                   "version": info["version"],
+                   "interpreter": info["interpreter"], "venv": info["venv"]})
     raise ValueError(
         f"unknown system kind {parts[0]!r} in {spec!r}: expected "
-        "fastsat:... | wtpsplit:... | student:...")
+        "fastsat:... | wtpsplit:... | student:... | tool:<adapter>:<variant>")
 
 
 # ---------------------------------------------------------------------------
@@ -277,6 +517,206 @@ def _hf_snapshot_dir(model: str) -> Optional[Path]:
     rev = refs.read_text().strip()
     snap = d / "snapshots" / rev
     return snap if snap.is_dir() else None
+
+
+# ---------------------------------------------------------------------------
+# Common-tool baselines: worker subprocess management
+# ---------------------------------------------------------------------------
+
+def _repo_root() -> Path:
+    root = os.environ.get("SAT_CASCADE_ROOT")
+    if root:
+        return Path(root)
+    return Path(__file__).resolve().parents[2]
+
+
+def tool_worker_path() -> Path:
+    return _repo_root() / "scripts" / "final_eval" / "tool_worker.py"
+
+
+def tool_interpreter(adapter: str) -> str:
+    """The interpreter of the environment AUDIT.md assigns to the tool:
+    the main .venv's python (this process) or envs/<venv>/bin/python."""
+    venv = TOOL_VENVS[adapter]
+    if not venv:
+        return sys.executable
+    p = _repo_root() / "envs" / venv / "bin" / "python"
+    if not p.is_file():
+        raise FileNotFoundError(
+            f"tool {adapter!r} runs in venv {venv!r} but {p} does not exist "
+            "(see results/baselines/AUDIT.md 'Install commands')")
+    return str(p)
+
+
+_tool_info_cache: dict = {}
+
+
+def tool_info(adapter: str) -> dict:
+    """Tool metadata read in the tool's own environment: name, the versions
+    of the packages that make up the tool, the primary version (used in the
+    system id) and the adapter's variants.  One short-lived
+    `tool_worker.py --info` subprocess per adapter (cached)."""
+    if adapter in _tool_info_cache:
+        return _tool_info_cache[adapter]
+    proc = subprocess.run(
+        [tool_interpreter(adapter), str(tool_worker_path()),
+         "--adapter", tool_adapter_module(adapter), "--info"],
+        capture_output=True, text=True, encoding="utf-8", timeout=600,
+        cwd=str(_repo_root()))
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"tool_worker --info for {adapter!r} failed "
+            f"(exit {proc.returncode}): {(proc.stderr or '').strip()[-500:]}")
+    info = json.loads(proc.stdout.strip().splitlines()[-1])
+    info["interpreter"] = tool_interpreter(adapter)
+    info["venv"] = TOOL_VENVS[adapter] or "main"
+    _tool_info_cache[adapter] = info
+    return info
+
+
+_tool_langs_cache: dict = {}
+
+
+def tool_supported_langs(adapter: str, variant: str,
+                          bench_langs: Sequence[str] = sateval.LANGS_85,
+                          ) -> List[str]:
+    """The benchmark languages the tool supports, determined BY THE TOOL
+    (the adapter probes its own language registry/model cache inside the
+    tool's environment).  One short-lived `tool_worker.py --langs`
+    subprocess per (adapter, variant) (cached)."""
+    key = (adapter, variant, tuple(bench_langs))
+    if key in _tool_langs_cache:
+        return list(_tool_langs_cache[key])
+    proc = subprocess.run(
+        [tool_interpreter(adapter), str(tool_worker_path()),
+         "--adapter", tool_adapter_module(adapter), "--langs", "--variant", variant,
+         "--bench-langs", ",".join(bench_langs)],
+        capture_output=True, text=True, encoding="utf-8", timeout=1800,
+        cwd=str(_repo_root()))
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"tool_worker --langs for {adapter}/{variant} failed "
+            f"(exit {proc.returncode}): {(proc.stderr or '').strip()[-500:]}")
+    langs = json.loads(proc.stdout.strip().splitlines()[-1])["langs"]
+    _tool_langs_cache[key] = langs
+    return list(langs)
+
+
+class ToolSegmenter:
+    """One worker subprocess per (tool, language) batch.
+
+    The worker (scripts/final_eval/tool_worker.py) runs in the tool's own
+    environment, imports the adapter and answers one JSON line per request
+    over stdin/stdout (texts travel through the pipe, never the command
+    line).  The worker returns the adapter's raw offsets in the smoke
+    protocol's semantics (position after the last non-whitespace character
+    of each segment -- `microsplit.ud_text.segments_to_offsets`); this class
+    converts them to the official label positions exactly like the fastsat
+    and student kinds (offsets_to_label_positions).
+    """
+
+    STARTUP_TIMEOUT = 1800   # trankit model loads are slow on a loaded CPU
+
+    def __init__(self, adapter: str, variant: str, lang: str,
+                 threads: int, versions: Optional[dict] = None):
+        self.adapter = adapter
+        self.variant = variant
+        self.lang = lang
+        self.threads = threads
+        self.proc = subprocess.Popen(
+            [tool_interpreter(adapter), str(tool_worker_path()),
+             "--adapter", tool_adapter_module(adapter),
+             "--variant", variant,
+             "--lang", lang, "--threads", str(threads)],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            text=True, encoding="utf-8", bufsize=1,
+            cwd=str(_repo_root()))
+        ready = self._readline(self.STARTUP_TIMEOUT)
+        rec = json.loads(ready)
+        if "error" in rec:
+            self.close()
+            raise RuntimeError(
+                f"tool {adapter}/{variant} worker failed for language "
+                f"{lang!r}: {rec['error']}")
+        self.ready = rec
+        self.pid = rec.get("pid")
+        self.versions = dict(rec.get("versions") or versions or {})
+        # model files of THIS language, reported by the worker (may be empty
+        # for rule-based tools); the driver hashes them into the cell JSON
+        self.model_files = list(rec.get("model_files") or [])
+
+    def _readline(self, timeout: Optional[float] = None) -> str:
+        # single in-flight request per worker -> blocking readline is fine;
+        # for the startup line a timeout catches a hung tool import
+        if timeout is None:
+            line = self.proc.stdout.readline()
+            if not line:
+                self.close()
+                raise RuntimeError(
+                    f"tool {self.adapter} worker died "
+                    f"(exit {self.proc.poll()})")
+            return line
+        import threading
+        result: list = []
+
+        def reader():
+            result.append(self.proc.stdout.readline())
+
+        t = threading.Thread(target=reader, daemon=True)
+        t.start()
+        t.join(timeout)
+        if not result:
+            self.close()
+            raise RuntimeError(
+                f"tool {self.adapter}/{self.variant} worker for language "
+                f"{self.lang!r} did not become ready within {timeout}s")
+        if not result[0]:
+            raise RuntimeError(
+                f"tool {self.adapter} worker died during startup "
+                f"(exit {self.proc.poll()})")
+        return result[0]
+
+    def raw_offsets(self, text: str) -> List[int]:
+        """The adapter's offsets in smoke semantics (after the last
+        non-whitespace character of each predicted segment)."""
+        self.proc.stdin.write(json.dumps({"text": text}) + "\n")
+        self.proc.stdin.flush()
+        resp = json.loads(self._readline())
+        if "error" in resp:
+            self.close()
+            raise RuntimeError(
+                f"tool {self.adapter}/{self.variant} failed on language "
+                f"{self.lang!r}: {resp['error']}")
+        return [int(o) for o in resp["offsets"]]
+
+    def __call__(self, text: str) -> List[int]:
+        """Official label positions (same convention as the SaT kinds)."""
+        return offsets_to_label_positions(text, self.raw_offsets(text))
+
+    def close(self) -> None:
+        if self.proc.poll() is None:
+            try:
+                self.proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                self.proc.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                self.proc.terminate()
+                try:
+                    self.proc.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    self.proc.kill()
+        try:
+            self.proc.stdout.close()
+        except OSError:
+            pass
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
 
 
 # ---------------------------------------------------------------------------
@@ -325,6 +765,7 @@ def load_sentences(path: Path) -> List[str]:
 # ---------------------------------------------------------------------------
 
 def system_boundary_segmenter(spec: SystemSpec, threads: int,
+                              lang: Optional[str] = None,
                               ) -> Callable[[str], List[int]]:
     """Build a `text -> boundary positions` callable for the spec.
 
@@ -334,7 +775,20 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
     i.e. at the FIRST character of the next segment with the separator
     charged to the preceding segment -- exactly the positions the gold
     labels use (sateval.get_labels).
+
+    ``lang`` is required for (and only used by) ``tool:`` systems: each tool
+    is served by ONE worker subprocess per (tool, language) batch, so the
+    driver must pass the cell's language and close the segmenter when the
+    language changes (ToolSegmenter.close).  The existing kinds ignore it.
     """
+    if spec.kind == "tool":
+        if not lang:
+            raise ValueError(
+                "tool: systems need the cell's language "
+                "(system_boundary_segmenter(..., lang=...))")
+        return ToolSegmenter(spec.model, spec.variant, lang,
+                             threads=threads, versions=spec.extra.get("versions"))
+
     if spec.kind == "wtpsplit":
         from wtpsplit import SaT
         sat = SaT(spec.model)
@@ -573,7 +1027,7 @@ def assert_counts_match_official(lang, sentences, predicted_offsets,
 
 def evaluate_cell(lang: str, sentences: Sequence[str],
                    segmenter: Callable[[str], List[int]],
-                   threshold: float,
+                   threshold: Optional[float],
                    block_size: int = BLOCK_SIZE,
                    exclude_every_k: int = EXCLUDE_K) -> dict:
     """Run the segmenter on the joined cell text, score officially, compute
@@ -585,6 +1039,9 @@ def evaluate_cell(lang: str, sentences: Sequence[str],
     convention (cumsum of the predicted segment lengths; the final position
     ``len(text)`` may or may not be included -- it is masked out by the
     scorer's last-position rule either way).
+
+    ``threshold`` is the system's fixed decision threshold (None for
+    threshold-free tool baselines; recorded as null in the cell JSON).
     """
     separator = sateval.separator_for(lang)
     text = separator.join(sentences)
@@ -625,7 +1082,7 @@ def evaluate_cell(lang: str, sentences: Sequence[str],
         "predicted_offsets": positions,
         "blocks": bc["blocks"],
         "seconds": elapsed,
-        "threshold": float(threshold),
+        "threshold": None if threshold is None else float(threshold),
     }
 
 

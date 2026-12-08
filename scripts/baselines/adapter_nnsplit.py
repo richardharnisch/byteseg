@@ -12,7 +12,14 @@ from __future__ import annotations
 import common
 
 NAME = "nnsplit"
+TOOL_VERSION_PACKAGES = ["nnsplit", "onnxruntime"]
 CODES = {"en": "en", "de": "de", "fr": "fr", "ru": "ru", "tr": "tr"}
+
+
+def _cache_root() -> str:
+    import os
+    return os.environ.get("NNSPLIT_CACHE",
+                          os.path.expanduser("~/.cache/nnsplit"))
 
 
 def _available() -> set[str]:
@@ -60,3 +67,33 @@ def load(variant: str, lang: str, treebank: str):
         return common.check_map(text, [str(s) for s in out])
 
     return segment
+
+
+# ---- final_eval path (additive) -----------------------------------------
+
+def bench_langs(variant: str, bench_langs=None) -> list[str]:
+    """Benchmark languages with a locally cached nnsplit model.  Probed,
+    not hardcoded (the smoke-era CODES list is the 8-language subset):
+    a language is supported when its model is in the nnsplit cache
+    (fetching is forbidden, so an uncached model counts as unsupported)."""
+    import os
+    bench = list(bench_langs) if bench_langs is not None else []
+    ok = []
+    for l in bench:
+        model = os.path.join(_cache_root(), l, "model.onnx")
+        if os.path.exists(model):
+            ok.append(l)
+    return ok
+
+
+def bench_load(variant: str, lang: str, threads: int = 1):
+    """(segment_fn, [model_file]); the model file is the cached ONNX file
+    of the language (nnsplit keeps no versioned model metadata)."""
+    import os
+    model_file = os.path.join(_cache_root(), lang, "model.onnx")
+    if not os.path.exists(model_file):
+        raise FileNotFoundError(
+            f"no cached nnsplit model for {lang!r} at {model_file} "
+            "(and fetching is forbidden)")
+    seg = load(variant, lang, None)
+    return seg, [model_file]
