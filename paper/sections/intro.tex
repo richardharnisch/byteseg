@@ -1,2 +1,39 @@
 \section{Introduction}
-% TODO: motivation, gap (CPU cost of SaT), the distilled model, contributions.
+
+Sentence segmentation comes first in most text pipelines: machine
+translation, retrieval, summarization and corpus construction all split
+their input into sentences before doing anything else. Rule-based
+segmenters are fast but rely on punctuation and casing, so they miss
+boundaries in speech transcripts, user-generated text and other input
+that lacks them. SaT
+\citep{frohmann-etal-2024-segment} removes that dependence: an XLM-R-based
+subword model trained to find sentence boundaries with and without
+punctuation, in 85 languages. It is accurate and slow. At its default
+settings SaT scores every token in up to eight overlapping windows of 512
+tokens, and its recommended three-layer model segments only
+% TODO(results): \satDefaultOneThreadCps{} from the speed protocol
+a few thousand characters per second on one CPU thread. Corpora of
+billions of characters either pay that cost or fall back to rules.
+
+A speed-up is only meaningful against a SaT configured for speed. With a
+stride of 256 instead of 64, each token is scored about twice instead of
+eight times, and the three-layer model loses almost no accuracy.
+% TODO(results): stride-64 vs stride-256 F1 (clean, corrupted) per model
+% from the frontier run, as macros.
+We therefore compare against SaT's
+speed--accuracy frontier: its models of one, three and twelve layers,
+strides from 64 to 512, and 32- and 8-bit weights, all run through the
+same optimized pre- and post-processing as our model. Equal accuracy means
+non-inferiority: the lower bound of the 95\% confidence interval of the F1
+difference to SaT must lie above $-0.5$ points on clean text and above
+$-1.0$ points on text without punctuation and casing.
+% TODO(results): stride-256 accuracy and speed ratios from the frontier run.
+
+% TODO(claim): one paragraph stating the result as the gates decide it:
+% the student, its operating point (A: sat-3l-sm at stride 256; B:
+% sat-12l-sm), its speed-up on 1 thread and on all cores, and the
+% non-inferiority result on clean and on corrupted text, scoped to the
+% languages it covers. Then the contributions: (1) the model and its
+% training recipe with targets from the clean view; (2) a frontier
+% comparison under one protocol; (3) the release (model, package,
+% reproduction command), upon publication.
