@@ -54,11 +54,12 @@ total reaches USD 200; then ask the owner.
 |---|---|---|---|---:|
 | smoke-1, smoke-2 | 2026-12-08 07:26 | owner's smoke tests | finished | (owner) |
 | q1-savez | 2026-12-08 07:28 | Q1 fix `savez_atomic` (unblocks G0c) | finished, accepted (`450b363`) | 0.23 |
-| q2-compare-released | 2026-12-08 07:28 | Q2 `compare_released.py` stems + corrupted cells (G0a) | running | |
+| q2-compare-released | 2026-12-08 07:28 | Q2 `compare_released.py` stems + corrupted cells (G0a) | finished, accepted (`ded9306`) | 0.75 |
+| q3-assets | 2026-12-08 07:45 | Q3 `refs/main` after pinned downloads; LINDAT URLs; Polish UDPipe model | running | |
 | q4-bib | 2026-12-08 07:28 | Q4 enable the bibliography | finished, accepted (`eca59ab`) | 0.13 |
 | q5-views-text | 2026-12-08 07:35 | Q5 views part (a): view text via the benchmark's Moses functions | running | |
 | q7-final-eval | 2026-12-08 07:35 | Q7 final-eval review fixes 1 to 7 | running | |
-| **December total** | | | | **0.36** |
+| **December total** | | | | **1.11** |
 
 ## Log
 
@@ -74,6 +75,16 @@ total reaches USD 200; then ask the owner.
 - Wave 1 started (3 runs, disjoint files, all light; G0a untouched):
   Q1 `savez_atomic`, Q2 `compare_released.py`, Q4 bibliography. Q3 (assets)
   follows when a slot frees.
+- G0a clean half so far (`compare_released.py`, `ded9306`; verified by
+  re-running it): sat-1l-sm macro 90.18 vs released 90.19 (-0.01), 10/10
+  languages within 0.5, 28/28 cells; sat-3l-sm 94.64 vs 94.60 (+0.05),
+  10/10 languages within 0.5, 25/28 cells (en, ru, tr UD +0.51 to +0.57).
+  Both pass the clean criterion. Corrupted half: the -sm released files
+  have no main-table corrupted cells; they DO have `ted2020-corrupted-asr`
+  (76 languages), which gives an -sm referee for corrupted text, but our
+  TED-2020 build shows ko +0.067 for sat-1l-sm: check the TED test half
+  before using that column. Base-model runs (`sat-1l`, `sat-3l`) remain
+  the main corrupted referee.
 
 ### 2026-12-08 06:35 UTC: decontam index fault; reviews; delegation queue
 
