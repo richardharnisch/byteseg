@@ -154,6 +154,26 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D17 (18:30 UTC, before any student exists): the Phase-1 plan and G1 on
+dev.** Driver `scripts/desktop/phase1.sh` (Q24, `d2e818d`) on the desktop
+after the corpus build, the 20 Phase-1 languages, 20M labelled characters
+per language and teacher. Leg 1: sat-3l-sm targets (about 50 min), runs
+`results/phase1/runs_leg1_t3l.txt` (byte 4x and 2x MACs of the pilot,
+12,000 steps of 16 x 4,096 bytes). Leg 2: sat-12l-sm targets (about 3.1
+h) and the 4x run on them (`results/phase1/runs.txt`), the teacher
+comparison of D13 (5). Dev evaluation on `data/sateval/devsets` (Q25)
+through `run_eval.py --split dev`, clean and the mosesne build (D16).
+References on the same dev cells, run on codeserver: fastsat sat-3l-sm
+stride 256 fp32 (the clean claim's accuracy reference), the same in int8
+per-channel (the speed reference), and sat-12l-sm stride 256 fp32. G1 on
+dev, by Fri 11 Dec: a student whose dev clean macro difference to fastsat
+sat-3l-sm s256 fp32 has a 95% paired-bootstrap lower bound above -0.5
+over the Phase-1 languages, at a size that clears 10x int8 sat-3l-sm at 1
+and 4 threads in the quick speed check; the noisy-text difference with
+its CI is reported, not gated (D13). If no Phase-1 student passes, Phase 2
+first tries the larger teacher's targets, longer training and the 4x size
+before any change of claim, and the decision is recorded here.
+
 **D16 (18:20 UTC, from SaT models against SaT's released numbers only;
 no student has been evaluated on test data): the corrupted benchmark and
 the training views use the `mosesne` build; G0a's corrupted half does not
@@ -473,9 +493,11 @@ total reaches USD 200; then ask the owner.
 | q22-r2-fixes-driver | 2026-12-08 16:28 | Q22 R2 minor fixes in the decontamination code (candidate triples, newline policy at build, U+02BC, pins, unmapped UD dirs, normalization version in the index), D14 selection-set filter (`devsets.py`), finish Q21's parallel driver; codeserver only, 4 GiB per process (max-price 7) | finished; accepted `31fbb3c` (35 + 51 tests re-run); its index-memory estimate was wrong (2.5 to 3 GB stated, 10.8 GB measured), corrected in `8a7dedf` | 3.21 |
 | q17c-gpu-teacher-finish | 2026-12-08 16:28 | Q17c finish the GPU teacher path left by Q17/Q17b (fp16-to-fp32 converter, `label_shard.py` GPU engine, `bench_gpu.sh`); subword-student CUDA training kept only if tested (D13); codeserver only, 4 GiB per process (max-price 6) | finished; accepted `67e3850` (converter bug fixed: streamed tensors kept the fp16 type; parity 63/63 and 1,993/1,993 boundaries on CPU) | 2.53 |
 | q23-byte-student-trainer | 2026-12-08 16:29 | Q23 byte-level student trainer (D13): ByteFC family with teacher soft targets, gold UD, corrupted views; speed check against the 10x bar before training; D14 dev filter; codeserver only (max-price 8) | finished; accepted `db92cd0` (348 tests with Q17c's, 3 CUDA skips) | 5.57 |
-| q25-devsets | 2026-12-08 17:23 | Q25 the development mirror of the benchmark (`data/sateval/devsets`): UD v2.13 dev, OPUS100 validation, Ersatz dev; every corrupted variant; D14 filter aligned across variants; codeserver only, public dataset downloads allowed (max-price 6) | running | |
-| q24-phase1-driver | 2026-12-08 17:36 | Q24 Phase-1 driver (GPU labels per teacher, byte-student training, export, dev evaluation, staging), `bytestudent:<dir>` system in `final_eval`, candidates for scripts without spaces with dev candidate recall; codeserver only (max-price 9) | running | |
-| **December total** | | | | **68.37** |
+| q25-devsets | 2026-12-08 17:23 | Q25 the development mirror of the benchmark (`data/sateval/devsets`): UD v2.13 dev, OPUS100 validation, Ersatz dev; every corrupted variant; D14 filter aligned across variants; codeserver only, public dataset downloads allowed (max-price 6) | finished; accepted `7f1498b` | 2.66 |
+| q24-phase1-driver | 2026-12-08 17:36 | Q24 Phase-1 driver (GPU labels per teacher, byte-student training, export, dev evaluation, staging), `bytestudent:<dir>` system in `final_eval`, candidates for scripts without spaces with dev candidate recall; codeserver only (max-price 9) | finished; accepted `d2e818d` | 7.18 |
+| q26-g0a-corrupted | 2026-12-08 18:26 | Q26 investigation: why SaT's corrupted benchmark does not reproduce for hi, ko, ru (D16); SaT base models only, at most 40 cells, 4 threads (max-price 6) | running | |
+| q27-test-suite-green | 2026-12-08 18:27 | Q27 the full test suite passes in one run (order-dependent failures in test_lexical and test_masked), `scripts/run_all_tests.sh`, `docs/TESTING.md` (max-price 5) | running | |
+| **December total** | | | | **78.21** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all

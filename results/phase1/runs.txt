@@ -1,0 +1,6 @@
+# Phase-1 full run list (D17): leg 1's two runs (resumed/skipped when done)
+# plus the teacher comparison at the 4x size with sat-12l-sm targets.
+# name size teacher steps batch window lr seed variant
+byte-4x-t3l  4x sat-3l-sm  12000 16 4096 1e-3   0 res
+byte-2x-t3l  2x sat-3l-sm  12000 16 4096 1.5e-3 0 res
+byte-4x-t12l 4x sat-12l-sm 12000 16 4096 1e-3   0 res

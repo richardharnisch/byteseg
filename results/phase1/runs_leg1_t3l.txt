@@ -1,0 +1,5 @@
+# Phase-1 leg 1 (D17): sat-3l-sm targets only, so the first student is
+# trained while sat-12l-sm targets are still to be labelled in leg 2.
+# name size teacher steps batch window lr seed variant
+byte-4x-t3l  4x sat-3l-sm  12000 16 4096 1e-3   0 res
+byte-2x-t3l  2x sat-3l-sm  12000 16 4096 1.5e-3 0 res
