@@ -1,0 +1,723 @@
+=== 2026-12-08T01:37:29+00:00 START fetch_assets.sh hf hf-sateval
+== HF model snapshots (revisions pinned; respects $HF_HOME) ==
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 727.51it/s]
+[hf] segment-any-text/sat-1l@9a19799b04da -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-1l/snapshots/9a19799b04da9d9aea976d857da9d5ec97cf71a2
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 847.78it/s]
+[hf] segment-any-text/sat-1l-sm@00a783439c20 -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-1l-sm/snapshots/00a783439c201b20ee91ee1624dc817f1bf0e578
+Fetching 984 files:   0%|          | 0/984 [00:00<?, ?it/s]Fetching 984 files:  38%|███▊      | 370/984 [00:00<00:00, 3676.54it/s]Fetching 984 files:  75%|███████▌  | 740/984 [00:00<00:00, 3660.31it/s]Fetching 984 files: 100%|██████████| 984/984 [00:00<00:00, 3783.56it/s]
+[hf] segment-any-text/sat-3l@a3b7ba6b6188 -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l/snapshots/a3b7ba6b61881d619989757aea971cde7d3d6a98
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 56299.38it/s]
+[hf] segment-any-text/sat-3l-sm@137da054051a -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535
+Fetching 1032 files:   0%|          | 0/1032 [00:00<?, ?it/s]Fetching 1032 files:  41%|████      | 423/1032 [00:00<00:00, 4226.46it/s]Fetching 1032 files:  82%|████████▏ | 846/1032 [00:00<00:00, 3601.63it/s]Fetching 1032 files:  82%|████████▏ | 846/1032 [00:19<00:00, 3601.63it/s]Fetching 1032 files: 100%|█████████▉| 1028/1032 [03:36<00:01,  3.16it/s] Fetching 1032 files: 100%|██████████| 1032/1032 [03:36<00:00,  4.76it/s]
+[hf] segment-any-text/sat-12l@ec70032f27b8 -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-12l/snapshots/ec70032f27b87a26e1ce2907a97eb9c9cf53eab1
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:04,  1.51it/s]Fetching 8 files:  50%|█████     | 4/8 [03:40<03:57, 59.45s/it]Fetching 8 files: 100%|██████████| 8/8 [03:40<00:00, 27.52s/it]
+[hf] segment-any-text/sat-12l-sm@d70c72a9331b -> /home/richard/.cache/huggingface/hub/models--segment-any-text--sat-12l-sm/snapshots/d70c72a9331b2d5a9e82baad00c64964a23a09bb
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:00<00:03,  2.56it/s]Fetching 11 files:  36%|███▋      | 4/11 [06:14<11:47, 101.08s/it]Fetching 11 files:  45%|████▌     | 5/11 [07:08<08:47, 87.94s/it] Fetching 11 files: 100%|██████████| 11/11 [07:08<00:00, 38.91s/it]
+[hf] facebookAI/xlm-roberta-base@e73636d4f797 -> /home/richard/.cache/huggingface/hub/models--facebookAI--xlm-roberta-base/snapshots/e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Fetching 18 files:   6%|▌         | 1/18 [00:00<00:06,  2.74it/s]Fetching 18 files:  11%|█         | 2/18 [00:00<00:03,  4.53it/s]Fetching 18 files:  22%|██▏       | 4/18 [12:03<52:54, 226.74s/it]Fetching 18 files:  39%|███▉      | 7/18 [12:27<18:34, 101.32s/it]Fetching 18 files: 100%|██████████| 18/18 [12:27<00:00, 41.52s/it]
+[hf] oliverguhr/fullstop-punctuation-multilang-large@345e80adc07e -> /home/richard/.cache/huggingface/hub/models--oliverguhr--fullstop-punctuation-multilang-large/snapshots/345e80adc07e761d3a35feafd20f2f44a151f453
+== HF snapshots into data/sateval/hf_home (what scripts/sateval uses) ==
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19317.46it/s]
+[hf-sateval] segment-any-text/sat-1l@9a19799b04da -> /home/richard/sat-cascade/data/sateval/hf_home/hub/models--segment-any-text--sat-1l/snapshots/9a19799b04da9d9aea976d857da9d5ec97cf71a2
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 5332.87it/s]
+[hf-sateval] segment-any-text/sat-1l-sm@00a783439c20 -> /home/richard/sat-cascade/data/sateval/hf_home/hub/models--segment-any-text--sat-1l-sm/snapshots/00a783439c201b20ee91ee1624dc817f1bf0e578
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 21183.35it/s]
+[hf-sateval] facebookAI/xlm-roberta-base@e73636d4f797 -> /home/richard/sat-cascade/data/sateval/hf_home/hub/models--facebookAI--xlm-roberta-base/snapshots/e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
+=== 2026-12-08T02:04:29+00:00 END fetch_assets.sh hf hf-sateval exit=0
+=== 2026-12-08T02:04:29+00:00 START make_envs.sh fullpunct
+[env] envs/fullpunct (Python 3.11.13, requirements/fullpunct.txt)
+Downloading cpython-3.11.13-linux-x86_64-gnu (download) (28.8MiB)
+ Downloaded cpython-3.11.13-linux-x86_64-gnu (download)
+Using CPython 3.11.13
+Creating virtual environment at: envs/fullpunct
+Activate with: source envs/fullpunct/bin/activate
+Using Python 3.11.13 environment at: envs/fullpunct
+Resolved 9 packages in 443ms
+Downloading networkx (2.0MiB)
+Downloading torch (167.8MiB)
+ Downloaded networkx
+ Downloaded torch
+Prepared 3 packages in 16.20s
+Installed 9 packages in 257ms
+ + filelock==4.2.4
+ + fsspec==2026.9.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.6.1
+ + sympy==1.14.0
+ + torch==2.7.1+cpu
+ + typing-extensions==4.16.0
+Using Python 3.11.13 environment at: envs/fullpunct
+Resolved 43 packages in 313ms
+Downloading numpy (16.1MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+ Downloaded numpy
+Prepared 5 packages in 2.12s
+Installed 34 packages in 63ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + certifi==2022.12.7
+ + charset-normalizer==2.1.1
+ + click==8.5.1
+ + deepmultilingualpunctuation==1.0.1
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.3.0
+ + httpx2==2.3.0
+ + huggingface-hub==0.36.2
+ + idna==3.4
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + numpy==2.4.6
+ + packaging==24.1
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyyaml==6.0.4
+ + regex==2026.11.23
+ + requests==2.28.1
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==78.1.0
+ + shellingham==1.5.4
+ + tokenizers==0.21.4
+ + tqdm==4.66.5
+ + transformers==4.51.3
+ + truststore==0.10.5
+ + typer==0.29.2
+ + typing-inspection==0.4.5
+ + urllib3==1.26.13
+[ok]  envs/fullpunct
+Done. NLTK Punkt data (pretrained-Punkt baseline):
+  .venv/bin/python -c "import nltk; nltk.download('punkt_tab')"
+=== 2026-12-08T02:04:53+00:00 END make_envs.sh fullpunct exit=0
+=== 2026-12-08T02:04:53+00:00 START make_envs.sh sateval
+[env] envs/sateval (Python 3.12.9, requirements/sateval.txt)
+Using CPython 3.12.9
+Creating virtual environment at: envs/sateval
+Activate with: source envs/sateval/bin/activate
+Using Python 3.12.9 environment at: envs/sateval
+Resolved 34 packages in 209ms
+Installed 34 packages in 55ms
+ + anyio==4.16.0
+ + certifi==2022.12.7
+ + charset-normalizer==2.1.1
+ + click==8.5.1
+ + conllu==6.1.1
+ + datasets==5.2.0
+ + dill==0.4.1
+ + docopt==0.6.2
+ + filelock==4.2.4
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.3.0
+ + httpx2==2.3.0
+ + huggingface-hub==2.5.0
+ + idna==3.4
+ + mosestokenizer==1.2.1
+ + multiprocess==0.70.19
+ + numpy==2.5.4
+ + openfile==0.0.7
+ + packaging==24.1
+ + pandas==3.1.1
+ + pyarrow==26.0.1
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.4
+ + requests==2.28.1
+ + toolwrapper==2.1.0
+ + tqdm==4.66.5
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + uctools==1.3.0
+ + urllib3==1.26.13
+ + xxhash==4.1.0
+[ok]  envs/sateval
+Done. NLTK Punkt data (pretrained-Punkt baseline):
+  .venv/bin/python -c "import nltk; nltk.download('punkt_tab')"
+=== 2026-12-08T02:04:53+00:00 END make_envs.sh sateval exit=0
+=== 2026-12-08T02:04:53+00:00 START make_envs.sh corpus
+[env] envs/corpus (Python 3.12.9, requirements/corpus.txt)
+Using CPython 3.12.9
+Creating virtual environment at: envs/corpus
+Activate with: source envs/corpus/bin/activate
+Using Python 3.12.9 environment at: envs/corpus
+Resolved 42 packages in 620ms
+Downloading aiohttp (1.8MiB)
+Downloading zstandard (5.3MiB)
+ Downloaded aiohttp
+ Downloaded zstandard
+Prepared 9 packages in 765ms
+Installed 42 packages in 42ms
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + certifi==2022.12.7
+ + charset-normalizer==2.1.1
+ + click==8.5.1
+ + datasets==5.2.0
+ + dill==0.4.1
+ + filelock==4.2.4
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.3.0
+ + httpx2==2.3.0
+ + huggingface-hub==2.5.0
+ + idna==3.4
+ + iniconfig==2.3.1
+ + multidict==7.2.1
+ + multiprocess==0.70.19
+ + numpy==2.5.4
+ + orjson==3.13.0
+ + packaging==24.1
+ + pandas==3.1.1
+ + pluggy==1.7.0
+ + propcache==0.5.4
+ + pyarrow==26.0.1
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.4
+ + requests==2.28.1
+ + tqdm==4.66.5
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + urllib3==1.26.13
+ + xxhash==4.1.0
+ + yarl==1.25.1
+ + zstandard==0.25.0
+[ok]  envs/corpus
+Done. NLTK Punkt data (pretrained-Punkt baseline):
+  .venv/bin/python -c "import nltk; nltk.download('punkt_tab')"
+=== 2026-12-08T02:04:54+00:00 END make_envs.sh corpus exit=0
+=== 2026-12-08T02:04:55+00:00 START make_envs.sh trankit
+[env] envs/trankit (Python 3.10.22, requirements/trankit.txt)
+Using CPython 3.10.22
+Creating virtual environment at: envs/trankit
+Activate with: source envs/trankit/bin/activate
+Using Python 3.10.22 environment at: envs/trankit
+Resolved 8 packages in 126ms
+Downloading torch (186.4MiB)
+ Downloaded torch
+Prepared 1 package in 18.19s
+Installed 8 packages in 228ms
+ + filelock==4.1.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.4.2
+ + sympy==1.14.0
+ + torch==2.0.1+cpu
+ + typing-extensions==4.16.0
+Using Python 3.10.22 environment at: envs/trankit
+Resolved 34 packages in 1.75s
+   Building langid==1.1.6
+Downloading transformers (9.4MiB)
+Downloading sentencepiece (1.6MiB)
+Downloading tokenizers (2.9MiB)
+      Built langid==1.1.6
+ Downloaded sentencepiece
+ Downloaded tokenizers
+ Downloaded transformers
+Prepared 9 packages in 1.75s
+Installed 26 packages in 48ms
+ + adapters==1.0.1
+ + certifi==2022.12.7
+ + charset-normalizer==2.1.1
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + fsspec==2026.9.0
+ + hf-xet==1.8.0
+ + huggingface-hub==0.36.2
+ + idna==3.4
+ + joblib==1.6.0
+ + langid==1.1.6
+ + numpy==1.26.4
+ + packaging==24.1
+ + protobuf==7.36.2
+ + pyyaml==6.0.4
+ + regex==2026.9.29
+ + requests==2.28.1
+ + sacremoses==0.2.0
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + six==1.17.0
+ + tokenizers==0.20.3
+ + tqdm==4.66.5
+ + trankit==1.1.2
+ + transformers==4.45.2
+ + urllib3==1.26.13
+[ok]  envs/trankit
+Done. NLTK Punkt data (pretrained-Punkt baseline):
+  .venv/bin/python -c "import nltk; nltk.download('punkt_tab')"
+=== 2026-12-08T02:05:17+00:00 END make_envs.sh trankit exit=0
+=== 2026-12-08T02:05:17+00:00 START fetch_assets.sh git ud-tarballs eval-ud sepp trankit udpipe tweets stanza nltk home-models misc
+== git-cloned sources (pinned commits) ==
+[clone] data/ud-tools @ 41e70016dd96b88b9a6c3b78b9df4e93624ea024
+[clone] data/ud/UD_English-EWT @ 491be069d36e378f67c29f183699eea88308ea42
+[clone] data/ud/UD_English-GUM @ 8e168382a25686ca6253deb7c4ef839494ddb154
+[clone] data/ud/UD_English-PUD @ a697bab43d4111073356de0df5802488bca3de7e
+[clone] data/ud/UD_French-GSD @ 7110d4660ba088b630eb5928a6a1d35523898e05
+[clone] data/ud/UD_German-GSD @ f223fbc336bcbf445ccc3a9c05d5833023cb6148
+[clone] data/ud/UD_Italian-ISDT @ 155bd688b87b02a0df4dfc36908546a3cf274688
+[clone] data/ud/UD_Polish-PDB @ d5c68e37e7c927028907b5a8b7bbc6e77a0f393c
+[clone] data/ud/UD_Russian-PUD @ 0e7758a9bb7f85c51c9aaef64a707df7ae321bdc
+[clone] data/ud/UD_Russian-SynTagRus @ 8b32a94d090be3f023c0c7bbd30804c84efe5f96
+[clone] data/ud/UD_Russian-Taiga @ 445ea57e47a3adae3146d0a42d2a8876214f2d20
+[clone] data/ud/UD_Spanish-AnCora @ 3ea1f747220979d91787a6d04b85734a42bf22a4
+[clone] data/ud/UD_Spanish-GSD @ 1b694f5c6bbeed3b130c6eeae75d70836a360832
+[clone] data/ud/UD_Spanish-PUD @ 60d321d863e5863d3b3ef31766cdcdd0fb4ebddc
+[clone] data/ud/UD_Turkish-IMST @ 2301d245401cc5f90ee5491c9396ba6e451a146a
+[clone] data/ud219/UD_English-EWT @ r2.19 (6b021622f3ab7902730f313fa5955a8b8cdd52b8)
+Note: switching to '6b021622f3ab7902730f313fa5955a8b8cdd52b8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_English-GUM @ r2.19 (e92f501b037ebd38387d7479b99aa2a0c45b779e)
+Note: switching to 'e92f501b037ebd38387d7479b99aa2a0c45b779e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_English-PUD @ r2.19 (b476442618b0bd52c973bbc0235205397f765f03)
+Note: switching to 'b476442618b0bd52c973bbc0235205397f765f03'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_French-GSD @ r2.19 (8759a998981de2e5e144d92c4fcdcee143ce99b2)
+Note: switching to '8759a998981de2e5e144d92c4fcdcee143ce99b2'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_French-PUD @ r2.19 (39795fdf1dfbe2c51a8a77256c41cd97c8107b01)
+Note: switching to '39795fdf1dfbe2c51a8a77256c41cd97c8107b01'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_German-GSD @ r2.18 (81d8c3612a88f5867fd089e9c0a5466ef230078b)
+Note: switching to '81d8c3612a88f5867fd089e9c0a5466ef230078b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_German-PUD @ r2.19 (7240e319b194315c513aa922f1792d7338e1bee7)
+Note: switching to '7240e319b194315c513aa922f1792d7338e1bee7'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Hindi-HDTB @ r2.19 (54967649fa207179d8a2ff9a3c6acaa201445766)
+Note: switching to '54967649fa207179d8a2ff9a3c6acaa201445766'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Hindi-PUD @ r2.19 (7359d835b662849e1091007c8d57a81f2bb359eb)
+Note: switching to '7359d835b662849e1091007c8d57a81f2bb359eb'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Italian-ISDT @ r2.17 (4852011b996b9ec30d884a7a48e1118d0ce928f6)
+Note: switching to '4852011b996b9ec30d884a7a48e1118d0ce928f6'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Italian-PUD @ r2.19 (85b341bc75e399cdaf278168fe5a9467ce8f7328)
+Note: switching to '85b341bc75e399cdaf278168fe5a9467ce8f7328'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Korean-Kaist @ r2.19 (1fbabb639c195dc246cecf436fffc96c49f3ec90)
+Note: switching to '1fbabb639c195dc246cecf436fffc96c49f3ec90'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Korean-PUD @ r2.19 (ff0088129730dde47c0b36004c64ac173df782f5)
+Note: switching to 'ff0088129730dde47c0b36004c64ac173df782f5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Polish-PDB @ r2.19 (52f3630b7a72d0ded5aa9be6b0d3263e6c6cf775)
+Note: switching to '52f3630b7a72d0ded5aa9be6b0d3263e6c6cf775'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Polish-PUD @ r2.19 (4ef4759414902ce01a5c44de5cc94ecf02cd4bf7)
+Note: switching to '4ef4759414902ce01a5c44de5cc94ecf02cd4bf7'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Russian-PUD @ r2.19 (878b61922328a8cecdec890a4352de981fcae5da)
+Note: switching to '878b61922328a8cecdec890a4352de981fcae5da'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Russian-SynTagRus @ r2.19 (26a8054a4ec7262af0d962534ee69e3c47218419)
+Note: switching to '26a8054a4ec7262af0d962534ee69e3c47218419'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Russian-Taiga @ r2.19 (25ec1a29bedcb51b8ca48f31b26f2cd8818739db)
+Note: switching to '25ec1a29bedcb51b8ca48f31b26f2cd8818739db'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Spanish-AnCora @ r2.19 (bdb41b5f95db8e0a64217fcb8d15cd3ad38c34db)
+Note: switching to 'bdb41b5f95db8e0a64217fcb8d15cd3ad38c34db'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Spanish-GSD @ r2.19 (c262f3ca7897ea3b7719731d5958948614e3a214)
+Note: switching to 'c262f3ca7897ea3b7719731d5958948614e3a214'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Spanish-PUD @ r2.19 (e7ae2691ecf36988467016f57647dffb43d047bd)
+Note: switching to 'e7ae2691ecf36988467016f57647dffb43d047bd'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Turkish-BOUN @ r2.18 (0def94a229dcbc28d32192b0138b560c075c6d87)
+Note: switching to '0def94a229dcbc28d32192b0138b560c075c6d87'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Turkish-IMST @ r2.18 (64da444f835fdb32630ebd9c3f1f00760dbf3c53)
+Note: switching to '64da444f835fdb32630ebd9c3f1f00760dbf3c53'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[clone] data/ud219/UD_Turkish-PUD @ r2.19 (c1eaa2fabb3c615451cd3f12b35390f45aefaa7f)
+Note: switching to 'c1eaa2fabb3c615451cd3f12b35390f45aefaa7f'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[skip] data/sateval/wtpsplit_repo
+[clone] data/sateval/external/ersatz-test-suite @ 062b4dc8881f9d3fafde8c71e0157474404ff486
+[clone] data/sateval/external/MultiLegalSBD @ cd96f9790462e301d0eedf3f48a050c5f5319827
+[clone] data/sateval/external/code-switching/CanVEC @ 7059d2a83622088ed9a607e52f636e26ca2a922f
+[clone] data/sateval/external/code-switching/Denglisch @ 091013054fc4c5d40ede8c9692df572459a70832
+[get] https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish_English-Miami/annotating/not-to-release/en-spa_codeswitched_sentences.conllu
+== official UD tarballs (sha256 in ASSETS.sha256) ==
+[get] https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-4611/ud-treebanks-v2.10.tgz
+curl: (22) The requested URL returned error: 404
+=== 2026-12-08T02:39:23+00:00 END fetch_assets.sh git ud-tarballs eval-ud sepp trankit udpipe tweets stanza nltk home-models misc exit=0
+ALL DONE 2026-12-08T02:39:23+00:00

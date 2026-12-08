@@ -41,9 +41,29 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC | `results/sateval/repro/subset10_main.pid`, Hermes proc_4bb647632da4 | `HF_HOME=~/.cache/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
-| setup chain 2 (light, nice 19) | 2026-12-08 02:52 UTC | Hermes proc_34e0833b4446 | `fetch_assets.sh <sec>` for eval-ud sepp trankit udpipe tweets stanza nltk home-models misc, one call per section, real exit codes (NLTK_DATA and ERSATZ under ~/.cache) | `results/setup_codeserver/setup_chain2.log` |
+| cache rebuilds (light, nice 19, 2 threads) | 2026-12-08 04:13 UTC | Hermes proc_8eee5737544f | `rebuild_caches.sh` decontam, sepp-convert, speed2-onnx (one call each) | `results/setup_codeserver/rebuild_caches.log` |
 
 ## Log
+
+### 2026-12-08 04:15 UTC: setup downloads complete; verification
+
+- Setup chain 2 (02:52 to 04:04 UTC): sepp, trankit, udpipe, tweets,
+  stanza, nltk, home-models, misc all rc=0; eval-ud rc=1 only for
+  `UD_Spanish_English-Miami` v2.13 (not in any official UD release, as
+  SATEVAL.md says; the code-switching file came via the `git` section).
+  NLTK data in `~/.cache/nltk_data`, ersatz models under
+  `~/.cache/sat-cascade-home/.ersatz`; nothing written to `~/nltk_data` or
+  `~/.ersatz`.
+- `fetch_assets.sh verify` (`results/setup_codeserver/verify.log`): 26 OK;
+  missing: 76 TED-2020 raw archives (only needed to rebuild evalsets that
+  are in git), 2 official UD tarballs (LINDAT 404), 2 SEPP download logs
+  (irrelevant), and `results/baselines/udpipe_models/polish-pdb-ud-2.5`
+  (needed for the UDPipe baseline on Polish). Subagent task: current
+  LINDAT URLs for the UD tarballs and the Polish UDPipe model.
+- The `stanza` section downloads whole model repositories (about 34 GB
+  for 8 languages instead of the tokenizers only); disk is fine (297 GB
+  free). Optional subagent task: restrict to tokenizer files.
+- Provider probes 03:21 and 04:13 UTC: still HTTP 402.
 
 ### 2026-12-08 02:50 UTC: first G0a evidence; referee gap for corrupted cells
 
