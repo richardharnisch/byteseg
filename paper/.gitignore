@@ -1,0 +1,9 @@
+# Build artefacts are not committed (see .gitignore); the compiled main.pdf IS committed.
+*.aux
+*.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz

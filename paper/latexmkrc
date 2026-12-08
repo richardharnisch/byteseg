@@ -1,0 +1,5 @@
+# Build configuration for latexmk.
+# pdfLaTeX + BibTeX, matching the ACL template requirements.
+$pdf_mode = 1;       # 1 = pdflatex
+$bibtex_use = 2;      # 2 = run bibtex/biber as needed
+$bibtex = 'bibtex';  # plain bibtex with acl_natbib.bst
