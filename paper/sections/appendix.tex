@@ -21,8 +21,9 @@ below 1.5. A repetition is repeated if the wall clock and the
 performance counter disagree, which indicates that the machine was
 suspended. Latency is the median of 30 calls on a single string of 100 or
 1,000 characters taken from the English EWT test text, on one thread.
-Peak memory is the maximum resident set size of the worker process; load
-time includes reading the model and creating the inference session.
+Peak memory is the maximum resident set size of the worker process. Load
+time is measured in a fresh process and includes importing the inference
+libraries, reading the model and creating the inference session.
 % TODO(results): thread counts used for "all cores" and the batch size
 % chosen for each system; ONNX Runtime session options.
 
