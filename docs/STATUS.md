@@ -70,7 +70,20 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   `tests/test_final_eval.py`, `results/final/validation/`,
   `src/microsplit/student_{data,train}.py`, `scripts/student/`,
   `tests/test_student_train.py`, additive change in
-  `src/microsplit/students.py`. The views builder created no file.
+  `src/microsplit/students.py`. The views builder created no file: it
+  reported "completed" but its output degenerated into a repetition loop.
+  Its analysis before that is the design input for the re-dispatch: SaT's
+  Moses-noescape corruption is not a pure character deletion (Korean CJK
+  gluing removes spaces inside words; Hindi combining marks are split off
+  as tokens; `@-@` is restored to `-`; kept dot runs shift a space to the
+  other side; currency symbols not in `punctuation.txt` glue to the next
+  token; the final NFKC can expand characters). Re-dispatch design: run the
+  REAL Moses pipeline from `build_evalsets.py` to produce the view text,
+  then map only its NON-SPACE characters back to the clean text by a
+  casefolded greedy subsequence scan (asserting success; NFKC expansions
+  map to one clean index); spaces stay unmapped. Split the task in two:
+  (a) `make_view` + exactness check against the evalset mosesne files;
+  (b) mapping invariants and tests.
 - Paper: Related Work drafted (`paper/sections/related.tex`). Citations
   render only after `\bibliography{references}` is enabled in `main.tex`
   (subagent work, pending provider).
