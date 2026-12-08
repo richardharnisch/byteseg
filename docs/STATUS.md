@@ -11,11 +11,11 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 ## Gates
 
-| Gate | Item | Status |
-|---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | BLOCKED by a code bug (see Blockers); en/de/fr targets intact |
-| G0b | timing of students against optimized SaT | not run; needs an idle machine (after downloads) and `rebuild_caches.sh speed2-onnx` |
-| G0a | SaT reproduction, 10-language subset | RUNNING since 01:52 UTC (moved ahead of G0b because G0c is blocked) |
+| Gate | Item | Pass criterion (research plan Section 5) | Status |
+|---|---|---|---|
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | noisy F1 of A1 >= 63 (from 53) with clean F1 >= A0 - 0.3; gain < 5 points = FAIL (Phase 1 then targets point B and the clean claim) | BLOCKED by a code bug (Q1); en/de/fr targets intact; estimated 5 to 7 h CPU here once fixed |
+| G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores | not run; int8 and student ONNX rebuilt 04:32; runs on the idle machine after G0a (`--threads 1 4`, 58 configs, estimated 5 to 9 h) |
+| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | RUNNING since 01:52 UTC; sat-1l-sm and sat-3l-sm done, sat-12l-sm ETA ~10:00 UTC; corrupted half needs base-model runs (Q2) |
 
 ## Blockers
 
