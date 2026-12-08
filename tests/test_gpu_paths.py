@@ -73,10 +73,13 @@ sys.path.insert(0, str(ROOT / "src"))
 try:                       # torch is optional here: the teacher-engine
     import torch           # tests run under the onnxruntime-gpu venv
     HAS_TORCH = True       # (no torch); the student-training tests
-    torch.set_num_threads(2)   # need it and skip without.
-except ImportError:        # pragma: no cover
+except ImportError:        # need it and skip without.  # pragma: no cover
     torch = None
     HAS_TORCH = False
+
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 2
 
 CORPUS = ROOT / "data" / "distill_pilot" / "corpus"
 TRAIN_STUDENT = ROOT / "scripts" / "student" / "train_student.py"

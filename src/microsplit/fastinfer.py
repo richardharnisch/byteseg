@@ -245,7 +245,7 @@ class FastSat:
                  threads: int = 2, onnx_batch: int = 32,
                  stride: int = 64, block_size: int = MAX_BLOCK,
                  threshold: float | None = None,
-                 tokenizer=None):
+                 tokenizer=None, arena: bool = True):
         import onnxruntime as ort
 
         self.model_name = str(model)
@@ -259,6 +259,15 @@ class FastSat:
         so = ort.SessionOptions()
         so.intra_op_num_threads = int(threads)
         so.inter_op_num_threads = 1
+        # arena=False keeps onnxruntime's BFC arena from growing by
+        # power-of-two chunks (measured: ~2 GB of address space retained
+        # per session after one batch-32 x 512-token forward, its 400 MB
+        # attention buffer is 32*12*512*512 fp32).  Under this repo's
+        # machine rules (processes capped at 4-8 GiB address space,
+        # docs/STATUS.md Q17b/Q22) several concurrent sessions exceed the
+        # cap with the arena on.  Allocation strategy only - numerics are
+        # identical either way.
+        so.enable_cpu_mem_arena = bool(arena)
         so.graph_optimization_level = (
             ort.GraphOptimizationLevel.ORT_ENABLE_ALL)
         t0 = time.perf_counter()

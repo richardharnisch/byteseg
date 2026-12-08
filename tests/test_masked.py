@@ -13,6 +13,7 @@ Run:
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
 import sys
@@ -24,7 +25,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-torch.set_num_threads(4)
+
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 4
 
 from microsplit.datax import char_start_bytes  # noqa: E402
 from microsplit.masked import (DEFAULT_DILATIONS, MaskedScorer,  # noqa: E402
@@ -144,14 +148,29 @@ def test_masking_is_exact(L, R):
     batch = np.concatenate([base] + wins)  # one forward, identical rows share fate
     logits = scorer.score_windows(batch, batch=64)
     ref = float(logits[0])
+    # RF-edge bytes ride a single tap chain of the dilated stack: their
+    # TRUE effect on the logit is ~1e-9 (float64, stable across thread
+    # counts), i.e. far BELOW float32 resolution (1 ULP at this logit is
+    # ~1.2e-7).  In float32 the measured difference is a rounding coin
+    # flip - exactly 0.0 at 1 thread, 1 ULP at 2/4 threads - so the
+    # edge-tagged rows are asserted through a float64 copy of the same
+    # model instead; "out" (structurally identical rows) and "in"
+    # (effect >= 1e-4) stay float32-exact either way.
+    model64 = copy.deepcopy(scorer.model).double()
+    with torch.no_grad():
+        x = torch.from_numpy(batch.astype(np.int64))
+        logits64 = model64(x)[:, scorer.q].numpy()
+    ref64 = float(logits64[0])
     edge_mag = []
     for k, (kind, p) in enumerate(tags, start=1):
         d = float(logits[k]) - ref
+        d64 = float(logits64[k]) - ref64
         if kind == "out":
             assert d == 0.0, f"outside flip at {p} changed the logit by {d}"
         elif kind == "edge":
-            assert d != 0.0, f"RF-edge byte {p} had literally no effect"
-            edge_mag.append(abs(d))
+            assert d64 != 0.0, \
+                f"RF-edge byte {p} had literally no effect (float64 diff {d64})"
+            edge_mag.append(abs(d64))
         else:
             assert abs(d) > 1e-4, \
                 f"inside flip at {p} (visible byte) changed logit only by {d}"

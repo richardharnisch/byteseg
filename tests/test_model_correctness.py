@@ -21,7 +21,9 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-torch.set_num_threads(4)
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 4
 
 from microsplit.datax import boundary_byte_offsets, char_start_bytes  # noqa: E402
 from microsplit.model import (ByteFC, MicroSplit, min_chunk,  # noqa: E402

@@ -52,7 +52,9 @@ from microsplit import student_train as st  # noqa: E402
 from microsplit.students import (  # noqa: E402
     S1Config, LocalSubwordTransformer, StudentS1, export_s1_onnx)
 
-torch.set_num_threads(2)
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 2
 
 HAVE_VIEWS = True
 try:

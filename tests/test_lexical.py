@@ -5,6 +5,7 @@ module docstring: previous/next word at text edges, candidates that sit
 after punctuation in clean text, multi-byte scripts, char classes, case
 patterns, the one-feature score formula, and the lex-LR feature sides.
 """
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -15,6 +16,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from microsplit import lexical  # noqa: E402
 from microsplit.triggers import candidate_positions  # noqa: E402
+
+
+def _lexcommon():
+    """scripts/lexical/common.py loaded BY PATH under a unique name.
+
+    Two script directories export a top-level ``common`` module
+    (scripts/lexical/common.py and scripts/baselines/common.py), and
+    test_final_eval_tools.py puts scripts/baselines on sys.path and
+    imports its adapters in-process, binding ``sys.modules["common"]``
+    to the baselines module for the rest of the pytest process.  A bare
+    ``import common`` here would return that cached module, so this file
+    must never rely on the name ``common`` being unbound.
+    """
+    path = Path(__file__).resolve().parents[1] / "scripts" / "lexical" / "common.py"
+    spec = importlib.util.spec_from_file_location("scripts_lexical_common", path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
 
 
 # ------------------------------------------------------------- char classes
@@ -204,9 +224,7 @@ def test_sweep_f1_matches_metrics2_counts():
     unit partition, so the sweep (which ignores units) reproduces the
     metric exactly.
     """
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"
-                           / "lexical"))
-    import common as lexcommon  # noqa: E402
+    lexcommon = _lexcommon()
     from microsplit import metrics2  # noqa: E402
 
     rng = np.random.default_rng(7)
@@ -228,9 +246,7 @@ def test_sweep_f1_matches_metrics2_counts():
 
 
 def test_sweep_counts_and_pooled_threshold():
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"
-                           / "lexical"))
-    import common as lexcommon  # noqa: E402
+    lexcommon = _lexcommon()
     from microsplit import metrics2  # noqa: E402
 
     rng = np.random.default_rng(11)
@@ -256,9 +272,7 @@ def test_sweep_counts_and_pooled_threshold():
 
 
 def test_best_threshold_tie_break_prefers_smaller():
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"
-                           / "lexical"))
-    import common as lexcommon  # noqa: E402
+    lexcommon = _lexcommon()
     # y=1 at scores 0.7 and 0.3; grid 0.4/0.5/0.65 all keep only the two
     # 0.7-candidates -> tp1 fp1 fn1 -> F1 0.5 at ALL THREE: the smallest
     # threshold wins the tie

@@ -330,6 +330,7 @@ def test_driver_writes_tools(tmp_path):
     assert fake.EVAL_SENTENCES == EVAL_SENTENCES
 
 
+@requires_zstd    # the sampler writes jsonl.zst shards (corpus._require_zstd)
 def test_counting_proxy_writes_identical_bytes(tmp_path):
     tools = _write_tools(tmp_path / "driver")
     wrapped = _load_module(tools / "sample_wrapped.py",
@@ -400,6 +401,7 @@ def test_counting_proxy_writes_identical_bytes(tmp_path):
     assert expected == counts
 
 
+@requires_zstd    # the manifest's run needs zst shards (corpus._require_zstd)
 def test_update_manifest_reports_the_run(tmp_path):
     tools = _write_tools(tmp_path / "driver")
     wrapped = _load_module(tools / "sample_wrapped.py", "p1_wrapped_man")

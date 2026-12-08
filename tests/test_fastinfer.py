@@ -183,6 +183,12 @@ def wtp_models():
     so = ort.SessionOptions()
     so.intra_op_num_threads = 2      # light-job rule
     so.inter_op_num_threads = 1
+    # no BFC arena: the suite runs under an 8 GiB address-space cap
+    # (prlimit), and the arena's power-of-two chunk growth retains
+    # ~2 GB per session after a batch-32 forward (the 400 MB fp32
+    # attention buffer is 32*12*512*512).  Allocation strategy only -
+    # numerics are identical with the arena off.
+    so.enable_cpu_mem_arena = False
     for name in ("sat-1l-sm", "sat-3l-sm"):
         sat = SaT(name, ort_providers=["CPUExecutionProvider"],
                   ort_kwargs={"sess_options": so})
@@ -195,7 +201,8 @@ def wtp_models():
 def fast_models():
     out = {}
     for name in ("sat-1l-sm", "sat-3l-sm"):
-        out[name] = FastSat(name, threads=2, onnx_batch=32)
+        # arena=False: same reason as in wtp_models (address-space cap)
+        out[name] = FastSat(name, threads=2, onnx_batch=32, arena=False)
     return out
 
 

@@ -43,7 +43,9 @@ from microsplit.students import (  # noqa: E402
     export_s1_onnx, export_s2_onnx, local_chunk_plan, pca_project,
     s1_per_token_macs, s2_per_byte_macs, s2_per_unit_macs)
 
-torch.set_num_threads(2)
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 2
 BENCH = ROOT / "results" / "speed" / "bench_texts"
 
 

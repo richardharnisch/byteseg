@@ -52,7 +52,9 @@ from microsplit import student_data as sd  # noqa: E402
 from microsplit import student_train as st  # noqa: E402
 from microsplit import views as views_module  # noqa: E402
 
-torch.set_num_threads(1)
+# applied per test by tests/conftest.py (a module-level set_num_threads
+# is dead in a suite run: collection imports every module first)
+TORCH_THREADS = 1
 
 BUILD_BLOCKS = ROOT / "scripts" / "student" / "build_blocks.py"
 TRAIN_STUDENT = ROOT / "scripts" / "student" / "train_student.py"
