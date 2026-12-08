@@ -42,16 +42,28 @@ about 10 runs). If the main student's 3 seeds do not fit by Fri 18, the
 Snellius request (owner item 1) becomes blocking and goes to the owner
 the same day.
 
-Light queue (Vibe, at most 3 at once; updated 16:32 UTC). Done: Q6, Q10,
-Q11, Q12, Q15, Q16, Q18, Q19, Q20b, R2. Stopped: Q17, Q20 (D11); Q17b, Q21
-(price limits; continued by Q17c, Q22). Running: Q22 (R2 fixes, D14 dev
-filter, parallel corpus driver), Q17c (GPU teacher labelling,
-`bench_gpu.sh`), Q23 (byte-level student trainer, D13). Desktop sequence
-once they land: final index rebuild (6 min, codeserver) and copy, the
-full 85-language corpus build (Q22's driver, `--jobs`), `bench_gpu.sh`,
-GPU teacher labelling of the Phase-1 prefix, byte-student training. Next:
-- Phase-1 training driver on the desktop (after Q17c and Q23): labels,
-  training, dev evaluation, resumable, exclusive-machine checks;
+Light queue (Vibe, at most 3 at once; updated 17:21 UTC). Done: Q6, Q10,
+Q11, Q12, Q15, Q16, Q18, Q19, Q20b, R2, Q22 (`31fbb3c`), Q17c (`67e3850`,
+with Q17 and Q17b's work), Q23 (`db92cd0`). Stopped: Q17, Q20 (D11);
+Q17b, Q21 (price limits; continued by Q17c, Q22). Running: none. Desktop
+sequence: index v2 copied (17:02 to 17:19 UTC); `bench_gpu.sh` running
+since 17:19:51 UTC (at most 20 min; run first so that a broken GPU path
+can be fixed during the corpus build); then the full 85-language corpus
+build (launcher prepared, provenance and pin checks inside); then GPU
+teacher labelling of the Phase-1 prefix and byte-student training. Next:
+- Phase-1 driver on the desktop: labels (GPU engine, both teachers),
+  byte-student training (Q23 trainer), dev evaluation of students and of
+  SaT references through one scorer with paired-bootstrap CIs on dev,
+  resumable, exclusive-machine checks;
+- inference candidates for scripts without spaces: `triggers.candidate_positions`
+  (used by `MicroSplit.predict_proba`) proposes boundaries only after
+  terminal punctuation and at whitespace, so on unpunctuated zh, ja, th,
+  km and my text no position is a candidate and noisy recall is zero by
+  construction (found 17:09 UTC while reviewing Q23). The trainer
+  supervises every character, so the fix is inference-side: every
+  position between two characters of those scripts becomes a candidate.
+  Measure candidate recall per language on clean and noisy dev (counts
+  only) before and after, in the Phase-1 driver;
 - figure follow-up when real results exist: y-limits with a margin (the
   lowest marker sits on the panel's bottom edge in the placeholder);
 - SaT frontier and tool baselines through `final_eval` on the full
@@ -381,6 +393,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0b gate timing (codeserver, heavy): FINISHED 15:39:56 UTC | 2026-12-08 11:30 UTC (queued 11:18; started when G0a finished) | `run_timing.py` PID 106303 (its own PID file `results/speed2/timing/PID`), chain Hermes proc_17c8a0f56589 | `nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset headline --threads 1 4 --reps 5` (64 configs, resumable per config, idle gate) | `results/speed2/timing_g0b.log`, per-config JSON in `results/speed2/timing/` |
+| GPU bench (DESKTOP, exclusive per D11) | 2026-12-08 17:19:51 UTC | tmux session `bench` on the desktop | `bash scripts/desktop/bench_gpu.sh results/gpu_bench_desktop --inputs results/gpu` in the clone at `db92cd0` (fast-forwarded from a git bundle 17:19; its earlier local changes saved under `/home/richard/desktop_localmods/`) | desktop `results/gpu_bench_desktop/bench_gpu.{log,json}`, `/tmp/bench_launch.log` |
 | G0a corrupted-half referee (codeserver, heavy; D3) | 2026-12-08 16:30:33 UTC | Hermes proc_bc82150c884e; `run_repro.py` writes its own PID file (`results/sateval/repro/referee_sat3l_<variant>.pid`) | `run_repro.py --models sat-3l --langs <10> --datasets ud/opus100/ersatz-corrupted-asr --corrupt-suffix mosesne`, then `moses`; 4 threads, `nice -n 10`, offline | `results/sateval/repro/referee_sat3l.log`, `referee_sat3l_{mosesne,moses}.json` |
 | G0c decisive experiment (DESKTOP, heavy, exclusive per D11): FINISHED 15:17:19 UTC | 2026-12-08 13:05:10 UTC (attempt 2; attempt 1 12:29:19 to 12:54:32, OOM kill) | desktop driver PID 12669 (its own `results/distill0/driver.pid` in `/home/richard/sat-cascade-src`), tmux session `g0c` | `/tmp/launch_g0c2.sh` on the desktop: `D0_THREADS=12 D0_DEVICE=cuda bash scripts/distill0/run_full.sh`, appending to the driver log, memory logged every 30 s (scripts identical to `a9efbb2`; resumable per phase) | desktop `results/distill0/driver_desktop.log` (attempt 1 kept as `.attempt1-oom`), `results/distill0/mem_desktop.log`; pull back per `scripts/desktop/G0C_LAUNCH.md` into a new `results/distill0_desktop/` |
 | G0a reproduction (heavy, 4 threads): FINISHED about 11:29 UTC, 185 cells | 2026-12-08 01:52 UTC, relaunched 04:55, stopped gracefully 08:15 after es/ud, resumed 08:16 without TED-2020 (D4) | PID 84823 (`results/sateval/repro/subset10_main.pid`, written by `run_repro.py` itself: never write it from the launcher), Hermes proc_70f5c9262a74 | 08:16 command: same as below with `HF_HUB_OFFLINE=1` and `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`. Earlier: (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
@@ -415,17 +428,17 @@ total reaches USD 200; then ask the owner.
 | q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | finished, accepted (driver, test and `P1_CORPUS.md` committed with the lead's note; 14 tests re-run; check build en 3.00M chars / 911 docs, ru 3.00M / 649 docs, zero newlines, decontamination drops logged; full build about 4 h alone on the desktop) | 2.11 |
 | q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | stopped by the lead 13:04:17 (SIGTERM to vibe PID 129160; its desktop profiler PIDs 12552/12553 killed) to keep the desktop exclusive for G0c (D11); uncommitted work kept for a follow-up run | 4.73 |
 | q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
-| q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | stopped at its price limit (190 steps), work uncommitted, review pending; at 13:26 the lead capped its processes' address space at 4 GiB (`prlimit`) after repeated OOM kills of 2 to 10 GB python processes on codeserver from 12:51 on (likely Q17's and Q17b's CPU reference runs) | 6.03 |
-| q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | stopped at its price limit (124 steps), work uncommitted, review pending | 5.04 |
+| q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | stopped at its price limit (190 steps), work uncommitted, review pending; at 13:26 the lead capped its processes' address space at 4 GiB (`prlimit`) after repeated OOM kills of 2 to 10 GB python processes on codeserver from 12:51 on (likely Q17's and Q17b's CPU reference runs); finished by Q17c and committed in `67e3850` | 6.03 |
+| q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | stopped at its price limit (124 steps); finished by Q22 and committed in `31fbb3c` | 5.04 |
 | r2-data-decontam-review | 2026-12-08 13:14 | R2 review of the training-data pipeline and decontamination, Mistral Large 4 high, export of `af9d52c` (max-price 5) | finished: 3 major issues (Thai, UD 2.19 dev overlap, pilot corpus), all confirmed; filed `docs/reviews/code/2026-12-08_R2_data_decontam.md` with the lead's response; D12, D14 | 0.69 |
-| q22-r2-fixes-driver | 2026-12-08 16:28 | Q22 R2 minor fixes in the decontamination code (candidate triples, newline policy at build, U+02BC, pins, unmapped UD dirs, normalization version in the index), D14 selection-set filter (`devsets.py`), finish Q21's parallel driver; codeserver only, 4 GiB per process (max-price 7) | running | |
-| q17c-gpu-teacher-finish | 2026-12-08 16:28 | Q17c finish the GPU teacher path left by Q17/Q17b (fp16-to-fp32 converter, `label_shard.py` GPU engine, `bench_gpu.sh`); subword-student CUDA training kept only if tested (D13); codeserver only, 4 GiB per process (max-price 6) | running | |
-| q23-byte-student-trainer | 2026-12-08 16:29 | Q23 byte-level student trainer (D13): ByteFC family with teacher soft targets, gold UD, corrupted views; speed check against the 10x bar before training; D14 dev filter; codeserver only (max-price 8) | running | |
-| **December total** | | | | **57.06** |
+| q22-r2-fixes-driver | 2026-12-08 16:28 | Q22 R2 minor fixes in the decontamination code (candidate triples, newline policy at build, U+02BC, pins, unmapped UD dirs, normalization version in the index), D14 selection-set filter (`devsets.py`), finish Q21's parallel driver; codeserver only, 4 GiB per process (max-price 7) | finished; accepted `31fbb3c` (35 + 51 tests re-run); its index-memory estimate was wrong (2.5 to 3 GB stated, 10.8 GB measured), corrected in `8a7dedf` | 3.21 |
+| q17c-gpu-teacher-finish | 2026-12-08 16:28 | Q17c finish the GPU teacher path left by Q17/Q17b (fp16-to-fp32 converter, `label_shard.py` GPU engine, `bench_gpu.sh`); subword-student CUDA training kept only if tested (D13); codeserver only, 4 GiB per process (max-price 6) | finished; accepted `67e3850` (converter bug fixed: streamed tensors kept the fp16 type; parity 63/63 and 1,993/1,993 boundaries on CPU) | 2.53 |
+| q23-byte-student-trainer | 2026-12-08 16:29 | Q23 byte-level student trainer (D13): ByteFC family with teacher soft targets, gold UD, corrupted views; speed check against the 10x bar before training; D14 dev filter; codeserver only (max-price 8) | finished; accepted `db92cd0` (348 tests with Q17c's, 3 CUDA skips) | 5.57 |
+| **December total** | | | | **68.37** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
-USD 0.006 together. Cross-check 16:25 UTC: the sum of `cost_usd` over all
-27 `export.json` files is 57.07 (the table rounds per row; summed by
+USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
+30 `export.json` files is 68.39 (the table rounds per row; summed by
 command).
 
 ## Log
