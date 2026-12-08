@@ -38,6 +38,20 @@ of --seed; the checkpoint stores model/optimizer/scheduler/RNG states, so
 a resumed run continues the exact stream (resume-equals-uninterrupted is
 tested).
 
+Corpus storage (Q29): by default the viewed training corpus is built to a
+DISK-BACKED cache (``--corpus-cache DIR``, default ``<run dir>/
+corpus_cache``) and sampled through np.load(..., mmap_mode="r") views -
+Phase 2 (81 languages, ~8.7 GB of arrays) does not fit in the 7.6 GB
+desktop's RAM next to the CUDA context.  The cache holds flat enc/tbytes
+uint8 arrays plus an entries table per language, a manifest with the full
+data identity (sha256 of the data spec, views, Moses backend, piece size,
+gold weight, seed, decontamination provenance, builder version), and it
+is written language by language (peak RAM = one language) with the
+manifest LAST and atomically: a killed build never looks complete, a
+matching complete cache is reused (trainer resume, later runs with the
+same data and seed), a mismatching one is refused.  ``--corpus-in-memory``
+keeps today's build-everything-in-RAM path (comparison, measurements).
+
 Example (codeserver smoke, CPU):
     OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \\
         .venv/bin/python scripts/student/train_byte_student.py \\
@@ -294,29 +308,24 @@ def check_recorded_speed(cfg, floor: float, force: bool) -> None:
 # ---------------------------------------------------------------------------
 def build_corpus(data_spec: dict, views: dict, piece_chars: int,
                  gold_weight: float, seed: int, decontam_index):
+    """Today's in-RAM build (--corpus-in-memory): every language's entries
+    are kept in one list.  The language split is the library's
+    split_data_spec - the SAME split the disk-backed cache path uses."""
     from microsplit import byte_student as bs
 
-    web_by_lang: dict[str, list] = {}
-    chars_by_lang: dict[str, int] = {}
-    for e in data_spec["web"]:
-        lang = e["lang"]
-        web_by_lang.setdefault(lang, []).extend(e.get("shards") or [])
-        chars_by_lang[lang] = int(e.get("chars", 0) or 0)
-    gold_by_lang: dict[str, list] = {}
-    for e in data_spec["gold"]:
-        gold_by_lang.setdefault(e["lang"], []).extend(e.get("files") or [])
-
+    lang_jobs = bs.split_data_spec(data_spec)
+    langs = sorted(lang_jobs)
     entries = []
     manifests = {}
-    langs = sorted(set(web_by_lang) | set(gold_by_lang))
     if not langs:
         sys.exit("error: --data has no languages")
     for lang in langs:
+        job = lang_jobs[lang]
         t0 = time.perf_counter()
         lang_entries, manifest = bs.build_language_windows(
-            lang, web_by_lang.get(lang), gold_by_lang.get(lang),
+            lang, job["web"], job["gold"],
             gold_weight=gold_weight, views=views, piece_chars=piece_chars,
-            chars_cap=chars_by_lang.get(lang, 0), seed=seed,
+            chars_cap=job["chars"], seed=seed,
             decontam_index=decontam_index)
         manifest["build_s"] = round(time.perf_counter() - t0, 1)
         manifests[lang] = manifest
@@ -402,30 +411,57 @@ def run_training(args, cfg, out: Path) -> int:
     seed = int(args.seed)
     views = parse_view_weights(args.views)
 
-    # ---- data (pure functions of the seed; rebuilt identically on resume)
+    # ---- data (pure functions of the seed; the disk-backed cache is
+    # reused on resume and by later runs with the same data and seed;
+    # --corpus-in-memory keeps today's build-everything-in-RAM path)
     print(f"building training corpus (seed {seed}) ...")
     data_spec = load_data_spec(args.data)
+    if not data_spec["web"] and not data_spec["gold"]:
+        sys.exit("error: --data has no languages")
     decontam_index = None
     if args.decontam_index:
         from microsplit.student_data import load_decontam_index
 
         decontam_index = load_decontam_index(Path(args.decontam_index))
-    entries, manifests = build_corpus(data_spec, views,
-                                       int(args.piece_chars),
-                                       float(args.gold_weight), seed,
-                                       decontam_index)
-    corpus = ByteDistillCorpus(entries, cfg.receptive_field,
-                               window=(int(args.window) if args.window
-                                       else max(2048, min_chunk(safe_margin(
-                                           cfg.receptive_field)))),
-                               edge_frac=float(args.edge_frac))
+    data_sha256 = bs.data_spec_sha256(args.data)
+    window = (int(args.window) if args.window
+              else max(2048, min_chunk(safe_margin(cfg.receptive_field))))
+    if args.corpus_in_memory:
+        entries, manifests = build_corpus(data_spec, views,
+                                          int(args.piece_chars),
+                                          float(args.gold_weight), seed,
+                                          decontam_index)
+        corpus = ByteDistillCorpus(entries, cfg.receptive_field,
+                                   window=window,
+                                   edge_frac=float(args.edge_frac))
+    else:
+        cache_dir = Path(args.corpus_cache) if args.corpus_cache \
+            else out / "corpus_cache"
+        print(f"corpus cache: {cache_dir} (memmap views; "
+              "--corpus-in-memory builds in RAM instead)")
+        try:
+            docs, cache_manifest = bs.build_or_load_byte_corpus_cache(
+                cache_dir, data_spec=data_spec, views=views,
+                piece_chars=int(args.piece_chars),
+                gold_weight=float(args.gold_weight), seed=seed,
+                decontam_index=decontam_index,
+                moses_backend=str(args.moses_backend),
+                data_sha256=data_sha256, log=print)
+        except bs.ByteCorpusCacheMismatch as e:
+            sys.exit(str(e))
+        manifests = {rec["lang"]: rec["manifest"]
+                     for rec in cache_manifest["langs"]}
+        corpus = ByteDistillCorpus(docs, cfg.receptive_field,
+                                   window=window,
+                                   edge_frac=float(args.edge_frac))
     (out / "corpus_manifest.json").write_text(
         json.dumps({"langs": manifests,
                     "total_bytes": corpus.total_bytes}, indent=1),
         encoding="utf-8")
     rf = cfg.receptive_field
     safe = safe_margin(rf)
-    print(f"corpus: {len(entries)} entries, {corpus.total_bytes:,} bytes; "
+    print(f"corpus: {len(corpus.entries)} entries, "
+          f"{corpus.total_bytes:,} bytes; "
           f"rf {rf} safe {safe} window {corpus.window} "
           f"(>= 8*safe {min_chunk(safe)})")
 
@@ -472,17 +508,9 @@ def run_training(args, cfg, out: Path) -> int:
 
     # what a resumed run must share with the run that wrote last.pt (R3
     # issue 2): a reused run name with other hyperparameters or other data
-    # refuses instead of silently continuing the old run
-    import hashlib
-
-    def _data_bytes(spec) -> bytes:       # --data is a JSON file OR string
-        try:
-            if spec and Path(spec).is_file():
-                return Path(spec).read_bytes()
-        except OSError:                    # an inline JSON string too long
-            pass                           # to be a path
-        return str(spec or "").encode("utf-8")
-
+    # refuses instead of silently continuing the old run.  data_sha256 is
+    # the sha256 of --data as given (file bytes or inline string) - the
+    # SAME value the corpus cache identity uses.
     run_spec = {
         "cfg": cfg.to_dict(),
         "lr": float(args.lr), "steps": int(args.steps),
@@ -492,7 +520,7 @@ def run_training(args, cfg, out: Path) -> int:
         "views": str(args.views), "gold_weight": float(args.gold_weight),
         "piece_chars": int(args.piece_chars),
         "moses_backend": str(args.moses_backend),
-        "data_sha256": hashlib.sha256(_data_bytes(args.data)).hexdigest(),
+        "data_sha256": data_sha256,
         "decontam_index": (str(args.decontam_index)
                            if args.decontam_index else None),
     }
@@ -676,6 +704,14 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--decontam-index", type=Path, default=None,
                     help="decontamination index for gold sentences "
                     "(student_data.load_decontam_index)")
+    ap.add_argument("--corpus-cache", type=Path, default=None,
+                    help="directory of the disk-backed training corpus "
+                    "cache (default: <run dir>/corpus_cache); holds the "
+                    "manifest that gates reuse (same data + seed = reuse, "
+                    "different = refused)")
+    ap.add_argument("--corpus-in-memory", action="store_true",
+                    help="build the corpus in RAM (today's pre-Q29 path; "
+                    "for comparison, measurements and tests)")
     ap.add_argument("--window", type=int, default=None,
                     help="training window bytes (default max(2048, 8*safe))")
     ap.add_argument("--edge-frac", type=float, default=0.05)
@@ -752,6 +788,8 @@ def main(argv=None) -> int:
     if out.exists() and not args.resume:
         sys.exit(f"error: run dir {out} exists (use --resume or a new name)")
     out.mkdir(parents=True, exist_ok=True)
+    if args.corpus_cache is None and not args.corpus_in_memory:
+        args.corpus_cache = out / "corpus_cache"   # recorded in config.json
     resolved = {k: v for k, v in vars(args).items()}
     resolved["size_cfg"] = cfg.to_dict()
     resolved["cwd"] = str(Path.cwd())

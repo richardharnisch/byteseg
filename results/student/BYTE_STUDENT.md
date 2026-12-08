@@ -73,6 +73,30 @@ model must learn them.
 - every viewed piece becomes a `ByteDoc` training entry (enc bytes, target
   values at last bytes, last-byte mask); entries are byte-weighted.
 
+### Corpus storage (Q29: disk-backed by default)
+
+Phase 2 (81 languages, about 8.7 GB of arrays) does not fit the 7.6 GB
+desktop's RAM, so the trainer now builds the corpus to a cache directory
+(`--corpus-cache DIR`, default `<run dir>/corpus_cache`) and samples it
+through `np.load(..., mmap_mode="r")` views: flat `enc`/`tbytes` uint8
+arrays per language (entries concatenated in build order) plus an
+entries table (offset, length, language, source, view).  The last-byte
+mask is NOT stored - it is derived from `enc` (`last_byte_mask_from_enc`:
+a byte ends a character iff the next byte is a UTF-8 start byte or it is
+the entry's last byte; equal to `byte_window_arrays`' `lmask`, proved by
+test) - so the cache costs 2 bytes of disk per corpus byte.
+`ByteDistillCorpus` is unchanged: `MemmapByteDoc` feeds it memmap views,
+and the training stream is bitwise identical to the in-RAM build (tested;
+`results/student/MEMMAP_CORPUS.md` measures both paths on a 200M-char
+synthetic corpus).  A manifest with the full identity (sha256 of the data
+spec, views, Moses backend, piece size, gold weight, seed, decontamination
+provenance, builder version) is written LAST and atomically: a killed
+build never looks complete, a matching complete cache is reused (resume,
+later runs with the same data and seed), a mismatching one is refused.
+The builder works language by language, so peak host RAM while building
+is bounded by ONE language's pieces.  `--corpus-in-memory` keeps today's
+build-everything-in-RAM path for comparison and tests.
+
 `ByteDistillCorpus` samples windows with the pilot trainer's
 (`train_lib.TrainCorpus`) reviewed edge semantics: windows inside an entry
 mask artificial cuts at `safe = (rf-1)//2`; `--edge-frac` (default 0.05)
@@ -118,7 +142,11 @@ the criterion with a deep-copied state dict, `train_log.jsonl` per
 the `--steps` schedule (keep `--steps` constant across the legs of one
 run; resume-then-continue reproduces the uninterrupted stream bitwise -
 tested).  Training refuses to start when the recorded speed check of the
-configuration is below the floor (unless `--force`).
+configuration is below the floor (unless `--force`).  The training corpus
+is disk-backed by default (`--corpus-cache`, see "Corpus storage (Q29)"
+above; `--corpus-in-memory` for the in-RAM build) - on resume the
+complete cache is reused (no rebuild), and the cache-identity refusal
+fires before the `run_spec` resume check.
 
 ## 3. Speed before training (task C)
 
@@ -201,7 +229,10 @@ floor is a codeserver number; the recorded busy-window check above passes
 already).  Keep `--steps` constant across interrupted legs (`--stop-after`
 for a leg; resume is automatic from `last.pt`).  The 2x size is the
 risk-lower alternative (`--size 2x`); the pilot size is available as the
-capacity ablation.  Per-language char caps live in the data JSON.
+capacity ablation.  Per-language char caps live in the data JSON.  The
+run also builds `<run>/corpus_cache` (about 2x the corpus bytes on disk,
+reused across the legs of the run; see "Corpus storage (Q29)" and
+`results/student/MEMMAP_CORPUS.md`).
 
 ## 6. What the lead must provide
 
@@ -253,11 +284,18 @@ Measured on codeserver (2 threads, busy; ru_maxrss):
   is therefore ~2 GB including the CUDA context - comfortable; batch 32
   x 4096 is an estimated ~3-3.5 GB (2x the measured tensors) and still
   fits.  fp32 only.
-- Host: the loaded corpus costs ~3 bytes per character (enc + target
-  values + last-byte mask) plus ~0.4 kB per piece, and each shard is
-  decoded once during build (the shard text is transient).  10 languages
-  x 20M chars is ~0.7 GB resident - the 7.6 GB host stays usable.  Scale
-  via the per-language `chars` caps in the data JSON.
+- Host: the corpus is DISK-BACKED by default (Q29, "Corpus storage"):
+  the builder holds ONE language's pieces at a time (a 40M-char language
+  measured a ~1.2 GB process peak including transients and the ~230 MB
+  interpreter baseline, `results/student/MEMMAP_CORPUS.md`), the loader
+  holds only the entries tables and doc objects (~233 MB for 79k
+  entries), and the memmap's resident pages are file-backed and
+  reclaimable - Phase 2's ~8.7 GB of arrays never sit in RAM next to the
+  CUDA context (the cache costs ~5.8 GB of DISK for 2.9 GB of corpus
+  bytes).  `--corpus-in-memory` keeps the old path for comparison: ~3
+  bytes per character of arrays (enc + target values + last-byte mask)
+  plus ~0.4 kB per piece, and each shard is decoded once during build
+  (the shard text is transient).
 - CPU training throughput (pilot, batch 8 x window 2048, 2 threads,
   busy): 12.1 steps/s = 163,801 supervised readouts/s (100 steps on gold
   UD English-EWT in 8.3 s).  The 4x size is ~4x the MACs per step.
@@ -268,6 +306,10 @@ Measured on codeserver (2 threads, busy; ru_maxrss):
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \
   .venv/bin/python -m pytest tests/test_byte_student.py -q
 -> 20 passed in ~10-20 s (CPU, synthetic; well under a minute)
+
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \
+  .venv/bin/python -m pytest tests/test_byte_corpus_memmap.py -q
+-> 34 passed in ~11 s (CPU, synthetic)
 ```
 
 Coverage: multi-byte target placement (Cyrillic, CJK, Thai) incl. the
@@ -296,9 +338,12 @@ export parity for both variants (max abs logit diff < 1e-4, sigmoid too).
 - The gate variant is implemented and tested but rejected as the
   default by the synthetic measurement (section 4); re-decide on real
   dev data if desired.
-- The trainer reads each web shard once per language build and holds the
-  viewed corpus in RAM (section 7); it is designed for capped per-language
-  inputs, not for whole 200M-char tiers in one process.
+- The trainer reads each web shard once per language build; since Q29 the
+  viewed corpus is disk-backed (rebuilt only when the cache identity
+  changes, reused across legs and runs), so it is no longer limited to
+  capped per-language inputs - Phase 2's 81-language build fits the 7.6 GB
+  desktop (`results/student/MEMMAP_CORPUS.md`).  `--corpus-in-memory`
+  keeps the in-RAM build for comparison and measurements.
 - The dev F1 convention (predictions = `boundary_offsets` over candidate
   probabilities; the final text-end gold offset is a constant miss,
   exactly like the G0c arms and the pilot's evaluate_dev) matches the

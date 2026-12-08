@@ -48,6 +48,25 @@ BEFORE joining; the filter's report is returned with the pack and logged.
 The filter module is imported lazily so this module works before Q22 lands
 (tests monkeypatch :func:`load_selection_filter`).
 
+Disk-backed corpus cache (Q29): :func:`build_language_windows` keeps every
+viewed piece of every language in RAM (about 3 bytes per character of
+arrays), which Phase 2 (81 languages, up to 20M chars each, about 8.7 GB of
+arrays) cannot afford on the 7.6 GB training desktop.
+:func:`build_or_load_byte_corpus_cache` writes the same per-language
+entries to a cache directory - flat ``enc``/``tbytes`` uint8 arrays plus an
+entries table (offset, length, language, source, view) - and
+:class:`MemmapByteDoc` serves them as ``np.load(..., mmap_mode="r")``
+views, so peak host RAM while building is bounded by ONE language's pieces
+and :class:`ByteDistillCorpus` (UNCHANGED) samples from the memmap.  The
+last-byte mask is NOT stored: it is a pure function of ``enc``
+(:func:`last_byte_mask_from_enc` - a byte ends a character iff the next
+byte is a UTF-8 start byte, or it is the entry's last byte), equal by
+construction to :func:`byte_window_arrays`' ``lmask`` (proved by test).  A
+manifest with the full data identity gates the cache: complete + matching
+is reused (trainer resume, later runs with the same data and seed), a
+mismatch is refused, and the manifest is written LAST and atomically so a
+killed build never looks complete.
+
 Dev scoring is the benchmark's scorer logic: per-character probabilities
 through the true inference path -> threshold grid -> boundary offsets ->
 non-paragraph boundary F1 via ``metrics2`` counts (``d0.counts_for_offsets``
@@ -57,8 +76,14 @@ criterion's views (default: clean only) at the single best grid threshold.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+import re
+import shutil
+import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -619,6 +644,376 @@ def build_language_windows(lang: str, web_shards: list[dict],
     manifest["entries"] = len(entries)
     manifest["total_bytes"] = int(sum(e.n_bytes for e in entries))
     return entries, manifest
+
+
+# ---------------------------------------------------------------------------
+# disk-backed corpus cache (Q29): Phase 2 scale on a 7.6 GB desktop
+# ---------------------------------------------------------------------------
+#: Bumped when the on-disk layout or the entry encoding changes; part of
+#: the cache identity, so a cache written by an older builder is refused
+#: instead of silently misread.
+BYTE_CORPUS_CACHE_VERSION = 1
+
+
+def data_spec_sha256(spec) -> str:
+    """sha256 of ``--data`` as given: the JSON FILE's bytes when the string
+    is a path, else the inline string's bytes - the same rule the trainer's
+    ``run_spec`` uses, so a run resumed with other data and a cache built
+    from other data are refused by the SAME notion of "the data"."""
+    try:
+        if spec and Path(spec).is_file():
+            h = hashlib.sha256()
+            with open(spec, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+    except OSError:                 # an inline JSON string too long/unusual
+        pass                       # to be a path
+    return hashlib.sha256(str(spec or "").encode("utf-8")).hexdigest()
+
+
+def last_byte_mask_from_enc(enc: np.ndarray) -> np.ndarray:
+    """bool [n]: True exactly at the LAST byte of each character - the
+    positions ``byte_window_arrays`` marks in ``lmask`` - derived from the
+    UTF-8 bytes alone (nothing else is stored on disk).
+
+    A byte b ends a character iff the NEXT byte is a character-start byte
+    (not a UTF-8 continuation byte ``0b10xxxxxx``, the rule
+    ``datax.char_start_bytes`` uses) or b is the entry's last byte.  Equal
+    to ``byte_window_arrays(text, ...)``'s ``lmask`` for every valid UTF-8
+    ``enc`` (``enc`` is always ``text.encode("utf-8")`` there); proved by
+    test over Latin/Cyrillic/CJK/Thai/emoji/combining texts."""
+    enc = np.asarray(enc)
+    n = int(len(enc))
+    m = np.empty(n, dtype=bool)
+    if n:
+        if n > 1:
+            m[: n - 1] = (enc[1:] & np.uint8(0xC0)) != np.uint8(0x80)
+        m[n - 1] = True
+    return m
+
+
+class MemmapByteDoc:
+    """One training entry served from the corpus cache: ``enc``/``tbytes``
+    are ``np.load(..., mmap_mode="r")`` slice views of the language's flat
+    arrays (no copy, nothing resident but the page cache) and ``lmask`` is
+    DERIVED from ``enc`` on access (:func:`last_byte_mask_from_enc`) - the
+    cache stores 2 bytes per corpus byte, not 3, and no mask is ever held
+    for the whole corpus.  Field-compatible with :class:`ByteDoc` for
+    :class:`ByteDistillCorpus` (n_bytes, enc, tbytes, lmask); the per-access
+    mask costs one small pass over the entry (entries are pieces, about
+    ``piece_chars`` characters), measured negligible against the training
+    step (results/student/MEMMAP_CORPUS.md)."""
+
+    __slots__ = ("name", "lang", "source", "view", "_enc_mm", "_tb_mm",
+                 "offset", "length")
+
+    def __init__(self, name, lang, source, view, enc_mm, tbytes_mm,
+                 offset: int, length: int):
+        self.name = name
+        self.lang = lang
+        self.source = int(source)
+        self.view = view
+        self._enc_mm = enc_mm
+        self._tb_mm = tbytes_mm
+        self.offset = int(offset)
+        self.length = int(length)
+
+    @property
+    def enc(self) -> np.ndarray:
+        return self._enc_mm[self.offset: self.offset + self.length]
+
+    @property
+    def tbytes(self) -> np.ndarray:
+        return self._tb_mm[self.offset: self.offset + self.length]
+
+    @property
+    def lmask(self) -> np.ndarray:
+        return last_byte_mask_from_enc(self.enc)
+
+    @property
+    def n_bytes(self) -> int:
+        return int(self.length)
+
+
+def split_data_spec(data_spec: dict) -> dict[str, dict]:
+    """The trainer's language split of a loaded --data spec, unchanged:
+    {lang: {"web": [shards], "gold": [files], "chars": cap}}.  ``chars`` is
+    the LAST web entry's value for the language (exactly today's
+    build_corpus, which overwrites rather than accumulates)."""
+    jobs: dict[str, dict] = {}
+    for e in data_spec["web"]:
+        lang = e["lang"]
+        job = jobs.setdefault(lang, {"web": [], "gold": [], "chars": 0})
+        job["web"].extend(e.get("shards") or [])
+        job["chars"] = int(e.get("chars", 0) or 0)
+    for e in data_spec["gold"]:
+        lang = e["lang"]
+        job = jobs.setdefault(lang, {"web": [], "gold": [], "chars": 0})
+        job["gold"].extend(e.get("files") or [])
+    return jobs
+
+
+def corpus_cache_identity(*, data_sha256: str, views: dict[str, float],
+                           moses_backend: str, piece_chars: int,
+                           gold_weight: float, seed: int,
+                           decontam_index) -> dict:
+    """The cache's identity: everything the corpus build is a function of.
+    A cache is reused only when this matches field for field; the Moses
+    backend is in it because it changes the viewed text (D19), and the
+    decontamination provenance (index directory, built_at, sha256 of its
+    index.json) because it changes which gold sentences are kept."""
+    if decontam_index is not None:
+        decontam = {"enabled": True,
+                    **sdata.decontam_provenance(decontam_index)}
+    else:
+        decontam = {"enabled": False}
+    kinds = sdata.view_kinds_order(views)
+    return {
+        "builder_version": int(BYTE_CORPUS_CACHE_VERSION),
+        "data_sha256": str(data_sha256),
+        "views": {k: float(views[k]) for k in kinds},
+        "moses_backend": str(moses_backend),
+        "piece_chars": int(piece_chars),
+        "gold_weight": float(gold_weight),
+        "seed": int(seed),
+        "decontam": decontam,
+    }
+
+
+class ByteCorpusCacheMismatch(RuntimeError):
+    """The cache directory holds a COMPLETE cache whose manifest identity
+    differs from the requested build; the caller must refuse (never
+    silently rebuild over a cache that might be another run's)."""
+
+
+def _lang_dir_name(lang: str) -> str:
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", str(lang))
+    if not safe:
+        safe = "_"
+    if safe != str(lang):
+        safe += "~" + hashlib.sha1(str(lang).encode()).hexdigest()[:8]
+    return safe
+
+
+def _write_json_atomic(path: Path, doc: dict) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False),
+                   encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _save_npy_atomic(path: Path, arr: np.ndarray) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as f:
+        np.save(f, arr)             # file handle: no .npy suffix munging
+    os.replace(tmp, path)
+
+
+def _read_done_record(d: Path, identity: dict) -> dict | None:
+    """The language's completion record when its done.json exists, was
+    written for THIS identity and its files are all present (a killed
+    build leaves none of the three true); else None -> rebuild it."""
+    p = d / "done.json"
+    if not p.is_file():
+        return None
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    if not isinstance(doc, dict) or doc.get("identity") != identity:
+        return None
+    rec = doc.get("record")
+    if not isinstance(rec, dict) or "lang" not in rec or "dir" not in rec:
+        return None
+    for f in ("enc.npy", "tbytes.npy", "entries.json"):
+        if not (d / f).is_file():
+            return None
+    return rec
+
+
+def _write_lang_cache(lang_dir: Path, lang: str, entries: list[ByteDoc],
+                      manifest: dict, identity: dict) -> dict:
+    """Write one language's flat arrays + entries table + done marker.
+
+    The entries are concatenated IN BUILD ORDER (the order the in-memory
+    build would hand to ByteDistillCorpus), the table records each entry's
+    (offset, length, language, source, view), and every file is written
+    to a tmp name and renamed - so a done marker never points at files a
+    killed process could have left half-written."""
+    lang_dir.mkdir(parents=True, exist_ok=True)
+    if entries:
+        enc_cat = np.concatenate([e.enc for e in entries])
+        tb_cat = np.concatenate([e.tbytes for e in entries])
+    else:
+        enc_cat = np.zeros(0, dtype=np.uint8)
+        tb_cat = np.zeros(0, dtype=np.uint8)
+    rows = []
+    off = 0
+    for e in entries:
+        n = int(e.n_bytes)
+        rows.append({"offset": int(off), "length": n, "lang": lang,
+                     "source": int(e.source), "view": e.view})
+        off += n
+    if off != int(len(enc_cat)) or off != int(len(tb_cat)):
+        raise AssertionError("entry lengths != concatenated arrays")
+    _save_npy_atomic(lang_dir / "enc.npy", enc_cat)
+    _save_npy_atomic(lang_dir / "tbytes.npy", tb_cat)
+    _write_json_atomic(lang_dir / "entries.json", {"lang": lang, "rows": rows})
+    rec = {"lang": lang,
+           "dir": lang_dir.relative_to(lang_dir.parents[1]).as_posix(),
+           "entries": len(rows), "bytes": int(off), "manifest": manifest}
+    _write_json_atomic(lang_dir / "done.json",
+                       {"identity": identity, "lang": lang, "record": rec})
+    return rec
+
+
+def _load_byte_corpus_cache(cache_dir: Path, manifest_doc: dict
+                            ) -> list[MemmapByteDoc]:
+    """docs in EXACTLY the in-memory build's order: the manifest's language
+    order (sorted, like build_corpus), each language's entries in table
+    order (the build's view-kind grouping).  enc/tbytes come back as
+    np.load(..., mmap_mode='r') views - one open read-only memmap per
+    array, nothing resident but the entries table."""
+    docs: list[MemmapByteDoc] = []
+    for rec in manifest_doc["langs"]:
+        d = Path(cache_dir) / rec["dir"]
+        enc = np.load(d / "enc.npy", mmap_mode="r")
+        tbytes = np.load(d / "tbytes.npy", mmap_mode="r")
+        table = json.loads((d / "entries.json").read_text(encoding="utf-8"))
+        rows = table["rows"]
+        if sum(int(r["length"]) for r in rows) != int(len(enc)) \
+                or int(len(enc)) != int(rec["bytes"]):
+            raise RuntimeError(
+                f"corpus cache entry table for {rec['lang']} does not "
+                f"match its arrays ({len(rows)} rows, "
+                f"{sum(int(r['length']) for r in rows)} bytes vs "
+                f"{len(enc)}); the cache is damaged - remove {cache_dir} "
+                "to rebuild it")
+        for row in rows:
+            docs.append(MemmapByteDoc(
+                name=f"{rec['lang']}/{row['view']}", lang=rec["lang"],
+                source=int(row["source"]), view=row["view"],
+                enc_mm=enc, tbytes_mm=tbytes,
+                offset=int(row["offset"]), length=int(row["length"])))
+    return docs
+
+
+def build_or_load_byte_corpus_cache(cache_dir, *, data_spec: dict,
+                                    views: dict[str, float],
+                                    piece_chars: int, gold_weight: float,
+                                    seed: int, decontam_index,
+                                    moses_backend: str, data_sha256: str,
+                                    log=print) -> tuple[list[MemmapByteDoc],
+                                                        dict]:
+    """The trainer's corpus, disk-backed: build language by language into
+    ``cache_dir`` (peak RAM = ONE language's pieces) or reuse a complete
+    cache with a matching manifest identity.
+
+    Returns (docs, manifest): docs feed :class:`ByteDistillCorpus`
+    unchanged; the manifest carries the per-language build manifests (the
+    trainer's corpus_manifest.json) and the cache's identity.  A complete
+    cache with a DIFFERENT identity raises :class:`ByteCorpusCacheMismatch`
+    (refuse, never rebuild over it); an ABSENT manifest (no cache yet, or
+    a killed build) means the cache is incomplete: languages with a
+    matching done marker are kept, the rest are rebuilt, and the manifest
+    is written LAST and atomically - so a killed build never leaves a
+    cache that looks complete."""
+    cache_dir = Path(cache_dir)
+    identity = corpus_cache_identity(
+        data_sha256=data_sha256, views=views, moses_backend=moses_backend,
+        piece_chars=piece_chars, gold_weight=gold_weight, seed=seed,
+        decontam_index=decontam_index)
+    lang_jobs = split_data_spec(data_spec)
+    langs = sorted(lang_jobs)
+    manifest_path = cache_dir / "manifest.json"
+
+    if manifest_path.is_file():
+        try:
+            stored = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            stored = None
+        if isinstance(stored, dict) and stored.get("identity") is not None:
+            if stored.get("complete") is not True:
+                stored = None          # never completed: rebuild below
+            else:
+                old = stored["identity"]
+                diff = sorted(k for k in set(old) | set(identity)
+                              if old.get(k) != identity.get(k))
+                if diff:
+                    raise ByteCorpusCacheMismatch(
+                        f"REFUSING to reuse the corpus cache at "
+                        f"{cache_dir}: its manifest identity differs in "
+                        + ", ".join(diff) + " ("
+                        + "; ".join(f"{k}: {old.get(k)!r} -> "
+                                    f"{identity.get(k)!r}" for k in diff)
+                        + "); use a different --corpus-cache directory or "
+                          f"remove {cache_dir} on purpose")
+                missing = []
+                for rec in stored.get("langs") or []:
+                    d = cache_dir / rec["dir"]
+                    for f in ("enc.npy", "tbytes.npy", "entries.json"):
+                        if not (d / f).is_file():
+                            missing.append(f"{rec['lang']}/{f}")
+                if missing:
+                    raise RuntimeError(
+                        f"the corpus cache at {cache_dir} claims to be "
+                        f"complete but is missing {missing[:5]} (of "
+                        f"{len(missing)}); remove {cache_dir} to rebuild it")
+                log(f"corpus cache: reusing {cache_dir} "
+                    f"({stored.get('entries')} entries, "
+                    f"{stored.get('total_bytes'):,} bytes; identity matches)")
+                return _load_byte_corpus_cache(cache_dir, stored), stored
+
+    # ---- build / complete the cache (no manifest yet: fresh or killed)
+    langs_root = cache_dir / "langs"
+    langs_root.mkdir(parents=True, exist_ok=True)
+    records: list[dict] = []
+    for lang in langs:
+        job = lang_jobs[lang]
+        lang_dir = langs_root / _lang_dir_name(lang)
+        rec = _read_done_record(lang_dir, identity)
+        if rec is not None:
+            log(f"  {lang}: cache hit (identity matches; kept from an "
+                f"interrupted build: {rec['entries']} entries)")
+            records.append(rec)
+            continue
+        if lang_dir.exists():
+            shutil.rmtree(lang_dir)   # stale files of another identity
+        t0 = time.perf_counter()
+        entries, manifest = build_language_windows(
+            lang, job["web"], job["gold"], gold_weight=gold_weight,
+            views=views, piece_chars=piece_chars, chars_cap=job["chars"],
+            seed=seed, decontam_index=decontam_index)
+        manifest["build_s"] = round(time.perf_counter() - t0, 1)
+        rec = _write_lang_cache(lang_dir, lang, entries, manifest, identity)
+        del entries                    # free ONE language before the next
+        log(f"  {lang}: {manifest['entries']} windows, "
+            f"{manifest['total_bytes']:,} bytes, "
+            f"web {manifest['web'].get('docs', 0)} docs / "
+            f"{manifest['web'].get('chars', 0):,} chars, gold "
+            f"{manifest['gold'].get('sentences', 0)} sentences "
+            f"(cached, {manifest['build_s']}s)")
+        records.append(rec)
+    keep = {_lang_dir_name(l) for l in langs}
+    for p in langs_root.iterdir():     # language dirs of another data spec
+        if p.is_dir() and p.name not in keep:
+            shutil.rmtree(p, ignore_errors=True)
+    manifest_doc = {
+        "builder_version": int(BYTE_CORPUS_CACHE_VERSION),
+        "identity": identity,
+        "complete": True,
+        "created_utc": datetime.now(timezone.utc).isoformat(
+            timespec="seconds"),
+        "langs": records,
+        "entries": int(sum(r["entries"] for r in records)),
+        "total_bytes": int(sum(r["bytes"] for r in records)),
+    }
+    _write_json_atomic(manifest_path, manifest_doc)
+    log(f"corpus cache: complete at {cache_dir} "
+        f"({manifest_doc['entries']} entries, "
+        f"{manifest_doc['total_bytes']:,} bytes)")
+    return _load_byte_corpus_cache(cache_dir, manifest_doc), manifest_doc
 
 
 # ---------------------------------------------------------------------------
