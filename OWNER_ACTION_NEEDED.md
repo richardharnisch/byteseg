@@ -1,7 +1,8 @@
 # Owner action needed
 
 Written 8 December 2026 by the lead orchestrator. Item 0 is resolved.
-Items 1 and 2 do not block tonight's work.
+Item 1 is no longer needed (update below). Item 2 is needed before the
+submission on 4 January 2027 and does not block the work before it.
 
 ## 0. RESOLVED (owner decision, 8 December 2026): delegation provider out of credits
 
@@ -51,6 +52,19 @@ the remaining assets; the orchestrator writes the paper's prose sections
 that do not depend on results.
 
 ## 1. Snellius access (GPU and CPU)
+
+**Update 8 December, 20:00 UTC: no longer needed for the paper's claim;
+nothing to do unless you want it for later work.** The main line is now
+a byte-level student (`docs/STATUS.md` D13) of about 0.2 million
+parameters, far smaller than the subword students this request was sized
+for. On the desktop's GTX 1660 SUPER the fp32 teachers label 131,000
+(sat-3l-sm) and 36,000 (sat-12l-sm) characters per second with outputs
+identical to the CPU teacher (D15). Labelling 20 million characters for
+each of the 81 benchmark languages therefore takes about 3.5 hours with
+sat-3l-sm and about 12.5 hours with sat-12l-sm, and one training run of
+the student takes a few hours, so three seeds fit easily before 18
+December. If you already filed the SURF request, it can stay open or be
+withdrawn as you prefer. The original request follows for the record.
 
 **What.** A Snellius project with GPU and CPU access: about 50,000 SBU and
 500 GB of project space.
