@@ -73,7 +73,7 @@ threads" referred to the previous 12-thread laptop. Here: 1 thread and 4
 threads (the 4 physical cores) for the gate; the final speed protocol
 adds 8 threads (all hardware threads) as a secondary line.
 
-**D3 (08:00 UTC): corrupted-benchmark variant and the G0a corrupted
+**D3 (07:55 UTC): corrupted-benchmark variant and the G0a corrupted
 referee.** Q10 (`results/sateval/ted_check/TED_CHECK.md`, `3ee65ae`) found
 that the TED-2020 corrupted column only corroborates (with ko excluded,
 sat-3l-sm is still +0.58 over five languages) and that Korean and Hindi
