@@ -198,6 +198,14 @@ def main(argv=None) -> int:
                 add("dir", cs, required=False,
                     note=f"code-switching dir of {lang} (D14 filter)")
 
+    # ---- decontamination index for the gold UD sentences (R3 issue 1) ------
+    dx = ROOT / "data" / "corpus" / "decontam"
+    for name in ("index.json", "merged.ngrams.npy", "merged.sent.npy",
+                 "merged.doc.npy", "PINS.sha256"):
+        add("file", dx / name, required=True,
+            note="decontamination index (phase1.sh --decontam-index; gold "
+                 "UD sentences are checked against the benchmark)")
+
     # ---- teacher HF snapshots ---------------------------------------------
     for teacher in args.teachers:
         found = None

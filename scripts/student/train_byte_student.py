@@ -463,6 +463,32 @@ def run_training(args, cfg, out: Path) -> int:
     # ---- checkpoint state (resume: model/opt/sched/RNG + step cursor)
     rng = np.random.default_rng(seed)
 
+    # what a resumed run must share with the run that wrote last.pt (R3
+    # issue 2): a reused run name with other hyperparameters or other data
+    # refuses instead of silently continuing the old run
+    import hashlib
+
+    def _data_bytes(spec) -> bytes:       # --data is a JSON file OR string
+        try:
+            if spec and Path(spec).is_file():
+                return Path(spec).read_bytes()
+        except OSError:                    # an inline JSON string too long
+            pass                           # to be a path
+        return str(spec or "").encode("utf-8")
+
+    run_spec = {
+        "cfg": cfg.to_dict(),
+        "lr": float(args.lr), "steps": int(args.steps),
+        "warmup": int(args.warmup), "batch": int(args.batch),
+        "window": (int(args.window) if args.window else None),
+        "seed": seed, "weight_decay": float(args.weight_decay),
+        "views": str(args.views), "gold_weight": float(args.gold_weight),
+        "piece_chars": int(args.piece_chars),
+        "data_sha256": hashlib.sha256(_data_bytes(args.data)).hexdigest(),
+        "decontam_index": (str(args.decontam_index)
+                           if args.decontam_index else None),
+    }
+
     def save_last(step: int) -> None:
         doc = {
             "model": model.state_dict(),
@@ -472,6 +498,7 @@ def run_training(args, cfg, out: Path) -> int:
             "torch_rng": torch.get_rng_state(),
             "samp_rng": rng.bit_generator.state,
             "cfg": cfg.to_dict(),
+            "run_spec": run_spec,
         }
         if device.type == "cuda":
             doc["cuda_rng"] = torch.cuda.get_rng_state(device)
@@ -516,6 +543,15 @@ def run_training(args, cfg, out: Path) -> int:
     if args.resume and (out / "last.pt").is_file():
         st = torch.load(out / "last.pt", map_location="cpu",
                         weights_only=False)
+        old_spec = st.get("run_spec") or {"cfg": st.get("cfg")}
+        diff = sorted(k for k in old_spec
+                      if old_spec.get(k) != run_spec.get(k))
+        if diff:
+            sys.exit(f"REFUSING to resume {out / 'last.pt'}: it was written "
+                     f"with different {', '.join(diff)} "
+                     + "; ".join(f"{k}: {old_spec.get(k)!r} -> "
+                                 f"{run_spec.get(k)!r}" for k in diff[:4])
+                     + " (use a new run name, or delete last.pt on purpose)")
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["optimizer"])
         sched.load_state_dict(st["scheduler"])

@@ -526,11 +526,16 @@ def build_language_windows(lang: str, web_shards: list[dict],
 
     # ---- web documents from the teacher shards (single capped pass:
     # count, force paragraph targets, cut pieces, draw views)
+    # chars_cap is the LANGUAGE's budget across all its shards (R3 issue 5):
+    # each shard gets what is left; a spent budget ends the language
     n_docs = n_chars = n_pb = 0
+    cap = int(chars_cap or 0)
     for shard in web_shards or []:
+        if cap > 0 and n_chars >= cap:
+            break
         for did, text, pb, tgt in iter_web_docs(
                 shard["targets_dir"], shard["text_shard"],
-                chars_cap=int(chars_cap or 0)):
+                chars_cap=(cap - n_chars) if cap > 0 else 0):
             n_docs += 1
             n_chars += len(text)
             tgt, forced = force_paragraph_targets(text, pb, tgt)

@@ -91,6 +91,10 @@ def main(argv=None) -> int:
     # ---- labels: provenance only (sidecars + targets meta.json) --------
     for cut in sorted((work / "cuts").rglob("*.json")) if \
             (work / "cuts").is_dir() else []:
+        # the targets' ids.json lists document ids (URLs): provenance that
+        # stays on the desktop with the text (R3 issue 7)
+        if cut.name == "ids.json" and cut.parent.name.endswith(".targets"):
+            continue
         take(cut, str(cut.relative_to(work)))
     for meta in sorted((work / "cuts").rglob("*.targets/meta.json")) if \
             (work / "cuts").is_dir() else []:

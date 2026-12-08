@@ -62,6 +62,10 @@ LANGS="$P1_LANGS"
 P1_VIEW="$ROOT/data/corpus/p1_view/p1_view.json"
 UD_ROOT="$ROOT/data/sateval/external/ud/v2.13"
 DEVSETS_ROOT="$ROOT/data/sateval/devsets"
+# gold UD sentences are checked against the benchmark (R3 issue 1): the
+# frozen decontamination index; "none" disables it (logged; ablations only)
+DECONTAM_INDEX="$ROOT/data/corpus/decontam"
+DECONTAM_SET=0
 CORRUPT_VARIANT="mosesne"
 THREADS=4
 DEVICE="cuda"
@@ -93,6 +97,7 @@ while [ $# -gt 0 ]; do
     --p1-view) P1_VIEW="$2"; shift ;;
     --ud-root) UD_ROOT="$2"; shift ;;
     --devsets-root) DEVSETS_ROOT="$2"; shift ;;
+    --decontam-index) DECONTAM_INDEX="$2"; DECONTAM_SET=1; shift ;;
     --corrupt-variant) CORRUPT_VARIANT="$2"; shift ;;
     --threads) THREADS="$2"; THREADS_SET=1; shift ;;
     --device) DEVICE="$2"; shift ;;
@@ -165,7 +170,9 @@ fi
 echo $$ > "$PID_FILE"
 log "Phase-1 driver start pid=$$ root=$ROOT work=$WORK smoke=$SMOKE dry_run=$DRY_RUN force=$FORCE"
 log "options: teachers='$TEACHERS' label_chars=$LABEL_CHARS engine=$LABEL_ENGINE ort_batch='$ORT_BATCH_SPEC' device=$DEVICE threads=$THREADS corrupt_variant=$CORRUPT_VARIANT"
-log "data roots: p1_view=$P1_VIEW ud_root=$UD_ROOT devsets=$DEVSETS_ROOT"
+# smoke runs are hermetic: no index unless one is passed explicitly
+if [ "$SMOKE" = 1 ] && [ "$DECONTAM_SET" = 0 ]; then DECONTAM_INDEX="none"; fi
+log "data roots: p1_view=$P1_VIEW ud_root=$UD_ROOT devsets=$DEVSETS_ROOT decontam_index=$DECONTAM_INDEX"
 
 # ---- memory monitor (one line every MON_INTERVAL s) ----------------------
 BENCH_PID=$$
@@ -239,6 +246,11 @@ else
 fi
 [ -f "$P1_VIEW" ] || { log "REFUSING: no prefix view at $P1_VIEW (the corpus build writes it; pass --p1-view)"; RC=1; exit 1; }
 [ -d "$DEVSETS_ROOT" ] || { log "REFUSING: no devsets tree at $DEVSETS_ROOT (run Q25 builds it; pass --devsets-root)"; RC=1; exit 1; }
+if [ "$DECONTAM_INDEX" = "none" ]; then
+  log "WARNING: gold UD sentences are NOT decontaminated (--decontam-index none$([ "$SMOKE" = 1 ] && echo ', smoke'))"
+else
+  [ -f "$DECONTAM_INDEX/index.json" ] || { log "REFUSING: no decontamination index at $DECONTAM_INDEX (gold UD sentences must be checked against the benchmark; pass --decontam-index DIR, or none for an ablation)"; RC=1; exit 1; }
+fi
 log "preflight ok"
 
 mark() { [ -f "$WORK/state/phase_$1.done" ]; }
@@ -310,6 +322,8 @@ EOF
     fi
     local train_steps="${STEPS_OVERRIDE:-$rsteps}"
     local treebank_args=()
+    local decontam_args=()
+    [ "$DECONTAM_INDEX" = "none" ] || decontam_args=(--decontam-index "$DECONTAM_INDEX")
     local tb
     for tb in "${DEV_TREEBANK_ARGS[@]}"; do treebank_args+=(--dev-treebank "$tb"); done
     log "[train] $rname: size=$rsize teacher=$rteacher steps=$train_steps batch=$rbatch window=$rwindow lr=$rlr seed=$rseed variant=$rvariant"
@@ -323,6 +337,7 @@ EOF
         --lr "$rlr" --seed "$rseed" \
         --eval-every "$EVAL_EVERY" --save-every "$SAVE_EVERY" \
         --ud-root "$UD_ROOT" \
+        "${decontam_args[@]}" \
         --dev-views $DEV_VIEWS --dev-criterion "$DEV_CRITERION" \
         "${treebank_args[@]}" \
         --out "$WORK/runs"
