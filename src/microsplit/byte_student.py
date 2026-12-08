@@ -1,0 +1,870 @@
+"""Byte-level students distilled from SaT teacher targets (STATUS.md D13).
+
+The main student family is the pilot ByteFC (``microsplit.model.ByteFC``):
+a byte embedding, a 1x1 projection, a stack of residual dilated 3x1 conv
+blocks (Conv -> BatchNorm -> GELU, ``h = h + blk(h)``) and a 1x1 head, one
+logit per byte.  ``logit[b]`` scores "a sentence boundary sits immediately
+before byte b" (the pilot's contract); a candidate at char position p
+(boundary after char p-1) is read at byte ``starts[p]``, the FIRST byte of
+char p - exactly ``microsplit.model.MicroSplit.predict_proba``.
+
+Supervision (this module's extension of the pilot to dense soft targets):
+
+- The teacher's PER-CHARACTER probability p_i = P(boundary after char i)
+  is stored on the LAST byte of char i (the task rule; verified by the
+  multi-byte tests for Cyrillic, CJK and Thai).  The training loss pairs
+  the logit at the READOUT byte ``starts[i+1]`` = (last byte of char i) + 1
+  with that stored value, so the trained logit keeps the MicroSplit meaning
+  P(boundary immediately before byte starts[i+1]) = P(boundary after char i)
+  and the EXISTING inference path, ONNX export and timing path are used
+  unchanged.  A window therefore carries (bytes, per-byte target values,
+  per-byte "last byte of a character" mask); the final boundary of a text
+  (after its last character) is never supervised - like at inference, where
+  the final segment end is added for free by the assembly.
+- Gold UD sentences become hard targets: 1.0 at the last non-whitespace
+  character of every sentence (``student_data.gold_text_and_targets``),
+  then placed on bytes like any other target.  Web documents additionally
+  get 1.0 forced at their collapsed paragraph-break positions (the corpus
+  pipeline's ``pb`` offsets) - those are true boundaries by construction.
+- Corrupted views come from ``microsplit.views`` (the benchmark's own
+  corruption functions) and the clean-view targets are mapped onto them
+  with the one fixed path ``student_data.map_piece_targets``
+  (``views.map_clean_probs_view`` + ``spread_full``); views are drawn per
+  piece i.i.d. from configurable mixing weights, exactly like the subword
+  student's data builder (``student_data.build_language``).
+
+Window sampling mirrors the pilot trainer (``train_lib.TrainCorpus``),
+whose edge semantics were reviewed and pinned by
+tests/test_model_correctness.py: windows inside an entry mask artificial
+cuts with ``safe = (rf-1)//2``; a fraction ``edge_frac`` anchors windows at
+the REAL text edges with the exact inference edge condition (text start =
+row start with implicit conv padding, text end followed by >= safe pad
+bytes); anchored windows supervise only boundaries whose receptive field
+reaches the edge, so the loss is not distorted.
+
+Selection sets (dev): UD dev sentences pass through
+``microsplit.devsets.filter_selection_sentences`` (D14; written by run Q22)
+BEFORE joining; the filter's report is returned with the pack and logged.
+The filter module is imported lazily so this module works before Q22 lands
+(tests monkeypatch :func:`load_selection_filter`).
+
+Dev scoring is the benchmark's scorer logic: per-character probabilities
+through the true inference path -> threshold grid -> boundary offsets ->
+non-paragraph boundary F1 via ``metrics2`` counts (``d0.counts_for_offsets``
+over 10k-char units; the flat dev text has no paragraph breaks), macro over
+dev languages; criterion = macro over languages of the mean over the
+criterion's views (default: clean only) at the single best grid threshold.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+from . import distill0 as d0
+from . import student_data as sdata
+from . import views as views_module
+from .datax import char_start_bytes
+from .model import ByteFC, MicroSplit, min_chunk, safe_margin
+from .students import StudentS3, _Onnx
+
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ByteStudentConfig:
+    """One member of the ByteFC family.
+
+    variant "res": ``microsplit.model.ByteFC`` EXACTLY (the pilot
+    architecture; a "res"-variant checkpoint is loadable by
+    ``MicroSplit.load`` and runnable by the existing timing path).
+
+    variant "gate": the same stack with a two-sided gated residual block -
+    ``h = h + GELU(BN(conv3_dilated(h))) * sigmoid(gate3_dilated(h))`` - the
+    gate sees the same two-sided dilated context as the value path.  Costs
+    2x the block MACs of "res"; only worth it if it is cheaper per
+    accuracy point (measured on the synthetic task; see
+    results/student/BYTE_STUDENT.md).
+    """
+
+    name: str = "bytefc_pilot"
+    dim: int = 16
+    width: int = 48
+    dilations: tuple = (1, 2, 4, 8, 16, 32, 64)
+    variant: str = "res"
+    threshold: float = 0.5
+
+    def __post_init__(self):
+        if self.variant not in ("res", "gate"):
+            raise ValueError(f"unknown variant {self.variant!r}")
+        if not self.dilations or any(d < 1 for d in self.dilations):
+            raise ValueError(f"bad dilations {self.dilations!r}")
+
+    @property
+    def receptive_field(self) -> int:
+        return 1 + sum((3 - 1) * d for d in self.dilations)
+
+    def arch_dict(self) -> dict:
+        """The MicroSplit-compatible arch dict (variant-free)."""
+        return {"dim": int(self.dim), "width": int(self.width),
+                "dilations": tuple(int(d) for d in self.dilations)}
+
+    def to_dict(self) -> dict:
+        return {"name": self.name, "dim": int(self.dim),
+                "width": int(self.width),
+                "dilations": list(int(d) for d in self.dilations),
+                "variant": self.variant,
+                "threshold": float(self.threshold)}
+
+    @classmethod
+    def from_dict(cls, doc: dict) -> "ByteStudentConfig":
+        return cls(name=str(doc.get("name", "bytefc")),
+                   dim=int(doc.get("dim", 16)), width=int(doc.get("width", 48)),
+                   dilations=tuple(int(d) for d in
+                                   doc.get("dilations", (1, 2, 4, 8, 16, 32, 64))),
+                   variant=str(doc.get("variant", "res")),
+                   threshold=float(doc.get("threshold", 0.5)))
+
+
+def dilations_from_rf(rf: int) -> tuple:
+    """Doubling dilation schedule for a receptive field 2^k - 1 (3, 7, ...,
+    255, 511, ...).  The pilot's RF 255 -> (1, 2, 4, 8, 16, 32, 64)."""
+    rf = int(rf)
+    k = 0
+    total = 1
+    while total < rf:
+        k += 1
+        total = 2 * total + 1
+    if total != rf:
+        raise ValueError(
+            f"receptive field {rf} is not of the form 2^k - 1; the dilation "
+            f"schedule reaches {total}; pass --dilations explicitly")
+    return tuple(2 ** i for i in range(k))
+
+
+def per_byte_macs(cfg: ByteStudentConfig) -> int:
+    """MACs per byte (the students.py convention: matmuls only, embedding
+    lookups / BN / GELU / biases ignored; FLOPs = 2 * MACs).
+
+    res:  dim*width (projection) + n_blocks * 3*width^2 + width (head).
+    gate: the same plus the gate conv, i.e. n_blocks * 6*width^2.
+    Cross-checked against students.bytefc_per_byte_macs for the pilot
+    (49,200) in tests."""
+    w = int(cfg.width)
+    per_block = 3 * w * w * (2 if cfg.variant == "gate" else 1)
+    return int(cfg.dim) * w + len(cfg.dilations) * per_block + w
+
+
+def build_model(cfg: ByteStudentConfig, seed: int = 0) -> nn.Module:
+    """Seeded construction; "res" returns the pilot ByteFC class itself."""
+    torch.manual_seed(int(seed))
+    if cfg.variant == "res":
+        return ByteFC(dim=cfg.dim, width=cfg.width, dilations=cfg.dilations)
+    if cfg.variant == "gate":
+        return GatedByteFC(dim=cfg.dim, width=cfg.width,
+                           dilations=cfg.dilations)
+    raise ValueError(cfg.variant)
+
+
+class GatedByteFC(nn.Module):
+    """ByteFC with a two-sided gated residual block (see ByteStudentConfig).
+    Keeps the ByteFC forward contract: (B, L) int64 byte codes -> (B, L)
+    logits per byte; receptive_field() as ByteFC."""
+
+    def __init__(self, dim: int = 16, width: int = 48,
+                 dilations=(1, 2, 4, 8, 16, 32, 64)):
+        super().__init__()
+        self.dilations = tuple(dilations)
+        self.dim = int(dim)
+        self.width = int(width)
+        self.embed = nn.Embedding(257, dim)  # 0 = pad, bytes shifted +1
+        self.proj = nn.Conv1d(dim, width, 1)
+        blocks, gates = [], []
+        for d in self.dilations:
+            blocks.append(nn.Sequential(
+                nn.Conv1d(width, width, 3, padding=d, dilation=d),
+                nn.BatchNorm1d(width), nn.GELU()))
+            gates.append(nn.Conv1d(width, width, 3, padding=d, dilation=d))
+        self.blocks = nn.ModuleList(blocks)
+        self.gates = nn.ModuleList(gates)
+        self.head = nn.Conv1d(width, 1, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.proj(self.embed(x + 1).transpose(1, 2))  # (B, W, L)
+        for blk, gate in zip(self.blocks, self.gates):
+            h = h + blk(h) * torch.sigmoid(gate(h))
+        return self.head(h).squeeze(1)
+
+    def receptive_field(self) -> int:
+        return 1 + sum((3 - 1) * d for d in self.dilations)
+
+
+def save_checkpoint(model: nn.Module, cfg: ByteStudentConfig, path, *,
+                    threshold: float = 0.5, state_dict: dict | None = None,
+                    **meta) -> None:
+    """Checkpoint with the REAL architecture and its receptive field.
+
+    "arch" holds only the MicroSplit keys (dim/width/dilations) so a
+    "res" checkpoint loads through ``MicroSplit.load`` unchanged; the full
+    config (variant included) is under "byte_student" and read by
+    :func:`load_checkpoint`.  `state_dict` lets the caller persist a
+    deep-copied snapshot (the best-dev model) that is not the live model.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sd = state_dict if state_dict is not None else model.state_dict()
+    doc = {
+        "model": {k: v.detach().clone() for k, v in sd.items()},
+        "arch": cfg.arch_dict(),
+        "byte_student": cfg.to_dict(),
+        "receptive_field": int(cfg.receptive_field),
+        "threshold": float(threshold),
+    }
+    doc.update(meta)
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(doc, tmp)
+    tmp.replace(path)
+
+
+def load_checkpoint(path, threshold: float | None = None):
+    """-> (model, cfg, meta) with the stored architecture verified."""
+    st = torch.load(path, map_location="cpu", weights_only=True)
+    cfg = ByteStudentConfig.from_dict(st.get("byte_student",
+                                            {"name": "bytefc", **st["arch"]}))
+    model = build_model(cfg, seed=0)
+    model.load_state_dict(st["model"])  # shapes/keys must match exactly
+    actual = int(model.receptive_field())
+    stored = st.get("receptive_field")
+    if stored is not None and actual != int(stored):
+        raise ValueError(
+            f"{path}: checkpoint declares receptive field {stored} but "
+            f"the stored arch rebuilds to {actual}; refusing to run")
+    meta = {k: v for k, v in st.items()
+            if k not in ("model", "arch", "byte_student",
+                         "receptive_field")}
+    meta["threshold"] = (float(st["threshold"]) if threshold is None
+                         else float(threshold))
+    return model, cfg, meta
+
+
+# ---------------------------------------------------------------------------
+# byte windows: per-byte targets, per-byte last-byte mask
+# ---------------------------------------------------------------------------
+def byte_window_arrays(text: str, targets_u8: np.ndarray):
+    """(enc, tbytes, lmask) for one text and its per-CHARACTER uint8 targets.
+
+    enc:     uint8 [n_bytes] UTF-8 bytes.
+    tbytes:  uint8 [n_bytes]; tbytes[b] = targets_u8[i] where b is the LAST
+             byte of char i (the task's placement rule), 0 elsewhere.
+    lmask:   bool   [n_bytes]; True exactly at those last-byte positions.
+    The supervised READOUT for the boundary after char i is byte b + 1 =
+    starts[i+1] - the byte MicroSplit gathers at inference.
+    """
+    targets_u8 = np.asarray(targets_u8, dtype=np.uint8)
+    if len(targets_u8) != len(text):
+        raise ValueError(f"targets len {len(targets_u8)} != text chars "
+                         f"{len(text)}")
+    enc = np.frombuffer(text.encode("utf-8"), dtype=np.uint8)
+    starts = char_start_bytes(text)          # (n_chars + 1,)
+    if int(starts[-1]) != len(enc):
+        raise AssertionError("char_start bytes != encoded length")
+    last_bytes = starts[1:] - 1
+    tbytes = np.zeros(len(enc), dtype=np.uint8)
+    tbytes[last_bytes] = targets_u8
+    lmask = np.zeros(len(enc), dtype=bool)
+    lmask[last_bytes] = True
+    return enc, tbytes, lmask
+
+
+def readout_bytes(text: str) -> np.ndarray:
+    """Byte the model reads for the boundary after each char i (starts[i+1]);
+    the last entry (the final boundary) is len(enc), excluded by the sampler
+    because the assembly adds the final segment end for free."""
+    starts = char_start_bytes(text)
+    return starts[1:]
+
+
+@dataclass
+class WindowSample:
+    """One sampled window: bytes row [o, end) padded to `window`,
+    supervised readout bytes local to the row, target values, and the
+    window's placement (o/end absolute; end == n means the real text end,
+    o == 0 the real text start)."""
+
+    __slots__ = ("row", "o", "end", "n", "pos", "vals")
+
+    def __init__(self, row, o, end, n, pos, vals):
+        self.row = row
+        self.o = o
+        self.end = end
+        self.n = n
+        self.pos = pos
+        self.vals = vals
+
+    @property
+    def content(self) -> int:
+        return self.end - self.o
+
+    @property
+    def pad_tail(self) -> int:
+        return len(self.row) - self.content
+
+
+@dataclass
+class ByteDoc:
+    """One training entry: a viewed piece with per-byte targets."""
+    name: str
+    lang: str
+    source: int              # sdata.SOURCE_WEB / SOURCE_GOLD
+    view: str
+    enc: np.ndarray          # uint8 [n]
+    tbytes: np.ndarray       # uint8 [n] target values at last bytes
+    lmask: np.ndarray        # bool [n] last-byte mask
+
+    @property
+    def n_bytes(self) -> int:
+        return int(len(self.enc))
+
+
+# ---------------------------------------------------------------------------
+# window sampler (train_lib.TrainCorpus semantics, dense soft targets)
+# ---------------------------------------------------------------------------
+class ByteDistillCorpus:
+    """Samples byte windows with the pilot's edge semantics.
+
+    Entries are weighted by their byte count (equivalent to uniform sampling
+    of a byte position over the concatenated stream, but windows never cross
+    an entry).  sample() returns a WindowSample; the caller pairs the logit
+    at the readout byte with the value (the value is stored at readout-1,
+    the character's last byte).
+    """
+
+    def __init__(self, entries: list[ByteDoc], receptive_field: int,
+                 window: int, edge_frac: float = 0.05):
+        if not entries:
+            raise ValueError("empty corpus")
+        self.entries = list(entries)
+        self.safe = safe_margin(receptive_field)   # asserts rf sanity
+        self.half = self.safe
+        need = min_chunk(self.safe)
+        if window < need:
+            raise ValueError(
+                f"window {window} < 8 * safe = {need} for receptive field "
+                f"{receptive_field}; windows must carry a full keep-region")
+        self.window = int(window)
+        if not 0.0 <= edge_frac < 1.0:
+            raise ValueError(f"edge_frac must be in [0, 1), got {edge_frac}")
+        self.edge_frac = float(edge_frac)
+        w = np.asarray([e.n_bytes for e in self.entries], dtype=np.float64)
+        self.cum_w = np.cumsum(w / w.sum())
+        self.total_bytes = int(w.sum())
+
+    def sample(self, rng: np.random.Generator) -> WindowSample:
+        """One window; mirrors TrainCorpus.sample_chunk, with the keep rule
+        applied to the READOUT byte (the same byte inference gathers)."""
+        e = int(np.searchsorted(self.cum_w, rng.random(), side="right"))
+        e = min(e, len(self.entries) - 1)
+        doc = self.entries[e]
+        enc, tbytes, lmask = doc.enc, doc.tbytes, doc.lmask
+        n = len(enc)
+        W, safe, half = self.window, self.safe, self.half
+        focus = None
+        if rng.random() < self.edge_frac:
+            if rng.random() < 0.5 or n <= W:
+                o = 0
+                focus = "start"
+            else:
+                lo = max(0, n - W + half)   # >= half padding in the row
+                hi = max(lo + 1, n - safe)  # keep-region stays non-degenerate
+                o = int(rng.integers(lo, hi))
+                focus = "end"
+        else:
+            o = int(rng.integers(0, max(1, n - W)))
+        end = min(n, o + W)
+        row = np.zeros(W, dtype=np.uint8)
+        row[: end - o] = enc[o: end]
+        lb = np.flatnonzero(lmask[o: end]) + o   # last-byte positions
+        local_r = lb + 1 - o                      # readout bytes, local
+        # identical to the inference keep rule (real edges allowed)
+        left_ok = 0 if o == 0 else safe
+        right_ok = (end - o) if end >= n else (end - o) - safe
+        keep = (local_r >= left_ok) & (local_r < right_ok)
+        keep &= (lb + 1) < n    # final boundary: free at inference, unsupervised
+        pad_tail = W - (end - o)
+        if focus == "start":
+            keep &= (local_r < half) | (
+                (end >= n) & (local_r >= (end - o) - half) & (pad_tail >= half))
+        elif focus == "end":
+            assert pad_tail >= half
+            keep &= (local_r >= (end - o) - half)
+        sel = np.flatnonzero(keep)
+        return WindowSample(row, o, end, n, local_r[sel].astype(np.int64),
+                            tbytes[lb[sel]])
+
+    def batch(self, rng: np.random.Generator, batch: int):
+        """B windows -> (xs int64 [B, W], flat readout rows (K,), flat local
+        readout bytes (K,), values uint8 (K,))."""
+        xs = np.zeros((batch, self.window), dtype=np.int64)
+        rows: list[np.ndarray] = []
+        pos: list[np.ndarray] = []
+        vals: list[np.ndarray] = []
+        for b in range(batch):
+            s = self.sample(rng)
+            xs[b] = s.row
+            rows.append(np.full(len(s.pos), b, dtype=np.int64))
+            pos.append(s.pos)
+            vals.append(s.vals)
+        flat_rows = (np.concatenate(rows) if rows else
+                     np.zeros(0, dtype=np.int64))
+        flat_pos = (np.concatenate(pos) if pos else
+                    np.zeros(0, dtype=np.int64))
+        flat_vals = (np.concatenate(vals) if vals else
+                     np.zeros(0, dtype=np.uint8))
+        return xs, flat_rows, flat_pos, flat_vals
+
+
+def soft_bce(logits: torch.Tensor, values_u8: np.ndarray) -> torch.Tensor:
+    """BCE with soft targets (value/255) over the gathered readout logits;
+    one mean over every supervised position of the batch (natural ratio)."""
+    import torch.nn.functional as F
+
+    tgt = torch.from_numpy(
+        np.asarray(values_u8, dtype=np.float32) / 255.0).to(logits.device)
+    return F.binary_cross_entropy_with_logits(logits, tgt)
+
+
+# ---------------------------------------------------------------------------
+# corpus building: teacher shards + gold UD -> viewed byte windows
+# ---------------------------------------------------------------------------
+def iter_web_docs(targets_dir, text_shard, chars_cap: int = 0):
+    """Yield (doc_id, text, pb, targets_u8) for one teacher shard.
+
+    targets_dir: a ``<shard>.targets`` dir (corpus.TargetShard; per-doc
+    uint8 probabilities, one per character).  text_shard: the matching
+    jsonl(.zst) shard, read through ``corpus.iter_jsonl_zst`` (never
+    reimplemented); document ids must match the target store's ids.json.
+    chars_cap stops AFTER the doc that crosses it (doc-aligned cap)."""
+    from .corpus import TargetShard, iter_jsonl_zst
+
+    ts = TargetShard(Path(targets_dir))
+    wanted = set(ts.ids)
+    got: dict[str, dict] = {}
+    for _i, rec in iter_jsonl_zst(Path(text_shard)):
+        did = str(rec.get("id"))
+        if did in wanted and did not in got:
+            got[did] = rec
+            if len(got) == len(wanted):
+                break
+    missing = sorted(wanted - set(got))
+    if missing:
+        raise ValueError(f"{text_shard}: no record for target ids "
+                         f"{missing[:5]} (of {len(missing)} missing)")
+    total = 0
+    for did in ts.ids:                      # target-store order
+        rec = got[did]
+        text = str(rec["text"])
+        tgt = np.asarray(ts.probs(ts.doc_index(did)), dtype=np.uint8)
+        if len(tgt) != len(text):
+            raise ValueError(
+                f"{did}: targets length {len(tgt)} != text length "
+                f"{len(text)} (targets are per character)")
+        pb = list(rec.get("pb", []) or [])
+        yield did, text, pb, tgt
+        total += len(text)
+        if chars_cap and total >= chars_cap:
+            break
+    ts.close()
+
+
+def force_paragraph_targets(text: str, pb, targets_u8: np.ndarray
+                            ) -> tuple[np.ndarray, int]:
+    """Force 1.0 (255) at collapsed paragraph breaks (the corpus pipeline's
+    pb offsets, the position of the inserted separator): the boundary after
+    the last non-whitespace character at or before pb-1.  True boundaries by
+    construction; the pilot excluded paragraph ends as free hard boundaries
+    instead, but flat web text has no paragraph marker at inference, so the
+    model must learn them."""
+    targets_u8 = np.asarray(targets_u8, dtype=np.uint8).copy()
+    forced = 0
+    for p in pb:
+        k = int(p) - 1
+        while k >= 0 and text[k].isspace():
+            k -= 1
+        if k >= 0:
+            targets_u8[k] = 255
+            forced += 1
+    return targets_u8, forced
+
+
+def build_language_windows(lang: str, web_shards: list[dict],
+                           gold_files, gold_weight: float,
+                           views: dict[str, float], piece_chars: int,
+                           chars_cap: int, seed: int,
+                           decontam_index=None) -> tuple[list[ByteDoc], dict]:
+    """All training entries for one language (web shards + gold UD).
+
+    Mirrors student_data.build_language: pieces are cut at whitespace
+    (cut_pieces), views drawn per piece i.i.d. from the mixing weights with
+    a seeded RNG, each (language, view kind) built through ONE batched
+    ``views.make_views`` call, and the clean-view targets mapped onto the
+    view with the one fixed path (map_piece_targets).  Gold text repeats to
+    the target gold:web char ratio (floor(r) whole repetitions plus a
+    seeded-Bernoulli fractional pass), exactly like the subword builder.
+    Returns (entries, manifest).
+    """
+    kinds = sdata.view_kinds_order(views)
+    rng = np.random.default_rng(seed)
+    jobs: dict[str, list] = {k: [] for k in kinds}
+    manifest: dict = {"lang": lang, "seed": seed,
+                      "piece_chars": piece_chars, "chars_cap": chars_cap,
+                      "views": {k: float(views[k]) for k in kinds},
+                      "view_kinds": kinds, "web": {}, "gold": {}}
+
+    # ---- web documents from the teacher shards (single capped pass:
+    # count, force paragraph targets, cut pieces, draw views)
+    n_docs = n_chars = n_pb = 0
+    for shard in web_shards or []:
+        for did, text, pb, tgt in iter_web_docs(
+                shard["targets_dir"], shard["text_shard"],
+                chars_cap=int(chars_cap or 0)):
+            n_docs += 1
+            n_chars += len(text)
+            tgt, forced = force_paragraph_targets(text, pb, tgt)
+            n_pb += forced
+            pieces = sdata.cut_pieces(text, piece_chars)
+            vids = sdata.draw_views_for_pieces(len(pieces), views, kinds, rng)
+            for (s, e), vid in zip(pieces, vids):
+                jobs[kinds[vid]].append((sdata.SOURCE_WEB, text, s, e, tgt))
+        manifest["web"].setdefault("shards", []).append(
+            {"targets_dir": str(shard["targets_dir"]),
+             "text_shard": str(shard["text_shard"])})
+    manifest["web"].update({"docs": n_docs, "chars": n_chars,
+                            "paragraph_breaks_forced": n_pb})
+
+    # ---- gold UD (hard labels), decontaminated, repeated to the ratio
+    gold_info: dict = {"files": [str(f) for f in (gold_files or [])],
+                       "weight": float(gold_weight), "sentences": 0,
+                       "chars": 0, "repetitions": 0.0,
+                       "decontam": {"enabled": decontam_index is not None}}
+    if gold_files:
+        sents: list[str] = []
+        for fp in gold_files:
+            sents.extend(sdata.read_conllu_sentences(Path(fp)))
+        gold_info["sentences"] = len(sents)
+        if decontam_index is not None:
+            sents, dstats = sdata.decontam_gold_sentences(sents, lang,
+                                                          decontam_index)
+            gold_info["decontam"].update(dstats)
+            gold_info["decontam"].update(
+                sdata.decontam_provenance(decontam_index))
+        else:
+            gold_info["decontam"].update({
+                "sentences_read": len(sents), "dropped_exact": 0,
+                "dropped_ngram": 0, "kept": len(sents)})
+        gtext, gtargets = sdata.gold_text_and_targets(sents, lang)
+        gold_info["chars"] = len(gtext)
+        if gtext:
+            # gold:web target char ratio; with no web text (a gold-only
+            # ablation, like the pilot's training data) one full pass
+            ratio = (gold_weight * n_chars / len(gtext)) if n_chars else 1.0
+            gold_info["repetitions"] = ratio
+            reps = int(ratio)
+            frac = ratio - reps
+            gpieces = sdata.cut_pieces(gtext, piece_chars)
+            for _ in range(reps):
+                gvids = sdata.draw_views_for_pieces(len(gpieces), views,
+                                                    kinds, rng)
+                for (s, e), vid in zip(gpieces, gvids):
+                    jobs[kinds[vid]].append(
+                        (sdata.SOURCE_GOLD, gtext, s, e, gtargets))
+            if frac > 0:
+                gvids = sdata.draw_views_for_pieces(len(gpieces), views,
+                                                    kinds, rng)
+                keep = rng.random(len(gpieces)) < frac
+                for (s, e), vid, kp in zip(gpieces, gvids, keep):
+                    if kp:
+                        jobs[kinds[vid]].append(
+                            (sdata.SOURCE_GOLD, gtext, s, e, gtargets))
+    manifest["gold"] = gold_info
+
+    # ---- build every view kind through ONE make_views call, then map
+    entries: list[ByteDoc] = []
+    counts = {k: {"entries": 0, "chars": 0} for k in kinds}
+    for kind in kinds:
+        kind_jobs = jobs[kind]
+        if not kind_jobs:
+            continue
+        kind_views = views_module.make_views(
+            [t[s:e] for (_src, t, s, e, _tg) in kind_jobs], kind, lang)
+        for (source, t, s, e, tg), view in zip(kind_jobs, kind_views):
+            vtext, vtarg = sdata.map_piece_targets(t, s, e, tg, view)
+            if not vtext:
+                continue
+            enc, tbytes, lmask = byte_window_arrays(vtext, vtarg)
+            entries.append(ByteDoc(name=f"{lang}/{kind}", lang=lang,
+                                    source=source, view=kind, enc=enc,
+                                    tbytes=tbytes, lmask=lmask))
+            counts[kind]["entries"] += 1
+            counts[kind]["chars"] += len(vtext)
+    manifest["counts"] = counts
+    manifest["entries"] = len(entries)
+    manifest["total_bytes"] = int(sum(e.n_bytes for e in entries))
+    return entries, manifest
+
+
+# ---------------------------------------------------------------------------
+# selection-set filter (D14) and UD dev packs
+# ---------------------------------------------------------------------------
+def load_selection_filter(strict: bool = True):
+    """``microsplit.devsets.filter_selection_sentences`` (D14, written by run
+    Q22), imported lazily.  Returns the function or (strict=False) None."""
+    try:
+        from microsplit import devsets
+    except ImportError as e:
+        if not strict:
+            return None
+        raise RuntimeError(
+            "microsplit.devsets is required for dev evaluation: D14 filters "
+            "every selection set against the benchmark, and "
+            "filter_selection_sentences is the one sanctioned reader of the "
+            "benchmark files for this.  It is written by run Q22; until it "
+            "lands, run with --dev-filter off (ablation only, logged) or "
+            "without --dev-langs.") from e
+    fn = getattr(devsets, "filter_selection_sentences", None)
+    if fn is None:
+        if not strict:
+            return None
+        raise RuntimeError(
+            "microsplit.devsets exists but has no filter_selection_sentences")
+    return fn
+
+
+def load_dev_pack(lang: str, ud_root: Path, views=("clean", "nopunct_lower",
+                                                   "moses_lower"),
+                  treebank: str | None = None, filter_fn=None,
+                  dev_chars: int | None = None):
+    """UD dev split as a dev pack: {view: {"text", "gold"}} + provenance.
+
+    Sentences come from the dev conllu's ``# text = ...`` metadata,
+    preprocessed exactly as SaT's evaluation does (the builder's
+    preprocess_sentence through views._load_builder).  Every sentence then
+    passes through the D14 selection filter (``filter_fn``: the
+    microsplit.devsets function; the ONLY reader of benchmark files on this
+    path); its report is returned in the provenance and logged by the
+    trainer.  Gold = sentence-end offsets of the KEPT sentences; corrupted
+    views are built by ``views.make_views`` and the gold offsets mapped
+    with the same alignment the training targets use.
+
+    Returns (pack, provenance) or None when the treebank has no dev file
+    or no sentence survives.  The benchmark TEST files are never read here.
+    """
+    from . import student_train
+
+    ud_root = Path(ud_root)
+    treebank = treebank or student_train.ud_treebank_for_lang(lang)
+    matches = sorted((ud_root / treebank).glob("*-ud-dev.conllu"))
+    if not matches:
+        return None
+    path = matches[0]
+    preprocess = student_train._preprocess_sentence_fn()
+    sents = [preprocess(s) for s in sdata.read_conllu_sentences(path)]
+    sents = [s for s in sents if s]
+    if not sents:
+        return None
+    if filter_fn is None:
+        filter_fn = load_selection_filter(strict=True)
+    kept, report = filter_fn(sents, lang)
+    kept = [s for s in kept if s]
+    if not kept:
+        return None
+    separator = "" if lang in sdata.NO_SPACE_JOIN_LANGS else " "
+    text = separator.join(kept)
+    if dev_chars and len(text) > dev_chars:
+        text = text[:dev_chars]
+    gold = student_train._sentence_end_offsets(kept, separator)
+    gold = [g for g in gold if g <= len(text)]
+    views = [v for v in views if v in views_module.VIEW_KINDS]
+    if "clean" not in views:
+        views = ["clean"] + views
+    pack: dict = {}
+    for kind in views:
+        if kind == "clean":
+            pack["clean"] = {"text": text, "gold": gold}
+            continue
+        v = views_module.make_views([text], kind, lang)[0]
+        pack[kind] = {"text": v.text,
+                      "gold": d0.map_offsets_clean_to_corr(gold, v,
+                                                           len(text))}
+    provenance = {
+        "lang": lang, "treebank": treebank, "file": str(path),
+        "sentences_read": len(sents), "sentences_kept": len(kept),
+        "filter": report, "chars": len(text), "separator": separator,
+        "views": list(pack.keys()),
+    }
+    return pack, provenance
+
+
+# ---------------------------------------------------------------------------
+# inference (the true MicroSplit path, device-aware)
+# ---------------------------------------------------------------------------
+def byte_predict_proba(ms: MicroSplit, text: str, batch_windows: int = 8,
+                      inf_win: int | None = None):
+    """``MicroSplit.predict_proba`` semantics (candidates + probabilities)
+    with the batch moved to the model's device, so dev evaluation runs on
+    the training device (CPU or CUDA fp32).  Asserted equal to
+    MicroSplit.predict_proba on CPU by tests."""
+    from .datax import boundary_byte_offsets
+    from .triggers import candidate_positions, paragraph_end_offsets
+
+    win = int(inf_win) if inf_win is not None else ms.inf_win
+    assert win >= ms.min_inf_win
+    drop = paragraph_end_offsets(text)
+    cand = [p for p in candidate_positions(text) if p not in drop]
+    if not cand:
+        return [], np.zeros(0)
+    enc = np.frombuffer(text.encode("utf-8"), dtype=np.uint8)
+    starts = char_start_bytes(text)
+    bb = boundary_byte_offsets(starts, cand)
+    n = len(enc)
+    probs = np.zeros(len(bb), dtype=np.float32)
+    device = next(ms.model.parameters()).device
+    windows = ms._windows(n, win)
+    ms.model.eval()
+    with torch.no_grad():
+        for wi in range(0, len(windows), batch_windows):
+            batch = windows[wi: wi + batch_windows]
+            maxlen = max(we - ws for ws, we in batch)
+            if batch[-1][1] >= n:
+                maxlen = max(maxlen, (batch[-1][1] - batch[-1][0]) + ms.safe)
+            xs = torch.zeros((len(batch), maxlen), dtype=torch.int64)
+            for k, (ws, we) in enumerate(batch):
+                xs[k, : we - ws] = torch.from_numpy(
+                    enc[ws:we].astype(np.int64))
+            logits = ms.model(xs.to(device))
+            logits = logits.float().cpu()
+            for k, (ws, we) in enumerate(batch):
+                is_first = ws == 0
+                is_last = we >= n
+                lo = int(np.searchsorted(bb, ws, side="left"))
+                hi = int(np.searchsorted(bb, we, side="left"))
+                if hi <= lo:
+                    continue
+                local = bb[lo:hi] - ws
+                left_ok = 0 if is_first else ms.safe
+                right_ok = (we - ws) if is_last else (we - ws) - ms.safe
+                keep = (local >= left_ok) & (local < right_ok)
+                if not keep.any():
+                    continue
+                sel = np.flatnonzero(keep)
+                q = torch.sigmoid(
+                    logits[k, torch.from_numpy(local[sel])]).numpy()
+                probs[lo + sel] = q
+    return cand, probs
+
+
+def dev_char_probs(ms: MicroSplit, text: str) -> np.ndarray:
+    """Per-character probabilities [len(text)] at candidate positions (0
+    elsewhere) - the input the dev scorer thresholds."""
+    cand, probs = byte_predict_proba(ms, text)
+    cp = np.zeros(len(text), dtype=np.float32)
+    if cand:
+        cp[np.asarray(cand, dtype=np.int64) - 1] = probs
+    return cp
+
+
+# ---------------------------------------------------------------------------
+# dev scoring: the benchmark's scorer logic (non-paragraph boundary F1)
+# ---------------------------------------------------------------------------
+THRESHOLD_GRID = [round(0.05 * k, 2) for k in range(1, 20)]  # 0.05..0.95
+
+
+def pack_grid_f1(ms: MicroSplit, pack: dict, grid=THRESHOLD_GRID) -> dict:
+    """{view: {"chars", "f1_by_threshold"}} for one dev pack.
+
+    Predictions: per-char probs through the true inference path ->
+    ``d0.boundary_offsets(probs, thr)`` (the student dev convention used by
+    the G0c arms and the subword trainer).  Counts: non-paragraph boundary
+    F1 per 10k-char unit (``d0.counts_for_offsets`` -> metrics2 NONPARA),
+    the benchmark's scorer logic.
+    """
+    from .metrics2 import f1_from_counts
+
+    res = {}
+    for view, entry in pack.items():
+        text = entry["text"]
+        cp = dev_char_probs(ms, text)
+        f1s = []
+        for thr in grid:
+            pred = d0.boundary_offsets(cp, thr)
+            tp, fp, fn = d0.counts_for_offsets(pred, entry["gold"],
+                                               len(text))
+            f1s.append(float(f1_from_counts(tp, fp, fn)))
+        res[view] = {"chars": len(text), "f1_by_threshold": f1s}
+    return res
+
+
+def dev_criterion(per_lang_grid: dict, criterion_views: list[str],
+                  grid=THRESHOLD_GRID) -> dict:
+    """Macro over dev languages of the mean over `criterion_views` of the
+    view F1, at the SINGLE best threshold of the grid (the selection
+    criterion; the argmax threshold is exported with the model)."""
+    if not per_lang_grid:
+        raise ValueError("no dev languages")
+    per_thr = []
+    for ti in range(len(grid)):
+        vals = []
+        for lang, views in per_lang_grid.items():
+            f1s = [views[v]["f1_by_threshold"][ti] for v in criterion_views
+                   if v in views]
+            if not f1s:
+                raise ValueError(
+                    f"{lang}: none of the criterion views {criterion_views} "
+                    f"present (pack has {sorted(views)})")
+            vals.append(float(np.mean(f1s)))
+        per_thr.append(float(np.mean(vals)))
+    best_i = int(np.argmax(per_thr))
+    return {"criterion": per_thr[best_i], "threshold": grid[best_i],
+            "criterion_by_threshold": per_thr, "threshold_grid": list(grid),
+            "criterion_views": list(criterion_views)}
+
+
+def evaluate_dev(ms: MicroSplit, packs: dict, criterion_views: list[str],
+                 grid=THRESHOLD_GRID) -> dict:
+    """Full dev evaluation over {lang: pack}: per-lang per-view grid F1 plus
+    the combined criterion (JSON-ready)."""
+    per_lang = {lang: pack_grid_f1(ms, pack, grid=grid)
+                for lang, pack in packs.items()}
+    crit = dev_criterion(per_lang, criterion_views, grid=grid)
+    sel_i = grid.index(crit["threshold"])
+    summary = {}
+    for lang, views in per_lang.items():
+        for view, r in views.items():
+            f1s = r["f1_by_threshold"]
+            summary[f"{lang}/{view}"] = {
+                "best_f1": float(max(f1s)),
+                "f1_at_selected_threshold": f1s[sel_i],
+                "chars": r["chars"]}
+    return {"per_lang": per_lang, **crit,
+            "views_summary": summary, "grid": list(grid)}
+
+
+# ---------------------------------------------------------------------------
+# ONNX end-to-end student (the existing timing path, any variant)
+# ---------------------------------------------------------------------------
+class OnnxByteStudent(StudentS3):
+    """The StudentS3 timing path (microsplit.students) for a model instance
+    instead of a MicroSplit-loadable checkpoint, so any variant (including
+    the gated one) times through the identical code.  predict_proba and
+    boundary_offsets are StudentS3's own methods (inherited); only
+    construction differs: no checkpoint round-trip, no MicroSplit.load
+    restriction."""
+
+    def __init__(self, ms: MicroSplit, onnx_path, threads: int = 2,
+                 batch: int = 8):
+        self.ms = ms
+        self.ort = _Onnx(onnx_path, threads)
+        self.batch = batch

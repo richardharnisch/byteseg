@@ -1,0 +1,712 @@
+#!/usr/bin/env python
+"""Train a byte-level student (ByteFC family) distilled from SaT targets.
+
+CLI over ``microsplit.byte_student`` (STATUS.md D13: the main student is
+byte-level; subword students are the ablation).  Data: teacher target shards
+(``corpus.TargetShard`` dirs next to jsonl(.zst) text shards) plus gold UD
+v2.13 train conllu files, cut into pieces, mixed over corrupted views
+(``microsplit.views``, the benchmark's own corruption), clean-view targets
+mapped onto the views with the one fixed path.  Per-byte targets: the
+teacher's per-character probability on the LAST byte of each character,
+gold (and collapsed-paragraph) boundaries as 1.0; the loss pairs the logit
+at the readout byte (the byte MicroSplit gathers) with that value.  fp32
+everywhere, AdamW with linear warm-up then cosine decay, gradient clipping,
+resumable checkpoints (last.pt), dev evaluation every N steps with the
+benchmark's scorer logic (non-paragraph boundary F1, macro over dev
+languages, clean and corrupted views) on UD dev splits, best checkpoint by
+a CLI criterion (default: macro clean dev F1).
+
+Selection sets (D14): every dev sentence passes through
+``microsplit.devsets.filter_selection_sentences`` (lazy import; written by
+run Q22); the report is logged per dev set.  ``--dev-filter off`` disables
+it (ablation only, logged).
+
+Speed before training (task C): ``--speed-check`` exports the UNTRAINED
+model to ONNX and times it through the existing student timing path
+(StudentS3's predict_proba/boundary_offsets over the 10 frozen clean
+benchmark slices that results/speed2/run_timing.py uses - TIMING ONLY, no
+accuracy is computed on them) at 1 and 4 threads; the trainer refuses a
+configuration whose 1-thread chars/s is below --speed-floor (default
+73,000, the 10x bar over int8 sat-3l-sm) unless --speed-force.  This is a
+quick check on a busy machine, not the paper's protocol (that is
+run_timing.py on an idle machine).  Training also refuses to start when a
+recorded speed check for the same configuration is below the floor,
+unless --force.
+
+Determinism: the corpus build and the window sampling are pure functions
+of --seed; the checkpoint stores model/optimizer/scheduler/RNG states, so
+a resumed run continues the exact stream (resume-equals-uninterrupted is
+tested).
+
+Example (codeserver smoke, CPU):
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \\
+        .venv/bin/python scripts/student/train_byte_student.py \\
+        --size pilot --device cpu --name smoke --steps 200 \\
+        --data /tmp/smoke_data.json --eval-every 100
+
+Speed check (task C):
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \\
+        .venv/bin/python scripts/student/train_byte_student.py \\
+        --speed-check --size 4x
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+import statistics
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+# default thread cap for anything run on codeserver NOW (light job)
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+
+SPEED_OUT = ROOT / "results" / "student" / "byte_speedcheck"
+UD_ROOT_DEFAULT = ROOT / "data" / "sateval" / "external" / "ud" / "v2.13"
+DEFAULT_VIEWS = ("clean:0.34,moses_lower:0.33,nopunct_lower:0.17,"
+                "lower:0.08,moses_nopunct:0.08")
+SPEED_THREADS_DEFAULT = (1, 4)
+SPEED_FLOOR_DEFAULT = 73_000
+
+
+# ---------------------------------------------------------------------------
+def parse_size(args) -> "ByteStudentConfig":
+    from dataclasses import replace
+
+    from microsplit.byte_student import (ByteStudentConfig,
+                                         dilations_from_rf)
+
+    dilations = None
+    if args.dilations:
+        dilations = tuple(int(d) for d in args.dilations.split(","))
+    elif args.rf:
+        dilations = dilations_from_rf(int(args.rf))
+    if args.size:
+        if args.dim or args.width or dilations:
+            sys.exit("error: --size conflicts with --dim/--width/"
+                     "--dilations/--rf")
+        cfg = size_config(args.size, args.variant)
+    else:
+        cfg = ByteStudentConfig(
+            name=args.name or "bytefc",
+            dim=args.dim or 16, width=args.width or 48,
+            dilations=dilations or (1, 2, 4, 8, 16, 32, 64),
+            variant=args.variant)
+    if args.name:
+        cfg = replace(cfg, name=args.name)
+    return cfg
+
+
+def size_config(size: str, variant: str = "res"):
+    """The three speed-check sizes: the pilot ByteFC, ~2x and ~4x its MACs
+    (width 48 -> 68 -> 96 at the pilot's RF 255)."""
+    from microsplit.byte_student import ByteStudentConfig, per_byte_macs
+
+    table = {
+        "pilot": dict(dim=16, width=48),
+        "2x": dict(dim=16, width=68),
+        "4x": dict(dim=16, width=96),
+    }
+    if size not in table:
+        sys.exit(f"error: unknown --size {size!r} (pilot, 2x, 4x)")
+    base = table[size]
+    cfg = ByteStudentConfig(name=f"bytefc_{size}", dim=base["dim"],
+                            width=base["width"],
+                            dilations=(1, 2, 4, 8, 16, 32, 64),
+                            variant=variant)
+    pilot = ByteStudentConfig(dilations=(1, 2, 4, 8, 16, 32, 64))
+    ratio = per_byte_macs(cfg) / per_byte_macs(pilot)
+    print(f"size {size}: dim {cfg.dim} width {cfg.width} "
+          f"rf {cfg.receptive_field} variant {cfg.variant} "
+          f"per-byte MACs {per_byte_macs(cfg):,} "
+          f"({ratio:.2f}x the pilot's 49,200)")
+    return cfg
+
+
+def parse_treebank_overrides(specs):
+    """['en=UD_English-EWT', ...] -> {'en': 'UD_English-EWT'}."""
+    for s in specs or []:
+        if "=" not in s:
+            sys.exit(f"error: --dev-treebank expects LANG=UD_Treebank, "
+                     f"got {s!r}")
+        lang, tb = s.split("=", 1)
+        yield lang.strip(), tb.strip()
+
+
+def load_data_spec(spec: str) -> dict:
+    p = Path(spec)
+    doc = json.loads(p.read_text(encoding="utf-8")) if p.is_file() \
+        else json.loads(spec)
+    if not isinstance(doc, dict):
+        sys.exit("error: --data must be a JSON object with 'web'/'gold'")
+    out = {"web": doc.get("web") or [], "gold": doc.get("gold") or []}
+    for e in out["web"]:
+        if not e.get("shards"):
+            sys.exit(f"error: web entry {e} needs 'shards'")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# speed check (task C)
+# ---------------------------------------------------------------------------
+def _load_common2():
+    spec = importlib.util.spec_from_file_location(
+        "common2", ROOT / "scripts" / "speed2" / "common2.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["common2"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def speed_check(args, cfg) -> int:
+    """Export the untrained model to ONNX and time it through the existing
+    student timing path (StudentS3 methods over the 10 frozen clean
+    benchmark slices, 1 warm-up + --speed-reps repetitions, median
+    chars/s), at every thread count of --speed-threads.  Quick check on a
+    busy machine, NOT the paper's protocol (run_timing.py, idle machine,
+    is).  Returns the process exit code (nonzero below the floor)."""
+    import torch
+
+    from microsplit.byte_student import (OnnxByteStudent, build_model,
+                                         per_byte_macs)
+    from microsplit.model import MicroSplit
+    from microsplit.students import export_bytefc_onnx
+
+    c2 = _load_common2()
+    SPEED_OUT.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(1)
+    model = build_model(cfg, seed=int(args.seed))
+    ms = MicroSplit(model, threshold=0.5)
+    onnx_path = SPEED_OUT / f"{cfg.name}.onnx"
+    export_bytefc_onnx(model, onnx_path)
+    slices = [(f"{tb}__clean", c2.read_slice(f"{tb}__clean"))
+              for tb in c2.TREEBANKS10]
+    n_chars = sum(len(t) for _k, t in slices)
+    doc = {
+        "note": ("quick speed check on a busy machine (codeserver), not "
+                 "the paper's protocol; the paper's numbers come from "
+                 "scripts/speed2/run_timing.py on an idle machine"),
+        "config": cfg.to_dict(),
+        "per_byte_macs": per_byte_macs(cfg),
+        "params": int(sum(p.numel() for p in model.parameters())),
+        "seed": int(args.seed),
+        "onnx": str(onnx_path),
+        "onnx_size_mb": onnx_path.stat().st_size / 1e6,
+        "chars": n_chars,
+        "reps": int(args.speed_reps),
+        "slices": [k for k, _t in slices],
+        "machine": c2.machine_info(),
+        "loadavg_at_start": list(os.getloadavg()),
+        "floor_chars_per_s_t1": float(args.speed_floor),
+        "threads": {},
+    }
+    for threads in args.speed_threads:
+        os.environ["OMP_NUM_THREADS"] = str(int(threads))
+        os.environ["MKL_NUM_THREADS"] = str(int(threads))
+        torch.set_num_threads(int(threads))
+        doc["loadavg_t" + str(int(threads))] = list(os.getloadavg())
+        stu = OnnxByteStudent(ms, onnx_path, threads=int(threads))
+        for _ in range(1):                      # warm-up pass
+            for _k, text in slices:
+                stu.boundary_offsets(text)
+        times, per_slice = [], {}
+        for _r in range(int(args.speed_reps)):
+            t0 = time.perf_counter()
+            for k, text in slices:
+                stu.boundary_offsets(text)
+            times.append(time.perf_counter() - t0)
+        med = statistics.median(times)
+        per_rep_cps = [n_chars / t for t in times]
+        for k, text in slices:
+            ts = []
+            for _r in range(int(args.speed_reps)):
+                t0 = time.perf_counter()
+                stu.boundary_offsets(text)
+                ts.append(time.perf_counter() - t0)
+            per_slice[k] = {
+                "chars": len(text),
+                "median_s": statistics.median(ts),
+                "chars_per_s": len(text) / statistics.median(ts)}
+        doc["threads"][str(int(threads))] = {
+            "median_s": med, "times_s": times,
+            "chars_per_s_median": n_chars / med,
+            "chars_per_s_min": n_chars / max(times),
+            "chars_per_s_max": n_chars / min(times),
+            "per_slice": per_slice,
+        }
+        print(f"threads {threads}: {n_chars / med:,.0f} chars/s "
+              f"(min {n_chars / max(times):,.0f}, max "
+              f"{n_chars / min(times):,.0f}) over {n_chars:,} chars, "
+              f"{len(times)} reps")
+    t1 = doc["threads"].get("1")
+    t1_cps = t1["chars_per_s_median"] if t1 else None
+    if t1_cps is not None:
+        ok = t1_cps >= float(args.speed_floor)
+        doc["verdict"] = {
+            "threads": 1, "chars_per_s": t1_cps,
+            "floor": float(args.speed_floor), "pass": bool(ok),
+            "forced": bool(args.speed_force)}
+        if not ok:
+            msg = (f"{'RECORDED (forced)' if args.speed_force else 'REFUSED'}: "
+                   f"{cfg.name} runs at {t1_cps:,.0f} chars/s at 1 thread, "
+                   f"below the floor {args.speed_floor:,}")
+            print(msg)
+    out_json = SPEED_OUT / f"{cfg.name}.json"
+    tmp = out_json.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    tmp.replace(out_json)
+    print(f"wrote {out_json}")
+    if doc.get("verdict") and not doc["verdict"]["pass"] \
+            and not args.speed_force:
+        return 1
+    return 0
+
+
+def check_recorded_speed(cfg, floor: float, force: bool) -> None:
+    """Refuse to train a configuration whose recorded speed check is below
+    the floor (unless forced); remind when no check exists yet."""
+    p = SPEED_OUT / f"{cfg.name}.json"
+    if not p.is_file():
+        print(f"note: no recorded speed check for {cfg.name}; consider "
+              "running --speed-check first (task C)")
+        return
+    d = json.loads(p.read_text(encoding="utf-8"))
+    t1 = (d.get("threads") or {}).get("1") or {}
+    cps = t1.get("chars_per_s_median")
+    if cps is None:
+        return
+    if cps < floor and not force:
+        sys.exit(
+            f"error: recorded speed check for {cfg.name} is {cps:,.0f} "
+            f"chars/s at 1 thread, below the floor {floor:,.0f}; refusing "
+            "to train this configuration (override with --force)")
+
+
+# ---------------------------------------------------------------------------
+# data / dev packs
+# ---------------------------------------------------------------------------
+def build_corpus(data_spec: dict, views: dict, piece_chars: int,
+                 gold_weight: float, seed: int, decontam_index):
+    from microsplit import byte_student as bs
+
+    web_by_lang: dict[str, list] = {}
+    chars_by_lang: dict[str, int] = {}
+    for e in data_spec["web"]:
+        lang = e["lang"]
+        web_by_lang.setdefault(lang, []).extend(e.get("shards") or [])
+        chars_by_lang[lang] = int(e.get("chars", 0) or 0)
+    gold_by_lang: dict[str, list] = {}
+    for e in data_spec["gold"]:
+        gold_by_lang.setdefault(e["lang"], []).extend(e.get("files") or [])
+
+    entries = []
+    manifests = {}
+    langs = sorted(set(web_by_lang) | set(gold_by_lang))
+    if not langs:
+        sys.exit("error: --data has no languages")
+    for lang in langs:
+        t0 = time.perf_counter()
+        lang_entries, manifest = bs.build_language_windows(
+            lang, web_by_lang.get(lang), gold_by_lang.get(lang),
+            gold_weight=gold_weight, views=views, piece_chars=piece_chars,
+            chars_cap=chars_by_lang.get(lang, 0), seed=seed,
+            decontam_index=decontam_index)
+        manifest["build_s"] = round(time.perf_counter() - t0, 1)
+        manifests[lang] = manifest
+        entries.extend(lang_entries)
+        print(f"  {lang}: {len(lang_entries)} windows, "
+              f"{manifest['total_bytes']:,} bytes, "
+              f"web {manifest['web'].get('docs', 0)} docs / "
+              f"{manifest['web'].get('chars', 0):,} chars, gold "
+              f"{manifest['gold'].get('sentences', 0)} sentences "
+              f"({manifest['build_s']}s)")
+    return entries, manifests
+
+
+def build_dev_packs(dev_langs, ud_root: Path, dev_views, filter_mode: str,
+                    treebanks: dict | None = None):
+    from microsplit import byte_student as bs
+
+    treebanks = treebanks or {}
+    if filter_mode == "require":
+        filter_fn = bs.load_selection_filter(strict=True)
+    else:
+        # ablation only, logged: keep every sentence, mark the report
+        filter_fn = lambda sents, lang: (sents, {"filter": "disabled"}) \
+            # noqa: E731
+        print("WARNING: --dev-filter off is an ablation; the D14 selection "
+              "filter is NOT applied to the dev sentences")
+    packs = {}
+    provenance = {}
+    for lang in dev_langs:
+        t0 = time.perf_counter()
+        got = bs.load_dev_pack(lang, ud_root, views=dev_views,
+                               filter_fn=filter_fn,
+                               treebank=treebanks.get(lang))
+        if got is None:
+            print(f"  dev {lang}: no usable dev split under {ud_root}; "
+                  "skipped")
+            continue
+        pack, prov = got
+        packs[lang] = pack
+        provenance[lang] = prov
+        rep = prov["filter"]
+        dropped = (prov["sentences_read"] - prov["sentences_kept"]) \
+            if isinstance(rep, dict) else "n/a"
+        print(f"  dev {lang}: {prov['sentences_read']} sentences read, "
+              f"{prov['sentences_kept']} kept (filter dropped {dropped}), "
+              f"{prov['chars']:,} chars, views {prov['views']} "
+              f"({time.perf_counter() - t0:.1f}s)")
+    return packs, provenance
+
+
+# ---------------------------------------------------------------------------
+# training
+# ---------------------------------------------------------------------------
+def run_training(args, cfg, out: Path) -> int:
+    import torch
+    import numpy as np
+
+    from microsplit import byte_student as bs
+    from microsplit.byte_student import (ByteDistillCorpus, build_model,
+                                         evaluate_dev, soft_bce)
+    from microsplit.model import MicroSplit, min_chunk, safe_margin
+    from microsplit.student_data import parse_view_weights
+    from microsplit.student_train import make_lr_lambda
+
+    threads = int(args.threads)
+    os.environ["OMP_NUM_THREADS"] = str(threads)
+    torch.set_num_threads(threads)
+    device = torch.device(args.device)
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            sys.exit("error: --device cuda but torch.cuda.is_available() "
+                     "is False")
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+
+    seed = int(args.seed)
+    views = parse_view_weights(args.views)
+
+    # ---- data (pure functions of the seed; rebuilt identically on resume)
+    print(f"building training corpus (seed {seed}) ...")
+    data_spec = load_data_spec(args.data)
+    decontam_index = None
+    if args.decontam_index:
+        from microsplit.student_data import load_decontam_index
+
+        decontam_index = load_decontam_index(Path(args.decontam_index))
+    entries, manifests = build_corpus(data_spec, views,
+                                       int(args.piece_chars),
+                                       float(args.gold_weight), seed,
+                                       decontam_index)
+    corpus = ByteDistillCorpus(entries, cfg.receptive_field,
+                               window=(int(args.window) if args.window
+                                       else max(2048, min_chunk(safe_margin(
+                                           cfg.receptive_field)))),
+                               edge_frac=float(args.edge_frac))
+    (out / "corpus_manifest.json").write_text(
+        json.dumps({"langs": manifests,
+                    "total_bytes": corpus.total_bytes}, indent=1),
+        encoding="utf-8")
+    rf = cfg.receptive_field
+    safe = safe_margin(rf)
+    print(f"corpus: {len(entries)} entries, {corpus.total_bytes:,} bytes; "
+          f"rf {rf} safe {safe} window {corpus.window} "
+          f"(>= 8*safe {min_chunk(safe)})")
+
+    # ---- dev packs (selection sets, D14-filtered)
+    dev_langs = args.dev_langs or sorted({e["lang"] for e in data_spec["web"]}
+                                          | {e["lang"] for e in
+                                             data_spec["gold"]})
+    print(f"dev languages: {dev_langs} (filter {args.dev_filter})")
+    treebanks = dict(parse_treebank_overrides(args.dev_treebank))
+    packs, provenance = build_dev_packs(dev_langs, Path(args.ud_root),
+                                        args.dev_views, args.dev_filter,
+                                        treebanks)
+    if not packs:
+        sys.exit("error: no usable dev packs; training without a selection "
+                 "set is refused (the criterion picks best.pt)")
+    (out / "dev_packs.json").write_text(json.dumps(provenance, indent=1),
+                                        encoding="utf-8")
+    criterion_views = [v.strip() for v in args.dev_criterion.split(",")
+                       if v.strip()]
+
+    # ---- model / optimizer / schedule
+    model = build_model(cfg, seed=seed).to(device)
+    ms = MicroSplit(model, threshold=float(cfg.threshold))
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"model: {n_params:,} params, {bs.per_byte_macs(cfg):,} "
+          f"per-byte MACs, variant {cfg.variant}")
+
+    opt = torch.optim.AdamW(model.parameters(), lr=float(args.lr),
+                            weight_decay=float(args.weight_decay))
+    total_steps = int(args.steps)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, make_lr_lambda(int(args.warmup), total_steps, "cosine"))
+    params = list(model.parameters())
+
+    train_log = out / "train_log.jsonl"
+    dev_log = out / "dev_log.jsonl"
+
+    def append_log(path: Path, rec: dict) -> None:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    # ---- checkpoint state (resume: model/opt/sched/RNG + step cursor)
+    rng = np.random.default_rng(seed)
+
+    def save_last(step: int) -> None:
+        doc = {
+            "model": model.state_dict(),
+            "optimizer": opt.state_dict(),
+            "scheduler": sched.state_dict(),
+            "step": int(step),
+            "torch_rng": torch.get_rng_state(),
+            "samp_rng": rng.bit_generator.state,
+            "cfg": cfg.to_dict(),
+        }
+        if device.type == "cuda":
+            doc["cuda_rng"] = torch.cuda.get_rng_state(device)
+        tmp = out / "last.pt.tmp"
+        torch.save(doc, tmp)
+        tmp.replace(out / "last.pt")
+
+    best = {"criterion": -1.0, "step": -1, "threshold": None}
+    if (out / "best.json").is_file():
+        try:
+            best = json.loads((out / "best.json").read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    def run_eval(step: int) -> dict:
+        nonlocal best
+        was_training = model.training
+        res = evaluate_dev(ms, packs, criterion_views)
+        model.train(was_training)
+        append_log(dev_log, {"step": int(step), **res})
+        print(f"dev @ step {step}: criterion {res['criterion']:.5f} "
+              f"threshold {res['threshold']} "
+              f"(best {best['criterion']:.5f} @ {best['step']})")
+        if res["criterion"] > best["criterion"]:
+            best = {"criterion": float(res["criterion"]),
+                    "threshold": res["threshold"], "step": int(step)}
+            bs.save_checkpoint(
+                model, cfg, out / "best.pt", threshold=res["threshold"],
+                state_dict={k: v.detach().clone() for k, v in
+                            model.state_dict().items()},
+                criterion=float(res["criterion"]), step=int(step),
+                dev_views_summary=res["views_summary"])
+            (out / "best.json").write_text(json.dumps(best, indent=1),
+                                           encoding="utf-8")
+            print(f"  saved best.pt (criterion {best['criterion']:.5f})")
+        return res
+
+    torch.manual_seed(seed)
+    np.random.seed(seed % (2 ** 32))
+    model.train()
+    start = 0
+    if args.resume and (out / "last.pt").is_file():
+        st = torch.load(out / "last.pt", map_location="cpu",
+                        weights_only=False)
+        model.load_state_dict(st["model"])
+        opt.load_state_dict(st["optimizer"])
+        sched.load_state_dict(st["scheduler"])
+        torch.set_rng_state(st["torch_rng"])
+        if st.get("samp_rng") is not None:
+            rng.bit_generator.state = st["samp_rng"]
+        if device.type == "cuda" and st.get("cuda_rng") is not None:
+            torch.cuda.set_rng_state(st["cuda_rng"], device)
+        start = int(st["step"])
+        print(f"resumed from step {start}")
+    # --stop-after ends the run early WITHOUT changing the schedule: the
+    # lr curve always belongs to --steps, so a leg stopped at N and later
+    # resumed to --steps continues the uninterrupted stream exactly
+    # (resume-equals-uninterrupted is tested); use the SAME --steps for
+    # every leg of a run.
+    stop_after = int(args.stop_after or total_steps)
+
+    if start == 0 and not dev_log.exists():
+        run_eval(0)
+
+    batch = int(args.batch)
+    n_sup = 0
+    loss = None
+    t0 = time.perf_counter()
+    step = start
+    done = start
+    for step in range(start, total_steps):
+        if step >= stop_after:
+            break
+        xs, rows, pos, vals = corpus.batch(rng, batch)
+        opt.zero_grad(set_to_none=True)
+        if len(vals):
+            logits = model(torch.from_numpy(xs).to(device))
+            sel = logits[torch.from_numpy(rows).to(device),
+                         torch.from_numpy(pos).to(device)]
+            loss = soft_bce(sel, vals)
+            loss.backward()
+            if args.clip > 0:
+                torch.nn.utils.clip_grad_norm_(params, float(args.clip))
+            opt.step()
+            n_sup += int(len(vals))
+        sched.step()
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        dt = time.perf_counter() - t0
+        if (step + 1) % max(1, args.log_every) == 0 or step == total_steps - 1:
+            append_log(train_log, {
+                "step": step + 1,
+                "loss": (float(loss) if loss is not None else None),
+                "lr": float(sched.get_last_lr()[0]),
+                "supervised": int(len(vals)),
+                "supervised_per_s": n_sup / dt if dt > 0 else 0.0,
+                "elapsed_s": dt})
+            print(f"step {step + 1}/{total_steps} "
+                  f"loss {float(loss) if loss is not None else 0:.4f} "
+                  f"lr {sched.get_last_lr()[0]:.2e} ({dt:.0f}s)")
+        if args.eval_every > 0 and (step + 1) % args.eval_every == 0 \
+                and step != total_steps - 1:
+            run_eval(step + 1)
+        if args.save_every > 0 and (step + 1) % args.save_every == 0:
+            save_last(step + 1)
+        done = step + 1
+    save_last(done)
+    run_eval(done)
+    summary = {
+        "steps": total_steps, "steps_run": done, "stop_after": stop_after,
+        "batch": batch, "seed": seed, "device": str(device),
+        "threads": threads, "window": corpus.window, "best": best,
+        "criterion_views": criterion_views,
+    }
+    (out / "train_summary.json").write_text(json.dumps(summary, indent=1),
+                                            encoding="utf-8")
+    print(f"done: best criterion {best['criterion']:.5f} at step "
+          f"{best['step']} (threshold {best['threshold']}); "
+          f"artifacts in {out}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+def parse_args(argv=None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--size", choices=["pilot", "2x", "4x"],
+                    help="preset: the pilot ByteFC, ~2x, ~4x its MACs")
+    ap.add_argument("--name", help="run/checkpoint name")
+    ap.add_argument("--dim", type=int)
+    ap.add_argument("--width", type=int)
+    ap.add_argument("--dilations", help="comma-separated, e.g. 1,2,4,...,64")
+    ap.add_argument("--rf", type=int,
+                    help="receptive field 2^k-1 (255 -> 1..64 doubling)")
+    ap.add_argument("--variant", choices=["res", "gate"], default="res",
+                    help="res = the pilot ByteFC (default); gate = the "
+                    "two-sided gated residual variant")
+    ap.add_argument("--data", help="JSON file or string: "
+                    '{"web": [{"lang", "shards": [{"targets_dir", '
+                    '"text_shard"}], "chars"}], "gold": [{"lang", '
+                    '"files": [conllu]}]}')
+    ap.add_argument("--views", default=DEFAULT_VIEWS,
+                    help="view mixing weights (student_data convention)")
+    ap.add_argument("--piece-chars", type=int, default=3000)
+    ap.add_argument("--gold-weight", type=float, default=0.1,
+                    help="target gold:web char ratio per language")
+    ap.add_argument("--decontam-index", type=Path, default=None,
+                    help="decontamination index for gold sentences "
+                    "(student_data.load_decontam_index)")
+    ap.add_argument("--window", type=int, default=None,
+                    help="training window bytes (default max(2048, 8*safe))")
+    ap.add_argument("--edge-frac", type=float, default=0.05)
+    ap.add_argument("--steps", type=int, default=2000,
+                    help="TOTAL schedule steps (the cosine belongs to this; "
+                    "keep it constant across the legs of one run)")
+    ap.add_argument("--stop-after", type=int, default=None,
+                    help="end this leg after N optimizer steps without "
+                    "changing the --steps schedule (resume later)")
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--warmup", type=int, default=100)
+    ap.add_argument("--weight-decay", type=float, default=1e-4)
+    ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    ap.add_argument("--eval-every", type=int, default=500)
+    ap.add_argument("--save-every", type=int, default=500)
+    ap.add_argument("--log-every", type=int, default=50)
+    ap.add_argument("--resume", dest="resume", action="store_true",
+                    default=True)
+    ap.add_argument("--no-resume", dest="resume", action="store_false")
+    ap.add_argument("--dev-langs", nargs="+", default=None,
+                    help="default: the data spec's languages")
+    ap.add_argument("--ud-root", type=Path, default=UD_ROOT_DEFAULT)
+    ap.add_argument("--dev-treebank", nargs="+", default=None,
+                    metavar="LANG=UD_Treebank",
+                    help="override the benchmark's treebank for a dev "
+                    "language (ud_treebank_for_lang is the default)")
+    ap.add_argument("--dev-views", nargs="+",
+                    default=["clean", "nopunct_lower", "moses_lower"])
+    ap.add_argument("--dev-criterion", default="clean",
+                    help="comma-separated views averaged into the "
+                    "criterion (default: clean = macro clean dev F1)")
+    ap.add_argument("--dev-filter", choices=["require", "off"],
+                    default="require",
+                    help="D14 selection filter (microsplit.devsets); "
+                    "'off' is an ablation and is logged")
+    ap.add_argument("--out", type=Path,
+                    default=ROOT / "results" / "student" / "byte_runs")
+    ap.add_argument("--force", action="store_true",
+                    help="train even when the recorded speed check is "
+                    "below the floor")
+    # ---- speed check (task C)
+    ap.add_argument("--speed-check", action="store_true",
+                    help="export the untrained model to ONNX and time it "
+                    "through the existing student timing path; no training")
+    ap.add_argument("--speed-threads", nargs="+", type=int,
+                    default=list(SPEED_THREADS_DEFAULT))
+    ap.add_argument("--speed-reps", type=int, default=3)
+    ap.add_argument("--speed-floor", type=float,
+                    default=SPEED_FLOOR_DEFAULT,
+                    help="chars/s floor at 1 thread (default 73,000 = the "
+                    "10x bar over int8 sat-3l-sm)")
+    ap.add_argument("--speed-force", action="store_true",
+                    help="record a below-floor speed check anyway")
+    return ap.parse_args(argv)
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    cfg = parse_size(args)
+    if not args.name and cfg.name == "bytefc":
+        sys.exit("error: --name is required without --size")
+    if args.speed_check:
+        return speed_check(args, cfg)
+
+    if not args.data:
+        sys.exit("error: --data is required for training (teacher target "
+                 "shards + gold UD paths; see --help)")
+    check_recorded_speed(cfg, float(args.speed_floor), args.force)
+    out = Path(args.out) / args.name
+    if out.exists() and not args.resume:
+        sys.exit(f"error: run dir {out} exists (use --resume or a new name)")
+    out.mkdir(parents=True, exist_ok=True)
+    resolved = {k: v for k, v in vars(args).items()}
+    resolved["size_cfg"] = cfg.to_dict()
+    resolved["cwd"] = str(Path.cwd())
+    if not (out / "config.json").is_file():
+        (out / "config.json").write_text(json.dumps(resolved, indent=1,
+                                                   default=str),
+                                        encoding="utf-8")
+    return run_training(args, cfg, out)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

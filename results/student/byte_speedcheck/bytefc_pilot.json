@@ -1,0 +1,197 @@
+{
+ "note": "quick speed check on a busy machine (codeserver), not the paper's protocol; the paper's numbers come from scripts/speed2/run_timing.py on an idle machine",
+ "config": {
+  "name": "bytefc_pilot",
+  "dim": 16,
+  "width": 48,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "variant": "res",
+  "threshold": 0.5
+ },
+ "per_byte_macs": 49200,
+ "params": 54369,
+ "seed": 0,
+ "onnx": "/home/richard/sat-cascade/results/student/byte_speedcheck/bytefc_pilot.onnx",
+ "onnx_size_mb": 0.225296,
+ "chars": 199448,
+ "reps": 5,
+ "slices": [
+  "English-EWT__clean",
+  "German-GSD__clean",
+  "French-GSD__clean",
+  "Spanish-AnCora__clean",
+  "Russian-SynTagRus__clean",
+  "Polish-PDB__clean",
+  "Italian-ISDT__clean",
+  "Turkish-IMST__clean",
+  "Hindi-HDTB__clean",
+  "Korean-Kaist__clean"
+ ],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "loadavg_at_start": [
+  2.107421875,
+  3.01416015625,
+  3.78076171875
+ ],
+ "floor_chars_per_s_t1": 73000.0,
+ "threads": {
+  "1": {
+   "median_s": 0.5136716099950718,
+   "times_s": [
+    0.5202206809917698,
+    0.5138754310028162,
+    0.5136716099950718,
+    0.5076060829887865,
+    0.49806776699551847
+   ],
+   "chars_per_s_median": 388279.19651217153,
+   "chars_per_s_min": 383391.14012108144,
+   "chars_per_s_max": 400443.5002954018,
+   "per_slice": {
+    "English-EWT__clean": {
+     "chars": 19464,
+     "median_s": 0.03458171300007962,
+     "chars_per_s": 562840.828618154
+    },
+    "German-GSD__clean": {
+     "chars": 19999,
+     "median_s": 0.03579563199309632,
+     "chars_per_s": 558699.45259961
+    },
+    "French-GSD__clean": {
+     "chars": 19996,
+     "median_s": 0.036434952009585686,
+     "chars_per_s": 548813.677447393
+    },
+    "Spanish-AnCora__clean": {
+     "chars": 20000,
+     "median_s": 0.036243772992747836,
+     "chars_per_s": 551818.9291165101
+    },
+    "Russian-SynTagRus__clean": {
+     "chars": 19997,
+     "median_s": 0.06439328500709962,
+     "chars_per_s": 310544.8028904761
+    },
+    "Polish-PDB__clean": {
+     "chars": 19998,
+     "median_s": 0.03779226599726826,
+     "chars_per_s": 529155.8860600081
+    },
+    "Italian-ISDT__clean": {
+     "chars": 20000,
+     "median_s": 0.03566210299322847,
+     "chars_per_s": 560819.4223374209
+    },
+    "Turkish-IMST__clean": {
+     "chars": 19997,
+     "median_s": 0.0397063450072892,
+     "chars_per_s": 503622.2799234983
+    },
+    "Hindi-HDTB__clean": {
+     "chars": 19999,
+     "median_s": 0.09014865499921143,
+     "chars_per_s": 221844.68531643585
+    },
+    "Korean-Kaist__clean": {
+     "chars": 19998,
+     "median_s": 0.08889328700024635,
+     "chars_per_s": 224966.36894464912
+    }
+   }
+  },
+  "4": {
+   "median_s": 0.2889928439981304,
+   "times_s": [
+    0.28891685599228367,
+    0.2898967299988726,
+    0.2861371649923967,
+    0.2889928439981304,
+    0.2899931379943155
+   ],
+   "chars_per_s_median": 690148.5768322011,
+   "chars_per_s_min": 687767.9981652173,
+   "chars_per_s_max": 697036.3322265381,
+   "per_slice": {
+    "English-EWT__clean": {
+     "chars": 19464,
+     "median_s": 0.020188024995150045,
+     "chars_per_s": 964135.9174399683
+    },
+    "German-GSD__clean": {
+     "chars": 19999,
+     "median_s": 0.020515353986411355,
+     "chars_per_s": 974830.8517243539
+    },
+    "French-GSD__clean": {
+     "chars": 19996,
+     "median_s": 0.02167007800017018,
+     "chars_per_s": 922747.0247150457
+    },
+    "Spanish-AnCora__clean": {
+     "chars": 20000,
+     "median_s": 0.02073615399422124,
+     "chars_per_s": 964499.0100658785
+    },
+    "Russian-SynTagRus__clean": {
+     "chars": 19997,
+     "median_s": 0.0368749680055771,
+     "chars_per_s": 542291.9959408665
+    },
+    "Polish-PDB__clean": {
+     "chars": 19998,
+     "median_s": 0.021988378997775726,
+     "chars_per_s": 909480.4124498188
+    },
+    "Italian-ISDT__clean": {
+     "chars": 20000,
+     "median_s": 0.020992211007978767,
+     "chars_per_s": 952734.3257172079
+    },
+    "Turkish-IMST__clean": {
+     "chars": 19997,
+     "median_s": 0.022897401999216527,
+     "chars_per_s": 873330.5202347512
+    },
+    "Hindi-HDTB__clean": {
+     "chars": 19999,
+     "median_s": 0.052326247008750215,
+     "chars_per_s": 382198.2493156003
+    },
+    "Korean-Kaist__clean": {
+     "chars": 19998,
+     "median_s": 0.05063589299970772,
+     "chars_per_s": 394937.2434315601
+    }
+   }
+  }
+ },
+ "loadavg_t1": [
+  2.107421875,
+  3.01416015625,
+  3.78076171875
+ ],
+ "loadavg_t4": [
+  2.0986328125,
+  2.9970703125,
+  3.77099609375
+ ],
+ "verdict": {
+  "threads": 1,
+  "chars_per_s": 388279.19651217153,
+  "floor": 73000.0,
+  "pass": true,
+  "forced": false
+ }
+}
