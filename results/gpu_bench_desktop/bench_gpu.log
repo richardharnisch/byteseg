@@ -1,0 +1,257 @@
+== Q17b GPU bench start 2026-12-08T18:19:51+01:00 (smoke: 0) ==
+tree      : /home/richard/sat-cascade-src
+clone     : /home/richard/sat-cascade-src (read-only: venvs + HF cache)
+torch py  : /home/richard/sat-cascade-src/.venv/bin/python
+ortgpu py : /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/bin/python
+inputs    : /home/richard/sat-cascade-src/results/gpu
+results   : /home/richard/sat-cascade-src/results/gpu_bench_desktop (bench_gpu.json + this log)
+tmp       : /tmp/q17b_bench.EDpc2A (partials + monitor.tsv; kept for debugging)
+fp32 cache: /home/richard/.cache/microsplit-fp32
+budget    : 1200s (variant deadline 2026-12-08T18:37:51+01:00)
+PHASE	env	start	1796750391
+-- [0] environment and idle checks --
+RAM: total 7822 MiB, in use 594 MiB (refuses above 1500 MiB); loadavg 0.02 (nproc 12)
+GPU: NVIDIA GeForce GTX 1660 SUPER, 536.67, 6144 MiB; memory in use at start: 396 MiB (refuses above 500 MiB)
+tmux: 1 session(s), this bench runs in 'bench'
+LD_LIBRARY_PATH (pip CUDA libs): /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cublas/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cudnn/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cufft/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/curand/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/nvjitlink/lib
+  
+torch: {"python": "3.12.9", "torch": "2.7.1+cu126", "torch_cuda": "12.6", "cuda_available": true, "gpu_name": "NVIDIA GeForce GTX 1660 SUPER"}
+[0;93m2026-12-08 18:19:55.680468792 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+onnxruntime: {"python": "3.12.9", "onnxruntime": "1.26.0", "providers": ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"]}
+PHASE	env	end	1796750395	ok
+-- [env] ok (4s of 1200s budget) --
+PHASE	models	start	1796750395
+-- [1] model files + fp16 -> fp32 conversion --
+converted 55 fp16 initializers (20 streamed to external data), 5 fp16 node attributes/Casts, 2 fp16 IO/value_info -> /home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx (1 MB proto + external data sat-3l-sm-model_optimized.fp32.onnx.data, 855 MB)
+  sat-3l-sm: fp16 427.8 MB; fp32 converted 0.6 MB in 1.6s (/home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx)
+converted 199 fp16 initializers (74 streamed to external data), 14 fp16 node attributes/Casts, 2 fp16 IO/value_info -> /home/richard/.cache/microsplit-fp32/sat-12l-sm-model_optimized.fp32.onnx (2 MB proto + external data sat-12l-sm-model_optimized.fp32.onnx.data, 1109 MB)
+  sat-12l-sm: fp16 556.3 MB; fp32 converted 1.9 MB in 1.5s (/home/richard/.cache/microsplit-fp32/sat-12l-sm-model_optimized.fp32.onnx)
+PHASE	models	end	1796750455	ok
+-- [models] ok (64s of 1200s budget) --
+PHASE	parity	start	1796750455
+-- [2] teacher parity: fp32 CUDA engine vs the codeserver CPU references --
+[0;93m2026-12-08 18:20:55.363507925 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+parity: 6 scripts, 840,170 chars total, model sat-3l-sm, ort_batch 128, providers cuda
+reference: wtpsplit.SaT 1.32.0 (CPUExecutionProvider, 2 threads)
+Traceback (most recent call last):
+  File "/home/richard/sat-cascade-src/scripts/desktop/parity_teacher_gpu.py", line 208, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/richard/sat-cascade-src/scripts/desktop/parity_teacher_gpu.py", line 110, in main
+    gpu = FastSatGPU(args.model, providers=providers,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade-src/src/microsplit/fastinfer_gpu.py", line 333, in __init__
+    self.onnx_path = fp32_model_path(model, onnx_path,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade-src/src/microsplit/fastinfer_gpu.py", line 259, in fp32_model_path
+    return convert_fp16_to_fp32(src, cache / f"{key}.fp32.onnx")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade-src/src/microsplit/fastinfer_gpu.py", line 166, in convert_fp16_to_fp32
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+parity exit 1 (recorded in the JSON; the bench continues)
+PHASE	parity	end	1796750456	fail_rc=1
+-- [parity] fail_rc=1 (65s of 1200s budget) --
+PHASE	teacher	start	1796750456
+-- [3] teacher throughput (stride 256, fixed staged text) --
+[0;93m2026-12-08 18:20:56.566482610 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+teacher bench: 300,000 chars (bench_text.txt), models ['sat-3l-sm', 'sat-12l-sm'], providers ['CUDAExecutionProvider', 'CPUExecutionProvider'], fp32 batches [64, 128, 256], warmup 30,000 chars, deadline set
+  sat-3l-sm naive fp16:       25,135 chars/s (load 3.93s, wall 11.936s; gpu util mean 65.29411764705883% max 100%, vram 2839 MiB)
+  sat-3l-sm fp16 b128:       25,041 chars/s (load 1.48s, wall 11.98s; ort 11.831s, tok 0.147s, accum 0.004s, rows 280; gpu util mean 88.0% max 100%, vram 4893 MiB)
+  sat-3l-sm auto: session FAILED ModuleNotFoundError: No module named 'onnx'
+  sat-12l-sm naive fp16:        5,249 chars/s (load 1.94s, wall 57.157s; gpu util mean 96.2063492063492% max 100%, vram 5877 MiB)
+  sat-12l-sm fp16 b128:        6,235 chars/s (load 1.89s, wall 48.118s; ort 47.957s, tok 0.157s, accum 0.003s, rows 280; gpu util mean 97.76923076923077% max 100%, vram 4963 MiB)
+  sat-12l-sm auto: session FAILED ModuleNotFoundError: No module named 'onnx'
+best fp16: sat-3l-sm (wtp batch 64): 25,135 chars/s
+PHASE	teacher	end	1796750609	ok
+-- [teacher] ok (218s of 1200s budget) --
+PHASE	student	start	1796750609
+-- [4] student training steps/s on CUDA (point-A config s1_8L_d192_w128) --
+student bench: config s1_8L_d192_w128, batches [16, 64], 60 steps, device cuda, blocks 4096 x 512 tokens
+  batch 16: 6.73 steps/s = 55,126 tokens/s (17.0s wall incl. startup; data wait 12.9 ms/step; gpu util mean 65.75% max 98%, cuda peak 2348.0 MiB)
+  batch 64: 0.60 steps/s = 19,614 tokens/s (105.5s wall incl. startup; data wait 15.0 ms/step; gpu util mean 97.26% max 100%, cuda peak 5830.0 MiB)
+best: 6.73 steps/s at batch 16
+PHASE	student	end	1796750732	ok
+-- [student] ok (341s of 1200s budget) --
+PHASE	merge	start	1796750732
+-- [5] merge -> /home/richard/sat-cascade-src/results/gpu_bench_desktop/bench_gpu.json --
+wrote /home/richard/sat-cascade-src/results/gpu_bench_desktop/bench_gpu.json (47 kB, bench wall 342.5s)
+PHASE	merge	end	1796750733	ok
+-- [merge] ok (342s of 1200s budget) --
+-- MON series (ts, tree_rss_kib, sys_ram_used_mib, gpu_mib, gpu_util) --
+1796750391	31752	594	396	0
+1796750393	435400	818	396	0
+1796750395	55756	634	396	0
+1796750397	507588	981	396	0
+1796750399	105152	582	396	0
+1796750401	125168	615	396	0
+1796750403	144880	628	396	0
+1796750405	168692	659	396	0
+1796750407	190668	662	396	0
+1796750410	211332	689	396	0
+1796750412	234152	727	396	0
+1796750414	190412	684	396	0
+1796750416	207168	690	396	0
+1796750418	229556	729	396	0
+1796750420	248204	741	396	0
+1796750422	273540	766	396	0
+1796750424	293696	792	396	0
+1796750426	314700	821	396	0
+1796750428	335180	847	396	0
+1796750430	351468	868	396	0
+1796750432	371564	896	396	0
+1796750434	389168	927	396	0
+1796750436	412752	959	396	0
+1796750438	433588	969	396	0
+1796750440	456964	977	396	0
+1796750442	479160	994	396	0
+1796750444	499572	1014	396	0
+1796750446	521636	1043	396	0
+1796750448	542876	1073	396	0
+1796750450	296476	871	396	0
+1796750452	316932	868	396	0
+1796750454	1398512	1832	396	0
+1796750456	108436	710	396	0
+1796750459	227956	824	396	0
+1796750461	1167732	1561	396	0
+1796750463	2596436	2694	1279	4
+1796750465	2341128	2434	2839	95
+1796750467	2341048	2457	2839	100
+1796750469	2341140	2476	2839	100
+1796750471	2341108	2490	2839	100
+1796750473	2341172	2492	2839	100
+1796750475	2341140	2462	2839	100
+1796750477	2367424	2544	1293	5
+1796750479	2441712	2616	4893	85
+1796750481	2441992	2620	4893	100
+1796750483	2441996	2604	4893	100
+1796750485	2441928	2577	4893	100
+1796750487	2442064	2582	4893	100
+1796750489	2442000	2573	4893	100
+1796750491	2621440	2754	4893	46
+1796750493	2854236	2930	5877	59
+1796750495	2854964	2961	5877	100
+1796750497	2900992	3016	5877	92
+1796750499	2901116	3024	5877	100
+1796750501	2901116	3037	5877	100
+1796750503	2901088	3031	5877	100
+1796750505	2901152	3013	5877	100
+1796750508	2901156	3019	5877	100
+1796750510	2901056	2995	5877	100
+1796750512	2901076	3000	5877	100
+1796750514	2901088	2986	5877	100
+1796750516	2901192	2974	5877	100
+1796750518	2900964	2976	5877	100
+1796750520	2901068	2966	5877	100
+1796750522	2901124	2974	5877	100
+1796750524	2901108	2969	5877	100
+1796750526	2901012	2984	5877	100
+1796750528	2901168	2984	5877	100
+1796750530	2901064	2981	5877	100
+1796750532	2901020	2993	5877	100
+1796750534	2901184	2974	5877	100
+1796750536	2901120	2966	5877	100
+1796750538	2901028	2972	5877	100
+1796750540	2901184	2988	5877	100
+1796750542	2901072	2968	5877	100
+1796750544	2901112	2990	5877	100
+1796750546	2901004	2996	5877	100
+1796750548	2901140	2986	5877	100
+1796750550	2901112	2988	5877	100
+1796750552	2901064	2978	5877	100
+1796750554	2802692	2901	4897	88
+1796750556	2700016	2880	1891	6
+1796750558	2704088	2855	1891	100
+1796750560	2703936	2823	1891	100
+1796750563	2804096	2956	4963	100
+1796750565	2804136	2954	4963	100
+1796750567	2803984	2949	4963	100
+1796750569	2803928	2933	4963	100
+1796750571	2804060	2926	4963	100
+1796750573	2804152	2911	4963	100
+1796750575	2804144	2920	4963	100
+1796750577	2804092	2913	4963	100
+1796750579	2804156	2913	4963	100
+1796750581	2820252	2915	4963	100
+1796750583	2804152	2890	4963	100
+1796750585	2804080	2886	4963	100
+1796750587	2804188	2902	4963	100
+1796750589	2804012	2895	4963	100
+1796750591	2804024	2882	4963	100
+1796750593	2804044	2889	4963	100
+1796750595	2804080	2883	4963	100
+1796750597	2804104	2900	4963	100
+1796750599	2804064	2884	4963	100
+1796750601	2804056	2905	4963	100
+1796750603	2804084	2896	4963	100
+1796750605	2804040	2891	4963	100
+1796750607	2804112	2892	4963	100
+1796750609	23168	662	396	41
+1796750611	549308	849	396	0
+1796750613	2222624	2292	689	5
+1796750616	3046728	3011	1245	0
+1796750618	3764628	3613	3487	97
+1796750620	3760684	3616	3487	98
+1796750622	3764652	3619	3487	98
+1796750624	3764696	3621	3487	97
+1796750626	3765504	4204	3487	77
+1796750628	638364	1496	396	0
+1796750630	2929556	3569	971	12
+1796750632	3764712	4237	5901	32
+1796750634	3767532	4230	5901	100
+1796750636	3767484	4240	5901	100
+1796750638	3767496	4238	5901	100
+1796750640	3767468	4234	5901	100
+1796750642	3767588	4226	5901	100
+1796750644	3767548	4242	5901	100
+1796750646	3762972	4216	5901	100
+1796750648	3762928	4215	5901	100
+1796750650	3762960	4211	5901	100
+1796750652	3762952	4204	5901	100
+1796750654	3762876	4203	5901	100
+1796750656	3762960	4198	5901	100
+1796750658	3762956	4191	5901	100
+1796750660	3763004	4195	5901	100
+1796750662	3762952	4200	5901	100
+1796750664	3762908	4200	5901	100
+1796750666	3762892	4202	5901	100
+1796750668	3763068	4204	5901	100
+1796750670	3762960	4195	5901	100
+1796750673	3762932	4192	5901	100
+1796750675	3763068	4198	5901	100
+1796750677	3762976	4210	5901	100
+1796750679	3763004	4196	5901	100
+1796750681	3762988	4202	5901	100
+1796750683	3763032	4194	5901	100
+1796750685	3762920	4192	5901	100
+1796750687	3763096	4196	5901	100
+1796750689	3762852	4189	5901	100
+1796750691	3762968	4188	5901	100
+1796750693	3762940	4191	5901	100
+1796750695	3762976	4191	5901	100
+1796750697	3763000	4188	5901	100
+1796750699	3763084	4200	5901	100
+1796750701	3763028	4198	5901	100
+1796750703	3763088	4196	5901	100
+1796750705	3763044	4197	5901	100
+1796750707	3763048	4191	5901	100
+1796750709	3762992	4195	5901	100
+1796750711	3763104	4200	5901	100
+1796750713	3763076	4197	5901	100
+1796750715	3762884	4192	5901	100
+1796750717	3763028	4192	5901	100
+1796750719	3762892	4188	5901	100
+1796750721	3762952	4183	5901	100
+1796750723	3762952	4186	5901	100
+1796750725	3762956	4185	5901	100
+1796750727	3763040	4184	5901	100
+1796750729	3763076	4197	5901	100
+1796750731	3764448	4847	5901	79
+== bench done 2026-12-08T18:25:33+01:00: rc 1; results: /home/richard/sat-cascade-src/results/gpu_bench_desktop/bench_gpu.json + /home/richard/sat-cascade-src/results/gpu_bench_desktop/bench_gpu.log ==

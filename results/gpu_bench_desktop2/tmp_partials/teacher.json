@@ -1,0 +1,164 @@
+{
+ "n_chars": 300000,
+ "stride": 256,
+ "block_size": 512,
+ "providers": [
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "naive_batch": 64,
+ "warmup_chars": 30000,
+ "smoke": false,
+ "variants": [
+  {
+   "model": "sat-3l-sm",
+   "engine": "wtpsplit SaT (naive)",
+   "dtype": "fp16",
+   "onnx": "model_optimized.onnx (stock fp16)",
+   "wtp_batch": 64,
+   "load_s": 7.57,
+   "wall_s": 12.223,
+   "n_chars": 300000,
+   "chars_per_s": 24544.2,
+   "prob_checksum": 2906.503204138719,
+   "gpu": {
+    "samples": 18,
+    "util_mean": 69.77777777777777,
+    "util_max": 100,
+    "gpu_mem_mib_max": 2833
+   }
+  },
+  {
+   "model": "sat-3l-sm",
+   "engine": "FastSatGPU (batched)",
+   "dtype": "fp16",
+   "onnx": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+   "ort_batch": 128,
+   "wall_s": 12.216,
+   "n_chars": 300000,
+   "chars_per_s": 24558.1,
+   "n_rows": 280,
+   "stage_s": {
+    "tokenize_s": 0.153,
+    "plan_fill_s": 0.001,
+    "ort_s": 12.061,
+    "accum_s": 0.003,
+    "post_s": 0.001,
+    "host_s": 0.157,
+    "chars_per_s": 24874.3
+   },
+   "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "prob_checksum": 2906.5051324181322,
+   "load_s": 1.63,
+   "gpu": {
+    "samples": 14,
+    "util_mean": 88.85714285714286,
+    "util_max": 100,
+    "gpu_mem_mib_max": 4885
+   }
+  },
+  {
+   "model": "sat-3l-sm",
+   "engine": "FastSatGPU (batched)",
+   "dtype": "fp32",
+   "onnx": "/home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx",
+   "ort_batch": 64,
+   "wall_s": 2.391,
+   "n_chars": 300000,
+   "chars_per_s": 125483.8,
+   "n_rows": 280,
+   "stage_s": {
+    "tokenize_s": 0.192,
+    "plan_fill_s": 0.001,
+    "ort_s": 2.196,
+    "accum_s": 0.005,
+    "post_s": 0.001,
+    "host_s": 0.198,
+    "chars_per_s": 136622.793
+   },
+   "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "prob_checksum": 2906.4269120776844,
+   "load_s": 4.04,
+   "gpu": {
+    "samples": 3,
+    "util_mean": 33.0,
+    "util_max": 81,
+    "gpu_mem_mib_max": 4833
+   }
+  },
+  {
+   "model": "sat-3l-sm",
+   "engine": "FastSatGPU (batched)",
+   "dtype": "fp32",
+   "onnx": "/home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx",
+   "ort_batch": 128,
+   "wall_s": 38.1,
+   "n_chars": 300000,
+   "chars_per_s": 7874.0,
+   "n_rows": 280,
+   "stage_s": {
+    "tokenize_s": 0.139,
+    "plan_fill_s": 0.001,
+    "ort_s": 37.953,
+    "accum_s": 0.008,
+    "post_s": 0.004,
+    "host_s": 0.151,
+    "chars_per_s": 7904.482
+   },
+   "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "prob_checksum": 2906.4269120776844,
+   "load_s": 4.04,
+   "gpu": {
+    "samples": 38,
+    "util_mean": 98.73684210526316,
+    "util_max": 100,
+    "gpu_mem_mib_max": 5793
+   }
+  },
+  {
+   "model": "sat-3l-sm",
+   "dtype": "fp32",
+   "ort_batch": 256,
+   "failed": "RuntimeException: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Add node. Name:'/roberta/encoder/layer.0/attention/self/Add' Status Mes"
+  },
+  {
+   "model": "sat-12l-sm",
+   "dtype": "fp16",
+   "engine": "wtpsplit SaT (naive)",
+   "failed": "Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc"
+  },
+  {
+   "model": "sat-12l-sm",
+   "dtype": "fp16",
+   "ort_batch": 128,
+   "failed": "session: Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc"
+  },
+  {
+   "model": "sat-12l-sm",
+   "dtype": "auto",
+   "ort_batch": 64,
+   "failed": "session: Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc"
+  },
+  {
+   "model": "sat-12l-sm",
+   "dtype": "auto",
+   "ort_batch": 128,
+   "failed": "session: Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc"
+  },
+  {
+   "model": "sat-12l-sm",
+   "dtype": "auto",
+   "ort_batch": 256,
+   "failed": "session: Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc"
+  }
+ ]
+}

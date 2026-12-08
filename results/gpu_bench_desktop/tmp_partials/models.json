@@ -1,0 +1,26 @@
+{
+ "sat-3l-sm": {
+  "fp16_optimized": {
+   "path": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+   "size_mb": 427.8,
+   "download_or_cache_s": 0.2
+  },
+  "fp32_converted": {
+   "path": "/home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx",
+   "size_mb": 0.6,
+   "convert_or_cache_s": 1.6
+  }
+ },
+ "sat-12l-sm": {
+  "fp16_optimized": {
+   "path": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-12l-sm/snapshots/d70c72a9331b2d5a9e82baad00c64964a23a09bb/model_optimized.onnx",
+   "size_mb": 556.3,
+   "download_or_cache_s": 55.8
+  },
+  "fp32_converted": {
+   "path": "/home/richard/.cache/microsplit-fp32/sat-12l-sm-model_optimized.fp32.onnx",
+   "size_mb": 1.9,
+   "convert_or_cache_s": 1.5
+  }
+ }
+}

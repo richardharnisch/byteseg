@@ -1,0 +1,348 @@
+== Q17b GPU bench start 2026-12-08T18:27:27+01:00 (smoke: 0) ==
+tree      : /home/richard/sat-cascade-src
+clone     : /home/richard/sat-cascade-src (read-only: venvs + HF cache)
+torch py  : /home/richard/sat-cascade-src/.venv/bin/python
+ortgpu py : /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/bin/python
+inputs    : /home/richard/sat-cascade-src/results/gpu
+results   : /home/richard/sat-cascade-src/results/gpu_bench_desktop2 (bench_gpu.json + this log)
+tmp       : /tmp/q17b_bench.3rpCvC (partials + monitor.tsv; kept for debugging)
+fp32 cache: /home/richard/.cache/microsplit-fp32
+budget    : 1200s (variant deadline 2026-12-08T18:45:27+01:00)
+PHASE	env	start	1796750847
+-- [0] environment and idle checks --
+RAM: total 7822 MiB, in use 521 MiB (refuses above 1500 MiB); loadavg 0.17 (nproc 12)
+GPU: NVIDIA GeForce GTX 1660 SUPER, 536.67, 6144 MiB; memory in use at start: 396 MiB (refuses above 500 MiB)
+tmux: 1 session(s), this bench runs in 'bench'
+LD_LIBRARY_PATH (pip CUDA libs): /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cublas/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cudnn/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/cufft/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/curand/lib
+  /home/richard/sat-cascade-src/results/distill0/ortgpu_probe/.venv_ortgpu/lib/python3.12/site-packages/nvidia/nvjitlink/lib
+  
+torch: {"python": "3.12.9", "torch": "2.7.1+cu126", "torch_cuda": "12.6", "cuda_available": true, "gpu_name": "NVIDIA GeForce GTX 1660 SUPER"}
+[0;93m2026-12-08 18:27:29.289707649 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+onnxruntime: {"python": "3.12.9", "onnxruntime": "1.26.0", "providers": ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"]}
+PHASE	env	end	1796750849	ok
+-- [env] ok (2s of 1200s budget) --
+PHASE	models	start	1796750849
+-- [1] model files + fp16 -> fp32 conversion --
+  sat-3l-sm: fp16 427.8 MB; fp32 converted 0.6 MB in 0.2s (/home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx)
+  sat-12l-sm: fp16 556.3 MB; fp32 converted 1.9 MB in 0.1s (/home/richard/.cache/microsplit-fp32/sat-12l-sm-model_optimized.fp32.onnx)
+PHASE	models	end	1796750850	ok
+-- [models] ok (3s of 1200s budget) --
+PHASE	parity	start	1796750850
+-- [2] teacher parity: fp32 CUDA engine vs the codeserver CPU references --
+[0;93m2026-12-08 18:27:30.342181712 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+parity: 6 scripts, 840,170 chars total, model sat-3l-sm, ort_batch 128, providers cuda
+reference: wtpsplit.SaT 1.32.0 (CPUExecutionProvider, 2 threads)
+engine: providers ['CUDAExecutionProvider', 'CPUExecutionProvider'], dtype fp32, onnx /home/richard/.cache/microsplit-fp32/sat-3l-sm-model_optimized.fp32.onnx (session load 2.6s)
+gpu engine: 840,170 chars in 268.2s (3,132 chars/s incl. load effects); stage profile: tokenize_s=0.61s, plan_fill_s=0.00s, ort_s=267.55s, accum_s=0.06s, post_s=0.04s, n_rows=1106, n_calls=1, host_s=0.71s, chars_per_s=3140.25s
+           cjk_ja: max|diff| 0.001078 mean|diff| 8.11e-08  boundaries gpu 509 ref 509 inter 509  agreement 1.000000
+           cjk_zh: max|diff| 0.000339 mean|diff| 1.05e-07  boundaries gpu 499 ref 499 inter 499  agreement 1.000000
+      cyrillic_ru: max|diff| 0.001928 mean|diff| 9.18e-07  boundaries gpu 2509 ref 2509 inter 2509  agreement 1.000000
+    devanagari_hi: max|diff| 0.001589 mean|diff| 6.87e-07  boundaries gpu 2008 ref 2008 inter 2008  agreement 1.000000
+        hangul_ko: max|diff| 0.002245 mean|diff| 1.78e-06  boundaries gpu 3594 ref 3594 inter 3594  agreement 1.000000
+         latin_en: max|diff| 0.001139 mean|diff| 6.16e-07  boundaries gpu 1993 ref 1993 inter 1993  agreement 1.000000
+overall: max|diff| 0.002245  min boundary agreement (Jaccard) 1.000000
+targets: max|diff| < 0.005, agreement >= 0.999: PASS
+wrote /tmp/q17b_bench.3rpCvC/parity.json
+PHASE	parity	end	1796751126	ok
+-- [parity] ok (279s of 1200s budget) --
+PHASE	teacher	start	1796751126
+-- [3] teacher throughput (stride 256, fixed staged text) --
+[0;93m2026-12-08 18:32:06.644118669 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+[1;31m2026-12-08 18:33:40.644107928 [E:onnxruntime:, sequential_executor.cc:615 ExecuteKernel] Non-zero status code returned while running Add node. Name:'/roberta/encoder/layer.0/attention/self/Add' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 3221225472
+[m
+[1;31m2026-12-08 18:33:51.925753336 [E:onnxruntime:, inference_session.cc:2742 operator()] Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 384003072
+[m
+[1;31m2026-12-08 18:33:53.449565362 [E:onnxruntime:, inference_session.cc:2742 operator()] Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 384003072
+[m
+[1;31m2026-12-08 18:33:53.982261784 [E:onnxruntime:, inference_session.cc:2742 operator()] Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 9437184
+[m
+teacher bench: 300,000 chars (bench_text.txt), models ['sat-3l-sm', 'sat-12l-sm'], providers ['CUDAExecutionProvider', 'CPUExecutionProvider'], fp32 batches [64, 128, 256], warmup 30,000 chars, deadline set
+  sat-3l-sm naive fp16:       24,544 chars/s (load 7.57s, wall 12.223s; gpu util mean 69.77777777777777% max 100%, vram 2833 MiB)
+  sat-3l-sm fp16 b128:       24,558 chars/s (load 1.63s, wall 12.216s; ort 12.061s, tok 0.153s, accum 0.003s, rows 280; gpu util mean 88.85714285714286% max 100%, vram 4885 MiB)
+  sat-3l-sm fp32 b64:      125,484 chars/s (load 4.04s, wall 2.391s; ort 2.196s, tok 0.192s, accum 0.005s, rows 280; gpu util mean 33.0% max 81%, vram 4833 MiB)
+  sat-3l-sm fp32 b128:        7,874 chars/s (load 4.04s, wall 38.1s; ort 37.953s, tok 0.139s, accum 0.008s, rows 280; gpu util mean 98.73684210526316% max 100%, vram 5793 MiB)
+  sat-3l-sm auto b256: FAILED RuntimeException: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Add node. Name:'/roberta/encoder/layer.0/attention/self/Add' Status Mes
+  sat-12l-sm naive fp16: FAILED Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc
+  sat-12l-sm fp16: session FAILED Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc
+  sat-12l-sm auto: session FAILED Fail: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:358 void* onnxruntime::BFCArena::Alloc
+best fp16: sat-3l-sm b128: 24,558 chars/s
+best fp32: sat-3l-sm b64: 125,484 chars/s
+PHASE	teacher	end	1796751236	ok
+-- [teacher] ok (389s of 1200s budget) --
+PHASE	student	start	1796751236
+-- [4] student training steps/s on CUDA (point-A config s1_8L_d192_w128) --
+student bench: config s1_8L_d192_w128, batches [16, 64], 60 steps, device cuda, blocks 4096 x 512 tokens
+  batch 16: 6.75 steps/s = 55,302 tokens/s (21.0s wall incl. startup; data wait 27.0 ms/step; gpu util mean 62.785714285714285% max 98%, cuda peak 2348.0 MiB)
+  batch 64: 0.58 steps/s = 19,005 tokens/s (109.7s wall incl. startup; data wait 13.7 ms/step; gpu util mean 96.50961538461539% max 100%, cuda peak 5830.0 MiB)
+best: 6.75 steps/s at batch 16
+PHASE	student	end	1796751367	ok
+-- [student] ok (520s of 1200s budget) --
+PHASE	merge	start	1796751367
+-- [5] merge -> /home/richard/sat-cascade-src/results/gpu_bench_desktop2/bench_gpu.json --
+wrote /home/richard/sat-cascade-src/results/gpu_bench_desktop2/bench_gpu.json (53 kB, bench wall 521.6s)
+PHASE	merge	end	1796751368	ok
+-- [merge] ok (521s of 1200s budget) --
+-- MON series (ts, tree_rss_kib, sys_ram_used_mib, gpu_mib, gpu_util) --
+1796750847	31624	521	396	0
+1796750849	56560	565	396	0
+1796750851	582368	952	413	0
+1796750853	1816624	1974	1855	3
+1796750855	2342224	2527	5841	14
+1796750857	2342104	2532	5841	100
+1796750859	2343128	2536	5841	1
+1796750861	2344068	2524	5841	2
+1796750863	2344168	2506	5841	3
+1796750865	2535220	2698	5841	3
+1796750868	2535324	2688	5833	0
+1796750870	2535264	2676	5833	0
+1796750873	2532396	2668	5833	0
+1796750875	2535252	2659	5853	100
+1796750877	2535216	2649	5853	100
+1796750879	2535332	2654	5853	100
+1796750881	2535292	2644	5853	100
+1796750883	2535308	2636	5853	100
+1796750885	2535212	2641	5853	100
+1796750887	2535284	2637	5853	100
+1796750889	2535276	2642	5853	100
+1796750892	2535256	2631	5853	100
+1796750894	2535268	2631	5853	100
+1796750896	2535296	2632	5853	100
+1796750898	2535224	2636	5853	100
+1796750900	2535232	2627	5853	100
+1796750902	2535204	2643	5853	100
+1796750904	2535344	2633	5853	100
+1796750906	2535352	2626	5853	100
+1796750908	2535320	2640	5853	100
+1796750910	2535492	2643	5853	97
+1796750912	2535604	2637	5853	100
+1796750914	2535536	2640	5853	100
+1796750916	2531864	2631	5853	100
+1796750918	2535532	2635	5853	100
+1796750920	2535536	2643	5853	100
+1796750922	2535536	2641	5853	100
+1796750924	2535544	2641	5853	100
+1796750926	2535556	2637	5853	100
+1796750928	2535532	2639	5853	100
+1796750930	2535472	2637	5853	100
+1796750932	2535548	2642	5853	100
+1796750934	2535544	2641	5853	100
+1796750936	2535564	2635	5853	100
+1796750938	2535460	2641	5853	100
+1796750941	2535548	2641	5853	100
+1796750943	2535548	2641	5853	100
+1796750945	2535560	2639	5853	100
+1796750947	2535520	2639	5853	100
+1796750949	2535452	2646	5853	100
+1796750951	2535544	2651	5853	100
+1796750953	2535524	2646	5853	100
+1796750955	2535516	2642	5853	100
+1796750957	2535608	2639	5853	100
+1796750959	2535604	2638	5853	100
+1796750961	2535556	2633	5853	100
+1796750963	2535584	2644	5853	100
+1796750965	2535588	2644	5853	100
+1796750967	2535536	2640	5853	100
+1796750969	2531232	2628	5853	100
+1796750971	2535548	2644	5853	100
+1796750973	2535408	2638	5853	100
+1796750975	2535496	2636	5853	100
+1796750977	2535520	2635	5853	100
+1796750979	2535604	2645	5853	100
+1796750981	2535536	2637	5853	99
+1796750983	2535624	2637	5853	100
+1796750985	2535512	2635	5853	100
+1796750987	2535520	2646	5853	100
+1796750990	2535540	2634	5853	100
+1796750992	2535540	2635	5853	100
+1796750994	2535564	2648	5853	100
+1796750996	2535428	2643	5853	100
+1796750998	2535532	2639	5853	100
+1796751000	2535404	2636	5853	100
+1796751002	2535656	2634	5853	100
+1796751004	2535568	2643	5853	100
+1796751006	2535476	2639	5853	100
+1796751008	2535648	2626	5853	100
+1796751010	2535460	2644	5853	100
+1796751012	2535524	2638	5853	100
+1796751014	2535472	2646	5853	100
+1796751016	2535460	2639	5853	100
+1796751018	2535584	2638	5853	100
+1796751020	2535544	2623	5853	100
+1796751022	2535620	2643	5853	100
+1796751024	2535528	2641	5853	100
+1796751026	2535520	2628	5853	100
+1796751028	2535580	2643	5853	100
+1796751030	2535592	2641	5853	100
+1796751032	2535592	2637	5853	100
+1796751034	2535584	2636	5853	100
+1796751036	2535416	2633	5853	100
+1796751038	2535448	2635	5853	100
+1796751041	2535568	2634	5853	100
+1796751043	2535568	2629	5853	100
+1796751045	2535468	2641	5853	100
+1796751047	2535544	2642	5853	100
+1796751049	2535596	2638	5853	100
+1796751051	2535596	2638	5853	100
+1796751053	2535536	2636	5853	100
+1796751055	2535476	2641	5853	100
+1796751057	2535520	2645	5853	100
+1796751059	2535576	2645	5853	100
+1796751061	2535528	2643	5853	100
+1796751063	2535620	2640	5853	100
+1796751065	2535680	2647	5853	100
+1796751067	2535576	2635	5853	100
+1796751069	2535624	2641	5853	100
+1796751071	2535636	2647	5853	100
+1796751073	2535556	2642	5853	100
+1796751075	2535636	2651	5853	100
+1796751077	2535472	2644	5853	100
+1796751079	2535584	2642	5853	100
+1796751081	2535532	2646	5853	100
+1796751083	2535512	2643	5853	100
+1796751085	2535604	2638	5853	100
+1796751087	2535504	2637	5853	100
+1796751089	2535556	2634	5853	100
+1796751091	2535648	2644	5853	100
+1796751094	2535476	2634	5853	100
+1796751096	2535544	2634	5853	100
+1796751098	2535604	2646	5853	100
+1796751100	2535548	2654	5853	100
+1796751102	2535604	2650	5853	100
+1796751104	2535492	2642	5853	100
+1796751106	2535584	2655	5853	100
+1796751108	2535428	2653	5853	100
+1796751110	2535508	2649	5853	100
+1796751112	2535596	2641	5853	100
+1796751114	2535544	2641	5853	100
+1796751116	2535596	2634	5853	100
+1796751118	2535560	2650	5853	100
+1796751120	2535608	2637	5853	100
+1796751122	2535632	2630	5853	100
+1796751124	2144796	2264	687	0
+1796751126	77588	582	389	0
+1796751128	213604	676	389	0
+1796751130	561548	1006	389	0
+1796751132	834540	1303	389	0
+1796751134	1433616	1736	405	0
+1796751136	2236380	2361	1809	2
+1796751139	2347000	2446	2833	86
+1796751141	2363140	2454	2833	100
+1796751143	2346912	2442	2833	100
+1796751145	2346864	2427	2833	100
+1796751147	2346896	2461	2833	100
+1796751149	2346904	2459	2833	100
+1796751151	3033260	3040	701	64
+1796751153	2346856	2423	1813	55
+1796751155	2447820	2540	4885	100
+1796751157	2447840	2547	4885	100
+1796751159	2448008	2552	4885	100
+1796751161	2447884	2543	4885	100
+1796751163	2447932	2524	4885	100
+1796751165	2447900	2518	4885	100
+1796751167	3084940	2543	5863	2
+1796751169	2645444	2726	2785	14
+1796751171	2712784	2798	4833	100
+1796751173	2877680	2951	5793	59
+1796751175	2877724	2935	5793	100
+1796751177	2877672	2948	5793	100
+1796751180	2877632	2964	5793	100
+1796751182	2877688	2979	5793	100
+1796751184	2877668	2980	5793	100
+1796751186	2877708	2958	5793	100
+1796751188	2877668	2981	5793	100
+1796751190	2877676	2959	5793	100
+1796751192	2877652	2972	5793	100
+1796751194	2877656	2962	5793	100
+1796751196	2877640	2972	5793	100
+1796751198	2877604	2962	5793	100
+1796751200	2877664	2959	5793	100
+1796751202	2877640	2950	5793	100
+1796751204	2877612	2952	5793	100
+1796751206	2877672	2990	5793	100
+1796751208	2877696	2970	5793	100
+1796751210	2873572	2959	5793	100
+1796751212	2878896	2954	5793	78
+1796751214	2878812	2935	5793	100
+1796751216	2879952	2948	5793	1
+1796751218	2986152	3065	5793	1
+1796751221	3019580	3110	5847	47
+1796751223	3085960	3168	5847	0
+1796751225	3310672	3404	5847	0
+1796751227	3400144	3424	5847	0
+1796751229	3579700	3622	5847	0
+1796751231	3874612	3889	5847	0
+1796751233	3158668	3191	5887	0
+1796751235	2594844	2675	705	2
+1796751237	300172	688	389	0
+1796751239	1014168	1230	389	0
+1796751241	1934152	2015	563	4
+1796751244	2859976	2863	1163	4
+1796751246	3763416	3642	3479	31
+1796751248	3763492	3644	3479	98
+1796751250	3763592	3636	3479	98
+1796751252	3763588	3640	3479	98
+1796751254	3763608	3633	3479	98
+1796751256	3949044	3968	3479	1
+1796751258	421848	1341	389	1
+1796751260	2565820	3221	823	4
+1796751262	3761236	4221	5899	17
+1796751264	3763976	4216	5899	99
+1796751266	3764048	4212	5899	99
+1796751268	3763936	4208	5899	100
+1796751270	3764096	4211	5899	100
+1796751272	3764008	4217	5899	100
+1796751274	3764028	4222	5899	100
+1796751276	3764164	4208	5899	100
+1796751278	3764120	4194	5899	100
+1796751280	3764152	4198	5899	100
+1796751282	3764100	4199	5899	100
+1796751284	3764220	4195	5899	100
+1796751286	3764184	4192	5899	100
+1796751288	3764220	4188	5899	100
+1796751290	3764068	4191	5899	100
+1796751293	3764168	4184	5899	100
+1796751295	3764180	4183	5899	100
+1796751297	3764196	4179	5899	100
+1796751299	3764156	4177	5899	100
+1796751301	3764180	4180	5899	100
+1796751303	3764184	4177	5899	100
+1796751305	3764120	4178	5899	100
+1796751307	3764120	4181	5899	100
+1796751309	3764220	4174	5899	100
+1796751311	3764104	4175	5899	100
+1796751313	3764144	4174	5899	100
+1796751315	3764192	4183	5899	100
+1796751317	3764164	4185	5899	99
+1796751319	3764196	4190	5899	100
+1796751321	3764208	4190	5899	100
+1796751323	3764204	4186	5899	100
+1796751325	3764216	4189	5899	100
+1796751327	3764156	4187	5899	100
+1796751329	3764216	4190	5899	100
+1796751331	3764144	4183	5899	100
+1796751333	3764208	4182	5899	100
+1796751335	3764168	4176	5899	100
+1796751337	3764132	4175	5899	100
+1796751339	3764200	4181	5899	100
+1796751341	3764132	4187	5899	100
+1796751343	3764204	4191	5899	100
+1796751345	3764080	4189	5899	100
+1796751347	3764316	4183	5899	100
+1796751349	3764176	4187	5899	100
+1796751351	3764224	4184	5899	100
+1796751354	3764172	4185	5899	100
+1796751356	3764236	4190	5899	100
+1796751358	3764244	4195	5899	100
+1796751360	3764204	4203	5899	99
+1796751362	3764216	4220	5899	100
+1796751364	3764420	4205	5899	100
+1796751366	3956164	4795	5899	17
+== bench done 2026-12-08T18:36:08+01:00: rc 0; results: /home/richard/sat-cascade-src/results/gpu_bench_desktop2/bench_gpu.json + /home/richard/sat-cascade-src/results/gpu_bench_desktop2/bench_gpu.log ==
