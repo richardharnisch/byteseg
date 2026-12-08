@@ -12,9 +12,17 @@ punctuation tokens and casing as described in \S\ref{sec:method}. On
 clean text our rebuild matches the authors' released per-language results
 before any of our models is evaluated.
 % TODO(results): G0a clean numbers (macro deltas, share of languages
-% within 0.5) as macros; the corrupted half's reproduction gap and its
-% explanation (docs/STATUS.md D16, Q26) once settled - both systems are
-% always scored on the same rebuilt files.
+% within 0.5) as macros (docs/STATUS.md G0a row).
+The corrupted variant could not be rebuilt exactly. The authors' script
+calls a Moses tokenizer wrapper whose version cannot be recovered, and
+the Perl tokenizer we tried first splits Devanagari conjuncts and joins
+Korean words. We use sacremoses \citep{koehn-etal-2007-moses} without
+HTML escaping, the build closest to the released corrupted results
+(Appendix~\ref{app:repro}); Hindi and the OPUS-100 sets of Korean and
+Russian still differ from them. All systems, SaT included, are scored on
+the same rebuilt files, so the comparisons in this paper do not depend
+on this gap.
+% TODO(results): corrupted macro (ours vs released) as macros (D19).
 We also report the SEPP-NLG
 surprise test set with its official scorer
 \citep{tuggener-aghaebrahimian-2021-sepp}, and short sequences (sentence

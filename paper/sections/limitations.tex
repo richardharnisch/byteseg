@@ -33,7 +33,10 @@ teacher, and a stronger teacher would change the targets.
 
 \paragraph{Evaluation.}
 We inherit SaT's benchmark and its corruption, which removes punctuation
-and casing from written text. Speech recognition output and informal text
+and casing from written text. Our rebuild of the corrupted sets differs
+from the authors' for Hindi and for the Korean and Russian OPUS-100 sets
+(Appendix~\ref{app:repro}), so our corrupted SaT numbers are not directly
+comparable with the published ones for those languages. Speech recognition output and informal text
 differ in other ways (disfluencies, spelling, missing words), which the
 corrupted benchmark does not test. Two of SaT's evaluation sets could not
 be rebuilt: lyrics, whose source requires a signed agreement, and two
