@@ -223,6 +223,16 @@ used silently with the new rule (Thai character 13-grams would never
 match it). The old index directory is kept as
 `data/corpus/decontam_v1_th_wordlevel/`. Nothing trained so far used Thai
 (G0c: en de fr es ru pl it tr hi ko; Q20b check build: en, ru).
+Rebuild: a first attempt at 13:17 was OOM-killed at 10 GB while
+codeserver was shared (D11's lesson again, on the other machine: the lead
+started a large process without checking free memory); rebuilt alone at
+16:21 to 16:27 UTC (357 s): 93,866,731 n-grams, 4,001,562 sentences,
+12,513 documents, identical to the index Q21 assembled independently in
+`data/corpus/q21_check/decontam_index`; Thai self-check: UD 999 of 999
+eligible sentences flagged, OPUS100 1,842 of 1,843. Swapped in at 16:27;
+the old index is refused by `load()`. A further rebuild follows Q22
+(review R2 minor fixes change the normalization), before the desktop copy
+and the full corpus build.
 
 **D11 (13:05 UTC): the desktop is exclusive to its one heavy job; D10's
 "light job next to G0c" is withdrawn.** G0c attempt 1 (launched 12:29:19)
@@ -392,6 +402,9 @@ total reaches USD 200; then ask the owner.
 | q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | stopped at its price limit (190 steps), work uncommitted, review pending; at 13:26 the lead capped its processes' address space at 4 GiB (`prlimit`) after repeated OOM kills of 2 to 10 GB python processes on codeserver from 12:51 on (likely Q17's and Q17b's CPU reference runs) | 6.03 |
 | q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | stopped at its price limit (124 steps), work uncommitted, review pending | 5.04 |
 | r2-data-decontam-review | 2026-12-08 13:14 | R2 review of the training-data pipeline and decontamination, Mistral Large 4 high, export of `af9d52c` (max-price 5) | finished: 3 major issues (Thai, UD 2.19 dev overlap, pilot corpus), all confirmed; filed `docs/reviews/code/2026-12-08_R2_data_decontam.md` with the lead's response; D12, D14 | 0.69 |
+| q22-r2-fixes-driver | 2026-12-08 16:28 | Q22 R2 minor fixes in the decontamination code (candidate triples, newline policy at build, U+02BC, pins, unmapped UD dirs, normalization version in the index), D14 selection-set filter (`devsets.py`), finish Q21's parallel driver; codeserver only, 4 GiB per process (max-price 7) | running | |
+| q17c-gpu-teacher-finish | 2026-12-08 16:28 | Q17c finish the GPU teacher path left by Q17/Q17b (fp16-to-fp32 converter, `label_shard.py` GPU engine, `bench_gpu.sh`); subword-student CUDA training kept only if tested (D13); codeserver only, 4 GiB per process (max-price 6) | running | |
+| q23-byte-student-trainer | 2026-12-08 16:29 | Q23 byte-level student trainer (D13): ByteFC family with teacher soft targets, gold UD, corrupted views; speed check against the 10x bar before training; D14 dev filter; codeserver only (max-price 8) | running | |
 | **December total** | | | | **57.06** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
