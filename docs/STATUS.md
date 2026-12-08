@@ -497,6 +497,7 @@ total reaches USD 200; then ask the owner.
 | q24-phase1-driver | 2026-12-08 17:36 | Q24 Phase-1 driver (GPU labels per teacher, byte-student training, export, dev evaluation, staging), `bytestudent:<dir>` system in `final_eval`, candidates for scripts without spaces with dev candidate recall; codeserver only (max-price 9) | finished; accepted `d2e818d` | 7.18 |
 | q26-g0a-corrupted | 2026-12-08 18:26 | Q26 investigation: why SaT's corrupted benchmark does not reproduce for hi, ko, ru (D16); SaT base models only, at most 40 cells, 4 threads (max-price 6) | running | |
 | q27-test-suite-green | 2026-12-08 18:27 | Q27 the full test suite passes in one run (order-dependent failures in test_lexical and test_masked), `scripts/run_all_tests.sh`, `docs/TESTING.md` (max-price 5) | running | |
+| r3-byte-student-review | 2026-12-08 18:33 | R3 review of the byte student, its trainer and the Phase-1 driver before the first GPU runs (alignment, targets, views, train/inference parity, dev selection, resume), Mistral Large 4 high, export of `8f4686e` (max-price 3) | running | |
 | **December total** | | | | **78.21** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
