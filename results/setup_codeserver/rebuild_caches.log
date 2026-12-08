@@ -63,3 +63,16 @@ s3_bytefc_pilot: parity logit 9.54e-06, macro MFLOPs/char 0.139
 wrote /home/richard/sat-cascade/results/speed2/students.json
 === 2026-12-08T04:32:38+00:00 END speed2-onnx rc=0
 ALL DONE 2026-12-08T04:32:38+00:00
+=== 2026-12-08T06:17:26+00:00 START decontam (rerun after sepp-convert)
+
+=== data/corpus/decontam/*.npy (~2 min) ===
+=== 2026-12-08T06:27:40+00:00 START decontam rerun #2 (background; #1 killed by tool timeout at 06:27)
+
+=== data/corpus/decontam/*.npy (~2 min) ===
+index built at /home/richard/sat-cascade/data/corpus/decontam
+  v219: 38 files -> 38 docs, 63,406 sentences, 1,339,060 n-grams
+  sepp: 12 files -> 8,177 docs, 3,215,239 sentences, 115,329,238 n-grams
+  sateval: 884 files -> 12,556 docs, 2,736,081 sentences, 57,704,308 n-grams
+  totals: 12,513 docs, 3,990,314 sentences, 92,354,532 n-grams
+self-check: 32/32 eligible eval sentences flagged (expect all); 4 ineligible short sentences skipped
+=== 2026-12-08T06:41:42+00:00 END decontam rerun #2 rc=0
