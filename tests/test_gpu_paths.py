@@ -730,6 +730,29 @@ def test_convert_fp16_to_fp32_external_data_roundtrip(tmp_path):
     assert not _fp32_cache_complete(dst)
     convert_fp16_to_fp32(src, dst)
     assert data.stat().st_size == sz
+    # the onnxruntime-gpu venv has no `onnx` package: a complete cache
+    # entry must still be found (and used) without it, and a torn one
+    # must still be refused (desktop bench, 8 Dec: parity died on
+    # `import onnx` with the fp32 copy already cached)
+    import builtins
+    real_import = builtins.__import__
+
+    def no_onnx(name, *a, **k):
+        if name == "onnx" or name.startswith("onnx."):
+            raise ImportError("no onnx in this venv")
+        return real_import(name, *a, **k)
+
+    builtins.__import__ = no_onnx
+    try:
+        assert _fp32_cache_complete(dst)
+        assert convert_fp16_to_fp32(src, dst) == dst
+        assert data.stat().st_size == sz
+        moved = data.with_name(data.name + ".moved")
+        data.rename(moved)
+        assert not _fp32_cache_complete(dst)
+        moved.rename(data)
+    finally:
+        builtins.__import__ = real_import
 
 
 def test_convert_fp16_to_fp32_tensors_attribute(tmp_path):

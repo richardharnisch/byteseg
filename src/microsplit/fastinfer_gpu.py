@@ -123,8 +123,18 @@ def load_pip_cuda_libs() -> list[str]:
 def _fp32_cache_complete(dst: Path) -> bool:
     """A cached fp32 model is usable only if every external-data file
     it references sits next to it (a crash between the sidecar write
-    and the atomic rename leaves a stub)."""
-    import onnx
+    and the atomic rename leaves a stub).
+
+    Without the `onnx` package (the onnxruntime-gpu venv) the check falls
+    back to the converter's own layout: the sidecar `<dst>.data` exists
+    and is non-empty. That is sound because the converter writes and
+    closes the sidecar BEFORE the proto is renamed into place, so a
+    present `dst` implies a finished sidecar."""
+    try:
+        import onnx
+    except ImportError:
+        data = dst.with_name(dst.name + ".data")
+        return data.exists() and data.stat().st_size > 0
 
     try:
         m = onnx.load(str(dst), load_external_data=False)
@@ -162,6 +172,17 @@ def convert_fp16_to_fp32(src: str | Path, dst: str | Path) -> Path:
     """
     from pathlib import Path
 
+    src, dst = Path(src), Path(dst)
+    # A complete cache entry needs no `onnx` package: the GPU runtime venv
+    # (onnxruntime-gpu only) must be able to use a model converted by
+    # another environment (desktop bench, 8 Dec: parity failed on
+    # `import onnx` although the fp32 copy was cached).
+    if dst.exists():
+        if _fp32_cache_complete(dst):
+            return dst
+        print(f"incomplete fp32 cache entry {dst} (missing external "
+              f"data); reconverting", flush=True)
+
     import numpy as np
     import onnx
     from onnx import AttributeProto, TensorProto, numpy_helper
@@ -175,12 +196,6 @@ def convert_fp16_to_fp32(src: str | Path, dst: str | Path) -> Path:
                 numpy_helper.to_array(t).astype(np.float32), t.name)
         return None
 
-    src, dst = Path(src), Path(dst)
-    if dst.exists():
-        if _fp32_cache_complete(dst):
-            return dst
-        print(f"incomplete fp32 cache entry {dst} (missing external "
-              f"data); reconverting", flush=True)
     m = onnx.load(str(src))
     data = dst.with_name(dst.name + ".data")
     tmp = dst.with_name(dst.name + ".tmp")
