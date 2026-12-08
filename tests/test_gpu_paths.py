@@ -260,6 +260,43 @@ def test_profile_summary_reports_stages():
     assert p["n_rows"] >= 1
 
 
+def test_ort_runs_on_one_persistent_thread():
+    """D21: every sess.run of every predict_proba call runs on ONE thread
+    (ORT's CUDA EP keeps per-thread GPU state that a thread per call
+    leaked, ~110 MB per call on the desktop); close() ends that thread."""
+    pytest.importorskip("onnxruntime")
+    import threading
+
+    from microsplit.fastinfer_gpu import FastSatGPU
+
+    gpu = FastSatGPU("sat-3l-sm", providers=["CPUExecutionProvider"],
+                     onnx_batch=4, stride=STRIDE)
+    seen = set()
+    real_run = gpu.sess.run
+
+    class _Sess:                      # records the calling thread
+        def __getattr__(self, k):
+            return getattr(gpu_sess, k)
+
+        def run(self, *a, **kw):
+            # thread NAMES, not idents: an ident may be reused after a
+            # per-call thread ends, a name of a new executor never is
+            seen.add(threading.current_thread().name)
+            return real_run(*a, **kw)
+
+    gpu_sess = gpu.sess
+    gpu.sess = _Sess()
+    text = ("Sentences end here. And there. " * 60)
+    for _ in range(5):
+        gpu.predict_proba([text, text[:300]])
+    assert len(seen) == 1, seen
+    assert next(iter(seen)).startswith("fastsatgpu-ort"), seen
+    t = gpu._run_pool
+    assert t is not None
+    gpu.close()
+    assert gpu._run_pool is None
+
+
 # ---------------------------------------------------------------------------
 # train_student.py --device plumbing
 # ---------------------------------------------------------------------------

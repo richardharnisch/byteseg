@@ -392,12 +392,29 @@ class FastSatGPU:
         self._cls = self.tokenizer.cls_token_id
         self._sep = self.tokenizer.sep_token_id
         self._pool = None
+        # ONE persistent thread issues every sess.run: ORT's CUDA EP keeps
+        # per-thread state (stream, cuBLAS/cuDNN handles and workspaces);
+        # a fresh ThreadPoolExecutor per predict_proba call made every call
+        # run on a new thread, and the per-thread state of finished threads
+        # is not released - about 110 MB of GPU memory per call on the
+        # desktop (2,886 MiB after 1 call vs 3,906 after 10, D21) until WSL
+        # paged GPU memory and labelling fell to ~10k chars/s.
+        self._run_pool = None
 
     # ------------------------------------------------------------------
+    def _runner(self) -> ThreadPoolExecutor:
+        if self._run_pool is None:
+            self._run_pool = ThreadPoolExecutor(
+                max_workers=1, thread_name_prefix="fastsatgpu-ort")
+        return self._run_pool
+
     def close(self):
         if self._pool is not None:
             self._pool.terminate()
             self._pool = None
+        if self._run_pool is not None:
+            self._run_pool.shutdown(wait=True)
+            self._run_pool = None
 
     def __del__(self):     # best effort; call close() explicitly
         try:
@@ -563,16 +580,16 @@ class FastSatGPU:
         blocks = [(b0, min(b0 + self.onnx_batch, K))
                   for b0 in range(0, K, self.onnx_batch)]
         if blocks:
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                fut = pool.submit(run_block, *blocks[0])
-                for bi in range(len(blocks)):
-                    logits, dt = fut.result()
-                    t_ort += dt
-                    if bi + 1 < len(blocks):
-                        fut = pool.submit(run_block, *blocks[bi + 1])
-                    t0 = time.perf_counter()
-                    accum_block(logits, *blocks[bi])
-                    t_acc += time.perf_counter() - t0
+            pool = self._runner()   # the persistent ORT thread (__init__)
+            fut = pool.submit(run_block, *blocks[0])
+            for bi in range(len(blocks)):
+                logits, dt = fut.result()
+                t_ort += dt
+                if bi + 1 < len(blocks):
+                    fut = pool.submit(run_block, *blocks[bi + 1])
+                t0 = time.perf_counter()
+                accum_block(logits, *blocks[bi])
+                t_acc += time.perf_counter() - t0
         self._prof_add("ort_s", t_ort)
         self._prof_add("accum_s", t_acc)
 
