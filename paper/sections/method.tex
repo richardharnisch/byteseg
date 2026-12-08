@@ -21,14 +21,11 @@ evidence that survives the corruption.
 % TODO(results): name the teacher per operating point (sat-3l-sm for A,
 % sat-12l-sm for B) once fixed; stride and storage precision from config.
 
-Gold sentences from the training splits of Universal Dependencies
-\citep{nivre-etal-2020-universal} are mixed in with hard labels, joined as
-SaT's evaluation joins sentences. We remove from all training text every
-document that contains a sentence of any evaluation set.
-% TODO(verify): state the exact decontamination rule actually applied to
-% the final training data (distill0: exact substring of any UD dev/test
-% sentence of >= 30 chars; corpus pipeline: exact hash + 13-gram overlap
-% against every evaluation set, results/corpus/CORPUS.md section 3).
+Gold sentences from the training splits of Universal Dependencies v2.13
+\citep{nivre-etal-2020-universal}, the release of the benchmark's UD test
+sets, are mixed in with hard labels and joined as SaT's evaluation joins
+sentences. Web documents and gold sentences that overlap any evaluation
+set are removed before training (Appendix~\ref{app:decontam}).
 % TODO(results): mixing ratios, data sizes, languages, decontamination
 % statistics from the data manifest.
 

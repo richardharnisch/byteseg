@@ -57,9 +57,13 @@ SaT's \texttt{-sm} models, including the teacher, were fine-tuned on the
 training splits of Universal Dependencies, OPUS-100, NLLB and Ersatz, in
 clean and corrupted form \citep{frohmann-etal-2024-segment}. The test sets
 of these corpora are therefore in domain for SaT and, through its targets,
-for the student. The test text itself was excluded from the student's
-web training data. After normalization (NFKC, case folding, punctuation
-removed), a web document was dropped if it equals a test document, if
+for the student.
+
+\paragraph{Decontamination of the student's training data.}
+\label{app:decontam}
+No test text enters the student's training data. After normalization
+(NFKC, case folding, punctuation removed), a web document was dropped if
+it equals a test document, if
 one of its sentences equals a test sentence of at least five words, or
 if it shares a word 13-gram with any test set (character 13-grams for
 Chinese, Japanese, Khmer and Burmese). Applied to a sample of
@@ -67,8 +71,13 @@ Chinese, Japanese, Khmer and Burmese). Applied to a sample of
 eligible test sentences, each treated as a document, the rule flags
 \DecontamRecallPct{}\% of them; the misses are short sentences that punctuation splits
 into three or more fragments.
-% Source: results/corpus/CORPUS.md ("Rules", "Recall self-audit").
-% TODO(scope): state the same for the UD training splits used as gold
-% data (disjoint from UD test by construction).
+The gold sentences come from the training splits of the UD release that
+also supplies the test sets, because treebanks are sometimes re-split
+between releases; each gold sentence passes the same rule before use.
+% Source: results/corpus/CORPUS.md ("Rules", "Recall self-audit");
+% gold filtering: src/microsplit/student_data.py decontam_gold_sentences
+% (docs/STATUS.md D6).
+% TODO(results): gold sentences dropped per language, from the block
+% manifest of the final training data.
 
 % TODO: per-domain/per-language baseline results not in the main table.

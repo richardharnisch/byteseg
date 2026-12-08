@@ -24,6 +24,7 @@ literal	file	reason	source
 100	paper/sections/setup.tex	corpus name "OPUS-100" and latency input length of 100 characters	scripts/speed2/run_timing.py LATENCY_KEYS prefix100; external: OPUS-100 corpus (zhang-etal-2020-improving)
 128	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
 2.13	paper/sections/setup.tex	Universal Dependencies release of the rebuilt benchmark, "v2.13" (dataset version)	results/sateval/SATEVAL.md section 1 (UD treebanks v2.13)
+2.13	paper/sections/method.tex	Universal Dependencies release of the gold training splits, "v2.13" (dataset version, same release as the benchmark's UD test sets)	docs/STATUS.md D6; scripts/student/build_blocks.py --gold-ud
 2.5	paper/sections/setup.tex	2.5th percentile of the paired-bootstrap difference (protocol constant)	scripts/final_eval/compare.py (np.percentile [2.5, 97.5], line 179)
 256	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
 32	paper/sections/setup.tex	32-bit (fp32) weights (protocol constant)	scripts/speed2/run_timing.py (precision matrix)
