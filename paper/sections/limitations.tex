@@ -1,2 +1,31 @@
 \section*{Limitations}
-% TODO: mandatory Limitations section (evaluation languages/corpora, CPU hardware specifics, distillation teacher dependence, error analysis).
+
+\paragraph{Hardware.}
+All speed measurements come from one laptop CPU with four cores and AVX-512
+VNNI instructions. Ratios between models depend on the hardware: 8-bit
+inference in particular gains less on processors without integer
+dot-product instructions, and a server with many cores parallelizes
+differently. We make no claim about GPU throughput, where the host-side
+tokenizer is likely to dominate for small models.
+
+\paragraph{Training compute and coverage.}
+The student was trained on a CPU, which limited the number of languages
+and the amount of teacher-labelled text.
+% TODO(scope): languages, characters per language, and what the claim
+% does and does not cover; per-language results are in the appendix.
+Languages with little web text or poor coverage by the XLM-R vocabulary
+may lose more accuracy than the macro average shows.
+
+\paragraph{Dependence on the teacher.}
+The student learns SaT's decisions, including its errors and its
+annotation conventions. On clean text it cannot be expected to exceed its
+teacher, and a stronger teacher would change the targets.
+
+\paragraph{Evaluation.}
+We inherit SaT's benchmark and its corruption, which removes punctuation
+and casing from written text. Speech recognition output and informal text
+differ in other ways (disfluencies, spelling, missing words), which the
+corrupted benchmark does not test. Two of SaT's evaluation sets could not
+be rebuilt: lyrics, whose source requires a signed agreement, and two
+code-switching sets whose preprocessing is not public. For Slovenian
+tweets, SaT's split was unseeded, so our test half differs from theirs.
