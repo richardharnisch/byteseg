@@ -1,0 +1,355 @@
+{
+  "results_path": "/home/richard/sat-cascade/results/sateval/repro/subset10_main.json",
+  "released_dir": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
+  "released_metric": "u",
+  "our_metric": "f1",
+  "datasets": [
+    "ud",
+    "opus100",
+    "ersatz"
+  ],
+  "within_points": 0.005,
+  "units": "F1 values are fractions on the 0-1 scale; per-language means and macros are also printed as points (x100)",
+  "models": {
+    "sat-12l-sm": {
+      "released_stem": "sat-sm-12l",
+      "released_path": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-sm-12l.json",
+      "candidate_stems": [
+        "sat-sm-12l"
+      ],
+      "candidates_identical": null,
+      "variants": {
+        "clean": {
+          "our_ds_to_released_key": {
+            "ud": "ud",
+            "opus100": "opus100",
+            "ersatz": "ersatz"
+          },
+          "our_cells": 28,
+          "n_cells": 28,
+          "cells": [
+            {
+              "lang": "de",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9951936669493922,
+              "released": 0.995193666949392,
+              "delta": 1.1102230246251565e-16
+            },
+            {
+              "lang": "de",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9060066740823137,
+              "released": 0.9070155902004454,
+              "delta": -0.0010089161181316975
+            },
+            {
+              "lang": "de",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9850402761795167,
+              "released": 0.9850402761795166,
+              "delta": 1.1102230246251565e-16
+            },
+            {
+              "lang": "en",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9866781263429308,
+              "released": 0.9866781263429307,
+              "delta": 1.1102230246251565e-16
+            },
+            {
+              "lang": "en",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9610248023984737,
+              "released": 0.9612868047982552,
+              "delta": -0.00026200239978158013
+            },
+            {
+              "lang": "en",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9785714285714285,
+              "released": 0.9729177312212569,
+              "delta": 0.005653697350171627
+            },
+            {
+              "lang": "es",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9970961887477314,
+              "released": 0.9970961887477314,
+              "delta": 0.0
+            },
+            {
+              "lang": "es",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9600874794969929,
+              "released": 0.9603500136724091,
+              "delta": -0.00026253417541621804
+            },
+            {
+              "lang": "es",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9929441949967928,
+              "released": 0.9929441949967929,
+              "delta": -1.1102230246251565e-16
+            },
+            {
+              "lang": "fr",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9821192052980132,
+              "released": 0.9821192052980132,
+              "delta": 0.0
+            },
+            {
+              "lang": "fr",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9406919275123559,
+              "released": 0.9406919275123559,
+              "delta": 0.0
+            },
+            {
+              "lang": "fr",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.983957219251337,
+              "released": 0.983957219251337,
+              "delta": 0.0
+            },
+            {
+              "lang": "hi",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9895994689090507,
+              "released": 0.9895994689090506,
+              "delta": 1.1102230246251565e-16
+            },
+            {
+              "lang": "hi",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.8411552346570397,
+              "released": 0.8402061855670103,
+              "delta": 0.0009490490900293524
+            },
+            {
+              "lang": "hi",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9990095741168703,
+              "released": 0.9990095741168703,
+              "delta": 0.0
+            },
+            {
+              "lang": "it",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9230769230769231,
+              "released": 0.9237668161434978,
+              "delta": -0.0006898930665746317
+            },
+            {
+              "lang": "it",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.996547756041427,
+              "released": 0.9965477560414269,
+              "delta": 1.1102230246251565e-16
+            },
+            {
+              "lang": "ko",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.8442048517520215,
+              "released": 0.8424177010253643,
+              "delta": 0.0017871507266572495
+            },
+            {
+              "lang": "ko",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 1.0,
+              "released": 0.999514091350826,
+              "delta": 0.0004859086491739717
+            },
+            {
+              "lang": "pl",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9905607995558023,
+              "released": 0.9905607995558023,
+              "delta": 0.0
+            },
+            {
+              "lang": "pl",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9613710554951034,
+              "released": 0.9618943930321175,
+              "delta": -0.000523337537014168
+            },
+            {
+              "lang": "pl",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9982416478271791,
+              "released": 0.9977381251570746,
+              "delta": 0.0005035226701044504
+            },
+            {
+              "lang": "ru",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9955207166853304,
+              "released": 0.9949579831932773,
+              "delta": 0.0005627334920530469
+            },
+            {
+              "lang": "ru",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.8928944618599791,
+              "released": 0.8909803921568628,
+              "delta": 0.0019140697031163612
+            },
+            {
+              "lang": "ru",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.939963614311704,
+              "released": 0.9404617253948967,
+              "delta": -0.0004981110831926427
+            },
+            {
+              "lang": "tr",
+              "dataset": "ersatz",
+              "released_key": "ersatz",
+              "ours": 0.9796375864001494,
+              "released": 0.9796375864001494,
+              "delta": 0.0
+            },
+            {
+              "lang": "tr",
+              "dataset": "opus100",
+              "released_key": "opus100",
+              "ours": 0.9584699453551913,
+              "released": 0.9584699453551914,
+              "delta": -1.1102230246251565e-16
+            },
+            {
+              "lang": "tr",
+              "dataset": "ud",
+              "released_key": "ud",
+              "ours": 0.9874182184197282,
+              "released": 0.9828109201213346,
+              "delta": 0.0046072982983935695
+            }
+          ],
+          "max_abs_delta": 0.005653697350171627,
+          "n_cells_within": 27,
+          "share_cells_within": 0.9642857142857143,
+          "per_language": {
+            "de": {
+              "n_cells": 3,
+              "ours": 0.9620802057370742,
+              "released": 0.9624165111097848,
+              "delta": -0.0003363053727105658
+            },
+            "en": {
+              "n_cells": 3,
+              "ours": 0.9754247857709443,
+              "released": 0.9736275541208143,
+              "delta": 0.0017972316501300156
+            },
+            "es": {
+              "n_cells": 3,
+              "ours": 0.9833759544138391,
+              "released": 0.9834634658056446,
+              "delta": -8.751139180551704e-05
+            },
+            "fr": {
+              "n_cells": 3,
+              "ours": 0.9689227840205686,
+              "released": 0.9689227840205686,
+              "delta": 0.0
+            },
+            "hi": {
+              "n_cells": 3,
+              "ours": 0.9432547592276536,
+              "released": 0.9429384095309771,
+              "delta": 0.0003163496966764878
+            },
+            "it": {
+              "n_cells": 2,
+              "ours": 0.9598123395591751,
+              "released": 0.9601572860924623,
+              "delta": -0.0003449465332872048
+            },
+            "ko": {
+              "n_cells": 2,
+              "ours": 0.9221024258760108,
+              "released": 0.9209658961880951,
+              "delta": 0.0011365296879156661
+            },
+            "pl": {
+              "n_cells": 3,
+              "ours": 0.9833911676260283,
+              "released": 0.9833977725816648,
+              "delta": -6.6049556365355144e-06
+            },
+            "ru": {
+              "n_cells": 3,
+              "ours": 0.9427929309523378,
+              "released": 0.9421333669150123,
+              "delta": 0.0006595640373255884
+            },
+            "tr": {
+              "n_cells": 3,
+              "ours": 0.9751752500583564,
+              "released": 0.9736394839588919,
+              "delta": 0.0015357660994644862
+            }
+          },
+          "n_langs": 10,
+          "n_langs_within": 10,
+          "share_langs_within": 1.0,
+          "excluded_from_macro": [],
+          "macro_langs": [
+            "de",
+            "en",
+            "es",
+            "fr",
+            "hi",
+            "it",
+            "ko",
+            "pl",
+            "ru",
+            "tr"
+          ],
+          "macro_ours": 0.9616332603241988,
+          "macro_released": 0.9611662530323916,
+          "macro_delta": 0.0004670072918072643
+        },
+        "corrupted": {
+          "our_ds_to_released_key": {
+            "ud-corrupted-asr": "ud-corrupted-asr",
+            "opus100-corrupted-asr": "opus100-corrupted-asr",
+            "ersatz-corrupted-asr": "ersatz-corrupted-asr"
+          },
+          "our_cells": 28,
+          "n_cells": 0,
+          "cells": [],
+          "note": "no released cells for the corrupted variant in sat-sm-12l.json: none of our 28 cells has a counterpart under the released keys 'ersatz-corrupted-asr' / 'opus100-corrupted-asr' / 'ud-corrupted-asr'; our cells are left uncompared (the -sm released files carry no corrupted cells for the main-table corpora; only the base-model released files do)"
+        }
+      }
+    }
+  }
+}
