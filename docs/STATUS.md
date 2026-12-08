@@ -42,6 +42,37 @@ behind the gates), `make_tables.py` / `make_figures.py` once result formats
 are fixed, model-size reduction (the point-A student is 207 MB fp32 /
 52 MB int8, almost all of it the 250k-entry XLM-R embedding table).
 
+## Decisions recorded before the results they affect
+
+**D1 (07:54 UTC, before any G0c arm has been evaluated; `results/distill0/eval/` does not exist): G0c is judged on
+dev data, not on test splits.** `scripts/distill0/eval_arm.py` scores the
+arms on the UD 2.19 *test* splits (bench cuts of `results/speed/bench_text.json`).
+Those splits largely contain the same sentences as the UD 2.13 test sets
+of SaT's main benchmark, and G0c decides which claim the project pursues;
+judging it on them would let test data steer the claim (BRIEF Sections 1,
+6, 9.3). New rule:
+- G0c evaluates on the UD 2.19 *dev* splits of the same ten treebanks
+  (same variants `clean` and `nopunct_all_lower`, same protocol,
+  threshold 0.25, strides 256 and 64), plus the existing web-dev agreement
+  with teacher clean-view boundaries.
+- Criterion, relative because the plan's "53 -> 63" were test-cut numbers:
+  PASS if A1's noisy dev F1 is at least A0's + 10 points with A1's clean
+  dev F1 at least A0's - 0.3 (A0 = unmodified sat-1l-sm, A1 = fine-tuned
+  on corrupted views with clean-view targets); FAIL if the noisy gain is
+  below 5 points (the noisy half of claim A is then out of reach for this
+  recipe at this scale); 5 to 10 points: continue to P1a, with the kill
+  rule decided on P1a's dev curve.
+- The test-split evaluation phases are not run for G0c. Any later test
+  evaluation of these arms goes through the logged final evaluation.
+- Implementation: Vibe run q13-g0c-dev; G0c is relaunched only after it
+  is reviewed (bash reads a running script incrementally, so the driver
+  must not be edited while it runs).
+
+**D2 (07:54 UTC): G0b thread settings.** The plan's "1 and 12 laptop
+threads" referred to the previous 12-thread laptop. Here: 1 thread and 4
+threads (the 4 physical cores) for the gate; the final speed protocol
+adds 8 threads (all hardware threads) as a secondary line.
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
@@ -102,6 +133,7 @@ total reaches USD 200; then ask the owner.
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
 | q12-package | 2026-12-08 07:51 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | running | |
+| q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | running | |
 | **December total** | | | | **5.84** |
 
 ## Log
