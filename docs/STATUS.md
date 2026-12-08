@@ -154,6 +154,20 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D18 (19:05 UTC, before any student exists): the ablations of BRIEF
+section 4, mapped to the byte family.** All on the Phase-1 languages and
+dev cells, one seed, the Phase-1 winner's size and schedule, each against
+the same-seed winner: (1) targets from the clean view only vs clean plus
+corrupted views; (2) training data 25% and 50% of the labelled
+characters vs 100%; (3) depth vs width at equal MACs per byte (the 2x
+size as more layers or as wider channels); (4) int8 vs fp32 of the final
+student (accuracy on dev and speed, no training); (5) the BRIEF's
+"embedding initialization" has no counterpart in a byte model with a
+256-row embedding table and no tokenizer; it is replaced by soft teacher
+targets vs hard teacher labels (thresholded at the teacher's 0.025),
+which tests the distillation choice the paper makes. Reported with
+paired-bootstrap CIs on dev; the test set is not used for ablations.
+
 **D17 (18:30 UTC, before any student exists): the Phase-1 plan and G1 on
 dev.** Driver `scripts/desktop/phase1.sh` (Q24, `d2e818d`) on the desktop
 after the corpus build, the 20 Phase-1 languages, 20M labelled characters
