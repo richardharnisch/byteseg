@@ -1,2 +1,21 @@
 \section{Analysis}
-% TODO: speed breakdown, per-language/per-domain behaviour, distillation ablations, error analysis.
+\label{sec:analysis}
+
+\paragraph{Why bytes.}
+% TODO(results): the subword students' end-to-end throughput against the
+% bar and the tokenizer-only throughput (P3 speed run, D7); the byte
+% student's share of time in the model vs pre/post-processing.
+
+\paragraph{Text without punctuation.}
+% TODO(results): the noisy-text gap with its CI (final test evaluation),
+% and the dev evidence for why it stays: fine-tuning SaT's one-layer
+% model on corrupted views with clean-view teacher targets raised its
+% noisy dev F1 by only a few points (G0c, results/distill0_desktop/
+% tables_dev.json; macros), with a dev curve that stops improving early,
+% and the byte pilot trained on gold data reached clean but not noisy
+% accuracy (results/pilot/PILOT.md). Framing: boundaries without
+% punctuation need lexical and syntactic knowledge that a model of this
+% size does not hold.
+
+% TODO(results): per-language and per-corpus behaviour, distillation
+% ablations (teacher, targets vs gold only, views), error analysis.
