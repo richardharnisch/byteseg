@@ -34,13 +34,21 @@ Heavy-job queue (one at a time; ETA from current estimates):
    corrupted referee only if Q10 does not settle the corrupted half.
 5. P1a (point-A student, 10 languages), then P1b decisions on dev data.
 
-Light queue (Vibe, at most 3 at once): Q6 views alignment (running) ->
-Q11 gold UD decontamination + UD dev selection; Q10 TED referee check
-(running); Q12 inference package (running); next: SaT frontier and tool
-baselines through `final_eval` on the full benchmark (heavy runs, queued
-behind the gates), `make_tables.py` / `make_figures.py` once result formats
-are fixed, model-size reduction (the point-A student is 207 MB fp32 /
-52 MB int8, almost all of it the 250k-entry XLM-R embedding table).
+Light queue (Vibe, at most 3 at once; updated 12:04 UTC). Done: Q6, Q10,
+Q11, Q12, Q16 (tables and figure generators). Running: Q15 (desktop setup,
+G0c on the GPU), Q18 (review R1 fixes). Next:
+- Q17 GPU paths for student training and teacher labelling, with measured
+  desktop throughput (spec written; starts after Q15 is reviewed);
+- Q19 after Q18: tables read the compared-language count and the overall
+  claim field from `compare.py`'s new output (`make_tables.py:1017` reads
+  the requested `langs`, the same defect as R1 M4); figure width
+  `\columnwidth` (219 pt = 3.03 in, not 3.3 in); lower panel title
+  overlaps the upper panel; watermark clipped at the top right;
+- SaT frontier and tool baselines through `final_eval` on the full
+  benchmark (heavy, behind the gates);
+- model-size reduction (the point-A student is 207 MB fp32 / 52 MB int8,
+  almost all of it the 250k-entry XLM-R embedding table);
+- review R2: training data pipeline and decontamination (after Q17).
 
 ## Decisions recorded before the results they affect
 
@@ -204,8 +212,8 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
-| G0b gate timing (codeserver, heavy) | queued 11:18 UTC: starts automatically when G0a's PID 84823 exits | chain Hermes proc_17c8a0f56589 (shell PID 103878); `run_timing.py` writes its own PID file | `nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset headline --threads 1 4 --reps 5` (64 configs, resumable per config, idle gate) | `results/speed2/timing_g0b.log`, per-config JSON in `results/speed2/timing/` |
-| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55, stopped gracefully 08:15 after es/ud, resumed 08:16 without TED-2020 (D4) | PID 84823 (`results/sateval/repro/subset10_main.pid`, written by `run_repro.py` itself: never write it from the launcher), Hermes proc_70f5c9262a74 | 08:16 command: same as below with `HF_HUB_OFFLINE=1` and `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`. Earlier: (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
+| G0b gate timing (codeserver, heavy) | 2026-12-08 11:30 UTC (queued 11:18; started when G0a finished) | `run_timing.py` PID 106303 (its own PID file `results/speed2/timing/PID`), chain Hermes proc_17c8a0f56589 | `nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset headline --threads 1 4 --reps 5` (64 configs, resumable per config, idle gate) | `results/speed2/timing_g0b.log`, per-config JSON in `results/speed2/timing/` |
+| G0a reproduction (heavy, 4 threads): FINISHED about 11:29 UTC, 185 cells | 2026-12-08 01:52 UTC, relaunched 04:55, stopped gracefully 08:15 after es/ud, resumed 08:16 without TED-2020 (D4) | PID 84823 (`results/sateval/repro/subset10_main.pid`, written by `run_repro.py` itself: never write it from the launcher), Hermes proc_70f5c9262a74 | 08:16 command: same as below with `HF_HUB_OFFLINE=1` and `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`. Earlier: (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 
 ## Vibe spend
 
@@ -230,10 +238,14 @@ total reaches USD 200; then ask the owner.
 | q11-gold-decontam-uddev | 2026-12-08 11:17 | Q11 gold UD decontamination, UD dev in selection, batched views (max-price 8) | finished, accepted (`0d813ef`; 275 tests re-run; xxhash added to `.venv` and `requirements/main.txt` by the lead, `9d0dd9e`) | 3.56 |
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
-| q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | running | |
+| q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | finished, accepted (`ed8e34f`; 48 tests and checker re-run; lead fixed an inverted Pareto front and its test; layout follow-ups in Q19) | 6.06 |
 | r1-stats-review | 2026-12-08 11:52 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | finished: 4 major issues, all confirmed by the lead; filed `docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`; fixes in Q18 | 0.26 |
 | q18-eval-integrity | 2026-12-08 12:01 | Q18 fixes for review R1: one real test log, start/done lines, provenance checks in skip and `compare.py`, honest language count, both variants for a claim (max-price 6) | running | |
-| **December total** | | | | **23.58** |
+| **December total** | | | | **29.64** |
+
+Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
+USD 0.006 together. Cross-check 12:05 UTC: the sum of `cost_usd` over all
+18 `export.json` files is 29.63 (the table rounds per row).
 
 ## Log
 
