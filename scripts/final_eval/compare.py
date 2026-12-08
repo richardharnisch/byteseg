@@ -63,7 +63,10 @@ MAIN_TABLE_DATASETS = ["ud", "opus100", "ersatz"]
 
 # the bootstrap seed per variant: --seed + the variant's index here, so the
 # clean and corrupted CIs are driven by independent random streams
-VARIANT_ORDER = ("clean", "corrupted")
+# (mosesne / moses are the two corrupted builds named explicitly; a
+# corrupted-build seed derives from the corrupted index)
+VARIANT_ORDER = ("clean", "corrupted", "mosesne", "moses")
+VARIANT_SEED_INDEX = {"clean": 0, "corrupted": 1, "mosesne": 1, "moses": 2}
 
 LANGS_ALL_SOURCE = (
     "all -> SaT main-table macro language set: the 81 train+test languages "
@@ -309,7 +312,10 @@ def main():
     ap.add_argument("--langs", nargs="+", required=True)
     ap.add_argument("--datasets", nargs="+", default=MAIN_TABLE_DATASETS)
     ap.add_argument("--variants", nargs="+", default=["clean", "corrupted"],
-                    choices=["clean", "corrupted"])
+                    choices=["clean", "corrupted", "mosesne", "moses"],
+                    help="mosesne / moses name the two corrupted builds "
+                         "explicitly (dev cells; the corrupted margin "
+                         "applies to every non-clean variant)")
     ap.add_argument("--n", type=int, default=10000, help="bootstrap resamples")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--margin-clean", type=float, default=-0.5,
@@ -438,7 +444,7 @@ def main():
         cells_a, cells_b = cells_by_variant[variant]
         # per-variant bootstrap seed: --seed + the variant's index in
         # (clean, corrupted), so the two variants' CIs are independent
-        seed_v = args.seed + VARIANT_ORDER.index(variant)
+        seed_v = args.seed + VARIANT_SEED_INDEX[variant]
         res = paired_bootstrap_variant(cells_a, cells_b, langs,
                                        args.datasets, n=args.n,
                                        seed=seed_v)

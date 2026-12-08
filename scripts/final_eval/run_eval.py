@@ -12,6 +12,10 @@ Systems (see microsplit.final_eval.SystemSpec):
   wtpsplit:<model>                        library SaT.split defaults
   student:<dir>                           trained StudentS1 (model.onnx +
                                           student.json with config+threshold)
+  bytestudent:<dir>                      trained byte student (model.onnx +
+                                          student.json with arch, receptive
+                                          field, threshold; the same ONNX
+                                          path as the timing harness)
   tool:<adapter>:<variant>                common-tool baseline
                                           (scripts/baselines/adapter_<adapter>
                                           .py, run in the environment AUDIT.md
@@ -180,15 +184,20 @@ def main():
     ap.add_argument("--system", required=True,
                     help="fastsat:<model>:s<stride>:<fp32|int8pc|int8pt> "
                          "(int8 = alias of int8pt) | wtpsplit:<model> | "
-                         "student:<dir> | tool:<adapter>:<variant>")
+                         "student:<dir> | bytestudent:<dir> | "
+                         "tool:<adapter>:<variant>")
     ap.add_argument("--langs", nargs="+", required=True,
                     help="ISO codes or 'all' (= the 81 main-table macro "
                          "languages: LANGS_85 minus ceb/jv/mn/yo)")
     ap.add_argument("--datasets", nargs="+", default=fe.DEFAULT_DATASETS,
                     help="default: ud opus100 ersatz")
     ap.add_argument("--variants", nargs="+", default=fe.DEFAULT_VARIANTS,
-                    choices=["clean", "corrupted"],
-                    help="corrupted = the -corrupted-asr-mosesne files")
+                    choices=["clean", "corrupted", "mosesne", "moses"],
+                    help="corrupted = the -corrupted-asr-mosesne files "
+                         "(the released benchmark's decision); mosesne / "
+                         "moses name the two corrupted builds explicitly "
+                         "(dev phase; -corrupted-asr-mosesne / "
+                         "-corrupted-asr-moses files)")
     ap.add_argument("--split", choices=["test", "dev"], default="test",
                     help="test reads data/sateval/evalsets (the real test "
                          "tree: always logged to the real log); dev reads "
@@ -275,13 +284,19 @@ def main():
     out_root.mkdir(parents=True, exist_ok=True)
 
     # ---- PID file + run log --------------------------------------------
-    run_log = out_root / f"{system_id.replace(':', '_')}.run.log"
+    # The file NAME must be flat: a system id holds the model dir (e.g.
+    # bytestudent:results/phase1/runs/x/export), whose separators would
+    # turn the pid path into a non-existent subdirectory.  The CELL tree
+    # keeps the raw system id as its path convention (compare.py resolves
+    # cells at <results-root>/<system id>/...).
+    flat_id = system_id.replace(":", "_").replace(os.sep, "_")
+    run_log = out_root / f"{flat_id}.run.log"
 
     def runlog(msg: str):
         with open(run_log, "a", encoding="utf-8") as f:
             f.write(f"[{time.strftime('%Y-%m-%dT%H:%M:%S')}] {msg}\n")
 
-    pid_path = out_root / f"{system_id.replace(':', '_')}.pid"
+    pid_path = out_root / f"{flat_id}.pid"
     _acquire_pid_file(pid_path, runlog)
     command_line = " ".join([sys.argv[0]] + sys.argv[1:])
     commit = git_commit()

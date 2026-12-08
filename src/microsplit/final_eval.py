@@ -12,6 +12,10 @@ Conventions (results/sateval/SATEVAL.md):
   exactly as scripts/sateval/run_repro.py calls it (one joined text per cell);
 - thresholds: fixed per model (SaT -sm models: 0.25, as SATEVAL.md uses;
   student: from student.json), never tuned on test data;
+- variants: "clean" and "corrupted" (the mosesne build, the released
+  benchmark's decision) are the test-tree default; the dev phase can also
+  name the corrupted builds explicitly ("mosesne", "moses") to evaluate both
+  against the same scorer;
 - aggregation: per-language mean over the available datasets, macro over
   languages (sateval.per_language_score / macro_average).
 
@@ -318,6 +322,15 @@ class SystemSpec:
       student:<dir>                          -- dir holds model.onnx plus
            student.json {"config": <S1 config name>, "threshold": <float>};
            inference via microsplit.students.StudentS1
+      bytestudent:<dir>                      -- dir holds model.onnx plus
+           student.json {"arch": {"dim", "width", "dilations"},
+           "receptive_field": int, "threshold": float, ...} (written by
+           scripts/student/export_byte_student.py from a Q23 byte-student
+           checkpoint); inference runs through the SAME ONNX path as the
+           timing harness (students.StudentS3's predict_proba /
+           boundary_offsets via byte_student.OnnxByteStudent; the PyTorch
+           model is rebuilt from arch ONLY for the window plan - structural
+           properties, its weights are never run)
       tool:<adapter>:<variant>               -- common-tool baseline via its
            scripts/baselines/adapter_<adapter>.py in the environment AUDIT.md
            assigns to the tool (own venv or the main .venv); the variant is
@@ -329,7 +342,8 @@ class SystemSpec:
            environment, e.g. tool:pysbd:default:pysbd-0.3.4.
     """
 
-    kind: str                  # fastsat | wtpsplit | student | tool
+    kind: str                  # fastsat | wtpsplit | student |
+                               # bytestudent | tool
     model: str                 # HF model name / student dir / adapter / ""
     stride: int = 64
     precision: str = "fp32"    # resolved: fp32 | int8pc | int8pt (fastsat only)
@@ -348,6 +362,8 @@ class SystemSpec:
             return f"wtpsplit:{self.model}"
         if self.kind == "student":
             return f"student:{self.model}"
+        if self.kind == "bytestudent":
+            return f"bytestudent:{self.model}"
         if self.kind == "tool":
             return f"tool:{self.model}:{self.variant}:{self.extra['version']}"
         raise ValueError(self.kind)
@@ -366,7 +382,7 @@ class SystemSpec:
         rule/model-based baselines have no decision threshold)."""
         if self.kind == "tool":
             return None
-        if self.kind == "student":
+        if self.kind in ("student", "bytestudent"):
             return float(self.extra["threshold"])
         # SaT -sm models: 0.25 (SATEVAL.md; wtpsplit's own default)
         if "-sm" in self.model:
@@ -389,6 +405,11 @@ class SystemSpec:
                     if p.is_file():
                         files.append(p)
         elif self.kind == "student":
+            files.append(Path(self.model) / "model.onnx")
+            sj = Path(self.model) / "student.json"
+            if sj.is_file():
+                files.append(sj)
+        elif self.kind == "bytestudent":
             files.append(Path(self.model) / "model.onnx")
             sj = Path(self.model) / "student.json"
             if sj.is_file():
@@ -424,8 +445,9 @@ class SystemSpec:
 
 def parse_system(spec: str) -> SystemSpec:
     """Parse `fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>`,
-    `wtpsplit:<model>`, `student:<dir>` or `tool:<adapter>:<variant>`;
-    loads student.json for student specs.  The old precision token `int8`
+    `wtpsplit:<model>`, `student:<dir>`, `bytestudent:<dir>` or
+    `tool:<adapter>:<variant>`; loads student.json for student and
+    bytestudent specs.  The old precision token `int8`
     is accepted as an alias of `int8pt` and resolved at parse time, so the
     system id and the cell JSON always name the variant that actually ran.
 
@@ -478,6 +500,36 @@ def parse_system(spec: str) -> SystemSpec:
             if key not in extra:
                 raise ValueError(f"{sj} misses required key {key!r}")
         return SystemSpec("student", parts[1], extra=extra)
+    if parts[0] == "bytestudent":
+        if len(parts) != 2:
+            raise ValueError(
+                f"bad bytestudent spec {spec!r}: expected bytestudent:<dir>")
+        d = Path(parts[1])
+        if not d.is_dir():
+            raise FileNotFoundError(f"byte-student dir not found: {d}")
+        onnx = d / "model.onnx"
+        if not onnx.is_file():
+            raise FileNotFoundError(f"no model.onnx in byte-student dir {d}")
+        sj = d / "student.json"
+        if not sj.is_file():
+            raise FileNotFoundError(
+                f"no student.json in byte-student dir {d} (needs arch, "
+                "receptive_field, threshold; written by scripts/student/"
+                "export_byte_student.py)")
+        try:
+            extra = json.loads(sj.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"invalid JSON in {sj}: {e}")
+        for key in ("arch", "receptive_field", "threshold"):
+            if key not in extra:
+                raise ValueError(f"{sj} misses required key {key!r}")
+        arch = extra["arch"]
+        if not isinstance(arch, dict) or not {
+                "dim", "width", "dilations"} <= set(arch):
+            raise ValueError(
+                f"{sj}: 'arch' must hold dim, width and dilations "
+                f"(the ByteFC keys), got {arch!r}")
+        return SystemSpec("bytestudent", parts[1], extra=extra)
     if parts[0] == "tool":
         if len(parts) != 3 or not parts[1] or not parts[2]:
             raise ValueError(
@@ -738,9 +790,16 @@ class CellKey:
 def dataset_filename(dataset: str, variant: str) -> str:
     if variant == "clean":
         return f"{dataset}.jsonl"
-    if variant == "corrupted":
+    if variant in ("corrupted", "mosesne"):
+        # "corrupted" (the default) is the mosesne build (SATEVAL.md
+        # section 4); "mosesne"/"moses" name the build explicitly so the
+        # dev phase can evaluate both corrupted variants side by side
         return f"{dataset}{CORRUPTED_SUFFIX}.jsonl"
-    raise ValueError(f"unknown variant {variant!r}: expected clean|corrupted")
+    if variant == "moses":
+        return f"{dataset}-corrupted-asr-moses.jsonl"
+    raise ValueError(
+        f"unknown variant {variant!r}: expected clean|corrupted|"
+        "mosesne|moses")
 
 
 def evalset_path(root: Path, lang: str, dataset: str, variant: str) -> Path:
@@ -836,6 +895,41 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
         student = StudentS1(cfg, Path(spec.model) / "model.onnx",
                             threads=threads)
         # StudentS1.boundary_offsets returns a set for single strings
+        def seg(text: str) -> List[int]:
+            return offsets_to_label_positions(text,
+                                              student.boundary_offsets(text))
+        return seg
+
+    if spec.kind == "bytestudent":
+        # the SAME ONNX inference path as the timing harness: StudentS3's
+        # predict_proba/boundary_offsets (inherited by OnnxByteStudent).
+        # The PyTorch model is rebuilt from student.json's arch ONLY to
+        # give MicroSplit its structural margins (receptive field ->
+        # safe/inf_win/window plan); its random weights are never run,
+        # the ONNX session does all inference.
+        from .byte_student import ByteStudentConfig, OnnxByteStudent
+        from .model import MicroSplit
+
+        arch = dict(spec.extra["arch"])
+        cfg = ByteStudentConfig(
+            name=str(spec.extra.get("name", "bytestudent")),
+            dim=int(arch["dim"]), width=int(arch["width"]),
+            dilations=tuple(int(d) for d in arch["dilations"]),
+            variant=str(spec.extra.get("variant", "res")),
+            threshold=float(spec.extra["threshold"]))
+        from .byte_student import build_model
+        model = build_model(cfg, seed=0)
+        declared = int(spec.extra["receptive_field"])
+        actual = int(model.receptive_field())
+        if actual != declared:
+            raise ValueError(
+                f"student.json declares receptive field {declared} but "
+                f"arch {arch} rebuilds to {actual}; refusing to run a "
+                "student whose metadata does not match its architecture")
+        ms = MicroSplit(model, threshold=float(cfg.threshold))
+        student = OnnxByteStudent(
+            ms, Path(spec.model) / "model.onnx", threads=threads)
+
         def seg(text: str) -> List[int]:
             return offsets_to_label_positions(text,
                                               student.boundary_offsets(text))
