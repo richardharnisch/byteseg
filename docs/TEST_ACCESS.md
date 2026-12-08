@@ -33,6 +33,10 @@ and `docs/STATUS.md`.
 | B1 | built 27 Nov 2026 20:26 (previous phase; `built_at` in `index.json`) | decontamination index (`data/corpus/decontam/`, hashes of every evaluation sentence, document and 13-gram; sources in `sources.json`) | to remove evaluation text from all training data | test text is only excluded; the index holds hashes, no text |
 | B2 | 8 Dec, Vibe runs q5 and q6 | the corruption and view code was checked against the benchmark's own corrupted files (40,463 test sentences, 20 files) | to prove our training-time corruption is SaT's exactly | text processing only; no model was run, no setting chosen from scores |
 | B3 | 8 Dec, Vibe run q11 | UD dev vs test overlap assertion (hash comparison) | to guarantee dev selection data contains no eligible test sentence | hashes only |
+| B4 | 8 Dec 13:15 UTC, lead | Thai test files (ud, opus100, ted2020, clean and corrupted): counts of sentences eligible for the exact-sentence hash and long enough for a 13-gram, under the word and the character rule | decontamination coverage (D12) | counts only; no text printed or stored |
+| B5 | 8 Dec 16:21 to 16:27 UTC, lead | decontamination index rebuilt from all benchmark files (D12); Thai self-check (every eligible Thai ud and opus100 test sentence measured as a document) | rebuild with Thai at character level | hashes and counts only |
+| B6 | 8 Dec about 16:24 UTC, lead | normalized exact-sentence overlap of UD 2.19 dev (14 treebanks) with every benchmark file of the 10 G0a languages | review R2 M2 (D14) | counts per treebank; the first 60 characters of up to 2 overlapping sentences per treebank were printed to the lead's session (dev sentences that are also test sentences) and are not used for any choice |
+| B7 | 8 Dec 16:34 UTC, lead | structure of the one unflagged eligible Thai opus100 sentence after B5 (fragment and pair lengths only, no text) | explain the self-check miss (R2 minor 2) | none |
 
 ## C. Rules from here on
 

@@ -232,7 +232,11 @@ started a large process without checking free memory); rebuilt alone at
 16:21 to 16:27 UTC (357 s): 93,866,731 n-grams, 4,001,562 sentences,
 12,513 documents, identical to the index Q21 assembled independently in
 `data/corpus/q21_check/decontam_index`; Thai self-check: UD 999 of 999
-eligible sentences flagged, OPUS100 1,842 of 1,843. Swapped in at 16:27;
+eligible sentences flagged, OPUS100 1,842 of 1,843 (the miss, checked at
+16:34: an 11-character sentence split by two internal periods into
+fragments of 4, 1 and 4 characters, so neither fragment nor pair reaches
+the 10-character minimum; R2 minor 2, fixed by Q22's fragment triples;
+acceptance for the next rebuild: 1,843 of 1,843). Swapped in at 16:27;
 the old index is refused by `load()`. A further rebuild follows Q22
 (review R2 minor fixes change the normalization), before the desktop copy
 and the full corpus build.
