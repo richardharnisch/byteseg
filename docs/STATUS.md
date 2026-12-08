@@ -45,6 +45,26 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 ## Log
 
+### 2026-12-08 02:50 UTC: first G0a evidence; referee gap for corrupted cells
+
+- G0a sat-1l-sm finished (60 cells, ~45 min at 4 threads, machine shared
+  with downloads). `compare_released.py --model sat-1l-sm`: 28 clean cells,
+  max |delta| 0.0025; 10-language macro ours 90.18 vs released 90.19
+  (-0.01).
+- Referee gap: the authors' released per-language JSONs for the -sm models
+  (`main/sat-1l-sm.json`, `sat-sm-{1l,3l,12l}.json`) contain NO
+  ud/opus100/ersatz corrupted cells; only the base models (`sat-1l.json`,
+  `sat-3l.json`, `sat-12l.json`) do. `main_table_mean/*_f.tex` are clean
+  means only. So G0a's corrupted half must be refereed with base-model
+  runs: queue `run_repro.py --models sat-1l sat-3l` (same 10 languages,
+  same results file) after the -sm run; the -sm corrupted cells can only be
+  compared with aggregate numbers printed in the SaT paper, if any.
+- `compare_released.py` uses `--model` both as our result-key prefix and
+  as the released file stem, so `sat-3l-sm` / `sat-12l-sm` cannot be
+  matched to `sat-sm-3l.json` / `sat-sm-12l.json` without a small change
+  (a `--released-stem` option): subagent task once the provider is back.
+- Provider probe at 02:25 UTC: still HTTP 402.
+
 ### 2026-12-08 01:40 UTC: provider outage; G0c launched
 
 - 01:24 UTC: Mistral returned HTTP 402 "API budget exhausted" for
