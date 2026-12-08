@@ -279,8 +279,33 @@ LABEL_ALLOW_MISSING=()
 [ "$SMOKE" = 1 ] && LABEL_ALLOW_MISSING=(--allow-missing)
 
 # ---- 1. label ------------------------------------------------------------
+# The GPU labeller needs onnxruntime-gpu with the pip CUDA 12 libraries,
+# which live in the desktop's ortgpu venv (the one bench_gpu.sh measured,
+# D15), not in .venv (CPU onnxruntime): PHASE1_LABEL_PY overrides; the
+# library path is set as in bench_gpu.sh. Lead fix after the 8 Dec smoke.
+LABEL_PY="${PHASE1_LABEL_PY:-}"
+ORTGPU_DEFAULT="$ROOT/results/distill0/ortgpu_probe/.venv_ortgpu/bin/python"
+if [ -z "$LABEL_PY" ]; then
+  if [ "$LABEL_ENGINE" = onnxgpu ] && [ -x "$ORTGPU_DEFAULT" ]; then
+    LABEL_PY="$ORTGPU_DEFAULT"
+  else
+    LABEL_PY="$PY"
+  fi
+fi
+LABEL_ENV=()
+if [ "$LABEL_ENGINE" = onnxgpu ]; then
+  _site=$("$LABEL_PY" -c "import site; print(site.getsitepackages()[0])" 2>/dev/null || true)
+  _nv=$(ls -d "$_site"/nvidia/*/lib 2>/dev/null | tr '\n' ':')
+  LABEL_ENV=(env "LD_LIBRARY_PATH=${_nv}${LD_LIBRARY_PATH:-}")
+  if [ "$DRY_RUN" != 1 ] && ! "${LABEL_ENV[@]}" "$LABEL_PY" -c "import onnxruntime as o, sys; sys.exit(0 if 'CUDAExecutionProvider' in o.get_available_providers() else 1)" 2>/dev/null; then
+    log "REFUSING: --label-engine onnxgpu but $LABEL_PY has no CUDAExecutionProvider (set PHASE1_LABEL_PY to the onnxruntime-gpu venv)"
+    exit 2
+  fi
+fi
+log "label python: $LABEL_PY ($([ ${#LABEL_ENV[@]} -gt 0 ] && echo 'pip CUDA libs on LD_LIBRARY_PATH' || echo 'default env'))"
+
 label_phase() {
-  "$PY" scripts/student/phase1_label.py \
+  "${LABEL_ENV[@]}" "$LABEL_PY" scripts/student/phase1_label.py \
     --p1-view "$P1_VIEW" --work "$WORK" \
     --teachers $TEACHERS --langs $LANGS \
     --label-chars "$LABEL_CHARS" --engine "$LABEL_ENGINE" \
