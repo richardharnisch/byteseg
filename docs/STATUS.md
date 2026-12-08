@@ -139,6 +139,19 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D14 (16:25 UTC): selection sets are filtered against the benchmark; the
+pilot corpus is retired.** Review R2 (`docs/reviews/code/2026-12-08_R2_data_decontam.md`)
+M2: UD 2.19 dev was never checked against the benchmark; measured 12
+eligible and 140 short overlaps among its 27,654 sentences (German-GSD 8,
+Polish-PDB 2, French-GSD 1, Turkish-BOUN 1). From now on every selection
+set (UD 2.13 and 2.19 dev, web dev, `data/sateval/devsets`) has every
+sentence whose normalized form occurs in any benchmark file of its
+language removed (eligible or short; clean, corrupted, code-switching),
+with an assertion where it is loaded (Q22). M3: the distill0 pilot corpus
+(`data/distill_pilot`) was decontaminated only by a raw substring match
+against UD 2.19; it is retired from the main line. G0c's FAIL is
+unaffected: leaked test text could only have raised A1's dev scores.
+
 **D13 (16:24 UTC, before any student has been evaluated on test data):
 G0c FAIL and G0b's numbers move the main line to byte-level students and
 to BRIEF Section 9.1's fallback claim.**
@@ -376,13 +389,15 @@ total reaches USD 200; then ask the owner.
 | q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | finished, accepted (driver, test and `P1_CORPUS.md` committed with the lead's note; 14 tests re-run; check build en 3.00M chars / 911 docs, ru 3.00M / 649 docs, zero newlines, decontamination drops logged; full build about 4 h alone on the desktop) | 2.11 |
 | q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | stopped by the lead 13:04:17 (SIGTERM to vibe PID 129160; its desktop profiler PIDs 12552/12553 killed) to keep the desktop exclusive for G0c (D11); uncommitted work kept for a follow-up run | 4.73 |
 | q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
-| q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | running | |
-| q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | running | |
-| **December total** | | | | **45.30** |
+| q17b-gpu-finish | 2026-12-08 13:08 | Q17b finish Q17's GPU training and labelling paths, CODESERVER ONLY (no desktop access, D11); fp32 conversion of the fp16 SaT ONNX (Q17's finding: all 55 initializers FLOAT16, teacher at 96% of the 1660's fp16 ceiling); `bench_gpu.sh` for the lead after G0c (max-price 6) | stopped at its price limit (190 steps), work uncommitted, review pending; at 13:26 the lead capped its processes' address space at 4 GiB (`prlimit`) after repeated OOM kills of 2 to 10 GB python processes on codeserver from 12:51 on (likely Q17's and Q17b's CPU reference runs) | 6.03 |
+| q21-full-corpus-driver | 2026-12-08 13:10 | Q21 one corpus build for all 85 languages: `--plan full` (tier budgets), `--jobs N` with a start-only memory guard, Phase-1 prefix view, 3-language check build on codeserver; no desktop access (max-price 5) | stopped at its price limit (124 steps), work uncommitted, review pending | 5.04 |
+| r2-data-decontam-review | 2026-12-08 13:14 | R2 review of the training-data pipeline and decontamination, Mistral Large 4 high, export of `af9d52c` (max-price 5) | finished: 3 major issues (Thai, UD 2.19 dev overlap, pilot corpus), all confirmed; filed `docs/reviews/code/2026-12-08_R2_data_decontam.md` with the lead's response; D12, D14 | 0.69 |
+| **December total** | | | | **57.06** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
-USD 0.006 together. Cross-check 13:06 UTC: the sum of `cost_usd` over all
-24 `export.json` files is 45.30, equal to the table (summed by command).
+USD 0.006 together. Cross-check 16:25 UTC: the sum of `cost_usd` over all
+27 `export.json` files is 57.07 (the table rounds per row; summed by
+command).
 
 ## Log
 
