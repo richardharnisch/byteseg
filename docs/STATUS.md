@@ -13,9 +13,9 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Gate | Item | Status |
 |---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | RUNNING since 01:36 UTC (teacher phase, es onward) |
-| G0b | timing of students against optimized SaT | not run |
-| G0a | SaT reproduction, 10-language subset | not run |
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | BLOCKED by a code bug (see Blockers); en/de/fr targets intact |
+| G0b | timing of students against optimized SaT | not run; needs an idle machine (after downloads) and `rebuild_caches.sh speed2-onnx` |
+| G0a | SaT reproduction, 10-language subset | RUNNING since 01:52 UTC (moved ahead of G0b because G0c is blocked) |
 
 ## Blockers
 
@@ -23,12 +23,24 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   `zai-glm-5-3`, since 01:24 UTC). All subagents died; a probe failed the
   same way. Owner item 0 in `OWNER_ACTION_NEEDED.md`. Retry a probe
   delegation every hour or so.
+- **G0c stopped on a bug in `scripts/distill0/_common.py:savez_atomic`**
+  (01:47 UTC, teacher phase, language es). It passes
+  `corr_train_map.npz.tmp` to `np.savez_compressed`, which appends `.npz`
+  and writes `corr_train_map.npz.tmp.npz`; the following rename of
+  `...npz.tmp` then fails (FileNotFoundError). `blocks.py` uses the same
+  function, so every later phase would fail too. The laptop's en/de/fr maps
+  must have been written by an earlier version of this helper. Fix (first
+  delegation once the provider is back): save through an open file handle
+  or a temp name ending in `.npz`, add a regression test, delete the stray
+  `data/distill_pilot/targets/es/corr_train_map.npz.tmp.npz`, then relaunch
+  G0c with `D0_THREADS=4` (es is recomputed: no `done_clean.json` yet). Not
+  patched by the orchestrator (no code; no filesystem workaround).
 
 ## Running jobs
 
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
-| G0c driver (heavy, 4 threads) | 2026-12-08 01:36 UTC | driver 37727 (`results/distill0/driver.pid`), Hermes proc_974405a70c1b | `D0_THREADS=4 HF_HUB_OFFLINE=1 bash scripts/distill0/run_full.sh` | `results/distill0/driver_codeserver.log`, `results/distill0/logs/<phase>.log` |
+| G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC | `results/sateval/repro/subset10_main.pid`, Hermes proc_4bb647632da4 | `HF_HOME=~/.cache/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 | setup chain (light, nice 19) | 2026-12-08 01:38 UTC | Hermes proc_d24efc81f9f1 | fetch_assets hf hf-sateval; make_envs fullpunct sateval corpus trankit; fetch_assets git ud-tarballs eval-ud sepp trankit udpipe tweets stanza nltk home-models misc (NLTK_DATA and ERSATZ under ~/.cache) | `results/setup_codeserver/setup_chain.log` |
 
 ## Log
