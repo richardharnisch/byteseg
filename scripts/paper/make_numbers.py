@@ -296,6 +296,56 @@ def d20_macros(root: Path) -> list[Macro]:
     ]
 
 
+G0A_CLEAN = [Path(f"results/sateval/repro/compare_{m}.json")
+             for m in ("sat-1l-sm", "sat-3l-sm", "sat-12l-sm")]
+G0A_CORR = Path("results/sateval/repro/compare_sat-3l_sacrene.json")
+
+
+def g0a_macros(root: Path) -> list[Macro]:
+    """Gate G0a (docs/STATUS.md): the rebuilt benchmark against the
+    authors' released results (compare_released.py outputs). Clean: the
+    three -sm models on the ten-language subset; corrupted: base sat-3l at
+    threshold 0.025 on the adopted sacrene build (D19)."""
+    deltas, within, nlang = [], [], []
+    for rel in G0A_CLEAN:
+        doc = _read_json(root / rel)
+        (model, rec), = doc["models"].items()
+        c = rec["variants"]["clean"]
+        deltas.append(abs(float(c["macro_delta"])) * 100.0)
+        within.append(int(c["n_langs_within"]))
+        nlang.append(int(c["n_langs"]))
+    if len(set(nlang)) != 1:
+        raise ValueError(f"G0a: language counts differ {nlang}")
+    doc = _read_json(root / G0A_CORR)
+    (_m, rec), = doc["models"].items()
+    k = rec["variants"]["corrupted"]
+    # one recorded source file per macro (check_numbers verifies it
+    # exists); the key names the other two files the value also reads
+    src = str(G0A_CLEAN[1])
+    also = " (also " + ", ".join(r.name for r in (G0A_CLEAN[0],
+                                                  G0A_CLEAN[2])) + ")"
+    return [
+        Macro("ReproCleanMaxMacroDelta", fmt_pct(max(deltas), 2), src,
+              "G0a clean: largest |macro F1 ours - released| over sat-1l-sm,"
+              " sat-3l-sm, sat-12l-sm, points" + also, "Benchmark"),
+        Macro("ReproLangs", fmt_int(nlang[0]), src,
+              "G0a: languages in the reproduction subset" + also,
+              "Benchmark"),
+        Macro("ReproCleanLangsWithin", fmt_int(min(within)), src,
+              "G0a clean: fewest languages within 0.5 points over the three "
+              "models" + also, "Benchmark"),
+        Macro("ReproCorrOurs", fmt_pct(100.0 * float(k["macro_ours"]), 2),
+              str(G0A_CORR), "G0a corrupted (sat-3l, sacrene build): our "
+              "macro F1", "Benchmark"),
+        Macro("ReproCorrReleased",
+              fmt_pct(100.0 * float(k["macro_released"]), 2), str(G0A_CORR),
+              "G0a corrupted: the authors' released macro F1", "Benchmark"),
+        Macro("ReproCorrLangsWithin", fmt_int(int(k["n_langs_within"])),
+              str(G0A_CORR), "G0a corrupted: languages within 0.5 points",
+              "Benchmark"),
+    ]
+
+
 def collect_macros(sources: Sources) -> list[Macro]:
     macros: list[Macro] = []
     root = sources.root
@@ -357,6 +407,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
 
     macros += hardware_macros(sources.hardware, root)
     macros += d20_macros(root)
+    macros += g0a_macros(root)
 
     seen: set[str] = set()
     for macro in macros:

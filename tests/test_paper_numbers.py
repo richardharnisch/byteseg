@@ -106,6 +106,20 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
         json.dumps({"langs": {"th": {"drop_by_run_threshold": {
             "26": {"docs_dropped": 0.05}}}}}), encoding="utf-8")
 
+    # G0a compare_released outputs (synthetic values)
+    repro = tmp_path / "results/sateval/repro"
+    repro.mkdir(parents=True)
+    for m, d in (("sat-1l-sm", -0.0001), ("sat-3l-sm", 0.0004),
+                 ("sat-12l-sm", 0.0005)):
+        (repro / f"compare_{m}.json").write_text(json.dumps({"models": {
+            m: {"variants": {"clean": {"macro_delta": d, "n_langs": 10,
+                                       "n_langs_within": 10}}}}}),
+            encoding="utf-8")
+    (repro / "compare_sat-3l_sacrene.json").write_text(json.dumps({
+        "models": {"sat-3l": {"variants": {"corrupted": {
+            "macro_ours": 0.6118, "macro_released": 0.6040,
+            "n_langs_within": 4}}}}}), encoding="utf-8")
+
     sources = make_numbers.Sources(
         root=tmp_path,
         corpus_md=corpus_md,

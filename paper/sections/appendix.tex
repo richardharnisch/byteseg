@@ -5,6 +5,11 @@
 
 \section{Reproducing the corrupted benchmark}
 \label{app:repro}
+With the sacremoses build, SaT's base model sat-3l at threshold 0.025
+scores a corrupted macro F1 of \ReproCorrOurs{} on the
+\ReproLangs{} reproduction languages, against \ReproCorrReleased{} in
+the authors' released results; \ReproCorrLangsWithin{} of
+\ReproLangs{} languages are within half a point.
 % TODO(results): per-cell table of SaT-3L (threshold 0.025) on the 28
 % corrupted cells of the ten reproduction languages: released, Perl Moses
 % without escaping, sacremoses without escaping
@@ -26,7 +31,9 @@ warm-up pass and five timed passes, each measured with Python's
 end offsets; we report the median and the minimum and maximum. Before the
 warm-up and before every repetition, the harness waits until the
 one-minute load average, minus an estimate of its own recent activity, is
-below 1.5. A repetition is repeated if the wall clock and the
+below 1.5, and it refuses to run while the processor's turbo mode is
+off or its frequency is capped; every record stores these power
+settings. A repetition is repeated if the wall clock and the
 performance counter disagree, which indicates that the machine was
 suspended. Latency is the median of 30 calls on a single string of 100 or
 1,000 characters taken from the English EWT test text, on one thread.

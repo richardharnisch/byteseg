@@ -41,3 +41,11 @@
 \newcommand{\HwOnnxRuntimeVersion}{1.32.0} % results/hardware/codeserver.json: packages.onnxruntime (installed version)
 \newcommand{\HwPyTorchVersion}{2.7.1+cpu} % results/hardware/codeserver.json: packages.pytorch (installed version)
 \newcommand{\HwTransformersVersion}{4.51.3} % results/hardware/codeserver.json: packages.transformers (installed version)
+
+% --- Benchmark -----------------------------------------------------------
+\newcommand{\ReproCleanMaxMacroDelta}{0.05} % results/sateval/repro/compare_sat-3l-sm.json: G0a clean: largest |macro F1 ours - released| over sat-1l-sm, sat-3l-sm, sat-12l-sm, points (also compare_sat-1l-sm.json, compare_sat-12l-sm.json)
+\newcommand{\ReproLangs}{10} % results/sateval/repro/compare_sat-3l-sm.json: G0a: languages in the reproduction subset (also compare_sat-1l-sm.json, compare_sat-12l-sm.json)
+\newcommand{\ReproCleanLangsWithin}{10} % results/sateval/repro/compare_sat-3l-sm.json: G0a clean: fewest languages within 0.5 points over the three models (also compare_sat-1l-sm.json, compare_sat-12l-sm.json)
+\newcommand{\ReproCorrOurs}{61.18} % results/sateval/repro/compare_sat-3l_sacrene.json: G0a corrupted (sat-3l, sacrene build): our macro F1
+\newcommand{\ReproCorrReleased}{60.40} % results/sateval/repro/compare_sat-3l_sacrene.json: G0a corrupted: the authors' released macro F1
+\newcommand{\ReproCorrLangsWithin}{4} % results/sateval/repro/compare_sat-3l_sacrene.json: G0a corrupted: languages within 0.5 points

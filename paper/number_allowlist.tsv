@@ -50,3 +50,4 @@ literal	file	reason	source
 38	paper/sections/appendix.tex	D20 rule constant: span of NGRAM_RUN_MIN + 12 = 38 characters (th, km, my)	src/microsplit/corpus.py NGRAM_RUN_MIN = 26 (docs/STATUS.md D20)
 10	paper/sections/appendix.tex	D20 rule constant: shortest space-delimited exact-sentence candidate, 10 characters	src/microsplit/corpus.py EXACT_SENT_MIN_CHARS_NOWS = 10
 37	paper/sections/appendix.tex	D20 rule constant: longest space-delimited exact-sentence candidate, 37 characters	src/microsplit/corpus.py (NGRAM_RUN_MIN + NGRAM_N - 2)
+0.025	paper/sections/appendix.tex	decision threshold of SaT base (non -sm) models in the authors' evaluation, used for the G0a corrupted referee	docs/STATUS.md D3; results/sateval/repro/referee_sat3l_sacrene.json
