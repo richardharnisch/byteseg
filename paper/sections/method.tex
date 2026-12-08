@@ -30,24 +30,38 @@ set are removed before training (Appendix~\ref{app:decontam}).
 % statistics from the data manifest.
 
 \paragraph{Student.}
-The student keeps SaT's subword tokenizer, so that a token's boundary
-probability can be read off at the last character of its span, as SaT
-does. Its embedding table is the projection of SaT's table onto its first
-$d$ principal components; the table costs memory but no arithmetic. On top
-sit $L$ pre-norm transformer layers of width $d$ whose attention is
-restricted to a window of $W$ tokens around each position
-\citep{beltagy2020longformerlongdocumenttransformer}, and a linear
-classifier. The loss is binary cross-entropy against the soft targets.
-% TODO(results): (L, d, W) per operating point and their MFLOPs per
-% character from results/speed2/students.json.
+The student reads the UTF-8 bytes of the text and needs no tokenizer.
+Students that keep SaT's subword tokenizer and shrink only the
+transformer on top of it stay far below a tenfold speed-up however small
+the transformer becomes, because tokenization and the mapping between
+tokens and characters then dominate the run time
+(\S\ref{sec:analysis}).
+% TODO(results): best subword student vs the bar, and the tokenizer-only
+% throughput, from the P3 speed run (D7), as macros.
+Each byte is embedded in $d$ dimensions and projected to width $w$. A
+stack of residual blocks follows, each a convolution of kernel width
+three with dilation doubling from block to block, normalization and a
+GELU; a pointwise classifier gives one boundary logit per byte. Dilated
+convolutions give a receptive field that grows exponentially with depth
+at a cost linear in the length of the text
+\citep{kalchbrenner2017neuralmachinetranslationlinear}; the field is
+centred, so the model sees the same number of bytes on either side of a
+candidate boundary. The teacher's probability for a character becomes
+the target of the last byte of its encoding, gold boundaries are hard
+targets, and the loss is binary cross-entropy.
+% TODO(results): (d, w, dilations), receptive field and multiply-
+% accumulates per byte of the chosen student(s), from the Phase-1 choice
+% (docs/STATUS.md); how non-final bytes of multi-byte characters enter
+% the loss (Q23 trainer).
 
 \paragraph{One-pass inference.}
 SaT scores text in windows of 512 tokens that overlap and averages the
 overlapping predictions; at the default stride of 64 every token is
-scored up to eight times. The student cuts text into chunks of $C$ tokens
-that overlap by $W-1$ tokens and keeps from each chunk only the positions
-whose full attention window lies inside it. Every token is scored exactly
-once, and the overlap serves as context only. Pre- and post-processing
-(one tokenizer call per batch, vectorized mapping from tokens to
-characters and from probabilities to sentence ends) is shared with our
-SaT pipeline, so measured speed differences come from the models.
+scored up to eight times. The student cuts the byte sequence into chunks
+that overlap by its receptive field and keeps from each chunk only the
+positions whose full receptive field lies inside it. Every byte is scored
+exactly once, the overlap serves as context only, and the cost per byte
+is a constant number of multiply-accumulates. The probabilities of the
+last bytes of characters are read off as character probabilities and
+thresholded. Both systems are timed end to end, from a string to sentence
+offsets, with their pre- and post-processing included.
