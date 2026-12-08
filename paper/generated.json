@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "comment": [
+  "Control file for the paper's generated tables and figures.",
+  "'config' is hand-maintained: it names, per table and figure, the result",
+  "files and systems each output is built from (like",
+  "paper/number_allowlist.tsv it names files and systems, never a measured",
+  "number).  'outputs' is the manifest: make_tables.py and make_figures.py",
+  "rewrite it on every run, and scripts/paper/check_numbers.py regenerates",
+  "every file named in it into a temporary directory and fails if the",
+  "committed file differs.",
+  "Until the real result files exist, inputs.kind is \"synthetic\": the",
+  "inputs are the seeded synthetic placeholder tree written by",
+  "scripts/paper/make_tables.py in the exact formats of the real result",
+  "files, and every generated file is marked SYNTHETIC.  To switch to the",
+  "real results, set inputs.kind to \"results\" (the roots under",
+  "inputs.results already name the real layout) and regenerate."
+ ],
+ "config": {
+  "threads": {
+   "one": 1,
+   "all_cores": 4
+  },
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "no_space_langs": [
+   "zh",
+   "ja",
+   "th",
+   "km",
+   "my"
+  ],
+  "script_order": [
+   "Latin",
+   "Cyrillic",
+   "Devanagari",
+   "Hangul",
+   "CJK"
+  ],
+  "inputs": {
+   "kind": "synthetic",
+   "synthetic": {
+    "seed": 20261208,
+    "langs": [
+     "en",
+     "de",
+     "ru",
+     "hi",
+     "ko",
+     "zh",
+     "ja",
+     "th",
+     "km",
+     "my"
+    ],
+    "variants": [
+     "clean",
+     "corrupted"
+    ]
+   },
+   "results": {
+    "cells_root": "results/final/test",
+    "compare_dir": "results/final/compare",
+    "timing_dir": "results/speed2/timing"
+   }
+  },
+  "tables": {
+   "main": {
+    "points": {
+     "A": {
+      "sat": {
+       "system": "fastsat:sat-3l-sm:s256:fp32",
+       "timing": "fastsat__sat-3l-sm__s256b32fp32",
+       "label": "SaT-3L (s256, fp32)"
+      },
+      "student": {
+       "system": "student:syn/student_a",
+       "timing": "student__student_a__fp32",
+       "label": "Student A"
+      },
+      "compare": "student_a_vs_sat_a.json"
+     },
+     "B": {
+      "sat": {
+       "system": "fastsat:sat-12l-sm:s256:fp32",
+       "timing": "fastsat__sat-12l-sm__s256b32fp32",
+       "label": "SaT-12L (s256, fp32)"
+      },
+      "student": {
+       "system": "student:syn/student_b",
+       "timing": "student__student_b__fp32",
+       "label": "Student B"
+      },
+      "compare": "student_b_vs_sat_b.json"
+     }
+    }
+   },
+   "speed": {
+    "systems": [
+     {
+      "label": "wtpsplit default",
+      "timing": "wtpsplit__sat-3l-sm__s64b32"
+     },
+     {
+      "label": "SaT-3L fp32",
+      "timing": "fastsat__sat-3l-sm__s256b32fp32",
+      "latency": "fastsat__sat-3l-sm__s256b32fp32__latency"
+     },
+     {
+      "label": "SaT-3L int8",
+      "timing": "fastsat__sat-3l-sm__s256b32int8pc"
+     },
+     {
+      "label": "Student A",
+      "timing": "student__student_a__fp32",
+      "latency": "student__student_a__fp32__latency"
+     },
+     {
+      "label": "Student B",
+      "timing": "student__student_b__fp32",
+      "latency": "student__student_b__fp32__latency"
+     }
+    ]
+   },
+   "baselines": {
+    "tools": [
+     {
+      "label": "PySBD",
+      "system": "tool:pysbd:default:pysbd-0.3.4"
+     },
+     {
+      "label": "spaCy senter",
+      "system": "tool:spacy:senter:spacy-3.8.4"
+     },
+     {
+      "label": "UDPipe 1",
+      "system": "tool:udpipe:tokenize:udpipe-1.2.0"
+     }
+    ],
+    "reference": [
+     {
+      "label": "SaT-3L (s256, fp32)",
+      "system": "fastsat:sat-3l-sm:s256:fp32"
+     },
+     {
+      "label": "Student A",
+      "system": "student:syn/student_a"
+     }
+    ]
+   },
+   "perlang": {
+    "sat": {
+     "system": "fastsat:sat-3l-sm:s256:fp32",
+     "label": "SaT"
+    },
+    "student": {
+     "system": "student:syn/student_a",
+     "label": "Student"
+    },
+    "langs": [
+     "en",
+     "de",
+     "ru",
+     "hi",
+     "ko",
+     "zh",
+     "ja",
+     "th",
+     "km",
+     "my"
+    ]
+   },
+   "ablations": {
+    "main_student": {
+     "label": "Student A (main)"
+    },
+    "rows": [
+     {
+      "label": "clean-view targets only",
+      "compare": "student_a_clean_vs_student_a.json",
+      "a": "student:syn/student_a_clean",
+      "b": "student:syn/student_a"
+     }
+    ]
+   }
+  },
+  "figures": {
+   "speed_accuracy": {
+    "threads_for_x": 1,
+    "pareto_group": "sat_frontier",
+    "groups": {
+     "sat_frontier": {
+      "label": "SaT frontier",
+      "systems": [
+       {
+        "label": "sat-1l s64 fp32",
+        "system": "fastsat:sat-1l-sm:s64:fp32",
+        "timing": "fastsat__sat-1l-sm__s64b32fp32"
+       },
+       {
+        "label": "sat-1l s256 fp32",
+        "system": "fastsat:sat-1l-sm:s256:fp32",
+        "timing": "fastsat__sat-1l-sm__s256b32fp32"
+       },
+       {
+        "label": "sat-3l s64 fp32",
+        "system": "fastsat:sat-3l-sm:s64:fp32",
+        "timing": "fastsat__sat-3l-sm__s64b32fp32"
+       },
+       {
+        "label": "sat-3l s256 fp32",
+        "system": "fastsat:sat-3l-sm:s256:fp32",
+        "timing": "fastsat__sat-3l-sm__s256b32fp32"
+       },
+       {
+        "label": "sat-3l s256 int8",
+        "system": "fastsat:sat-3l-sm:s256:int8pc",
+        "timing": "fastsat__sat-3l-sm__s256b32int8pc"
+       },
+       {
+        "label": "sat-3l s512 fp32",
+        "system": "fastsat:sat-3l-sm:s512:fp32",
+        "timing": "fastsat__sat-3l-sm__s512b32fp32"
+       },
+       {
+        "label": "sat-12l s256 fp32",
+        "system": "fastsat:sat-12l-sm:s256:fp32",
+        "timing": "fastsat__sat-12l-sm__s256b32fp32"
+       }
+      ]
+     },
+     "wtpsplit_default": {
+      "label": "wtpsplit default",
+      "systems": [
+       {
+        "label": "SaT.split default (s64)",
+        "system": "wtpsplit:sat-3l-sm",
+        "timing": "wtpsplit__sat-3l-sm__s64b32"
+       }
+      ]
+     },
+     "tools": {
+      "label": "Tools",
+      "systems": [
+       {
+        "label": "PySBD",
+        "system": "tool:pysbd:default:pysbd-0.3.4",
+        "timing": "tool__pysbd__default"
+       },
+       {
+        "label": "spaCy senter",
+        "system": "tool:spacy:senter:spacy-3.8.4",
+        "timing": "tool__spacy__senter"
+       },
+       {
+        "label": "UDPipe 1",
+        "system": "tool:udpipe:tokenize:udpipe-1.2.0",
+        "timing": "tool__udpipe__tokenize"
+       }
+      ]
+     },
+     "students": {
+      "label": "Students",
+      "systems": [
+       {
+        "label": "Student A",
+        "system": "student:syn/student_a",
+        "timing": "student__student_a__fp32"
+       },
+       {
+        "label": "Student B",
+        "system": "student:syn/student_b",
+        "timing": "student__student_b__fp32"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "outputs": {
+  "tables": [
+   {
+    "path": "paper/tables/main.tex",
+    "table": "main",
+    "synthetic": true,
+    "sha256": "63f24b30922afde775bdd94753319ef8f314cc8a0b8dded5bbeb2b64bd9407ef"
+   },
+   {
+    "path": "paper/tables/speed.tex",
+    "table": "speed",
+    "synthetic": true,
+    "sha256": "4a7a4815c884b0416e162c7996d8647f0e1bf6204622b0b1db6c9324ae94e41b"
+   },
+   {
+    "path": "paper/tables/baselines.tex",
+    "table": "baselines",
+    "synthetic": true,
+    "sha256": "4e7b8fdea69b36a836652d0534a75cf7096a90e9c9b06c21bdcffb00e1e6d8c6"
+   },
+   {
+    "path": "paper/tables/perlang.tex",
+    "table": "perlang",
+    "synthetic": true,
+    "sha256": "995dd2bba07252267f3b6cc7b3129bc907b67143df7ea8c266e65a99f4b78207"
+   },
+   {
+    "path": "paper/tables/ablations.tex",
+    "table": "ablations",
+    "synthetic": true,
+    "sha256": "4bc5b5df0ed45c49c6e93cb108ba9b93aa58cfbfb266a0a5479374d5a3e56d01"
+   }
+  ],
+  "figures": [
+   {
+    "path": "paper/figures/speed_accuracy.pdf",
+    "figure": "speed_accuracy",
+    "sidecar": "paper/figures/speed_accuracy.json",
+    "synthetic": true,
+    "sha256": "8c746a7a70eb1bc8161efbb6daddb5abf7406a31a04095b8586c1e38365eb257",
+    "sidecar_sha256": "7d7b10e551b4ed7964dd3ee8461cf5019f07e72eb303519dc35eb8641c0c87b5"
+   }
+  ]
+ }
+}

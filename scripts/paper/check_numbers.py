@@ -15,6 +15,11 @@ failure otherwise:
    (1em, 0.5\\textwidth inside commands) are ignored; identifiers such as
    sat-3l-sm or i7-1195G7 are not numeric literals.
 5. Every allowlist entry still occurs in its file (no stale entries).
+6. Every generated table and figure sidecar named in the manifest
+   paper/generated.json is regenerated into a temporary directory from the
+   same config and inputs and matches the committed file byte for byte,
+   and no file sits in paper/tables/ or paper/figures/ that the config and
+   the manifest do not produce.
 
 If the prose needs a number that has NO committed result file behind it, do
 not invent one: the checker must stay red until a result file exists (the
@@ -24,6 +29,7 @@ and cited external facts, never for this paper's own measurements).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import sys
 import tempfile
@@ -151,6 +157,127 @@ def parse_numbers_tex(text: str, path: Path) -> dict[str, tuple[str, str, str]]:
         name, value, source, key = m.groups()
         macros[name] = (value, source, key)
     return macros
+
+
+def check_generated(paper_dir: Path, root: Path) -> tuple[list[str], list[str]]:
+    """Check 6: the generated tables and figures vs paper/generated.json.
+
+    The manifest (written by make_tables.py / make_figures.py) names every
+    generated file; this regenerates all of them into a temporary directory
+    from the same config and inputs and fails if any committed file differs,
+    if a named file is missing, if the manifest's recorded sha256 disagrees
+    with the committed file, or if a file sits in paper/tables/ or
+    paper/figures/ that the config does not produce.
+
+    A paper without a manifest and without generated files passes silently
+    (nothing to check); generated files without a manifest fail.
+    """
+    import make_tables
+
+    failures: list[str] = []
+    ok: list[str] = []
+    manifest = paper_dir / "generated.json"
+    generated_dirs = [d for d in ("tables", "figures")
+                      if (paper_dir / d).is_dir()]
+    generated_files = sorted(
+        (p.relative_to(root).as_posix()
+         for d in generated_dirs
+         for p in (paper_dir / d).iterdir()
+         if p.is_file() and p.name != "README.md"))
+    if not manifest.is_file():
+        if generated_files:
+            failures.append(
+                "paper/tables or paper/figures contain generated files but "
+                "the manifest paper/generated.json is missing (run "
+                "scripts/paper/make_tables.py and make_figures.py)")
+        return failures, ok
+
+    try:
+        doc = make_tables.load_config(manifest)
+        config = doc.get("config")
+        if config is None:
+            raise ValueError("misses the 'config' section")
+        make_tables.validate_config(config)
+        recorded = make_tables.manifest_entries(doc)
+    except ValueError as e:
+        failures.append(f"paper/generated.json: {e}")
+        return failures, ok
+    if not recorded:
+        failures.append("paper/generated.json: no generated outputs recorded "
+                        "(run scripts/paper/make_tables.py and "
+                        "make_figures.py)")
+        return failures, ok
+
+    with tempfile.TemporaryDirectory(prefix="generated_regen_") as td:
+        tmp = Path(td)
+        regenerated: dict[str, Path] = {}
+        try:
+            for entry in make_tables.generate_tables(config, root,
+                                                     tmp / "tables"):
+                regenerated[entry["path"]] = (
+                    tmp / "tables" / Path(entry["path"]).name)
+            if config.get("figures"):
+                import make_figures
+                for entry in make_figures.generate_figure(config, root,
+                                                          tmp / "figures"):
+                    regenerated[entry["path"]] = (
+                        tmp / "figures" / Path(entry["path"]).name)
+                    regenerated[entry["sidecar"]] = (
+                        tmp / "figures" / Path(entry["sidecar"]).name)
+        except (ValueError, KeyError, TypeError, OSError) as e:
+            failures.append(
+                f"regenerating the tables/figures from paper/generated.json "
+                f"failed: {e}")
+            return failures, ok
+
+        for path, regen in sorted(regenerated.items()):
+            committed = root / path
+            if not committed.is_file():
+                failures.append(f"{path}: named by the config but missing "
+                                "from the repository")
+            elif committed.read_bytes() != regen.read_bytes():
+                failures.append(
+                    f"{path} does not match a fresh regeneration "
+                    "(hand-edited, or an input changed; run "
+                    "scripts/paper/make_tables.py / make_figures.py and "
+                    "review the diff)")
+            else:
+                ok.append(f"{path} matches a fresh regeneration")
+
+    named = set(regenerated)
+    for entry in recorded:
+        for key in ("path", "sidecar"):
+            path = entry.get(key)
+            if not path:
+                continue
+            committed = root / path
+            if not committed.is_file():
+                failures.append(f"{path}: recorded in paper/generated.json "
+                                "but missing from the repository")
+                continue
+            sha_key = ("sha256" if key == "path" else "sidecar_sha256")
+            if entry.get(sha_key) and \
+                    entry[sha_key] != hashlib.sha256(
+                        committed.read_bytes()).hexdigest():
+                failures.append(
+                    f"{path}: sha256 recorded in paper/generated.json "
+                    f"({entry[sha_key][:12]}...) does not match the "
+                    "committed file (the manifest is stale; regenerate)")
+            if path not in named:
+                failures.append(
+                    f"{path}: recorded in paper/generated.json but no "
+                    "longer produced by the config (stale manifest entry)")
+    for path in generated_files:
+        if path not in named:
+            failures.append(
+                f"{path}: sits in paper/tables or paper/figures but is not "
+                "produced by the config in paper/generated.json "
+                "(hand-written or stale; do not edit generated files)")
+    if failures:
+        return failures, ok
+    ok.append(f"all {len(named)} generated tables and figures match the "
+              "manifest and a fresh regeneration")
+    return failures, ok
 
 
 def run_check(
@@ -282,6 +409,11 @@ def run_check(
             f"{literal_count} numeric literals in paper/sections are "
             f"allowlisted ({len(entries)} entries, none stale)"
         )
+
+    # --- 6. generated tables and figures vs the manifest -----------------
+    gen_failures, gen_ok = check_generated(paper_dir, root)
+    failures += gen_failures
+    ok += gen_ok
     return failures, ok
 
 

@@ -1,0 +1,740 @@
+"""Tests for the paper's generated tables and figures (scripts/paper/).
+
+make_tables.py and make_figures.py are exercised on synthetic result files
+in tmp_path, in the exact formats of the real result files (per-cell JSONs,
+coverage JSONs, compare JSONs, per-config timing JSONs): the committed
+placeholder mode (inputs.kind == "synthetic", the seeded tree written by
+make_tables itself) and the real-results mode (inputs.kind == "results", a
+hand-built minimal tree).  The last tests pin the real repository state:
+every committed placeholder must regenerate byte for byte.
+"""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts" / "paper"))
+
+import check_numbers  # noqa: E402
+import make_figures  # noqa: E402
+import make_numbers  # noqa: E402
+import make_tables as mt  # noqa: E402
+
+
+# ------------------------------------------------------------- test configs
+LANGS = ["en", "de", "ru", "zh", "ja"]           # zh/ja = no-space languages
+DATASETS = ["ud", "opus100", "ersatz"]
+SAT = "fastsat:sat-3l-sm:s256:fp32"
+SAT_TIMING = "fastsat__sat-3l-sm__s256b32fp32"
+STU = "student:syn/student_a"
+STU_TIMING = "student__student_a__fp32"
+
+
+def build_doc(*, seed=20261208, langs=None, kind="synthetic") -> dict:
+    """A small control file in the committed paper/generated.json format."""
+    langs = list(langs or LANGS)
+    return {
+        "version": 1,
+        "comment": ["test control file"],
+        "config": {
+            "threads": {"one": 1, "all_cores": 4},
+            "datasets": list(DATASETS),
+            "no_space_langs": ["zh", "ja", "th", "km", "my"],
+            "script_order": ["Latin", "Cyrillic", "Devanagari", "Hangul",
+                             "CJK"],
+            "inputs": {
+                "kind": kind,
+                "synthetic": {"seed": seed, "langs": langs,
+                              "variants": ["clean", "corrupted"]},
+                "results": {"cells_root": "results/final/test",
+                            "compare_dir": "results/final/compare",
+                            "timing_dir": "results/speed2/timing"},
+            },
+            "tables": {
+                "main": {
+                    "points": {
+                        "A": {
+                            "sat": {"system": SAT, "timing": SAT_TIMING,
+                                    "label": "SaT-3L"},
+                            "student": {"system": STU, "timing": STU_TIMING,
+                                        "label": "Student A"},
+                            "compare": "student_a_vs_sat_a.json",
+                        }
+                    }
+                },
+                "speed": {
+                    "systems": [
+                        {"label": "wtpsplit default",
+                         "timing": "wtpsplit__sat-3l-sm__s64b32"},
+                        {"label": "SaT-3L", "timing": SAT_TIMING,
+                         "latency": f"{SAT_TIMING}__latency"},
+                        {"label": "Student A", "timing": STU_TIMING,
+                         "latency": f"{STU_TIMING}__latency"},
+                    ]
+                },
+                "baselines": {
+                    "tools": [
+                        {"label": "PySBD",
+                         "system": "tool:pysbd:default:pysbd-0.3.4"},
+                        {"label": "UDPipe 1",
+                         "system": "tool:udpipe:tokenize:udpipe-1.2.0"},
+                    ],
+                    "reference": [
+                        {"label": "SaT-3L", "system": SAT},
+                        {"label": "Student A", "system": STU},
+                    ],
+                },
+                "perlang": {
+                    "sat": {"system": SAT, "label": "SaT"},
+                    "student": {"system": STU, "label": "Student"},
+                    "langs": langs,
+                },
+                "ablations": {
+                    "main_student": {"label": "Student A (main)"},
+                    "rows": [
+                        {"label": "clean-view targets only",
+                         "compare": "student_a_clean_vs_student_a.json",
+                         "a": "student:syn/student_a_clean",
+                         "b": STU},
+                    ],
+                },
+            },
+            "figures": {
+                "speed_accuracy": {
+                    "threads_for_x": 1,
+                    "pareto_group": "sat_frontier",
+                    "groups": {
+                        "sat_frontier": {
+                            "label": "SaT frontier",
+                            "systems": [
+                                {"label": "sat-3l s64", "system": "fastsat:sat-3l-sm:s64:fp32",
+                                 "timing": "fastsat__sat-3l-sm__s64b32fp32"},
+                                {"label": "sat-3l s256", "system": SAT,
+                                 "timing": SAT_TIMING},
+                                {"label": "sat-3l s512", "system": "fastsat:sat-3l-sm:s512:fp32",
+                                 "timing": "fastsat__sat-3l-sm__s512b32fp32"},
+                            ],
+                        },
+                        "tools": {
+                            "label": "Tools",
+                            "systems": [
+                                {"label": "PySBD",
+                                 "system": "tool:pysbd:default:pysbd-0.3.4",
+                                 "timing": "tool__pysbd__default"},
+                                {"label": "UDPipe 1",
+                                 "system": "tool:udpipe:tokenize:udpipe-1.2.0",
+                                 "timing": "tool__udpipe__tokenize"},
+                            ],
+                        },
+                        "students": {
+                            "label": "Students",
+                            "systems": [
+                                {"label": "Student A", "system": STU,
+                                 "timing": STU_TIMING},
+                            ],
+                        },
+                    },
+                }
+            },
+        },
+        "outputs": {},
+    }
+
+
+def write_doc(doc: dict, path: Path) -> Path:
+    path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    return path
+
+
+def materialize(doc: dict, dest: Path) -> Path:
+    """Write the synthetic input tree of the doc's config (so the tests can
+    read the very files the tables were built from)."""
+    return mt.write_synthetic_inputs(dest, doc["config"])
+
+
+def generate_tables(doc: dict, root: Path, out: Path) -> list[dict]:
+    return mt.generate_tables(doc["config"], root, out)
+
+
+# ------------------------------------------------------------ table content
+def test_tables_generate_deterministically(tmp_path):
+    doc = build_doc()
+    out1, out2 = tmp_path / "t1", tmp_path / "t2"
+    entries1 = generate_tables(doc, tmp_path, out1)
+    entries2 = generate_tables(doc, tmp_path, out2)
+    assert [e["path"] for e in entries1] == [
+        f"paper/tables/{n}.tex"
+        for n in ("main", "speed", "baselines", "perlang", "ablations")]
+    for e in entries1:
+        assert e["synthetic"] is True
+        a = (out1 / Path(e["path"]).name).read_bytes()
+        b = (out2 / Path(e["path"]).name).read_bytes()
+        assert a == b, f"{e['path']} is not deterministic"
+    # every table starts with the SYNTHETIC marker and its inputs + sha256
+    main_tex = (out1 / "main.tex").read_text(encoding="utf-8")
+    assert "% SYNTHETIC PLACEHOLDER" in main_tex
+    assert "GENERATED FILE -- DO NOT EDIT BY HAND." in main_tex
+    assert "% Inputs (name, sha256):" in main_tex
+    assert "compare/student_a_vs_sat_a.json  sha256=" in main_tex
+    assert "timing/student__student_a__fp32__t1.json  sha256=" in main_tex
+
+
+def test_config_accepts_yaml(tmp_path):
+    doc = build_doc()
+    yaml_path = tmp_path / "generated.yaml"
+    import yaml
+    yaml_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    loaded = mt.load_config(yaml_path)
+    out = tmp_path / "yaml_tables"
+    entries = mt.generate_tables(loaded["config"], tmp_path, out)
+    assert len(entries) == 5
+    json_out = tmp_path / "json_tables"
+    generate_tables(doc, tmp_path, json_out)
+    assert (out / "main.tex").read_text(encoding="utf-8") == \
+        (json_out / "main.tex").read_text(encoding="utf-8")
+
+
+def test_main_table_copies_compare_json_exactly(tmp_path):
+    doc = build_doc()
+    tree = materialize(doc, tmp_path / "syn")
+    cmp_doc = json.loads(
+        (tree / "compare" / "student_a_vs_sat_a.json").read_text("utf-8"))
+    clean, noisy = cmp_doc["variants"]["clean"], cmp_doc["variants"]["corrupted"]
+    # the synthetic compare file is format-faithful
+    assert cmp_doc["a"] == STU and cmp_doc["b"] == SAT
+    assert clean["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
+    sat1 = json.loads((tree / "timing" / f"{SAT_TIMING}__t1.json")
+                      .read_text("utf-8"))
+    stu1 = json.loads((tree / "timing" / f"{STU_TIMING}__t1.json")
+                      .read_text("utf-8"))
+    sat4 = json.loads((tree / "timing" / f"{SAT_TIMING}__t4.json")
+                      .read_text("utf-8"))
+    stu4 = json.loads((tree / "timing" / f"{STU_TIMING}__t4.json")
+                      .read_text("utf-8"))
+
+    out = tmp_path / "tables"
+    generate_tables(doc, tmp_path, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    # macros, difference, CI and verdict copied from the compare JSON exactly
+    assert f"{mt.fmt_f1(clean['macro_b'])} & {mt.fmt_f1(noisy['macro_b'])}" in tex
+    assert f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(noisy['macro_a'])}" in tex
+    assert mt.fmt_diff_ci(clean["point"], clean["ci_low"],
+                          clean["ci_high"]) in tex
+    assert mt.fmt_diff_ci(noisy["point"], noisy["ci_low"],
+                          noisy["ci_high"]) in tex
+    assert mt.fmt_verdict(clean["verdict"]) in tex
+    assert mt.fmt_verdict(noisy["verdict"]) in tex
+    # margins in the caption come from the compare JSON, never recomputed
+    assert mt.fmt_margin(clean["margin_points"]) in tex
+    assert mt.fmt_margin(noisy["margin_points"]) in tex
+    # speed-ups from the timing JSONs, at 1 thread and at all cores
+    assert (f"{mt.fmt_speedup(stu1['chars_per_s_median'] / sat1['chars_per_s_median'])} & "
+            f"{mt.fmt_speedup(stu4['chars_per_s_median'] / sat4['chars_per_s_median'])}") in tex
+    # the point-A row names the configured systems
+    assert "SaT-3L" in tex and "Student A" in tex
+
+
+def test_speed_table_from_timing_jsons(tmp_path):
+    doc = build_doc()
+    tree = materialize(doc, tmp_path / "syn")
+    out = tmp_path / "tables"
+    generate_tables(doc, tmp_path, out)
+    tex = (out / "speed.tex").read_text(encoding="utf-8")
+    for label, timing in (("wtpsplit default", "wtpsplit__sat-3l-sm__s64b32"),
+                          ("SaT-3L", SAT_TIMING),
+                          ("Student A", STU_TIMING)):
+        t1 = json.loads((tree / "timing" / f"{timing}__t1.json")
+                        .read_text("utf-8"))
+        t4 = json.loads((tree / "timing" / f"{timing}__t4.json")
+                        .read_text("utf-8"))
+        assert label in tex
+        assert mt.fmt_chars(t1["chars_per_s_median"]) in tex
+        assert mt.fmt_chars(t4["chars_per_s_median"]) in tex
+        for script, rate in t1["per_script_chars_per_s"].items():
+            assert mt.fmt_chars(rate) in tex, f"{script} rate missing"
+        assert mt.fmt_rss_mb(t1["peak_rss_kb"]) in tex
+        assert mt.fmt_mb(t1["model_info"]["onnx_size_mb"]) in tex
+        assert mt.fmt_seconds(t1["model_info"]["load_s"]) in tex
+    # latency: the two systems with a latency config, at 1 thread
+    for timing in (SAT_TIMING, STU_TIMING):
+        lat = json.loads((tree / "timing" / f"{timing}__latency__t1.json")
+                         .read_text("utf-8"))
+        assert mt.fmt_ms(lat["latency_ms"]["prefix100"]) in tex
+        assert mt.fmt_ms(lat["latency_ms"]["prefix1000"]) in tex
+
+
+def test_baselines_unsupported_langs_and_contamination(tmp_path):
+    doc = build_doc()
+    tree = materialize(doc, tmp_path / "syn")
+    out = tmp_path / "tables"
+    generate_tables(doc, tmp_path, out)
+    tex = (out / "baselines.tex").read_text(encoding="utf-8")
+
+    # PySBD supports only de/en/hi/ko/ru -> 3 of the test's 5 languages;
+    # its macro covers exactly those languages' cells, never a zero for an
+    # unsupported language
+    cov = json.loads(
+        (tree / "cells" / "tool_pysbd_default_pysbd-0.3.4.coverage.json")
+        .read_text("utf-8"))
+    supported = [l for l in cov["supported"] if l in LANGS]
+    assert supported == ["en", "de", "ru"]   # in the config's language order
+    cells_root = tree / "cells" / "tool:pysbd:default:pysbd-0.3.4"
+    macros = {}
+    for variant in ("clean", "corrupted"):
+        per_lang = []
+        for lang in supported:
+            vals = [json.loads(
+                (cells_root / lang / f"{ds}__{variant}.json")
+                .read_text("utf-8"))["f1"] for ds in DATASETS]
+            per_lang.append(sum(vals) / len(vals))
+        macros[variant] = sum(per_lang) / len(per_lang)
+    row = [ln for ln in tex.splitlines() if ln.startswith("PySBD &")][0]
+    assert row == (f"PySBD & {make_numbers.fmt_int(len(supported))} & "
+                   f"{mt.fmt_f1(macros['clean'])} & "
+                   f"{mt.fmt_f1(macros['corrupted'])} &  \\\\")
+
+    # UDPipe's models were trained on the eval treebanks (contamination
+    # field) -> dagger; PySBD is rule-based -> no dagger
+    udp_row = [ln for ln in tex.splitlines() if ln.startswith("UDPipe 1 &")][0]
+    assert udp_row.rstrip("\\ ").endswith("$\\dagger$")
+    assert "$\\dagger$" not in row
+
+    # reference systems in italics, with their macro over all their languages
+    stu_macros = {}
+    for variant in ("clean", "corrupted"):
+        per_lang = []
+        for lang in LANGS:
+            vals = [json.loads(
+                (tree / "cells" / STU / lang / f"{ds}__{variant}.json")
+                .read_text("utf-8"))["f1"] for ds in DATASETS]
+            per_lang.append(sum(vals) / len(vals))
+        stu_macros[variant] = sum(per_lang) / len(per_lang)
+    ref_row = [ln for ln in tex.splitlines()
+               if ln.startswith("\\emph{Student A}")][0]
+    assert ref_row == (f"\\emph{{Student A}} & "
+                       f"{make_numbers.fmt_int(len(LANGS))} & "
+                       f"{mt.fmt_f1(stu_macros['clean'])} & "
+                       f"{mt.fmt_f1(stu_macros['corrupted'])} &  \\\\")
+
+
+def test_perlang_no_space_block(tmp_path):
+    doc = build_doc()
+    out = tmp_path / "tables"
+    generate_tables(doc, tmp_path, out)
+    tex = (out / "perlang.tex").read_text(encoding="utf-8")
+    assert tex.startswith("%") and "longtable" in tex
+    block = tex.index("Languages without spaces")
+    spaced = [ln for ln in tex[:block].splitlines()
+              if ln.startswith("en &") or ln.startswith("de &")]
+    nospace = [ln for ln in tex[block:].splitlines()
+               if ln.startswith("zh &") or ln.startswith("ja &")]
+    # every language/dataset row is present exactly once, the no-space
+    # languages only in the separate block
+    assert len(spaced) == 2 * len(DATASETS)
+    assert len(nospace) == 2 * len(DATASETS)
+    assert "zh &" not in tex[:block]
+    assert "ja &" not in tex[:block]
+    assert "en &" not in tex[block:]
+    # both variants per row: 4 F1 columns
+    assert "en & ud &" in tex and "ru & ersatz &" in tex
+
+
+def test_ablations_from_compare_files(tmp_path):
+    doc = build_doc()
+    tree = materialize(doc, tmp_path / "syn")
+    out = tmp_path / "tables"
+    generate_tables(doc, tmp_path, out)
+    tex = (out / "ablations.tex").read_text(encoding="utf-8")
+    cmp_doc = json.loads(
+        (tree / "compare" / "student_a_clean_vs_student_a.json")
+        .read_text("utf-8"))
+    clean, noisy = cmp_doc["variants"]["clean"], cmp_doc["variants"]["corrupted"]
+    ref = [ln for ln in tex.splitlines()
+           if ln.startswith("\\emph{Student A (main)}")][0]
+    assert mt.fmt_f1(clean["macro_b"]) in ref and \
+        mt.fmt_f1(noisy["macro_b"]) in ref
+    row = [ln for ln in tex.splitlines()
+           if ln.startswith("clean-view targets only")][0]
+    assert (f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(noisy['macro_a'])} & "
+            f"{mt.fmt_diff(clean['point'])} & {mt.fmt_diff(noisy['point'])} \\\\"
+            ) in row
+
+
+# ------------------------------------------------------------------- figures
+def test_pareto_front_and_vertices():
+    # both coordinates are maximised: faster AND more accurate is better
+    points = [(100, 90), (300, 85), (150, 80), (300, 70), (50, 95),
+              (200, 85), (400, 60)]
+    front = make_figures.pareto_front(points)
+    # (150, 80) is beaten by (300, 85); (300, 70) by (300, 85); (200, 85)
+    # by (300, 85) (faster, equal F1)
+    assert front == [(50, 95), (100, 90), (300, 85), (400, 60)]
+    assert make_figures.front_vertices(front) == [
+        [50, 95], [50, 90], [100, 90], [100, 85], [300, 85], [300, 60],
+        [400, 60]]
+    # a point that is faster and more accurate than all others is the
+    # whole front
+    assert make_figures.pareto_front([(10, 99), (1, 50), (5, 98)]) == [(10, 99)]
+    # a slower, more accurate point and a faster, less accurate one both
+    # stay (neither beats the other)
+    assert make_figures.pareto_front([(1, 99), (10, 50)]) == [(1, 99), (10, 50)]
+    # a front built from the figure's own SaT frontier never contains a
+    # point that another point beats on both axes
+    import itertools
+    pts = [(286, 94.97), (733, 90.62), (2210, 94.97), (2380, 94.95),
+           (2870, 90.29), (800, 96.5)]
+    fr = make_figures.pareto_front(pts)
+    for p, q in itertools.product(fr, pts):
+        assert not (q[0] >= p[0] and q[1] >= p[1] and q != p)
+
+
+def test_figure_sidecar_and_deterministic_pdf(tmp_path):
+    doc = build_doc()
+    tree = materialize(doc, tmp_path / "syn")
+    out1, out2 = tmp_path / "f1", tmp_path / "f2"
+    entries1 = make_figures.generate_figure(doc["config"], tmp_path, out1)
+    make_figures.generate_figure(doc["config"], tmp_path, out2)
+    pdf1 = (out1 / "speed_accuracy.pdf").read_bytes()
+    pdf2 = (out2 / "speed_accuracy.pdf").read_bytes()
+    assert pdf1 == pdf2, "the PDF is not byte-deterministic"
+    side1 = json.loads((out1 / "speed_accuracy.json").read_text("utf-8"))
+    side2 = json.loads((out2 / "speed_accuracy.json").read_text("utf-8"))
+    assert side1 == side2
+    assert side1["synthetic"] is True
+    assert side1["x_axis"]["threads"] == 1
+    assert entries1[0]["path"] == "paper/figures/speed_accuracy.pdf"
+    assert entries1[0]["sidecar"] == "paper/figures/speed_accuracy.json"
+
+    # every point's x is the timing JSON's chars_per_s at the chosen threads
+    by_label = {p["label"]: p for p in side1["points"]}
+    stu = by_label["Student A"]
+    stu_t = json.loads((tree / "timing" / f"{STU_TIMING}__t1.json")
+                       .read_text("utf-8"))
+    assert stu["chars_per_s"] == stu_t["chars_per_s_median"]
+    # the students' macro covers all languages, a tool's only its supported
+    assert stu["n_langs"] == len(LANGS)
+    assert by_label["PySBD"]["n_langs"] == 3
+    assert by_label["UDPipe 1"]["n_langs"] == 5
+    # the Pareto front of the SaT frontier, recomputed from the sidecar's
+    # own points, equals the recorded front (a staircase)
+    frontier = [p for p in side1["points"]
+                if p["group"] == "sat_frontier"]
+    for key in ("clean", "noisy"):
+        fkey = f"f1_{key}"
+        front = make_figures.pareto_front(
+            [(p["chars_per_s"], p[fkey]) for p in frontier])
+        assert make_figures.front_vertices(front) == side1["pareto_front"][key]
+    # students are not on the SaT frontier but are plotted
+    assert stu["f1_clean"] > 50 and stu["f1_noisy"] > 50
+
+
+# ------------------------------------------------------------------ checker
+def commit_generated(doc: dict, root: Path) -> Path:
+    """Generate every table and figure into root/paper (the committed
+    location) and write the manifest -- what make_tables.py/make_figures.py
+    main() do to the real repo."""
+    paper = root / "paper"
+    entries = mt.generate_tables(doc["config"], root, paper / "tables")
+    doc.setdefault("outputs", {})["tables"] = entries
+    if doc["config"].get("figures"):
+        fig_entries = make_figures.generate_figure(doc["config"], root,
+                                                   paper / "figures")
+        doc["outputs"]["figures"] = fig_entries
+    write_doc(doc, paper / "generated.json")
+    return paper
+
+
+def test_checker_passes_on_synthetic_repo(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    failures, ok = check_numbers.check_generated(paper, tmp_path)
+    assert failures == []
+    assert any("match the manifest" in line for line in ok)
+
+
+def test_checker_fails_when_nothing_to_check_is_silent(tmp_path):
+    paper = tmp_path / "paper"
+    paper.mkdir()
+    failures, ok = check_numbers.check_generated(paper, tmp_path)
+    assert failures == [] and ok == []
+
+
+def test_checker_fails_on_changed_seed(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    # a different seed changes the synthetic inputs -> the committed tables
+    # no longer regenerate
+    doc["config"]["inputs"]["synthetic"]["seed"] += 1
+    write_doc(doc, paper / "generated.json")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("does not match a fresh regeneration" in f for f in failures)
+
+
+def test_checker_fails_on_hand_edited_table(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    table = paper / "tables" / "main.tex"
+    table.write_text(table.read_text(encoding="utf-8").replace(
+        "Student A", "Student A (edited)"), encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("main.tex" in f and "does not match a fresh regeneration" in f
+               for f in failures)
+
+
+def test_checker_fails_on_unnamed_generated_file(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    (paper / "tables" / "hand.tex").write_text(
+        "\\begin{table}99.99\\end{table}\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("hand.tex" in f and "not produced by the config" in f
+               for f in failures)
+
+
+def test_checker_fails_on_files_without_manifest(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    (paper / "generated.json").unlink()
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("generated.json is missing" in f for f in failures)
+
+
+def test_checker_fails_on_stale_manifest_sha(tmp_path):
+    doc = build_doc()
+    paper = commit_generated(doc, tmp_path)
+    doc["outputs"]["tables"][0]["sha256"] = "0" * 64
+    write_doc(doc, paper / "generated.json")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("sha256 recorded in paper/generated.json" in f
+               for f in failures)
+
+
+# ------------------------------------------------ real-results-mode checker
+def write_cell(cells: Path, system_id: str, lang: str, dataset: str,
+              variant: str, f1: float, *, contamination: str | None = None):
+    p = cells / system_id / lang / f"{dataset}__{variant}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    doc = {"system": system_id, "system_id": system_id, "lang": lang,
+           "dataset": dataset, "variant": variant, "f1": f1,
+           "precision": f1, "recall": f1, "n_sentences": 10, "n_chars": 1000,
+           "blocks": [{"block": 0, "first_sentence": 0, "n_sentences": 10,
+                       "tp": 8, "fp": 1, "fn": 1}]}
+    if contamination is not None:
+        doc["contamination"] = contamination
+    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+
+
+def write_coverage(cells: Path, system_id: str, supported: list[str],
+                   benchmark: list[str]):
+    p = cells / f"{system_id.replace(':', '_')}.coverage.json"
+    p.write_text(json.dumps({
+        "system_id": system_id, "spec": system_id, "benchmark_langs": benchmark,
+        "supported": supported,
+        "not_supported": [l for l in benchmark if l not in supported],
+    }, indent=1) + "\n", encoding="utf-8")
+
+
+def write_compare(compare_dir: Path, name: str, a: str, b: str,
+                  langs: list[str], verdicts=("NON-INFERIOR",
+                                               "NOT NON-INFERIOR")):
+    variants = {}
+    for variant, verdict in zip(("clean", "corrupted"), verdicts):
+        margin = -0.5 if variant == "clean" else -1.0
+        point = -0.001 if verdict == "NON-INFERIOR" else -0.05
+        variants[variant] = {
+            "macro_a": 0.940, "macro_b": 0.941, "point": point,
+            "ci_low": point - 0.002, "ci_high": point + 0.002,
+            "margin_points": margin, "verdict": verdict,
+            "compared_grid": [[l, d] for l in langs for d in DATASETS],
+            "per_language": {},
+        }
+    doc = {"a": a, "b": b, "langs": langs, "datasets": DATASETS,
+           "margins": {"clean": -0.5, "corrupted": -1.0},
+           "variants": variants}
+    p = compare_dir / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+
+
+def write_timing(timing_dir: Path, timing_id: str, threads: int,
+                 chars_per_s: float, *, latency: bool = False):
+    doc = {"id": f"{timing_id}__t{threads}", "threads": threads,
+           "chars_per_s_median": chars_per_s,
+           "per_script_chars_per_s": {"Latin": chars_per_s,
+                                      "Cyrillic": chars_per_s * 0.9,
+                                      "Devanagari": chars_per_s * 0.85,
+                                      "Hangul": chars_per_s * 0.8,
+                                      "CJK": chars_per_s * 0.75},
+           "latency_ms": ({"prefix100": 5.0, "prefix1000": 20.0}
+                          if latency else None),
+           "peak_rss_kb": 1024 * 1024,
+           "model_info": {"onnx_size_mb": 100.0, "load_s": 1.5}}
+    p = timing_dir / f"{timing_id}__t{threads}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+
+
+@pytest.fixture
+def results_repo(tmp_path):
+    """A minimal repo in real-results mode: hand-built cell, coverage,
+    compare and timing JSONs under the real result layout."""
+    for lang in LANGS:
+        for ds in DATASETS:
+            for variant in ("clean", "corrupted"):
+                f1 = 0.94 if variant == "clean" else 0.71
+                write_cell(tmp_path / "results/final/test", SAT, lang, ds,
+                           variant, f1 + 0.001 * len(lang))
+                write_cell(tmp_path / "results/final/test", STU, lang, ds,
+                           variant, f1 - 0.002)
+                # the figure's extra SaT frontier configurations also have
+                # cells (every frontier configuration is evaluated)
+                for stride, f1_off in ((64, -0.02), (512, 0.0005)):
+                    write_cell(tmp_path / "results/final/test",
+                               f"fastsat:sat-3l-sm:s{stride}:fp32",
+                               lang, ds, variant, f1 + f1_off)
+                if lang in ("en", "de", "ru"):
+                    for tool, contam in (
+                            ("tool:udpipe:tokenize:udpipe-1.2.0",
+                             "UD 2.5 model trained solely on the evalset "
+                             "treebank's train split: UD-trained model, "
+                             "test treebank overlap"),
+                            ("tool:pysbd:default:pysbd-0.3.4", "none")):
+                        write_cell(tmp_path / "results/final/test", tool,
+                                   lang, ds, variant, f1 - 0.05,
+                                   contamination=contam)
+    # one missing student cell: shown as -- and skipped by the macro
+    (tmp_path / "results/final/test" / STU / "ru" / "ud__clean.json").unlink()
+    write_coverage(tmp_path / "results/final/test",
+                   "tool:udpipe:tokenize:udpipe-1.2.0", ["en", "de", "ru"],
+                   LANGS)
+    write_coverage(tmp_path / "results/final/test",
+                   "tool:pysbd:default:pysbd-0.3.4", ["en", "de", "ru"],
+                   LANGS)
+    write_compare(tmp_path / "results/final/compare", "student_a_vs_sat_a.json",
+                  STU, SAT, LANGS)
+    write_compare(tmp_path / "results/final/compare",
+                  "student_a_clean_vs_student_a.json",
+                  "student:syn/student_a_clean", STU, LANGS,
+                  verdicts=("NON-INFERIOR", "NOT NON-INFERIOR"))
+    for t in (1, 4):
+        write_timing(tmp_path / "results/speed2/timing", SAT_TIMING, t,
+                     2200 * t / 2)
+        write_timing(tmp_path / "results/speed2/timing", STU_TIMING, t,
+                     24800 * t / 2)
+        write_timing(tmp_path / "results/speed2/timing",
+                     "fastsat__sat-3l-sm__s64b32fp32", t, 570 * t / 2)
+        write_timing(tmp_path / "results/speed2/timing",
+                     "wtpsplit__sat-3l-sm__s64b32", t, 570 * t / 4)
+        write_timing(tmp_path / "results/speed2/timing",
+                     "tool__pysbd__default", t, 9000 * t / 2)
+        write_timing(tmp_path / "results/speed2/timing",
+                     "tool__udpipe__tokenize", t, 3200 * t / 2)
+    # the figure reads throughput at 1 thread only for the extra frontier row
+    write_timing(tmp_path / "results/speed2/timing",
+                 "fastsat__sat-3l-sm__s512b32fp32", 1, 2700)
+    write_timing(tmp_path / "results/speed2/timing",
+                 f"{SAT_TIMING}__latency", 1, 0.0, latency=True)
+    write_timing(tmp_path / "results/speed2/timing",
+                 f"{STU_TIMING}__latency", 1, 0.0, latency=True)
+    doc = build_doc(kind="results")
+    return doc, tmp_path
+
+
+def test_results_mode_tables_and_names(tmp_path, results_repo):
+    doc, root = results_repo
+    out = root / "tables"
+    entries = mt.generate_tables(doc["config"], root, out)
+    assert [e["synthetic"] for e in entries] == [False] * 5
+    main_tex = (out / "main.tex").read_text(encoding="utf-8")
+    # no SYNTHETIC marker; the inputs are named by their real repo paths
+    assert "SYNTHETIC" not in main_tex
+    assert "results/final/compare/student_a_vs_sat_a.json  sha256=" in main_tex
+    assert "results/speed2/timing/fastsat__sat-3l-sm__s256b32fp32__t1.json" \
+        "  sha256=" in main_tex
+    # the speed-up is the timing ratio: 24800/2200
+    assert mt.fmt_speedup(24800 / 2200) in main_tex
+    # perlang: the missing student cell renders as --
+    perlang = (out / "perlang.tex").read_text(encoding="utf-8")
+    assert "ru & ud & " in perlang
+    ru_row = [ln for ln in perlang.splitlines() if ln.startswith("ru & ud")][0]
+    assert " & -- & " in ru_row
+    # baselines: the tool's macro covers exactly its 3 supported languages
+    base = (out / "baselines.tex").read_text(encoding="utf-8")
+    udp = [ln for ln in base.splitlines() if ln.startswith("UDPipe 1 &")][0]
+    assert udp.rstrip("\\ ").endswith("$\\dagger$")
+
+
+def test_checker_fails_on_changed_result_file(tmp_path, results_repo):
+    doc, root = results_repo
+    paper = commit_generated(doc, root)
+    failures, _ = check_numbers.check_generated(paper, root)
+    assert failures == []
+    # mutate one committed result file -> the tables no longer regenerate
+    cell = root / "results/final/test" / SAT / "en" / "ud__clean.json"
+    doc_cell = json.loads(cell.read_text("utf-8"))
+    doc_cell["f1"] = 0.999
+    cell.write_text(json.dumps(doc_cell, indent=1) + "\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, root)
+    assert any("does not match a fresh regeneration" in f for f in failures)
+    # the tables that read that cell are the ones that fail to regenerate
+    assert any("perlang.tex" in f for f in failures)
+    assert any("baselines.tex" in f for f in failures)
+
+
+def test_checker_fails_on_missing_result_file(tmp_path, results_repo):
+    doc, root = results_repo
+    paper = commit_generated(doc, root)
+    (root / "results/speed2/timing" / f"{STU_TIMING}__t4.json").unlink()
+    failures, _ = check_numbers.check_generated(paper, root)
+    assert any("regenerating the tables/figures" in f or
+               "does not match" in f for f in failures)
+
+
+# ------------------------------------------------------------- error paths
+def test_validate_config_and_builders_reject_malformed(tmp_path):
+    doc = build_doc()
+    config = doc["config"]
+    config["inputs"]["kind"] = "bogus"
+    with pytest.raises(ValueError, match="inputs.kind"):
+        mt.validate_config(config)
+    doc = build_doc()
+    doc["config"]["tables"]["main"]["points"]["A"].pop("compare")
+    with pytest.raises(ValueError, match="misses required key 'compare'"):
+        mt.generate_tables(doc["config"], tmp_path, tmp_path / "out")
+    doc = build_doc()
+    doc["config"]["tables"]["nope"] = {}
+    with pytest.raises(ValueError, match="unknown table name"):
+        mt.validate_config(doc["config"])
+
+
+def test_verdict_must_be_known():
+    with pytest.raises(ValueError, match="unknown non-inferiority verdict"):
+        mt.fmt_verdict("MAYBE")
+    assert mt.fmt_verdict("NON-INFERIOR") == "yes"
+    assert mt.fmt_verdict("NOT NON-INFERIOR") == "no"
+
+
+# ------------------------------------------------------------- real repo
+def test_real_repo_placeholders_regenerate():
+    """The committed placeholder tables, figure and sidecar must match a
+    fresh regeneration from the committed paper/generated.json."""
+    failures, ok = check_numbers.check_generated(REPO / "paper", REPO)
+    assert failures == []
+    assert any("match the manifest" in line for line in ok)
+
+
+def test_real_repo_manifest_names_every_generated_file():
+    doc = mt.load_config(REPO / "paper" / "generated.json")
+    named = set()
+    for entry in mt.manifest_entries(doc):
+        named.add(entry["path"])
+        if entry.get("sidecar"):
+            named.add(entry["sidecar"])
+    committed = {p.relative_to(REPO).as_posix()
+                 for d in ("tables", "figures")
+                 for p in (REPO / "paper" / d).iterdir()
+                 if p.is_file() and p.name != "README.md"}
+    assert committed == named
+    assert all(entry["synthetic"] for entry in mt.manifest_entries(doc))

@@ -24,6 +24,27 @@ contain a single number that differs from the committed result files.**
   external facts) must have a row in `paper/number_allowlist.tsv` with the
   columns `literal`, `file`, `reason`, `source`. The checker fails on any
   literal without a row and on any row that no longer occurs.
+- **Every table and figure is generated** into `paper/tables/` and
+  `paper/figures/` by `make_tables.py` / `make_figures.py` from the result
+  files named in `paper/generated.json`; these directories are never edited
+  by hand (see their README files). The paper's floats `\input` the
+  generated table files; the figure is included with `\includegraphics`.
+  `paper/generated.json` holds the **config** (hand-maintained: which
+  result files and systems each table and figure is built from; it names
+  files and systems, never a measured number) and the **manifest**
+  (`outputs`: every generated file with its sha256, rewritten by the
+  generators, replayed by the checker).
+- Until the real result files exist, `inputs.kind` is `"synthetic"`: the
+  generators build every table and figure from a **seeded synthetic
+  placeholder tree** written by `make_tables.py` in the exact formats of
+  the real result files (per-cell JSONs as `run_eval.py` writes them,
+  coverage JSONs, `compare.py` output, per-config timing JSONs), and every
+  generated file is marked **SYNTHETIC** (LaTeX comment header, figure
+  watermark, sidecar flag). Switching `inputs.kind` to `"results"` and
+  pointing `inputs.results` at the real roots
+  (`results/final/test`, `results/final/compare`,
+  `results/speed2/timing`) regenerates everything from the real numbers
+  with no other change.
 - If the prose needs a number that has **no committed result file behind
   it**, do not invent one: leave the literal out of the allowlist, report it
   as unsourced, and keep the checker red until a result file exists.
@@ -45,6 +66,40 @@ contain a single number that differs from the committed result files.**
   - `results/hardware/codeserver.json` → the `Hw*` macros (CPU model, cores,
     hardware threads, RAM, the AVX-512 VNNI flag, OS, kernel, Python, ONNX
     Runtime, PyTorch, transformers versions).
+- **`make_tables.py`** — `--config <yaml or json>` (default
+  `paper/generated.json`); builds the paper's booktabs tables into
+  `paper/tables/` and rewrites the manifest's `outputs.tables`:
+  - **main** (full width, `table*`): per operating point, the SaT reference
+    and the student; macro F1 clean/noisy, the student-minus-SaT difference
+    with its 95% CI and the non-inferiority verdict — all **copied from the
+    paired-bootstrap compare JSON, never recomputed** (margins included) —
+    and the throughput speed-up at 1 thread and all cores from the timing
+    JSONs;
+  - **speed** (column): chars/s at 1 and 4 threads, per-script rates
+    (Latin, Cyrillic, Devanagari, Hangul, CJK), 100- and 1,000-character
+    latency, peak RSS, model size, load time, per system;
+  - **baselines** (column): per tool, macro F1 clean/noisy over the
+    languages the tool supports (a tool is never scored as zero on a
+    language it does not support), the number of supported languages from
+    the coverage JSON, and a dagger for tools whose models were trained on
+    the test treebanks (the cell JSON's `contamination` field);
+  - **perlang** (appendix, **longtable**; the paper must load
+    `\usepackage{longtable}` and set a one-column context when it inputs
+    this file): per language and dataset, SaT vs student F1 clean and
+    noisy; the languages without spaces in a separate block;
+  - **ablations**: one row per compare JSON (an ablation vs the main
+    student): clean/noisy macro and the difference to the main student.
+  Every cell value is formatted by the `fmt_*` functions at the top of the
+  script (one place); every table file starts with a comment listing its
+  inputs and their sha256. `--check` compares without writing.
+- **`make_figures.py`** — the speed-accuracy Pareto figure
+  (`paper/figures/speed_accuracy.pdf` + a JSON sidecar with every plotted
+  value): x = chars/s on a log scale at the configured thread count, y =
+  macro F1, two panels for the clean and noisy variants, points for the
+  SaT frontier configurations, the wtpsplit default, the tools and the
+  students, and the Pareto front of the SaT frontier as a step line. ACL
+  column width (3.3 in), Type 42 fonts embedded (no Type 3), fixed PDF
+  metadata — byte-deterministic, so the checker can compare it exactly.
 - **`check_numbers.py`** — CI gate; exit 0 only if all of these pass:
   1. regenerating `numbers.tex` into a temporary file reproduces the
      committed `paper/numbers.tex` byte for byte;
@@ -56,16 +111,18 @@ contain a single number that differs from the committed result files.**
      length arguments such as `1em` are ignored; identifiers such as
      `sat-3l-sm` or `i7-1195G7` are not literals, while `OPUS-100` and
      `UDPipe~1` are and need allowlist rows);
-  5. no stale allowlist row.
+  5. no stale allowlist row;
+  6. every table and figure sidecar named in the manifest
+     (`paper/generated.json`) regenerates into a temporary directory from
+     the same config and inputs **byte for byte**, every manifest sha256
+     matches the committed file, and no file sits in `paper/tables/` or
+     `paper/figures/` that the config does not produce.
   Prints every failure; a non-zero exit means the paper does not match the
   committed results and must not be submitted.
 - **`record_hardware.py`** — Records the machine facts into
   `results/hardware/codeserver.json` from `lscpu`, `/proc/meminfo`,
   `/etc/os-release`/`uname`, and package metadata. Run it when the machine
   or environment changes, then regenerate `numbers.tex`.
-- **`make_tables.py`**, **`make_figures.py`** — still planned; they will
-  generate `paper/tables/` and `paper/figures/` from committed result
-  files under the same contract.
 
 ## How to add a number to the paper
 
@@ -77,11 +134,29 @@ contain a single number that differs from the committed result files.**
    Tests: `tests/test_paper_numbers.py` (synthetic repos; the last two
    tests pin the real repo state).
 
+## How to add a table or a figure to the paper
+
+1. Produce the committed result files (per-cell JSONs under
+   `results/final/test/<system>/<lang>/`, compare JSONs, timing JSONs).
+2. Name them and the systems in `paper/generated.json` (the `config`
+   section; or switch `inputs.kind` to `"results"` once the real files
+   exist), run `make_tables.py` / `make_figures.py`, and review the diff.
+3. `\input{tables/<name>}` in the paper (the generated file carries its own
+   float environment, caption and label; `perlang` needs
+   `\usepackage{longtable}` and a one-column context), or
+   `\includegraphics{figures/speed_accuracy.pdf}`.
+4. Run `check_numbers.py`; it must exit 0.
+   Tests: `tests/test_paper_tables.py` (synthetic inputs in `tmp_path`,
+   both placeholder and real-results modes; the last two tests pin the
+   real repo state).
+
 ## Rules
 
 - Never edit `paper/numbers.tex` by hand; regenerate it.
 - Never hard-code a measured number in `paper/sections/*.tex`; use the
   macro from `numbers.tex`.
+- Never edit anything in `paper/tables/`, `paper/figures/` or the
+  `outputs` section of `paper/generated.json` by hand; regenerate them.
 - Keep the allowlist honest: a row must say where the value is defined
   (a config, a script constant, a documentation file, a cited paper) and
   must be removed as soon as the literal disappears or becomes a macro.
