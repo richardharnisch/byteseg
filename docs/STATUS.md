@@ -139,6 +139,29 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D12 (13:16 UTC, before any Thai training text has been sampled or
+labelled): Thai is decontaminated at character level; the index is rebuilt
+before the full corpus build.** The index's 13-gram and exact-sentence
+rules treat only ja, km, my, zh as languages without spaces between words
+(`src/microsplit/corpus.py:81` `NO_WHITESPACE`, used at lines 355 and
+738). Thai writes no spaces between words, only between phrases and
+sentences, so most Thai test sentences are unprotected. Measured by the
+lead on the Thai benchmark files with the code's own normalization (13:15):
+clean UD test 22.5% of sentences eligible for the exact-sentence hash and
+0.7% long enough for one word 13-gram; OPUS100 4.7% and 0.4%; TED-2020
+31.6% and 2.1%. Under the character rule: UD 99.9% and 99.9%, OPUS100
+93.0% and 88.9%, TED-2020 99.3% and 97.7%. Thai is the only one of the 85
+languages affected (Lao and Tibetan are not among them; Javanese and
+Sinhala use spaces). Fix: a separate set `CHAR_GRAM_LANGS = NO_WHITESPACE |
+{th}` for the two decontamination rules only; `NO_WHITESPACE` keeps its
+other use (sentences are joined with a space in Thai, as in SaT's
+evaluation, `sateval.py:105`). The index records the set and `load()`
+refuses an index built with a different set, so the old index cannot be
+used silently with the new rule (Thai character 13-grams would never
+match it). The old index directory is kept as
+`data/corpus/decontam_v1_th_wordlevel/`. Nothing trained so far used Thai
+(G0c: en de fr es ru pl it tr hi ko; Q20b check build: en, ru).
+
 **D11 (13:05 UTC): the desktop is exclusive to its one heavy job; D10's
 "light job next to G0c" is withdrawn.** G0c attempt 1 (launched 12:29:19)
 was lost at 12:54:32 UTC: the kernel OOM killer killed its teacher (python

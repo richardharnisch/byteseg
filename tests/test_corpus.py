@@ -365,3 +365,53 @@ def test_target_store(tmp_path):
     assert est["probs_bytes"] == 10_000_000_000
     assert est["total_bytes"] > est["probs_bytes"]
     assert est["total_bytes"] - est["probs_bytes"] < 10 ** 8.2
+
+
+def test_decontam_thai_is_character_level(tmp_path):
+    """D12: Thai has no spaces between words, so the word rules left most
+    Thai test sentences unprotected; Thai now uses character 13-grams and
+    the character eligibility rule, while sentence joining (NO_WHITESPACE)
+    is unchanged. The sentence below is invented, not benchmark text."""
+    import microsplit.corpus as C
+
+    assert "th" in C.CHAR_GRAM_LANGS and "th" not in C.NO_WHITESPACE
+    assert C.NO_WHITESPACE <= C.CHAR_GRAM_LANGS
+    th_sent = ("ระบบใหม่นี้ทำงานได้ดีมากในการทดสอบครั้งแรก "
+               "และทีมงานตัดสินใจใช้ต่อไปอีกหลายเดือน")
+    norm = C.normalize_eval_text(th_sent)
+    assert len(norm.split()) < C.EXACT_SENT_MIN_WORDS  # the old rule: unprotected
+    assert C._exact_sent_eligible(norm, "th")
+    grams = C.ngrams(norm, "th")
+    assert grams and all(len(g) == 13 for g in grams)
+    assert len(C.ngrams(norm, "en")) == 0  # what the word rule would give
+
+    ev = tmp_path / "Thai-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(json.dumps([th_sent]), encoding="utf-8")
+    (ev / "text.txt").write_text(th_sent, encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"Thai-TEST": "th"}}}
+    idx_dir = tmp_path / "index"
+    meta = C.DecontamIndex(idx_dir, load=False).build(
+        sources, idx_dir, root=tmp_path)
+    assert meta["char_gram_langs"] == sorted(C.CHAR_GRAM_LANGS)
+    idx = C.DecontamIndex(idx_dir)
+    web = ("ข้อความอื่นที่ไม่เกี่ยวข้องกับเรื่องนี้ " * 20) + th_sent + (
+        " ข้อความต่อท้ายที่ไม่เกี่ยวข้อง" * 5)
+    m = idx.measure(web, "th")
+    assert m["contaminated"] and m["ngram_hits"] > 0
+    m = idx.measure("ข้อความอื่นที่ไม่เกี่ยวข้องกับเรื่องนี้เลย " * 20, "th")
+    assert not m["contaminated"]
+
+    # an index built under another character-level set is refused
+    index_json = idx_dir / "index.json"
+    for stale in (None, ["ja", "km", "my", "zh"]):
+        doc = json.loads(index_json.read_text(encoding="utf-8"))
+        if stale is None:
+            doc.pop("char_gram_langs", None)
+        else:
+            doc["char_gram_langs"] = stale
+        index_json.write_text(json.dumps(doc), encoding="utf-8")
+        with pytest.raises(ValueError, match="char_gram_langs"):
+            C.DecontamIndex(idx_dir)

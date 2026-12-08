@@ -79,6 +79,14 @@ assert len(SAT_LANGUAGES) == 85 and len(set(SAT_LANGUAGES)) == 85
 # of language_info.csv). Thai is the one language without sentence-final
 # punctuation in the same table (no_punctuation column).
 NO_WHITESPACE = frozenset({"ja", "km", "my", "zh"})
+# Decontamination unit (13-grams and the exact-sentence eligibility rule):
+# languages written without spaces between words use characters. Thai
+# writes spaces between phrases and sentences but not between words, so it
+# is character-level here, while NO_WHITESPACE (which also decides how
+# sentences are joined, as in SaT's evaluation) excludes it. Measured on
+# the Thai benchmark files, the word rule left 77.5% (UD) to 95.3%
+# (OPUS100) of test sentences unprotected (docs/STATUS.md D12).
+CHAR_GRAM_LANGS = NO_WHITESPACE | frozenset({"th"})
 NO_PUNCTUATION = frozenset({"th"})
 
 # SaT code -> FineWeb-2 config (ISO 639-3 + script). All values verified
@@ -349,10 +357,11 @@ def normalize_eval_text(text: str) -> str:
 
 def ngrams(text_normalized: str, lang: str, n: int = 13) -> list[str]:
     """13-grams for the overlap check: word-level for whitespace languages,
-    character-level for no-whitespace languages (ja/km/my/zh), following
-    GPT-3-style n-gram decontamination (Brown et al. 2020, Appendix C) as
-    adopted by the data recipe (distillation_corpora.md, Step 3)."""
-    if lang in NO_WHITESPACE:
+    character-level for languages without spaces between words
+    (CHAR_GRAM_LANGS: ja/km/my/th/zh), following GPT-3-style n-gram
+    decontamination (Brown et al. 2020, Appendix C) as adopted by the data
+    recipe (distillation_corpora.md, Step 3)."""
+    if lang in CHAR_GRAM_LANGS:
         return [
             text_normalized[i : i + n]
             for i in range(len(text_normalized) - n + 1)
@@ -731,11 +740,11 @@ RE_SENT_SPLIT = re.compile(r"\s*[.!?…。！？।؛؟۔]+\s*")
 # smoke sample came from <= 4-word eval sentences). The 13-gram rule
 # remains the protection for everything longer.
 EXACT_SENT_MIN_WORDS = 5        # whitespace languages
-EXACT_SENT_MIN_CHARS_NOWS = 10  # ja/km/my/zh (character-level unit)
+EXACT_SENT_MIN_CHARS_NOWS = 10  # CHAR_GRAM_LANGS (character-level unit)
 
 
 def _exact_sent_eligible(norm: str, lang: str) -> bool:
-    if lang in NO_WHITESPACE:
+    if lang in CHAR_GRAM_LANGS:
         return len(norm) >= EXACT_SENT_MIN_CHARS_NOWS
     return len(norm.split()) >= EXACT_SENT_MIN_WORDS
 
@@ -877,7 +886,9 @@ class DecontamIndex:
             "ngram_n": self.NGRAM_N,
             "normalization": "NFKC, casefold, [\\W_]+ -> ' ' (marks kept), strip",
             "hash": HASH_BACKEND,
-            "gram_unit": "word13 (whitespace langs) / char13 (ja,km,my,zh)",
+            "gram_unit": "word13 (whitespace langs) / char13 ("
+                         + ",".join(sorted(CHAR_GRAM_LANGS)) + ")",
+            "char_gram_langs": sorted(CHAR_GRAM_LANGS),
             "totals_note": "totals count DISTINCT hashes; the same normalized "
                            "sentence in clean and corrupted variants counts once",
             "sources": {},
@@ -990,6 +1001,16 @@ class DecontamIndex:
                 "scripts/corpus/build_decontam_index.py"
             )
         self.meta = json.loads(index_json.read_text(encoding="utf-8"))
+        built_with = self.meta.get("char_gram_langs")
+        if built_with != sorted(CHAR_GRAM_LANGS):
+            # an index built under another character-level language set
+            # would silently miss those languages' 13-grams (D12)
+            raise ValueError(
+                f"decontamination index at {self.index_dir} was built with "
+                f"char_gram_langs={built_with!r}, the code uses "
+                f"{sorted(CHAR_GRAM_LANGS)!r}; rebuild it with "
+                "scripts/corpus/build_decontam_index.py"
+            )
         merged = self._merged_paths()
         if self._merged_fresh():
             # cache written by build()/load(): memmap, millisecond startup
