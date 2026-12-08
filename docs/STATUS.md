@@ -131,6 +131,24 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D10 (12:09 UTC): Phase-1 corpus on the desktop.** The research plan's
+Phase 1 (20 typologically diverse languages, 2 billion characters, sat-12l-sm
+targets) runs on the desktop instead of Snellius. Languages: the 10 G0a
+languages (en de fr es ru pl it tr hi ko) plus zh ja th ar fa he el vi fi ta,
+covering Latin, Cyrillic, Devanagari, Hangul, Han, Kana, Thai, Arabic,
+Hebrew, Greek and Tamil scripts, isolating (zh vi th), agglutinative (tr fi
+ko ta ja) and fusional languages, and three languages written without
+spaces between words (zh ja th). 19 of the 20 have a UD v2.13 training split
+for gold sentences (not th). Budget 100M characters per language (FineWeb
+`sample-10BT` for en, FineWeb-2 otherwise), decontaminated with the index
+(`--on-contaminated drop`), dataset revisions pinned and recorded. The
+desktop downloads at about 9.6 MB/s (measured about 12:08, 50 MB range request to
+Hugging Face) against 1.8 MB/s over the link, so it downloads the corpus
+itself; only the decontamination index (2.1 GB, hashes only, no test text)
+is copied from here. Under "one heavy job per machine", the build runs as a
+light job next to G0c: one process, one thread, `nice -n 19`, languages in
+sequence, pausing while available RAM is below 2 GB.
+
 **D9 (12:00 UTC): seeds and the scope of the CI, fixed before any test
 evaluation.** The main student is trained with three seeds; each seed is
 compared with SaT separately (paired bootstrap, `compare.py`); the
@@ -241,6 +259,7 @@ total reaches USD 200; then ask the owner.
 | q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | finished, accepted (`ed8e34f`; 48 tests and checker re-run; lead fixed an inverted Pareto front and its test; layout follow-ups in Q19) | 6.06 |
 | r1-stats-review | 2026-12-08 11:52 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | finished: 4 major issues, all confirmed by the lead; filed `docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`; fixes in Q18 | 0.26 |
 | q18-eval-integrity | 2026-12-08 12:01 | Q18 fixes for review R1: one real test log, start/done lines, provenance checks in skip and `compare.py`, honest language count, both variants for a claim (max-price 6) | running | |
+| q20-p1-corpus | 2026-12-08 12:10 | Q20 Phase-1 corpus on the desktop (D10): driver with memory guard, tmux, manifest; verify en and one non-Latin language, then hand over (max-price 6) | running | |
 | **December total** | | | | **29.64** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
