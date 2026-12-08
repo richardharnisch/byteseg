@@ -19,10 +19,10 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 ## Blockers
 
-- **Delegation provider out of credits** (HTTP 402 from Mistral for
-  `zai-glm-5-3`, since 01:24 UTC). All subagents died; a probe failed the
-  same way. Owner item 0 in `OWNER_ACTION_NEEDED.md`. Retry a probe
-  delegation every hour or so.
+- ~~Delegation provider out of credits~~ **Resolved 07:30 UTC by owner
+  decision:** subagents are headless Vibe Code runs (BRIEF Section 1,
+  committed `ecceab5`); `delegate_task` is no longer used. Specs in
+  `~/sat-cascade-staging/vibe/specs/`, runs in `.../vibe/runs/`.
 - **G0c stopped on a bug in `scripts/distill0/_common.py:savez_atomic`**
   (01:47 UTC, teacher phase, language es). It passes
   `corr_train_map.npz.tmp` to `np.savez_compressed`, which appends `.npz`
@@ -42,7 +42,34 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 |---|---|---|---|---|
 | G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55 | `results/sateval/repro/subset10_main.pid`, Hermes proc_8b2afc92d4a8 | (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 
+## Vibe spend
+
+Estimated cost per run (`cost_usd` from `runs/<id>/export.json`, Mistral
+list prices for GLM-5.3). Stop rule: no new runs once the calendar-month
+total reaches USD 200; then ask the owner.
+
+| Run | Started (UTC) | Task | Outcome | cost_usd |
+|---|---|---|---|---:|
+| smoke-1, smoke-2 | 2026-12-08 07:26 | owner's smoke tests | finished | (owner) |
+| q1-savez | 2026-12-08 07:35 | Q1 fix `savez_atomic` (unblocks G0c) | running | |
+| q2-compare-released | 2026-12-08 07:35 | Q2 `compare_released.py` stems + corrupted cells (G0a) | running | |
+| q4-bib | 2026-12-08 07:35 | Q4 enable the bibliography | running | |
+| **December total** | | | | **0.00** |
+
 ## Log
+
+### 2026-12-08 07:35 UTC: delegation via Vibe; Wave 1 dispatched
+
+- Owner decision (relayed): subagents are headless Vibe Code runs billed to
+  the owner's Vibe allowance. Updated BRIEF copied into the repository
+  (`ecceab5`); owner item 0 marked resolved (`81710d7`).
+- Checked before dispatch (read-only): `vibe 3.2.1` at `~/.local/bin/vibe`;
+  `~/.vibe/config.toml` alias `glm-5-3-max` with thinking `max` and the
+  BRIEF's list prices; owner smoke run `smoke-2` finished (outcome
+  finished, cost USD 0.004).
+- Wave 1 started (3 runs, disjoint files, all light; G0a untouched):
+  Q1 `savez_atomic`, Q2 `compare_released.py`, Q4 bibliography. Q3 (assets)
+  follows when a slot frees.
 
 ### 2026-12-08 06:35 UTC: decontam index fault; reviews; delegation queue
 
