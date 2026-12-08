@@ -72,8 +72,10 @@ judging it on them would let test data steer the claim (BRIEF Sections 1,
 - For the no-test-influence log: before D1, the previous phase evaluated
   on UD 2.19 test cuts in the speed study (`results/speed/tables.md`,
   which set the operating points' reference numbers 98.8 / 71.0 and the
-  53.4 of sat-1l-sm) and in the distill0 smoke run. These are SaT-model
-  numbers that defined the targets; no student choice has used them.
+  53.4 of sat-1l-sm) and in the distill0 smoke run. The speed-study
+  numbers are SaT-model numbers that defined the targets. Whether the smoke
+  results informed any distill0 setting is not documented; from D1 on, G0c
+  and every student choice use dev data only.
 
 **D2 (07:54 UTC): G0b thread settings.** The plan's "1 and 12 laptop
 threads" referred to the previous 12-thread laptop. Here: 1 thread and 4
