@@ -146,7 +146,9 @@ for gold sentences (not th). Budget 100M characters per language (FineWeb
 desktop downloads at about 9.6 MB/s (measured about 12:08, 50 MB range request to
 Hugging Face) against 1.8 MB/s over the link, so it downloads the corpus
 itself; only the decontamination index (2.1 GB, hashes only, no test text)
-is copied from here. Under "one heavy job per machine", the build runs as a
+is copied from here (done 12:08:45 to 12:26:04 UTC; 2,209,022,671 bytes on
+both machines, `merged.sent.npy` and `merged.doc.npy` sha256 identical;
+the start time "12:07" in commit `a1eb9eb`'s message is wrong). Under "one heavy job per machine", the build runs as a
 light job next to G0c: one process, one thread, `nice -n 19`, languages in
 sequence, pausing while available RAM is below 2 GB.
 
