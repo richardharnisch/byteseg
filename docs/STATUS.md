@@ -23,6 +23,19 @@ None.
 
 ## Log
 
+### 2026-12-08 01:00 UTC: setup dispatched, Phase 1 plan written
+
+- Repository confirmed private (unauthenticated GitHub web and API: 404).
+- `docs/PHASE1_CPU_PLAN.md`: CPU-only Phase 1 plan (scope, method,
+  experiments with CPU-hour estimates, gates). Provisional until G0c/G0b.
+- Subagents running: (1) G0c critical path: `.venv`, HF models,
+  `corr-maps` (train maps written; dev maps verified identical), thread
+  override, tests; (2) remaining environments, SEPP staging, home-cache
+  redirection, background asset download job; (3) paper skeleton with the
+  official ACL template and a verified bibliography.
+- TeX Live packages (`latexmk`, `texlive-fonts-extra`,
+  `texlive-bibtex-extra`) installing via apt.
+
 ### 2026-12-08 00:45 UTC: takeover
 
 Done:
