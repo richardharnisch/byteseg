@@ -236,7 +236,7 @@ GPU-heavy python (not started by this run) was already running at
 time. This section records the observation only; G0c's state is the
 lead's to assess.
 
-Lead's note (13:10 UTC, `docs/STATUS.md` D11). Cause, from the desktop's
+Lead's note (13:07 UTC, `docs/STATUS.md` D11). Cause, from the desktop's
 `dmesg` and `journalctl --user`: at 12:54:32 UTC the kernel OOM killer
 killed G0c's teacher (PID 11097, 4.8 GB resident) while another python
 (PID 11983, 2.45 GB) was resident, and systemd then stopped the `g0c`
