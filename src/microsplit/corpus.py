@@ -87,6 +87,12 @@ NO_WHITESPACE = frozenset({"ja", "km", "my", "zh"})
 # the Thai benchmark files, the word rule left 77.5% (UD) to 95.3%
 # (OPUS100) of test sentences unprotected (docs/STATUS.md D12).
 CHAR_GRAM_LANGS = NO_WHITESPACE | frozenset({"th"})
+# Documents Thai's lack of sentence-final punctuation (wtpsplit
+# language_info.csv, the no_punctuation column). Deliberately unused by
+# any behaviour: nothing in the decontamination or view pipeline branches
+# on it, because R2's Thai problem (M1/D12) was the gram UNIT, not
+# punctuation handling - CHAR_GRAM_LANGS above is the fix. Kept as a
+# recorded fact about the language set (R2 minor 4).
 NO_PUNCTUATION = frozenset({"th"})
 
 # SaT code -> FineWeb-2 config (ISO 639-3 + script). All values verified
@@ -341,17 +347,41 @@ def hash64(data) -> int:
 # degenerate grams like "भ रत य जनत प र ट क वर ष ठ न त").
 RE_NONWORD = re.compile(rf"(?![{_MARKS}])[\W_]+", re.UNICODE)
 
+# R2 minor 5: the modifier-letter apostrophes are LETTERS (category Lm),
+# so NFKC+casefold leaves them and RE_NONWORD does not strip them, while
+# every true apostrophe is punctuation and becomes a space. Folding them
+# onto the apostrophe makes an eval sentence and a web document that
+# differ only in apostrophe style ("itʼs" / "itʻs" vs "it's") normalize to
+# the same string. U+2019 (') needs no fold: it is punctuation already.
+APOSTROPHE_FOLDS = {0x02BC: ord("'"), 0x02BB: ord("'")}
+
+# Version of the decontamination rules that build an index, recorded in
+# index.json and enforced by DecontamIndex.load() exactly like
+# char_gram_langs: an index built under another version is refused, so a
+# pre-Q22 index can never be silently checked with these rules.
+# v1 (implicit, pre-Q22): NFKC + casefold + punctuation strip; word/char
+#     13-grams; fragment + pair candidates; D12's CHAR_GRAM_LANGS.
+# v2 (Q22, review R2): U+02BC/U+02BB fold like apostrophes in
+#     normalize_eval_text (minor 5, both sides); build-side evaluation
+#     doc units of no-whitespace languages get the check-side newline
+#     policy (minor 3); suffix-window candidates (minor 2, check side
+#     only - no stored hash changes, but the version pins rule set and
+#     index together).
+EVAL_NORM_VERSION = 2
+
 
 def normalize_eval_text(text: str) -> str:
-    """Decontamination normalization: NFKC, casefold, punctuation and
-    symbols stripped (keeping combining marks - see RE_NONWORD),
+    """Decontamination normalization: modifier-letter apostrophes (U+02BC,
+    U+02BB) folded onto the apostrophe, then NFKC, casefold, punctuation
+    and symbols stripped (keeping combining marks - see RE_NONWORD),
     whitespace collapsed, stripped.
 
     Clean and corrupted variants (lowercase / punctuation-stripped views)
     of the same sentence map to one string, so one index protects every
     evaluation variant.
     """
-    s = unicodedata.normalize("NFKC", text).casefold()
+    s = text.translate(APOSTROPHE_FOLDS)
+    s = unicodedata.normalize("NFKC", s).casefold()
     return RE_NONWORD.sub(" ", s).strip()
 
 
@@ -756,23 +786,75 @@ def candidate_sentences(
     on runs of sentence-final punctuation, plus (with pairs=True) every
     adjacent fragment pair - this recovers eval sentences with internal
     periods (abbreviations, URLs, emails) that a plain split fragments.
+
+    R2 minor 2 adds a window channel: for every fragment end (a
+    sentence-final punctuation run) and the document end, every window
+    of EXACT_SENT_MIN_WORDS..12 words (whitespace languages) or
+    EXACT_SENT_MIN_CHARS_NOWS..12 characters (CHAR_GRAM_LANGS) ending
+    there. It catches the two classes the fragment split misses (R2's
+    computed examples): eligible eval sentences with an internal
+    abbreviation period embedded with aligned start ("intro. He went to
+    Washington D.C. yesterday morning. outro" - the sentence spans three
+    fragments, so no fragment, pair or triple equals it) and eligible
+    eval sentences embedded WITHOUT preceding sentence-final punctuation
+    (their start is inside a fragment; only their end is marked). No
+    window longer than 12 units is emitted: eval sentences of >= 13
+    words/characters are protected by the 13-gram channel however they
+    are embedded, and the window ending at their final punctuation is
+    what an exact-sentence hit needs. The residual unprotected class is
+    a sentence glued mid-sentence on BOTH sides (its own final
+    punctuation also absent).
+
     Only candidates meeting the exact-sentence informativeness minimum
     (_exact_sent_eligible) are returned; shorter ones are too generic to
     protect (see EXACT_SENT_MIN_WORDS)."""
     out: list[str] = []
     frags = RE_SENT_SPLIT.split(text)
-    for f in frags:
-        n = normalize_eval_text(f)
+    norms = [normalize_eval_text(f) for f in frags]
+    for n in norms:
         if n and _exact_sent_eligible(n, lang):
             out.append(n)
     if pairs:
-        for a, b in zip(frags, frags[1:], strict=False):
-            na, nb = normalize_eval_text(a), normalize_eval_text(b)
+        for na, nb in zip(norms, norms[1:], strict=False):
             if na and nb:
                 j = f"{na} {nb}"
                 if _exact_sent_eligible(j, lang):
                     out.append(j)
-    return out
+    # window channel: contiguous word/character windows ending at every
+    # fragment end and at the document end. Words of the per-fragment
+    # normalizations concatenate to exactly the whole document's
+    # normalized words (the punctuation run between fragments and the
+    # strip() edges both become the single separating space). One
+    # pathological exception: a fragment starting with a bare combining
+    # mark diverges (the whole-document \W+ run consumes it, the
+    # per-fragment normalization keeps it); real evaluation text carries
+    # marks attached to letters, and the invariant is test-pinned for
+    # real-shaped text.
+    n_max = DecontamIndex.NGRAM_N
+    ends: list[int] = []
+    if lang in CHAR_GRAM_LANGS:
+        joined = " ".join(n for n in norms if n)
+        pos = 0
+        for n in norms:
+            if n:
+                pos += len(n)
+                ends.append(pos)
+                pos += 1  # the joining space
+        for e in dict.fromkeys(ends):
+            for k in range(EXACT_SENT_MIN_CHARS_NOWS, n_max):
+                if e - k >= 0:
+                    out.append(joined[e - k : e])
+    else:
+        words: list[str] = []
+        for n in norms:
+            words.extend(n.split())
+            ends.append(len(words))
+        for e in dict.fromkeys(ends):
+            for k in range(EXACT_SENT_MIN_WORDS, n_max):
+                if e - k >= 0:
+                    out.append(" ".join(words[e - k : e]))
+    # windows repeat fragments/pairs; dedupe, keeping first-seen order
+    return list(dict.fromkeys(out))
 
 
 class DecontamIndex:
@@ -884,7 +966,9 @@ class DecontamIndex:
         ).resolve().parents[2]
         meta: dict = {
             "ngram_n": self.NGRAM_N,
-            "normalization": "NFKC, casefold, [\\W_]+ -> ' ' (marks kept), strip",
+            "normalization": "NFKC, casefold, [\\W_]+ -> ' ' (marks kept), "
+                             "U+02BC/U+02BB -> apostrophe, strip",
+            "normalization_version": EVAL_NORM_VERSION,
             "hash": HASH_BACKEND,
             "gram_unit": "word13 (whitespace langs) / char13 ("
                          + ",".join(sorted(CHAR_GRAM_LANGS)) + ")",
@@ -914,6 +998,16 @@ class DecontamIndex:
                 for unit_kind, unit_text in self._collect_units(
                     spec["kind"], f, lang
                 ):
+                    if unit_kind == "doc" and lang in NO_WHITESPACE:
+                        # R2 minor 3: check-side text has paragraph breaks
+                        # REMOVED (sample_documents applies
+                        # apply_newline_policy before measuring), but a
+                        # build-side doc unit keeps its newlines, which
+                        # normalize_eval_text turns into a space - so the
+                        # exact-doc hash and every char 13-gram spanning
+                        # the break could never match (measured 0/7,
+                        # R2). The same policy on both sides closes it.
+                        unit_text = apply_newline_policy(unit_text, lang)[0]
                     norm = normalize_eval_text(unit_text)
                     if not norm:
                         continue
@@ -1001,6 +1095,17 @@ class DecontamIndex:
                 "scripts/corpus/build_decontam_index.py"
             )
         self.meta = json.loads(index_json.read_text(encoding="utf-8"))
+        built_version = self.meta.get("normalization_version")
+        if built_version != EVAL_NORM_VERSION:
+            # an index built under another rule version would silently
+            # miss everything the newer normalization folds together
+            # (Q22, R2 minors 3 and 5)
+            raise ValueError(
+                f"decontamination index at {self.index_dir} was built with "
+                f"normalization_version={built_version!r}, the code uses "
+                f"{EVAL_NORM_VERSION!r}; rebuild it with "
+                "scripts/corpus/build_decontam_index.py"
+            )
         built_with = self.meta.get("char_gram_langs")
         if built_with != sorted(CHAR_GRAM_LANGS):
             # an index built under another character-level language set

@@ -91,12 +91,41 @@ DEFAULT_SOURCES = {
 }
 
 
+def check_lang_maps(sources: dict, root: Path) -> None:
+    """R2 minor 7: every directory-named unit of a source that HAS a
+    lang_map must be listed in it. An unmapped treebank directory would
+    otherwise silently become ``lang = <directory name>`` in
+    corpus.DecontamIndex.build (e.g. a future ``data/v219/Viet-VLC``
+    would be treated as a whitespace language and get word-level rules
+    for a no-space script). Sources without a lang_map (sateval, sepp)
+    are exempt: their directory names ARE the SaT codes by design.
+
+    Raises SystemExit listing every unmapped directory.
+    """
+    problems: list[str] = []
+    for name, spec in sources.items():
+        lang_map = spec.get("lang_map") or {}
+        if not lang_map or spec.get("lang_from") != "parent_dir":
+            continue
+        for pat in spec["globs"]:
+            for f in sorted(root.glob(pat)):
+                if f.parent.name not in lang_map:
+                    problems.append(f"{name}: {f.relative_to(root)}")
+    if problems:
+        raise SystemExit(
+            "unmapped treebank directories (R2 minor 7) - add them to "
+            "lang_map in " + str(SOURCES_JSON) + " or remove the "
+            "directories, then rebuild:\n  " + "\n  ".join(problems)
+        )
+
+
 def main() -> int:
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     if not SOURCES_JSON.exists():
         SOURCES_JSON.write_text(json.dumps(DEFAULT_SOURCES, indent=1))
         print(f"wrote {SOURCES_JSON} (defaults)")
     sources = json.loads(SOURCES_JSON.read_text())
+    check_lang_maps(sources, ROOT)
     idx = DecontamIndex(INDEX_DIR, load=False)
     meta = idx.build(sources, INDEX_DIR)
     print(f"index built at {INDEX_DIR}")

@@ -11,6 +11,7 @@ envs/corpus (zstandard + xxhash installed):
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -415,3 +416,349 @@ def test_decontam_thai_is_character_level(tmp_path):
         index_json.write_text(json.dumps(doc), encoding="utf-8")
         with pytest.raises(ValueError, match="char_gram_langs"):
             C.DecontamIndex(idx_dir)
+
+
+# ------------------------------------------------- Q22 / review R2 fixes --
+
+
+def _old_candidates(text: str, lang: str) -> list[str]:
+    """The pre-Q22 enumeration (fragments + adjacent pairs), replicated
+    here so the false-positive cost of the window channel can be measured
+    against exactly what the committed code emitted."""
+    out = []
+    frags = corpus.RE_SENT_SPLIT.split(text)
+    for f in frags:
+        n = corpus.normalize_eval_text(f)
+        if n and corpus._exact_sent_eligible(n, lang):
+            out.append(n)
+    for a, b in zip(frags, frags[1:], strict=False):
+        na, nb = corpus.normalize_eval_text(a), corpus.normalize_eval_text(b)
+        if na and nb:
+            j = f"{na} {nb}"
+            if corpus._exact_sent_eligible(j, lang):
+                out.append(j)
+    return out
+
+
+def test_fragment_normalizations_concatenate():
+    """The window channel relies on: the per-fragment normalizations,
+    concatenated, equal the whole document's normalization (the
+    punctuation run between fragments and the strip() edges both become
+    the one separating space). Checked on texts with leading/trailing
+    punctuation, empty fragments, tabs and adjacent punctuation runs."""
+    import microsplit.corpus as C
+
+    texts = [
+        "Hello... World 123. Bye!",
+        ". Leading punctuation here. And a second one.. ",
+        "No punctuation at all in this text",
+        "Tabs\tand\tbreaks.  More  spaces \n\n after runs !! x",
+        "第一句。第二句。", "。開頭的標點符號。",
+        "पहला. आदेश था।",   # combining marks inside words survive
+    ]
+    # One pathological case is deliberately absent: a fragment STARTING
+    # with a bare combining mark (a mark not preceded by a word
+    # character) is consumed by the whole-document \W+ run but kept by
+    # the per-fragment normalization, so the two differ there. Real
+    # evaluation text has marks attached to letters; the window channel
+    # inherits that limitation.
+    for text in texts:
+        frags = C.RE_SENT_SPLIT.split(text)
+        norms = [C.normalize_eval_text(f) for f in frags]
+        words = [w for n in norms for w in n.split()]
+        assert " ".join(words) == C.normalize_eval_text(text), repr(text)
+        joined = " ".join(n for n in norms if n)
+        assert joined == C.normalize_eval_text(text), repr(text)
+
+
+def test_candidate_windows_catch_split_misses(tmp_path):
+    """R2 minor 2: the exact-sentence channel missed eligible sentences
+    (a) with an internal abbreviation period and (b) embedded without
+    preceding sentence-final punctuation. The window channel (windows of
+    5..12 words ending at every fragment end and at the document end)
+    catches both. Invented text throughout."""
+    import microsplit.corpus as C
+
+    ev = tmp_path / "English-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    sentences = [
+        "He went to Washington D.C. yesterday morning.",   # abbreviation
+        "The ferry left the harbour without any warning at all.",  # plain
+    ]
+    (ev / "sentences.json").write_text(json.dumps(sentences),
+                                       encoding="utf-8")
+    (ev / "text.txt").write_text(" ".join(sentences), encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    idx = C.DecontamIndex(idx_dir)
+
+    # the review's computed example: the fragment split yields only
+    # "he went to washington d", "he went to washington d c" and
+    # "c yesterday morning"; the full sentence is now a candidate
+    doc1 = ("Introductory words with nothing relevant inside them at all. "
+            + sentences[0] + " Trailing filler words that are unrelated.")
+    cands = C.candidate_sentences(doc1, "en")
+    assert "he went to washington d c yesterday morning" in cands
+    # the pair-only pre-Q22 enumeration misses it (why the channel exists)
+    assert "he went to washington d c yesterday morning" \
+        not in _old_candidates(doc1, "en")
+    m = idx.measure(doc1, "en")
+    assert m["contaminated"] and m["reason"] == "exact_sentence"
+
+    # (b) the same sentence embedded WITHOUT preceding sentence-final
+    # punctuation: its start is inside a fragment, only its end is marked
+    doc2 = ("Meanwhile the reporters noted that " + sentences[0]
+            + " Later that day nothing else happened at all.")
+    assert "he went to washington d c yesterday morning" \
+        in C.candidate_sentences(doc2, "en")
+    m = idx.measure(doc2, "en")
+    assert m["contaminated"] and m["exact_sentence_hits"] == 1
+
+    # a plain (no internal punctuation) 8-word sentence, glued start
+    doc3 = ("Suddenly without any reason " + sentences[1]
+            + " Everyone on the pier was surprised by the departure.")
+    m = idx.measure(doc3, "en")
+    assert m["contaminated"] and m["reason"] == "exact_sentence"
+
+    # residual class, pinned as known: a 5-12-word sentence glued
+    # mid-sentence on BOTH sides (its own final punctuation also absent
+    # in the web text) has no marked end, so no window ends inside it;
+    # only the 13-gram rule protects such embeddings of >= 13 words.
+    doc4 = ("Suddenly without any reason " + sentences[1][:-1]
+            + " and everyone on the pier was surprised by that.")
+    m = idx.measure(doc4, "en")
+    assert not m["contaminated"]
+
+    # the char-level branch of the window channel: a 12-character zh
+    # sentence (eligible, below the 13-char n-gram rule), glued start
+    zh_sent = "这个用来测试的句子足够长"
+    assert len(C.normalize_eval_text(zh_sent)) == 12
+    assert C._exact_sent_eligible(C.normalize_eval_text(zh_sent), "zh")
+    zh_ev = tmp_path / "Chinese-TEST" / "test" / "clean"
+    zh_ev.mkdir(parents=True)
+    (zh_ev / "sentences.json").write_text(json.dumps([zh_sent]),
+                                          encoding="utf-8")
+    (zh_ev / "text.txt").write_text(zh_sent, encoding="utf-8")
+    sources = {"z": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"Chinese-TEST": "zh"}}}
+    zh_dir = tmp_path / "zindex"
+    C.DecontamIndex(zh_dir, load=False).build(sources, zh_dir,
+                                              root=tmp_path)
+    zh_idx = C.DecontamIndex(zh_dir)
+    zh_doc = ("前面是完全无关的汉字内容" + zh_sent
+              + "。后面的内容也完全无关的汉字")
+    m = zh_idx.measure(zh_doc, "zh")
+    assert m["contaminated"] and m["reason"] == "exact_sentence"
+    assert zh_sent in C.candidate_sentences(zh_doc, "zh")
+
+
+def test_candidate_window_false_positive_cost(tmp_path):
+    """The false-positive cost of the window channel, measured on the
+    invented negative texts of the existing tests: every negative text
+    stays uncontaminated (zero false positives), and the candidate count
+    grows by a bounded factor over the pre-Q22 enumeration."""
+    import microsplit.corpus as C
+
+    ev = tmp_path / "English-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    sentences = [
+        "This is the first evaluation sentence with plenty of words.",
+        "PS. Love the new website!",
+        "Thank you.",
+    ]
+    (ev / "sentences.json").write_text(json.dumps(sentences),
+                                       encoding="utf-8")
+    (ev / "text.txt").write_text(" ".join(sentences), encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    idx = C.DecontamIndex(idx_dir)
+
+    # the invented negative texts of tests/test_corpus.py and of the
+    # driver fixture (tests/fixtures/fake_sampler.py clean documents)
+    negatives = [
+        "Some random page text. Thank you. It is nice.",
+        "Completely unrelated text with no overlap at all. " * 20,
+    ]
+    spec = importlib.util.spec_from_file_location(
+        "fake_sampler_fixture_fp",
+        ROOT / "tests" / "fixtures" / "fake_sampler.py")
+    fake = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fake)
+    negatives += [fake._clean_text("en", i) for i in (1, 2, 3, 4, 6)]
+
+    total_old = total_new = 0
+    for text in negatives:
+        flat, _ = C.apply_newline_policy(text, "en")
+        m = idx.measure(flat, "en")
+        assert not m["contaminated"], text[:60]     # zero false positives
+        n_old = len(_old_candidates(flat, "en"))
+        n_new = len(C.candidate_sentences(flat, "en"))
+        total_old += n_old
+        total_new += n_new
+        # per document: the window channel adds at most the 8 windows of
+        # each fragment end; repetitive text deduplicates below the old
+        # count (the pre-Q22 enumeration emitted duplicate fragments)
+        assert n_new <= 3 + 8 * (1 + len(C.RE_SENT_SPLIT.findall(flat)))
+    # aggregate compute cost over the negative corpus: bounded growth
+    assert total_old > 0
+    assert 1.0 <= total_new / total_old <= 12.0
+
+
+def test_normalize_folds_modifier_apostrophes(tmp_path):
+    """R2 minor 5: U+02BC/U+02BB are letters and survived normalization,
+    so an eval sentence and a web document differing only in apostrophe
+    style did not match. Both fold like an apostrophe now; U+2019 was
+    already punctuation. Invented text."""
+    import microsplit.corpus as C
+
+    for curly in ("\u2019", "\u02bc", "\u02bb"):
+        folded = C.normalize_eval_text(f"it{curly}s a test")
+        assert folded == "it s a test", hex(ord(curly))
+    # plain apostrophe (the reference behaviour)
+    assert C.normalize_eval_text("it's a test") == "it s a test"
+    # the fold is inside the single normalization used on BOTH sides:
+    # an index built from the U+2019 style catches a U+02BC document
+    sent = "The sign said rock\u2019n\u2019roll forever and ever."
+    ev = tmp_path / "English-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(json.dumps([sent]), encoding="utf-8")
+    (ev / "text.txt").write_text(sent, encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    idx = C.DecontamIndex(idx_dir)
+    web = ("Preceding words of the invented page here. "
+           "The sign said rock\u02bcn\u02bcroll forever and ever."
+           " Trailing filler words that are unrelated here.")
+    m = idx.measure(web, "en")
+    assert m["contaminated"] and m["exact_sentence_hits"] == 1
+    # and the U+2019 original is caught as before
+    m = idx.measure("Before. " + sent + " After.", "en")
+    assert m["contaminated"]
+
+
+def test_no_whitespace_doc_newline_policy(tmp_path):
+    """R2 minor 3: build-side zh document units kept their paragraph
+    breaks (normalize -> space) while check-side text has them REMOVED
+    (apply_newline_policy), so the exact-doc hash and the char 13-grams
+    spanning the break never matched (R2 measured 0/7 spanning grams).
+    Build-side doc units now get the same policy. Invented zh text."""
+    import microsplit.corpus as C
+
+    para1 = "这是第一段的内容还没有任何的标点符号"   # 17 chars
+    para2 = "这是第二段的内容也没有任何的标点符号"   # 17 chars
+    text = para1 + "\n\n" + para2
+    ev = tmp_path / "Chinese-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(
+        json.dumps([para1, para2]), encoding="utf-8")
+    (ev / "text.txt").write_text(text, encoding="utf-8")
+    sources = {"z": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"Chinese-TEST": "zh"}}}
+    idx_dir = tmp_path / "index"
+    meta = C.DecontamIndex(idx_dir, load=False).build(
+        sources, idx_dir, root=tmp_path)
+    assert meta["normalization_version"] == C.EVAL_NORM_VERSION
+    idx = C.DecontamIndex(idx_dir)
+
+    # check-side: the sampler stores the document with the break removed
+    stored, _ = C.apply_newline_policy(text, "zh")
+    assert stored == para1 + para2
+    m = idx.measure(stored, "zh")
+    assert m["exact_doc"], "whole-document reproduction must fire"
+    # char 13-grams SPANNING the former break are found (R2 measured
+    # 0/7 before the fix): counted by position, not by substring
+    norm = C.normalize_eval_text(stored)
+    half = len(C.normalize_eval_text(para1))
+    spanning = sum(1 for i in range(len(norm) - 12)
+                   if i < half < i + 13)
+    assert spanning == 12          # a 17+17 char doc has 12 spanning grams
+    assert m["ngram_hits"] >= spanning
+    # sentence-level protection is unaffected (no newlines in sentences)
+    m = idx.measure("开头是无关的汉字内容" + para1 + "结尾也是无关的汉字内容",
+                    "zh")
+    assert m["contaminated"] and m["reason"] == "ngram13"
+
+
+def test_load_refuses_old_normalization_version(tmp_path):
+    """The index records its rule version; load() refuses an index built
+    before the Q22 changes, the same way it refuses another
+    char_gram_langs set (an old index would silently miss everything the
+    new normalization folds together)."""
+    import microsplit.corpus as C
+
+    ev = tmp_path / "English-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(
+        json.dumps(["A sentence with enough words to be eligible."]),
+        encoding="utf-8")
+    (ev / "text.txt").write_text(
+        "A sentence with enough words to be eligible.", encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    assert C.DecontamIndex(idx_dir).meta["normalization_version"] \
+        == C.EVAL_NORM_VERSION
+
+    index_json = idx_dir / "index.json"
+    for stale in (1, None):
+        doc = json.loads(index_json.read_text(encoding="utf-8"))
+        if stale is None:
+            doc.pop("normalization_version", None)
+        else:
+            doc["normalization_version"] = stale
+        index_json.write_text(json.dumps(doc), encoding="utf-8")
+        with pytest.raises(ValueError, match="normalization_version"):
+            C.DecontamIndex(idx_dir)
+
+
+def test_build_index_rejects_unmapped_treebank(tmp_path):
+    """R2 minor 7: build_decontam_index.py raises on a treebank directory
+    that is not in lang_map instead of silently treating the directory
+    name as a (whitespace) language code. Invented treebanks."""
+    import microsplit.corpus as C
+
+    spec = importlib.util.spec_from_file_location(
+        "build_decontam_index_mod",
+        ROOT / "scripts" / "corpus" / "build_decontam_index.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    for tb in ("English-TEST", "Viet-VLC"):   # one mapped, one not
+        d = tmp_path / tb / "test" / "clean"
+        d.mkdir(parents=True)
+        (d / "sentences.json").write_text(
+            json.dumps(["Some invented words here."]), encoding="utf-8")
+        (d / "text.txt").write_text("Some invented words here.",
+                                    encoding="utf-8")
+    sources = {"v": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    with pytest.raises(SystemExit, match="Viet-VLC"):
+        mod.check_lang_maps(sources, tmp_path)
+    # adding the mapping clears it, and the mapped tree still builds
+    sources["v"]["lang_map"]["Viet-VLC"] = "vi"
+    mod.check_lang_maps(sources, tmp_path)
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    # a source without lang_map is exempt: its directory names are the
+    # SaT codes by design (sateval, sepp)
+    mod.check_lang_maps(
+        {"s": {"kind": "sateval", "globs": ["*/test"]}}, tmp_path)
