@@ -46,13 +46,14 @@ convolutions give a receptive field that grows exponentially with depth
 at a cost linear in the length of the text
 \citep{kalchbrenner2017neuralmachinetranslationlinear}; the field is
 centred, so the model sees the same number of bytes on either side of a
-candidate boundary. The teacher's probability for a character becomes
-the target of the last byte of its encoding, gold boundaries are hard
-targets, and the loss is binary cross-entropy.
+candidate boundary. The boundary after a character is read from the
+output at the first byte of the next character, which has the whole
+character inside its field; the teacher's probability for the character
+is the target of that output, gold boundaries are hard targets, and the
+loss is binary cross-entropy over these positions only.
 % TODO(results): (d, w, dilations), receptive field and multiply-
 % accumulates per byte of the chosen student(s), from the Phase-1 choice
-% (docs/STATUS.md); how non-final bytes of multi-byte characters enter
-% the loss (Q23 trainer).
+% (docs/STATUS.md).
 
 \paragraph{One-pass inference.}
 SaT scores text in windows of 512 tokens that overlap and averages the
@@ -61,7 +62,8 @@ scored up to eight times. The student cuts the byte sequence into chunks
 that overlap by its receptive field and keeps from each chunk only the
 positions whose full receptive field lies inside it. Every byte is scored
 exactly once, the overlap serves as context only, and the cost per byte
-is a constant number of multiply-accumulates. The probabilities of the
-last bytes of characters are read off as character probabilities and
-thresholded. Both systems are timed end to end, from a string to sentence
+is a constant number of multiply-accumulates. Boundaries are proposed
+only where a sentence can end: after terminal punctuation, at
+whitespace, and between any two characters of the scripts written
+without spaces; the probabilities at these positions are thresholded. Both systems are timed end to end, from a string to sentence
 offsets, with their pre- and post-processing included.
