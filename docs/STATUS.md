@@ -154,6 +154,30 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D16 (18:20 UTC, from SaT models against SaT's released numbers only;
+no student has been evaluated on test data): the corrupted benchmark and
+the training views use the `mosesne` build; G0a's corrupted half does not
+pass yet.** Referee (D3, `results/sateval/repro/referee_sat3l_{mosesne,moses}.json`,
+16:30:33 to 18:13:30 UTC, base sat-3l, threshold 0.025, 10 languages,
+`compare_released.py`): per corpus, mean |delta| to the released cells
+and cells within 0.5 points, mosesne vs moses: UD 1.28 / 3 of 10 vs
+2.21 / 1 of 10; OPUS100 2.66 / 4 of 10 vs 2.82 / 2 of 10; Ersatz 1.34 / 5
+of 8 vs 2.36 / 0 of 8. mosesne is closer on every corpus, so by D3's rule
+it defines the corrupted benchmark for all three corpora (as SATEVAL.md
+section 4 had chosen from sat-1l). But neither build reproduces the
+released numbers: mosesne macro 62.20 vs 60.40 (+1.79), 4 of 10
+languages within 0.5; the excess sits in hi (+6.46) and ko (+7.24, all
+of it OPUS100: +14.6, UD -0.07), then ru (+1.52); the other seven
+languages are within +0.09 to +0.58 (8-language mean without hi and ko
++0.53). Both systems of every comparison are scored on the same rebuilt
+files, so paired differences stay valid, but G0a's corrupted half
+(within 0.3 macro, 90% of languages within 0.5) fails as measured. Next
+(Q26): explain hi, ko and ru from the authors' code (the per-language
+fallback to character removal when `MosesTokenizer(lang)` fails to
+construct, `extract_all_data.py:94-101`, is the first hypothesis), with
+SaT models only; if the cause is found and fixed, the corrupted files are
+rebuilt and the referee rerun before any student test evaluation.
+
 **D15 (17:50 UTC): teacher labelling runs on the desktop GPU in fp32,
 one model per process; the desktop order is bench, corpus, labels,
 training.** Evidence: `results/gpu_bench_desktop2/README.md`. The fp32
@@ -379,7 +403,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 |---|---|---|---|
 | G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | **FAIL** (D13): noisy gain +1.00 (bench s256), +0.46 (bench s64), +2.88 / +2.86 (full); clean -0.23 (bench s256). Attempt 2, 13:05:10 to 15:17:19 UTC on the desktop, exit 0, scripts = `a9efbb2`; attempt 1 lost to an OOM kill (D11). Results `results/distill0_desktop/` |
 | G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | **PASS only through the byte-level family** (D13): ByteFC pilot 412,678 / 977,549 chars/s (1 / 4 threads) against int8 sat-3l-sm 7,303 / 14,946 (56x / 65x) and fp32 2,866 / 6,737; best subword student 19,002 / 38,097 (2.6x / 2.5x int8 SaT). 11:30 to 15:39:56 UTC, 64 configurations, no failures; `results/speed2/timing/summary.json` |
-| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half open:** the -sm released files have no main-table corrupted cells; referee = base-model runs with both Moses variants (D3), queued after G0b on codeserver or on the desktop GPU |
+| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half FAILS as measured (D16, 18:20 UTC):** base sat-3l with the closest build (mosesne) 62.20 vs 60.40 macro (+1.79), 4 of 10 languages within 0.5; hi +6.46, ko +7.24, ru +1.52, the other seven +0.09 to +0.58. Investigation Q26 |
 
 ## Blockers
 
