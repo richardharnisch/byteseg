@@ -510,11 +510,12 @@ total reaches USD 200; then ask the owner.
 | q23-byte-student-trainer | 2026-12-08 16:29 | Q23 byte-level student trainer (D13): ByteFC family with teacher soft targets, gold UD, corrupted views; speed check against the 10x bar before training; D14 dev filter; codeserver only (max-price 8) | finished; accepted `db92cd0` (348 tests with Q17c's, 3 CUDA skips) | 5.57 |
 | q25-devsets | 2026-12-08 17:23 | Q25 the development mirror of the benchmark (`data/sateval/devsets`): UD v2.13 dev, OPUS100 validation, Ersatz dev; every corrupted variant; D14 filter aligned across variants; codeserver only, public dataset downloads allowed (max-price 6) | finished; accepted `7f1498b` | 2.66 |
 | q24-phase1-driver | 2026-12-08 17:36 | Q24 Phase-1 driver (GPU labels per teacher, byte-student training, export, dev evaluation, staging), `bytestudent:<dir>` system in `final_eval`, candidates for scripts without spaces with dev candidate recall; codeserver only (max-price 9) | finished; accepted `d2e818d` | 7.18 |
-| q26-g0a-corrupted | 2026-12-08 18:26 | Q26 investigation: why SaT's corrupted benchmark does not reproduce for hi, ko, ru (D16); SaT base models only, at most 40 cells, 4 threads (max-price 6) | running | |
+| q26-g0a-corrupted | 2026-12-08 18:26 | Q26 investigation: why SaT's corrupted benchmark does not reproduce for hi, ko, ru (D16); SaT base models only, at most 40 cells, 4 threads (max-price 6) | price limit before its report; partial results + lead's summary `5475c81` | 6.02 |
 | q27-test-suite-green | 2026-12-08 18:27 | Q27 the full test suite passes in one run (order-dependent failures in test_lexical and test_masked), `scripts/run_all_tests.sh`, `docs/TESTING.md` (max-price 5) | running | |
 | r3-byte-student-review | 2026-12-08 18:33 | R3 review of the byte student, its trainer and the Phase-1 driver before the first GPU runs (alignment, targets, views, train/inference parity, dev selection, resume), Mistral Large 4 high, export of `8f4686e` (max-price 3) | finished; filed, 1 major fixed `c81dfd2` | 0.80 |
-| q28-release-checks | 2026-12-08 19:08 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | running | |
-| **December total** | | | | **79.01** |
+| q28-release-checks | 2026-12-08 19:08 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | finished; review pending | 2.18 |
+| q26b-sacrene | 2026-12-08 19:52 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | running | |
+| **December total** | | | | **87.21** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
