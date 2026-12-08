@@ -122,7 +122,27 @@ all, whatever its quality. Arranging one takes time; please start early.
 Publishing the model, the package, the code or a preprint is yours to do
 once the paper is ready; the session only prepares these artefacts.
 
+## 4. Codex sign-in expired (does not block; added 8 December, 11:52 UTC)
+
+**What.** `codex exec` on codeserver fails with "Your access token could
+not be refreshed. Please log out and sign in again." (log:
+`~/sat-cascade-staging/codex/runs/r1-stats-review.log`, 11:50 UTC). The
+session may not touch login files, so it cannot sign in itself.
+
+**Steps (only if you want Codex back as a reviewer).** On codeserver run
+`codex logout` and then `codex login` with your ChatGPT account.
+
+**Meanwhile.** Independent reviews run through Vibe on a different model
+family than the code's author: Mistral Large 4 reviews code written by
+GLM-5.3 (`docs/STATUS.md`, decision D8). If Codex comes back, the paper's
+second review round uses it as a third model family.
+
 ## What happens meanwhile
+
+Update 11:52 UTC: the desktop GPU (BRIEF Section 3) now takes the GPU work
+that waited for Snellius; item 1 stays open until the desktop's measured
+throughput shows whether the full-scale claim fits there. The current
+state is always in `docs/STATUS.md`. As first written:
 
 The session sets up this machine, runs Phase 0 (gates G0c, G0b, G0a), and
 then designs and runs the strongest CPU-feasible student training. It

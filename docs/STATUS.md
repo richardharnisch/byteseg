@@ -123,6 +123,15 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D8 (11:52 UTC): reviewers.** Codex's ChatGPT sign-in expired (11:50,
+token refresh refused; owner item 4, not blocking). Independent reviews go
+to Vibe with Mistral Large 4 at `--thinking high`, a different model
+family from the implementer GLM-5.3, run in an export of the reviewed
+commit under `$TMPDIR` so a review cannot touch the live tree. Review
+files are copied to `docs/reviews/` with the commit and model recorded.
+First: R1, the statistics and evaluation-integrity code (`final_eval`,
+`compare`, scorer), at `d6ab210`.
+
 **D7 (11:50 UTC): which timings count.** G0b runs while light subagent
 work (reviews, tests at `nice -n 19`) shares codeserver; its idle gate
 waits on load before each repetition, but a single-thread neighbour can
@@ -211,6 +220,7 @@ total reaches USD 200; then ask the owner.
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
 | q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | running | |
+| r1-stats-review | 2026-12-08 11:51 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | running | |
 | **December total** | | | | **23.32** |
 
 ## Log
