@@ -77,7 +77,8 @@ judging it on them would let test data steer the claim (BRIEF Sections 1,
   must not be edited while it runs). Done 08:02 (`27ef994`): 20 dev records
   (10 treebanks x clean / nopunct_all_lower), cuts of the test-cut length,
   395,747 characters; G0c relaunches when G0a ends.
-- For the no-test-influence log: before D1, the previous phase evaluated
+- For the no-test-influence log (now kept in full in `docs/TEST_ACCESS.md`,
+  12:15 UTC): before D1, the previous phase evaluated
   on UD 2.19 test cuts in the speed study (`results/speed/tables.md`,
   which set the operating points' reference numbers 98.8 / 71.0 and the
   53.4 of sat-1l-sm) and in the distill0 smoke run. The speed-study
@@ -258,9 +259,9 @@ total reaches USD 200; then ask the owner.
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
 | q16-tables-figures | 2026-12-08 11:39 | Q16 `make_tables.py`, `make_figures.py` (Pareto), checker regenerates tables/figures; synthetic inputs only (max-price 8) | finished, accepted (`ed8e34f`; 48 tests and checker re-run; lead fixed an inverted Pareto front and its test; layout follow-ups in Q19) | 6.06 |
 | r1-stats-review | 2026-12-08 11:52 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | finished: 4 major issues, all confirmed by the lead; filed `docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`; fixes in Q18 | 0.26 |
-| q18-eval-integrity | 2026-12-08 12:01 | Q18 fixes for review R1: one real test log, start/done lines, provenance checks in skip and `compare.py`, honest language count, both variants for a claim (max-price 6) | running | |
+| q18-eval-integrity | 2026-12-08 12:01 | Q18 fixes for review R1: one real test log, start/done lines, provenance checks in skip and `compare.py`, honest language count, both variants for a claim (max-price 6) | finished, accepted (`e37e886`; 101 tests re-run; lead fix: reruns keep the earlier cell JSON) | 1.65 |
 | q20-p1-corpus | 2026-12-08 12:10 | Q20 Phase-1 corpus on the desktop (D10): driver with memory guard, tmux, manifest; verify en and one non-Latin language, then hand over (max-price 6) | running | |
-| **December total** | | | | **29.64** |
+| **December total** | | | | **31.29** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 12:05 UTC: the sum of `cost_usd` over all

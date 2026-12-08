@@ -53,8 +53,18 @@ The core statistics are sound: the scorer is a verified port of wtpsplit's `eval
 ## Lead's response (12:00 UTC)
 
 Every major issue was checked against the code at `d6ab210` and holds.
-No test-set evaluation of any student or final configuration has run yet
-(`results/final/` does not exist), so none of them affected a result.
+No test-set evaluation of any student or final configuration has run yet,
+so none of them affected a result. (Correction, 12:15 UTC: the live tree
+does hold `results/final/validation/` from a 01:24 validation run of the
+released sat-1l-sm that died in its first cell without writing a result;
+it is entry A3 of `docs/TEST_ACCESS.md`. The export the reviewer saw had
+no such directory because it is untracked.)
+
+Resolution (12:14 UTC): all four major issues and all minor items fixed in
+`e37e886` (Vibe run q18-eval-integrity, reviewed; 101 tests). The lead
+added one more fix found while reviewing Q18: `--rerun-reason` overwrote
+the earlier cell JSON, against the rule that earlier results are never
+deleted; the old file is now kept as `<cell>.json.superseded-<UTC time>`.
 
 | Issue | Checked | Action |
 |---|---|---|
