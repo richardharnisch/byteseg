@@ -8,19 +8,26 @@ and the Ersatz test suite \citep{wicks-post-2021-unified}. As in SaT's main
 table, a sentence-boundary F1 is computed per language and corpus with
 every tenth boundary excluded, averaged over the corpora of a language,
 and macro-averaged over languages. The corrupted variant removes
-punctuation tokens and casing as described in \S\ref{sec:method}. Our rebuild matches the
-authors' released per-language results
-% TODO(results): G0a reproduction numbers (macro deltas, share of
-% languages within 0.5) from results/sateval/repro/.
-before any of our models is evaluated. We also report the SEPP-NLG
+punctuation tokens and casing as described in \S\ref{sec:method}. On
+clean text our rebuild matches the authors' released per-language results
+before any of our models is evaluated.
+% TODO(results): G0a clean numbers (macro deltas, share of languages
+% within 0.5) as macros; the corrupted half's reproduction gap and its
+% explanation (docs/STATUS.md D16, Q26) once settled - both systems are
+% always scored on the same rebuilt files.
+We also report the SEPP-NLG
 surprise test set with its official scorer
 \citep{tuggener-aghaebrahimian-2021-sepp}, and short sequences (sentence
 pairs and tweets). Every model uses one decision threshold for all
 corpora: 0.25 for SaT, as in its library, and for the student the value
 that maximizes F1 on development data. Model, checkpoint and threshold
-selection use development data only; each final configuration was run
-on the test sets once, and the log of these runs is released.
-% TODO(scope): languages covered by the claim and why (CPU-only training).
+selection use development data only: a mirror of the benchmark built by
+the same scripts from the development splits (UD development files,
+OPUS-100 validation pairs, Ersatz development sets), from which every
+sentence that also occurs in a test set is removed. Each final
+configuration was run on the test sets once, and the log of these runs
+is released.
+% TODO(scope): languages covered by the claim and why (one consumer GPU).
 
 \paragraph{Statistics.}
 Confidence intervals come from a paired bootstrap with 10,000 resamples
