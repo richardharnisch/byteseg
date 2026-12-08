@@ -1,0 +1,49 @@
+{
+ "threads": 2,
+ "note": "offsets timed by run_timing --bytestudent vs final_eval bytestudent: output, exact equality; timing slices, not accuracy evaluations",
+ "students": {
+  "bytefc_smoke": {
+   "dir": "/home/richard/.hermes-sat-cascade/cache/scratch/q30smoke/bytefc_smoke",
+   "threshold": 0.5,
+   "all_slices_equal": true,
+   "slices": [
+    {
+     "slice": "English-EWT__clean",
+     "chars": 19464,
+     "harness_raw_offsets": 175,
+     "harness_label_positions": 175,
+     "final_eval_positions": 175,
+     "offsets_equal": true,
+     "raw_to_positions_injective": true
+    },
+    {
+     "slice": "Russian-SynTagRus__clean",
+     "chars": 19997,
+     "harness_raw_offsets": 255,
+     "harness_label_positions": 255,
+     "final_eval_positions": 255,
+     "offsets_equal": true,
+     "raw_to_positions_injective": true
+    },
+    {
+     "slice": "Korean-Kaist__clean",
+     "chars": 19998,
+     "harness_raw_offsets": 1278,
+     "harness_label_positions": 1278,
+     "final_eval_positions": 1278,
+     "offsets_equal": true,
+     "raw_to_positions_injective": true
+    },
+    {
+     "slice": "Chinese-GSDSimp__clean",
+     "chars": 19236,
+     "harness_raw_offsets": 412,
+     "harness_label_positions": 412,
+     "final_eval_positions": 412,
+     "offsets_equal": true,
+     "raw_to_positions_injective": true
+    }
+   ]
+  }
+ }
+}

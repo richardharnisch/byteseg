@@ -1,0 +1,31 @@
+{
+ "note": "Chinese and Japanese clean speed slices (Q30 deliverable C): timing inputs only, never used for accuracy; built from the pinned UD v2.13 test conllu through the SAME builder (microsplit.ud_text.build_from_conllu, wrap=False) and the SAME cut rule (common_speed.compute_slice, ~20k chars) as the 10 existing slices; bench10clean is unchanged",
+ "records": {
+  "Chinese-GSDSimp__clean": {
+   "treebank": "Chinese-GSDSimp",
+   "lang": "zh",
+   "variant": "clean",
+   "source_conllu": "data/sateval/external/ud/v2.13/UD_Chinese-GSDSimp/zh_gsdsimp-ud-test.conllu",
+   "origin_chars": 19236,
+   "cut": 19236,
+   "cut_mode": "full",
+   "chars": 19236,
+   "sentence_ends_in_slice": 500,
+   "slice_file": "results/speed/bench_texts/Chinese-GSDSimp__clean.txt",
+   "sha256": "29e37b90b8d789d4c68d09cfc7a952a20bfd3a9dc937b5b8ec09ded0ce4929b2"
+  },
+  "Japanese-GSD__clean": {
+   "treebank": "Japanese-GSD",
+   "lang": "ja",
+   "variant": "clean",
+   "source_conllu": "data/sateval/external/ud/v2.13/UD_Japanese-GSD/ja_gsd-ud-test.conllu",
+   "origin_chars": 22956,
+   "cut": 19959,
+   "cut_mode": "paragraph",
+   "chars": 19959,
+   "sentence_ends_in_slice": 478,
+   "slice_file": "results/speed/bench_texts/Japanese-GSD__clean.txt",
+   "sha256": "af8c7cd7bae205ecd3716838485c411cb5a0dfae3c2064ee7203106d53dbbf47"
+  }
+ }
+}

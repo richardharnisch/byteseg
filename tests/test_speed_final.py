@@ -1,0 +1,388 @@
+"""Tests for the Q30 final speed harness.
+
+Covers (task Q30, deliverable F):
+
+- the configuration matrix of run_timing.py: the headline preset, the
+  Q30 presets (final / final-reduced / final-batchsweep), the
+  --bytestudent configurations (name from the directory, int8 only when
+  model.int8.onnx exists) and the swept-batch selection (best_batch);
+- --bytestudent parity: the offsets run_timing times equal the offsets
+  final_eval's bytestudent: system produces (exact equality), through
+  run_timing.check_bytestudent_parity on a test-built byte student;
+- the int8 export of a byte student: export_byte_student.py --int8 runs
+  (subprocess), writes model.int8.onnx and records variant + fp32-vs-int8
+  parity in student.json;
+- the summarizer on fake timing JSONs: parse_id, per-script passthrough,
+  speed-up against the reference at equal threads, latency join.
+
+Run (light job rules: 2 threads):
+    OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python -m pytest \
+        tests/test_speed_final.py -v
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "2")
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import pytest  # noqa: E402
+import torch  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts" / "speed2"))
+
+import run_timing  # noqa: E402
+import summarize_final as sf  # noqa: E402
+
+TORCH_THREADS = 2
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+def _tiny_checkpoint(tmp_path: Path) -> Path:
+    """A random-weight byte student in the trainer's checkpoint format
+    (byte_student.save_checkpoint is the writer the trainer itself uses;
+    no training happens here)."""
+    from microsplit.byte_student import ByteStudentConfig, save_checkpoint
+    from microsplit.model import ByteFC
+
+    cfg = ByteStudentConfig(name="q30test", dim=16, width=48,
+                            dilations=(1, 2, 4, 8, 16, 32, 64),
+                            threshold=0.4)
+    torch.manual_seed(7)
+    model = ByteFC(dim=cfg.dim, width=cfg.width, dilations=cfg.dilations)
+    ckpt = tmp_path / "best.pt"
+    save_checkpoint(model, cfg, ckpt, threshold=0.4, criterion=0.55,
+                    step=10)
+    return ckpt
+
+
+@pytest.fixture(scope="module")
+def exported_student(tmp_path_factory) -> Path:
+    """export_byte_student.py --int8 over the tiny checkpoint (subprocess,
+    exactly as the lead runs it); reused by the export and parity tests."""
+    tmp = tmp_path_factory.mktemp("q30_export")
+    ckpt = _tiny_checkpoint(tmp)
+    out = tmp / "bytefc_test"
+    r = subprocess.run(
+        [sys.executable,
+         str(ROOT / "scripts" / "student" / "export_byte_student.py"),
+         str(ckpt), str(out), "--int8", "--threads", "2",
+         "--parity-rows", "2", "--parity-len", "1024",
+         "--int8-parity-chars", "1200"],
+        capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 1. configuration matrix
+# ---------------------------------------------------------------------------
+def test_preset_headline_matrix():
+    cs = run_timing.configs("headline", [1], 5)
+    ids = [c["id"] for c in cs]
+    assert len(cs) == 41
+    assert "wtpsplit__sat-3l-sm__s64b32__t1" in ids
+    assert "fastsat__sat-3l-sm__s256b32fp32__t1" in ids
+    assert "fastsat__sat-3l-sm__s256b32int8__t1" in ids
+    assert "teacher__sat-12l-sm__s256b64__t1" in ids
+    assert "fastsat__sat-3l-sm__s256b32int8__latency__t1" in ids
+    # all throughput configs on the frozen 10-slice set (G0b comparability;
+    # the teacher mode batches the same 10 slices in one call)
+    assert all(c["texts"] in ("bench10clean", "bench10clean_onecall")
+               for c in cs if c["texts"] != "latency")
+
+
+def test_bytestudent_configs_names_and_int8(tmp_path):
+    d = tmp_path / "my_student"
+    d.mkdir()
+    (d / "model.onnx").write_bytes(b"x")
+    (d / "student.json").write_text(json.dumps({
+        "arch": {"dim": 16, "width": 48, "dilations": [1, 2]},
+        "receptive_field": 5, "threshold": 0.5}), encoding="utf-8")
+    cs = run_timing._bytestudent_configs([d], 1, 5, "bench12clean", False)
+    assert [c["id"] for c in cs] == ["bytestudent__my_student__fp32__t1"]
+    assert cs[0]["threshold"] == 0.5 and cs[0]["dir"] == str(d)
+    # int8 appears only when the file exists
+    (d / "model.int8.onnx").write_bytes(b"x")
+    cs = run_timing._bytestudent_configs([d], 1, 5, "bench12clean", False)
+    assert [c["id"] for c in cs] == ["bytestudent__my_student__fp32__t1",
+                                     "bytestudent__my_student__int8__t1"]
+    # missing export is refused loudly
+    with pytest.raises(SystemExit):
+        run_timing._bytestudent_configs([tmp_path / "nope"], 1, 5,
+                                        "bench12clean", False)
+
+
+def test_preset_final_matrix():
+    cs = run_timing.configs("final", [1, 4, 8], 5,
+                            bytestudents=[])
+    ids = [c["id"] for c in cs]
+    # per threads: 1 wtpsplit + 4 models x 4 strides x 2 precisions = 33
+    # + latency (4 fastsat + 0 bytestudent); t1/t4/t8
+    assert len([c for c in cs if c["threads"] == 1]) == 33 + 4
+    assert len(cs) == 3 * 33 + 4
+    for model in run_timing.FINAL_MODELS:
+        for stride in (64, 128, 256, 512):
+            assert (f"fastsat__{model}__s{stride}b32fp32__t1" in ids)
+            assert (f"fastsat__{model}__s{stride}b32int8pc__t1" in ids)
+    assert "wtpsplit__sat-3l-sm__s64b32__t8" in ids
+    assert "fastsat__sat-3l-sm__s256b32int8pc__latency__t1" in ids
+    assert "fastsat__sat-12l-sm__s256b32int8pc__latency__t1" in ids
+    # the paper's table runs on bench12clean (per-script incl. CJK)
+    assert all(c["texts"] == "bench12clean"
+               for c in cs if c["texts"] != "latency")
+    # batch defaults to G0b's 32 until the sweep has run (the latency
+    # protocol keeps its fixed b32)
+    thru = [c for c in cs if c["kind"] == "fastsat"
+            and c["texts"] != "latency"]
+    assert all(c["batch"] == 32 for c in thru)
+    assert all("default" in c["batch_source"] for c in thru)
+
+
+def test_preset_final_reduced_matrix():
+    cs = run_timing.configs("final-reduced", [1, 4, 8], 5)
+    ids = [c["id"] for c in cs]
+    # sat-12l-sm / sat-3l keep their fastest settings (s512) and the
+    # accuracy-reference stride (s256) at threads 1/4, drop s64/s128
+    for model in ("sat-12l-sm", "sat-3l"):
+        for stride in (256, 512):
+            assert f"fastsat__{model}__s{stride}b32fp32__t1" in ids
+        for stride in (64, 128):
+            assert f"fastsat__{model}__s{stride}b32fp32__t1" not in ids
+        # t8 is the secondary line: headline systems only
+        assert not any(i.startswith(f"fastsat__{model}__")
+                       and i.endswith("__t8") for i in ids)
+    # the headline models keep the full stride sweep at every thread count
+    for model in ("sat-1l-sm", "sat-3l-sm"):
+        for stride in (64, 128, 256, 512):
+            assert f"fastsat__{model}__s{stride}b32int8pc__t8" in ids
+
+
+def test_preset_batchsweep_and_best_batch(tmp_path, monkeypatch):
+    cs = run_timing.configs("final-batchsweep", [1, 4], 2)
+    assert len(cs) == 4 * 3 * 2 * 2
+    assert all(c["texts"] == "bench10clean" for c in cs)
+    assert "sweep__sat-3l__s256b64int8pc__t4" in [c["id"] for c in cs]
+    # a completed sweep decides the batch per (model, threads): the
+    # smallest SUM of median fp32 + int8pc pass times wins
+    monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path)
+    for batch, s in ((16, 40.0), (32, 50.0), (64, 55.0)):
+        for tag in ("fp32", "int8pc"):
+            (tmp_path / f"sweep__sat-3l-sm__s256b{batch}{tag}"
+                        f"__t1.json").write_text(json.dumps({
+                            "id": f"sweep__sat-3l-sm__s256b{batch}{tag}__t1",
+                            "median_perf_s": s / 2}), encoding="utf-8")
+    batch, src = run_timing.best_batch("sat-3l-sm", 1)
+    assert batch == 16 and "sweep" in src
+    # other (model, threads) fall back to G0b's 32
+    batch, src = run_timing.best_batch("sat-3l-sm", 4)
+    assert batch == 32 and "default" in src
+    # and the final preset uses the swept batch in its ids
+    cs = run_timing.configs("final", [1], 5)
+    swept = {c["id"] for c in cs if c["kind"] == "fastsat"
+             and c["model"] == "sat-3l-sm" and c["texts"] != "latency"}
+    assert any("b16fp32__t1" in i for i in swept)
+    assert all("b16" in i for i in swept)
+
+
+# ---------------------------------------------------------------------------
+# 2. --bytestudent parity with final_eval
+# ---------------------------------------------------------------------------
+def test_bytestudent_offsets_equal_final_eval(exported_student):
+    slices = [
+        ("invented_latin", "The harness times this.Offsets must equal "
+                           "what final_eval produces! Even with short "
+                           "inputs. Second paragraph here.\n\nAnd "
+                           "another one? Yes."),
+        ("invented_cyrillic", "Летний дождь стучал в окно. Гром гремел "
+                              "совсем рядом."),
+        ("invented_cjk", "これはパリティのテストです。二つ目の文。今天下雨了。"
+                        "第三个句子在这里。"),
+    ]
+    doc = run_timing.check_bytestudent_parity(
+        [exported_student], threads=2, slices=slices)
+    student = doc["students"][exported_student.name]
+    assert student["all_slices_equal"]
+    for row in student["slices"]:
+        assert row["offsets_equal"]
+        assert row["raw_to_positions_injective"]
+        assert row["harness_raw_offsets"] == row["final_eval_positions"]
+
+
+def test_bytestudent_engine_is_final_eval_path(exported_student):
+    """The engine _build_engine returns is the same OnnxByteStudent
+    class final_eval's bytestudent: system builds (identical offsets on
+    an invented text through the worker's one_pass, and the threshold
+    comes from student.json)."""
+    from microsplit.byte_student import OnnxByteStudent
+
+    cfg = run_timing._bytestudent_configs([exported_student], 2, 1,
+                                          "latency", False)[0]
+    info, one_pass = run_timing._build_engine(
+        dict(cfg, onnx_file=str(exported_student / "model.onnx")), 2)
+    assert info["type"].startswith("bytestudent")
+    assert info["threshold"] == 0.4
+    text = ("Invented end-to-end text for the engine. With a second "
+            "sentence! И третий. 今天天气好。")
+    per = one_pass([("invented", text)])
+    assert len(per) == 1 and per[0][1] == len(text)
+    # same class as final_eval's system; same construction in _load
+    stu = run_timing._load_bytestudent(exported_student,
+                                       exported_student / "model.onnx", 2)
+    assert isinstance(stu, OnnxByteStudent)
+    assert stu.ms.threshold == 0.4
+
+
+def test_bytestudent_worker_smoke(exported_student, tmp_path,
+                                  monkeypatch):
+    """The worker runs a bytestudent latency configuration end to end
+    (engine, warm-up, repetitions, JSON with the same schema as the other
+    configs) with the idle gate disabled - a smoke path, never a valid
+    timing."""
+    monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path)
+    monkeypatch.setattr(run_timing, "ACTIVITY", tmp_path / "activity.jsonl")
+    monkeypatch.setattr(run_timing, "gate",
+                        lambda label, max_wait, poll_s=1.0:
+                        {"label": label, "waited_s": 0.0,
+                         "polls": [{"t": 0.0, "load1": 0.0,
+                                    "external": 0.0, "ok": True}]})
+    cfg = run_timing._bytestudent_configs([exported_student], 1, 2,
+                                          "latency", latency=True)[1]
+    cfg_path = tmp_path / "pending.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    run_timing.run_worker(cfg_path, SimpleNamespace(max_wait=1.0))
+    doc = json.loads((tmp_path / f"{cfg['id']}.json").read_text(
+        encoding="utf-8"))
+    assert doc["id"] == cfg["id"]
+    assert doc["kind"] == "bytestudent"
+    assert doc["latency_ms"] and set(doc["latency_ms"]) == {
+        "prefix100", "prefix1000"}
+    assert doc["per_script_chars_per_s"] == {}
+    assert doc["peak_rss_kb"] > 0
+    assert doc["onnxruntime_version"]
+    assert doc["model_info"]["onnx_size_mb"] > 0
+
+
+# ---------------------------------------------------------------------------
+# 3. int8 export runs and records parity
+# ---------------------------------------------------------------------------
+def test_int8_export_records_parity(exported_student):
+    out = exported_student
+    assert (out / "model.onnx").is_file()
+    assert (out / "model.int8.onnx").is_file()
+    sj = json.loads((out / "student.json").read_text(encoding="utf-8"))
+    assert sj["kind"] == "bytestudent"
+    assert sj["threshold"] == 0.4
+    assert sj["receptive_field"] == 255
+    # the int8 block: which variant ran, what got quantized, the parity
+    i8 = sj["int8"]
+    assert i8["variant"] in ("perchannel", "pertensor",
+                             "perchannel_conv_only",
+                             "pertensor_conv_only")
+    assert i8["file"] == "model.int8.onnx"
+    assert i8["quantized_op_nodes"], "nothing was quantized"
+    par = i8["parity"]
+    assert par["max_abs_logit_diff"] >= 0.0
+    ba = par["boundary_agreement"]
+    assert ba["chars"] == 1200
+    assert ba["fp32_offsets"] == ba["common_offsets"] + \
+        len(ba["fp32_only"])
+    assert 0.0 <= (ba["agreement_of_fp32"] or 0.0) <= 1.0
+    # sizes and checksums recorded for both precisions
+    assert sj["sizes"]["model.int8.onnx"] < sj["sizes"]["model.onnx"]
+    assert set(sj["sha256"]) == {"model.onnx", "model.int8.onnx"}
+    assert len(sj["sha256"]["model.int8.onnx"]) == 64
+    # the fp32 export parity is the pre-existing check
+    assert sj["parity"]["max_abs_prob_diff"] < 1e-4
+
+
+# ---------------------------------------------------------------------------
+# 4. the summarizer on fake timing JSONs
+# ---------------------------------------------------------------------------
+def _fake_timing_json(tid, cps, threads, scripts=None, latency=None,
+                      size_mb=1.0, load_s=0.5, rss_kb=1000):
+    doc = {
+        "id": tid, "kind": tid.split("__")[0], "threads": threads,
+        "texts": "bench12clean", "reps": 5, "chars": 238643,
+        "chars_per_s_median": cps,
+        "chars_per_s_min": cps * 0.95 if cps else None,
+        "chars_per_s_max": cps * 1.05 if cps else None,
+        "per_script_chars_per_s": scripts or {},
+        "latency_ms": latency,
+        "model_info": {"onnx_size_mb": size_mb, "load_s": load_s},
+        "peak_rss_kb": rss_kb,
+        "machine": {"model_name": "TEST CPU", "nproc": 8},
+        "onnxruntime_version": "9.9.9-test",
+    }
+    return doc
+
+
+def test_parse_ids():
+    p = sf.parse_id("fastsat__sat-3l-sm__s256b32int8pc__t4")
+    assert (p["kind"], p["name"], p["stride"], p["batch"], p["prec"],
+            p["threads"]) == ("fastsat", "sat-3l-sm", 256, 32,
+                              "int8pc", 4)
+    p = sf.parse_id("bytestudent__bytefc_smoke__int8__latency__t1")
+    assert (p["name"], p["prec"], p["latency"], p["threads"]) == (
+        "bytefc_smoke", "int8", True, 1)
+    p = sf.parse_id("wtpsplit__sat-3l-sm__s64b32__t1")
+    assert (p["stride"], p["batch"], p["prec"]) == (64, 32, "fp32")
+
+
+def test_summarizer_on_fake_jsons(tmp_path):
+    ref_a = "fastsat__sat-3l-sm__s256b32int8pc__t{T}"
+    ref_b = "fastsat__sat-12l-sm__s256b32int8pc__t{T}"
+    rows = [
+        _fake_timing_json("fastsat__sat-3l-sm__s256b32int8pc__t1", 7300, 1,
+                          {"Latin": 8300, "CJK": 6200}),
+        _fake_timing_json("fastsat__sat-3l-sm__s256b32int8pc__t4", 15000, 4),
+        _fake_timing_json("fastsat__sat-12l-sm__s256b32int8pc__t1", 2000, 1),
+        _fake_timing_json("bytestudent__bytefc_smoke__fp32__t1", 400000, 1,
+                          {"Latin": 500000, "Cyrillic": 320000,
+                           "Devanagari": 210000, "Hangul": 230000,
+                           "CJK": 190000}),
+        _fake_timing_json("bytestudent__bytefc_smoke__fp32__t4", 900000, 4),
+        _fake_timing_json("bytestudent__bytefc_smoke__fp32__latency__t1",
+                          None, 1, latency={"prefix100": 0.5,
+                                            "prefix1000": 1.9}),
+    ]
+    for r in rows:
+        (tmp_path / f"{r['id']}.json").write_text(
+            json.dumps(r), encoding="utf-8")
+    doc = sf.summarize(tmp_path, ref_a, ref_b, [])
+    by_id = {r["id"]: r for r in doc["rows"]}
+    assert len(doc["rows"]) == 5          # the latency row carries no cps
+    stu = by_id["bytestudent__bytefc_smoke__fp32__t1"]
+    assert stu["speedup_vs_ref_a"] == pytest.approx(400000 / 7300)
+    assert stu["speedup_vs_ref_b"] == pytest.approx(400000 / 2000)
+    assert stu["per_script_chars_per_s"]["CJK"] == 190000
+    # latency joins the throughput row by id (latency config stripped)
+    assert stu["latency_ms"]["prefix100"] == 0.5
+    assert stu["model_size_mb"] == 1.0
+    assert stu["peak_rss_mb"] == pytest.approx(1000 / 1024)
+    # equal-thread comparison: the t4 student compares against the t4 ref
+    stu4 = by_id["bytestudent__bytefc_smoke__fp32__t4"]
+    assert stu4["speedup_vs_ref_a"] == pytest.approx(900000 / 15000)
+    assert stu4["speedup_vs_ref_b"] is None    # no t4 point-B ref
+    # metadata
+    assert doc["onnxruntime_version"] == "9.9.9-test"
+    assert doc["onnxruntime_version_source"].startswith("recorded")
+    assert doc["machine"]["model_name"] == "TEST CPU"
+    md = sf.to_markdown(doc)
+    assert "| byte student bytefc_smoke fp32 | 1 |" in md
+    assert "Reference A (point A)" in md
+    assert "CJK" in md
+    # the --pattern filter restricts rows
+    doc2 = sf.summarize(tmp_path, ref_a, ref_b, ["bytestudent*"])
+    assert {r["kind"] for r in doc2["rows"]} == {"bytestudent"}

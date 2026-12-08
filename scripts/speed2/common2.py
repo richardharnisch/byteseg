@@ -26,17 +26,23 @@ TREEBANKS10 = [
     "Russian-SynTagRus", "Polish-PDB", "Italian-ISDT", "Turkish-IMST",
     "Hindi-HDTB", "Korean-Kaist",
 ]
+# Q30 deliverable C: the 10 clean slices + Chinese + Japanese (built by
+# scripts/speed2/build_cjk_slices.py; results/speed2/bench12.json).
+# bench10clean stays byte-identical for G0b comparability.
+TREEBANKS12 = TREEBANKS10 + ["Chinese-GSDSimp", "Japanese-GSD"]
 VARIANTS = ["clean", "nopunct_all_lower"]
 LANGS = {
     "English-EWT": "en", "German-GSD": "de", "French-GSD": "fr",
     "Spanish-AnCora": "es", "Russian-SynTagRus": "ru", "Polish-PDB": "pl",
     "Italian-ISDT": "it", "Turkish-IMST": "tr", "Hindi-HDTB": "hi",
     "Korean-Kaist": "ko",
+    "Chinese-GSDSimp": "zh", "Japanese-GSD": "ja",
 }
 SCRIPT_OF = {  # for the per-script timing breakdown
     "en": "Latin", "de": "Latin", "fr": "Latin", "es": "Latin",
     "pl": "Latin", "it": "Latin", "tr": "Latin",
     "ru": "Cyrillic", "hi": "Devanagari", "ko": "Hangul",
+    "zh": "CJK", "ja": "CJK",
 }
 # script group -> benchmark slice keys (clean variant)
 SCRIPT_TEXTS = {

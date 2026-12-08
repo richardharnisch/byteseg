@@ -1,5 +1,10 @@
 #!/usr/bin/env python
-"""int8 dynamic quantization of the SaT ONNX models (sat-1l-sm, sat-3l-sm).
+"""int8 dynamic quantization of the SaT ONNX models.
+
+Phase 0 (SPEED2_READY.md) quantized sat-1l-sm and sat-3l-sm; Q30 adds the
+rest of the paper's SaT frontier (sat-12l-sm, sat-3l) for the `final`
+speed preset.  Re-running a model replaces only its entry in
+results/speed2/quantize.json (the file is merged, never clobbered).
 
 Variants per model (onnxruntime.quantization.quantize_dynamic),
 quantized from the RAW export (model.onnx - standard ONNX ops), not from
@@ -33,6 +38,7 @@ Output: results/speed2/int8/<model>.<variant>.onnx
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from collections import Counter
@@ -167,13 +173,24 @@ def main() -> None:
 
     out_dir = c2.OUT / "int8"
     out_dir.mkdir(parents=True, exist_ok=True)
-    doc = {"models": {}, "note": "dynamic quantization of the RAW "
-            "model.onnx converted to true fp32 (the released exports "
-            "compute in fp16, which the quantizer cannot ingest: fp16 "
-            "scales and stale fp16 value annotations); the fp32-converted "
-            "graph is the quantization input AND the accuracy control; "
-            "model_optimized.onnx (as shipped, fp16 compute) stays the "
-            "reference; speed on the idle machine only"}
+    # merge with the existing record instead of clobbering it: the file
+    # documents every quantized model ever built (Q30 quantizes
+    # sat-12l-sm and sat-3l after the Phase-0 models; re-running a model
+    # replaces only that model's entry)
+    qjson = c2.OUT / "quantize.json"
+    try:
+        doc = json.loads(qjson.read_text(encoding="utf-8"))
+        if not isinstance(doc.get("models"), dict):
+            raise ValueError
+    except (OSError, ValueError, json.JSONDecodeError):
+        doc = {"models": {}}
+    doc.setdefault("note", "dynamic quantization of the RAW "
+                 "model.onnx converted to true fp32 (the released exports "
+                 "compute in fp16, which the quantizer cannot ingest: fp16 "
+                 "scales and stale fp16 value annotations); the fp32-converted "
+                 "graph is the quantization input AND the accuracy control; "
+                 "model_optimized.onnx (as shipped, fp16 compute) stays the "
+                 "reference; speed on the idle machine only")
     for model in args.models:
         raw = resolve_onnx_raw(model)
         fp32_opt = resolve_onnx(model)
@@ -216,8 +233,8 @@ def main() -> None:
                   f"(fp32_raw {mdoc['fp32_raw']['size_mb']:.1f} MB), "
                   f"{dt:.0f}s", flush=True)
         doc["models"][model] = mdoc
-        c2.dump_json(c2.OUT / "quantize.json", doc)
-    print(f"wrote {c2.OUT / 'quantize.json'}")
+        c2.dump_json(qjson, doc)
+    print(f"wrote {qjson}")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,8 @@ sequential, resumable, results/speed2/timing/<id>.json):
 - teacher mode: batched predict_proba over all 10 slices in ONE call (the
   corpus mode used for teacher-target generation), ONNX batch 64 and 128.
 
-Configurations (per thread count 1 and 12):
+Configurations (per thread count; presets "headline"/"full" run threads 1
+and 4 for the G0b gate, "final" adds 8):
 
 - wtpsplit: SaT.split library default (sat-3l-sm, stride 64, batch 32) -
   the library-default reference line (never the headline);
@@ -29,6 +30,40 @@ Configurations (per thread count 1 and 12):
 - students: every S1/S2/S3 ONNX, fp32 and int8;
 - teacher: sat-12l-sm and sat-3l-sm through fastsat at batch 64/128,
   stride 256.
+
+Q30 presets (the paper's speed table, BRIEF section 4):
+
+- "final-batchsweep": fastsat sat-1l-sm / sat-3l-sm / sat-12l-sm /
+  sat-3l at stride 256, ONNX batch 16/32/64, fp32 + int8 per-channel
+  (where the quantized model exists), bench10clean.  The final preset
+  takes, per (model, threads), the batch with the smallest SUM of median
+  fp32 + int8pc pass times from these JSONs (one batch per
+  (model, threads), as the preset requires); 32 (G0b's choice) when the
+  sweep has not run.
+- "final": for threads 1, 4 and 8 - fastsat sat-1l-sm, sat-3l-sm,
+  sat-12l-sm and sat-3l at strides 64/128/256/512, fp32 and int8
+  per-channel where the quantized model exists, at the swept batch;
+  wtpsplit library default (reference line only); every --bytestudent
+  fp32 and int8; latency configs at 1 thread for the headline systems.
+  Text set bench12clean (the 10 + zh + ja, so the per-script breakdown
+  covers CJK).  --dry-run estimates each configuration's wall time from
+  G0b's measured per-config times (results/speed2/timing/*.json).
+- "final-reduced": the over-8h "final" matrix reduced so it fits one
+  idle window while keeping every frontier model's fastest settings
+  (see SPEED_FINAL_READY.md section D for the reasoning): sat-12l-sm
+  and sat-3l at strides 256/512 only at threads 1/4, the t8 line only
+  for the headline systems, batch sweep defaults inherited.
+
+--bytestudent DIR (repeatable; the configuration name is the directory
+name) times an exported byte student (model.onnx + student.json from
+scripts/student/export_byte_student.py) end to end through EXACTLY the
+inference path of final_eval's bytestudent: system: the same class
+(byte_student.OnnxByteStudent over students.StudentS3's
+predict_proba/boundary_offsets), the same construction (student.json's
+arch -> build_model(seed=0) for the window plan only -> MicroSplit with
+student.json's threshold), the same pre/post-processing, plus
+model.int8.onnx when present.  --check-bytestudent-parity proves the
+offsets equal final_eval's bytestudent: output on a few slices.
 
 Idle gate: before warm-up and before every repetition the worker waits
 until the 1-minute load average MINUS this harness's own recent activity
@@ -42,6 +77,14 @@ Usage (idle machine only):
     nice -n 10 .venv/bin/python scripts/speed2/run_timing.py \
         --preset headline            # see SPEED2_READY.md for duration
     nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset full
+    # Q30, the paper's speed table (SPEED_FINAL_READY.md section D):
+    nice -n 10 .venv/bin/python scripts/speed2/run_timing.py \
+        --preset final-batchsweep --threads 1 4 --reps 2
+    nice -n 10 .venv/bin/python scripts/speed2/run_timing.py \
+        --preset final-reduced --bytestudent <export_dir>   # or "final"
+    # parity evidence (no timing; busy machine safe):
+    .venv/bin/python scripts/speed2/run_timing.py \
+        --check-bytestudent-parity --bytestudent <export_dir> --threads 2
 """
 from __future__ import annotations
 
@@ -62,6 +105,12 @@ import common2 as c2  # noqa: E402
 c2.ensure_src()
 
 TIMING_DIR = c2.OUT / "timing"
+# G0b's record; the anchors of the duration estimates always come from it
+G0B_TIMING_DIR = c2.OUT / "timing"
+# the final presets (and their batch sweep) write here, so a config id
+# shared with G0b (e.g. fastsat__sat-3l-sm__s256b32fp32__t1, timed on
+# bench10clean) is never taken as done for a bench12clean run - lead fix
+FINAL_TIMING_DIR = c2.OUT / "timing_final"
 ACTIVITY = c2.OUT / "activity.jsonl"
 LOAD_GATE = 1.5
 SUSPEND_GAP_S = 2.0
@@ -131,6 +180,13 @@ def bench10() -> list[tuple[str, str]]:
             for tb in c2.TREEBANKS10]
 
 
+def bench12() -> list[tuple[str, str]]:
+    """bench12clean = bench10clean + Chinese-GSDSimp + Japanese-GSD
+    (built by scripts/speed2/build_cjk_slices.py; timing inputs only)."""
+    return [(f"{tb}__clean", c2.read_slice(f"{tb}__clean"))
+            for tb in c2.TREEBANKS12]
+
+
 def _student_configs(stu_dir: Path, threads: int, reps: int, texts: str,
                      ckpt: Path, latency: bool):
     from microsplit.students import S1_CONFIGS, S2_CONFIGS
@@ -152,11 +208,162 @@ def _student_configs(stu_dir: Path, threads: int, reps: int, texts: str,
     return out
 
 
-def configs(preset: str, threads_list: list[int], reps: int) -> list[dict]:
+FINAL_MODELS = ["sat-1l-sm", "sat-3l-sm", "sat-12l-sm", "sat-3l"]
+FINAL_STRIDES = [64, 128, 256, 512]
+SWEEP_BATCHES = [16, 32, 64]
+DEFAULT_BATCH = 32          # G0b's choice when the sweep has not run
+BENCH_CHARS = {"bench10clean": 199_448, "bench12clean": 238_643}
+
+
+def _int8_onnx(model: str) -> Path:
+    return c2.OUT / "int8" / f"{model}.perchannel.onnx"
+
+
+def best_batch(model: str, threads: int) -> tuple[int, str]:
+    """The batch for (model, threads) in the final preset: the swept batch
+    with the smallest sum of median fp32 + int8pc pass times (one batch
+    per (model, threads), as the preset requires); (DEFAULT_BATCH,
+    'default') when the sweep has not run or is incomplete."""
+    import glob
+    import re
+
+    rows = {}
+    for p in glob.glob(str(TIMING_DIR / f"sweep__{model}__s256b*"
+                              f"__t{threads}.json")):
+        m = re.match(rf"sweep__{model}__s256b(\d+)(fp32|int8pc)"
+                     rf"__t{threads}", Path(p).name)
+        if not m:
+            continue
+        batch, tag = int(m.group(1)), m.group(2)
+        d = json.loads(Path(p).read_text(encoding="utf-8"))
+        rows.setdefault(batch, {})[tag] = float(d["median_perf_s"])
+    if not rows:
+        return DEFAULT_BATCH, "default (no sweep yet; G0b used 32)"
+    # require both precisions for a fair sum when both were swept
+    full = {b: sum(t.values()) for b, t in rows.items()
+            if len(t) >= 2 or all(len(x) == 1 for x in rows.values())}
+    if not full:
+        full = {b: sum(t.values()) for b, t in rows.items()}
+    b = min(full, key=full.get)
+    return b, f"batch sweep ({len(rows[b])} precision(s) measured)"
+
+
+def _bytestudent_configs(dirs, threads, reps, texts, latency: bool):
+    """One fp32 config per exported byte student dir (and one int8 config
+    when the dir holds model.int8.onnx).  The name is the directory name."""
+    out = []
+    for d in dirs:
+        d = Path(d)
+        if not (d / "model.onnx").is_file():
+            raise SystemExit(f"--bytestudent {d}: no model.onnx "
+                             "(export with scripts/student/"
+                             "export_byte_student.py)")
+        sj = json.loads((d / "student.json").read_text(encoding="utf-8"))
+        for key in ("arch", "receptive_field", "threshold"):
+            if key not in sj:
+                raise SystemExit(f"--bytestudent {d}: student.json "
+                                 f"misses {key!r}")
+        name = d.name
+        for fname, tag in (("model.onnx", "fp32"),
+                           ("model.int8.onnx", "int8")):
+            if not (d / fname).is_file():
+                continue
+            out.append(dict(
+                kind="bytestudent", student=name, dir=str(d),
+                onnx_file=str(d / fname), onnx=tag,
+                threshold=float(sj["threshold"]),
+                threads=threads, reps=reps, texts=texts,
+                id=f"bytestudent__{name}__{tag}"
+                   f"{'__latency' if latency else ''}__t{threads}"))
+    return out
+
+
+def _final_configs(preset: str, threads_list: list[int], reps: int,
+                   bytestudents: list) -> list[dict]:
+    """The paper's speed table (Q30 deliverable D).
+
+    "final": threads 1/4/8 - fastsat sat-1l-sm, sat-3l-sm, sat-12l-sm,
+    sat-3l at strides 64/128/256/512, fp32 + int8 per-channel where the
+    quantized model exists, at the swept batch; wtpsplit library default
+    (reference line); every --bytestudent fp32 + int8; latency at 1
+    thread for the headline systems.  Text set bench12clean (per-script
+    throughput incl. CJK).  "final-reduced" (the over-8h proposal, see
+    SPEED_FINAL_READY.md): sat-12l-sm/sat-3l at strides 256/512 only, and
+    the t8 line for the headline systems only; every frontier model's
+    fastest settings are kept.
+    """
+    out: list[dict] = []
+    sat3 = "sat-3l-sm"
+    reduced = preset == "final-reduced"
+    for threads in threads_list:
+        out.append(dict(kind="wtpsplit", model=sat3, stride=64, batch=32,
+                        threads=threads, reps=reps, texts="bench12clean",
+                        onnx="fp32",
+                        id=f"wtpsplit__{sat3}__s64b32__t{threads}"))
+        for model in FINAL_MODELS:
+            batch, src = best_batch(model, threads)
+            headline_model = model in ("sat-1l-sm", sat3)
+            if reduced and threads not in (1, 4) and not headline_model:
+                continue            # t8: headline systems only
+            if reduced and threads in (1, 4) and not headline_model:
+                strides = [256, 512]     # never their fastest; s256 is
+            else:                        # the accuracy-reference stride
+                strides = FINAL_STRIDES
+            precisions = [("fp32", "fp32")]
+            if _int8_onnx(model).is_file():
+                precisions.append(("perchannel", "int8pc"))
+            for stride in strides:
+                for onnx, tag in precisions:
+                    out.append(dict(
+                        kind="fastsat", model=model, stride=stride,
+                        batch=batch, threads=threads, reps=reps,
+                        texts="bench12clean", onnx=onnx, batch_source=src,
+                        id=f"fastsat__{model}__s{stride}b{batch}{tag}"
+                        f"__t{threads}"))
+        out += _bytestudent_configs(bytestudents, threads, reps,
+                                    "bench12clean", latency=False)
+    if 1 in threads_list:
+        for model, tag in ((sat3, "fp32"), (sat3, "int8pc"),
+                           ("sat-12l-sm", "fp32"), ("sat-12l-sm",
+                                                    "int8pc")):
+            if tag == "int8pc" and not _int8_onnx(model).is_file():
+                continue
+            onnx = "fp32" if tag == "fp32" else "perchannel"
+            out.append(dict(kind="fastsat", model=model, stride=256,
+                            batch=32, threads=1, reps=30,
+                            texts="latency", onnx=onnx,
+                            batch_source="latency protocol (fixed b32)",
+                            id=f"fastsat__{model}__s256b32{tag}"
+                            f"__latency__t1"))
+        out += _bytestudent_configs(bytestudents, 1, 30, "latency",
+                                    latency=True)
+    return out
+
+
+def configs(preset: str, threads_list: list[int], reps: int,
+            bytestudents: list | None = None) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
     stu_dir = c2.OUT / "students"
     ckpt = c2.ROOT / "results" / "runs" / "pilot-aug" / "best.pt"
+    bytestudents = bytestudents or []
+    if preset in ("final", "final-reduced"):
+        return _final_configs(preset, threads_list, reps, bytestudents)
+    if preset == "final-batchsweep":
+        for threads in threads_list:
+            for model in FINAL_MODELS:
+                precisions = [("fp32", "fp32")]
+                if _int8_onnx(model).is_file():
+                    precisions.append(("perchannel", "int8pc"))
+                for batch in SWEEP_BATCHES:
+                    for onnx, tag in precisions:
+                        out.append(dict(
+                            kind="fastsat", model=model, stride=256,
+                            batch=batch, threads=threads, reps=reps,
+                            texts="bench10clean", onnx=onnx,
+                            id=f"sweep__{model}__s256b{batch}{tag}"
+                            f"__t{threads}"))
+        return out
     for threads in threads_list:
         # --- SaT library default (reference line, never the headline) ----
         out.append(dict(kind="wtpsplit", model=sat3, stride=64, batch=32,
@@ -178,6 +385,9 @@ def configs(preset: str, threads_list: list[int], reps: int) -> list[dict]:
         # --- students ------------------------------------------------------
         out += _student_configs(stu_dir, threads, reps, "bench10clean",
                                 ckpt, latency=False)
+        # --- byte students (Q30 deliverable A) ------------------------------
+        out += _bytestudent_configs(bytestudents, threads, reps,
+                                    "bench10clean", latency=False)
         # --- teacher throughput mode ---------------------------------------
         for model in ("sat-12l-sm", sat3):
             for batch in (64, 128):
@@ -196,6 +406,8 @@ def configs(preset: str, threads_list: list[int], reps: int) -> list[dict]:
                                    f"__latency__t1"))
             out += _student_configs(stu_dir, 1, 30, "latency", ckpt,
                                    latency=True)
+            out += _bytestudent_configs(bytestudents, 1, 30, "latency",
+                                        latency=True)
     return out
 
 
@@ -203,6 +415,8 @@ def configs(preset: str, threads_list: list[int], reps: int) -> list[dict]:
 # worker: one configuration, one process
 # ---------------------------------------------------------------------------
 def _text_set(kind: str) -> list[tuple[str, str]]:
+    if kind == "bench12clean":
+        return bench12()
     if kind.startswith("bench10"):
         return bench10()
     if kind == "latency":
@@ -303,7 +517,250 @@ def _build_engine(cfg: dict, threads: int):
             return per
         return info, one_pass
 
+    if kind == "bytestudent":
+        # EXACTLY the inference path of final_eval's bytestudent: system:
+        # byte_student.OnnxByteStudent (which inherits StudentS3's
+        # predict_proba / boundary_offsets), constructed the same way from
+        # student.json (arch -> build_model(seed=0), whose weights are
+        # never run - only the receptive field drives the window plan ->
+        # MicroSplit with student.json's threshold).  Mirrors
+        # final_eval.system_boundary_segmenter's bytestudent branch;
+        # --check-bytestudent-parity proves the offsets identical.
+        stu = _load_bytestudent(cfg["dir"], cfg["onnx_file"], threads)
+        info = {"type": "bytestudent (final_eval bytestudent: path)",
+                "student": cfg["student"], "onnx": cfg["onnx_file"],
+                "threshold": cfg["threshold"],
+                "onnx_size_mb":
+                    Path(cfg["onnx_file"]).stat().st_size / 1e6,
+                "load_s": time.perf_counter() - t0}
+
+        def one_pass(slices):
+            per = []
+            for key, text in slices:
+                t1 = time.perf_counter()
+                stu.boundary_offsets(text)
+                per.append((key, len(text), time.perf_counter() - t1))
+            return per
+        return info, one_pass
+
     raise SystemExit(f"unknown kind {kind}")
+
+
+# ---------------------------------------------------------------------------
+# byte students: the final_eval bytestudent: inference path (Q30 deliverable A)
+# ---------------------------------------------------------------------------
+def _load_bytestudent(student_dir, onnx_file, threads: int):
+    """OnnxByteStudent built EXACTLY like final_eval's bytestudent: system.
+
+    Mirrors final_eval.system_boundary_segmenter's bytestudent branch
+    (read-only there): student.json's arch -> ByteStudentConfig ->
+    build_model(seed=0) - structural only, its random weights are never
+    run; the receptive field is checked against student.json's
+    declaration; MicroSplit gets student.json's threshold; all inference
+    runs through byte_student.OnnxByteStudent over the given ONNX file.
+    """
+    from microsplit.byte_student import (ByteStudentConfig,
+                                         OnnxByteStudent, build_model)
+    from microsplit.model import MicroSplit
+
+    d = Path(student_dir)
+    sj = json.loads((d / "student.json").read_text(encoding="utf-8"))
+    arch = dict(sj["arch"])
+    cfg = ByteStudentConfig(
+        name=str(sj.get("name", "bytestudent")),
+        dim=int(arch["dim"]), width=int(arch["width"]),
+        dilations=tuple(int(x) for x in arch["dilations"]),
+        variant=str(sj.get("variant", "res")),
+        threshold=float(sj["threshold"]))
+    model = build_model(cfg, seed=0)
+    declared = int(sj["receptive_field"])
+    actual = int(model.receptive_field())
+    if actual != declared:
+        raise ValueError(
+            f"{d}/student.json declares receptive field {declared} but "
+            f"arch {arch} rebuilds to {actual}; refusing to run")
+    ms = MicroSplit(model, threshold=float(cfg.threshold))
+    return OnnxByteStudent(ms, Path(onnx_file), threads=threads)
+
+
+def check_bytestudent_parity(dirs, threads: int,
+                             slices: list[tuple[str, str]] | None = None,
+                             out_json: Path | None = None) -> dict:
+    """Q30 deliverable A: the offsets the harness times (boundary_offsets
+    of _load_bytestudent) equal the offsets final_eval's bytestudent:
+    system produces, on a few slices - exact equality.
+
+    final_eval's segmenter returns OFFICIAL label positions
+    (offsets_to_label_positions of the same underlying offsets), so the
+    harness's raw offsets are converted with the same function and
+    compared for exact equality; the conversion is injective for the
+    canonical offsets offsets_from_probs produces (position after the
+    last non-whitespace character), which the per-slice injectivity count
+    asserts.  Slices are timing inputs: no gold labels are read and no
+    accuracy is computed (the parity of two systems' outputs is not an
+    evaluation).
+    """
+    c2.ensure_src()
+    from microsplit.final_eval import (offsets_to_label_positions,
+                                       parse_system,
+                                       system_boundary_segmenter)
+
+    if slices is None:
+        slices = [(k, c2.read_slice(k)) for k in
+                  ("English-EWT__clean", "Russian-SynTagRus__clean",
+                   "Korean-Kaist__clean", "Chinese-GSDSimp__clean")]
+    doc = {"threads": threads,
+           "note": ("offsets timed by run_timing --bytestudent vs "
+                    "final_eval bytestudent: output, exact equality; "
+                    "timing slices, not accuracy evaluations"),
+           "students": {}}
+    for d in dirs:
+        d = Path(d)
+        spec = parse_system(f"bytestudent:{d}")
+        seg = system_boundary_segmenter(spec, threads)
+        stu = _load_bytestudent(d, d / "model.onnx", threads)
+        rows = []
+        for key, text in slices:
+            raw = stu.boundary_offsets(text)
+            via_harness = offsets_to_label_positions(text, raw)
+            via_finaleval = seg(text)
+            injective = len({tuple(offsets_to_label_positions(text, {o}))
+                             for o in raw}) == len(raw)
+            equal = list(sorted(via_harness)) == list(sorted(via_finaleval))
+            rows.append({"slice": key, "chars": len(text),
+                         "harness_raw_offsets": len(raw),
+                         "harness_label_positions": len(via_harness),
+                         "final_eval_positions": len(via_finaleval),
+                         "offsets_equal": bool(equal),
+                         "raw_to_positions_injective": bool(injective)})
+            print(f"  {d.name} {key}: harness {len(via_harness)} vs "
+                  f"final_eval {len(via_finaleval)} positions, equal="
+                  f"{equal}", flush=True)
+        ok = all(r["offsets_equal"] and r["raw_to_positions_injective"]
+                 for r in rows)
+        doc["students"][d.name] = {"dir": str(d),
+                                   "threshold": float(spec.threshold),
+                                   "all_slices_equal": bool(ok),
+                                   "slices": rows}
+        print(f"{d.name}: parity {'PASS' if ok else 'FAIL'} over "
+              f"{len(rows)} slices", flush=True)
+    if out_json is not None:
+        c2.dump_json(out_json, doc)
+    return doc
+
+
+# ---------------------------------------------------------------------------
+# duration estimates from G0b's measured per-config times (Q30 deliverable D)
+# ---------------------------------------------------------------------------
+# Anchor pass seconds on bench10clean (199,448 chars) read from G0b's
+# results/speed2/timing/*.json; ratios: stride ratios measured per model on
+# the previous laptop (results/speed/time, wtpsplit ONNX backend, used only
+# as cps RATIOS stride/256); model cps ratios: sat-1l-sm = sat-3l-sm x2.87
+# (old study), sat-12l-sm = sat-3l-sm x0.243 (G0b teacher t1/t4), sat-3l ~=
+# sat-12l-sm (equal MACs/char: 3x768^2 vs 12x384^2, bigger embedding);
+# int8pc ~ int8pt (G0b timed pertensor only); t8 = t4 cps x1.12 (the old
+# study's t12/t4 saturation ratio); +30s process overhead, +load_s per
+# config.  Extrapolations with roughly +/-30% uncertainty - enough to
+# decide whether the matrix fits one idle window, never a result.
+def _anchors() -> dict:
+    def med(tid):
+        p = G0B_TIMING_DIR / f"{tid}.json"
+        if not p.is_file():
+            return None
+        d = json.loads(p.read_text(encoding="utf-8"))
+        return {"pass_s": float(d["median_perf_s"]),
+                "load_s": float(d["model_info"]["load_s"])}
+
+    a = {}
+    for t in (1, 4):
+        a[("fastsat", "sat-3l-sm", "fp32", t)] = med(
+            f"fastsat__sat-3l-sm__s256b32fp32__t{t}")
+        a[("fastsat", "sat-3l-sm", "int8", t)] = med(
+            f"fastsat__sat-3l-sm__s256b32int8__t{t}")
+        a[("teacher12", "sat-12l-sm", "fp32", t)] = med(
+            f"teacher__sat-12l-sm__s256b64__t{t}")
+        a[("bytestudent", "fp32", t)] = med(
+            f"student__s3_bytefc_pilot__fp32__t{t}")
+        a[("bytestudent", "int8", t)] = med(
+            f"student__s3_bytefc_pilot__int8__t{t}")
+        a[("wtpsplit", t)] = med(f"wtpsplit__sat-3l-sm__s64b32__t{t}")
+    return {k: v for k, v in a.items() if v}
+
+
+STRIDE_RATIO = {   # cps(stride)/cps(256), per model (results/speed/time)
+    "sat-1l-sm": {64: 0.269, 128: 0.510, 256: 1.0, 512: 1.919},
+    "sat-3l-sm": {64: 0.258, 128: 0.530, 256: 1.0, 512: 1.907},
+}
+MODEL_CPS_RATIO = {"sat-1l-sm": 2.87, "sat-3l-sm": 1.0,
+                   "sat-12l-sm": 0.243, "sat-3l": 0.243}
+PROCESS_OVERHEAD_S = 30.0
+
+
+def estimate_seconds(cfg: dict, anchors: dict | None = None) -> float:
+    """Rough wall-seconds for one configuration (see the block comment)."""
+    anchors = anchors or _anchors()
+    threads = int(cfg["threads"])
+    reps = int(cfg["reps"])
+    chars = BENCH_CHARS.get(cfg["texts"], 199_448)
+    if cfg["texts"] == "latency":
+        return 60.0 if cfg["kind"] != "bytestudent" else 20.0
+    if cfg["kind"] == "wtpsplit":
+        a = anchors.get(("wtpsplit", 1 if threads == 1 else 4))
+        if not a:
+            return 900.0
+        pass_s = a["pass_s"] / 1.12 if threads >= 8 else a["pass_s"]
+        return a["load_s"] + (reps + 1) * pass_s * chars / 199_448 \
+            + PROCESS_OVERHEAD_S
+    if cfg["kind"] == "bytestudent":
+        a = anchors.get(("bytestudent", cfg["onnx"],
+                         1 if threads == 1 else 4))
+        if not a:
+            return 120.0
+        pass_s = a["pass_s"] / 1.12 if threads >= 8 else a["pass_s"]
+        return a["load_s"] + (reps + 1) * pass_s * chars / 199_448 \
+            + PROCESS_OVERHEAD_S
+    if cfg["kind"] == "fastsat":
+        model = cfg["model"]
+        prec = "int8" if cfg["onnx"] != "fp32" else "fp32"
+        base = anchors.get(("fastsat", "sat-3l-sm", prec,
+                            1 if threads == 1 else 4))
+        own_anchor = False
+        if model == "sat-12l-sm":
+            # teacher mode's one-call batched pass measures sat-12l-sm's
+            # own throughput - do NOT apply the model ratio again
+            base = anchors.get(("teacher12", "sat-12l-sm", "fp32",
+                                1 if threads == 1 else 4))
+            own_anchor = True
+            if prec == "int8":       # assume the int8 speedup carries over
+                fs = anchors.get(("fastsat", "sat-3l-sm", "fp32",
+                                  1 if threads == 1 else 4))
+                fi = anchors.get(("fastsat", "sat-3l-sm", "int8",
+                                  1 if threads == 1 else 4))
+                if fs and fi:
+                    base = {"pass_s": base["pass_s"] * fi["pass_s"]
+                            / fs["pass_s"],
+                            "load_s": base["load_s"]}
+        if not base:
+            return 900.0
+        cps = 199_448 / base["pass_s"]
+        if not own_anchor:
+            cps *= MODEL_CPS_RATIO.get(model, 1.0)
+        cps *= STRIDE_RATIO.get(model, STRIDE_RATIO["sat-3l-sm"])[
+            int(cfg["stride"])]
+        if threads >= 8:
+            cps *= 1.12
+        return base["load_s"] + (reps + 1) * chars / cps \
+            + PROCESS_OVERHEAD_S
+    return 900.0
+
+
+def _ort_version() -> str:
+    try:
+        import onnxruntime
+
+        return onnxruntime.__version__
+    except Exception:  # noqa: BLE001
+        return "unknown"
 
 
 def run_worker(cfg_path: Path, args) -> None:
@@ -355,7 +812,7 @@ def run_worker(cfg_path: Path, args) -> None:
         ts = sorted(row[i][2] for row in per_slice_perf)
         slice_med[key] = ts[len(ts) // 2]
     per_script = {}
-    if cfg["texts"] == "bench10clean":
+    if cfg["texts"] in ("bench10clean", "bench12clean"):
         agg: dict[str, list[float]] = {}
         agg_chars: dict[str, int] = {}
         for key in keys:
@@ -369,6 +826,7 @@ def run_worker(cfg_path: Path, args) -> None:
     doc = {
         **cfg,
         "machine": c2.machine_info(),
+        "onnxruntime_version": _ort_version(),
         "model_info": model_info,
         "chars": n_chars,
         "warmup_perf_s": warm_s,
@@ -390,7 +848,8 @@ def run_worker(cfg_path: Path, args) -> None:
         "suspends": suspends,
         "gates": [{"label": g["label"], "waited_s": g["waited_s"],
                    "n_polls": len(g["polls"]),
-                   "last_external": g["polls"][-1]["external"]}
+                   "last_external": (g["polls"][-1]["external"]
+                                     if g["polls"] else None)}
                   for g in gates],
         "peak_rss_kb": resource.getrusage(
             resource.RUSAGE_SELF).ru_maxrss,
@@ -404,20 +863,63 @@ def run_worker(cfg_path: Path, args) -> None:
 # ---------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--preset", choices=["headline", "full"],
+    ap.add_argument("--preset", choices=["headline", "full", "final",
+                                         "final-reduced",
+                                         "final-batchsweep"],
                     default="headline")
-    ap.add_argument("--threads", nargs="+", type=int, default=[1, 12])
+    ap.add_argument("--threads", nargs="+", type=int, default=None,
+                    help="thread counts (default: 1 4 8 for the final "
+                         "presets, 1 4 otherwise - D2: the gate is 1 and "
+                         "4 physical threads, 8 is the secondary line)")
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--latency-reps", type=int, default=30)
     ap.add_argument("--max-wait", type=float, default=3600.0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--bytestudent", action="append", default=[],
+                    metavar="DIR",
+                    help="exported byte student dir (model.onnx + "
+                         "student.json, from scripts/student/"
+                         "export_byte_student.py; model.int8.onnx "
+                         "optional); repeatable; the configuration name "
+                         "is the directory name")
+    ap.add_argument("--check-bytestudent-parity", action="store_true",
+                    help="do not time anything: prove that the offsets "
+                         "run_timing times equal final_eval's "
+                         "bytestudent: output on a few slices (exact "
+                         "equality), then exit; evidence JSON at "
+                         "results/speed2/bytestudent_parity.json")
+    ap.add_argument("--timing-dir", type=Path, default=None,
+                    help="where per-config JSONs go (default: "
+                         "results/speed2/timing for headline/full, "
+                         "results/speed2/timing_final for the final "
+                         "presets and the batch sweep)")
     ap.add_argument("--worker", type=str, default=None,
                     help=argparse.SUPPRESS)
     args = ap.parse_args()
 
+    global TIMING_DIR
+    if args.timing_dir is not None:
+        TIMING_DIR = args.timing_dir
+    elif args.preset.startswith("final"):
+        TIMING_DIR = FINAL_TIMING_DIR
+
+    if args.threads is None:
+        args.threads = ([1, 4, 8] if args.preset in ("final", "final-reduced")
+                        else [1, 4])
+
     if args.worker:
         run_worker(Path(args.worker), args)
+        return
+
+    if args.check_bytestudent_parity:
+        if not args.bytestudent:
+            raise SystemExit("--check-bytestudent-parity needs "
+                             "--bytestudent DIR")
+        check_bytestudent_parity(
+            [Path(d) for d in args.bytestudent],
+            threads=int(args.threads[0]) if args.threads else 2,
+            out_json=c2.OUT / "bytestudent_parity.json")
         return
 
     TIMING_DIR.mkdir(parents=True, exist_ok=True)
@@ -429,16 +931,27 @@ def main() -> None:
 
 
 def run_all(args) -> None:
-    cs = configs(args.preset, args.threads, args.reps)
+    cs = configs(args.preset, args.threads, args.reps,
+                 bytestudents=args.bytestudent)
     for cfg in cs:
         if cfg["texts"] == "latency":
             cfg["reps"] = args.latency_reps
     done = lambda cfg: (TIMING_DIR / f"{cfg['id']}.json").is_file()  # noqa: E731
     if args.dry_run:
+        anchors = _anchors()
+        total = 0.0
         for cfg in cs:
-            print(f"{'DONE ' if done(cfg) else 'todo '} {cfg['id']}")
+            est = estimate_seconds(cfg, anchors)
+            total += est if not done(cfg) else 0.0
+            src = cfg.get("batch_source")
+            extra = f"  [batch {cfg['batch']} {src}]" if src else ""
+            print(f"{'DONE ' if done(cfg) else 'todo '} {cfg['id']}"
+                  f"{extra}  ~{est:.0f}s")
         print(f"{len(cs)} configurations, "
               f"{sum(done(c) for c in cs)} already done")
+        print(f"estimated wall time for the pending configurations: "
+              f"{total / 3600:.1f} h (extrapolated from G0b's measured "
+              f"per-config times; +/-30%)")
         return
     pending = [c for c in cs if args.force or not done(c)]
     print(f"{len(cs)} configurations, {len(pending)} to run", flush=True)
@@ -450,7 +963,7 @@ def run_all(args) -> None:
         t0 = time.perf_counter()
         r = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()),
-             "--worker", str(cfg_path)],
+             "--worker", str(cfg_path), "--timing-dir", str(TIMING_DIR)],
             capture_output=True, text=True)
         if r.returncode != 0:
             failures.append(cfg["id"])
@@ -478,10 +991,16 @@ def run_all(args) -> None:
                 "onnx_size_mb"),
             "model_load_s": (d.get("model_info") or {}).get("load_s"),
         })
-    c2.dump_json(TIMING_DIR / "summary.json",
+    # the G0b-era presets keep writing summary.json (the committed G0b
+    # record); the Q30 presets write their own summary so a sweep or
+    # final run never rewrites the headline run's summary.json
+    summary_name = ("summary.json"
+                    if args.preset in ("headline", "full")
+                    else f"summary__{args.preset}.json")
+    c2.dump_json(TIMING_DIR / summary_name,
                  {"rows": rows, "failures": failures,
                   "machine": c2.machine_info()})
-    print(f"wrote {TIMING_DIR / 'summary.json'}; failures: {failures}")
+    print(f"wrote {TIMING_DIR / summary_name}; failures: {failures}")
 
 
 if __name__ == "__main__":
