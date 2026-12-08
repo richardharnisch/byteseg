@@ -41,7 +41,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC | `results/sateval/repro/subset10_main.pid`, Hermes proc_4bb647632da4 | `HF_HOME=~/.cache/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
-| setup chain (light, nice 19) | 2026-12-08 01:38 UTC | Hermes proc_d24efc81f9f1 | fetch_assets hf hf-sateval; make_envs fullpunct sateval corpus trankit; fetch_assets git ud-tarballs eval-ud sepp trankit udpipe tweets stanza nltk home-models misc (NLTK_DATA and ERSATZ under ~/.cache) | `results/setup_codeserver/setup_chain.log` |
+| setup chain 2 (light, nice 19) | 2026-12-08 02:52 UTC | Hermes proc_34e0833b4446 | `fetch_assets.sh <sec>` for eval-ud sepp trankit udpipe tweets stanza nltk home-models misc, one call per section, real exit codes (NLTK_DATA and ERSATZ under ~/.cache) | `results/setup_codeserver/setup_chain2.log` |
 
 ## Log
 
@@ -64,6 +64,17 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
   matched to `sat-sm-3l.json` / `sat-sm-12l.json` without a small change
   (a `--released-stem` option): subagent task once the provider is back.
 - Provider probe at 02:25 UTC: still HTTP 402.
+- Setup chain 1 (done 02:39): HF models (all six SaT models), environments
+  fullpunct/sateval/corpus/trankit (each imports its key packages),
+  `git` section (UD clones, ud219, ersatz-test-suite, MultiLegalSBD,
+  code-switching). `fetch_assets.sh` then ABORTED in `ud-tarballs`: the
+  LINDAT URL for `ud-treebanks-v2.10.tgz` (handle 11234/1-4611) returns
+  404, so the later sections never ran. (My chain logged "exit=0" because
+  `$?` was read after a `$(date)` substitution; fixed in chain 2.) The
+  official tarballs only verify byte-identity of the per-treebank clones;
+  no experiment needs them. Subagent task: find the current LINDAT URLs
+  and update `fetch_assets.sh` and `check`. Chain 2 runs the skipped
+  sections.
 
 ### 2026-12-08 01:40 UTC: provider outage; G0c launched
 
