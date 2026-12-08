@@ -42,7 +42,7 @@ about 10 runs). If the main student's 3 seeds do not fit by Fri 18, the
 Snellius request (owner item 1) becomes blocking and goes to the owner
 the same day.
 
-Light queue (Vibe, at most 3 at once; updated 16:33 UTC). Done: Q6, Q10,
+Light queue (Vibe, at most 3 at once; updated 16:32 UTC). Done: Q6, Q10,
 Q11, Q12, Q15, Q16, Q18, Q19, Q20b, R2. Stopped: Q17, Q20 (D11); Q17b, Q21
 (price limits; continued by Q17c, Q22). Running: Q22 (R2 fixes, D14 dev
 filter, parallel corpus driver), Q17c (GPU teacher labelling,
