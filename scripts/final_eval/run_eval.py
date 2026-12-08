@@ -26,21 +26,33 @@ Systems (see microsplit.final_eval.SystemSpec):
                                           "not supported" and never scored.
 
 Cells: <out-root>/<system_id>/<lang>/<dataset>__<variant>.json, ONE JSON per
-cell written atomically; existing cell JSONs are skipped (resumable).  A PID
-file and a run log guard concurrent runs; every --split test run appends one
-JSON line per cell to the test-set access log (results/final/TEST_LOG.jsonl
-by default, or <out-root>/../TEST_LOG.jsonl when --out-root is overridden so
-validation runs never touch the real log).  A system/cell pair already logged
-for split test is refused unless --rerun-reason is given (logged too).
+cell written atomically.  An existing cell JSON is reused (skipped) only if
+its provenance matches the current run exactly -- system_id, cell
+(lang/dataset/variant), the evalset file's sha256, exclude_every_k and
+block_size -- and, on the real test tree, only if the real test log holds a
+completed (done) entry for it; any mismatch stops with an error naming the
+field (pass --rerun-reason to re-evaluate instead).  A PID file and a run
+log guard concurrent runs.
 
-Example (validation-grade, light CPU):
+Test-set access log (one logged test evaluation per final configuration):
+the real test tree (data/sateval/evalsets, the default for --split test)
+always logs to the ONE real log results/final/TEST_LOG.jsonl -- an
+"event": "start" line before evaluating a cell and an "event": "done" line
+(with the F1 and the cell JSON's path) after writing it; every line records
+the evalset file's sha256 and the git commit.  A (system, cell) pair
+already in the log -- finished or not -- is refused unless --rerun-reason
+is given (logged too).  --test-log is refused on the real tree: it only
+exists for synthetic evalsets trees (validation runs, tests), whose
+default log is <out-root>/../TEST_LOG.jsonl and never the real one.
+--split dev never reads the real test tree.
+
+Example (real run over the benchmark test tree; the log is the real one):
   OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 .venv/bin/python \\
       scripts/final_eval/run_eval.py --system wtpsplit:sat-1l-sm \\
-      --langs en tr --datasets ud --variants clean corrupted --split test \\
-      --out-root results/final/validation/
+      --langs all --split test
 
-Example (tool baseline on a synthetic/dev evalsets tree in $TMPDIR; never
-on data/sateval/evalsets, whose files are the benchmark test sets):
+Example (tool baseline on a synthetic evalsets tree in $TMPDIR; never on
+data/sateval/evalsets, whose files are the benchmark test sets):
   TMP=$(mktemp -d) && ... build $TMP/evalsets/<lang>/ud.jsonl ...
   ... run_eval.py --system tool:pysbd:default --langs en de --datasets ud \\
       --variants clean --split test --evalsets-root $TMP/evalsets \\
@@ -69,6 +81,16 @@ from microsplit.sateval import LANGS_85  # noqa: E402
 
 EVALSETS_ROOT = Path(ROOT) / "data" / "sateval" / "evalsets"
 DEVSETS_ROOT = Path(ROOT) / "data" / "sateval" / "devsets"
+REAL_TEST_LOG = Path(ROOT) / "results" / "final" / "TEST_LOG.jsonl"
+
+
+def _is_in_tree(path: Path, tree: Path) -> bool:
+    """True if `path` resolves to `tree` or somewhere inside it (symlinks
+    are followed, so an alias of the real test tree is still the real
+    tree)."""
+    path = Path(path).resolve()
+    tree = Path(tree).resolve()
+    return path == tree or tree in path.parents
 
 
 def git_commit() -> str:
@@ -94,6 +116,64 @@ def resolve_langs(langs: list[str]) -> list[str]:
     return list(langs)
 
 
+def _acquire_pid_file(pid_path: Path, runlog) -> None:
+    """Create the PID file atomically (os.open with O_CREAT|O_EXCL), so two
+    simultaneous starts cannot both win.  An existing file whose process is
+    ALIVE refuses to start; a stale file (dead process) is replaced, with a
+    line in the run log."""
+    while True:
+        try:
+            fd = os.open(str(pid_path),
+                         os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        except FileExistsError:
+            old = ""
+            try:
+                old = pid_path.read_text().strip()
+            except OSError:
+                pass
+            if old and Path("/proc", old).exists():
+                raise SystemExit(
+                    f"another run appears active (pid {old}); refusing to "
+                    "start")
+            runlog(f"replacing stale PID file {pid_path.name} (pid "
+                   f"{old or 'unknown'} is not alive)")
+            try:
+                pid_path.unlink()
+            except FileNotFoundError:
+                pass
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+        return
+
+
+def _verify_existing_cell(cpath: Path, system_id: str, key: "fe.CellKey",
+                          evalset_sha: str) -> None:
+    """An existing cell JSON is reused (skipped) only if its provenance
+    matches the current run exactly; any mismatch is an error naming the
+    field (never a silent mix of old and new results)."""
+    doc = fe.load_cell_json(cpath)
+    expected = {
+        "system_id": system_id,
+        "lang": key.lang,
+        "dataset": key.dataset,
+        "variant": key.variant,
+        "evalset_sha256": evalset_sha,
+        "exclude_every_k": fe.EXCLUDE_K,
+        "block_size": fe.BLOCK_SIZE,
+    }
+    for field, want in expected.items():
+        got = doc.get(field)
+        if got != want:
+            raise SystemExit(
+                f"REFUSING to reuse the existing cell JSON {cpath}: field "
+                f"'{field}' is {got!r}, expected {want!r} (the current "
+                "run's evaluation). The file comes from another system, "
+                "cell, evalset build or protocol version; delete it or "
+                "re-evaluate with '--rerun-reason \"...\"' (the reason is "
+                "logged).")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -110,20 +190,28 @@ def main():
                     choices=["clean", "corrupted"],
                     help="corrupted = the -corrupted-asr-mosesne files")
     ap.add_argument("--split", choices=["test", "dev"], default="test",
-                    help="dev reads data/sateval/devsets/ (does not exist yet)")
+                    help="test reads data/sateval/evalsets (the real test "
+                         "tree: always logged to the real log); dev reads "
+                         "data/sateval/devsets (does not exist yet) and "
+                         "refuses --evalsets-root inside the real test tree")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--out-root", default=None,
                     help="default results/final/<split>/")
     ap.add_argument("--evalsets-root", default=None,
-                    help="override the evalsets tree (default: data/sateval/"
-                         "evalsets for --split test).  Validation/synthetic "
-                         "runs point this at their own tree in $TMPDIR "
-                         "instead of reading the benchmark test files; the "
-                         "test-access log still follows --out-root")
+                    help="override the evalsets tree.  A tree at or inside "
+                         "data/sateval/evalsets IS the real test tree: it "
+                         "requires --split test and always logs to the real "
+                         "test log.  Anything else is a synthetic tree "
+                         "(validation runs, tests) with its own log")
     ap.add_argument("--rerun-reason", default=None,
-                    help="required to re-evaluate an already-logged test cell")
+                    help="required to re-evaluate an already-logged test "
+                         "cell, or to replace an existing cell JSON whose "
+                         "provenance does not match; the reason is logged")
     ap.add_argument("--test-log", default=None,
-                    help="override the test-set access log path")
+                    help="override the test-set access log path; refused "
+                         "for the real test tree (its log is the real one, "
+                         "results/final/TEST_LOG.jsonl); allowed only with "
+                         "an --evalsets-root outside it")
     args = ap.parse_args()
 
     # ---- split root (dev must fail clearly) ----------------------------
@@ -138,6 +226,17 @@ def main():
         evalsets_root = DEVSETS_ROOT
     else:
         evalsets_root = EVALSETS_ROOT
+    evalsets_root = evalsets_root.resolve()
+
+    # the real test tree: only --split test, always the one real log
+    real_tree = _is_in_tree(evalsets_root, EVALSETS_ROOT)
+    if real_tree and args.split != "test":
+        raise SystemExit(
+            f"--split {args.split} refuses --evalsets-root inside the real "
+            f"test tree {EVALSETS_ROOT.resolve()}: those files are the "
+            "benchmark test sets (research standard: one logged test "
+            "evaluation per final configuration). Use --split test, or "
+            "point --evalsets-root at a synthetic tree in $TMPDIR.")
 
     # ---- resolve system and cells --------------------------------------
     spec = fe.parse_system(args.system)
@@ -147,33 +246,43 @@ def main():
     out_root = Path(args.out_root) if args.out_root else \
         Path(ROOT) / "results" / "final" / args.split
     out_root = out_root.resolve()
-    out_root.mkdir(parents=True, exist_ok=True)
 
-    # test-set access log follows --out-root's parent so a validation run
-    # (e.g. --out-root results/final/validation/) never touches the real
-    # results/final/TEST_LOG.jsonl
-    if args.test_log:
+    # ---- test-set access log --------------------------------------------
+    # The real test tree always logs to the ONE real log (REAL_TEST_LOG);
+    # nothing can move or rename it.  --test-log exists only for synthetic
+    # trees (tests, validation runs); a synthetic run's default log follows
+    # --out-root's parent but must never be the real log.
+    if real_tree:
+        if args.test_log:
+            raise SystemExit(
+                f"--test-log is refused for the real test tree "
+                f"({evalsets_root}): its access log is the real one at "
+                f"{REAL_TEST_LOG} and cannot be moved or renamed.")
+        test_log = REAL_TEST_LOG
+    elif args.test_log:
         test_log = Path(args.test_log).resolve()
     elif args.split == "test":
-        test_log = out_root.parent / "TEST_LOG.jsonl"
-        if out_root == (Path(ROOT) / "results" / "final" / "test").resolve():
-            test_log = Path(ROOT) / "results" / "final" / "TEST_LOG.jsonl"
+        test_log = (out_root.parent / "TEST_LOG.jsonl").resolve()
+        if test_log == Path(REAL_TEST_LOG).resolve():
+            raise SystemExit(
+                f"the default test log of --out-root {out_root} is the real "
+                f"test log {REAL_TEST_LOG}: a synthetic-tree run must not "
+                "write into it. Pass --test-log, or choose an --out-root "
+                "elsewhere.")
     else:
         test_log = None
 
+    out_root.mkdir(parents=True, exist_ok=True)
+
     # ---- PID file + run log --------------------------------------------
-    pid_path = out_root / f"{system_id.replace(':', '_')}.pid"
-    if pid_path.is_file():
-        old = pid_path.read_text().strip()
-        if old and Path("/proc", old).exists():
-            raise SystemExit(f"another run appears active (pid {old}); refusing to start")
-    pid_path.write_text(str(os.getpid()))
     run_log = out_root / f"{system_id.replace(':', '_')}.run.log"
 
     def runlog(msg: str):
         with open(run_log, "a", encoding="utf-8") as f:
             f.write(f"[{time.strftime('%Y-%m-%dT%H:%M:%S')}] {msg}\n")
 
+    pid_path = out_root / f"{system_id.replace(':', '_')}.pid"
+    _acquire_pid_file(pid_path, runlog)
     command_line = " ".join([sys.argv[0]] + sys.argv[1:])
     commit = git_commit()
     runlog(f"start pid={os.getpid()} commit={commit}")
@@ -237,21 +346,61 @@ def main():
                 for variant in args.variants:
                     key = fe.CellKey(lang, dataset, variant)
                     cpath = fe.cell_path(out_root, system_id, key)
-                    if cpath.is_file():
-                        skipped += 1
-                        continue
                     path = fe.evalset_path(evalsets_root, lang, dataset, variant)
                     if not path.is_file():
                         runlog(f"MISSING evalset {path}")
                         missing += 1
                         continue
+                    evalset_sha = fe.sha256_file(path)
+                    if cpath.is_file() and not args.rerun_reason:
+                        # reuse an existing cell JSON only if its
+                        # provenance matches this run exactly
+                        _verify_existing_cell(cpath, system_id, key,
+                                              evalset_sha)
+                        if real_tree and not fe.log_has_event(
+                                test_log, system_id, key, "done"):
+                            raise SystemExit(
+                                f"REFUSING to reuse the existing cell JSON "
+                                f"{cpath}: the real test log {test_log} "
+                                "holds no completed (done) entry for this "
+                                "(system, cell) -- the file was written "
+                                "but its evaluation was never logged "
+                                "(interrupted run?). Pass '--rerun-reason "
+                                "\"...\"' to re-evaluate it (logged).")
+                        skipped += 1
+                        continue
                     if stop["now"]:
                         runlog("stopped by signal; resume by re-running")
                         return
                     if test_log is not None:
-                        # refuse re-evaluation of a logged test cell
+                        # refuse a second evaluation of a logged cell
+                        # (finished or not), then log the intent to
+                        # evaluate before touching the test data
                         fe.check_test_log(test_log, system_id, key,
-                                          args.rerun_reason)
+                                          args.rerun_reason,
+                                          evalset_sha256=evalset_sha)
+                        fe.log_test_access(
+                            test_log, system_id=system_id, spec=args.system,
+                            key=key, git_commit=commit,
+                            command_line=command_line, event="start",
+                            evalset_sha256=evalset_sha,
+                            rerun_reason=args.rerun_reason)
+                    if cpath.is_file():
+                        # reachable only with --rerun-reason: earlier results
+                        # are never deleted, so the old cell JSON is kept
+                        # under a name that no '*.json' reader picks up
+                        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+                        kept = cpath.with_name(
+                            f"{cpath.name}.superseded-{stamp}")
+                        n = 1
+                        while kept.exists():
+                            n += 1
+                            kept = cpath.with_name(
+                                f"{cpath.name}.superseded-{stamp}-{n}")
+                        os.replace(cpath, kept)
+                        runlog(f"kept the earlier result of "
+                               f"{key.lang}/{key.name} as {kept.name} "
+                               f"(rerun reason: {args.rerun_reason})")
                     if segmenter is None:
                         runlog(f"loading system {args.system} "
                                f"(threads={args.threads}, lang={lang})")
@@ -290,10 +439,14 @@ def main():
                         cpath, spec_str=args.system, system=spec, key=key,
                         result=result, evalset=path, extra=extra)
                     if test_log is not None:
+                        # the evaluation is complete only once its result
+                        # is on disk: log it with F1 and the output path
                         fe.log_test_access(
                             test_log, system_id=system_id, spec=args.system,
                             key=key, git_commit=commit,
-                            command_line=command_line,
+                            command_line=command_line, event="done",
+                            evalset_sha256=evalset_sha, f1=result["f1"],
+                            output_path=str(cpath),
                             rerun_reason=args.rerun_reason)
                     done += 1
                     print(f"[done] {system_id} {key.lang}/{key.name}: "

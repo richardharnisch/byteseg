@@ -4,6 +4,7 @@ non-inferiority analysis (microsplit.final_eval + scripts/final_eval).
 All tests run on synthetic label/prediction arrays and tiny fake cell JSONs;
 no model inference, no eval data, seconds in total.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -184,7 +185,10 @@ def test_log_refusal(tmp_path):
 
 def write_fake_cells(root: Path, system_id: str, lang_blocks: dict,
                      dataset="ud", variant="clean", seed=0):
-    """Write plausible cell JSONs with random per-block counts."""
+    """Write plausible cell JSONs with random per-block counts.  The
+    provenance fields follow the real driver: evalset_sha256 and
+    git_commit are derived from the cell (so A and B agree per cell) and
+    the protocol constants are the harness's."""
     rng = np.random.default_rng(seed)
     root = Path(root)
     for lang, n_blocks in lang_blocks.items():
@@ -200,6 +204,8 @@ def write_fake_cells(root: Path, system_id: str, lang_blocks: dict,
         tp = sum(b["tp"] for b in blocks)
         fp = sum(b["fp"] for b in blocks)
         fn = sum(b["fn"] for b in blocks)
+        evalset_sha = hashlib.sha256(
+            f"{lang}/{dataset}/{variant}".encode()).hexdigest()
         doc = {
             "system": system_id, "system_id": system_id,
             "lang": lang, "dataset": dataset, "variant": variant,
@@ -208,6 +214,7 @@ def write_fake_cells(root: Path, system_id: str, lang_blocks: dict,
             "f1": fe.f1_from_counts(tp, fp, fn),
             "precision": 0.5, "recall": 0.5, "seconds": 1.0,
             "exclude_every_k": fe.EXCLUDE_K, "block_size": fe.BLOCK_SIZE,
+            "evalset_sha256": evalset_sha, "git_commit": "f" * 40,
             "model_files": {}, "predicted_offsets": [], "blocks": blocks,
         }
         p = fe.cell_path(root, system_id, fe.CellKey(lang, dataset, variant))
@@ -457,10 +464,10 @@ A_ID = "student:tiny"
 B_ID = "wtpsplit:sat-1l-sm"
 
 
-def _compare_argv(tmp_path, a, b, extra=()):
+def _compare_argv(tmp_path, a, b, extra=(), langs=("en", "tr", "de", "fr")):
     return ["compare.py", "--a", a, "--b", b,
             "--results-root", str(tmp_path), "--split", "test",
-            "--langs", "en", "tr", "de", "fr", "--datasets", "ud",
+            "--langs", *langs, "--datasets", "ud",
             "--variants", "clean", "--n", "50", "--seed", "0",
             "--out", str(tmp_path / "cmp.json"), *extra]
 
@@ -496,13 +503,20 @@ def test_compare_allow_partial_records_grid_and_missing(tmp_path, monkeypatch):
     doc = json.loads((tmp_path / "cmp.json").read_text())
     assert doc["allow_partial"] is True
     assert doc["langs"] == ["en", "tr", "de", "fr"]
+    # the compared languages come from the grid, not from --langs (M4)
+    assert doc["partial"] is True
+    assert doc["compared_langs"] == ["en", "tr"]
+    assert doc["n_compared_langs"] == 2
     res = doc["variants"]["clean"]
     assert res["compared_grid"] == [["en", "ud"], ["tr", "ud"]]
     assert res["missing_cells"] == {"present_only_for_a": [["de", "ud"]],
                                     "present_only_for_b": [["fr", "ud"]]}
-    # the markdown report warns about the partial grid
+    # the markdown report warns about the partial grid and prints the
+    # COMPARED language count, never len(doc["langs"])
     md = (tmp_path / "cmp.md").read_text()
     assert "partial grid" in md and "de/ud" in md and "fr/ud" in md
+    assert "2 languages compared" in md
+    assert "4 languages" not in md
 
 
 def test_compare_complete_grid_writes_md_only(tmp_path, monkeypatch):
@@ -510,7 +524,9 @@ def test_compare_complete_grid_writes_md_only(tmp_path, monkeypatch):
     the .md file, no .table.md side file."""
     write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4})
     write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4}, seed=1)
-    monkeypatch.setattr(sys, "argv", _compare_argv(tmp_path, A_ID, B_ID))
+    monkeypatch.setattr(sys, "argv",
+                        _compare_argv(tmp_path, A_ID, B_ID,
+                                      langs=("en", "tr")))
     compare.main()   # same grid for both systems: no refusal
     out = tmp_path / "cmp.json"
     md_path = tmp_path / "cmp.md"
@@ -524,6 +540,18 @@ def test_compare_complete_grid_writes_md_only(tmp_path, monkeypatch):
                   if p.suffix in (".json", ".md")) == ["cmp.json", "cmp.md"]
     doc = json.loads(out.read_text())
     assert doc["allow_partial"] is False
+    # full grid: not partial, the markdown prints the compared count and
+    # no overall claim is emitted from one variant only
+    assert doc["partial"] is False
+    assert doc["compared_langs"] == ["en", "tr"]
+    assert doc["n_compared_langs"] == 2
+    assert doc["claim"] is None
+    assert doc["provenance"][A_ID]["git_commits"] == ["f" * 40]
+    assert doc["provenance"][A_ID]["threshold"] == 0.25
+    assert doc["provenance"][B_ID]["threshold"] == 0.25
+    assert "2 languages compared" in md
+    assert "percentile 95% CI" in md
+    assert "one-sided test at 2.5%" in md
     res = doc["variants"]["clean"]
     assert res["missing_cells"] == {"present_only_for_a": [],
                                     "present_only_for_b": []}
@@ -561,21 +589,34 @@ def test_langs_all_resolves_main_table_macro():
 
 def test_compare_records_langs_set(tmp_path, monkeypatch):
     """Item 6: the resolved language set (and its source) is recorded in
-    the output JSON."""
+    the output JSON; a grid that covers fewer languages than requested is
+    an error unless --allow-partial (M4: the macro may not silently shrink
+    while the report still claims the requested language count)."""
     write_fake_cells(tmp_path, A_ID, {"en": 5, "tr": 4})
     write_fake_cells(tmp_path, B_ID, {"en": 5, "tr": 4}, seed=1)
-    monkeypatch.setattr(sys, "argv",
-                        ["compare.py", "--a", A_ID, "--b", B_ID,
-                         "--results-root", str(tmp_path), "--split", "test",
-                         "--langs", "all", "--datasets", "ud",
-                         "--variants", "clean", "--n", "50", "--seed", "0",
-                         "--out", str(tmp_path / "cmp.json")])
-    compare.main()   # 'all' covers en/tr; the other languages are absent
-    # for BOTH systems, which is not a partial grid
+    base = ["compare.py", "--a", A_ID, "--b", B_ID,
+            "--results-root", str(tmp_path), "--split", "test",
+            "--langs", "all", "--datasets", "ud",
+            "--variants", "clean", "--n", "50", "--seed", "0",
+            "--out", str(tmp_path / "cmp.json")]
+    # 'all' resolves to the 81 main-table languages but only en/tr have
+    # cells for both systems: hard error without --allow-partial
+    monkeypatch.setattr(sys, "argv", base)
+    with pytest.raises(SystemExit, match="only 2 of the 81"):
+        compare.main()
+    assert not (tmp_path / "cmp.json").exists()
+    # --allow-partial compares the common grid and records it honestly
+    monkeypatch.setattr(sys, "argv", base + ["--allow-partial"])
+    compare.main()
     doc = json.loads((tmp_path / "cmp.json").read_text())
     assert doc["langs"] == fe.MAIN_TABLE_LANGS
     assert "81" in doc["langs_source"]
+    assert doc["partial"] is True
+    assert doc["compared_langs"] == ["en", "tr"]
+    assert doc["n_compared_langs"] == 2
     res = doc["variants"]["clean"]
     assert res["missing_cells"] == {"present_only_for_a": [],
                                     "present_only_for_b": []}
     assert res["compared_grid"] == [["en", "ud"], ["tr", "ud"]]
+    md = (tmp_path / "cmp.md").read_text()
+    assert "2 languages compared" in md and "partial" in md

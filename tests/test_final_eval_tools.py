@@ -229,11 +229,20 @@ def test_run_eval_tool_skips_unsupported_languages(tmp_path, monkeypatch,
     assert cov["supported"] == ["ru"]
     assert cov["not_supported"] == [l for l in sateval.LANGS_85 if l != "ru"]
     assert cov["tool_version"] == "razdel-0.5.0"
-    # the test-access log followed --out-root's parent (never the real one)
+    # the test-access log followed --out-root's parent (never the real
+    # one); the run logged the intent (start) and the completion (done)
+    # of the one evaluated cell, with provenance in every line
     log = (out.parent / "TEST_LOG.jsonl")
     recs = [json.loads(l) for l in log.read_text().splitlines()]
-    assert [r["cell"] for r in recs] == ["ru/ud__clean"]
-    assert recs[0]["system_id"] == sid
+    assert [r["event"] for r in recs] == ["start", "done"]
+    assert {r["cell"] for r in recs} == {"ru/ud__clean"}
+    assert all(r["system_id"] == sid for r in recs)
+    assert all(len(r["evalset_sha256"]) == 64 for r in recs)
+    assert all(r["git_commit"] for r in recs)
+    assert recs[0]["evalset_sha256"] == fe.sha256_file(root / "ru" / "ud.jsonl")
+    assert recs[1]["f1"] == pytest.approx(doc["f1"])
+    assert Path(recs[1]["output_path"]) == fe.cell_path(
+        out, sid, fe.CellKey("ru", "ud", "clean"))
 
 
 def test_run_eval_tool_generic_all_languages(tmp_path, monkeypatch, capsys):

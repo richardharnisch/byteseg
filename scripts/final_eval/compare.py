@@ -19,11 +19,24 @@ For each variant separately:
 - per-language differences with CIs.
 
 Inputs are the cell JSONs written by run_eval.py (per-block tp/fp/fn plus
-the official cell counts).  Output: JSON at --out plus the markdown table
-at <out>.md (nothing else).  The compared (lang, dataset) grid must be the
-same for both systems; any cell present for one system only makes the run
-exit non-zero listing every such cell, unless --allow-partial is given
-(the JSON then records the compared grid and the missing cells).
+the official cell counts).  Their provenance is verified at load time:
+each cell JSON must belong to the system and cell of its path, use the
+bootstrap protocol (exclude_every_k=10, block_size=10), and, per common
+cell, A and B must have been evaluated on the same evalset build (equal
+evalset_sha256, equal n_blocks and gold-sentence count); each system must
+have ONE threshold across all its cells, and the output JSON records the
+sorted set of git commits and the threshold per system.
+
+The compared (lang, dataset) grid must be the same for both systems and
+cover every requested language: any cell present for one system only, or
+any requested language without common cells, makes the run exit non-zero
+listing them, unless --allow-partial is given (the JSON then records the
+compared languages and grid, a partial flag, and the missing cells, and
+the markdown prints the compared language count).
+
+An overall claim ("NON-INFERIOR" / "NOT SHOWN") is emitted only when both
+the clean and the corrupted variant are compared; otherwise only
+per-variant verdicts are written (claim: null).
 
 Example:
   OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python scripts/final_eval/compare.py \\
@@ -47,6 +60,10 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from microsplit import final_eval as fe  # noqa: E402
 
 MAIN_TABLE_DATASETS = ["ud", "opus100", "ersatz"]
+
+# the bootstrap seed per variant: --seed + the variant's index here, so the
+# clean and corrupted CIs are driven by independent random streams
+VARIANT_ORDER = ("clean", "corrupted")
 
 LANGS_ALL_SOURCE = (
     "all -> SaT main-table macro language set: the 81 train+test languages "
@@ -76,7 +93,15 @@ def resolve_langs(langs_args: list[str]) -> tuple[list[str], str]:
 def load_system_cells(results_root: Path, system_id: str,
                       langs: list[str], datasets: list[str],
                       variants: list[str]) -> dict:
-    """{(lang, dataset, variant): {"tp":…, "fp":…, "fn":…, "f1":…, "blocks":…}}"""
+    """{(lang, dataset, variant): {"tp":…, "fp":…, "fn":…, "f1":…, …}}.
+
+    Per cell the JSON's identity must match the path it is read from
+    (system_id, lang, dataset, variant) and the bootstrap protocol
+    (exclude_every_k == fe.EXCLUDE_K, block_size == fe.BLOCK_SIZE):
+    results from another system, cell or protocol version are an error,
+    never silently compared.  The provenance fields (evalset_sha256,
+    git_commit, threshold, n_sentences) are carried along for the
+    cross-system checks."""
     cells = {}
     for lang in langs:
         for ds in datasets:
@@ -87,6 +112,27 @@ def load_system_cells(results_root: Path, system_id: str,
                 if not cpath.is_file():
                     continue
                 doc = fe.load_cell_json(cpath)
+                for field, want in (("system_id", system_id),
+                                    ("lang", lang), ("dataset", ds),
+                                    ("variant", var)):
+                    got = doc.get(field)
+                    if got != want:
+                        raise SystemExit(
+                            f"{cpath}: field '{field}' is {got!r}, expected "
+                            f"{want!r} -- the cell JSON does not belong to "
+                            "this path; misplaced or mixed results are "
+                            "refused.")
+                if doc.get("exclude_every_k") != fe.EXCLUDE_K:
+                    raise SystemExit(
+                        f"{cpath}: exclude_every_k is "
+                        f"{doc.get('exclude_every_k')!r}, expected "
+                        f"{fe.EXCLUDE_K} (the bootstrap requires the "
+                        "official scorer's mask)")
+                if doc.get("block_size") != fe.BLOCK_SIZE:
+                    raise SystemExit(
+                        f"{cpath}: block_size is {doc.get('block_size')!r}, "
+                        f"expected {fe.BLOCK_SIZE} (the bootstrap unit: "
+                        "blocks of 10 gold sentences)")
                 b = np.array([[blk["tp"], blk["fp"], blk["fn"]]
                               for blk in doc["blocks"]], dtype=np.int64)
                 tp, fp, fn = b.sum(axis=0)
@@ -99,8 +145,31 @@ def load_system_cells(results_root: Path, system_id: str,
                     "tp": b[:, 0], "fp": b[:, 1], "fn": b[:, 2],
                     "f1": float(doc["f1"]),
                     "n_blocks": int(b.shape[0]),
+                    "n_sentences": doc.get("n_sentences"),
+                    "evalset_sha256": doc.get("evalset_sha256"),
+                    "git_commit": doc.get("git_commit"),
+                    "threshold": doc.get("threshold"),
+                    "path": str(cpath),
                 }
     return cells
+
+
+def check_pair_provenance(cells_a: dict, cells_b: dict, a_id: str,
+                          b_id: str) -> None:
+    """Across A and B, per common cell: equal evalset_sha256 (the same
+    evalset build), equal n_blocks and equal number of gold sentences --
+    cells evaluated on different data or protocols must not be paired."""
+    for k in sorted(set(cells_a) & set(cells_b)):
+        ca, cb = cells_a[k], cells_b[k]
+        for field in ("evalset_sha256", "n_blocks", "n_sentences"):
+            va, vb = ca.get(field), cb.get(field)
+            if va != vb:
+                raise SystemExit(
+                    f"cell {k[0]}/{k[1]}/{k[2]}: {field} differs between "
+                    f"{a_id} ({ca['path']}: {va!r}) and {b_id} "
+                    f"({cb['path']}: {vb!r}) -- the two systems were "
+                    "evaluated on different data or protocols; refusing to "
+                    "pair them.")
 
 
 # ---------------------------------------------------------------------------
@@ -273,38 +342,67 @@ def main():
         "langs_source": langs_source,
         "datasets": list(args.datasets),
         "allow_partial": bool(args.allow_partial),
+        "compared_langs": None,
+        "n_compared_langs": None,
+        "partial": None,
+        "provenance": None,
         "variants": {},
     }
 
-    # ---- load the cells of every variant and check the grid ------------
+    # ---- load the cells of every variant, check provenance and grid ----
     cells_by_variant = {}
     missing_by_variant = {}
+    compared_by_variant = {}
+    git_commits = {args.a: set(), args.b: set()}
+    thresholds = {args.a: set(), args.b: set()}
     for variant in args.variants:
         cells_a = load_system_cells(results_root, args.a, langs,
                                     args.datasets, [variant])
         cells_b = load_system_cells(results_root, args.b, langs,
                                     args.datasets, [variant])
+        check_pair_provenance(cells_a, cells_b, args.a, args.b)
         cells_by_variant[variant] = (cells_a, cells_b)
+        for sid, cells in ((args.a, cells_a), (args.b, cells_b)):
+            for c in cells.values():
+                git_commits[sid].add(c["git_commit"])
+                thresholds[sid].add(c["threshold"])
         grid_a = {(k[0], k[1]) for k in cells_a}
         grid_b = {(k[0], k[1]) for k in cells_b}
         missing_by_variant[variant] = {
             "present_only_for_a": sorted(grid_a - grid_b),
             "present_only_for_b": sorted(grid_b - grid_a),
         }
+        compared_by_variant[variant] = sorted(grid_a & grid_b)
+
+    # per system ONE threshold across all its cells: thresholds are fixed
+    # per model (chosen on dev data, never on test data)
+    for sid in (args.a, args.b):
+        if len(thresholds[sid]) > 1:
+            vals = sorted(thresholds[sid], key=repr)
+            raise SystemExit(
+                f"REFUSING the comparison: system {sid} was evaluated "
+                f"with {len(vals)} different thresholds across its cells "
+                f"({vals}); one threshold per system is required. Re-run "
+                "run_eval.py with --rerun-reason to refresh stale cells")
+
+    # the languages actually compared come from the grids, not from --langs
+    compared_langs = sorted({k[0] for variant in args.variants
+                            for k in compared_by_variant[variant]})
+    partial = set(compared_langs) != set(langs)
 
     if not args.allow_partial:
-        partial = {v: m for v, m in missing_by_variant.items()
-                   if m["present_only_for_a"] or m["present_only_for_b"]}
-        if partial:
+        one_sided = {v: m for v, m in missing_by_variant.items()
+                     if m["present_only_for_a"] or m["present_only_for_b"]}
+        if one_sided:
             lines = [
                 "REFUSING the comparison: the two systems do not cover the "
                 "same (lang, dataset) cells (pass --allow-partial to compare "
                 "the common grid anyway; the missing cells are then listed "
                 "in the output JSON):"]
             for variant in args.variants:
-                if variant not in partial:
+                if variant not in one_sided:
                     continue
-                m = partial[variant]
+                m = one_sided[variant]
                 for side, sysname in (("present_only_for_a", args.a),
                                        ("present_only_for_b", args.b)):
                     if m[side]:
@@ -313,17 +411,40 @@ def main():
                             f"  variant {variant}: {len(m[side])} cell(s) "
                             f"present only for {sysname}: {cells}")
             raise SystemExit("\n".join(lines))
+        if partial:
+            absent = [l for l in langs if l not in set(compared_langs)]
+            raise SystemExit(
+                "REFUSING the comparison: only "
+                f"{len(compared_langs)} of the {len(langs)} requested "
+                "languages have cells present for both systems (pass "
+                "--allow-partial to compare them anyway; the compared "
+                "languages and grid are then recorded and flagged "
+                "partial):\n"
+                "  languages without common cells: " + ", ".join(absent))
+
+    doc["compared_langs"] = compared_langs
+    doc["n_compared_langs"] = len(compared_langs)
+    doc["partial"] = partial
+    doc["provenance"] = {
+        sid: {"git_commits": sorted(git_commits[sid],
+                                    key=lambda v: (v is None, str(v))),
+              "threshold": (next(iter(thresholds[sid]))
+                            if len(thresholds[sid]) == 1 else None)}
+        for sid in (args.a, args.b)
+    }
 
     t0 = time.perf_counter()
     for variant in args.variants:
         cells_a, cells_b = cells_by_variant[variant]
+        # per-variant bootstrap seed: --seed + the variant's index in
+        # (clean, corrupted), so the two variants' CIs are independent
+        seed_v = args.seed + VARIANT_ORDER.index(variant)
         res = paired_bootstrap_variant(cells_a, cells_b, langs,
                                        args.datasets, n=args.n,
-                                       seed=args.seed)
+                                       seed=seed_v)
         # the grid actually compared and the cells missing on either side
         # (the latter are non-empty only with --allow-partial)
-        grid = sorted({(k[0], k[1]) for k in cells_a}
-                      & {(k[0], k[1]) for k in cells_b})
+        grid = compared_by_variant[variant]
         m = missing_by_variant[variant]
         res["compared_grid"] = [list(k) for k in grid]
         res["missing_cells"] = {
@@ -336,9 +457,17 @@ def main():
         res["verdict"] = ("NON-INFERIOR" if res["ci_low"] * 100 > margin
                           else "NOT NON-INFERIOR")
         res["per_language"] = per_language_results(
-            cells_a, cells_b, langs, args.datasets, n=args.n, seed=args.seed)
+            cells_a, cells_b, langs, args.datasets, n=args.n, seed=seed_v)
         doc["variants"][variant] = res
     doc["seconds"] = time.perf_counter() - t0
+
+    # ---- overall claim (needs BOTH clean and corrupted) ----------------
+    doc["claim"] = None
+    if {"clean", "corrupted"} <= set(doc["variants"]):
+        doc["claim"] = ("NON-INFERIOR"
+                        if all(v["verdict"] == "NON-INFERIOR"
+                               for v in doc["variants"].values())
+                        else "NOT SHOWN")
 
     # ---- output ---------------------------------------------------------
     out_path = Path(args.out) if args.out else \
@@ -363,12 +492,35 @@ def render_markdown(doc: dict) -> str:
     a, b = doc["a"], doc["b"]
     lines.append(f"# Non-inferiority comparison: {a} vs {b}")
     lines.append("")
-    lines.append(f"Paired bootstrap, {doc['n_resamples']} resamples, "
-                 f"seed {doc['seed']}; blocks of 10 gold sentences; "
-                 f"SaT aggregation (per-language mean over the common "
-                 f"datasets, macro over languages; "
-                 f"{len(doc['langs'])} languages). "
-                 f"Computing time: {doc['seconds']:.1f}s.")
+    if doc.get("partial"):
+        lines.append(
+            f"**Partial comparison** (--allow-partial): "
+            f"{doc['n_compared_langs']} of the {len(doc['langs'])} "
+            "requested languages have cells for both systems and were "
+            "compared: " + ", ".join(doc["compared_langs"]) + ".")
+        lines.append("")
+    lines.append(f"Paired bootstrap over blocks of 10 gold sentences, "
+                 f"{doc['n_resamples']} resamples, seed {doc['seed']} "
+                 "(per-variant bootstrap seed = seed + the variant's index "
+                 "in (clean, corrupted)); percentile 95% CI; the verdict is "
+                 "a one-sided test at 2.5% (NON-INFERIOR iff the CI's lower "
+                 "bound is above the margin); SaT aggregation "
+                 "(per-language mean over the common datasets, macro over "
+                 f"languages); {doc['n_compared_langs']} languages "
+                 f"compared. Computing time: {doc['seconds']:.1f}s.")
+    lines.append("")
+    claim = doc.get("claim")
+    if claim == "NON-INFERIOR":
+        lines.append("**Overall claim: NON-INFERIOR** (both the clean and "
+                     "the corrupted variant pass their one-sided test at "
+                     "2.5%).")
+    elif claim == "NOT SHOWN":
+        lines.append("**Overall claim: NOT SHOWN** (non-inferiority is not "
+                     "shown on at least one variant).")
+    else:
+        lines.append("Overall claim: none -- an overall verdict is emitted "
+                     "only when both the clean and the corrupted variant "
+                     "are compared; per-variant verdicts below.")
     lines.append("")
     for variant, res in doc["variants"].items():
         margin = res["margin_points"]
@@ -390,7 +542,7 @@ def render_markdown(doc: dict) -> str:
         lines.append(f"| macro F1 A ({a}) | {res['macro_a']*100:.2f} |")
         lines.append(f"| macro F1 B ({b}) | {res['macro_b']*100:.2f} |")
         lines.append(f"| difference A-B (points) | {res['point']*100:+.2f} |")
-        lines.append(f"| 95% CI (points) | "
+        lines.append(f"| percentile 95% CI (points) | "
                      f"[{res['ci_low']*100:+.2f}, {res['ci_high']*100:+.2f}] |")
         lines.append(f"| margin (points) | {margin:+.2f} |")
         lines.append(f"| verdict | **{res['verdict']}** |")

@@ -72,6 +72,7 @@ __all__ = [
     "sha256_file",
     "log_test_access",
     "check_test_log",
+    "log_has_event",
     "atomic_write_json",
     "atomic_write_text",
 ]
@@ -1199,46 +1200,105 @@ def load_cell_json(path: Path) -> dict:
 # ---------------------------------------------------------------------------
 # Test-set access log (one logged test evaluation per configuration)
 # ---------------------------------------------------------------------------
+# The REAL log is results/final/TEST_LOG.jsonl (run_eval.REAL_TEST_LOG): it
+# records every evaluation that reads the real test tree
+# (data/sateval/evalsets).  A run appends an `event: "start"` line BEFORE
+# evaluating a cell (the intent, so an interrupted run leaves a trace) and
+# an `event: "done"` line after the cell JSON is written (with the
+# result's F1 and the output path).  Every line records the evalset file's
+# sha256 and the git commit the evaluation ran at.  A legacy line without
+# `event` counts as `done`.
 
-def check_test_log(log_path: Path, system_id: str, key: CellKey,
-                    rerun_reason: Optional[str]) -> None:
-    """Refuse if `system_id` already has an entry for this cell, unless a
-    rerun reason is given."""
-    if rerun_reason:
-        return
+
+def _iter_test_log(log_path: Path):
+    """Yield the parsed JSON records of a test-access log; a missing file
+    and unparsable lines yield nothing."""
     if not Path(log_path).is_file():
         return
-    cell_name = f"{key.lang}/{key.name}"
     with open(log_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
                 continue
             try:
-                rec = json.loads(line)
+                yield json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if rec.get("system_id") == system_id and rec.get("cell") == cell_name:
-                raise SystemExit(
-                    f"REFUSING to re-evaluate test cell {cell_name} for "
-                    f"system {system_id}: already logged at "
-                    f"{rec.get('timestamp')} (research standard: evaluate "
-                    "each final configuration on test once). Pass "
-                    '--rerun-reason "..." to override; the reason is logged.')
+
+
+def check_test_log(log_path: Path, system_id: str, key: CellKey,
+                   rerun_reason: Optional[str],
+                   evalset_sha256: Optional[str] = None) -> None:
+    """Refuse if `system_id` already has an entry for this cell, unless a
+    rerun reason is given.  Any entry counts -- a completed evaluation
+    (`event: done`; legacy lines without `event` count as done) as well as
+    an unfinished `start`.  A logged `evalset_sha256` that differs from the
+    current evalset file's hash is reported in the error message (the same
+    cell name was evaluated on a different evalset build)."""
+    if rerun_reason:
+        return
+    cell_name = f"{key.lang}/{key.name}"
+    for rec in _iter_test_log(log_path):
+        if rec.get("system_id") != system_id or rec.get("cell") != cell_name:
+            continue
+        event = rec.get("event", "done")
+        state = ("started but not finished" if event == "start"
+                 else "already logged")
+        sha_note = ""
+        logged_sha = rec.get("evalset_sha256")
+        if (evalset_sha256 is not None and logged_sha is not None
+                and logged_sha != evalset_sha256):
+            sha_note = (f"; the logged evalset_sha256 {logged_sha} differs "
+                        f"from the current evalset file's {evalset_sha256} "
+                        "(a different evalset build was evaluated under "
+                        "this cell name)")
+        raise SystemExit(
+            f"REFUSING to re-evaluate test cell {cell_name} for system "
+            f"{system_id}: {state} at {rec.get('timestamp')}{sha_note} "
+            "(research standard: evaluate each final configuration on "
+            "test once). Pass '--rerun-reason \"...\"' to override; the "
+            "reason is logged.")
+
+
+def log_has_event(log_path: Path, system_id: str, key: CellKey,
+                  event: str = "done") -> bool:
+    """True if the log holds an entry with this `event` for (system_id,
+    cell); a legacy line without `event` counts as `done`."""
+    cell_name = f"{key.lang}/{key.name}"
+    for rec in _iter_test_log(log_path):
+        if (rec.get("system_id") == system_id
+                and rec.get("cell") == cell_name
+                and rec.get("event", "done") == event):
+            return True
+    return False
 
 
 def log_test_access(log_path: Path, *, system_id: str, spec: str,
                     key: CellKey, git_commit: str, command_line: str,
+                    event: str = "done",
+                    evalset_sha256: Optional[str] = None,
+                    f1: Optional[float] = None,
+                    output_path: Optional[str] = None,
                     rerun_reason: Optional[str] = None) -> None:
-    """Append one JSON line per evaluated test cell."""
+    """Append one JSON line per test-log event of a test cell:
+    `event="start"` before the evaluation (the intent) and `event="done"`
+    after the cell JSON was written, with the result's F1 and the output
+    path.  Every line records the evalset file's sha256 and the git
+    commit."""
     rec = {
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "event": event,
         "system_id": system_id,
         "spec": spec,
         "cell": f"{key.lang}/{key.name}",
         "git_commit": git_commit,
         "command_line": command_line,
+        "evalset_sha256": evalset_sha256,
     }
+    if f1 is not None:
+        rec["f1"] = float(f1)
+    if output_path is not None:
+        rec["output_path"] = output_path
     if rerun_reason:
         rec["rerun_reason"] = rerun_reason
     Path(log_path).parent.mkdir(parents=True, exist_ok=True)
