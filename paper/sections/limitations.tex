@@ -9,12 +9,22 @@ differently. We make no claim about GPU throughput, where the host-side
 tokenizer is likely to dominate for small models.
 
 \paragraph{Training compute and coverage.}
-The student was trained on a CPU, which limited the number of languages
-and the amount of teacher-labelled text.
+All teacher labelling and student training ran on one consumer GPU with
+6\,GB of memory. This limited the amount of teacher-labelled text, the
+number of architectures we could train, and the number of seeds.
 % TODO(scope): languages, characters per language, and what the claim
 % does and does not cover; per-language results are in the appendix.
 Languages with little web text or poor coverage by the XLM-R vocabulary
 may lose more accuracy than the macro average shows.
+
+\paragraph{Statistical scope.}
+Our confidence intervals come from a paired bootstrap over blocks of
+sentences within each language and corpus of the benchmark. They describe
+the uncertainty due to the sampled sentences, not due to the choice of
+languages or corpora, and a different benchmark could give a different
+answer. We train the main student with three seeds and claim
+non-inferiority only if every seed passes; three seeds do not describe
+the full variance of training.
 
 \paragraph{Dependence on the teacher.}
 The student learns SaT's decisions, including its errors and its
