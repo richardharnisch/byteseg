@@ -1,0 +1,240 @@
+{
+ "index_dir": "data/corpus/decontam",
+ "thresholds_windows": [
+  1,
+  2,
+  6,
+  13,
+  26,
+  38,
+  50,
+  88
+ ],
+ "langs": {
+  "th": {
+   "docs": 1500,
+   "exact_sentence_docs": 11,
+   "max_run_p50_p90_p99_max": [
+    7,
+    13,
+    19,
+    24
+   ],
+   "drop_by_run_threshold": {
+    "1": {
+     "docs_dropped": 0.9673,
+     "chars_dropped": 0.9948
+    },
+    "2": {
+     "docs_dropped": 0.9287,
+     "chars_dropped": 0.9849
+    },
+    "6": {
+     "docs_dropped": 0.6247,
+     "chars_dropped": 0.8671
+    },
+    "13": {
+     "docs_dropped": 0.1133,
+     "chars_dropped": 0.3112
+    },
+    "26": {
+     "docs_dropped": 0.0073,
+     "chars_dropped": 0.0123
+    },
+    "38": {
+     "docs_dropped": 0.0073,
+     "chars_dropped": 0.0123
+    },
+    "50": {
+     "docs_dropped": 0.0073,
+     "chars_dropped": 0.0123
+    },
+    "88": {
+     "docs_dropped": 0.0073,
+     "chars_dropped": 0.0123
+    }
+   },
+   "elapsed_s": 35.8
+  },
+  "km": {
+   "docs": 800,
+   "exact_sentence_docs": 1,
+   "max_run_p50_p90_p99_max": [
+    5,
+    11,
+    18,
+    41
+   ],
+   "drop_by_run_threshold": {
+    "1": {
+     "docs_dropped": 0.9675,
+     "chars_dropped": 0.9872
+    },
+    "2": {
+     "docs_dropped": 0.9125,
+     "chars_dropped": 0.9614
+    },
+    "6": {
+     "docs_dropped": 0.5,
+     "chars_dropped": 0.6714
+    },
+    "13": {
+     "docs_dropped": 0.0638,
+     "chars_dropped": 0.1652
+    },
+    "26": {
+     "docs_dropped": 0.0037,
+     "chars_dropped": 0.0058
+    },
+    "38": {
+     "docs_dropped": 0.0025,
+     "chars_dropped": 0.0028
+    },
+    "50": {
+     "docs_dropped": 0.0013,
+     "chars_dropped": 0.0019
+    },
+    "88": {
+     "docs_dropped": 0.0013,
+     "chars_dropped": 0.0019
+    }
+   },
+   "elapsed_s": 17.0
+  },
+  "my": {
+   "docs": 800,
+   "exact_sentence_docs": 0,
+   "max_run_p50_p90_p99_max": [
+    1,
+    11,
+    20,
+    31
+   ],
+   "drop_by_run_threshold": {
+    "1": {
+     "docs_dropped": 0.5425,
+     "chars_dropped": 0.7306
+    },
+    "2": {
+     "docs_dropped": 0.4637,
+     "chars_dropped": 0.635
+    },
+    "6": {
+     "docs_dropped": 0.3175,
+     "chars_dropped": 0.4124
+    },
+    "13": {
+     "docs_dropped": 0.0712,
+     "chars_dropped": 0.1907
+    },
+    "26": {
+     "docs_dropped": 0.0037,
+     "chars_dropped": 0.0099
+    },
+    "38": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "50": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "88": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    }
+   },
+   "elapsed_s": 33.4
+  },
+  "zh": {
+   "docs": 800,
+   "exact_sentence_docs": 0,
+   "max_run_p50_p90_p99_max": [
+    0,
+    0,
+    5,
+    11
+   ],
+   "drop_by_run_threshold": {
+    "1": {
+     "docs_dropped": 0.0762,
+     "chars_dropped": 0.1421
+    },
+    "2": {
+     "docs_dropped": 0.0475,
+     "chars_dropped": 0.1068
+    },
+    "6": {
+     "docs_dropped": 0.0075,
+     "chars_dropped": 0.0302
+    },
+    "13": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "26": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "38": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "50": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    },
+    "88": {
+     "docs_dropped": 0.0,
+     "chars_dropped": 0.0
+    }
+   },
+   "elapsed_s": 23.1
+  },
+  "ja": {
+   "docs": 800,
+   "exact_sentence_docs": 29,
+   "max_run_p50_p90_p99_max": [
+    0,
+    1,
+    4,
+    16
+   ],
+   "drop_by_run_threshold": {
+    "1": {
+     "docs_dropped": 0.1375,
+     "chars_dropped": 0.3229
+    },
+    "2": {
+     "docs_dropped": 0.0838,
+     "chars_dropped": 0.1327
+    },
+    "6": {
+     "docs_dropped": 0.04,
+     "chars_dropped": 0.0662
+    },
+    "13": {
+     "docs_dropped": 0.0375,
+     "chars_dropped": 0.0612
+    },
+    "26": {
+     "docs_dropped": 0.0362,
+     "chars_dropped": 0.057
+    },
+    "38": {
+     "docs_dropped": 0.0362,
+     "chars_dropped": 0.057
+    },
+    "50": {
+     "docs_dropped": 0.0362,
+     "chars_dropped": 0.057
+    },
+    "88": {
+     "docs_dropped": 0.0362,
+     "chars_dropped": 0.057
+    }
+   },
+   "elapsed_s": 17.3
+  }
+ }
+}

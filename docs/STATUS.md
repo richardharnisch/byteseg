@@ -154,6 +154,36 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D20 (21:34 UTC, before any Thai, Khmer or Burmese training text is
+used; the build had written about 2,000 Thai and fewer Khmer documents
+under the old rule, which are moved aside, not used): the n-gram rule for
+th, km and my.** The desktop corpus build had 67/85 languages done but
+its th and km samplers ran for 58 and 27 min with almost no output. Lead
+probe on codeserver (`scripts/corpus/probe_charlang_drop.py`,
+`probe_charlang_runs.py`; `results/corpus/d20_probe/`; FineWeb-2
+documents of at least 200 characters, the pinned v2 index): D12's
+character 13-gram rule drops 96.7% of Thai documents (99.5% of their
+characters), 96.8% of Khmer (98.7%), 54.3% of Burmese (73.1%), against
+7.6% of Chinese (14.2%), 13.8% of Japanese (32.3%) and 0.2% of Hindi
+(word rule). Cause: in these scripts combining vowels and tone marks are
+code points, so 13 characters are about three words and common phrases
+match the benchmark. Rule from now on, th, km, my only: a document is
+n-gram-contaminated when it contains a run of at least 26 consecutive
+13-character windows that are all benchmark n-grams, i.e. a span of at
+least 38 characters every 13-gram of which occurs in the benchmark (about
+8 to 9 words, comparable to 13 characters of Chinese). Exact-document and
+exact-sentence rules unchanged; they cover benchmark sentences shorter
+than 38 characters. Measured under the new rule: Thai 0.7% of documents
+(1.2% of characters), Khmer 0.4%, Burmese 0.4% dropped. zh and ja keep
+the stricter rule (already sampled; the strict side is the safe side).
+Before sampling, a self-check: every th, km and my benchmark sentence of
+at least 38 normalized characters, embedded in a longer invented
+document, must be flagged (TEST_ACCESS B8). Corpus: build attempt 2 is
+stopped (th, km samplers and driver, by PID), the partial th and km
+outputs are moved aside; attempt 3 builds the 16 remaining word-unit
+languages at `c298810`; attempt 4 builds th, km, my at the commit that
+implements this rule. Phase-1 (which needs th) starts after attempt 4.
+
 **D19 (21:13 UTC, applying the D19 rule below to q26b's SaT-only
 numbers; no student has been evaluated on any test cell): `sacrene`
 defines the corrupted benchmark and the training views.** sat-3l at
