@@ -116,6 +116,52 @@ LOAD_GATE = 1.5
 SUSPEND_GAP_S = 2.0
 LATENCY_KEYS = ("prefix100", "prefix1000")
 
+# CPU power state. The owner may cap codeserver's CPU at night (quiet
+# hours, BRIEF Section 3: turbo off, frequency ceiling below 100%, EPP
+# "power"); no timing taken then is valid. Same rule as
+# ~/sat-cascade-staging/quiet.sh status, plus EPP "power". Read-only: this
+# script never changes power settings. Checked before the run, before the
+# warm-up, before every repetition and after the last one; a capped worker
+# writes nothing (the configuration stays pending) and exits CAPPED_EXIT,
+# which stops the orchestrator.
+PSTATE_DIR = Path("/sys/devices/system/cpu/intel_pstate")
+EPP_FILE = Path(
+    "/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference")
+CAPPED_EXIT = 75
+
+
+class CpuCapped(RuntimeError):
+    """The CPU runs below its normal performance settings."""
+
+
+def cpu_power_state() -> dict:
+    def rd(path: Path) -> str | None:
+        try:
+            return path.read_text(encoding="utf-8").strip()
+        except OSError:
+            return None
+
+    nt, pct, epp = (rd(PSTATE_DIR / "no_turbo"),
+                    rd(PSTATE_DIR / "max_perf_pct"), rd(EPP_FILE))
+    if nt is None or pct is None:      # no intel_pstate (other machines)
+        return {"available": False, "capped": False, "epp": epp,
+                "t": time.time()}
+    capped = nt == "1" or int(pct) < 100 or epp == "power"
+    return {"available": True, "no_turbo": int(nt),
+            "max_perf_pct": int(pct), "epp": epp, "capped": capped,
+            "t": time.time()}
+
+
+def require_uncapped(label: str) -> dict:
+    st = cpu_power_state()
+    if st["capped"]:
+        raise CpuCapped(
+            f"CPU capped at {label}: no_turbo={st.get('no_turbo')} "
+            f"max_perf_pct={st.get('max_perf_pct')} epp={st.get('epp')}; "
+            "no timing is valid under the cap (quiet hours, BRIEF "
+            "Section 3) - run again once quiet.sh status says NORMAL")
+    return st
+
 
 # ---------------------------------------------------------------------------
 # idle gate (own-activity-aware; rectangle-EMA, as scripts/speed/)
@@ -775,6 +821,7 @@ def run_worker(cfg_path: Path, args) -> None:
     model_info, one_pass = _build_engine(cfg, threads)
 
     # ---- warm-up + repetitions with the idle gate -------------------------
+    power = [require_uncapped(f"{cfg['id']} warmup")]
     gates = []
     gates.append(gate(f"{cfg['id']} warmup", args.max_wait))
     tw0, tp0 = time.time(), time.perf_counter()
@@ -789,6 +836,7 @@ def run_worker(cfg_path: Path, args) -> None:
         redone = 0
         while True:
             gates.append(gate(f"{cfg['id']} rep{r + 1}", args.max_wait))
+            power.append(require_uncapped(f"{cfg['id']} rep{r + 1}"))
             tw0, tp0 = time.time(), time.perf_counter()
             per = one_pass(slices)
             perf = time.perf_counter() - tp0
@@ -802,6 +850,7 @@ def run_worker(cfg_path: Path, args) -> None:
             break
         per_rep_perf.append(perf)
         per_slice_perf.append(per)
+    power.append(require_uncapped(f"{cfg['id']} end"))
     med = sorted(per_rep_perf)[len(per_rep_perf) // 2]
 
     # ---- per-slice medians + per-script aggregation -----------------------
@@ -846,6 +895,8 @@ def run_worker(cfg_path: Path, args) -> None:
         "latency_ms": ({k: 1000.0 * slice_med[k] for k in keys}
                        if cfg["texts"] == "latency" else None),
         "suspends": suspends,
+        # first and last power-state check (all checks passed uncapped)
+        "cpu_power": [power[0], power[-1]],
         "gates": [{"label": g["label"], "waited_s": g["waited_s"],
                    "n_polls": len(g["polls"]),
                    "last_external": (g["polls"][-1]["external"]
@@ -909,7 +960,11 @@ def main() -> None:
                         else [1, 4])
 
     if args.worker:
-        run_worker(Path(args.worker), args)
+        try:
+            run_worker(Path(args.worker), args)
+        except CpuCapped as e:
+            print(f"CPU CAPPED: {e}", file=sys.stderr, flush=True)
+            sys.exit(CAPPED_EXIT)
         return
 
     if args.check_bytestudent_parity:
@@ -931,6 +986,12 @@ def main() -> None:
 
 
 def run_all(args) -> None:
+    if not args.dry_run:
+        try:
+            st = require_uncapped("start")
+        except CpuCapped as e:
+            raise SystemExit(f"REFUSING to time: {e}") from None
+        print(f"cpu power state: {st}", flush=True)
     cs = configs(args.preset, args.threads, args.reps,
                  bytestudents=args.bytestudent)
     for cfg in cs:
@@ -965,6 +1026,12 @@ def run_all(args) -> None:
             [sys.executable, str(Path(__file__).resolve()),
              "--worker", str(cfg_path), "--timing-dir", str(TIMING_DIR)],
             capture_output=True, text=True)
+        if r.returncode == CAPPED_EXIT:
+            cfg_path.unlink(missing_ok=True)
+            print(f"  STOPPED: the CPU was capped during {cfg['id']} "
+                  "(nothing written for it; it stays pending). "
+                  f"{r.stderr[-300:]}", flush=True)
+            raise SystemExit(CAPPED_EXIT)
         if r.returncode != 0:
             failures.append(cfg["id"])
             print(f"  FAILED ({time.perf_counter() - t0:.0f}s): "

@@ -257,6 +257,9 @@ def test_bytestudent_worker_smoke(exported_student, tmp_path,
                         {"label": label, "waited_s": 0.0,
                          "polls": [{"t": 0.0, "load1": 0.0,
                                     "external": 0.0, "ok": True}]})
+    # the smoke must also run while the CPU is capped (quiet hours)
+    monkeypatch.setattr(run_timing, "cpu_power_state",
+                        lambda: {"available": False, "capped": False})
     cfg = run_timing._bytestudent_configs([exported_student], 1, 2,
                                           "latency", latency=True)[1]
     cfg_path = tmp_path / "pending.json"
@@ -272,6 +275,60 @@ def test_bytestudent_worker_smoke(exported_student, tmp_path,
     assert doc["peak_rss_kb"] > 0
     assert doc["onnxruntime_version"]
     assert doc["model_info"]["onnx_size_mb"] > 0
+    assert len(doc["cpu_power"]) == 2
+
+    # a CPU cap (quiet hours) at any check: nothing is written
+    (tmp_path / f"{cfg['id']}.json").unlink()
+    calls = []
+
+    def capped_after_warmup():
+        calls.append(1)
+        return {"available": True, "capped": len(calls) > 1,
+                "no_turbo": 1, "max_perf_pct": 35, "epp": "power"}
+
+    monkeypatch.setattr(run_timing, "cpu_power_state", capped_after_warmup)
+    with pytest.raises(run_timing.CpuCapped):
+        run_timing.run_worker(cfg_path, SimpleNamespace(max_wait=1.0))
+    assert not (tmp_path / f"{cfg['id']}.json").exists()
+
+
+def test_cpu_power_state_rule(tmp_path, monkeypatch):
+    """Quiet hours (BRIEF Section 3): turbo off, a frequency ceiling below
+    100% or EPP 'power' is a cap; no intel_pstate means no cap known. The
+    orchestrator refuses to start under a cap; --dry-run still works."""
+    ps = tmp_path / "intel_pstate"
+    ps.mkdir()
+    epp = tmp_path / "epp"
+    monkeypatch.setattr(run_timing, "PSTATE_DIR", ps)
+    monkeypatch.setattr(run_timing, "EPP_FILE", epp)
+    st = run_timing.cpu_power_state()
+    assert st["available"] is False and st["capped"] is False
+
+    def setp(nt, pct, e):
+        (ps / "no_turbo").write_text(f"{nt}\n")
+        (ps / "max_perf_pct").write_text(f"{pct}\n")
+        epp.write_text(f"{e}\n")
+
+    setp(0, 100, "balance_performance")
+    st = run_timing.cpu_power_state()
+    assert st["available"] and not st["capped"]
+    assert run_timing.require_uncapped("x")["max_perf_pct"] == 100
+    for nt, pct, e in ((1, 100, "balance_performance"),
+                       (0, 35, "balance_performance"),
+                       (0, 100, "power"), (1, 35, "power")):
+        setp(nt, pct, e)
+        assert run_timing.cpu_power_state()["capped"]
+        with pytest.raises(run_timing.CpuCapped, match="quiet"):
+            run_timing.require_uncapped("x")
+
+    monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path / "timing")
+    args = SimpleNamespace(preset="final-batchsweep", threads=[1], reps=1,
+                           bytestudent=[], latency_reps=1, dry_run=False,
+                           force=False)
+    with pytest.raises(SystemExit, match="REFUSING to time"):
+        run_timing.run_all(args)
+    assert not (tmp_path / "timing").exists() or not list(
+        (tmp_path / "timing").glob("*.json"))
 
 
 # ---------------------------------------------------------------------------
