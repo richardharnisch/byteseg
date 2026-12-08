@@ -102,6 +102,16 @@ behind `mosesne` in `SATEVAL.md` Section 4. Rule:
   decided variant. This is decided from SaT models against SaT's released
   numbers only, before any student is evaluated on a test set.
 
+**D4 (08:03 UTC): G0a drops the TED-2020 cells for the remaining
+sat-12l-sm languages.** TED-2020 is not in the benchmark of BRIEF Section 4,
+and Q10 showed its corrupted column only corroborates G0a. Each TED cell
+costs about 22 min of the one heavy-job slot at sat-12l-sm speed (en
+1,376 s, de 1,329 s); keeping them would delay G0c by about 2.6 h. The run
+is stopped after the fr TED cell completes (PID 53571, started by this
+session) and resumed per cell with
+`--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`.
+sat-12l-sm TED results stay as computed (en, de, fr).
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
