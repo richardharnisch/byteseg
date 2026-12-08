@@ -123,6 +123,19 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D6 (11:36 UTC): gold UD source and dev overlap rule.** Gold supervision
+uses the UD **v2.13** train splits (`data/sateval/external/ud/v2.13`,
+`build_blocks.py --gold-ud`), the same release as the benchmark's UD test
+sets: UD re-splits some treebanks between releases, so another release's
+train split can contain v2.13 test sentences (`data/ud` holds a different
+GUM release: 11,314 vs 8,548 train sentences). Gold text is decontaminated
+on top (Q11: en drops 24 + 7 short generic sentences, ko none). The UD-dev
+overlap assertion fires on sentences eligible under the index's own rule
+(at least 5 words, or 10 characters for zh/ja/km/my); en GUM dev shares 40
+fragments such as "Oh." and "No." with the test files, none eligible.
+The desktop environment needs `xxhash==4.1.0` as well (added to
+`requirements/main.txt` after Q15 started).
+
 ## Machine
 
 `codeserver`: Intel Core i7-1195G7 (Tiger Lake, 4 cores, 8 threads,
@@ -185,10 +198,10 @@ total reaches USD 200; then ask the owner.
 | q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
 | q12-package | 2026-12-08 07:52 | Q12 inference package: `pyproject.toml`, `Segmenter` API, CLI, model directory, fresh-clone install (max-price 8) | finished, accepted (`cf34c81`; config parses, inference-only deps, 10 fast tests re-run; parity test 12/12 in the run) | 1.90 |
 | q15-desktop-g0c | 2026-12-08 11:17 | Q15 desktop env + data staging + `--device` for distill0 training + smoke + launch file (max-price 10) | running | |
-| q11-gold-decontam-uddev | 2026-12-08 11:17 | Q11 gold UD decontamination, UD dev in selection, batched views (max-price 8) | running | |
+| q11-gold-decontam-uddev | 2026-12-08 11:17 | Q11 gold UD decontamination, UD dev in selection, batched views (max-price 8) | finished, accepted (`0d813ef`; 275 tests re-run; xxhash added to `.venv` and `requirements/main.txt` by the lead, `9d0dd9e`) | 3.56 |
 | q13-g0c-dev | 2026-12-08 07:54 | Q13 G0c evaluation on UD dev splits (decision D1); verdict in `analyze.py` | finished, accepted (`27ef994`; 34 tests re-run; only eval phases of `run_full.sh` changed) | 1.01 |
 | q14-tool-baselines | 2026-12-08 08:19 | Q14 `tool:<adapter>:<variant>` systems in `final_eval` (14 adapters, own envs, coverage, contamination flags); dev and synthetic checks only (max-price 8) | finished, accepted (`9be331e`; 47 tests re-run) | 6.34 |
-| **December total** | | | | **19.76** |
+| **December total** | | | | **23.32** |
 
 ## Log
 
