@@ -154,7 +154,7 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
-**D19 rule (20:45 UTC, written while q26b's SaT runs are in progress and
+**D19 rule (20:38 UTC, written while q26b's SaT runs are in progress and
 before their results are read): which corruption build defines the
 corrupted benchmark and the training views.** The `sacrene` build
 (sacremoses 0.1.0, no escaping) replaces `mosesne` if, on the 28
