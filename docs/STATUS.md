@@ -66,7 +66,7 @@ total reaches USD 200; then ask the owner.
 
 ## Log
 
-### 2026-12-08 07:35 UTC: delegation via Vibe; Wave 1 dispatched
+### 2026-12-08 07:28 UTC: delegation via Vibe; Wave 1 dispatched
 
 - Owner decision (relayed): subagents are headless Vibe Code runs billed to
   the owner's Vibe allowance. Updated BRIEF copied into the repository
@@ -89,7 +89,7 @@ total reaches USD 200; then ask the owner.
   before using that column. Base-model runs (`sat-1l`, `sat-3l`) remain
   the main corrupted referee.
 
-### 2026-12-08 07:55 UTC: Q9 review notes; gold UD gap
+### 2026-12-08 07:49 UTC: Q9 review notes; gold UD gap
 
 - Paper numbers: measured numbers in the prose are macros from
   `paper/numbers.tex` (generated); `scripts/paper/check_numbers.py` must
