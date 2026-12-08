@@ -56,20 +56,38 @@ Design decisions (documented; task spec + PHASE1_CPU_PLAN.md):
   position-offset draw (restored exactly).  Resume equivalence (2+2 ==
   4 steps, identical parameters) is tested.
 
-- **Dev evaluation (checkpoint selection + threshold).**  On the
-  held-out web dev text of each --dev-langs language (corpus/<lang>/
-  dev.txt, gold = teacher clean-view boundaries thresholded at 0.25 in
-  targets/<lang>/dev_gold.json, exactly what distill0's dev_f1 uses),
-  in the views clean, nopunct_lower and moses_lower (whichever are
-  available), the student runs through the SAME one-pass chunk plan as
-  inference (``students.local_chunk_plan``) in torch; F1 is computed on
-  a threshold grid 0.05..0.95 step 0.05 (metrics2 nonpara counts over
-  10k-char units, distill0.counts_for_offsets).  Dev criterion = mean
-  over languages of (clean F1 + mean noisy F1)/2, evaluated at every
-  threshold on the grid; the criterion reported/logged is its value at
-  the SINGLE threshold that maximizes it, and that threshold is
-  exported with the model.  Logs: train_log.jsonl (step, loss, lr,
-  tokens, tokens/s by perf_counter, elapsed) and dev_log.jsonl.
+- **Dev evaluation (checkpoint selection + threshold).**  TWO dev
+  sources (PHASE1_CPU_PLAN.md section 3 "Selection"):
+
+  1. the held-out web dev text of each --dev-langs language
+     (corpus/<lang>/dev.txt, gold = teacher clean-view boundaries
+     thresholded at 0.25 in targets/<lang>/dev_gold.json, exactly what
+     distill0's dev_f1 uses), in the views clean, nopunct_lower and
+     moses_lower (whichever are available);
+  2. the UD v2.13 DEV split of the benchmark's treebank for each
+     language (``load_ud_dev_pack``: sentences preprocessed and joined
+     exactly as SaT's evaluation joins them, gold = sentence ends,
+     views = clean and every trained view through
+     ``microsplit.views.make_views`` with the same alignment the
+     training targets use; the pack refuses to load if any
+     evaluation-worthy (index-eligible) sentence of it occurs in the
+     benchmark test sets of the language - the only place benchmark
+     test files are ever read; both the raw and the eligible overlap
+     counts are reported).
+
+  In every view the student runs through the SAME one-pass chunk plan
+  as inference (``students.local_chunk_plan``) in torch; F1 is computed
+  on a threshold grid 0.05..0.95 step 0.05 (metrics2 nonpara counts
+  over 10k-char units, distill0.counts_for_offsets).  Each source gets
+  its own macro criterion at threshold t (mean over the source's
+  languages of (clean F1 + mean noisy F1)/2, the original rule,
+  unchanged); the SELECTION criterion is the documented combination of
+  the two (default: their MEAN, i.e. equal weights; configurable:
+  "web", "ud" or "web:W,ud:U" weights from train_student.py).  The
+  criterion reported/logged is the combined value at the SINGLE
+  threshold that maximizes it, and that threshold is exported with the
+  model.  Logs: train_log.jsonl (step, loss, lr, tokens, tokens/s by
+  perf_counter, elapsed) and dev_log.jsonl.
 
 - **Memory.**  The training data is never loaded whole: blocks are
   read per step from uncompressed npz.  Dev texts are capped by
@@ -88,6 +106,7 @@ import numpy as np
 
 from . import distill0 as d0
 from . import student_data as sdata
+from . import views as views_module
 
 # ---------------------------------------------------------------------------
 # threshold grid
@@ -349,6 +368,222 @@ def load_dev_pack(data_root: Path, lang: str, dev_chars: int,
     return pack
 
 
+# ---------------------------------------------------------------------------
+# UD dev splits as the second dev source (task B)
+# ---------------------------------------------------------------------------
+UD_ROOT_DEFAULT = Path(__file__).resolve().parents[2] / \
+    "data" / "sateval" / "external" / "ud" / "v2.13"
+EVALSETS_DIR_DEFAULT = Path(__file__).resolve().parents[2] / \
+    "data" / "sateval" / "evalsets"
+LANGUAGE_INFO_DEFAULT = Path(__file__).resolve().parents[2] / \
+    "data" / "sateval" / "wtpsplit_repo" / "wtpsplit" / "data" / \
+    "language_info.csv"
+
+
+def ud_treebank_for_lang(lang: str,
+                         language_info_path: Path = LANGUAGE_INFO_DEFAULT
+                         ) -> str:
+    """The UD v2.13 treebank the benchmark uses for `lang`.
+
+    Read from the wtpsplit language_info.csv ``ud`` column - the exact
+    source both the treebank fetch (scripts/sateval/fetch_ud.py) and
+    the evalset build (scripts/sateval/build_evalsets.py
+    ``li[lang]["ud"]``) use, i.e. the treebanks behind
+    data/sateval/evalsets/<lang>/ud.jsonl (results/sateval/SATEVAL.md
+    sections 1 and 3; en -> UD_English-GUM, ko -> UD_Korean-Kaist).
+    """
+    import csv
+
+    path = Path(language_info_path)
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("") == lang:
+                tb = (row.get("ud") or "").strip()
+                if tb:
+                    return tb
+                break
+    raise KeyError(
+        f"no UD treebank for {lang!r} in {path} (the language_info.csv "
+        f"'ud' column the benchmark uses)")
+
+
+def _preprocess_sentence_fn():
+    """SaT's own ``preprocess_sentence`` (wtpsplit.evaluation port),
+    imported from scripts/sateval/build_evalsets.py through
+    microsplit.views - the same module the benchmark evalsets and the
+    training views use, never a reimplementation."""
+    return views_module._load_builder().preprocess_sentence
+
+
+def evalset_clean_test_files(lang: str, evalsets_dir: Path) -> dict:
+    """{filename: [test sentences]} of the CLEAN benchmark test files
+    of `lang` (data/sateval/evalsets/<lang>/*.jsonl WITHOUT
+    '-corrupted-asr-' in the name; sentence-mode files hold one JSON
+    string per line, document-mode files one JSON array per line).
+
+    Rule C (task): benchmark TEST files are read ONLY here, for the
+    overlap assertion of :func:`assert_ud_dev_not_in_evalsets` - never
+    for targets, training or selection.
+    """
+    lang_dir = Path(evalsets_dir) / lang
+    out: dict[str, list[str]] = {}
+    if not lang_dir.is_dir():
+        return out
+    for p in sorted(lang_dir.glob("*.jsonl")):
+        if "-corrupted-asr-" in p.stem:
+            continue
+        sents: list[str] = []
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            if isinstance(obj, list):
+                sents.extend(obj)
+            else:
+                sents.append(obj)
+        out[p.name] = sents
+    return out
+
+
+def assert_ud_dev_not_in_evalsets(lang: str, sentences,
+                                  evalsets_dir: Path) -> dict:
+    """Assert no evaluation-worthy UD dev sentence occurs in the
+    benchmark test sets of `lang`; return the counts (task B).
+
+    Normalization is the decontamination index's own
+    ``corpus.normalize_eval_text`` (NFKC, casefold, punctuation and
+    symbols stripped with marks kept, whitespace collapsed) - the same
+    normalization that protects the web corpus.  The ASSERTION uses the
+    index's own exact-sentence eligibility rule
+    (``corpus._exact_sent_eligible``: at least 5 words, 10 normalized
+    characters for zh/ja/km/my): below that threshold a sentence is by
+    documented policy too generic to protect (CORPUS.md section 3),
+    and measured on the real data those fragments are exactly what
+    overlaps: en GUM dev has 40 verbatim overlaps with the en test
+    sets, ALL of them 1-4-word fragments ('Oh.', 'No.', 'Yeah.',
+    "I don't know.") and none eligible (ko: 0 of either).  The counts
+    report BOTH the raw and the eligible overlap; the assertion raises
+    only for an eligible overlap (real leakage).
+    """
+    from .corpus import _exact_sent_eligible, normalize_eval_text
+
+    files = evalset_clean_test_files(lang, evalsets_dir)
+    test_norm: dict[str, str] = {}
+    for name, sents in files.items():
+        for s in sents:
+            n = normalize_eval_text(s)
+            if n:
+                test_norm.setdefault(n, name)
+    overlap: list[tuple[str, str]] = []
+    overlap_eligible: list[tuple[str, str]] = []
+    for s in sentences:
+        n = normalize_eval_text(s)
+        if n and n in test_norm:
+            overlap.append((s, test_norm[n]))
+            if _exact_sent_eligible(n, lang):
+                overlap_eligible.append((s, test_norm[n]))
+    counts = {
+        "files": {name: len(sents) for name, sents in files.items()},
+        "test_sentences": sum(len(v) for v in files.values()),
+        "distinct_normalized_test_sentences": len(test_norm),
+        "ud_dev_sentences": len(sentences),
+        "overlap": len(overlap),
+        "overlap_eligible": len(overlap_eligible),
+        "overlap_examples": [
+            {"sentence": s, "test_file": f}
+            for s, f in (overlap_eligible + overlap)[:10]],
+    }
+    if overlap_eligible:
+        raise AssertionError(
+            f"UD dev sentences of {lang!r} occur in the benchmark test "
+            f"sets under {evalsets_dir} - the UD dev split is NOT "
+            f"evaluation-clean ({len(overlap_eligible)} eligible "
+            f"overlapping sentences, e.g. {overlap_eligible[:3]!r}); "
+            f"refusing to use it as dev data")
+    return counts
+
+
+def _sentence_end_offsets(sentences: list[str], separator: str
+                          ) -> list[int]:
+    """Char offset after the last character of every sentence in the
+    joined text (the dev-pack gold convention, boundary_offsets:
+    boundary after char i -> offset i+1)."""
+    ends: list[int] = []
+    pos = 0
+    for s in sentences:
+        pos += len(s)
+        ends.append(pos)
+        pos += len(separator)
+    return ends
+
+
+def load_ud_dev_pack(ud_root: Path, lang: str, views=None, treebank=None,
+                     evalsets_dir: Path = EVALSETS_DIR_DEFAULT
+                     ) -> tuple[dict, dict] | None:
+    """UD v2.13 dev split as a dev pack (task B): (pack, provenance) or
+    None when the treebank has no dev file.
+
+    The pack has the same shape as ``load_dev_pack``'s: {view kind:
+    {"text", "gold"}} for the CLEAN view and every trained view
+    (`views`; None = every kind microsplit.views provides).  The
+    sentences are read from the dev conllu's ``# text = ...`` metadata,
+    preprocessed and joined exactly as SaT's evaluation joins them
+    (``preprocess_sentence``, separator ' ' - '' for zh/ja/km/my); gold
+    = the sentence-end offsets.  Each view is built through
+    ``microsplit.views.make_views`` (one call for the single text) and
+    the gold offsets are mapped onto it with the same alignment arrays
+    the training targets use (``distill0.map_offsets_clean_to_corr``
+    over the view's kept_clean_idx/corr_pos_of_kept).
+
+    Before use, the pack asserts (see
+    :func:`assert_ud_dev_not_in_evalsets`) that no evaluation-worthy
+    (index-eligible) sentence of it occurs in the benchmark test sets
+    of the language; the counts - raw and eligible overlap - are
+    returned in the provenance dict.
+    """
+    ud_root = Path(ud_root)
+    treebank = treebank or ud_treebank_for_lang(lang)
+    matches = sorted((ud_root / treebank).glob("*-ud-dev.conllu"))
+    if not matches:
+        return None
+    path = matches[0]
+    preprocess = _preprocess_sentence_fn()
+    sents = [preprocess(s)
+             for s in sdata.read_conllu_sentences(path)]
+    sents = [s for s in sents if s]
+    if not sents:
+        return None
+    overlap = assert_ud_dev_not_in_evalsets(lang, sents, evalsets_dir)
+    separator = "" if lang in sdata.NO_SPACE_JOIN_LANGS else " "
+    text = separator.join(sents)
+    gold = _sentence_end_offsets(sents, separator)
+    if views is None:
+        views = sdata.available_view_kinds()
+    views = [v for v in views if v in views_module.VIEW_KINDS]
+    if "clean" not in views:      # the clean view is always evaluated
+        views = ["clean"] + views
+    pack: dict = {}
+    for kind in views:
+        if kind == "clean":
+            pack["clean"] = {"text": text, "gold": gold}
+            continue
+        v = views_module.make_views([text], kind, lang)[0]
+        pack[kind] = {
+            "text": v.text,
+            "gold": d0.map_offsets_clean_to_corr(gold, v, len(text)),
+        }
+    provenance = {
+        "treebank": treebank,
+        "file": str(path),
+        "sentences": len(sents),
+        "chars": len(text),
+        "separator": separator,
+        "views": list(pack.keys()),
+        "evalset_overlap": overlap,
+    }
+    return pack, provenance
+
+
 def student_char_probs_torch(model, text: str, batch: int = 16):
     """Per-character probabilities through the one-pass chunk plan
     (students.local_chunk_plan), in torch - the exact inference scheme.
@@ -420,15 +655,46 @@ def dev_grid_f1(model, pack: dict, grid=THRESHOLD_GRID,
     return res
 
 
-def dev_criterion(per_lang_grid: dict, grid=THRESHOLD_GRID) -> dict:
-    """Dev criterion from per-language threshold-grid results.
+def parse_dev_mix(mix: str) -> dict[str, float]:
+    """Dev-source weights from a spec string (train_student.py
+    --dev-criterion-mix):
 
-    criterion(t) = mean over languages of (clean F1(t) + mean noisy
-    F1(t))/2.  The reported criterion is its value at the argmax
-    threshold; that threshold is what the export carries.
+    - "mean" (default): {"web": 1.0, "ud": 1.0} - the documented
+      default combination, the MEAN of the web-dev and UD-dev macro
+      criteria;
+    - "web" / "ud": that source only;
+    - "web:W,ud:U": explicit non-negative weights (e.g.
+      "web:2,ud:1" = 2/3 web + 1/3 ud).
     """
+    if mix in (None, "mean", ""):
+        return {"web": 1.0, "ud": 1.0}
+    if mix == "web":
+        return {"web": 1.0, "ud": 0.0}
+    if mix == "ud":
+        return {"ud": 1.0, "web": 0.0}
+    weights: dict[str, float] = {}
+    for part in mix.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        name, _, w = part.partition(":")
+        name = name.strip()
+        if name not in ("web", "ud"):
+            raise ValueError(f"unknown dev source {name!r} in mix {mix!r}")
+        weights[name] = weights.get(name, 0.0) + float(w or 1.0)
+    if not weights:
+        raise ValueError(f"empty dev mix {mix!r}")
+    if any(w < 0 for w in weights.values()):
+        raise ValueError(f"negative weight in dev mix {mix!r}")
+    return weights
+
+
+def _source_criterion(per_lang_grid: dict, grid) -> list[float]:
+    """One source's macro criterion at every threshold: mean over the
+    source's languages of (clean F1 + mean noisy F1)/2 - the original
+    rule, unchanged, applied per source."""
     if not per_lang_grid:
-        raise ValueError("no languages")
+        return []
     per_thr = []
     for ti, _thr in enumerate(grid):
         vals = []
@@ -442,36 +708,93 @@ def dev_criterion(per_lang_grid: dict, grid=THRESHOLD_GRID) -> dict:
             n_f1 = float(np.mean(noisy)) if noisy else c_f1
             vals.append(0.5 * (c_f1 + n_f1))
         per_thr.append(float(np.mean(vals)))
+    return per_thr
+
+
+def dev_criterion(per_lang_grid: dict, grid=THRESHOLD_GRID,
+                  ud_per_lang_grid: dict | None = None,
+                  mix: str | dict | None = None) -> dict:
+    """Dev criterion from per-language threshold-grid results.
+
+    criterion(t) = combine(web_macro(t), ud_macro(t)) where each
+    source's macro(t) is the ORIGINAL rule applied to that source
+    alone (mean over its languages of (clean F1 + mean noisy F1)/2),
+    and combine is the documented weighted mean (default "mean" =
+    equal weights, i.e. the mean of the web-dev and UD-dev macro F1;
+    see :func:`parse_dev_mix`).  A source with weight 0 or without
+    languages contributes nothing.  The reported criterion is the
+    combined value at the argmax threshold; that threshold is what the
+    export carries.
+    """
+    if not per_lang_grid and not ud_per_lang_grid:
+        raise ValueError("no languages")
+    weights = (mix if isinstance(mix, dict) else parse_dev_mix(mix))
+    by_source = {
+        "web": _source_criterion(per_lang_grid, grid),
+        "ud": _source_criterion(ud_per_lang_grid or {}, grid),
+    }
+    active = {s: w for s, w in weights.items()
+              if w > 0 and by_source[s]}
+    if not active:
+        raise ValueError(
+            f"dev mix {mix!r} selects no dev source with data "
+            f"(web langs {len(per_lang_grid)}, ud langs "
+            f"{len(ud_per_lang_grid or {})})")
+    total_w = sum(active.values())
+    per_thr = [sum(active[s] * by_source[s][ti] for s in active) / total_w
+               for ti in range(len(grid))]
     best_i = int(np.argmax(per_thr))
     return {"criterion": per_thr[best_i], "threshold": grid[best_i],
-            "criterion_by_threshold": per_thr, "threshold_grid": grid}
+            "criterion_by_threshold": per_thr, "threshold_grid": grid,
+            "mix": weights,
+            "per_source_criterion_by_threshold": {
+                s: by_source[s] for s in ("web", "ud")}}
 
 
-def evaluate_dev(model, dev_packs: dict, grid=THRESHOLD_GRID):
-    """Full dev evaluation: per-language per-view grid F1 + criterion.
+def evaluate_dev(model, dev_packs: dict, ud_dev_packs: dict | None = None,
+                 grid=THRESHOLD_GRID, mix: str | dict | None = None):
+    """Full dev evaluation: per-source, per-language, per-view grid F1
+    plus the combined criterion.
 
-    dev_packs: {lang: {view: {text, gold}}}.  Returns a JSON-ready dict
-    (per_lang raw grids, criterion, selected threshold, and a flat
-    best/selected F1 summary per lang/view for logging).
+    dev_packs: {lang: {view: {text, gold}}} (web dev, as before);
+    ud_dev_packs: the same shape for the UD dev source (task B).  The
+    two sources are reported SEPARATELY (per_lang / views_summary for
+    web, ud_per_lang / ud_views_summary for UD) and combined only in
+    the criterion.  Returns a JSON-ready dict.
     """
+    ud_dev_packs = ud_dev_packs or {}
     per_lang = {}
     for lang, pack in dev_packs.items():
         per_lang[lang] = dev_grid_f1(model, pack, grid=grid)
-    crit = dev_criterion(per_lang, grid=grid)
+    ud_per_lang = {}
+    for lang, pack in ud_dev_packs.items():
+        ud_per_lang[lang] = dev_grid_f1(model, pack, grid=grid)
+    crit = dev_criterion(per_lang, grid=grid,
+                         ud_per_lang_grid=ud_per_lang, mix=mix)
     sel_i = grid.index(crit["threshold"])
-    summary = {}
-    for lang, views in per_lang.items():
-        for view, r in views.items():
-            f1s = r["f1_by_threshold"]
-            summary[f"{lang}/{view}"] = {
-                "best_f1": float(max(f1s)),
-                "f1_at_selected_threshold": f1s[sel_i],
-                "chars": r["chars"],
-            }
-    return {"per_lang": per_lang, "criterion": crit["criterion"],
+
+    def _summary(grid_per_lang: dict) -> dict:
+        out = {}
+        for lang, views in grid_per_lang.items():
+            for view, r in views.items():
+                f1s = r["f1_by_threshold"]
+                out[f"{lang}/{view}"] = {
+                    "best_f1": float(max(f1s)),
+                    "f1_at_selected_threshold": f1s[sel_i],
+                    "chars": r["chars"],
+                }
+        return out
+
+    return {"per_lang": per_lang, "ud_per_lang": ud_per_lang,
+            "criterion": crit["criterion"],
             "threshold": crit["threshold"],
             "criterion_by_threshold": crit["criterion_by_threshold"],
-            "grid": crit["threshold_grid"], "views_summary": summary}
+            "per_source_criterion_by_threshold":
+                crit["per_source_criterion_by_threshold"],
+            "mix": crit["mix"],
+            "grid": crit["threshold_grid"],
+            "views_summary": _summary(per_lang),
+            "ud_views_summary": _summary(ud_per_lang)}
 
 
 # ---------------------------------------------------------------------------
@@ -541,6 +864,12 @@ def train(model, store: BlockStore, out: Path, seed: int, threads: int,
     B = store.block_tokens
     cfg = model.cfg
     scored_np = edge_mask(B, cfg.window) if edge_mask_on else None
+    if scored_np is not None and not scored_np.any():
+        raise ValueError(
+            f"edge mask is empty: block_tokens {B} <= window "
+            f"{cfg.window}, so no position has full local context and "
+            f"the loss would be NaN over zero scored positions; build "
+            f"the blocks with block_tokens > window")
     pos_max = max(0, cfg.chunk - B)
 
     best = {"criterion": -1.0, "step": -1}

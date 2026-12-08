@@ -11,9 +11,19 @@ Per language, writes <out>/<lang>.npz (atomically):
     view    uint8 [N]   (index into manifest['view_kinds'])
     source  uint8 [N]   (0 web, 1 gold)
 plus <out>/manifest.json (counts per view/source, chars, tokens, seeds,
-input file sha256s, the exact command, and per view kind the
-implementation that produced the blocks - microsplit.views and the git
-commit of views.py, or "uncommitted"; review items 7-9).
+input file sha256s, the gold decontamination record (per language:
+sentences read / dropped exact / dropped n-gram / kept, the index
+built_at and sha256 of index.json; task A), the exact command, and per
+view kind the implementation that produced the blocks - microsplit.views
+and the git commit of views.py, or "uncommitted"; review items 7-9).
+
+Gold decontamination (task A) is ON by default: every gold UD sentence
+is measured against the frozen evaluation index
+(--decontam-index, data/corpus/decontam) with the index's own rules and
+contaminated sentences are dropped before joining. --gold-no-decontam
+(ablation only) disables it and is logged in the manifest. The index's
+hash backend must match this interpreter's (the check raises
+otherwise; run in an env with xxhash, e.g. envs/corpus).
 
 microsplit.views is REQUIRED (review item 9): the distill0 fallback was
 removed, so if it cannot be imported the script refuses to run instead
@@ -120,6 +130,14 @@ def main() -> None:
                          "or 'none' to skip gold supervision")
     ap.add_argument("--gold-weight", type=float, default=0.1,
                     help="target gold:web character ratio")
+    ap.add_argument("--decontam-index", type=Path,
+                    default=ROOT / "data" / "corpus" / "decontam",
+                    help="frozen decontamination index for the gold UD "
+                         "sentences (data/corpus/decontam; never "
+                         "modified, only read)")
+    ap.add_argument("--gold-no-decontam", action="store_true",
+                    help="ABLATION ONLY: skip the gold decontamination "
+                         "(logged in the manifest)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--out", type=Path, required=True,
@@ -153,6 +171,27 @@ def main() -> None:
                 print(f"WARNING: no gold conllu train files found for "
                       f"{lang} under {args.gold_ud}", file=sys.stderr)
 
+    # ---- gold decontamination index (task A): default on ----------
+    decontam_index = None
+    gold_decontam = {"enabled": not args.gold_no_decontam,
+                     "index_dir": str(args.decontam_index),
+                     "index_built_at": None, "index_sha256": None}
+    if not args.gold_no_decontam:
+        if any(gold_files.get(l) for l in args.langs):
+            decontam_index = sd.load_decontam_index(args.decontam_index)
+            gold_decontam.update(sd.decontam_provenance(decontam_index))
+            print(f"gold decontamination: index {args.decontam_index} "
+                  f"(built_at "
+                  f"{gold_decontam['index_built_at']}, sha256 "
+                  f"{gold_decontam['index_sha256'][:16]}...)",
+                  flush=True)
+        else:
+            print("gold decontamination: enabled, but no gold files "
+                  "(index not loaded)", flush=True)
+    else:
+        print("gold decontamination: DISABLED (--gold-no-decontam, "
+              "ablation)", flush=True)
+
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     cmd = " ".join([sys.executable] + sys.argv[1:])
@@ -169,6 +208,7 @@ def main() -> None:
         "chars_per_lang": args.chars_per_lang,
         "gold_ud": args.gold_ud,
         "gold_weight": args.gold_weight,
+        "gold_decontam": gold_decontam,
         "seed": args.seed,
         "per_lang": {},
         "inputs_sha256": {},
@@ -188,6 +228,7 @@ def main() -> None:
             gold_files=gold_files.get(lang, []),
             gold_weight=args.gold_weight,
             seed=args.seed,
+            decontam_index=decontam_index,
         )
         # record input hashes (train.txt + clean_train_targets.u8)
         for rel in (
@@ -207,9 +248,16 @@ def main() -> None:
         manifest["totals"]["blocks"] += int(arrays["ids"].shape[0])
         manifest["totals"]["tokens"] += int(arrays["ids"].size)
         dt = time.perf_counter() - t_lang
-        print(f"{lang}: {arrays['ids'].shape[0]} blocks "
-              f"({lang_manifest['totals']['source_block_counts']}), "
-              f"{dt:.1f}s", flush=True)
+        line = (f"{lang}: {arrays['ids'].shape[0]} blocks "
+                f"({lang_manifest['totals']['source_block_counts']}), "
+                f"{dt:.1f}s")
+        dec = lang_manifest.get("gold", {}).get("decontam")
+        if dec and dec.get("sentences_read"):
+            line += (f"; gold decontam: read {dec['sentences_read']}, "
+                     f"dropped {dec['dropped_exact']} exact + "
+                     f"{dec['dropped_ngram']} n-gram, "
+                     f"kept {dec['kept']}")
+        print(line, flush=True)
 
     tmp = out / "manifest.json.tmp"
     tmp.write_text(json.dumps(manifest, indent=1, ensure_ascii=False),

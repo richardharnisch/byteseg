@@ -5,10 +5,17 @@ CLI over microsplit/student_train.py.  Data: data/student/<name>/<lang>.npz
 (built by scripts/student/build_blocks.py).  Loss: BCE with soft targets
 (target/255) over unmasked (edge-masked) positions.  Optimizer AdamW with
 linear warm-up then cosine decay.  Dev evaluation every --eval-every steps
-on held-out web dev text (teacher clean-view boundaries as gold) in the
-views clean/nopunct_lower/moses_lower through the one-pass inference chunk
-plan; criterion = mean over languages of (clean F1 + mean noisy F1)/2 at
-the single best threshold of the 0.05..0.95 grid.  Resumable via last.pt.
+on TWO dev sources (PHASE1_CPU_PLAN.md section 3 "Selection"): the
+held-out web dev text (teacher clean-view boundaries as gold) and the UD
+v2.13 dev split of the benchmark's treebank per language (gold = sentence
+ends, asserted evaluation-clean against the benchmark test sets), in the
+views clean/nopunct_lower/moses_lower (web) and clean + every trained
+view (UD) through the one-pass inference chunk plan.  Criterion = the
+documented combination (default --dev-criterion-mix mean: the mean of
+the web-dev and UD-dev macro F1, each = mean over languages of (clean
+F1 + mean noisy F1)/2 at the single best threshold of the 0.05..0.95
+grid; "web" or "ud" or "web:W,ud:U" weights also accepted).
+Resumable via last.pt.
 
 Logs into <out>: train_log.jsonl, dev_log.jsonl, best.pt, best.json,
 last.pt, train_summary.json.
@@ -90,6 +97,24 @@ def main() -> None:
     ap.add_argument("--dev-chars", type=int, default=120_000)
     ap.add_argument("--dev-views", nargs="+",
                     default=["clean", "nopunct_lower", "moses_lower"])
+    ap.add_argument("--ud-dev", dest="ud_dev",
+                    action=argparse.BooleanOptionalAction, default=True,
+                    help="add the UD v2.13 dev splits of the benchmark "
+                         "treebanks as a second dev source (default on)")
+    ap.add_argument("--ud-dev-root", type=Path,
+                    default=ROOT / "data" / "sateval" / "external" / "ud"
+                    / "v2.13",
+                    help="root of the benchmark UD v2.13 treebanks "
+                         "(<root>/<treebank>/*-ud-dev.conllu)")
+    ap.add_argument("--evalsets-dir", type=Path,
+                    default=ROOT / "data" / "sateval" / "evalsets",
+                    help="data/sateval/evalsets: used ONLY for the "
+                         "assertion that no UD dev sentence occurs in "
+                         "the benchmark test sets of its language")
+    ap.add_argument("--dev-criterion-mix", default="mean",
+                    help="combination of the web-dev and UD-dev macro "
+                         "criteria: 'mean' (default), 'web', 'ud' or "
+                         "'web:W,ud:U' weights")
     ap.add_argument("--dev-batch", type=int, default=16)
     ap.add_argument("--resume", action="store_true",
                     help="resume from <out>/last.pt (default: auto if it "
@@ -146,15 +171,44 @@ def main() -> None:
         dev_packs[lang] = st.load_dev_pack(
             data_root, lang, args.dev_chars, views=args.dev_views)
 
+    # ---- UD dev packs (second dev source, task B) ---------------------
+    ud_dev_packs = {}
+    ud_provenance = {}
+    if args.ud_dev:
+        ud_views = list(manifest.get("view_kinds") or [])
+        for lang in dev_langs:
+            got = st.load_ud_dev_pack(
+                args.ud_dev_root, lang, views=ud_views,
+                evalsets_dir=args.evalsets_dir)
+            if got is None:
+                print(f"[ud-dev {lang}] no *-ud-dev.conllu for the "
+                      f"benchmark treebank under {args.ud_dev_root}; "
+                      f"skipping UD dev for {lang}", flush=True)
+                continue
+            ud_dev_packs[lang], prov = got
+            ud_provenance[lang] = prov
+            ov = prov["evalset_overlap"]
+            print(f"[ud-dev {lang}] {prov['treebank']} "
+                  f"{prov['sentences']} sentences, {prov['chars']} chars, "
+                  f"views {prov['views']}; benchmark-test overlap check: "
+                  f"{ov['overlap_eligible']} eligible / {ov['overlap']} "
+                  f"raw of {ov['ud_dev_sentences']} UD dev sentences in "
+                  f"{ov['test_sentences']} clean test sentences over "
+                  f"{len(ov['files'])} files", flush=True)
+
     def eval_fn(step: int) -> dict:
-        if not dev_packs:
+        if not dev_packs and not ud_dev_packs:
             return {"criterion": -1.0, "threshold": None}
-        res = st.evaluate_dev(model, dev_packs,
-                              grid=st.THRESHOLD_GRID)
+        res = st.evaluate_dev(model, dev_packs, ud_dev_packs,
+                              grid=st.THRESHOLD_GRID,
+                              mix=args.dev_criterion_mix)
         return {"criterion": res["criterion"],
                 "threshold": res["threshold"],
                 "views_summary": res["views_summary"],
+                "ud_views_summary": res["ud_views_summary"],
                 "f1_by_threshold": res["criterion_by_threshold"],
+                "per_source_f1_by_threshold":
+                    res["per_source_criterion_by_threshold"],
                 "grid": res["grid"]}
 
     out = args.out
@@ -170,7 +224,8 @@ def main() -> None:
                "block_tokens": block_tokens, "n_blocks": n_blocks,
                "total_steps": total_steps, "langs": langs,
                "view_kinds": manifest.get("view_kinds"),
-               "views": manifest.get("views")}
+               "views": manifest.get("views"),
+               "ud_dev_provenance": ud_provenance}
     run_cfg.pop("data", None)
     run_cfg["data"] = str(args.data)
     (out / "run_config.json").write_text(
@@ -185,7 +240,7 @@ def main() -> None:
         clip=args.clip, total_steps=total_steps,
         edge_mask_on=args.edge_mask, pos_offsets=args.pos_offsets,
         save_every=args.save_every, eval_every=args.eval_every,
-        eval_fn=eval_fn if dev_packs else None,
+        eval_fn=eval_fn if (dev_packs or ud_dev_packs) else None,
         resume=not args.fresh, freeze_embed_steps=args.freeze_embed_steps)
     wall = time.perf_counter() - t0
     print(f"done: {last} steps in {wall / 60:.1f} min; best "

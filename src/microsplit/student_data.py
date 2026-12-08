@@ -57,6 +57,16 @@ Design (task spec, PHASE1_CPU_PLAN.md section 3):
   ``# text = ...`` lines; sentences joined with ' ' exactly as SaT's
   evaluation joins them; '' for zh/ja/km/my) become hard targets: 255
   at the last non-whitespace character of each sentence, 0 elsewhere.
+  Before joining, every sentence is checked against the decontamination
+  index (``microsplit.corpus.DecontamIndex``) with the index's own
+  ``measure`` rules - exact normalized sentence hash (through the
+  index's candidate/eligibility rules) plus 13-gram overlap for
+  sentences long enough - and contaminated sentences are dropped; the
+  joining itself is unchanged for the survivors.  Counts (read /
+  dropped exact / dropped n-gram / kept) and the index provenance
+  (built_at, sha256 of index.json) go into the block manifest.
+  Default on; ``--gold-no-decontam`` (build_blocks.py) disables it for
+  ablations and is logged.
   The view process then treats them like any other target (hard
   labels survive the max-of-merged rule: max(255, x) = 255).  Gold
   blocks are tagged source=1.  ``gold_weight`` is the target
@@ -70,12 +80,19 @@ Design (task spec, PHASE1_CPU_PLAN.md section 3):
   dropped), exactly like distill0's ``blocks_from_tokens``.  Every
   block is homogeneous in (lang, source, view).
 
+- **Views (batched).**  Each (language, view kind) is built through
+  ONE ``microsplit.views.make_views`` call over all its pieces (web
+  and every gold repetition), not one Moses Perl process pair per
+  piece; ``make_view(t) == make_views([t])[0]`` is tested in
+  test_views.py, and tests here assert the blocks are identical to the
+  per-piece path.
+
 - **Storage.**  One .npz per language (written atomically,
   uncompressed for fast loading): ids int32 [N, B], targets uint8
   [N, B], view uint8 [N], source uint8 [N] (0 web, 1 gold), plus
   manifest.json with counts per view and source, chars, tokens,
-  seeds, input file sha256s and the exact command (written by
-  scripts/student/build_blocks.py).
+  seeds, input file sha256s, the gold decontamination record and the
+  exact command (written by scripts/student/build_blocks.py).
 """
 from __future__ import annotations
 
@@ -257,15 +274,46 @@ def piece_targets(text: str, start: int, end: int,
     Returns (view_text, uint8 targets over the view text).
     """
     piece = text[start:end]
-    view = make_view(piece, kind, lang)
+    return map_piece_targets(text, start, end, clean_targets_full,
+                             make_view(piece, kind, lang))
+
+
+def map_piece_targets(text: str, start: int, end: int,
+                      clean_targets_full: np.ndarray, view
+                      ) -> tuple[str, np.ndarray]:
+    """Map the canonical clean-view targets of piece [start, end) onto
+    an ALREADY BUILT view of that piece (the batching path: the view
+    comes from one ``make_views`` call over many pieces; the mapping is
+    identical to :func:`piece_targets`, which delegates here)."""
     probs = d0.dequantize_u8(
         np.asarray(clean_targets_full[start:end], dtype=np.uint8))
-    mapped = views_module.map_clean_probs_view(probs, view, len(piece))
+    mapped = views_module.map_clean_probs_view(probs, view, end - start)
     # spread_full is idempotent: safe whether `mapped` is already
     # spread or holds values only at kept positions (the
     # map_clean_probs_view convention).
     full = d0.spread_full(np.asarray(mapped, dtype=np.float64), view.text)
     return view.text, d0.quantize_u8(full)
+
+
+def _batch_view_fn(make_view):
+    """Batched view builder for build_language: ONE ``make_views`` call
+    per (view kind) over all pieces of that kind.
+
+    Default (``make_view=None``): ``microsplit.views.make_views`` -
+    the Moses kinds then start ONE Perl tokenizer/detokenizer pair per
+    (language, kind) instead of one per piece (the build-time win,
+    task D).  With an injected single-text ``make_view`` (tests, the
+    distill0 oracle) the "batch" is the per-piece loop; the two paths
+    are asserted identical in tests (``make_view(t) ==
+    make_views([t])[0]`` is itself tested in test_views.py).
+    """
+    if make_view is None:
+        return views_module.make_views
+
+    def _make_views(texts, kind, lang):
+        return [make_view(t, kind, lang) for t in texts]
+
+    return _make_views
 
 
 # ---------------------------------------------------------------------------
@@ -397,13 +445,89 @@ def find_gold_files(gold_dir: Path, langs: list[str]) -> dict[str, list[Path]]:
 
 
 # ---------------------------------------------------------------------------
+# gold decontamination (task A)
+# ---------------------------------------------------------------------------
+def load_decontam_index(index_dir: Path):
+    """Load the frozen decontamination index and verify the hash backend.
+
+    The index's hashes are backend-dependent (xxh3_64 vs blake2b-8), so
+    querying an index built with a different backend than this
+    interpreter's would silently find nothing.  The backend is recorded
+    in index.json (``meta["hash"]``); on mismatch this raises instead
+    of producing fake "no contamination" numbers.  The index itself is
+    NEVER modified here (read-only load; the merged cache is only
+    rewritten by ``DecontamIndex.load`` when it is stale - the frozen
+    index on disk already has a fresh cache).
+    """
+    from .corpus import HASH_BACKEND, DecontamIndex
+
+    idx = DecontamIndex(Path(index_dir))
+    backend = idx.meta.get("hash")
+    if backend != HASH_BACKEND:
+        raise RuntimeError(
+            f"decontamination index {index_dir} was built with hash "
+            f"backend {backend!r} but this interpreter hashes with "
+            f"{HASH_BACKEND!r} (xxhash missing); the values are not "
+            f"interchangeable and every query would silently miss. "
+            f"Run the build in an environment that provides the index's "
+            f"backend (envs/corpus and envs/sateval have xxhash) or "
+            f"pass --gold-no-decontam (ablation only).")
+    return idx
+
+
+def decontam_provenance(index) -> dict:
+    """Manifest record for the index used: directory, ``built_at``
+    timestamp from index.json and the sha256 of index.json itself."""
+    index_dir = Path(index.index_dir)
+    return {
+        "index_dir": str(index_dir),
+        "index_built_at": index.meta.get("built_at"),
+        "index_sha256": sha256_of_file(index_dir / "index.json"),
+    }
+
+
+def decontam_gold_sentences(sentences: list[str], lang: str, index
+                            ) -> tuple[list[str], dict]:
+    """Drop contaminated gold UD sentences (task A).
+
+    Every sentence is measured with the index's OWN rules
+    (``DecontamIndex.measure``): exact normalized sentence hash (through
+    the index's candidate-sentence and eligibility rules) plus 13-gram
+    overlap - which applies only to sentences long enough to have a
+    13-gram.  No new rules are invented here.  A sentence hit by both
+    channels counts as exact (the strictly stronger reason).
+
+    Returns (kept sentences in order, stats dict with sentences_read /
+    dropped_exact / dropped_ngram / kept).
+    """
+    kept: list[str] = []
+    n_exact = n_ngram = 0
+    for s in sentences:
+        m = index.measure(s, lang)
+        if not m["contaminated"]:
+            kept.append(s)
+            continue
+        if m["exact_doc"] or m["exact_sentence_hits"]:
+            n_exact += 1
+        else:
+            n_ngram += 1
+    stats = {
+        "sentences_read": len(sentences),
+        "dropped_exact": n_exact,
+        "dropped_ngram": n_ngram,
+        "kept": len(kept),
+    }
+    return kept, stats
+
+
+# ---------------------------------------------------------------------------
 # language assembly
 # ---------------------------------------------------------------------------
 def build_language(lang: str, corpus_root: Path, targets_root: Path,
                    views: dict[str, float], piece_chars: int,
                    block_tokens: int, chars_cap: int | None,
                    gold_files, gold_weight: float, seed: int,
-                   make_view=None):
+                   make_view=None, decontam_index=None):
     """Build all blocks for one language.
 
     Returns (arrays dict {ids, targets, view, source}, manifest dict).
@@ -411,13 +535,24 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
     Web text uses the canonical clean-view targets; gold UD (hard
     labels) enters with ``gold_weight`` = target gold:web char ratio.
     The view path is fixed (review items 7-9): ``microsplit.views``
-    (make_view + map_clean_probs_view) for every kind; pass
+    (make_views + map_clean_probs_view) for every kind; pass
     ``make_view`` explicitly only to inject a different implementation
-    (tests do, with the distill0 oracle).
+    (tests do, with the distill0 oracle; the injected function then
+    runs per piece - the batching is a ``views.make_views`` property).
+
+    Task A: with ``decontam_index`` (a loaded
+    ``microsplit.corpus.DecontamIndex``; see :func:`load_decontam_index`),
+    every gold sentence is measured against the frozen evaluation index
+    and contaminated sentences are dropped BEFORE joining; the manifest
+    records the counts and the index provenance.
+
+    Task D: each (language, view kind) is built through ONE
+    ``make_views`` call over all its pieces (web + every gold
+    repetition); the RNG sequence (view draws, repetition keep) is
+    unchanged, so the output is identical to the per-piece path.
     """
     kinds = view_kinds_order(views)
-    if make_view is None:
-        make_view = views_module.make_view
+    make_views_fn = _batch_view_fn(make_view)
 
     rng = np.random.default_rng(seed)
     view_ids = {k: i for i, k in enumerate(kinds)}
@@ -438,26 +573,40 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
     clean_u8 = clean_u8[: len(text)]
 
     streams = {k: TokenStream(block_tokens) for k in kinds}
+    gold_streams = {k: TokenStream(block_tokens) for k in kinds}
+
+    # ---- collect per-(kind) view jobs: (stream, text, start, end,
+    # targets).  All RNG draws happen here in the same order as the
+    # per-piece code did, so the build is reproducible and byte-ident.
+    jobs: dict[str, list] = {k: [] for k in kinds}
 
     # ---- web pieces
     pieces = cut_pieces(text, piece_chars)
     vids = draw_views_for_pieces(len(pieces), views, kinds, rng)
     for (s, e), vid in zip(pieces, vids):
         kind = kinds[vid]
-        vtext, vtarg = piece_targets(text, s, e, clean_u8, make_view,
-                                      kind, lang)
-        streams[kind].add(vtext, vtarg)
+        jobs[kind].append((streams[kind], text, s, e, clean_u8))
 
     # ---- gold pieces (hard labels), repeated to the gold:web ratio
-    gold_streams = {k: TokenStream(block_tokens) for k in kinds}
     gold_info = {"files": [str(f) for f in (gold_files or [])],
                  "weight": gold_weight, "sentences": 0, "chars": 0,
                  "repetitions": 0.0}
+    gold_info["decontam"] = {"enabled": decontam_index is not None}
     if gold_files:
         sents: list[str] = []
         for fp in gold_files:
             sents.extend(read_conllu_sentences(fp))
         gold_info["sentences"] = len(sents)
+        if decontam_index is not None:
+            sents, dstats = decontam_gold_sentences(sents, lang,
+                                                   decontam_index)
+            gold_info["decontam"].update(dstats)
+            gold_info["decontam"].update(
+                decontam_provenance(decontam_index))
+        else:
+            gold_info["decontam"].update({
+                "sentences_read": len(sents), "dropped_exact": 0,
+                "dropped_ngram": 0, "kept": len(sents)})
         gtext, gtargets = gold_text_and_targets(sents, lang)
         gold_info["chars"] = len(gtext)
         if gtext:
@@ -471,9 +620,8 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
                                                rng)
                 for (s, e), vid in zip(gpieces, gvids):
                     kind = kinds[vid]
-                    vt, vtarg = piece_targets(gtext, s, e, gtargets,
-                                              make_view, kind, lang)
-                    gold_streams[kind].add(vt, vtarg)
+                    jobs[kind].append((gold_streams[kind], gtext,
+                                       s, e, gtargets))
             if frac > 0:
                 gvids = draw_views_for_pieces(len(gpieces), views, kinds,
                                               rng)
@@ -482,9 +630,22 @@ def build_language(lang: str, corpus_root: Path, targets_root: Path,
                     if not kp:
                         continue
                     kind = kinds[vid]
-                    vt, vtarg = piece_targets(gtext, s, e, gtargets,
-                                              make_view, kind, lang)
-                    gold_streams[kind].add(vt, vtarg)
+                    jobs[kind].append((gold_streams[kind], gtext,
+                                       s, e, gtargets))
+
+    # ---- build every (language, view kind) through ONE make_views
+    # call over all its pieces (task D), then map + add in piece order
+    # (a stream's add order - and therefore its blocks - is identical
+    # to the per-piece path).
+    for kind in kinds:
+        kind_jobs = jobs[kind]
+        if not kind_jobs:
+            continue
+        kind_views = make_views_fn(
+            [t[s:e] for (_st, t, s, e, _tg) in kind_jobs], kind, lang)
+        for (stream, t, s, e, tg), view in zip(kind_jobs, kind_views):
+            vtext, vtarg = map_piece_targets(t, s, e, tg, view)
+            stream.add(vtext, vtarg)
 
     # ---- assemble blocks
     out_ids: list[np.ndarray] = []
