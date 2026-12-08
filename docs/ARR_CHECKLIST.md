@@ -1,0 +1,89 @@
+# ARR Responsible NLP Research checklist: draft answers
+
+Draft by the lead orchestrator, 8 December 2026. Question structure from
+https://aclrollingreview.org/responsibleNLPresearch/ (fetched 8 December
+2026). The answers go into the ARR submission form; the owner submits.
+Section references and numbers marked TODO are filled when the paper is
+final.
+
+## A. For every submission
+
+**A1. Limitations?** Yes: section "Limitations" (hardware, training
+compute and language coverage, dependence on the teacher, evaluation
+scope).
+
+**A2. Potential risks?** Yes: "Ethical Considerations". A segmenter is a
+preprocessing tool; its main risk is silent error propagation into
+downstream systems, larger for languages and registers the model covers
+poorly. We report per-language results so that users can see where it is
+weak.
+
+## B. Scientific artifacts
+
+**B1. Creators cited?** Yes: SaT and wtpsplit, XLM-R (tokenizer and
+embedding initialization), Universal Dependencies, OPUS-100, the Ersatz
+test suite, SEPP-NLG, FineWeb and FineWeb-2, and every baseline tool
+(sections Related Work and Experimental Setup).
+
+**B2. Licences discussed?** Yes, in "Ethical Considerations" and the
+appendix: SaT and wtpsplit (MIT); FineWeb and FineWeb-2 (ODC-By 1.0);
+Universal Dependencies (per-treebank licences, some non-commercial);
+OPUS-100 (licence not stated by the distributor; used for evaluation
+only); TED-derived sets (evaluation only, as TED's terms require); the
+Ersatz test suite (derived from WMT news test sets, research use). TODO:
+final licence of the released model and code (must be compatible with
+MIT and with the data terms; owner decides).
+
+**B3. Use consistent with intended use?** Yes. Evaluation-only data
+(TED, OPUS-100) was never used for training. The released model is
+intended for sentence segmentation of text in the covered languages.
+
+**B4. Personal information or offensive content?** Training text is web
+text (FineWeb, FineWeb-2) that may contain names and offensive content;
+we do not release the training text, only model weights that predict
+boundary probabilities. We did not filter for offensive content beyond
+the dataset creators' own filtering. TODO: confirm in the paper.
+
+**B5. Documentation of artifacts?** Yes: languages, domains and data
+sizes in Experimental Setup and the appendix; the model card documents
+training data, languages, evaluation, intended use and limitations.
+
+**B6. Statistics of the data?** Yes: training characters per language,
+evaluation set sizes, development data used for selection (TODO:
+appendix table from the data manifests).
+
+## C. Computational experiments
+
+**C1. Parameters, compute budget, infrastructure?** Yes: parameters and
+MFLOPs per character of every model in the frontier table; all training
+and evaluation ran on one CPU (Intel Core i7-1195G7, 4 cores, 15 GB RAM,
+no GPU). TODO: total CPU hours from the run logs.
+
+**C2. Experimental setup and hyperparameters?** Yes: Method, Experimental
+Setup and appendix (optimizer, schedule, batch size, mixing ratios,
+selection on development data only). TODO: list the hyperparameters that
+were searched and the values chosen.
+
+**C3. Descriptive statistics?** Yes: 95% confidence intervals from a
+paired bootstrap (10,000 resamples over blocks of ten sentences); three
+seeds for the main student with mean and standard deviation; speed as
+the median of five repetitions with minimum and maximum.
+
+**C4. Existing packages?** Yes: ONNX Runtime 1.32.0, PyTorch 2.7.1 (CPU),
+transformers 4.51.3, wtpsplit 2.2.2, the Moses tokenizer (no HTML
+escaping) for the corruption, and the official SEPP-NLG scorer; versions
+of every baseline tool in the appendix.
+
+## D. Human annotators
+
+**D1 to D5.** Not applicable: no human annotation or human participants.
+
+## E. AI assistants
+
+**E1. Information about AI assistant use?** TODO for the owner: confirm
+and adjust. Draft answer: AI agents were used throughout. Software
+(training, evaluation and analysis code) was written by AI coding agents
+under the authors' direction; the authors specified each task, reviewed
+the code and verified the results against raw outputs. The text was
+drafted with an AI assistant and revised by the authors, who take full
+responsibility for all content. No AI system is an author.
