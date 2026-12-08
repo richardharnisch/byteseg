@@ -61,8 +61,8 @@ total reaches USD 200; then ask the owner.
 | q5-views-text | 2026-12-08 07:32 | Q5 views part (a): view text via the benchmark's Moses functions | finished, accepted (`9b938f2`; 94 tests re-run; ko spot check 200/200 by me; pyarrow stub to be removed in Q6) | 1.00 |
 | q6-views-map | 2026-12-08 07:46 | Q6+Q8 alignment for every view kind; lazy pyarrow import; student-data glue, provenance, no silent fallback; toy block build (max-price 8) | running | |
 | q7-final-eval | 2026-12-08 07:32 | Q7 final-eval review fixes 1 to 7 | finished, accepted (`dc8ffd0`; 27 tests; 81-language set and int8 paths checked by me) | 0.96 |
-| q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | running | |
-| **December total** | | | | **4.06** |
+| q9-paper-numbers | 2026-12-08 07:38 | Q9 `make_numbers.py` / `check_numbers.py`, allowlist policy, hardware record | finished, accepted (`9ee77ae`; checker exit 0 and 25 tests re-run; section diffs are number-to-macro only) | 1.78 |
+| **December total** | | | | **5.84** |
 
 ## Log
 
@@ -88,6 +88,26 @@ total reaches USD 200; then ask the owner.
   TED-2020 build shows ko +0.067 for sat-1l-sm: check the TED test half
   before using that column. Base-model runs (`sat-1l`, `sat-3l`) remain
   the main corrupted referee.
+
+### 2026-12-08 07:55 UTC: Q9 review notes; gold UD gap
+
+- Paper numbers: measured numbers in the prose are macros from
+  `paper/numbers.tex` (generated); `scripts/paper/check_numbers.py` must
+  exit 0 before any paper commit. Seven allowlisted literals are facts of
+  cited papers (27x, 51x, 41 languages, 95% F1 in `related.tex`; UD 2.5
+  and 2.8 for baseline models): verify each against its source in the
+  first paper review round. RAM: the record has 16.5 GB (decimal) and
+  15.36 GiB; state one unit consistently if the paper mentions RAM.
+- Decontamination check (read-only): `sources.json` indexes
+  `data/sateval/evalsets/*/*.jsonl` (all benchmark files, clean and
+  corrupted), UD 2.19 dev+test and SEPP; 3,990,314 sentences. The web
+  corpus is therefore decontaminated against the benchmark.
+  `results/corpus/CORPUS.md` Section 3 still describes the earlier
+  placeholder state (Section 9 has the extension).
+- Gap: the gold UD train text mixed into student training is not passed
+  through the index (plan Section 3 requires it), and model selection uses
+  only web dev text (plan: also UD dev). Spec Q11 written; it runs after
+  Q6, which owns the same files.
 
 ### 2026-12-08 06:35 UTC: decontam index fault; reviews; delegation queue
 
