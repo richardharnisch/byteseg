@@ -27,8 +27,10 @@ n-gram array is the main protection). After this run the index MUST be
 rebuilt (the code refuses pre-Q22 indexes: `normalization_version`).
 
 ```
-# rebuild (light job, one process; the merge stage peaks at the
-# in-memory parts + merged arrays, ~2.5-3 GB):
+# rebuild (HEAVY: measured peak RSS 10.8 GB and 9.5 min on codeserver,
+# 8 Dec 17:01 UTC, /usr/bin/time -v; the earlier "~2.5-3 GB" estimate
+# was wrong. Run it alone, without a 4 GiB prlimit, and never on the
+# 7.6 GB desktop):
 prlimit --as=4294967296 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 \
   envs/corpus/bin/python scripts/corpus/build_decontam_index.py --verify
 

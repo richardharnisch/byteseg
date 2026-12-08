@@ -237,9 +237,17 @@ eligible sentences flagged, OPUS100 1,842 of 1,843 (the miss, checked at
 fragments of 4, 1 and 4 characters, so neither fragment nor pair reaches
 the 10-character minimum; R2 minor 2, fixed by Q22's fragment triples;
 acceptance for the next rebuild: 1,843 of 1,843). Swapped in at 16:27;
-the old index is refused by `load()`. A further rebuild follows Q22
-(review R2 minor fixes change the normalization), before the desktop copy
-and the full corpus build.
+the old index is refused by `load()`. Final rebuild after Q22
+(normalization version 2: review R2 minors 2, 3, 5): 16:51:54 to
+17:01:20 UTC, alone on codeserver (the G0a referee, our own process, was
+paused with SIGSTOP for those 9.5 minutes and resumed); peak RSS 10.8 GB
+(`/usr/bin/time -v`; Q22's estimate of 2.5 to 3 GB in `FULL_CORPUS.md`
+was wrong, so the index can only be built on codeserver, never on the
+7.6 GB desktop): 93,945,351 n-grams, 4,001,587 sentences, 12,518
+documents; builder self-check 32/32; Thai self-check UD 999 of 999,
+OPUS100 1,843 of 1,843 (acceptance met). Pins in
+`data/corpus/decontam/PINS.sha256` (n-grams `6ee4de23...29479`); the
+normalization-v1 D12 index is kept as `data/corpus/decontam_v1norm_d12/`.
 
 **D11 (13:05 UTC): the desktop is exclusive to its one heavy job; D10's
 "light job next to G0c" is withdrawn.** G0c attempt 1 (launched 12:29:19)

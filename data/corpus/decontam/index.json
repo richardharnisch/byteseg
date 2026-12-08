@@ -1,8 +1,16 @@
 {
  "ngram_n": 13,
- "normalization": "NFKC, casefold, [\\W_]+ -> ' ' (marks kept), strip",
+ "normalization": "NFKC, casefold, [\\W_]+ -> ' ' (marks kept), U+02BC/U+02BB -> apostrophe, strip",
+ "normalization_version": 2,
  "hash": "xxh3_64",
- "gram_unit": "word13 (whitespace langs) / char13 (ja,km,my,zh)",
+ "gram_unit": "word13 (whitespace langs) / char13 (ja,km,my,th,zh)",
+ "char_gram_langs": [
+  "ja",
+  "km",
+  "my",
+  "th",
+  "zh"
+ ],
  "totals_note": "totals count DISTINCT hashes; the same normalized sentence in clean and corrupted variants counts once",
  "sources": {
   "v219": {
@@ -87,7 +95,7 @@
    ],
    "n_docs": 8177,
    "n_sentences": 3215239,
-   "n_ngrams": 115329238
+   "n_ngrams": 115329307
   },
   "sateval": {
    "kind": "sateval",
@@ -982,13 +990,13 @@
    ],
    "n_docs": 12556,
    "n_sentences": 2736081,
-   "n_ngrams": 57704308
+   "n_ngrams": 63017391
   }
  },
- "built_at": 1795811191.2250867,
+ "built_at": 1796748714.635711,
  "totals": {
-  "n_docs": 12513,
-  "n_sentences": 3990314,
-  "n_ngrams": 92354532
+  "n_docs": 12518,
+  "n_sentences": 4001587,
+  "n_ngrams": 93945351
  }
 }
