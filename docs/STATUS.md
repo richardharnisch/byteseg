@@ -41,9 +41,50 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0a reproduction (heavy, 4 threads) | 2026-12-08 01:52 UTC, relaunched 04:55 | `results/sateval/repro/subset10_main.pid`, Hermes proc_8b2afc92d4a8 | (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
-| cache rebuilds (light, nice 19, 2 threads) | 2026-12-08 04:13 UTC | Hermes proc_8eee5737544f | `rebuild_caches.sh` decontam, sepp-convert, speed2-onnx (one call each) | `results/setup_codeserver/rebuild_caches.log` |
+| decontam index rebuild (nice 19, 2 threads) | 2026-12-08 06:28 UTC | Hermes proc_0fa8c6a53d45 | `rebuild_caches.sh decontam` (rerun after sepp-convert) | `results/setup_codeserver/rebuild_caches.log` |
 
 ## Log
+
+### 2026-12-08 06:35 UTC: decontam index fault; reviews; delegation queue
+
+- **Fault (mine): decontamination index built without SEPP-NLG.** I ran
+  `rebuild_caches.sh decontam` before `sepp-convert` (04:13), so the
+  rebuilt `data/corpus/decontam/index.json` had 0 SEPP documents (the
+  committed laptop index has 8,177 documents, 3,215,239 sentences). No
+  training data has been filtered with it. Superseded copy kept at
+  `results/setup_codeserver/rebuild_records/decontam_index_WITHOUT_SEPP_superseded.json`;
+  rebuild rerun started 06:28 (first rerun at 06:17 was killed by my
+  tool's 10-minute timeout, nothing written). Acceptance: the new
+  `index.json` must equal the committed one except `built_at`.
+- The setup rebuild had rewritten the committed laptop records
+  `results/speed2/quantize.json` and `students.json` (paths and timings
+  only; sizes and graphs identical; ONNX parity diffs 1e-6 scale).
+  Restored the committed versions; codeserver versions kept under
+  `results/setup_codeserver/rebuild_records/`.
+- Code review of the dead builders' partial work:
+  `docs/reviews/code/2026-12-08_partial_builders.md`. Final-eval driver
+  17 tests pass, student pipeline 16 tests pass; both "accept with
+  changes" (int8 per-channel option, missing-cell refusal, shared-config
+  mutation, view-interface glue, view provenance). Committed as reviewed
+  WIP (`13cfe31`).
+- Paper: all 25 cited keys exist in `references.bib`; citations are
+  undefined only because `\bibliography` is still commented out in
+  `main.tex` (bibliography tooling = subagent work, queued as Q4). My
+  earlier "no undefined references" checks did not cover citations.
+- `docs/DELEGATION_QUEUE.md`: dispatch-ready specifications Q1 to Q8 in
+  waves, so work resumes within minutes once the provider is back.
+- G0b plan: `run_timing.py --preset headline --threads 1 4 --reps 5`
+  (58 configurations; 4 threads = all physical cores, the fastest teacher
+  setting measured) on the idle machine right after G0a; 8-thread rows go
+  into the final speed table.
+
+Next three actions:
+
+1. When G0a ends (ETA about 10:00 UTC): `compare_released.py` for
+   sat-1l-sm, hand comparison for sat-3l-sm and sat-12l-sm, commit the
+   results, then launch G0b on the idle machine.
+2. Probe the provider hourly; on success dispatch Wave 1 of the queue.
+3. Verify the decontam rebuild against the committed index.
 
 ### 2026-12-08 04:15 UTC: setup downloads complete; verification
 
