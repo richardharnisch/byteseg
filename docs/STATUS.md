@@ -130,6 +130,30 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D11 (13:05 UTC): the desktop is exclusive to its one heavy job; D10's
+"light job next to G0c" is withdrawn.** G0c attempt 1 (launched 12:29:19)
+was lost at 12:54:32 UTC: the kernel OOM killer killed its teacher (python
+PID 11097, 4.8 GB resident, while labelling `it`) because another python
+process (PID 11983, 2.45 GB) was resident at the same time, and systemd
+then stopped the whole tmux scope ("Failed with result 'oom-kill'"; the
+scope's memory peak was 7.1 GB of 7.6 GB). The second process belonged to
+a Vibe run working on the desktop under my specs: Q17's spec allowed GPU
+smoke tests during G0c's teacher phases, and Q20b's allowed a check build
+whose memory guard pauses with SIGSTOP (a paused process keeps its
+memory). At 13:04 Q17 was running exactly such a process
+(`profile_teacher_gpu.py`, 2.2 GB), so Q17 is the likely source; the PID
+is not in either run's transcript. The error is the lead's: both specs let
+other work share a 7.6 GB machine with a job that peaks at 6.3 GB.
+Rule from now on: while a heavy job runs on the desktop, nothing else of
+this project runs there (no smoke tests, samplers, profilers or builds);
+specs with desktop access are dispatched only when the desktop has no
+heavy job, and otherwise say "codeserver only". Lost: 25 minutes of G0c
+(es, ru and pl targets were completed and kept; `it` was empty and is
+redone). Q17 was stopped at 13:04:17 (it was the only run still on the
+desktop; Q20b had finished). G0c attempt 2 started at 13:05:10 UTC with
+the same reviewed scripts (hashes re-checked) and a memory log
+(`results/distill0/mem_desktop.log` on the desktop, every 30 s).
+
 **D10 (12:09 UTC): Phase-1 corpus on the desktop.** The research plan's
 Phase 1 (20 typologically diverse languages, 2 billion characters, sat-12l-sm
 targets) runs on the desktop instead of Snellius. Languages: the 10 G0a
@@ -148,7 +172,8 @@ is copied from here (done 12:08:45 to 12:26:04 UTC; 2,209,022,671 bytes on
 both machines, `merged.sent.npy` and `merged.doc.npy` sha256 identical;
 the start time "12:07" in commit `a1eb9eb`'s message is wrong). Under "one heavy job per machine", the build runs as a
 light job next to G0c: one process, one thread, `nice -n 19`, languages in
-sequence, pausing while available RAM is below 2 GB.
+sequence, pausing while available RAM is below 2 GB. (Withdrawn by D11:
+the build runs after G0c, alone on the desktop.)
 
 **D9 (12:00 UTC): seeds and the scope of the CI, fixed before any test
 evaluation.** The main student is trained with three seeds; each seed is
@@ -202,7 +227,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 
 | Gate | Item | Pass criterion (research plan Section 5) | Status |
 |---|---|---|---|
-| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | RUNNING on the desktop since 12:29:19 UTC (tmux `g0c`, driver PID 10773, `D0_THREADS=12 D0_DEVICE=cuda`; scripts byte-identical to `a9efbb2`; log `results/distill0/driver_desktop.log` there; Q15 estimate 2.5 to 3 h, teacher_corr about 50 min dominates) |
+| G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | RUNNING on the desktop, attempt 2 since 13:05:10 UTC (tmux `g0c`, driver PID 12669, `D0_THREADS=12 D0_DEVICE=cuda`; scripts byte-identical to `a9efbb2`; log `results/distill0/driver_desktop.log` there; Q15 estimate 2.5 to 3 h, teacher_corr about 50 min dominates). Attempt 1 (12:29:19) was lost to an OOM kill at 12:54:32 (D11) |
 | G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | RUNNING on codeserver since 11:30 UTC (`run_timing.py` PID 106303, headline preset, 64 configs, `--threads 1 4`, about 4 to 5 h) |
 | G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half open:** the -sm released files have no main-table corrupted cells; referee = base-model runs with both Moses variants (D3), queued after G0b on codeserver or on the desktop GPU |
 
@@ -232,7 +257,7 @@ clone at `~/sat-cascade`; staging at `~/sat-cascade-staging`.
 | Job | Started | PID / handle | Command | Log |
 |---|---|---|---|---|
 | G0b gate timing (codeserver, heavy) | 2026-12-08 11:30 UTC (queued 11:18; started when G0a finished) | `run_timing.py` PID 106303 (its own PID file `results/speed2/timing/PID`), chain Hermes proc_17c8a0f56589 | `nice -n 10 .venv/bin/python scripts/speed2/run_timing.py --preset headline --threads 1 4 --reps 5` (64 configs, resumable per config, idle gate) | `results/speed2/timing_g0b.log`, per-config JSON in `results/speed2/timing/` |
-| G0c decisive experiment (DESKTOP, heavy) | 2026-12-08 12:29:19 UTC | desktop driver PID 10773 (its own `results/distill0/driver.pid` in `/home/richard/sat-cascade-src`), tmux session `g0c` | `/tmp/launch_g0c.sh` on the desktop: `D0_THREADS=12 D0_DEVICE=cuda bash scripts/distill0/run_full.sh` (scripts identical to `a9efbb2`; resumable per phase) | desktop `results/distill0/driver_desktop.log`; pull back per `scripts/desktop/G0C_LAUNCH.md` into a new `results/distill0_desktop/` |
+| G0c decisive experiment (DESKTOP, heavy, exclusive per D11) | 2026-12-08 13:05:10 UTC (attempt 2; attempt 1 12:29:19 to 12:54:32, OOM kill) | desktop driver PID 12669 (its own `results/distill0/driver.pid` in `/home/richard/sat-cascade-src`), tmux session `g0c` | `/tmp/launch_g0c2.sh` on the desktop: `D0_THREADS=12 D0_DEVICE=cuda bash scripts/distill0/run_full.sh`, appending to the driver log, memory logged every 30 s (scripts identical to `a9efbb2`; resumable per phase) | desktop `results/distill0/driver_desktop.log` (attempt 1 kept as `.attempt1-oom`), `results/distill0/mem_desktop.log`; pull back per `scripts/desktop/G0C_LAUNCH.md` into a new `results/distill0_desktop/` |
 | G0a reproduction (heavy, 4 threads): FINISHED about 11:29 UTC, 185 cells | 2026-12-08 01:52 UTC, relaunched 04:55, stopped gracefully 08:15 after es/ud, resumed 08:16 without TED-2020 (D4) | PID 84823 (`results/sateval/repro/subset10_main.pid`, written by `run_repro.py` itself: never write it from the launcher), Hermes proc_70f5c9262a74 | 08:16 command: same as below with `HF_HUB_OFFLINE=1` and `--datasets ud opus100 ersatz ud-corrupted-asr opus100-corrupted-asr ersatz-corrupted-asr`. Earlier: (relaunch without HF_HUB_OFFLINE) `HF_HOME=~/.cache/huggingface OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python scripts/sateval/run_repro.py --models sat-1l-sm sat-3l-sm sat-12l-sm --langs en de fr es ru pl it tr hi ko --corrupt-suffix mosesne --threads 4 --results results/sateval/repro/subset10_main.json` (resumable per cell) | `results/sateval/repro/subset10_main.log` |
 
 ## Vibe spend
@@ -262,14 +287,14 @@ total reaches USD 200; then ask the owner.
 | r1-stats-review | 2026-12-08 11:52 | R1 review of statistics and evaluation integrity, Mistral Large 4 high, export of `d6ab210` (max-price 5) | finished: 4 major issues, all confirmed by the lead; filed `docs/reviews/code/2026-12-08_R1_stats_eval_integrity.md`; fixes in Q18 | 0.26 |
 | q18-eval-integrity | 2026-12-08 12:01 | Q18 fixes for review R1: one real test log, start/done lines, provenance checks in skip and `compare.py`, honest language count, both variants for a claim (max-price 6) | finished, accepted (`e37e886`; 101 tests re-run; lead fix: reruns keep the earlier cell JSON) | 1.65 |
 | q20-p1-corpus | 2026-12-08 12:10 | Q20 Phase-1 corpus on the desktop (D10): driver with memory guard, tmux, manifest; verify en and one non-Latin language, then hand over (max-price 6) | stopped by the lead 12:29:56 (SIGTERM to its vibe PID 122221) before it sampled anything, because G0c took the desktop at 12:29; its driver script is continued by Q20b | 1.31 |
-| q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | running | |
-| q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | running | |
+| q20b-p1-corpus-check | 2026-12-08 12:30 | Q20b finish the corpus driver; small check build (en, ru, 3M chars) next to G0c; full-build command for after G0c (max-price 5) | finished; review pending (its check build ran next to G0c, see D11) | 2.11 |
+| q17-gpu-train-label | 2026-12-08 12:31 | Q17 GPU paths for student training and teacher labelling (profile the 1.4%-of-peak ONNX CUDA teacher), parity on codeserver, `bench_gpu.sh` for after G0c (max-price 8) | stopped by the lead 13:04:17 (SIGTERM to vibe PID 129160; its desktop profiler PIDs 12552/12553 killed) to keep the desktop exclusive for G0c (D11); uncommitted work kept for a follow-up run | 4.73 |
 | q19-tables-followup | 2026-12-08 12:16 | Q19 tables read `n_compared_langs` and `claim` from the new compare output (real `compare.py` output in a test); figure at `\columnwidth`, no overlapping text (max-price 4) | finished, accepted (`15a8c84`; 86 tests and checker re-run; figure rendered and inspected; Pareto fix of `ed8e34f` intact) | 2.70 |
-| **December total** | | | | **38.46** |
+| **December total** | | | | **45.30** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
-USD 0.006 together. Cross-check 12:33 UTC: the sum of `cost_usd` over all
-22 `export.json` files is 38.46, equal to the table (summed by command).
+USD 0.006 together. Cross-check 13:06 UTC: the sum of `cost_usd` over all
+24 `export.json` files is 45.30, equal to the table (summed by command).
 
 ## Log
 
