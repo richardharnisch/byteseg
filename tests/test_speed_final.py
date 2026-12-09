@@ -608,3 +608,20 @@ def test_tools_preset_configs():
         assert c["langs"] and set(c["langs"]) <= bench
     only = rt._tool_configs(3, ["punkt:pretrained"])
     assert [c["id"] for c in only] == ["tool__punkt__pretrained__t1"]
+
+
+def test_frontier_t4_presets():
+    """D39: sat-1l-sm and sat-3l int8pc at 4 threads - a 2/4/8/16 batch
+    sweep on bench10clean, then one bench12clean run per model at the
+    sweep's best batch."""
+    rt = run_timing
+    sw = rt.configs("frontier-t4sweep", [4], 3)
+    assert len(sw) == 8
+    assert {c["model"] for c in sw} == {"sat-1l-sm", "sat-3l"}
+    assert all(c["threads"] == 4 and c["onnx"] == "perchannel"
+               and c["id"].startswith("sweep__") for c in sw)
+    fin = rt.configs("frontier-t4", [4], 3)
+    assert [c["model"] for c in fin] == ["sat-1l-sm", "sat-3l"]
+    assert all(c["texts"] == "bench12clean" and c["threads"] == 4
+               for c in fin)
+

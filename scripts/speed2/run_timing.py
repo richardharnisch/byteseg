@@ -555,9 +555,32 @@ def _tool_configs(reps: int, only: list | None = None) -> list[dict]:
     return out
 
 
+# D39: the other two frontier models at 4 threads (D29 had them at 1
+# thread only): a batch mini-sweep, then the best batch on bench12clean.
+FRONTIER_T4_MODELS = ("sat-1l-sm", "sat-3l")
+FRONTIER_T4_BATCHES = [2, 4, 8, 16]
+
+
 def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
+    if preset == "frontier-t4sweep":
+        for model in FRONTIER_T4_MODELS:
+            for batch in FRONTIER_T4_BATCHES:
+                out.append(dict(kind="fastsat", model=model, stride=256,
+                                batch=batch, threads=4, reps=reps,
+                                texts="bench10clean", onnx="perchannel",
+                                id=f"sweep__{model}__s256b{batch}int8pc__t4"))
+        return out
+    if preset == "frontier-t4":
+        for model in FRONTIER_T4_MODELS:
+            batch, src = best_batch_prec(model, 4, "int8pc")
+            out.append(dict(kind="fastsat", model=model, stride=256,
+                            batch=batch, threads=4, reps=reps,
+                            texts="bench12clean", onnx="perchannel",
+                            batch_source=src,
+                            id=f"fastsat__{model}__s256b{batch}int8pc__t4"))
+        return out
     if preset == "paper-t4sweep":
         for threads, batches in ((4, PAPER_T4_BATCHES),
                                  (1, PAPER_T1_BATCHES)):
@@ -611,7 +634,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
     stu_dir = c2.OUT / "students"
     ckpt = c2.ROOT / "results" / "runs" / "pilot-aug" / "best.pt"
     bytestudents = bytestudents or []
-    if preset in ("paper", "paper-t4sweep"):
+    if preset in ("paper", "paper-t4sweep", "frontier-t4sweep",
+                  "frontier-t4"):
         return _paper_configs(preset, reps, bytestudents)
     if preset == "tools":
         return _tool_configs(reps, TOOLS_ONLY)
@@ -1239,7 +1263,8 @@ def main() -> None:
                                          "final-reduced",
                                          "final-batchsweep",
                                          "final-subword", "paper",
-                                         "paper-t4sweep", "tools"],
+                                         "paper-t4sweep", "tools",
+                                         "frontier-t4sweep", "frontier-t4"],
                     default="headline")
     ap.add_argument("--threads", nargs="+", type=int, default=None,
                     help="thread counts (default: 1 4 8 for the final "
