@@ -32,6 +32,40 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**D41 (23:25 UTC, 9 Dec, after paper review P1 and before any of the
+results it names): how the Phase-1 evidence is reported.** Review P1
+(`docs/reviews/paper/2026-12-09_P1_round1.md`) found that the Phase-1
+comparisons use each student's exported threshold, chosen on clean UD
+dev only, whereas the final students use D35's rule. Under the exported
+thresholds the hash student's noisy dev F1 is 40.6; at 0.20 it is 53.0.
+The review also noted that all Phase-1 runs use one seed, and that
+"equal compute" holds for the table and the teacher but not for the
+wider network (304,440 against 196,704 MACs/byte).
+- Every Phase-1 comparison in the paper is reported at each student's
+  D35-rule threshold: the grid value that maximizes the mean of the clean
+  and sacrene dev macro, from `threshold_sweep.py`. Paired CIs come from
+  run_eval dev cells at that threshold (a copy of the export with only
+  `threshold` changed, under `results/phase1/diag/exports/`). The
+  exported-threshold numbers stay in the appendix. Sweeps for
+  byte-4x-t3l, byte-w120-t3l and byte-4x-hash2-t3l started 23:23 UTC on
+  codeserver (1 thread, nice 19, beside the SaT SEPP run); byte-4x-t12l's
+  export is only on the desktop, so its sweep runs there.
+- Seed replicates for the table comparison: byte-4x-t3l and
+  byte-4x-hash-t3l with `--train-seed 1` and `2` (q36b: initialization
+  and window sampling vary; corpus and view draw stay those of seed 0,
+  because only that cache holds the sat-3l-sm targets, D34). The paper
+  reports the gain per seed pair and its mean.
+- `abl-deep` (receptive field 285, pure compute) also controls the
+  receptive-field difference between hash (269 declared; the n-grams
+  reach 7 bytes further left) and base (255).
+- Desktop GPU order after the three final seeds: abl-views-clean,
+  abl-deep, base-s1 and hash-s1, abl-data25, abl-hard, base-s2 and
+  hash-s2, abl-data50. Runs that do not finish before the paper freeze
+  are reported as not run.
+- Wording: "at equal compute" refers only to the table (+0.8% MACs) and
+  the teacher (same network). The wider network and the larger table are
+  described as "within the tenfold speed target".
+
 **D40 (23:03 UTC, 9 Dec, before any ablation result): the D18 ablations
 under option A.** BRIEF Section 9 item 3 requires the ablations of Section
 4. D18 fixed them on 8 Dec; they now run around the hash student.

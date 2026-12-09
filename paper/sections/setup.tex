@@ -15,8 +15,9 @@ without HTML escaping, the build closest to the released results
 (Appendix~\ref{app:repro}), and score all systems on the same files. We
 also report the SEPP-NLG surprise test set with its official scorer
 \citep{tuggener-aghaebrahimian-2021-sepp} and short sequences (sentence
-pairs and tweets). The student covers all \FinalNumLangs{} languages of
-the benchmark, with teacher targets on \FinalLabelCharsPerLangM{}
+pairs and tweets). SaT's main table averages over the \FinalNumLangs{} of
+its \SatNumLanguages{} languages that have evaluation data; the student
+covers all of them, with teacher targets on \FinalLabelCharsPerLangM{}
 million characters of web text per language (\FinalLabelCharsTotalB{}
 billion in total), a cap set by labelling time on one consumer GPU.
 
