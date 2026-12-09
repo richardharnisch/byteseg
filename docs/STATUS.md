@@ -32,6 +32,41 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**D40 (23:03 UTC, 9 Dec, before any ablation result): the D18 ablations
+under option A.** BRIEF Section 9 item 3 requires the ablations of Section
+4. D18 fixed them on 8 Dec; they now run around the hash student.
+- Setting: the 20 Phase-1 languages and dev cells, seed 0, the recipe of
+  byte-4x-hash-t3l (same data spec `sat-3l-sm.data.d34copy.json`, steps,
+  batch, window, lr, views, threshold rule). Each run is compared with
+  that student by compare.py on the same dev cells (clean and sacrene,
+  paired bootstrap).
+- The runs:
+  1. `abl-views-clean`: hash, `--views clean:1.0`, training on clean text
+     only, against the view mix. This tests whether the corrupted views,
+     carrying clean-text targets, give the noisy-text accuracy.
+  2. `abl-data25`, `abl-data50`: hash, 25% and 50% of each language's
+     training pieces (per language and source, the first pieces in cache
+     order), with the same 12,000 steps. This is the data-size curve,
+     which tells whether the gap is data-limited.
+  3. `abl-deep`: res, width 96, 11 blocks (dilations 1..64,1,2,4,8), with
+     305,760 MACs/byte. It is compared with byte-w120-t3l (304,440): depth
+     against width at equal compute.
+  4. int8 against fp32 of the final seed-0 student: dev accuracy on the
+     20 languages and speed. No training.
+  5. `abl-hard`: hash, teacher targets thresholded at 0.25 (the -sm
+     library threshold) to 0/1, against soft targets. D18's replacement
+     for "embedding initialization", which has no counterpart in a byte
+     model.
+- Trainer flags `--target-mode {soft,hard}` and `--data-fraction` come
+  from Vibe run q36 and are reviewed before any run.
+- Order on the desktop GPU, never delaying a final seed: 1 and 5 first,
+  then 2 (25%), 3, 2 (50%). Each starts only in a free slot after
+  `seq_p2.sh` has started seed 2 (at most 2 trainers; free GPU memory at
+  least 3,000 MiB; RAM available at least 3,000 MiB).
+- None of these runs selects anything for the final students; they are
+  reported as ablations, in the appendix table and in one analysis
+  sentence.
+
 **D39 (22:40 UTC, 9 Dec, before any of these timings): the speed table
 under option A.** It contains:
 - the final student (seed 0 export, hash, fp32) at 1 and 4 threads, with
