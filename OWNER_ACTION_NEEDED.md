@@ -136,6 +136,27 @@ all, whatever its quality. Arranging one takes time; please start early.
 Publishing the model, the package, the code or a preprint is yours to do
 once the paper is ready; the session only prepares these artefacts.
 
+Before submission (added 9 December, 07:08 UTC; none of these blocks the
+work, the session continues with the defaults in brackets):
+
+- **Licence of the released model and code.** The repository's `LICENSE`
+  is MIT (as SaT). The student is trained on FineWeb/FineWeb-2 (ODC-By
+  1.0) and UD training splits, some of whose treebank licences exclude
+  commercial use. Decide the model licence and whether the non-commercial
+  treebanks stay in the final training mix. [Default: MIT for code and
+  model; the model card lists the data terms; the paper's ethics section
+  keeps a `TODO(owner)` until you decide.]
+- **AI-assistance statement.** `paper/sections/ethics.tex` ("AI
+  assistance") and `paper/ARR_CHECKLIST.md` (item E1) say that AI
+  assistants wrote most of the code and drafted the text under the
+  authors' direction. Confirm or edit against ACL's current policy.
+- **Public export of samples.** Whether `data/distill_pilot/` and
+  `data/corpus/samples/` (short web-text excerpts) go into any public
+  release. [Default: excluded.]
+- **ARR checklist.** `paper/ARR_CHECKLIST.md` holds draft answers with
+  section pointers; the session fills its `TODO(results)` items as results
+  arrive.
+
 ## 4. Codex sign-in expired (does not block; added 8 December, 11:52 UTC)
 
 **What.** `codex exec` on codeserver fails with "Your access token could
