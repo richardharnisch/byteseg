@@ -246,10 +246,15 @@ class Segmenter:
                 f"unsupported model config format {cfg.get('format')!r} in "
                 f"{cfg_path} (expected {CONFIG_FORMAT!r})")
         student = cfg.get("student", {})
+        if student.get("architecture") == "bytefc":
+            raise ValueError(
+                f"{model_dir} holds a byte-level (\"bytefc\") model: load it "
+                "with Segmenter.load(...), which returns a ByteSegmenter")
         if student.get("architecture") != "s1":
             raise NotImplementedError(
-                "this microsplit release supports the S1 student only, "
-                f"got architecture {student.get('architecture')!r}")
+                "this microsplit release supports the S1 (\"s1\") and the "
+                "byte-level ByteFC (\"bytefc\") students only, got "
+                f"architecture {student.get('architecture')!r}")
         for key in ("chunk", "window"):
             if key not in student.get("params", {}):
                 raise ValueError(f"missing student.params.{key} in {cfg_path}")
@@ -307,7 +312,21 @@ class Segmenter:
     def load(cls, model_dir, threads: int = 1, threshold=None) -> "Segmenter":
         """Load a packaged model directory (see module docstring for the
         directory layout).  `threads` = ONNX Runtime intra-op threads;
-        `threshold` overrides the model's fixed threshold when given."""
+        `threshold` overrides the model's fixed threshold when given.
+        Byte-level ("bytefc") packages delegate to ByteSegmenter - the
+        same API over the byte student's window plan."""
+        try:
+            cfg = json.loads((Path(model_dir) / CONFIG_FILE).read_text(
+                encoding="utf-8"))
+        except (OSError, ValueError):
+            cfg = None
+        student = cfg.get("student") if isinstance(cfg, dict) else None
+        if isinstance(student, dict) and \
+                student.get("architecture") == "bytefc":
+            from .byte_segmenter import ByteSegmenter  # lazy; torch-free
+
+            return ByteSegmenter(model_dir, threads=threads,
+                                 threshold=threshold)
         return cls(model_dir, threads=threads, threshold=threshold)
 
     # ------------------------------------------------------------------

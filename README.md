@@ -314,6 +314,30 @@ document; output is one sentence per line with a blank line between
 documents. Research use (training, ONNX export, the SaT pipelines) needs
 the extras: `pip install ".[research]"`.
 
+### Byte-level models
+
+The byte-level student (the ByteFC family, `src/microsplit/
+byte_student.py`) is packaged from an `export_byte_student.py` export:
+
+```bash
+.venv/bin/python scripts/student/export_byte_student.py best.pt EXPORT \
+    [--int8]                     # writes model.onnx + student.json
+.venv/bin/python scripts/release/package_model.py \
+    --byte-student-dir EXPORT --out DIR [--precision int8]
+```
+
+The byte package holds `model.onnx`, `config.json` (architecture
+`bytefc`, variant, dim/width/dilations, receptive field, the window
+plan, threshold, precision, sha256) and the model card - no
+`tokenizer.json`: the model reads raw UTF-8 bytes. The API is the same
+as above (`microsplit.byte_segmenter.ByteSegmenter`, returned by
+`Segmenter.load` for `bytefc` packages): `split`, `split_offsets`,
+`predict_proba` (one probability per character) and the CLI all behave
+identically, with the same wtpsplit `SaT.split` convention. Parity with
+the evaluated inference path (`byte_student.OnnxByteStudent`, i.e.
+`students.StudentS3`'s windowed byte scoring over `model.MicroSplit`'s
+window plan) is pinned by `tests/test_byte_segmenter.py`.
+
 ## Reproduction
 
 ```bash

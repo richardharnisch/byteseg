@@ -16,6 +16,14 @@ run_config.json, exported like scripts/student/export_student.py):
         [--int8]   # dynamic per-channel quantization (QInt8), like
                    # export_student.py / quantize_sat.py
 
+or a BYTE-level student export (scripts/student/export_byte_student.py
+output directory; Q34):
+
+    ... package_model.py --byte-student-dir results/student/byte_best \\
+        --out "$TMPDIR/models/byte" [--precision int8]
+        [--inf-win N]   # inference window in bytes (default: the
+                        # evaluated path's, max(65536, 2*safe + 64))
+
 The output directory holds exactly what Segmenter.load reads:
 
 - model.onnx: the fp32 or int8 student export (one precision per
@@ -25,7 +33,8 @@ The output directory holds exactly what Segmenter.load reads:
   package version, sha256 (+ size) of every file;
 - tokenizer.json: facebookAI/xlm-roberta-base at the pinned revision
   (offline use; verified identical ids/offsets to transformers'
-  AutoTokenizer - see src/microsplit/segmenter.py);
+  AutoTokenizer - see src/microsplit/segmenter.py).  NOT written for
+  byte models (they read raw UTF-8 bytes; no tokenizer exists);
 - README.md: model card template, TODO fields for training data,
   results and licence.
 
@@ -33,6 +42,18 @@ The tokenizer file comes from the Hugging Face cache at the pinned
 revision (HF_HUB_OFFLINE=1 by default; override with --tokenizer-json
 FILE or by unsetting the variable).  Model directories are large and
 belong OUTSIDE the repository (e.g. under $TMPDIR).
+
+Byte mode (--byte-student-dir) packages model.onnx (fp32) or
+model.int8.onnx (--precision int8) as the package's model.onnx, copies
+the export's student.json for provenance, verifies both against the
+sha256 values student.json records, and writes the byte window plan
+(student.receptive_field -> safe = (rf-1)//2, overlap = 2*safe;
+student.params.inf_win = the window ByteSegmenter runs, default
+max(65536, 2*safe + 64) = microsplit.model.MicroSplit's default, the one
+the evaluated OnnxByteStudent path uses).  config.json carries
+student.architecture "bytefc", student.variant, student.arch
+(dim/width/dilations), the threshold and the source student.json's
+sha256 under "files".
 """
 from __future__ import annotations
 
@@ -54,6 +75,11 @@ XLMR_NAME = "facebookAI/xlm-roberta-base"
 XLMR_REVISION = "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
 CONFIG_FORMAT = "microsplit-model/1"
 DEFAULT_BATCH = 16        # students.StudentS1 default (the measured cfg)
+BYTE_DEFAULT_BATCH = 8   # students.StudentS3 / OnnxByteStudent default
+# mirrors of microsplit.model's constants (importing microsplit.model
+# would pull in torch, which the byte packaging mode does not need)
+MIN_WINDOW_STRIDE = 64    # model.MIN_WINDOW_STRIDE
+INF_WIN = 65_536          # model.INF_WIN (MicroSplit's inf_win default)
 
 
 def sha256_of_file(path: Path, chunk: int = 1 << 20) -> str:
@@ -133,6 +159,190 @@ untrained: random-init weights, for packaging and speed tests only).
 """
 
 
+def byte_model_card(cfg_doc: dict) -> str:
+    s = cfg_doc["student"]
+    a = s["arch"]
+    return f"""# microsplit byte student segmenter `{s['name']}`
+
+Sentence segmentation model of the `microsplit` inference package
+({cfg_doc['microsplit_version']}): a BYTE-LEVEL student of the ByteFC
+family (variant `{s['variant']}`), distilled from SaT (Segment any
+Text), running entirely on ONNX Runtime. It reads raw UTF-8 bytes: there
+is NO tokenizer and no tokenizer.json is shipped or needed. See the
+repository README ("Install and use" > "Byte-level models") for usage;
+the Python and CLI API are the same as the subword model's.
+
+## Model facts
+
+| field | value |
+|---|---|
+| architecture | ByteFC byte-level dilated-conv residual stack (`{s['architecture']}`) |
+| variant | `{s['variant']}` |
+| dim / width / dilations | {a['dim']} / {a['width']} / {a['dilations']} |
+| receptive field (bytes) | {s['receptive_field']} |
+| inference window / batch | {s['params']['inf_win']} bytes / {s['params']['batch']} windows |
+| precision | {cfg_doc['precision']} (ONNX, CPUExecutionProvider) |
+| threshold | {cfg_doc['threshold']} ({cfg_doc['threshold_source']}) |
+| tokenizer | none (byte-level: raw UTF-8) |
+
+## Training data
+
+TODO(lead): dataset(s), size, teacher (SaT variant), decontamination.
+
+## Languages
+
+TODO(lead): languages covered by the training and evaluation data.
+
+## Accuracy
+
+TODO(lead): benchmark accuracy (and speed) vs the teacher and the
+subword student.
+
+## Licence
+
+TODO(lead): licence of this model and of the training data.
+
+## Intended use / limitations
+
+TODO(lead): fill in from the final model card (trained weights, measured
+accuracy/speed); this packaging template ships no accuracy claim.
+"""
+
+
+def byte_window_plan(receptive_field, inf_win_arg) -> tuple[int, int]:
+    """(safe, inf_win) with microsplit.model's margin relations; inf_win
+    defaults to MicroSplit's own (max(INF_WIN, min_inf_win)), the window
+    the evaluated OnnxByteStudent path runs."""
+    rf = int(receptive_field)
+    safe = (rf - 1) // 2
+    if safe < 1 or 2 * safe + 1 != rf:
+        raise SystemExit(
+            f"receptive field {rf} must be odd and >= 3 (safe {safe})")
+    min_inf_win = 2 * safe + MIN_WINDOW_STRIDE
+    inf_win = (int(inf_win_arg) if inf_win_arg
+               else max(INF_WIN, min_inf_win))
+    if inf_win < min_inf_win:
+        raise SystemExit(
+            f"--inf-win {inf_win} < minimum {min_inf_win} for receptive "
+            f"field {rf} (safe {safe})")
+    return safe, inf_win
+
+
+def load_byte_student_doc(d: Path) -> dict:
+    """The export's student.json, validated (an export_byte_student.py
+    output directory)."""
+    p = d / "student.json"
+    if not p.is_file():
+        raise SystemExit(
+            f"--byte-student-dir: {p} not found (not an "
+            "export_byte_student.py output directory?)")
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    if doc.get("kind") != "bytestudent":
+        raise SystemExit(
+            f"{p}: kind {doc.get('kind')!r} != 'bytestudent' (not a byte "
+            "student export?)")
+    arch = doc.get("arch")
+    if not isinstance(arch, dict) or \
+            not {"dim", "width", "dilations"} <= set(arch):
+        raise SystemExit(f"{p}: missing arch (dim/width/dilations)")
+    for key in ("receptive_field", "threshold", "variant"):
+        if key not in doc:
+            raise SystemExit(f"{p}: missing {key}")
+    if doc["variant"] not in ("res", "gate"):
+        raise SystemExit(f"{p}: unknown variant {doc['variant']!r}")
+    dil = [int(x) for x in arch["dilations"]]
+    rf = int(doc["receptive_field"])
+    if rf != 1 + 2 * sum(dil):
+        raise SystemExit(
+            f"{p}: receptive_field {rf} does not match dilations {dil} "
+            f"(receptive field {1 + 2 * sum(dil)}); refusing to package")
+    return doc
+
+
+def package_byte(args, out: Path) -> None:
+    """--byte-student-dir: package a byte student export (see the module
+    docstring)."""
+    d = Path(args.byte_student_dir)
+    if not d.is_dir():
+        raise SystemExit(f"--byte-student-dir: {d} not found")
+    doc = load_byte_student_doc(d)
+
+    precision = args.precision or "fp32"
+    src_name = "model.onnx" if precision == "fp32" else "model.int8.onnx"
+    src = d / src_name
+    if not src.is_file():
+        hint = "" if precision == "fp32" else \
+            " (export it with export_byte_student.py --int8)"
+        raise SystemExit(
+            f"--precision {precision}: {src} not found{hint}")
+    expect = (doc.get("sha256") or {}).get(src_name)
+    if expect is None:
+        raise SystemExit(f"{d / 'student.json'}: no sha256 for {src_name}")
+    got = sha256_of_file(src)
+    if got != expect:
+        raise SystemExit(
+            f"sha256 mismatch for {src}: student.json says {expect}, "
+            f"got {got}")
+
+    threshold = float(doc["threshold"])
+    threshold_source = str(doc.get("threshold_source", "student.json"))
+    if args.threshold is not None:
+        threshold, threshold_source = float(args.threshold), "argument"
+
+    safe, inf_win = byte_window_plan(doc["receptive_field"], args.inf_win)
+
+    t0 = time.perf_counter()
+    onnx_path = out / "model.onnx"
+    shutil.copy2(src, onnx_path)
+    check_onnx_inputs(onnx_path, ("bytes",))
+    stu_path = out / "student.json"
+    shutil.copy2(d / "student.json", stu_path)
+    copy_s = time.perf_counter() - t0
+
+    import microsplit
+
+    cfg_doc = {
+        "format": CONFIG_FORMAT,
+        "student": {
+            "architecture": "bytefc",
+            "name": str(doc.get("name", "bytestudent")),
+            "variant": str(doc["variant"]),
+            "arch": {"dim": int(doc["arch"]["dim"]),
+                     "width": int(doc["arch"]["width"]),
+                     "dilations": [int(x) for x in doc["arch"]["dilations"]]},
+            "receptive_field": int(doc["receptive_field"]),
+            "params": {"inf_win": int(inf_win),
+                       "batch": BYTE_DEFAULT_BATCH},
+        },
+        "threshold": threshold,
+        "threshold_source": threshold_source,
+        "precision": precision,
+        "microsplit_version": microsplit.__version__,
+        "batch": BYTE_DEFAULT_BATCH,
+        "files": {
+            "model.onnx": {"sha256": sha256_of_file(onnx_path),
+                           "bytes": onnx_path.stat().st_size},
+            "student.json": {"sha256": sha256_of_file(stu_path),
+                             "bytes": stu_path.stat().st_size},
+        },
+    }
+    (out / "config.json").write_text(
+        json.dumps(cfg_doc, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    (out / "README.md").write_text(byte_model_card(cfg_doc),
+                                  encoding="utf-8")
+
+    sha16 = cfg_doc["files"]["model.onnx"]["sha256"][:16]
+    print(f"packaged byte student {cfg_doc['student']['name']} "
+          f"({precision}) -> {out}")
+    print(f"  model.onnx  {onnx_path.stat().st_size / 1e6:.1f} MB "
+          f"({copy_s:.0f}s)  sha256 {sha16}...")
+    print(f"  receptive field {cfg_doc['student']['receptive_field']} "
+          f"(safe {safe}), inf_win {inf_win}, batch {BYTE_DEFAULT_BATCH}")
+    print(f"  threshold {threshold} ({threshold_source}); "
+          f"microsplit {microsplit.__version__}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Package a student ONNX or checkpoint into a "
@@ -143,6 +353,10 @@ def main() -> None:
     src.add_argument("--run", type=Path,
                      help="training run directory holding best.pt "
                           "(exported here like export_student.py)")
+    src.add_argument("--byte-student-dir", type=Path,
+                     help="export_byte_student.py output directory "
+                          "(model.onnx + student.json; byte-level "
+                          "student)")
     ap.add_argument("--config", default=None,
                     help="S1_CONFIGS key (default: --onnx file name stem, "
                          "or run_config.json for --run)")
@@ -151,15 +365,21 @@ def main() -> None:
                          "the repository, e.g. under $TMPDIR)")
     ap.add_argument("--threshold", type=float, default=None,
                     help="boundary threshold (default: best.json for "
-                         "--run, else the config default 0.5)")
+                         "--run, else the config default 0.5; for "
+                         "--byte-student-dir, else student.json's)")
     ap.add_argument("--precision", choices=("fp32", "int8"), default=None,
                     help="declared precision (default: int8 iff the "
                          "--onnx file name contains 'int8', fp32 for "
-                         "--run unless --int8)")
+                         "--run unless --int8; for --byte-student-dir, "
+                         "fp32 unless --precision int8)")
     ap.add_argument("--int8", action="store_true",
                     help="with --run: quantize dynamically (per-channel "
                          "QInt8, like export_student.py) and package the "
                          "int8 model")
+    ap.add_argument("--inf-win", type=int, default=None,
+                    help="byte mode only: inference window in bytes "
+                         "(default: the evaluated path's "
+                         "max(65536, 2*safe + 64))")
     ap.add_argument("--tokenizer-name", default=XLMR_NAME)
     ap.add_argument("--tokenizer-revision", default=XLMR_REVISION)
     ap.add_argument("--tokenizer-json", type=Path, default=None,
@@ -171,6 +391,10 @@ def main() -> None:
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"--out {out} exists and is not empty")
     out.mkdir(parents=True, exist_ok=True)
+
+    if args.byte_student_dir is not None:
+        package_byte(args, out)
+        return
 
     # ---- student config -------------------------------------------------
     from microsplit.students import S1_CONFIGS
