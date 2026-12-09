@@ -86,3 +86,81 @@ file (dead process) is replaced, with a line in the run log.
   never scored as zero.
 - Nothing here tunes anything on test data: thresholds are spec constants
   (SaT `-sm`: 0.25; student: from `student.json`, chosen on dev).
+
+## Secondary evaluations (run_secondary.py)
+
+`run_secondary.py` runs the paper's three side protocols for ANY
+`run_eval.py` system spec, through exactly the segmenter `run_eval.py`
+uses (`final_eval.parse_system` +
+`final_eval.system_boundary_segmenter`, same thresholds), with the same
+test-log discipline.  Library: `microsplit/secondary_eval.py`.
+
+- **pairs** -- SaT's short-sequence protocol (`run_repro.py --mode pairs`):
+  per (lang, dataset, variant), the evalset file `run_eval.py` would load
+  (`final_eval.evalset_path` / `load_sentences`), scored with
+  `sateval.score_pairs(lang, sentences, adapter, k=2, sample_pct=0.5,
+  exclude_every_k=0)`; metrics `u` (mean pair F1), `u_acc` (perfectly
+  segmented pairs), `n_pairs`.
+- **tweets** -- the document-mode `short-sequences` files of `sr` and
+  `sl` (one JSON array of sentences per line; both variants through
+  `final_eval`'s variant-to-file mapping), scored with
+  `sateval.score_documents` (exclude_every_k=0): per-document scoring,
+  averaged `f1`/`recall`/`precision`, `acc` = perfectly segmented
+  documents, `n_documents`.  Tweets have no dev split (the files exist
+  only in the test tree) and the task refuses `--split dev`.
+- **sepp** -- SEPP-NLG 2021 subtask 1 for en/de/fr/it on split
+  `surprise_test` (`--split test`) or `dev`, following
+  `scripts/sepp/run_sat_en_ted.py` exactly: one document per line of
+  `text.txt` (`sepp_io.iter_docs`), the predicted segments mapped to
+  token-end offsets with `microsplit.ud_text.segments_to_offsets`,
+  official TSVs via `sepp_io.offsets_to_tsv` (temporary dir), the OFFICIAL
+  scorer script run as a subprocess (label-1 row parsed:
+  precision/recall/F1/support, 2-decimal as printed) plus the exact F1
+  from the same label lists (`sepp_io.f1_positive` over the zip's gold
+  TSVs and the written predictions).  `sepp_io.py` is loaded by file
+  path (the SEPP scripts stay byte-identical).
+
+**Segmenter adaptation.**  `run_eval.py`'s segmenter returns official
+LABEL positions (cumsum of segment lengths, boundary at the first
+character of the next segment, final position included) -- a convention
+`sateval.SegmenterAdapter`'s int path does NOT expect (it wants
+wtpsplit's last-character indices).  The adapter's wrapped callable
+therefore returns the SEGMENTS obtained by cutting the text at the label
+positions (`segments_from_label_positions`, with `evaluate_cell`'s own
+normalization; the same re-segmentation the official scorer sees in the
+main protocol), so the adapter passes them through unchanged and its
+repair never fires.
+
+**Cells** -- one JSON per cell, written atomically:
+`<out-root>/<system_id>/<task>/<lang>/<dataset>__<variant>.json`
+(SEPP: `<out-root>/<system_id>/sepp/<lang>/<split>.json`; default
+out-root `results/final/secondary/<split>/`).  Each JSON holds the
+system id and spec, task, lang, dataset, variant, split, evalset path
+and sha256 (SEPP: `text.txt`'s, plus `sepp_split_dir`, `official_zip`
+and its sha256), git commit, threshold, the protocol's metrics,
+inference `seconds` (segmenter calls only, like `evaluate_cell`),
+`segmenter_calls`/`segmenter_chars`, command line and model-file
+provenance.
+
+**Log discipline** -- the same one real log
+(`results/final/TEST_LOG.jsonl`) via `final_eval.check_test_log` /
+`log_has_event` / `log_test_access`, but the cell name is TASK-PREFIXED
+(`en/pairs/ud__clean`, `sr/tweets/short-sequences__corrupted`,
+`en/sepp/surprise_test`), so a secondary cell can never collide with a
+main-protocol cell.  The real test tree is `data/sateval/evalsets` for
+pairs/tweets and (for `--task sepp --split test`) the `surprise_test`
+split of `data/sepp`: there `--test-log` is refused and every cell logs
+`start` before evaluation and `done` after the cell JSON is written (the
+log line's `f1` is the task's headline: `u` for pairs, the documents'
+mean F1 for tweets, the official scorer's F1 for SEPP).  A (system,
+cell) already in the log is refused; `--rerun-reason` is the only escape
+(logged).  Synthetic roots carry their own log (`--test-log`, default
+`<out-root>/../TEST_LOG.jsonl`, never the real one).  `--split dev`
+never logs; tweets refuses dev.
+
+**Resume** -- an existing cell JSON is skipped only if its system id,
+task, cell and evalset sha256 match (and, on the real test tree, only if
+the log holds its `done` line); anything else stops with an error naming
+the field.  `--rerun-reason` re-evaluates and keeps the earlier file as
+`<cell>.json.superseded-<UTC time>`.  `--dry-run` prints the cells and
+the files they would read (and the log it would use) and runs nothing.
