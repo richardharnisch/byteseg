@@ -118,6 +118,9 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
     td.mkdir(parents=True)
     for cid, cps in (("wtpsplit__sat-3l-sm__s64b32__t1", 797.4),
                      ("fastsat__sat-3l-sm__s256b1int8pc__t1", 6000.0),
+                     ("fastsat__sat-3l-sm__s256b4int8pc__t4", 12000.0),
+                     ("bytestudent__byte-4x-hash-t3l__fp32__t1", 90000.0),
+                     ("bytestudent__byte-4x-hash-t3l__fp32__t4", 180000.0),
                      ("student__s1_4L_d256_w128__int8__t1", 15000.0),
                      ("tokenizer__xlmr-offsets__t1", 1500000.0)):
         (td / f"{cid}.json").write_text(json.dumps(
@@ -240,6 +243,11 @@ def test_collect_macros_synthetic(tmp_path):
     assert macros["DevWideClean"] == "81"
     assert macros["DevHashLargeClean"] == "84"
     assert macros["WideWidth"] == "120"
+    assert macros["StudentOneThreadCps"] == "90{,}000"
+    assert macros["StudentSpeedupOneThread"] == "15"
+    assert macros["StudentSpeedupFourThread"] == "15"
+    assert macros["SatOptSpeedupOverDefault"] == "7.5"
+    assert macros["DevHashGainClean"] == "5"
     assert macros["FinalLabelCharsPerLangM"] == "2"
     assert macros["FinalLabelCharsTotalB"] == "0.01"
 

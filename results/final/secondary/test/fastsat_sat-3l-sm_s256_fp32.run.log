@@ -1,0 +1,4 @@
+[2026-12-09T21:50:12] start pid=497723 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:50:12] command: scripts/final_eval/run_secondary.py --system fastsat:sat-3l-sm:s256:fp32 --task sepp --split test --threads 1
+[2026-12-09T21:50:12] loading system fastsat:sat-3l-sm:s256:fp32 (threads=1, lang=en)
+[2026-12-09T21:50:15] cell en/sepp/surprise_test evalset=/home/richard/sat-cascade/data/sepp/en/surprise_test/text.txt

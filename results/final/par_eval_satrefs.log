@@ -1873,3 +1873,13 @@ cells: 6 evaluated, 0 skipped, 0 missing
 test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
 === w1 fastsat:sat-3l:s256:int8pc shard done 2026-12-09T17:40:00Z
 === par_eval satrefs all workers ended 2026-12-09T17:40:00Z
+=== par_eval satrefs queued 2026-12-09T21:48:33Z commit 16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7 split test variants 'clean corrupted' workers 2 systems: fastsat:sat-3l-sm:s256:fp32 fastsat:sat-3l-sm:s256:int8pc fastsat:sat-1l-sm:s256:int8pc fastsat:sat-3l:s256:int8pc
+=== w1 fastsat:sat-3l-sm:s256:fp32 shard done 2026-12-09T21:48:33Z
+=== w0 fastsat:sat-3l-sm:s256:fp32 shard done 2026-12-09T21:48:33Z
+=== w1 fastsat:sat-3l-sm:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== w0 fastsat:sat-3l-sm:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== w1 fastsat:sat-1l-sm:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== w0 fastsat:sat-1l-sm:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== w1 fastsat:sat-3l:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== w0 fastsat:sat-3l:s256:int8pc shard done 2026-12-09T21:48:33Z
+=== par_eval satrefs all workers ended 2026-12-09T21:48:33Z

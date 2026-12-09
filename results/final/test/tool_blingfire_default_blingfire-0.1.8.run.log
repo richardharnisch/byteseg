@@ -1387,3 +1387,501 @@
 [2026-12-09T17:19:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz.jsonl
 [2026-12-09T17:19:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz-corrupted-asr-sacrene.jsonl
 [2026-12-09T17:19:47] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:33] start pid=495264 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:33] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:33] start pid=495263 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:33] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:33] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:33] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:33] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:33] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:33] start pid=496566 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:33] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:33] start pid=496583 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:33] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:33] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-09T21:48:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:33] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:33] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:33] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:33] start pid=496590 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:33] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:34] start pid=496591 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:34] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz.jsonl
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:34] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] start pid=496598 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:34] start pid=496599 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:34] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:34] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] start pid=496606 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:34] start pid=496607 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz.jsonl
+[2026-12-09T21:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:34] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:34] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:34] start pid=496614 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:34] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:35] start pid=496615 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:35] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:35] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:35] start pid=496622 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:35] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:35] start pid=496623 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:35] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:35] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:35] start pid=496630 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:35] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:35] start pid=496631 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:35] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud.jsonl
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:35] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz.jsonl
+[2026-12-09T21:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:35] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] start pid=496638 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:36] start pid=496639 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:36] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] start pid=496646 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:36] start pid=496647 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:36] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] start pid=496654 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:36] start pid=496657 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:36] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud.jsonl
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz.jsonl
+[2026-12-09T21:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:36] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:36] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:36] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:37] start pid=496678 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:37] start pid=496686 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:37] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:37] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:37] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:37] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:37] start pid=496710 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:37] start pid=496712 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:37] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:37] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:37] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz.jsonl
+[2026-12-09T21:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:37] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:37] start pid=496719 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:37] start pid=496720 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:37] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:37] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] start pid=496727 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:38] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:38] start pid=496728 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:38] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:38] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] start pid=496736 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:38] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:38] start pid=496737 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:38] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:38] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-09T21:48:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:38] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:38] start pid=496744 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:38] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:39] start pid=496745 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:39] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:39] start pid=496752 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:39] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:39] start pid=496753 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:39] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:39] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:39] start pid=496761 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:39] start pid=496760 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:39] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:39] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz.jsonl
+[2026-12-09T21:48:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:39] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:39] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:40] start pid=496768 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:40] start pid=496769 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:40] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:40] start pid=496776 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:40] start pid=496777 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:40] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:40] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz.jsonl
+[2026-12-09T21:48:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:40] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:40] start pid=496784 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:40] start pid=496785 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:40] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:40] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:41] start pid=496793 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:41] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:41] start pid=496794 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:41] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:41] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:41] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:41] start pid=496801 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:41] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:41] start pid=496802 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:41] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:41] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz.jsonl
+[2026-12-09T21:48:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:41] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] start pid=496809 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:42] start pid=496810 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] start pid=496817 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:42] start pid=496818 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] start pid=496825 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:42] start pid=496826 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:42] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-09T21:48:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:42] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:43] start pid=496836 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:43] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:43] start pid=496838 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:43] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:43] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:43] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:43] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:43] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:43] start pid=496907 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:43] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:43] start pid=496908 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:43] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:43] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud.jsonl
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:43] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz.jsonl
+[2026-12-09T21:48:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:43] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:43] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] start pid=496916 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:44] start pid=496917 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] start pid=496924 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:44] start pid=496925 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] start pid=496932 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:44] start pid=496933 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:44] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:44] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:44] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-09T21:48:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:45] start pid=496940 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:45] start pid=496941 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:45] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:45] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:45] start pid=496948 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:45] start pid=496949 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:45] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:45] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T21:48:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:45] start pid=496956 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:45] start pid=496957 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:45] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:45] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] start pid=496964 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:46] start pid=496965 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:46] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] start pid=496972 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:46] start pid=496973 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:46] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-09T21:48:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:46] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:46] start pid=496980 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:46] start pid=496981 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:46] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:47] start pid=496990 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:47] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:47] start pid=496991 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:47] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T21:48:47] start pid=496998 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:47] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:48:47] start pid=496999 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:47] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz.jsonl
+[2026-12-09T21:48:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:47] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T21:48:48] start pid=497008 commit=16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7
+[2026-12-09T21:48:48] command: scripts/final_eval/run_eval.py --system tool:blingfire:default --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T21:48:48] tool coverage: 85/85 benchmark languages supported -> tool_blingfire_default_blingfire-0.1.8.coverage.json
+[2026-12-09T21:48:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud.jsonl
+[2026-12-09T21:48:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz.jsonl
+[2026-12-09T21:48:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:48:48] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
