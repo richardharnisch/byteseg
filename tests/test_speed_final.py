@@ -224,6 +224,29 @@ def test_preset_batchsweep_and_best_batch(tmp_path, monkeypatch):
     assert all("b16" in i for i in swept)
 
 
+def test_preset_paper_d29(tmp_path, monkeypatch):
+    """D29: the cut protocol - t4 mini-sweep, then the paper preset."""
+    monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path)
+    sw = run_timing.configs("paper-t4sweep", [1], 3)
+    assert [c["id"] for c in sw] == [
+        f"sweep__sat-3l-sm__s256b{b}int8pc__t4" for b in (8, 16, 32, 64)]
+    # an int8pc-only t4 sweep decides the t4 batch
+    for b, s in ((8, 30.0), (16, 20.0), (32, 25.0), (64, 28.0)):
+        (tmp_path / f"sweep__sat-3l-sm__s256b{b}int8pc__t4.json").write_text(
+            json.dumps({"median_perf_s": s}), encoding="utf-8")
+    assert run_timing.best_batch("sat-3l-sm", 4)[0] == 16
+    cs = run_timing.configs("paper", [1], 3)
+    ids = [c["id"] for c in cs]
+    assert "fastsat__sat-3l-sm__s256b16int8pc__t4" in ids
+    assert "fastsat__sat-3l-sm__s256b16fp32__t4" in ids
+    assert "wtpsplit__sat-3l-sm__s64b32__t1" in ids
+    assert not any("sat-12l-sm" in i or "__t8" in i for i in ids)
+    assert not any(c["kind"] == "fastsat" and c["stride"] != 256 for c in cs)
+    assert {c["model"] for c in cs if c["kind"] == "fastsat"} == {
+        "sat-3l-sm", "sat-1l-sm", "sat-3l"}
+    assert all(c["texts"] in ("bench12clean", "latency") for c in cs)
+
+
 # ---------------------------------------------------------------------------
 # 2. --bytestudent parity with final_eval
 # ---------------------------------------------------------------------------

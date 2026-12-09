@@ -439,6 +439,66 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
     return out
 
 
+# D29 (9 Dec): the protocol cut to what the paper needs.
+#   "paper-t4sweep": batch mini-sweep at 4 threads for the speed reference
+#       (fastsat sat-3l-sm s256 int8pc, batches 8/16/32/64, bench10clean,
+#       sweep__ ids so best_batch() picks it up).
+#   "paper": the claim pair at 1 and 4 threads (sat-3l-sm s256 fp32 and
+#       int8pc at the swept batch), the Pareto figure's 1-thread points
+#       (sat-1l-sm and sat-3l s256 int8pc), the wtpsplit library default
+#       as a 1-thread speed line, latency at 1 thread for sat-3l-sm int8pc,
+#       D25's subword cost at 1 thread (tokenizer, s1_4L_d256_w128 int8),
+#       plus every --bytestudent (fp32 + int8 at 1 and 4 threads, latency
+#       at 1 thread).  Without --bytestudent it is the SaT side only.
+PAPER_T4_BATCHES = [8, 16, 32, 64]
+
+
+def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
+    out: list[dict] = []
+    sat3 = "sat-3l-sm"
+    if preset == "paper-t4sweep":
+        for batch in PAPER_T4_BATCHES:
+            out.append(dict(kind="fastsat", model=sat3, stride=256,
+                            batch=batch, threads=4, reps=reps,
+                            texts="bench10clean", onnx="perchannel",
+                            id=f"sweep__{sat3}__s256b{batch}int8pc__t4"))
+        return out
+    if not bytestudents:
+        out.append(dict(kind="wtpsplit", model=sat3, stride=64, batch=32,
+                        threads=1, reps=reps, texts="bench12clean",
+                        onnx="fp32", id=f"wtpsplit__{sat3}__s64b32__t1"))
+        for threads in (1, 4):
+            batch, src = best_batch(sat3, threads)
+            for onnx, tag in (("fp32", "fp32"), ("perchannel", "int8pc")):
+                out.append(dict(kind="fastsat", model=sat3, stride=256,
+                                batch=batch, threads=threads, reps=reps,
+                                texts="bench12clean", onnx=onnx,
+                                batch_source=src,
+                                id=f"fastsat__{sat3}__s256b{batch}{tag}"
+                                   f"__t{threads}"))
+        for model in ("sat-1l-sm", "sat-3l"):
+            batch, src = best_batch(model, 1)
+            out.append(dict(kind="fastsat", model=model, stride=256,
+                            batch=batch, threads=1, reps=reps,
+                            texts="bench12clean", onnx="perchannel",
+                            batch_source=src,
+                            id=f"fastsat__{model}__s256b{batch}int8pc__t1"))
+        out.append(dict(kind="fastsat", model=sat3, stride=256, batch=32,
+                        threads=1, reps=30, texts="latency",
+                        onnx="perchannel",
+                        batch_source="latency protocol (fixed b32)",
+                        id=f"fastsat__{sat3}__s256b32int8pc__latency__t1"))
+        stu_dir = c2.OUT / "students"
+        out += [c for c in _subword_configs(stu_dir, [1], reps)
+                if c["onnx"] in ("none", "int8")]
+        return out
+    for threads in (1, 4):
+        out += _bytestudent_configs(bytestudents, threads, reps,
+                                    "bench12clean", latency=False)
+    out += _bytestudent_configs(bytestudents, 1, 30, "latency", latency=True)
+    return out
+
+
 def configs(preset: str, threads_list: list[int], reps: int,
             bytestudents: list | None = None) -> list[dict]:
     out: list[dict] = []
@@ -446,6 +506,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
     stu_dir = c2.OUT / "students"
     ckpt = c2.ROOT / "results" / "runs" / "pilot-aug" / "best.pt"
     bytestudents = bytestudents or []
+    if preset in ("paper", "paper-t4sweep"):
+        return _paper_configs(preset, reps, bytestudents)
     if preset in ("final", "final-reduced"):
         return _final_configs(preset, threads_list, reps, bytestudents)
     if preset == "final-subword":
@@ -1003,7 +1065,8 @@ def main() -> None:
     ap.add_argument("--preset", choices=["headline", "full", "final",
                                          "final-reduced",
                                          "final-batchsweep",
-                                         "final-subword"],
+                                         "final-subword", "paper",
+                                         "paper-t4sweep"],
                     default="headline")
     ap.add_argument("--threads", nargs="+", type=int, default=None,
                     help="thread counts (default: 1 4 8 for the final "
@@ -1039,7 +1102,7 @@ def main() -> None:
     global TIMING_DIR
     if args.timing_dir is not None:
         TIMING_DIR = args.timing_dir
-    elif args.preset.startswith("final"):
+    elif args.preset.startswith(("final", "paper")):
         TIMING_DIR = FINAL_TIMING_DIR
 
     if args.threads is None:
