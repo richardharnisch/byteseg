@@ -3,6 +3,35 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
+## Plan now (22:30 UTC, Wed 9 Dec): option A (owner decision, OWNER_ACTION_NEEDED item 7)
+
+**D38 (owner decision, 9 Dec 23:20 CET = 22:20 UTC): option A with the
+67 MB lookup-table student (hash, as D36 chose).** The claim is now the
+owner's fallback (BRIEF Section 9 item 1). It is a speed-accuracy result
+against optimized SaT and the fast common tools, with CIs. It states that
+10x at SaT's accuracy was not reached, and that lookup memory moved
+accuracy (+2.6 clean, +22 noisy on dev at equal compute) while a larger
+teacher, a wider network and a larger table did not. The test tables
+report every tool with its CI, the anySeg tie included. Lead's factual
+note in item 7: anySeg is rule based, not neural; the decision rests on
+the best tool by clean macro (Punkt), so it is unaffected.
+
+Plan, no further owner questions:
+1. Desktop (wakes 07:00 UTC 10 Dec): the remaining 38 phase-2 label units
+   (about 2.5 h), then `seq_p2.sh` trains three seeds of `hash` on 81
+   languages (two at a time), exports them, and applies the D35
+   threshold on dev.
+2. Codeserver: `scripts/final_eval/final_student_eval.sh hash 0 1 2`, the
+   one logged test evaluation per seed (main cells, SEPP, tweets, pairs),
+   compared with SaT fp32 and with every tool on test.
+3. Speed tables: the final seed-0 export timed at 1 and 4 threads in a
+   timing window (D31), against the optimized SaT frontier at the same
+   thread counts; the tool speeds (D37) in the morning window; the
+   model-share profile (`profile_bytestudent.py`).
+4. Paper reframed around the evidence; review rounds 1 and 2 (Vibe,
+   mistral-large-4-0, thinking high) as soon as each draft exists; release
+   checks; BRIEF Section 9.
+
 ## Plan now (21:30 UTC, Wed 9 Dec): Phase-1 decision is "report to owner" (OWNER_ACTION_NEEDED item 7)
 
 **byte-4x-hash2-t3l (D36 candidate) finished.** It was trained at

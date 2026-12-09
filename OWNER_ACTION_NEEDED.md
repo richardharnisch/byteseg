@@ -1,7 +1,7 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. **Item 7 (added 9
-December, 21:30 UTC) needs your decision; it blocks the primary claim.**
+Written 8 December 2026 by the lead orchestrator. Item 7 (added 9 December,
+21:30 UTC) is answered: option A (owner, 23:20 CET).
 Item 6 (added 9 December) is answered (decisive runs first). Item 0 is
 resolved.
 Item 1 is no longer needed (update below). Item 2 is needed before the
@@ -282,7 +282,31 @@ against optimized SaT and the tools, with CIs, stating plainly that 10x
 at SaT's accuracy was not reached and why); else -> report to the owner
 with the numbers. No further question to the owner before that.
 
-## 7. DECISION NEEDED: no student reaches SaT's accuracy, and option A misses my stricter tools rule by one tool (added 9 December, 21:30 UTC; blocks the primary claim)
+## 7. ANSWERED (owner, 9 December, 23:20 CET): option A with the 67 MB lookup-table student. Originally: no student reaches SaT's accuracy, and option A misses my stricter tools rule by one tool (added 9 December, 21:30 UTC)
+
+**Owner's answer (9 December 2026, 23:20 CET = 22:20 UTC), recorded by
+the lead:** option A, with the 67 MB lookup-table student (hash, as D36
+chose). The owner's rule compares against the fast tools; the student
+clearly beats Punkt, the best tool by clean macro (+3.64 [+3.19, +4.11]),
+and the other fast tools except the anySeg tie. Keeping the stricter
+pre-registered rule and reporting, instead of overriding it, was
+confirmed as right. The anySeg tie is reported in the test tables. The
+lead proceeds without further questions: three seeds of the final
+student on all 81 languages, the one logged test evaluation per seed,
+the speed tables, the paper, two review rounds, release checks, then
+BRIEF Section 9. The paper is framed around what the evidence shows:
+lookup memory moved accuracy (+2.6 clean, +22 noisy at equal compute);
+a larger teacher, a wider network and a larger table did not.
+
+*Lead's factual note (does not change the decision):* the answer calls
+anySeg a neural segmenter. anySeg 0.5.0 is rule based: a Rust core with
+per-language rules and abbreviation lists, no model files and no Python
+dependencies (its PyPI description; `scripts/baselines/adapter_anyseg.py`:
+"rules + per-language lists, no model"). The decision does not depend on
+this, because the owner's wording names the best tool by clean macro,
+which is Punkt. The paper therefore describes anySeg as rule based and
+states the tie: the student clearly beats nine of the ten fast tools and
+ties anySeg on its two languages.
 
 **Result of your three decisive runs** (dev, 20 languages, paired block
 bootstrap with 10,000 resamples; files in `results/phase1/`, decision in
