@@ -14,6 +14,17 @@ alone on their machine; each review round as soon as its draft exists
 of 8 Dec below. (m) measured, (e) estimate to be replaced by a
 measurement.
 
+Night schedule (owner 11:40 CET, BRIEF Section 3, `70f34a1`): every day
+22:00 to 07:00 UTC codeserver is capped (no timing) and the desktop
+sleeps (S3), waking itself at 07:00 UTC; sleep freezes WSL jobs, so
+desktop jobs may run through the night frozen (still resumable). Both of
+the owner's tests (hibernation 10:03 to 10:15, sleep 10:21 to 10:25 UTC)
+left the leg-1 driver, the GPU labeller and the CPU evaluation running.
+Timing block 1 (`paper_timing.sh`, since 10:28:54 UTC): `paper-t4sweep`
+then `paper`, both at 3 repetitions (as the batch sweep; the setup
+section's "five" changes to three), accuracy workers paused by the stop
+file.
+
 Owner test, 9 Dec 10:03 to about 10:11 UTC: the desktop hibernates
 (scheduled wake at 10:09 UTC) to test the new night schedule (desktop
 hibernates daily 22:00 to 07:00 UTC and wakes by itself; codeserver capped
