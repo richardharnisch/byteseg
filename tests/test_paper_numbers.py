@@ -112,11 +112,32 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
         {"by_source": {"sateval": {"n_sampled": 1000, "n_eligible": 800,
                                    "n_flagged_eligible": 796}}}),
         encoding="utf-8")
-    # G0b summary row of SaT's library defaults (synthetic value)
-    (tmp_path / "results/speed2/timing").mkdir(parents=True)
-    (tmp_path / "results/speed2/timing/summary.json").write_text(json.dumps(
-        {"rows": [{"id": "wtpsplit__sat-3l-sm__s64b32__t1",
-                   "chars_per_s_median": 797.4}]}), encoding="utf-8")
+    # D31 timing records (synthetic values): SaT's library defaults, the
+    # optimized SaT, D25's subword student and its tokenizer
+    td = tmp_path / "results/speed2/timing_d31"
+    td.mkdir(parents=True)
+    for cid, cps in (("wtpsplit__sat-3l-sm__s64b32__t1", 797.4),
+                     ("fastsat__sat-3l-sm__s256b1int8pc__t1", 6000.0),
+                     ("student__s1_4L_d256_w128__int8__t1", 15000.0),
+                     ("tokenizer__xlmr-offsets__t1", 1500000.0)):
+        (td / f"{cid}.json").write_text(json.dumps(
+            {"id": cid, "chars_per_s_median": cps, "texts": "bench12clean",
+             "chars": 238643,
+             "per_slice_chars": {f"L{i}__clean": 1 for i in range(12)}}),
+            encoding="utf-8")
+    # Phase-1 dev compares (synthetic values; same reference in each)
+    g1 = tmp_path / "results/phase1/g1"
+    g1.mkdir(parents=True)
+    for s, ca in (("byte-4x-t3l", 0.80), ("byte-4x-t12l", 0.79),
+                  ("byte-4x-hash-t3l", 0.85)):
+        var = lambda a, b: {"macro_a": a, "macro_b": b, "point": a - b,
+                            "ci_low": a - b - 0.003, "ci_high": a - b + 0.003,
+                            "cells": [["en", "ud", "clean"],
+                                      ["de", "ud", "clean"]]}
+        (g1 / f"{s}__vs__sat-3l-sm_fp32.json").write_text(json.dumps(
+            {"variants": {"clean": var(ca, 0.90),
+                          "sacrene": var(ca - 0.5, 0.65)}}),
+            encoding="utf-8")
     # G0a compare_released outputs (synthetic values)
     repro = tmp_path / "results/sateval/repro"
     repro.mkdir(parents=True)
@@ -175,6 +196,14 @@ def test_collect_macros_synthetic(tmp_path):
     assert macros["HwOnnxRuntimeVersion"] == "9.9.9"
     assert macros["HwPyTorchVersion"] == "1.0"
     assert macros["HwTransformersVersion"] == "2.0"
+    assert macros["SatDefaultOneThreadCps"] == "797"
+    assert macros["SubwordSpeedupOverSat"] == "2.5"
+    assert macros["SubwordTokenizerSharePct"] == "1"
+    assert macros["SpeedBenchChars"] == "238{,}643"
+    assert macros["SpeedBenchLangs"] == "12"
+    assert macros["DevNumLangs"] == "2"
+    assert macros["DevHashClean"] == "85"
+    assert macros["DevHashCleanDiff"] == "$-$5.00"
 
 
 def test_recall_audit_anchored_to_first_self_audit(tmp_path):
