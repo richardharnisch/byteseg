@@ -146,8 +146,10 @@ class ByteStudentConfig:
     @property
     def receptive_field(self) -> int:
         rf = 1 + sum((3 - 1) * d for d in self.dilations)
-        if self.variant == "hash":   # n-grams reach n-1 bytes further left
-            rf += max(int(n) for n in self.hash_orders) - 1
+        if self.variant == "hash":
+            # n-grams reach n-1 bytes further LEFT; MicroSplit's margins are
+            # symmetric (odd RF), so the declared field grows on both sides
+            rf += 2 * (max(int(n) for n in self.hash_orders) - 1)
         return rf
 
     def hash_dict(self) -> dict:
@@ -304,8 +306,10 @@ class HashByteFC(nn.Module):
         return self.head(h).squeeze(1)
 
     def receptive_field(self) -> int:
+        # symmetric declaration of the (left-only) n-gram reach, see
+        # ByteStudentConfig.receptive_field
         return (1 + sum((3 - 1) * d for d in self.dilations)
-                + max(self.hash_orders) - 1)
+                + 2 * (max(self.hash_orders) - 1))
 
 
 class GatedByteFC(nn.Module):

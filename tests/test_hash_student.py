@@ -57,7 +57,9 @@ def test_config_roundtrip_rf_macs():
         {**arch, "variant": "hash", "threshold": 0.4, "name": "hash_t"})
     assert rebuilt == CFG
     model = bs.build_model(CFG, seed=0)
-    assert model.receptive_field() == CFG.receptive_field == 1 + 2 * 7 + 5
+    # conv field 15, n-gram reach 5 bytes to the left, declared on both
+    # sides (MicroSplit's margins are symmetric; odd RF)
+    assert model.receptive_field() == CFG.receptive_field == 1 + 2 * 7 + 2 * 5
     res = bs.ByteStudentConfig(dim=8, width=24, dilations=(1, 2, 4))
     assert bs.per_byte_macs(CFG) == bs.per_byte_macs(res) + 8 * 24
     # res/gate dicts are unchanged by D34
