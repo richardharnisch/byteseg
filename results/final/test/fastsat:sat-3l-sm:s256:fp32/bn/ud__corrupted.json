@@ -1,0 +1,117 @@
+{
+ "system": "fastsat:sat-3l-sm:s256:fp32",
+ "system_id": "fastsat:sat-3l-sm:s256:fp32",
+ "lang": "bn",
+ "dataset": "ud",
+ "variant": "corrupted",
+ "threshold": 0.25,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/bn/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "7090ad3fa48235c075cac4f1cd793f431556f5b8cda0cf6f31f13c3a16a05107",
+ "n_sentences": 56,
+ "n_chars": 1209,
+ "f1": 0.4578313253012048,
+ "precision": 0.5757575757575758,
+ "recall": 0.38,
+ "seconds": 0.18909574300050735,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+   "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
+   "bytes": 427756189
+  }
+ },
+ "predicted_offsets": [
+  19,
+  42,
+  67,
+  79,
+  139,
+  145,
+  164,
+  201,
+  220,
+  342,
+  348,
+  356,
+  410,
+  414,
+  426,
+  431,
+  440,
+  452,
+  466,
+  492,
+  529,
+  573,
+  604,
+  615,
+  653,
+  682,
+  701,
+  706,
+  733,
+  900,
+  934,
+  991,
+  1052,
+  1095,
+  1209
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 4,
+   "fp": 3,
+   "fn": 5
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 3,
+   "fn": 7
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 4,
+   "fp": 5,
+   "fn": 5
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 5,
+   "fp": 3,
+   "fn": 4
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 6,
+   "tp": 1,
+   "fp": 0,
+   "fn": 4
+  }
+ ],
+ "model_precision": "fp32",
+ "int8_variant": null,
+ "onnx_file": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+ "split": "test",
+ "git_commit": "6295406d7f2888b890297bcfc416e36e6d8e2e84",
+ "command_line": "scripts/final_eval/run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 4"
+}
