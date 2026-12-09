@@ -320,6 +320,32 @@ Decision (owner's rule, fixed now): a student passes G1 -> primary claim
 continues; else the best student clearly beats every tool in (b) on
 clean dev -> option A; else -> report to the owner with the numbers.
 
+Threshold diagnostic (byte-4x-t3l, 13:57 UTC; dev cells of G1, scratch
+only, selects nothing). Macro over the 20 languages, F1 x 100:
+
+| threshold | 0.05 | 0.1 | 0.2 | 0.3 | 0.4 | 0.55 (selected) |
+|---|---|---|---|---|---|---|
+| clean | 71.55 | 78.26 | 82.51 | 83.55 | 83.31 | 82.74 |
+| sacrene | 30.97 | 36.72 | 33.93 | 28.18 | 23.18 | 18.47 |
+| Thai OPUS100 clean | 64.7 | 65.8 | 65.0 | 55.2 | 38.2 | 24.0 |
+
+0.55 reproduces the G1 cells exactly. Best threshold per cell (an
+optimistic upper bound): clean 85.33 vs SaT fp32 89.56 (-4.23), sacrene
+38.59 vs 64.59 (-26.00). Reading:
+- The clean gap is mostly missing signal. Calibration accounts for at
+  most 2.6 of 6.8 points, and no threshold passes G1 for this student.
+- The noisy gap is missing signal.
+- Thai's -50 is mostly calibration: the threshold is selected on UD dev
+  text, and Thai has no UD treebank, so Thai is not among the
+  `--dev-langs`. At 0.1 Thai reaches 65.8, and its best-cell gap to SaT
+  is -8.2.
+
+The decisive comparisons use each student's exported threshold, as
+D34 fixed. A threshold selected on a set with unpunctuated text and
+no-UD languages is a change for a final student. It is recorded, with
+its selection set, before that student's test evaluation, never chosen
+on these cells.
+
 **D33 (12:57 UTC, 9 Dec, before leg 2's or this run's result): first
 steady-state speeds (D31), a correction to D32, and the size lever at
 its admissible maximum.** `results/speed2/timing_d31/` (block 2b,
