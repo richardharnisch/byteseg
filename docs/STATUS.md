@@ -267,6 +267,27 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D30 (10:57 UTC, 9 Dec, before any leg-1 student is trained): G1 on the
+first student, and the GPU order for today.** Leg 1 attempt 3 failed at
+10:49:45 UTC building the training corpus (clean->sacrene alignment on
+Arabic web text, a comma before a combining mark); fixed in `dfb682a`
+(misaligned training pieces dropped and counted; evaluation unchanged),
+attempt 4 launched at 10:56:15 UTC on `dfb682a` (labels and data reused).
+Rules, fixed now:
+- G1 is decided on byte-4x-t3l alone as soon as it is exported
+  (`g1_fast.sh`: dev cells on the desktop CPU, compare against fastsat
+  sat-3l-sm s256 fp32 (gate: clean lower bound above -0.5) and int8pc;
+  its speed in a codeserver timing block: 10x the measured int8pc
+  sat-3l-sm at 1 and 4 threads).
+- When byte-4x-t3l is exported the GPU goes to the all-language labels
+  (D26); the leg-1 driver is stopped before byte-2x-t3l trains, which
+  becomes optional (rerun later only if time allows, as the size
+  ablation).
+- If byte-4x-t3l passes G1, the all-language student uses its recipe
+  (size 4x, teacher sat-3l-sm, its schedule) with seeds 0, 1, 2. If it
+  fails, the next lever is the teacher (leg 2, sat-12l-sm) or a longer
+  schedule, decided on the 4x dev curves; the new estimate goes here.
+
 **D29 (09:48 UTC, 9 Dec, owner's 11:00 CET note; before any of the runs it
 names): the protocol is cut to what the paper's claim, tables and Pareto
 figure need.** Point B is dropped (owner).
