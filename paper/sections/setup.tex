@@ -37,7 +37,10 @@ OPUS-100 validation pairs, Ersatz development sets), from which every
 sentence that also occurs in a test set is removed. Each final
 configuration was run on the test sets once, and the log of these runs
 is released.
-% TODO(scope): languages covered by the claim and why (one consumer GPU).
+The student covers all \FinalNumLangs{} languages of the benchmark. Its
+teacher targets come from \FinalLabelCharsPerLangM{} million characters
+of web text per language (\FinalLabelCharsTotalB{} billion in total),
+a cap set by labelling time on one consumer GPU.
 
 \paragraph{Statistics.}
 Confidence intervals come from a paired bootstrap with 10,000 resamples

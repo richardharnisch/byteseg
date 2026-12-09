@@ -11,9 +11,11 @@ differently. We make no claim about GPU throughput.
 All teacher labelling and student training ran on one consumer GPU with
 6\,GB of memory. This limited the amount of teacher-labelled text, the
 number of architectures we could train, and the number of seeds.
-% TODO(scope): languages, characters per language, and what the claim
-% does and does not cover; per-language results are in the appendix.
-Languages with little web text, and scripts whose characters take
+The student saw \FinalLabelCharsPerLangM{} million characters of
+teacher-labelled web text per language, the same for every language;
+gold sentences exist only for languages with a Universal Dependencies
+treebank. Per-language results are in the appendix. Scripts whose
+characters take
 several bytes, so that a byte model sees fewer of them within its
 receptive field, may lose more accuracy than the macro average shows.
 

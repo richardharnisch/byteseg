@@ -429,6 +429,35 @@ def speed_bench12_macros(root: Path) -> list[Macro]:
     ]
 
 
+PHASE2_LABEL_PLAN = Path("results/phase2/label_plan.json")
+
+
+def phase2_data_macros(root: Path) -> list[Macro]:
+    """The final students' teacher-labelled web text: languages, the
+    per-language cap and the total (results/phase2/label_plan.json, the
+    labeller's plan; one unit per language)."""
+    rel = PHASE2_LABEL_PLAN
+    doc = _read_json(root / rel)
+    units = _field(doc, "units", rel, "label plan")
+    langs = sorted({u["lang"] for u in units})
+    if len(langs) != len(units):
+        raise ValueError(f"{rel}: expected one unit per language")
+    caps = {int(u["label_chars_cap"]) for u in units}
+    if len(caps) != 1:
+        raise ValueError(f"{rel}: per-language caps differ: {sorted(caps)}")
+    cap = caps.pop()
+    total = sum(int(u["chars"]) for u in units)
+    return [
+        Macro("FinalNumLangs", str(len(langs)), str(rel),
+              "distinct units[].lang", "Training data"),
+        Macro("FinalLabelCharsPerLangM", fmt_float(cap / 1e6, 1), str(rel),
+              "units[].label_chars_cap / 10^6 (equal for every language)",
+              "Training data"),
+        Macro("FinalLabelCharsTotalB", fmt_float(total / 1e9, 2), str(rel),
+              "sum of units[].chars / 10^9, 2 decimals", "Training data"),
+    ]
+
+
 def subword_cost_macros(root: Path) -> list[Macro]:
     """D25: the subword student kept from G0b (s1_4L_d256_w128, int8) and
     the tokenizer-plus-offset-mapping call it makes, 1 thread,
@@ -567,6 +596,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += sat_default_speed_macros(root)
     macros += subword_cost_macros(root)
     macros += speed_bench12_macros(root)
+    macros += phase2_data_macros(root)
     macros += phase1_ablation_macros(root)
 
     seen: set[str] = set()

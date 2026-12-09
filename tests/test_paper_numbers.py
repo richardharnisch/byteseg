@@ -125,6 +125,12 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
              "chars": 238643,
              "per_slice_chars": {f"L{i}__clean": 1 for i in range(12)}}),
             encoding="utf-8")
+    # final students' label plan (synthetic: 3 languages, cap 2M)
+    (tmp_path / "results/phase2").mkdir(parents=True)
+    (tmp_path / "results/phase2/label_plan.json").write_text(json.dumps(
+        {"units": [{"lang": l, "unit": 0, "chars": 2_000_100,
+                    "label_chars_cap": 2_000_000}
+                   for l in ("en", "de", "fr")]}), encoding="utf-8")
     # Phase-1 dev compares (synthetic values; same reference in each)
     g1 = tmp_path / "results/phase1/g1"
     g1.mkdir(parents=True)
@@ -204,6 +210,9 @@ def test_collect_macros_synthetic(tmp_path):
     assert macros["DevNumLangs"] == "2"
     assert macros["DevHashClean"] == "85"
     assert macros["DevHashCleanDiff"] == "$-$5.00"
+    assert macros["FinalNumLangs"] == "3"
+    assert macros["FinalLabelCharsPerLangM"] == "2"
+    assert macros["FinalLabelCharsTotalB"] == "0.01"
 
 
 def test_recall_audit_anchored_to_first_self_audit(tmp_path):

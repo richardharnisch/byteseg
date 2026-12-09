@@ -64,6 +64,11 @@
 \newcommand{\ReproCorrReleased}{60.40} % results/sateval/repro/compare_sat-3l_sacrene.json: G0a corrupted: the authors' released macro F1
 \newcommand{\ReproCorrLangsWithin}{4} % results/sateval/repro/compare_sat-3l_sacrene.json: G0a corrupted: languages within 0.5 points
 
+% --- Training data -------------------------------------------------------
+\newcommand{\FinalNumLangs}{81} % results/phase2/label_plan.json: distinct units[].lang
+\newcommand{\FinalLabelCharsPerLangM}{20} % results/phase2/label_plan.json: units[].label_chars_cap / 10^6 (equal for every language)
+\newcommand{\FinalLabelCharsTotalB}{1.62} % results/phase2/label_plan.json: sum of units[].chars / 10^9, 2 decimals
+
 % --- Phase-1 dev ---------------------------------------------------------
 \newcommand{\DevNumLangs}{20} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells
 \newcommand{\DevSatClean}{89.6} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)
