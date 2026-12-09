@@ -284,6 +284,16 @@ the reproduction command tested in a fresh clone.
 - [ ] Licence decided (compatible with SaT's MIT and the training
       data terms; `docs/ARR_CHECKLIST.md` B2 TODO).
 - [ ] `pip install .` works in a fresh clone of the released tree.
+      `scripts/release/fresh_clone_check.sh MODEL_DIR` does the whole
+      check and exits 0 on PASS. It clones origin, makes a new venv
+      without the research extras, runs `pip install .`, then runs the
+      installed `microsplit split --offsets` on a multilingual sample.
+      The output must equal the in-tree segmenter's byte for byte.
+      - PASS on 9 Dec 2026, 19:27 UTC, clone `0b32c2f`, with the
+        Phase-1 hash student packaged by `package_model.py` (67.9 MB;
+        13 sentences; numpy 2.5.5, onnxruntime 1.32.0, tokenizers
+        0.23.3).
+      - Repeat it with the final packaged model.
 - [ ] The one-command reproduction of the main table and the speed
       table from the released checkpoints passes in that clone.
 - [ ] Release checks green: `bash scripts/release/check_all.sh`
