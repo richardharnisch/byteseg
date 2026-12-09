@@ -89,6 +89,14 @@ machine is now available (see below).
   see the repository. Pull and push through the deploy-key SSH alias
   `git@github-sat-cascade:richardharnisch/sat-cascade.git`.
 - `uv` is at `~/.local/bin/uv`.
+- Quiet hours: codeserver's fans are loud, so the owner may cap its CPU at
+  night (turbo off, lower frequency ceiling) with
+  `~/sat-cascade-staging/quiet.sh`; a scheduled job lifts the cap in the
+  morning, and a reboot lifts it too. `~/sat-cascade-staging/quiet.sh status`
+  shows what is in effect. While the CPU is capped, jobs run slower and
+  accuracy results are unaffected, but **no speed measurement is valid**:
+  do not run timing for the paper then, and discard any taken under the cap.
+  Do not change the power settings yourself.
 
 ### Second machine: `desktop`
 
@@ -96,6 +104,20 @@ Since 8 December you also have `ssh desktop` (Tailscale). It is the owner's
 own desktop: Windows 11 with WSL2 Ubuntu 26.04, user `richard` inside WSL.
 Treat it as a shared personal machine: check that it is free before heavy
 work, and expect it to be used or to reboot.
+
+**Availability.** The desktop stands in the owner's bedroom. The owner
+switches it off at night and whenever it is in the way, without warning, and
+switches it on again later (usually the next morning). It is not available
+while it is off, and nothing can wake it remotely. Consequences:
+
+- Before using it, check that it answers: `dsh <<< true` fails within about
+  10 seconds when it is off.
+- A shutdown kills everything running in WSL. Anything you run there must
+  checkpoint and resume, as on codeserver after a reboot. tmux sessions do
+  not survive either.
+- When it is off, do not wait for it: continue with work on codeserver
+  (CPU jobs, evaluation, writing, reviews), and resume the desktop work once
+  `dsh` reaches it again.
 
 | | |
 |---|---|
