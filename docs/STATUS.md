@@ -408,6 +408,25 @@ the student by 25 to 62 points per language (en 53.1 vs 2.8). Whatever
 the outcome, the paper reports this: at comparable speed, a tool built
 for unpunctuated text is far better on noisy input than this student.
 
+byte-4x-hash-t3l start (9 Dec, desktop). Two refusals before the run
+started, both caught by guards; nothing trained on wrong data:
+- 15:43 UTC: the cache identity differed only in `decontam.index_dir`.
+  Leg 1 passed the decontamination index as an absolute path and my
+  launcher as a relative one; the index sha256 was identical. The
+  launchers now pass the absolute path (`hash_train3.sh`,
+  `seq_after_leg2.sh`, `p2_train2.sh`).
+- 15:49 UTC: the trainer, running from the worktree, resolves
+  `data/sateval/wtpsplit_repo` against its own repo, and the worktree
+  lacked the untracked data. Those directories are now symlinked into
+  the worktree.
+Training since 15:51 UTC, beside leg 2's byte-4x-t12l (training since
+15:43). Cache reused ("identity matches": 208,095 entries, 733,838,588
+bytes). Desktop RAM is tight but steady: about 880 MiB available, swap
+full; trainer RSS is 4.2 GB for leg 2 and 2.3 GB for the hash run.
+Early UD-dev criterion (clean F1, monitoring only): hash 0.9381 / 0.9416
+at steps 500 / 1,000, vs byte-4x-t3l 0.9227 / 0.9295 at the same steps
+(byte-4x-t3l's best: 0.9463 at step 9,000).
+
 Teacher for the 81-language labels (rule fixed 15:04 UTC, before leg 2's
 result). sat-12l-sm costs about 12.5 min of GPU per language and
 sat-3l-sm about 4.2 min. For the 61 non-P1 languages that is 12.7 h vs
