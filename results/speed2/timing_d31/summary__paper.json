@@ -1,47 +1,87 @@
 {
  "rows": [
   {
-   "id": "bytestudent__byte-4x-hash-t3l__fp32__t1",
+   "id": "bytestudent__byte-w120-t3l__fp32__t1",
    "kind": "bytestudent",
    "onnx": "fp32",
    "threads": 1,
-   "chars_per_s_median": 108163.7955289741,
-   "chars_per_s_min": 107919.27613049632,
-   "chars_per_s_max": 108184.22770929601,
+   "chars_per_s_median": 80212.76960835599,
+   "chars_per_s_min": 78699.77771720715,
+   "chars_per_s_max": 80890.10468583631,
    "latency_ms": null,
    "per_script_chars_per_s": {
-    "Latin": 170179.4070370486,
-    "Cyrillic": 98199.64457334933,
-    "Devanagari": 69292.20644318254,
-    "Hangul": 72127.84006267466,
-    "CJK": 63534.461129416806
+    "Latin": 126597.7531309838,
+    "Cyrillic": 71849.021697962,
+    "Devanagari": 51803.78006338458,
+    "Hangul": 53286.00454375142,
+    "CJK": 46902.194661584566
    },
-   "peak_rss_kb": 586868,
-   "model_size_mb": 67.945749,
-   "model_load_s": 1.0027117439894937
+   "peak_rss_kb": 461124,
+   "model_size_mb": 1.24856,
+   "model_load_s": 0.7455075239995494
   },
   {
-   "id": "bytestudent__byte-4x-hash-t3l__fp32__t4",
+   "id": "bytestudent__byte-4x-hash2-t3l__fp32__t1",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": 107349.0617940487,
+   "chars_per_s_min": 105657.65823791041,
+   "chars_per_s_max": 108453.76100865599,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 169162.73130621016,
+    "Cyrillic": 97992.16741496726,
+    "Devanagari": 69243.11745119981,
+    "Hangul": 71902.81542711821,
+    "CJK": 62416.2754316758
+   },
+   "peak_rss_kb": 718316,
+   "model_size_mb": 135.066383,
+   "model_load_s": 1.2745890950027388
+  },
+  {
+   "id": "bytestudent__byte-w120-t3l__fp32__t4",
    "kind": "bytestudent",
    "onnx": "fp32",
    "threads": 4,
-   "chars_per_s_median": 220821.2251005327,
-   "chars_per_s_min": 219255.48394398732,
-   "chars_per_s_max": 221105.23710224085,
+   "chars_per_s_median": 170101.93165514956,
+   "chars_per_s_min": 169517.52147001622,
+   "chars_per_s_max": 170134.53987024343,
    "latency_ms": null,
    "per_script_chars_per_s": {
-    "Latin": 348217.4928508762,
-    "Cyrillic": 202687.3086565429,
-    "Devanagari": 142204.86275060434,
-    "Hangul": 147180.46291727643,
-    "CJK": 128375.26845951808
+    "Latin": 265074.6321585511,
+    "Cyrillic": 153967.0216034406,
+    "Devanagari": 110658.73169380763,
+    "Hangul": 113873.1230648983,
+    "CJK": 100178.27337540004
    },
-   "peak_rss_kb": 587468,
-   "model_size_mb": 67.945749,
-   "model_load_s": 1.217839410994202
+   "peak_rss_kb": 461740,
+   "model_size_mb": 1.24856,
+   "model_load_s": 0.8608666149957571
   },
   {
-   "id": "bytestudent__byte-4x-hash-t3l__fp32__latency__t1",
+   "id": "bytestudent__byte-4x-hash2-t3l__fp32__t4",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 4,
+   "chars_per_s_median": 216263.48026470662,
+   "chars_per_s_min": 216110.94999349568,
+   "chars_per_s_max": 217548.72914645178,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 341753.78453207953,
+    "Cyrillic": 197799.12122570068,
+    "Devanagari": 139793.73647041328,
+    "Hangul": 144633.6908045354,
+    "CJK": 126002.64524697943
+   },
+   "peak_rss_kb": 718988,
+   "model_size_mb": 135.066383,
+   "model_load_s": 1.4421227340062615
+  },
+  {
+   "id": "bytestudent__byte-w120-t3l__fp32__latency__t1",
    "kind": "bytestudent",
    "onnx": "fp32",
    "threads": 1,
@@ -49,13 +89,30 @@
    "chars_per_s_min": null,
    "chars_per_s_max": null,
    "latency_ms": {
-    "prefix100": 1.4120140112936497,
-    "prefix1000": 5.745201022364199
+    "prefix100": 1.8585000070743263,
+    "prefix1000": 8.08838100056164
    },
    "per_script_chars_per_s": {},
-   "peak_rss_kb": 442232,
-   "model_size_mb": 67.945749,
-   "model_load_s": 1.158345003001159
+   "peak_rss_kb": 252696,
+   "model_size_mb": 1.24856,
+   "model_load_s": 0.9025925030000508
+  },
+  {
+   "id": "bytestudent__byte-4x-hash2-t3l__fp32__latency__t1",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": null,
+   "chars_per_s_min": null,
+   "chars_per_s_max": null,
+   "latency_ms": {
+    "prefix100": 1.5301080129574984,
+    "prefix1000": 6.255899992538616
+   },
+   "per_script_chars_per_s": {},
+   "peak_rss_kb": 639692,
+   "model_size_mb": 135.066383,
+   "model_load_s": 1.3849554150074255
   }
  ],
  "failures": [],

@@ -253,3 +253,34 @@ wrote results/speed2/timing_d31/summary__paper.json; failures: []
 === timing_block5.sh (PID 466197) stopped by the lead 2026-12-09T19:24:49Z while it waited (nothing pulled or timed): replaced by timing_block5b.sh, which waits for the 07:00 UTC window instead of refusing after 21:30 (hash2 runs at 0.58 s/step beside the labeller, so its export lands around 21:30 UTC)
 === timing_block5 queued 2026-12-09T19:24:50Z: byte-w120-t3l byte-4x-hash2-t3l
 === tools_timing queued 2026-12-09T19:35:09Z (after PID 474027)
+=== timing_block5: w120 done, hash2 done 2026-12-09T21:28:02Z
+total 1232
+drwxr-xr-x 2 richard richard    4096 Dec  9 19:18 .
+drwxrwxr-x 5 richard richard    4096 Dec  9 21:28 ..
+-rw-r--r-- 1 richard richard 1248560 Dec  9 19:18 model.onnx
+-rw-r--r-- 1 richard richard     908 Dec  9 19:18 student.json
+total 131916
+drwxr-xr-x 2 richard richard      4096 Dec  9 21:26 .
+drwxrwxr-x 6 richard richard      4096 Dec  9 21:28 ..
+-rw-r--r-- 1 richard richard 135066383 Dec  9 21:26 model.onnx
+-rw-r--r-- 1 richard richard      1029 Dec  9 21:26 student.json
+=== paper_timing.sh 2026-12-09T21:29:36Z (D29): stop file set; waiting for the accuracy workers to finish their languages
+=== timing '--preset paper --reps 3 --timing-dir results/speed2/timing_d31 --bytestudent results/speed2/bytestudents/byte-w120-t3l --bytestudent results/speed2/bytestudents/byte-4x-hash2-t3l' start (try 1) 2026-12-09T21:30:06Z commit e6fa2a7196f05228e11b101acfcb43720fef9f2e power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.58 0.31 0.55
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796851806.8159554}
+6 configurations, 6 to run
+[1/6] bytestudent__byte-w120-t3l__fp32__t1
+  ok (277s)
+[2/6] bytestudent__byte-4x-hash2-t3l__fp32__t1
+  ok (276s)
+[3/6] bytestudent__byte-w120-t3l__fp32__t4
+  ok (274s)
+[4/6] bytestudent__byte-4x-hash2-t3l__fp32__t4
+  ok (274s)
+[5/6] bytestudent__byte-w120-t3l__fp32__latency__t1
+  ok (2s)
+[6/6] bytestudent__byte-4x-hash2-t3l__fp32__latency__t1
+  ok (2s)
+wrote results/speed2/timing_d31/summary__paper.json; failures: []
+=== timing '--preset paper --reps 3 --timing-dir results/speed2/timing_d31 --bytestudent results/speed2/bytestudents/byte-w120-t3l --bytestudent results/speed2/bytestudents/byte-4x-hash2-t3l' exit 0 2026-12-09T21:48:32Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.18 3.79 2.43
+=== paper_timing.sh done 2026-12-09T21:48:32Z; accuracy workers resume
+=== timing_block5 done 2026-12-09T21:48:32Z

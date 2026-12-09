@@ -20,6 +20,30 @@ the G1 files and the tools gate are in `results/phase1/`.
   its speed is not timed. `p2_variant.txt` on the desktop is set to
   `hash` explicitly (it was absent, which also defaulted to hash).
 
+**Timing block 5b** (`timing_block5b.sh` -> `paper_timing.sh`, 21:29:36
+to 21:48:32 UTC, codeserver alone, CPU not capped; D31 fp32, bench12clean,
+3 reps; `results/speed2/timing_d31/bytestudent__byte-{w120-t3l,4x-hash2-t3l}__*`):
+
+| student | 1 thread chars/s | x optimized SaT (6,860) | 4 threads | x (12,575) |
+|---|---|---|---|---|
+| byte-w120-t3l | 80,213 | 11.7x | 170,102 | 13.5x |
+| byte-4x-hash2-t3l | 107,349 | 15.6x | 216,263 | 17.2x |
+
+w120 also misses D36's speed condition (80,213 < 82,321). Neither result
+changes D34 or D36. Afterwards, block 5b's built-in resume restarted the
+A11 tool loop, although A11 was complete; the loop only skipped cells
+(TEST_LOG.jsonl unchanged at 6,352 lines). The lead stopped it at
+21:49 UTC (own PIDs). `paper_timing.sh` now resumes the SaT test
+references only if they are incomplete (324 of 324 done).
+`secondary_refs3.sh` counted the idle waiters `timing_block5b.sh` and
+`tools_timing.sh` as timing, which would have kept it idle until
+tomorrow's timing ended. It was stopped while waiting (nothing had
+started) and replaced by `secondary_refs4.sh`, which counts only
+`paper_timing.sh`, `run_timing.py`, the stop file and A11 workers. Its
+SEPP run started at 21:50 UTC. `stride_dev.sh` waited on the old PID; it
+was stopped likewise and relaunched as `stride_dev2.sh`, after
+secondary_refs4.
+
 **D34 outcome** (`scripts/final_eval/phase1_decision.py`,
 `results/phase1/decision.json`, all five Phase-1 students): no student
 passes G1. The best student, byte-4x-hash-t3l, clearly beats the best

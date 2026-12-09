@@ -296,9 +296,9 @@ multiple of optimized SaT (sat-3l-sm int8, best batch) at 1 and 4 threads.
 |---|---|---|---|
 | byte student, 4x pilot cost | 82.74, -6.82 [-7.20, -6.55] | 18.47, -46.12 | 16.8x / 19.3x |
 | same, sat-12l-sm targets | 82.53, -7.03 [-7.40, -6.76] | 17.28, -47.31 [-48.13, -46.82] | same model as row 1 |
-| width 120 | 82.86, -6.70 [-7.09, -6.43] | 18.06, -46.53 [-47.37, -46.02] | timed 10 Dec |
+| width 120 | 82.86, -6.70 [-7.09, -6.43] | 18.06, -46.53 [-47.37, -46.02] | 11.7x / 13.5x |
 | + hashed n-gram table, 67 MB | 85.38, -4.18 [-4.48, -3.93] | 40.63, -23.96 [-24.71, -23.45] | 15.8x / 17.6x |
-| + larger table, 7 orders, 135 MB | 85.33, -4.23 [-4.53, -4.00] | 38.43, -26.16 [-26.92, -25.64] | timed 10 Dec |
+| + larger table, 7 orders, 135 MB | 85.33, -4.23 [-4.53, -4.00] | 38.43, -26.16 [-26.92, -25.64] | 15.6x / 17.2x |
 
 None passes G1; every lower bound misses -0.5 by 3.9 points or more.
 The lookup table is the only lever that moved accuracy much (+2.6
