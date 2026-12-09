@@ -3,8 +3,12 @@
 
 \paragraph{Why bytes.}
 % TODO(results): the subword students' end-to-end throughput against the
-% bar and the tokenizer-only throughput (P3 speed run, D7); the byte
-% student's share of time in the model vs pre/post-processing.
+% bar and the tokenizer-only throughput (final-subword preset, D25); say
+% tokenization dominates ONLY if tokenizer-only time >= half the S1
+% student's time at the same thread count, else attribute the cost to the
+% transformer over tokens and state that smaller subword students were not
+% tried; the byte student's share of time in the model vs
+% pre/post-processing.
 
 \paragraph{Text without punctuation.}
 % TODO(results): the noisy-text gap with its CI (final test evaluation),

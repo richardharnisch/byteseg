@@ -169,6 +169,34 @@ def test_preset_final_reduced_matrix():
             assert f"fastsat__{model}__s{stride}b32int8pc__t8" in ids
 
 
+def test_preset_final_subword_and_tokenizer_engine(tmp_path, monkeypatch):
+    # the preset: tokenizer-only + the fastest S1 student, per thread count,
+    # on the final text set; a missing ONNX file drops only that config
+    stu = tmp_path / "students"
+    stu.mkdir()
+    (stu / "s1_4L_d256_w128.onnx").write_bytes(b"x")
+    (stu / "s1_4L_d256_w128.int8.onnx").write_bytes(b"x")
+    cs = run_timing._subword_configs(stu, [1, 4], 5)
+    assert [c["id"] for c in cs] == [
+        "tokenizer__xlmr-offsets__t1", "student__s1_4L_d256_w128__fp32__t1",
+        "student__s1_4L_d256_w128__int8__t1",
+        "tokenizer__xlmr-offsets__t4", "student__s1_4L_d256_w128__fp32__t4",
+        "student__s1_4L_d256_w128__int8__t4"]
+    assert all(c["texts"] == "bench12clean" for c in cs)
+    (stu / "s1_4L_d256_w128.int8.onnx").unlink()
+    assert len(run_timing._subword_configs(stu, [1], 5)) == 2
+    # the tokenizer engine makes exactly StudentS1's tokenizer call
+    try:
+        info, one_pass = run_timing._build_engine(
+            {"kind": "tokenizer", "threads": 1}, 1)
+    except OSError as e:                      # tokenizer not cached
+        pytest.skip(f"XLM-R tokenizer unavailable offline: {e}")
+    assert info["tokenizer"].startswith("XLMRobertaTokenizer")
+    per = one_pass([("a", "One. Two. " * 50), ("b", "日本語の文です。" * 20)])
+    assert [(k, n) for k, n, _ in per] == [("a", 500), ("b", 160)]
+    assert all(s > 0 for _, _, s in per)
+
+
 def test_preset_batchsweep_and_best_batch(tmp_path, monkeypatch):
     cs = run_timing.configs("final-batchsweep", [1, 4], 2)
     assert len(cs) == 4 * 3 * 2 * 2

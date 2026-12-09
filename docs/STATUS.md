@@ -182,6 +182,30 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D25 (03:12 UTC, 9 Dec, before the subword timing runs): the paper
+claims only the measured cost of keeping SaT's subword tokenizer.** The
+method section and the G0b note below ("tokenizer-bound, below the bar at
+any size") said that students keeping SaT's XLM-R tokenizer cannot reach
+the 10x bar because tokenization and the token-to-character mapping
+dominate. Our own earlier measurement does not support that mechanism:
+`results/speed/SPEED_PROFILE.md` section 2 measured the tokenizer alone at
+1,973,135 chars/s (1 thread, clean macro), 27 times the 73,000 bar; a
+capped smoke shortly after 03:00 UTC today, offset mapping included, ran at
+about 0.2M chars/s on a short English string. G0b timed only subword
+students of 4 to 8 layers and width 192 to 384 (peak 19,002 chars/s, int8,
+1 thread); smaller ones were never built. Decision: the paper states what
+was measured: the subword students tried and their throughput against the
+bar, and the tokenizer-plus-mapping throughput under the final protocol
+(new preset `final-subword` of `run_timing.py`: tokenizer-only, exactly
+the call `StudentS1.char_probs` makes, and s1_4L_d256_w128 fp32 and int8,
+bench12clean, threads 1 and 4; run after the final SaT presets, about 1 h).
+Pre-registered wording rule: the paper says tokenization dominates only if
+the tokenizer-only time is at least half of the S1 student's end-to-end
+time at the same thread count; otherwise it attributes the subword
+students' cost to the transformer over tokens and says that smaller
+subword students were not tried. The G0b note's "tokenizer-bound ... at
+any size" is superseded by this entry and kept as written.
+
 **D24 (01:27 UTC, 9 Dec, before any student is evaluated): the
 development mirror stays as built, including one anomalous Arabic
 OPUS100 row.** The SaT dev references show ar/opus100 at F1 0.22
@@ -475,7 +499,7 @@ to BRIEF Section 9.1's fallback claim.**
   at 4 threads; the 10x bar is therefore about 73,000 and 149,000
   chars/s. Subword students (XLM-R tokenizer; families s1, s2) peak at
   19,002 and 38,097 chars/s (s1 4L d256 w128 int8): tokenizer-bound,
-  below the bar at any size. The byte-level ByteFC pilot (54k parameters,
+  below the bar at any size [not shown: see D25]. The byte-level ByteFC pilot (54k parameters,
   0.23 MB) runs at 412,678 and 977,549 chars/s, 5.6x and 6.5x above the
   bar. G0b passes only through the byte-level family.
 - Accuracy evidence for that family: the pilot, trained on gold data only

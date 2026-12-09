@@ -276,6 +276,36 @@ def _student_configs(stu_dir: Path, threads: int, reps: int, texts: str,
     return out
 
 
+# "final-subword" (paper, Analysis "Why bytes"): the cost of keeping SaT's
+# subword tokenizer.  The XLM-R tokenizer alone -- exactly the call and the
+# token-to-character mapping StudentS1.char_probs makes before its model
+# runs -- bounds every student that keeps the tokenizer from above; the
+# fastest S1 student of G0b (results/speed2/timing/summary.json, int8 at
+# 1 thread) shows how close a real one gets.  Same text set and protocol
+# as the final presets.
+SUBWORD_FINAL = ["s1_4L_d256_w128"]
+
+
+def _subword_configs(stu_dir: Path, threads_list: list[int],
+                     reps: int) -> list[dict]:
+    out = []
+    for threads in threads_list:
+        out.append(dict(kind="tokenizer", threads=threads, reps=reps,
+                        texts="bench12clean", onnx="none",
+                        id=f"tokenizer__xlmr-offsets__t{threads}"))
+        for name in SUBWORD_FINAL:
+            for q, tag in ((stu_dir / f"{name}.onnx", "fp32"),
+                           (stu_dir / f"{name}.int8.onnx", "int8")):
+                if not q.is_file():
+                    continue
+                out.append(dict(
+                    kind="student", student=name, onnx_file=str(q),
+                    ckpt=None, threads=threads, reps=reps,
+                    texts="bench12clean", onnx=tag,
+                    id=f"student__{name}__{tag}__t{threads}"))
+    return out
+
+
 FINAL_MODELS = ["sat-1l-sm", "sat-3l-sm", "sat-12l-sm", "sat-3l"]
 FINAL_STRIDES = [64, 128, 256, 512]
 SWEEP_BATCHES = [16, 32, 64]
@@ -417,6 +447,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
     bytestudents = bytestudents or []
     if preset in ("final", "final-reduced"):
         return _final_configs(preset, threads_list, reps, bytestudents)
+    if preset == "final-subword":
+        return _subword_configs(stu_dir, threads_list, reps)
     if preset == "final-batchsweep":
         for threads in threads_list:
             for model in FINAL_MODELS:
@@ -555,6 +587,37 @@ def _build_engine(cfg: dict, threads: int):
                     fs.boundary_offsets(text, stride=cfg["stride"])
                     per.append((key, len(text), time.perf_counter() - t1))
                 return per
+        return info, one_pass
+
+    if kind == "tokenizer":
+        import numpy as np
+
+        from microsplit.fastinfer import get_tokenizer
+
+        tok = get_tokenizer()
+        info = {"type": "XLM-R tokenizer + offset mapping only (the "
+                        "first step of StudentS1.char_probs; no model)",
+                "tokenizer": type(tok).__name__,
+                "tokenizers_parallelism":
+                    os.environ.get("TOKENIZERS_PARALLELISM"),
+                "load_s": time.perf_counter() - t0}
+
+        def one_pass(slices):
+            per = []
+            for key, text in slices:
+                t1 = time.perf_counter()
+                # identical call and array handling to StudentS1.char_probs
+                enc = tok([text], return_offsets_mapping=True,
+                          add_special_tokens=False, padding=True,
+                          verbose=False)
+                ids = np.asarray(enc["input_ids"], dtype=np.int64)
+                offs = np.asarray(enc["offset_mapping"], dtype=np.int64)
+                offs = offs.reshape(1, -1, 2)
+                valid = offs[:, :, 1] > offs[:, :, 0]
+                flat_pos = np.flatnonzero(valid.ravel())
+                _ = ids.ravel()[flat_pos], offs[:, :, 1].ravel()[flat_pos]
+                per.append((key, len(text), time.perf_counter() - t1))
+            return per
         return info, one_pass
 
     if kind == "student":
@@ -938,7 +1001,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--preset", choices=["headline", "full", "final",
                                          "final-reduced",
-                                         "final-batchsweep"],
+                                         "final-batchsweep",
+                                         "final-subword"],
                     default="headline")
     ap.add_argument("--threads", nargs="+", type=int, default=None,
                     help="thread counts (default: 1 4 8 for the final "
