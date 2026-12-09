@@ -1,0 +1,101 @@
+{
+ "student": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t3l/export",
+ "tag": "byte-4x-t3l",
+ "langs_requested": [
+  "en",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "pl",
+  "it",
+  "tr",
+  "hi",
+  "ko",
+  "zh",
+  "ja",
+  "th",
+  "ar",
+  "fa",
+  "he",
+  "el",
+  "vi",
+  "fi",
+  "ta"
+ ],
+ "rows": [
+  {
+   "tool": "tool:blingfire:default:blingfire-0.1.8",
+   "langs": [
+    "ar",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "ru",
+    "ta",
+    "th",
+    "tr",
+    "vi",
+    "zh"
+   ],
+   "n_langs": 20,
+   "clean": {
+    "macro_a": 0.8273826657882001,
+    "macro_b": 0.7718182977659135,
+    "point": 0.05556436802228659,
+    "ci_low": 0.05304672334519783,
+    "ci_high": 0.05853500737360857
+   },
+   "sacrene": {
+    "macro_a": 0.1846592905296681,
+    "macro_b": 0.012677629752325104,
+    "point": 0.17198166077734298,
+    "ci_low": 0.1684596565418181,
+    "ci_high": 0.17563254415108565
+   }
+  },
+  {
+   "tool": "tool:punkt:pretrained:nltk-3.10.4",
+   "langs": [
+    "de",
+    "el",
+    "en",
+    "es",
+    "fi",
+    "fr",
+    "it",
+    "pl",
+    "ru",
+    "tr"
+   ],
+   "n_langs": 10,
+   "clean": {
+    "macro_a": 0.8947620722651928,
+    "macro_b": 0.8752554373633584,
+    "point": 0.019506634901834352,
+    "ci_low": 0.015907626648936052,
+    "ci_high": 0.023182052123840717
+   },
+   "sacrene": {
+    "macro_a": 0.06889392598807506,
+    "macro_b": 0.0024443062363361857,
+    "point": 0.06644961975173888,
+    "ci_low": 0.06139307200485585,
+    "ci_high": 0.07168804035997198
+   }
+  }
+ ],
+ "best_tool_by_clean_macro": "tool:punkt:pretrained:nltk-3.10.4",
+ "beats_best_tool_clean": true,
+ "beats_every_tool_clean": true
+}
