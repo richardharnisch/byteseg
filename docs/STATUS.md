@@ -3,6 +3,42 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
+## Plan now (21:30 UTC, Wed 9 Dec): Phase-1 decision is "report to owner" (OWNER_ACTION_NEEDED item 7)
+
+**byte-4x-hash2-t3l (D36 candidate) finished.** It was trained at
+`8502772` from 19:19:06 to 21:26:30 UTC, 12,000 of 12,000 steps; best
+training criterion 0.9570 at step 11500, threshold 0.65. The ONNX export
+is 135 MB. g1_fast finished at 21:27:41 UTC, and the dev cells (84),
+the G1 files and the tools gate are in `results/phase1/`.
+- G1: FAIL. Clean 85.33 vs 89.56, -4.23 [-4.53, -4.00]; sacrene 38.43 vs
+  64.59, -26.16 [-26.92, -25.64].
+- Tools gate, clean: beats Punkt (the best tool) +3.96 [+3.52, +4.43],
+  and 8 more tools clearly; against anySeg +1.49 [-0.36, +3.62], so not
+  every tool.
+- D36: the hash variant stays. hash2 fails all three conditions: clean
+  is not 0.3 above hash's 85.38, sacrene is 2.20 below hash's 40.63, and
+  its speed is not timed. `p2_variant.txt` on the desktop is set to
+  `hash` explicitly (it was absent, which also defaulted to hash).
+
+**D34 outcome** (`scripts/final_eval/phase1_decision.py`,
+`results/phase1/decision.json`, all five Phase-1 students): no student
+passes G1. The best student, byte-4x-hash-t3l, clearly beats the best
+tool (Punkt) but not every tool (anySeg +0.26 [-1.86, +2.64]), so the
+outcome under the rule fixed at 13:50 UTC is `report_to_owner`.
+OWNER_ACTION_NEEDED.md item 7 states the numbers and recommends option
+A. This is BRIEF's stop condition for the primary claim, which now
+waits for the owner. Everything not blocked continues:
+- phase-2 labels, then 3 seeds of the hash variant (`seq_p2.sh`), which
+  every option needs;
+- the SaT and tool test references (A11, A12), and the D29 stride check
+  on dev;
+- timing block 5b and the D37 tool timing on 10 Dec;
+- release checks, and the paper parts common to all options.
+
+No test evaluation of any student runs before the owner answers.
+`scripts/final_eval/final_student_eval.sh` is written but has not been
+run.
+
 ## Plan now (09:51 UTC, Wed 9 Dec): BRIEF Section 9 done today if G1 passes, Thu 10 at the latest
 
 Owner, 9 Dec 11:00 CET (BRIEF Section 3 "Time" and Section 6 "Compute",

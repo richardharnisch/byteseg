@@ -1,7 +1,9 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Item 6 (added 9
-December) is answered (decisive runs first). Item 0 is resolved.
+Written 8 December 2026 by the lead orchestrator. **Item 7 (added 9
+December, 21:30 UTC) needs your decision; it blocks the primary claim.**
+Item 6 (added 9 December) is answered (decisive runs first). Item 0 is
+resolved.
 Item 1 is no longer needed (update below). Item 2 is needed before the
 submission on 4 January 2027 and does not block the work before it.
 
@@ -279,6 +281,81 @@ to the best such tool above zero) -> option A (speed-accuracy paper
 against optimized SaT and the tools, with CIs, stating plainly that 10x
 at SaT's accuracy was not reached and why); else -> report to the owner
 with the numbers. No further question to the owner before that.
+
+## 7. DECISION NEEDED: no student reaches SaT's accuracy, and option A misses my stricter tools rule by one tool (added 9 December, 21:30 UTC; blocks the primary claim)
+
+**Result of your three decisive runs** (dev, 20 languages, paired block
+bootstrap with 10,000 resamples; files in `results/phase1/`, decision in
+`results/phase1/decision.json` by `scripts/final_eval/phase1_decision.py`).
+
+(a) and (c), against fastsat sat-3l-sm stride 256 fp32 (89.56 clean,
+64.59 noisy). G1 needs a clean lower bound above -0.5. Speed is the
+multiple of optimized SaT (sat-3l-sm int8, best batch) at 1 and 4 threads.
+
+| student | clean, diff [95% CI] | noisy, diff [95% CI] | speed 1 / 4 threads |
+|---|---|---|---|
+| byte student, 4x pilot cost | 82.74, -6.82 [-7.20, -6.55] | 18.47, -46.12 | 16.8x / 19.3x |
+| same, sat-12l-sm targets | 82.53, -7.03 [-7.40, -6.76] | 17.28, -47.31 [-48.13, -46.82] | same model as row 1 |
+| width 120 | 82.86, -6.70 [-7.09, -6.43] | 18.06, -46.53 [-47.37, -46.02] | timed 10 Dec |
+| + hashed n-gram table, 67 MB | 85.38, -4.18 [-4.48, -3.93] | 40.63, -23.96 [-24.71, -23.45] | 15.8x / 17.6x |
+| + larger table, 7 orders, 135 MB | 85.33, -4.23 [-4.53, -4.00] | 38.43, -26.16 [-26.92, -25.64] | timed 10 Dec |
+
+None passes G1; every lower bound misses -0.5 by 3.9 points or more.
+The lookup table is the only lever that moved accuracy much (+2.6
+clean, +22 noisy). A larger teacher, a wider network and a table twice
+as large did not. Part of the noisy gap is calibration: a threshold
+chosen on dev for all languages (D35, 0.25) gives the hash student 52.92
+noisy at 85.04 clean. That is still far from SaT.
+
+(b) The best student (hash table, 67 MB) against the ten fast common
+tools, on clean text, student minus tool over the languages each tool
+supports:
+- Punkt, the best tool by clean macro: +3.64 [+3.19, +4.11]. Under your
+  wording ("95% CI of the difference to the best such tool above zero"),
+  the student clearly beats the tools.
+- Eight more tools are beaten clearly as well: blingfire, nnsplit, PySBD,
+  segtok, syntok, razdel, and spaCy (sentencizer, xx_sent_ud).
+- anySeg covers only Spanish and Russian here: +0.26 [-1.86, +2.64]. That
+  is a tie, not a clear win. Spanish is a clear win (+0.77 [+0.18,
+  +1.35]); Russian is a single UD cell where the two are level (anySeg
+  63.8, student 63.6, SaT 70.2). The larger-table student does no better
+  against anySeg: +1.49 [-0.36, +3.62].
+- On noisy text the student beats every tool except nnsplit (-13.57
+  [-14.77, -12.43] on nnsplit's six languages).
+
+On 9 December at 13:50 UTC, before any tool result, I tightened your rule
+to "beats EVERY tool in the set" (D34 in `docs/STATUS.md`), and I keep
+the rule I fixed in advance. Under it the outcome is "report to the
+owner". Under your own wording it would be option A.
+
+**My recommendation: option A**, as you defined it, with the 67 MB
+lookup-table student (D36 keeps it: the larger table is not 0.3 points
+better on clean):
+- a speed-accuracy paper against optimized SaT and the fast tools, with
+  CIs;
+- it states plainly that 10x at SaT's accuracy was not reached, and why.
+  The student's compute is capped by the 10x bar. More lookup memory,
+  a larger teacher and a wider network all fall short. Unpunctuated
+  text needs more model than the bar allows.
+- The test tables report every tool with its CI, anySeg included, so the
+  paper shows the tie instead of hiding it.
+
+**Alternatives:**
+- C: more time and compute (Snellius, item 1) for larger students,
+  beyond 15 December.
+- Stop, with a technical report instead of a paper.
+
+**Please answer** by editing this section: A, C or another claim.
+
+**What I do meanwhile** (work that every option needs, all on dev or
+fixed in advance):
+- the 81-language teacher labels (43 of 81 done at 21:30 UTC), then three
+  seeds of the final student in the variant chosen by D36 (hash);
+- the SaT and tool test references (one logged run each);
+- release checks and packaging;
+- the paper parts common to all options.
+
+I will run no test evaluation of a student before your answer.
 
 ## What happens meanwhile
 
