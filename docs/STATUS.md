@@ -316,6 +316,15 @@ goal as written is not reachable with this approach in this time, and
 any remaining claim (the research plan's Section 7 router fallback, or a
 speed-accuracy trade-off result) changes the goal: an owner decision,
 asked in `OWNER_ACTION_NEEDED.md` now so that it does not wait for leg 2.
+Size headroom, from the recorded quick speed checks
+(`results/student/byte_speedcheck/`, bench10clean, untrained models):
+pilot 49,200 MACs/byte 388,279 / 690,148 chars/s (1 / 4 threads), 2x
+98,260: 225,964 / 306,880, 4x 195,168: 130,976 / 194,455, against bars
+of about 73,000 / 149,000. At 4 threads the 4x clears the bar by only
+1.3x (less in steady state, D31), so the largest admissible student has
+at most about 1.3x the 4x's compute: the size lever is used up.
+Repository privacy (11:55 UTC): anonymous `api.github.com/repos/...` and
+the web page both return HTTP 404; origin main = `d92d05b`.
 
 **D31 (11:27 UTC, 9 Dec, before any byte student is timed): steady-state
 timing.** Timing block 1 (`paper-t4sweep` + `paper`, 10:28 to 11:23 UTC,
