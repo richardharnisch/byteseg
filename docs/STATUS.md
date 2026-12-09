@@ -346,6 +346,28 @@ no-UD languages is a change for a final student. It is recorded, with
 its selection set, before that student's test evaluation, never chosen
 on these cells.
 
+Timing block 3 (D33 follow-up, 13:19 to 14:04 UTC, codeserver alone,
+D31 steady state, 3 repetitions, 9 configurations ok, no cap events;
+`results/speed2/timing_d31/`). bench12clean, chars/s:
+
+| system | 1 thread | 4 threads |
+|---|---|---|
+| SaT sat-3l-sm s256 fp32 b4 | 2,675 | 5,933 |
+| SaT sat-3l-sm s256 int8pc, fastest batch (b1 / b4) | 6,860 | 12,575 |
+| SaT sat-1l-sm s256 int8pc b4 | 18,918 | - |
+| SaT sat-3l s256 int8pc b16 | 5,574 | - |
+| wtpsplit sat-3l-sm (stock, s64 b32; block 1) | 667 | - |
+| subword student s1 4L d256 int8 | 16,851 | - |
+| byte-4x-t3l fp32 (block 2b) | 115,553 | 242,361 |
+
+Against the optimized SaT frontier at operating point A (sat-3l-sm
+int8pc at its fastest batch), byte-4x-t3l runs at 16.8x on 1 thread and
+19.3x on 4 threads. The 10x bars are 68,601 and 125,746 chars/s, which
+leaves 1.68x and 1.93x of headroom. Latency at 1 thread: student 1.35 ms
+(100 chars) and 5.65 ms (1,000 chars); SaT int8pc 5.51 and 46.27 ms.
+bench12clean / bench10clean for SaT int8pc b1 at 1 thread: 6,860 /
+8,256 = 0.831, the ratio D33 assumed (0.83).
+
 **D33 (12:57 UTC, 9 Dec, before leg 2's or this run's result): first
 steady-state speeds (D31), a correction to D32, and the size lever at
 its admissible maximum.** `results/speed2/timing_d31/` (block 2b,

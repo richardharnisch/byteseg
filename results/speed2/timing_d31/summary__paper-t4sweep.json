@@ -1,0 +1,161 @@
+{
+ "rows": [
+  {
+   "id": "sweep__sat-3l-sm__s256b2int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 14985.769269365275,
+   "chars_per_s_min": 14931.638011044224,
+   "chars_per_s_max": 15288.726699193263,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 17259.863146571875,
+    "Cyrillic": 18478.998486261684,
+    "Devanagari": 15633.236615620957,
+    "Hangul": 7315.384737810957
+   },
+   "peak_rss_kb": 1009496,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.793142378999619
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b4int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 15760.375053825168,
+   "chars_per_s_min": 15721.70213318502,
+   "chars_per_s_max": 15765.063582608096,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 17924.282105061913,
+    "Cyrillic": 19111.009235665875,
+    "Devanagari": 16341.198493729942,
+    "Hangul": 7683.967590137412
+   },
+   "peak_rss_kb": 1145900,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.6017428769846447
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b8int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 15111.899016471429,
+   "chars_per_s_min": 15100.659291843629,
+   "chars_per_s_max": 15113.358728133386,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 17233.380423231436,
+    "Cyrillic": 18359.72092587048,
+    "Devanagari": 15576.032169015902,
+    "Hangul": 7321.974998110639
+   },
+   "peak_rss_kb": 1434544,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.983780372014735
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b16int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 14860.069776471406,
+   "chars_per_s_min": 14849.79439926847,
+   "chars_per_s_max": 14863.259122723464,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 16971.52651018672,
+    "Cyrillic": 18061.434978059442,
+    "Devanagari": 15337.697927089323,
+    "Hangul": 7157.6047746164695
+   },
+   "peak_rss_kb": 1986268,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.6335367339779623
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b1int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 8256.129050553507,
+   "chars_per_s_min": 8164.107656536606,
+   "chars_per_s_max": 8257.834130484536,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 9390.334025942455,
+    "Cyrillic": 10001.558806774052,
+    "Devanagari": 8561.780059379465,
+    "Hangul": 4006.970855748901
+   },
+   "peak_rss_kb": 938204,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.8470623749890365
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b2int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 8142.339445622358,
+   "chars_per_s_min": 8131.17461152322,
+   "chars_per_s_max": 8157.563240242192,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 9268.145777137775,
+    "Cyrillic": 9887.457572936622,
+    "Devanagari": 8449.38684174808,
+    "Hangul": 3961.542226033801
+   },
+   "peak_rss_kb": 1010208,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.8095620270178188
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b4int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 7945.545308330598,
+   "chars_per_s_min": 7941.892084027123,
+   "chars_per_s_max": 7956.7543423224415,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 9045.949272253356,
+    "Cyrillic": 9660.202532954077,
+    "Devanagari": 8240.69191078485,
+    "Hangul": 3858.821738341612
+   },
+   "peak_rss_kb": 1146132,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.777584396972088
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b8int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 7658.641721275105,
+   "chars_per_s_min": 7655.967587476308,
+   "chars_per_s_max": 7672.358117027748,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 8722.898316247945,
+    "Cyrillic": 9315.576027378993,
+    "Devanagari": 7945.420268157553,
+    "Hangul": 3717.093556279265
+   },
+   "peak_rss_kb": 1434068,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.762548772006994
+  }
+ ],
+ "failures": [],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ }
+}

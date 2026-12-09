@@ -1,0 +1,126 @@
+{
+ "kind": "tokenizer",
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "onnx": "none",
+ "id": "tokenizer__xlmr-offsets__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "XLM-R tokenizer + offset mapping only (the first step of StudentS1.char_probs; no model)",
+  "tokenizer": "XLMRobertaTokenizerFast",
+  "tokenizers_parallelism": "false",
+  "load_s": 2.531578811001964
+ },
+ "chars": 238643,
+ "warmup_perf_s": 0.17490367000573315,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.01548248698236,
+ "preheat_passes": 1139,
+ "passes_per_rep": [
+  189,
+  190,
+  190
+ ],
+ "reps_perf_s": [
+  0.15943453003709063,
+  0.1584986348841707,
+  0.15869341185791294
+ ],
+ "median_perf_s": 0.15869341185791294,
+ "min_perf_s": 0.1584986348841707,
+ "max_perf_s": 0.15943453003709063,
+ "chars_per_s_median": 1503799.0374400066,
+ "chars_per_s_min": 1496808.7524357643,
+ "chars_per_s_max": 1505647.0371142188,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.008701360356797905,
+  "German-GSD__clean": 0.00847961024111627,
+  "French-GSD__clean": 0.009124919061555135,
+  "Spanish-AnCora__clean": 0.009336814199464003,
+  "Russian-SynTagRus__clean": 0.010099979773880668,
+  "Polish-PDB__clean": 0.00907132658650976,
+  "Italian-ISDT__clean": 0.012326637569716886,
+  "Turkish-IMST__clean": 0.014472979689813464,
+  "Hindi-HDTB__clean": 0.01852098200807201,
+  "Korean-Kaist__clean": 0.020190574189703176,
+  "Chinese-GSDSimp__clean": 0.018107922605581975,
+  "Japanese-GSD__clean": 0.0196243623421699
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997,
+  "Hindi-HDTB__clean": 19999,
+  "Korean-Kaist__clean": 19998,
+  "Chinese-GSDSimp__clean": 19236,
+  "Japanese-GSD__clean": 19959
+ },
+ "per_script_chars_per_s": {
+  "Latin": 1950033.3778988826,
+  "Cyrillic": 1979904.9550290976,
+  "Devanagari": 1079802.3555815683,
+  "Hangul": 990462.1736908609,
+  "CJK": 1038765.6102532236
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796824509.8465142
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796824780.267794
+  }
+ ],
+ "gates": [
+  {
+   "label": "tokenizer__xlmr-offsets__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15747852695212594
+  },
+  {
+   "label": "tokenizer__xlmr-offsets__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.16562194648669393
+  },
+  {
+   "label": "tokenizer__xlmr-offsets__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.10601532051468188
+  },
+  {
+   "label": "tokenizer__xlmr-offsets__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.0682635821517662
+  }
+ ],
+ "peak_rss_kb": 696000
+}

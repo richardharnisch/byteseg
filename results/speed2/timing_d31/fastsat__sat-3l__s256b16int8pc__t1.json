@@ -1,0 +1,131 @@
+{
+ "kind": "fastsat",
+ "model": "sat-3l",
+ "stride": 256,
+ "batch": 16,
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "onnx": "perchannel",
+ "batch_source": "batch sweep, int8pc (3 batches, timing_final)",
+ "id": "fastsat__sat-3l__s256b16int8pc__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "fastsat",
+  "model": "sat-3l",
+  "onnx": "/home/richard/sat-cascade/results/speed2/int8/sat-3l.perchannel.onnx",
+  "onnx_size_mb": 214.97241,
+  "load_s": 3.1014449190115556
+ },
+ "chars": 238643,
+ "warmup_perf_s": 43.34604377899086,
+ "protocol": "D31 steady-state",
+ "preheat_s": 217.681626384001,
+ "preheat_passes": 5,
+ "passes_per_rep": [
+  1,
+  1,
+  1
+ ],
+ "reps_perf_s": [
+  43.42169831698993,
+  42.76989063998917,
+  42.81015806499636
+ ],
+ "median_perf_s": 42.81015806499636,
+ "min_perf_s": 42.76989063998917,
+ "max_perf_s": 43.42169831698993,
+ "chars_per_s_median": 5574.447999880804,
+ "chars_per_s_min": 5495.9388796320845,
+ "chars_per_s_max": 5579.696287015347,
+ "per_slice_median_s": {
+  "English-EWT__clean": 2.446727564005414,
+  "German-GSD__clean": 2.3253968239878304,
+  "French-GSD__clean": 2.712218810018385,
+  "Spanish-AnCora__clean": 2.4429746660171077,
+  "Russian-SynTagRus__clean": 2.449587602983229,
+  "Polish-PDB__clean": 2.9894386180094443,
+  "Italian-ISDT__clean": 2.580289408011595,
+  "Turkish-IMST__clean": 2.7236216150049586,
+  "Hindi-HDTB__clean": 2.852466916985577,
+  "Korean-Kaist__clean": 6.182978123018984,
+  "Chinese-GSDSimp__clean": 7.258521292009391,
+  "Japanese-GSD__clean": 5.891283210017718
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997,
+  "Hindi-HDTB__clean": 19999,
+  "Korean-Kaist__clean": 19998,
+  "Chinese-GSDSimp__clean": 19236,
+  "Japanese-GSD__clean": 19959
+ },
+ "per_script_chars_per_s": {
+  "Latin": 7653.616419997401,
+  "Cyrillic": 8163.414925698785,
+  "Devanagari": 7011.124259114807,
+  "Hangul": 3234.36370016388,
+  "CJK": 2980.652677684896
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796824154.8036957
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796824501.493166
+  }
+ ],
+ "gates": [
+  {
+   "label": "fastsat__sat-3l__s256b16int8pc__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1372058751519667
+  },
+  {
+   "label": "fastsat__sat-3l__s256b16int8pc__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2749659668203175
+  },
+  {
+   "label": "fastsat__sat-3l__s256b16int8pc__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2429011177457644
+  },
+  {
+   "label": "fastsat__sat-3l__s256b16int8pc__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.11633772472376092
+  }
+ ],
+ "peak_rss_kb": 2003440
+}
