@@ -381,6 +381,26 @@ The goal is complete when all of these hold, with the evidence shown:
    A fallback claim is acceptable only if the paper documents why the
    primary claim failed, clean-text non-inferiority holds, and the noisy-text
    gap is measured and reported with CIs.
+   **Owner decision, 9 December 2026 (answers `OWNER_ACTION_NEEDED.md` item
+   6):** if no student passes G1 after the decisive runs below, the paper
+   becomes a speed-accuracy result (option A), but only if the best student
+   is clearly more accurate on clean dev text than the fast rule-based
+   tools at a similar or higher speed. "Clearly" means the 95% CI of the
+   difference to the best such tool lies above zero. That result then
+   replaces the claim of item 1. It is reported against the optimized SaT
+   frontier and the tools, with CIs. The paper states plainly that ten
+   times faster at SaT's accuracy was not reached, and why. The decisive
+   runs, all on dev:
+   (a) leg 2 and the wider student, already running;
+   (b) the student against Punkt, PySBD, blingfire and nnsplit (and any
+   other tool at a comparable speed) on the same dev cells;
+   (c) at least one student that adds capacity through lookup tables
+   rather than compute, for example hashed character or byte n-gram
+   embeddings. Parameters cost memory, not multiply-accumulates, so this
+   can stay inside the 10x speed bar. Its model size must stay well below
+   SaT's.
+   If (b) shows that no student clearly beats the tools, option A is not a
+   paper: report to the owner with the numbers.
 2. **Reproduction.** SaT's published numbers reproduced within gate G0a's
    tolerances.
 3. **Rigour.** Three seeds, CIs, per-language appendix, the baselines of

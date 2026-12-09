@@ -1,7 +1,7 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. **Item 6 (added 9
-December) is a decision about the claim and needs your answer.** Item 0 is resolved.
+Written 8 December 2026 by the lead orchestrator. Item 6 (added 9
+December) is answered (decisive runs first). Item 0 is resolved.
 Item 1 is no longer needed (update below). Item 2 is needed before the
 submission on 4 January 2027 and does not block the work before it.
 
@@ -265,6 +265,20 @@ changes the goal:
 
 **Please answer** by editing this section: A, B or C (or another
 claim). Until then I finish only work that every option needs.
+
+**ANSWERED (owner, 9 December 14:30 CET; BRIEF Section 9 item 1):** not
+A, B or C yet. First three decisive runs on dev: (a) leg 2 and the wider
+student; (b) the student against the fast rule-based tools (Punkt,
+PySBD, blingfire, nnsplit, any other at comparable speed) on the same
+dev cells; (c) at least one student with capacity from lookup tables
+(hashed character or byte n-gram embeddings), model size well below
+SaT's. Also check whether Thai's -50 is a training-data problem. Then the
+lead decides: a student passes G1 -> the primary claim continues; else a
+student clearly beats the tools on clean dev (95% CI of the difference
+to the best such tool above zero) -> option A (speed-accuracy paper
+against optimized SaT and the tools, with CIs, stating plainly that 10x
+at SaT's accuracy was not reached and why); else -> report to the owner
+with the numbers. No further question to the owner before that.
 
 ## What happens meanwhile
 
