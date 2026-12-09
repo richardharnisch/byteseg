@@ -230,6 +230,31 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D28 (09:06 UTC, 9 Dec, speed protocol): thermal power-limit dips void the
+repetition and are retried; they are not the owner's cap.** At 09:01:47
+the sweep stopped in its first 4-thread configuration
+(`sweep__sat-1l-sm__s256b16fp32__t4`, rep 3) because the package power
+limit read 10.5 W instead of 15 W while turbo, max_perf_pct (100) and EPP
+(balance_performance) were normal and `quiet.sh status` said NORMAL.
+`thermald` is active, the hottest zone reads 91 to 95 C under load, and
+the limit was back at 15 W a minute later: this is the laptop's own
+thermal control lowering PL1, not the owner's quiet-hours cap. Rule: a
+configuration is valid only if every power check (warm-up, before each
+repetition, after the last) reads the nominal limits; the guard already
+discards a configuration that fails one (nothing written, it stays
+pending). The waiter `morning_timing4.sh` (replacing `morning_timing3.sh`,
+stopped, not edited) now retries such a stop after a 300 s cool-down, at
+most 8 times per preset, and ends the chain only on the owner's cap
+(turbo off, max_perf_pct below 100 or EPP "power"). The same rule applies
+to SaT and to the student, so a dip cannot favour either. Limitation, for
+the paper's speed protocol: the checks are at repetition boundaries, so a
+dip shorter than one repetition between two checks would not be seen; the
+per-repetition spread (min to max, recorded per configuration) bounds its
+effect, so far under 1.5% on every configuration. If the 4-thread
+configurations cannot complete under this rule, the fallback (decided
+now, before any such result) is a cool-down of 600 s and 2 repetitions;
+not relaxing the power check.
+
 **D27 (07:59 UTC, 9 Dec, from the first 14 sweep configurations, speed
 only): the batch sweep extends down to batches 4 and 8.** At 1 thread the
 fastest swept batch is the smallest in the grid (16) for every -sm model
