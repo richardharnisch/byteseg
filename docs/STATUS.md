@@ -14,6 +14,15 @@ alone on their machine; each review round as soon as its draft exists
 of 8 Dec below. (m) measured, (e) estimate to be replaced by a
 measurement.
 
+Owner test, 9 Dec 10:03 to about 10:11 UTC: the desktop hibernates
+(scheduled wake at 10:09 UTC) to test the new night schedule (desktop
+hibernates daily 22:00 to 07:00 UTC and wakes by itself; codeserver capped
+daily 22:00 to 07:00 UTC, no timing then; BRIEF details follow). Running
+on the desktop at 10:03: leg-1 labelling (10 of 20 units done at 09:58),
+the refs61b dev-reference worker, `mem_watchdog.sh`. After the wake the
+lead checks each and resumes whatever died (labels resume per unit,
+dev cells per cell).
+
 Critical path: leg-1 training -> G1 (dev + speed) -> all-language
 student (D26; labels for the other languages can start before G1) ->
 dev check on 81 languages -> one logged test evaluation -> student timing
