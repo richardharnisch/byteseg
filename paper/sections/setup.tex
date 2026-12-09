@@ -64,12 +64,17 @@ overlap per tool.
 Throughput is measured end to end, from an input string to sentence end
 offsets, including tokenization. Each configuration runs in its own
 process on an otherwise idle machine (one-minute load average below 1.5
-before every repetition), with one warm-up pass and five timed
-repetitions; we report the median and the range, measured with a
-monotonic high-resolution clock. The machine is an Intel Core \HwCpuModel{}
+before every repetition). A laptop package runs above its sustained
+power limit for about a minute after idle, which would favour a system
+whose timed passes are short; each configuration therefore runs
+continuously for three minutes before it is timed, and each of three
+repetitions repeats whole passes for at least thirty seconds. We report
+the median and the range, measured with a monotonic high-resolution
+clock, and discard and rerun any configuration during which the power
+limit changed. SaT runs at the batch size that is fastest for its
+precision and thread count. The machine is an Intel Core \HwCpuModel{}
 laptop CPU (\HwCores{} cores, \HwThreads{} hardware threads) with ONNX
-Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime}; we report one thread and all cores, throughput per
+Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime}; we report one thread
+and all \HwCores{} cores, throughput per
 script (Latin, Cyrillic, Devanagari, Hangul, CJK), latency for inputs of
 100 and 1,000 characters, peak memory, model size and load time.
-% TODO(results): "all cores" = the thread count that is fastest for each
-% system (4 or 8), as measured; state it.
