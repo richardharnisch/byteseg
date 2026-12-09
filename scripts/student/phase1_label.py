@@ -2,11 +2,17 @@
 """Phase-1 label phase: plan + run the GPU teacher labelling of the
 Phase-1 prefix view (Q24 deliverable C, step 1).
 
-For every teacher in --teachers and every Phase-1 language, the prefix
-view's documents are labelled up to --label-chars characters per language
+For every teacher in --teachers and every language, the prefix view's
+documents are labelled up to the language's budget - --label-chars, or
+its entry in --label-chars-file (D26: Phase 2 caps the per-language
+budget by corpus availability; languages not in the file keep
+--label-chars) - characters per language
 (one process per (teacher, shard): the ONNX Runtime CUDA session does NOT
 release its GPU memory between sessions inside one process, so each unit
 is a fresh `label_shard.py` subprocess - the task rule and D11's lesson).
+The phase labels min(cap, available corpus chars) and records what it
+got per unit: a language with less text than its cap is not an error, an
+empty one (0 chars to label) is.
 
 Document-aligned cuts: the prefix view lists, per language, shard files
 plus a per-shard `docs_view` cut; the label budget cuts that view further
@@ -75,6 +81,35 @@ def parse_ort_batches(spec: str, teachers: list[str]) -> dict[str, int]:
     return out
 
 
+def parse_label_chars_file(path: Path) -> dict[str, int]:
+    """--label-chars-file: 'lang<TAB>chars' lines -> {lang: chars}.
+    Every cap must be a positive integer; '#' and blank lines are
+    skipped.  A language not in the file keeps --label-chars."""
+    caps: dict[str, int] = {}
+    for ln, line in enumerate(
+            Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 2:
+            sys.exit(f"error: {path}:{ln}: expected 'lang<TAB>chars', "
+                     f"got {line!r}")
+        lang, chars = parts
+        if lang in caps:
+            sys.exit(f"error: {path}:{ln}: duplicate cap for {lang!r}")
+        try:
+            n = int(chars)
+        except ValueError:
+            sys.exit(f"error: {path}:{ln}: cap for {lang!r} is not an "
+                     f"integer: {chars!r}")
+        if n <= 0:
+            sys.exit(f"error: {path}:{ln}: cap for {lang!r} must be "
+                     f"positive, got {n}")
+        caps[lang] = n
+    return caps
+
+
 def sha256_of_file(path: Path, chunk: int = 1 << 20) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -124,20 +159,32 @@ def write_cut(src_shard: Path, out_shard: Path, docs: int) -> dict:
 
 
 def plan_units(view_path: Path, work: Path, teachers: list[str],
-               langs: list[str], label_chars: int) -> tuple[list, dict]:
+               langs: list[str], label_chars: int,
+               caps: dict[str, int] | None = None) -> tuple[list, dict]:
     """The label units: (teacher, lang, shard index) -> a cut shard holding
     exactly the documents to label.  Deterministic in the view + budget,
-    so re-running the plan reproduces the same cut paths (resume-safe)."""
+    so re-running the plan reproduces the same cut paths (resume-safe).
+
+    Per language the budget is its --label-chars-file cap when it has
+    one, else --label-chars; the document-aligned cut stops after the
+    doc that crosses it, so a language with less available text is
+    labelled in full and records fewer chars than its cap (min(cap,
+    available); D26)."""
     view = json.loads(Path(view_path).read_text(encoding="utf-8"))
     corpus_dir = Path(view["corpus_dir"])
     units = []
     missing = []
+    chars_by_lang: dict[str, int] = {}
+    caps_by_lang: dict[str, int] = {}
     for lang in langs:
         entry = view.get("languages", {}).get(lang)
         if not entry or not entry.get("shards"):
             missing.append(lang)
             continue
-        budget = int(label_chars)
+        budget = int(caps.get(lang, label_chars)) if caps \
+            else int(label_chars)
+        caps_by_lang[lang] = budget
+        chars_by_lang[lang] = 0
         for si, shard in enumerate(entry["shards"]):
             if budget <= 0:
                 break
@@ -155,19 +202,25 @@ def plan_units(view_path: Path, work: Path, teachers: list[str],
                 chars += int(rec.get("n", len(str(rec.get("text", "")))))
                 if chars >= budget:
                     break
+            if seen == 0:
+                continue      # nothing in this shard's view to label
             cut_name = f"{Path(shard['file']).stem}.p1-{si:03d}.jsonl"
             cut_path = work / "cuts" / lang / cut_name
             units.append({
                 "lang": lang, "unit": si, "source_shard": str(src),
                 "docs_view": docs_view, "docs": seen, "chars": chars,
+                "label_chars_cap": budget,
                 "cut": str(cut_path),
                 "targets": str(cut_path) + ".targets",
                 "shard_chars_total": shard.get("chars_total"),
             })
             budget -= chars
+            chars_by_lang[lang] += chars
     return units, {"missing_langs": missing, "view": str(view_path),
                    "corpus_dir": str(corpus_dir),
-                   "requested_chars": view.get("requested_chars")}
+                   "requested_chars": view.get("requested_chars"),
+                   "label_chars_per_lang": caps_by_lang,
+                   "chars_per_lang": chars_by_lang}
 
 
 def unit_cmd(teacher: str, unit: dict, engine: str, ort_batch: int,
@@ -196,6 +249,11 @@ def main(argv=None) -> int:
     ap.add_argument("--langs", nargs="+", default=None,
                     help="default: the view's Phase-1 order")
     ap.add_argument("--label-chars", type=int, default=20_000_000)
+    ap.add_argument("--label-chars-file", type=Path, default=None,
+                    help="tsv 'lang<TAB>chars': per-language label budget "
+                         "overriding --label-chars (D26: Phase 2 caps by "
+                         "corpus availability; languages not in the file "
+                         "keep --label-chars)")
     ap.add_argument("--engine", default="onnxgpu",
                     choices=["mock", "onnx", "onnxgpu"])
     ap.add_argument("--ort-batch", default="sat-3l-sm=64",
@@ -221,14 +279,20 @@ def main(argv=None) -> int:
     ort_batches = parse_ort_batches(args.ort_batch, args.teachers)
     view = json.loads(Path(args.p1_view).read_text(encoding="utf-8"))
     langs = args.langs or list(view.get("p1_languages", []))
+    caps = None
+    if args.label_chars_file is not None:
+        caps = parse_label_chars_file(args.label_chars_file)
     units, meta = plan_units(Path(args.p1_view), work, args.teachers,
-                             langs, args.label_chars)
+                             langs, args.label_chars, caps)
     meta.update({"teachers": list(args.teachers), "langs": list(langs),
                  "label_chars": int(args.label_chars),
+                 "label_chars_file": (str(args.label_chars_file)
+                                      if args.label_chars_file else None),
                  "engine": args.engine, "ort_batch": ort_batches,
                  "units": [{k: u[k] for k in
-                            ("lang", "unit", "docs", "chars", "cut",
-                             "targets")} for u in units]})
+                            ("lang", "unit", "docs", "chars",
+                             "label_chars_cap", "cut", "targets")}
+                           for u in units]})
     plan_path = work / "label_plan.json"
     tmp = plan_path.with_suffix(plan_path.suffix + ".tmp")
     tmp.write_text(json.dumps(meta, indent=1), encoding="utf-8")
@@ -245,6 +309,15 @@ def main(argv=None) -> int:
             print(f"REFUSING: {msg}; re-run when it has, or pass "
                   "--allow-missing", flush=True)
             return 1
+    # D26: less text than the cap is fine (min(cap, available) was
+    # labelled); a language the view holds but with NO text is not
+    empty_langs = [l for l in langs if l not in meta["missing_langs"]
+                   and meta["chars_per_lang"].get(l, 0) <= 0]
+    if empty_langs:
+        print(f"REFUSING: the prefix view holds no text to label for "
+              f"{empty_langs} (0 chars; the corpus build must be fixed)",
+              flush=True)
+        return 1
 
     state = work / "state" / "label"
     n_done = n_run = 0
@@ -316,6 +389,7 @@ def main(argv=None) -> int:
                 "teacher": teacher, "lang": u["lang"], "unit": u["unit"],
                 "cut": str(cut), "targets": str(targets),
                 "docs": u["docs"], "chars": u["chars"],
+                "label_chars_cap": u["label_chars_cap"],
                 "engine": args.engine,
                 "ort_batch": ort_batches[teacher] if args.engine in
                 ("onnx", "onnxgpu") else None,

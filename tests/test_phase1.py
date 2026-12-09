@@ -526,3 +526,259 @@ def test_phase1_required_data_check(tmp_path):
     assert "file" in kinds and "dir" in kinds
     present = [i for i in items if i["present"]]
     assert any("en_gum-ud-train.conllu" in i["path"] for i in present)
+
+
+# ------------------------------------------- Q35: Phase 2, every language
+def synthetic_corpus_view_langs(tmp_path: Path, langs=("en", "am"),
+                                 n_shards=2, docs_per=20,
+                                 requested_chars=4000) -> Path:
+    """synthetic_corpus_view for SEVERAL languages (D26: Phase 2 labels
+    every training language): one corpus dir, per language its own
+    shards; code-switching pairs get no entry (evaluation-only)."""
+    import random
+
+    corpus = tmp_path / "corpus"
+    corpus.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(0)
+    words = ("the quick brown fox jumps over lazy dog while singing "
+             "songs and eating apples under trees near rivers").split()
+
+    def doc():
+        out = []
+        for _ in range(rng.randint(2, 6)):
+            s = " ".join(rng.choice(words)
+                        for _ in range(rng.randint(4, 12)))
+            out.append(s[0].upper() + s[1:] + ".")
+        return " ".join(out)
+
+    languages = {}
+    for lang in langs:
+        shards = []
+        for si in range(n_shards):
+            recs, chars = [], 0
+            for j in range(docs_per):
+                t = doc()
+                recs.append({"id": f"{lang}-{si:03d}-{j:04d}", "text": t,
+                             "n": len(t), "pb": []})
+                chars += len(t)
+            p = corpus / f"{lang}.fw2-{si:05d}.jsonl"
+            with open(p, "w", encoding="utf-8") as f:
+                for r in recs:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            (corpus / (p.name + ".json")).write_text(json.dumps({
+                "shard": p.name, "n_docs": len(recs), "n_chars": chars,
+                "closed_at": time.time()}), encoding="utf-8")
+            shards.append({"file": p.name, "docs_total": len(recs),
+                           "chars_total": chars, "docs_view": len(recs),
+                           "chars_view": chars})
+        languages[lang] = {
+            "lang": lang, "source": "fw2",
+            "requested_chars": requested_chars,
+            "chars_view": sum(s["chars_view"] for s in shards),
+            "docs_view": sum(s["docs_view"] for s in shards),
+            "complete": True, "shards": shards}
+    view = {
+        "written_at_utc": "2026-12-09T00:00:00Z",
+        "corpus_dir": str(corpus),
+        "requested_chars": requested_chars,
+        "p1_languages": list(langs),
+        "totals": {"languages_present": len(langs),
+                   "languages_complete": len(langs),
+                   "chars_view": sum(l["chars_view"]
+                                     for l in languages.values()),
+                   "docs_view": sum(l["docs_view"]
+                                    for l in languages.values())},
+        "languages": languages,
+    }
+    path = tmp_path / "p1_view.json"
+    path.write_text(json.dumps(view, indent=1), encoding="utf-8")
+    return path
+
+
+def write_dev_cells(root: Path, lang: str,
+                    datasets=("ud", "opus100"), n_sents=4) -> None:
+    """Devsets cells of one language (the dev phase and the recall record
+    read them; a web-only language gets opus100 cells only)."""
+    d = root / lang
+    d.mkdir(parents=True, exist_ok=True)
+    text = " ".join(f"{lang} sentence {i}." for i in range(1, n_sents + 1))
+    for ds in datasets:
+        for suffix in ("", "-corrupted-asr-mosesne",
+                       "-corrupted-asr-moses", "-corrupted-asr-sacrene"):
+            with open(d / f"{ds}{suffix}.jsonl", "w", encoding="utf-8") as f:
+                f.write(json.dumps(text, ensure_ascii=False) + "\n")
+
+
+def test_phase1_required_data_webonly_language(tmp_path):
+    """D26: a benchmark language with NO UD treebank (am: the
+    language_info.csv 'ud' column is empty) is reported 'no UD treebank
+    (web-only)' and never a required missing input; --check still fails
+    for a genuinely missing one."""
+    view = synthetic_corpus_view_langs(tmp_path, langs=("en", "am"))
+    ud = synthetic_ud_treebank(tmp_path)     # UD_English-GUM train + dev
+    devsets = tmp_path / "devsets"
+    write_dev_cells(devsets, "en", datasets=("ud", "opus100"))
+    write_dev_cells(devsets, "am", datasets=("opus100",))
+    evalsets = tmp_path / "evalsets"
+    (evalsets / "en").mkdir(parents=True)
+    (evalsets / "am").mkdir(parents=True)
+    cmd = [PY, str(ROOT / "scripts/student/phase1_required_data.py"),
+           "--langs", "en", "am", "--teachers", "sat-3l-sm", "--check",
+           "--p1-view", str(view), "--ud-root", str(ud),
+           "--devsets-root", str(devsets), "--evalsets-root",
+           str(evalsets), "--json", str(tmp_path / "req.json")]
+    r = subprocess.run(cmd, cwd=str(ROOT), env=ENV, capture_output=True,
+                      text=True)
+    assert "no UD treebank (web-only" in r.stdout
+    items = json.loads((tmp_path / "req.json").read_text())
+    webonly = [i for i in items if "no UD treebank" in i["note"]]
+    assert webonly and any("am" in i["path"] for i in webonly)
+    assert all(not i["required"] for i in webonly)
+    # no treebank -> no ud dev cells exist for the language either:
+    # they are optional, like Thai-PUD's
+    amud = [i for i in items if i["path"].endswith("am/ud.jsonl")]
+    assert amud and all(not i["required"] for i in amud)
+    # a genuinely missing input still fails --check
+    (devsets / "am" / "opus100.jsonl").unlink()
+    r2 = subprocess.run(cmd, cwd=str(ROOT), env=ENV, capture_output=True,
+                       text=True)
+    assert r2.returncode == 1
+    assert "MISSING" in r2.stdout
+    assert any(i["path"].endswith("am/opus100.jsonl") and i["required"]
+               and not i["present"]
+               for i in json.loads(
+                   (tmp_path / "req.json").read_text()))
+
+
+def test_phase1_dry_run_langs_all(tmp_path):
+    """--langs all expands through benchmark_langs.py (D26) on a
+    synthetic tree with a code-switching pair: the label phase gets the
+    TRAINING languages only (no corpus/label work for the pair), the
+    train command gets --dev-langs = exactly the UD-dev languages, and
+    the dev phase evaluates every language including the pair."""
+    view = synthetic_corpus_view_langs(tmp_path, langs=("en", "am"))
+    ud = synthetic_ud_treebank(tmp_path)     # en: train + dev; am: none
+    devsets = tmp_path / "devsets"
+    write_dev_cells(devsets, "en", datasets=("ud", "opus100"))
+    write_dev_cells(devsets, "am", datasets=("opus100",))
+    write_dev_cells(devsets, "es-en", datasets=("ud", "opus100"))
+    runs = tmp_path / "runs.txt"
+    runs.write_text("p2x 2x sat-3l-sm 4000 8 4096 1e-3 1 res\n")
+    work = tmp_path / "work"
+    r = _run_driver(work, "--dry-run", "--force", "--langs", "all",
+                    "--p1-view", str(view), "--ud-root", str(ud),
+                    "--devsets-root", str(devsets), "--runs-file",
+                    str(runs))
+    assert r.returncode == 0, r.stdout + r.stderr
+    out = r.stdout + r.stderr
+    lines = out.splitlines()
+    assert "languages (D26): 3 benchmark, 2 training (pairs excluded), " \
+        "1 UD-dev selection: en" in out
+    # the train command: --dev-langs with exactly the UD-dev languages
+    train_lines = [l for l in lines if "train_byte_student.py" in l]
+    assert train_lines
+    assert all("--dev-langs en" in l for l in train_lines)
+    assert all("es-en" not in l for l in train_lines)
+    # no corpus/label work for the pair: no cut, no plan unit
+    assert "cuts/es-en" not in out
+    assert "cuts/am" in out and "cuts/en" in out
+    plan = json.loads((work / "label_plan.json").read_text())
+    assert plan["langs"] == ["am", "en"]
+    # the dev phase evaluates every language including the pair
+    eval_lines = [l for l in lines if "run_eval.py" in l]
+    assert eval_lines
+    assert all("--langs am en es-en" in l for l in eval_lines)
+    recall_lines = [l for l in lines if "candidate_recall" in l]
+    assert recall_lines
+    assert all("es-en" in l for l in recall_lines)
+    # nothing ran
+    assert not list((work / "state").rglob("*.done"))
+
+
+def test_phase1_smoke_webonly_lang_and_label_chars_file(tmp_path):
+    """Phase-2 mechanics end to end (D26): --langs all on a synthetic
+    tree with a web-only language (am: no UD treebank) and a per-language
+    --label-chars-file; mock labels, whole chain on CPU."""
+    view = synthetic_corpus_view_langs(tmp_path, langs=("en", "am"),
+                                       n_shards=1, docs_per=40)
+    ud = synthetic_ud_treebank(tmp_path)
+    devsets = tmp_path / "devsets"
+    write_dev_cells(devsets, "en", datasets=("ud", "opus100"))
+    write_dev_cells(devsets, "am", datasets=("opus100",))
+    caps = tmp_path / "caps.tsv"
+    caps.write_text("en\t3000\nam\t1500\n")
+    work = tmp_path / "work"
+    r = _run_driver(work, "--smoke", "--langs", "all",
+                    "--p1-view", str(view), "--ud-root", str(ud),
+                    "--devsets-root", str(devsets),
+                    "--label-chars-file", str(caps))
+    assert r.returncode == 0, r.stdout + r.stderr
+    log = (work / "driver.log").read_text()
+    assert "EXIT rc=0" in log
+    assert "languages (D26): 2 benchmark, 2 training (pairs excluded), " \
+        "1 UD-dev selection: en" in log
+    # the label plan: both training languages, the caps recorded
+    plan = json.loads((work / "label_plan.json").read_text())
+    assert plan["langs"] == ["am", "en"]
+    assert plan["label_chars_file"] == str(caps)
+    assert plan["label_chars_per_lang"] == {"am": 1500, "en": 3000}
+    for u in plan["units"]:
+        assert u["label_chars_cap"] == (1500 if u["lang"] == "am"
+                                        else 3000)
+    # min(cap, available): the cut crosses the cap (document-aligned) but
+    # never reaches the 4000-char default
+    assert 1500 <= plan["chars_per_lang"]["am"] < 4000
+    assert 3000 <= plan["chars_per_lang"]["en"] < 4000
+    # the per-unit done markers record the cap and what was labelled
+    for lang, cap in (("am", 1500), ("en", 3000)):
+        marker = json.loads(
+            (work / f"state/label/sat-3l-sm/{lang}/000.done")
+            .read_text())
+        assert marker["label_chars_cap"] == cap
+        assert marker["chars"] >= cap
+    # the data phase: am is web-only (no gold entry), en keeps gold
+    data = json.loads((work / "data/sat-3l-sm.data.json").read_text())
+    assert {w["lang"] for w in data["web"]} == {"am", "en"}
+    assert [g["lang"] for g in data["gold"]] == ["en"]
+    assert "no UD treebank" in (work / "logs/data.log").read_text()
+    # the trainer selected on the UD-dev language only (the computed
+    # --dev-langs, not the data spec's languages)
+    assert "dev languages: ['en']" in \
+        (work / "logs/train.log").read_text()
+    # the dev phase evaluated every language: am has no ud cells (no
+    # treebank) so its opus100 cells carry it, en has its ud cells
+    cells = list((work / "dev/cells").rglob("*.json"))
+    am_cells = [c for c in cells if c.parent.name == "am"]
+    assert any(c.name == "opus100__clean.json" for c in am_cells)
+    assert any(c.name == "opus100__sacrene.json" for c in am_cells)
+    en_ud = [c for c in cells if c.parent.name == "en"
+             and c.name.startswith("ud__")]
+    assert any(c.name == "ud__clean.json" for c in en_ud)
+    for phase in ("label", "data", "train", "dev", "stage"):
+        assert (work / "state" / f"phase_{phase}.done").is_file()
+
+
+def test_phase1_label_refuses_empty_language(tmp_path):
+    """D26: a language with less text than its cap is fine (min(cap,
+    available) is labelled); a language whose view entry holds NO text is
+    refused - an empty cut would label nothing."""
+    view = synthetic_corpus_view_langs(tmp_path, langs=("en", "am"))
+    v = json.loads(view.read_text())
+    empty = tmp_path / "corpus" / "am.fw2-empty.jsonl"
+    empty.write_text("", encoding="utf-8")
+    (tmp_path / "corpus" / (empty.name + ".json")).write_text(
+        json.dumps({"shard": empty.name, "n_docs": 0, "n_chars": 0}),
+        encoding="utf-8")
+    v["languages"]["am"]["shards"] = [
+        {"file": empty.name, "docs_total": 0, "chars_total": 0,
+         "docs_view": 0, "chars_view": 0}]
+    view.write_text(json.dumps(v))
+    r = subprocess.run(
+        [PY, str(ROOT / "scripts/student/phase1_label.py"),
+         "--p1-view", str(view), "--work", str(tmp_path / "work"),
+         "--teachers", "sat-3l-sm", "--langs", "en", "am",
+         "--label-chars", "4000", "--engine", "mock", "--allow-missing"],
+        cwd=str(ROOT), env=ENV, capture_output=True, text=True)
+    assert r.returncode == 1
+    assert "REFUSING" in r.stdout and "am" in r.stdout
+    assert "0 chars" in r.stdout

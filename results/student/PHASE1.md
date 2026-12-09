@@ -258,3 +258,69 @@ Reading the table:
   rule on code-switched text, not a bug; if the lead wants more, the
   next candidate rule could add "position after any character when the
   NEXT character is Khmer/Myanmar script" - decide on dev data.
+
+## Phase 2: all languages (Q35, D26)
+
+D26: the final student covers every language of SaT's main benchmark.
+The language set comes from the DEV tree `data/sateval/devsets` (one
+directory per benchmark language, run Q25's build), never from the test
+tree; the driver now drives all of them (the recipe still comes from the
+Phase-1 runs).
+
+- `scripts/student/benchmark_langs.py` is the one source of the three
+  lists.  `benchmark_languages(devsets_root)`: the devsets directories
+  holding at least one `*.jsonl`.  `training_languages(langs)`: the same
+  minus the code-switching pairs - any name containing `-` (es-en,
+  tr-de) is evaluation-only in SaT's benchmark: no corpus, no labels.
+  `ud_dev_languages(langs, ud_root)`: the languages whose benchmark
+  treebank (language_info.csv `ud`) has a `*-ud-dev.conllu`; a language
+  WITHOUT a treebank is skipped, not an error (D26: web-only).  CLI:
+  `--what all|train|uddev [--devsets-root DIR] [--ud-root DIR]
+  [--langs ...]`, one space-separated line per list.
+  Measured on this clone's trees (9 Dec): 81 benchmark languages, 81
+  training (this devsets tree has no pair directories), 48 UD-dev; the
+  other 33 have no UD dev split - 27 without a treebank at all (am az eo
+  fy gu ha ig ka km kn ku ky mg mk ml ms my ne pa ps si te tg uz xh yi
+  zu) and 6 with a treebank but no dev conllu (bn gl id kk sq th).
+- `phase1.sh --langs all` expands through that CLI; the label phase (and
+  through its plan the data phase) runs on the TRAINING languages, the
+  train phase passes `--dev-langs` = the UD-dev languages computed over
+  `--ud-root` (never hard-coded: the trainer's default, the data spec's
+  languages, would crash building dev packs for the treebank-less
+  languages), and the dev phase evaluates EVERY language (the pairs
+  included whenever the dev tree holds their cells).  The driver logs
+  `languages (D26): N benchmark, N training (pairs excluded), N UD-dev
+  selection: ...` and refuses when the training or the UD-dev list is
+  empty (no selection set means best.pt cannot be picked).
+  `--label-chars-file <tsv>` is forwarded to the label phase.
+- `phase1_label.py --label-chars-file <tsv>` (`lang<TAB>chars`, positive
+  integers): a per-language budget overriding `--label-chars` for the
+  languages it names (D26: caps by corpus availability, CORPUS.md
+  tiers).  The phase labels min(cap, available corpus chars) and records
+  what it got: a language with less text than its cap is not an error,
+  an EMPTY one (0 chars in the view) refuses.  The cap is recorded per
+  unit (`label_chars_cap` in the plan's units and the done markers) and
+  per language (`label_chars_per_lang`, `chars_per_lang` in
+  `label_plan.json`).
+- `phase1_required_data.py`: a language without a treebank is reported
+  `no UD treebank (web-only)` as an OPTIONAL item and never fails
+  `--check` (its ud devsets cells are optional too, exactly like
+  Thai-PUD's); genuinely missing inputs still fail the check.
+- Tests: `tests/test_phase2_langs.py` (the three functions and the CLI
+  on a synthetic devsets/UD tree: treebank+dev, treebank without dev,
+  no treebank, a pair, a cell-less directory, a root-level manifest
+  file), plus in `tests/test_phase1.py`:
+  `test_phase1_required_data_webonly_language`,
+  `test_phase1_dry_run_langs_all` (the pair gets no corpus/label work
+  but is evaluated in the dev phase; `--dev-langs` is exactly the UD-dev
+  set), `test_phase1_smoke_webonly_lang_and_label_chars_file` (the whole
+  chain on CPU, mock labels, a web-only language and a caps file) and
+  `test_phase1_label_refuses_empty_language`.
+
+Uncertain / not done here: this clone's devsets tree holds the 81
+main-table languages, so the pairs do not enter `--langs all` yet;
+when a tree with pair cells is used, the dev phase hands them to
+run_eval.py, whose language gate (`resolve_langs`, the 85 SaT codes)
+currently refuses a code-switching name - extending LANGS_85 (or
+evaluating the pairs separately) is the lead's call, since src/ and
+scripts/final_eval/ are byte-identical in Q35.

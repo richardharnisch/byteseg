@@ -39,6 +39,18 @@
 # phase stdout), the monitor writes a memory line every MON_INTERVAL
 # seconds to mem.log, and an EXIT line closes driver.log.
 #
+# Languages (D26, Phase 2 - benchmark_langs.py is the one source):
+#   --langs all expands to the devsets tree's benchmark languages; the
+#   label phase (and the data phase through its plan) runs on the
+#   TRAINING languages (code-switching pairs like es-en/tr-de are
+#   evaluation-only: no corpus, no labels), the train phase passes
+#   --dev-langs = the training languages with a UD v2.13 dev split
+#   (computed over --ud-root, never hard-coded: the trainer's default,
+#   the data spec's languages, would build dev packs for languages
+#   without one), and the dev phase evaluates EVERY language including
+#   the pairs.  --label-chars-file <tsv> caps the label budget per
+#   language (languages not in the file keep --label-chars).
+#
 #   --dry-run    print every command, run nothing (no markers written)
 #   --smoke      tiny inputs, whole chain in minutes on CPU (mock labels,
 #                --device cpu, relaxed preflight: a mechanics test)
@@ -55,6 +67,7 @@ WORK=""
 COMMIT=""
 TEACHERS="sat-3l-sm"
 LABEL_CHARS=20000000
+LABEL_CHARS_FILE=""
 ORT_BATCH_SPEC="sat-3l-sm=64"
 TOK_WORKERS=0
 LABEL_STRIDE=256   # D21: the accuracy reference's stride (fastsat sat-3l-sm s256)
@@ -91,6 +104,7 @@ while [ $# -gt 0 ]; do
     --commit) COMMIT="$2"; shift ;;
     --teachers) TEACHERS="$2"; shift ;;
     --label-chars) LABEL_CHARS="$2"; LABEL_CHARS_SET=1; shift ;;
+    --label-chars-file) LABEL_CHARS_FILE="$2"; shift ;;
     --ort-batch) ORT_BATCH_SPEC="$2"; shift ;;
     --tok-workers) TOK_WORKERS="$2"; shift ;;
     --label-engine) LABEL_ENGINE="$2"; shift ;;
@@ -252,12 +266,43 @@ else
 fi
 [ -f "$P1_VIEW" ] || { log "REFUSING: no prefix view at $P1_VIEW (the corpus build writes it; pass --p1-view)"; RC=1; exit 1; }
 [ -d "$DEVSETS_ROOT" ] || { log "REFUSING: no devsets tree at $DEVSETS_ROOT (run Q25 builds it; pass --devsets-root)"; RC=1; exit 1; }
+if [ -n "$LABEL_CHARS_FILE" ]; then
+  [ -f "$LABEL_CHARS_FILE" ] || { log "REFUSING: no --label-chars-file at $LABEL_CHARS_FILE"; RC=1; exit 1; }
+fi
 if [ "$DECONTAM_INDEX" = "none" ]; then
   log "WARNING: gold UD sentences are NOT decontaminated (--decontam-index none$([ "$SMOKE" = 1 ] && echo ', smoke'))"
 else
   [ -f "$DECONTAM_INDEX/index.json" ] || { log "REFUSING: no decontamination index at $DECONTAM_INDEX (gold UD sentences must be checked against the benchmark; pass --decontam-index DIR, or none for an ablation)"; RC=1; exit 1; }
 fi
 log "preflight ok"
+
+# ---- languages (D26: Phase 2 covers every benchmark language) ------------
+# --langs all expands to the devsets tree's languages (benchmark_langs.py,
+# the one source); the label phase (and through its plan the data phase)
+# runs on the TRAINING languages (code-switching pairs are evaluation-only),
+# the train phase selects on the UD-dev languages, and the dev phase
+# evaluates every language including the pairs.
+BL=("$PY" scripts/student/benchmark_langs.py)
+if ! ALL_LANGS=$("${BL[@]}" --what all --devsets-root "$DEVSETS_ROOT"); then
+  log "REFUSING: benchmark_langs.py cannot list $DEVSETS_ROOT"; RC=1; exit 1
+fi
+if [ "$LANGS" = "all" ]; then LANGS="$ALL_LANGS"; fi
+if ! TRAIN_LANGS=$("${BL[@]}" --what train --devsets-root "$DEVSETS_ROOT" --langs $LANGS); then
+  log "REFUSING: benchmark_langs.py cannot derive the training languages of '$LANGS'"; RC=1; exit 1
+fi
+if ! DEV_LANGS=$("${BL[@]}" --what uddev --devsets-root "$DEVSETS_ROOT" --langs $LANGS --ud-root "$UD_ROOT"); then
+  log "REFUSING: benchmark_langs.py cannot derive the UD-dev languages of '$LANGS' under $UD_ROOT"; RC=1; exit 1
+fi
+N_ALL=$(printf '%s\n' $LANGS | wc -w | tr -d ' ')
+N_TRAIN=$(printf '%s\n' $TRAIN_LANGS | wc -w | tr -d ' ')
+N_DEV=$(printf '%s\n' $DEV_LANGS | wc -w | tr -d ' ')
+log "languages (D26): $N_ALL benchmark, $N_TRAIN training (pairs excluded), $N_DEV UD-dev selection: $DEV_LANGS"
+if [ "$N_TRAIN" = "0" ]; then
+  log "REFUSING: no training language in '$LANGS' (only code-switching pairs? they are evaluation-only)"; RC=1; exit 1
+fi
+if [ "$N_DEV" = "0" ]; then
+  log "REFUSING: no training language has a UD v2.13 dev split under $UD_ROOT - the train phase could not select best.pt"; RC=1; exit 1
+fi
 
 mark() { [ -f "$WORK/state/phase_$1.done" ]; }
 run_phase() {  # run_phase <name> <cmd...>
@@ -307,10 +352,14 @@ fi
 log "label python: $LABEL_PY ($([ ${#LABEL_ENV[@]} -gt 0 ] && echo 'pip CUDA libs on LD_LIBRARY_PATH' || echo 'default env'))"
 
 label_phase() {
+  local lcf=()
+  if [ -n "$LABEL_CHARS_FILE" ]; then
+    lcf=(--label-chars-file "$LABEL_CHARS_FILE")
+  fi
   "${LABEL_ENV[@]}" "$LABEL_PY" scripts/student/phase1_label.py \
     --p1-view "$P1_VIEW" --work "$WORK" \
-    --teachers $TEACHERS --langs $LANGS \
-    --label-chars "$LABEL_CHARS" --engine "$LABEL_ENGINE" \
+    --teachers $TEACHERS --langs $TRAIN_LANGS \
+    --label-chars "$LABEL_CHARS" "${lcf[@]}" --engine "$LABEL_ENGINE" \
     --ort-batch "$ORT_BATCH_SPEC" --tok-workers "$TOK_WORKERS" \
     --stride "$LABEL_STRIDE" \
     "${LABEL_ALLOW_MISSING[@]}" \
@@ -369,6 +418,7 @@ EOF
         --lr "$rlr" --seed "$rseed" \
         --eval-every "$EVAL_EVERY" --save-every "$SAVE_EVERY" \
         --ud-root "$UD_ROOT" \
+        --dev-langs $DEV_LANGS \
         "${decontam_args[@]}" \
         --moses-backend "$MOSES_BACKEND" \
         --dev-views $DEV_VIEWS --dev-criterion "$DEV_CRITERION" \
@@ -428,17 +478,21 @@ stage_phase() {
 }
 
 if [ "$DRY_RUN" = 1 ]; then
+  dry_lcf=()
+  if [ -n "$LABEL_CHARS_FILE" ]; then
+    dry_lcf=(--label-chars-file "$LABEL_CHARS_FILE")
+  fi
   log "[dry-run] label:"
   "$PY" scripts/student/phase1_label.py --p1-view "$P1_VIEW" \
-    --work "$WORK" --teachers $TEACHERS --langs $LANGS \
-    --label-chars "$LABEL_CHARS" --engine "$LABEL_ENGINE" \
+    --work "$WORK" --teachers $TEACHERS --langs $TRAIN_LANGS \
+    --label-chars "$LABEL_CHARS" "${dry_lcf[@]}" --engine "$LABEL_ENGINE" \
     --ort-batch "$ORT_BATCH_SPEC" --stride "$LABEL_STRIDE" --allow-missing --dry-run 2>&1 | tee -a "$DRIVER_LOG" | sed 's/^/  /' || true
   log "[dry-run] data:"
   echo "  $PY scripts/student/phase1_data.py --work $WORK --teachers $TEACHERS --ud-root $UD_ROOT" | tee -a "$DRIVER_LOG"
   log "[dry-run] train + dev (per runs-file line):"
   while read -r name size teacher steps batch window lr seed variant extra; do
     case "$name" in ""|\#*) continue ;; esac
-    echo "  $PY scripts/student/train_byte_student.py --size $size --variant $variant --name $name --data $WORK/data/$teacher.data.json --device $DEVICE --threads $THREADS --steps ${STEPS_OVERRIDE:-$steps} --batch $batch --window $window --lr $lr --seed $seed --eval-every $EVAL_EVERY --save-every $SAVE_EVERY --ud-root $UD_ROOT --decontam-index $DECONTAM_INDEX --moses-backend $MOSES_BACKEND --dev-views $DEV_VIEWS --dev-criterion $DEV_CRITERION --out $WORK/runs" | tee -a "$DRIVER_LOG"
+    echo "  $PY scripts/student/train_byte_student.py --size $size --variant $variant --name $name --data $WORK/data/$teacher.data.json --device $DEVICE --threads $THREADS --steps ${STEPS_OVERRIDE:-$steps} --batch $batch --window $window --lr $lr --seed $seed --eval-every $EVAL_EVERY --save-every $SAVE_EVERY --ud-root $UD_ROOT --dev-langs $DEV_LANGS --decontam-index $DECONTAM_INDEX --moses-backend $MOSES_BACKEND --dev-views $DEV_VIEWS --dev-criterion $DEV_CRITERION --out $WORK/runs" | tee -a "$DRIVER_LOG"
     echo "  $PY scripts/student/export_byte_student.py $WORK/runs/$name/best.pt $WORK/runs/$name/export" | tee -a "$DRIVER_LOG"
     echo "  $PY scripts/final_eval/run_eval.py --system bytestudent:$WORK/runs/$name/export --langs $LANGS --datasets $DATASETS --variants clean $CORRUPT_VARIANT --split dev --evalsets-root $DEVSETS_ROOT --out-root $WORK/dev/cells --threads $THREADS" | tee -a "$DRIVER_LOG"
   done < "${RUNS_FILE:-/dev/null}"

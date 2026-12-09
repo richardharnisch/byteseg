@@ -9,7 +9,9 @@ Inputs listed:
   - per Phase-1 language: the benchmark treebank's UD v2.13 train conllu
     (gold supervision; Thai-PUD has none - the language trains web-only)
     and dev conllu (the trainer's dev packs; Thai-PUD has none - its dev
-    evaluation uses the opus100 dev cells only);
+    evaluation uses the opus100 dev cells only).  A language with NO
+    treebank at all (D26: about 27 benchmark languages, e.g. am/eo/zu)
+    is reported as "no UD treebank (web-only)" and never fails --check;
   - the devsets tree cells the dev phase reads (ud/opus100/ersatz, clean +
     the corrupted builds; data/sateval/devsets, built by run Q25);
   - the D14 selection filter's benchmark input: every *.jsonl under
@@ -122,13 +124,18 @@ def main(argv=None) -> int:
             view_item["present"] = False
 
     # ---- UD conllu per language ------------------------------------------
+    # D26: about 27 benchmark languages have NO UD treebank at all
+    # (language_info.csv 'ud' empty).  They are web-only (no gold
+    # supervision, no trainer dev pack) and never fail the check; the
+    # report names them so the lead can see why they train on web only.
     seen_langs = set()
     for lang in args.langs:
         try:
             tb = ud_treebank_for_lang(lang)
         except KeyError:
-            add("dir", args.ud_root / f"?? ({lang})", required=True,
-                note="language_info.csv has no treebank for the language")
+            add("dir", args.ud_root / f"?? ({lang})", required=False,
+                note=f"{lang}: no UD treebank (web-only; D26: trains on "
+                     "web targets only, no gold supervision, no dev pack)")
             continue
         seen_langs.add(lang)
         train = sorted((args.ud_root / tb).glob("*-ud-train.conllu"))
