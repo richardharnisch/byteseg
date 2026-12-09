@@ -483,12 +483,25 @@ class ByteDistillCorpus:
     an entry).  sample() returns a WindowSample; the caller pairs the logit
     at the readout byte with the value (the value is stored at readout-1,
     the character's last byte).
+
+    D40 ablations (both default to today's behaviour, bit-identical):
+    ``target_mode="hard"`` replaces every WEB (teacher) target value at
+    SAMPLING time by 1.0 (stored 255) if its probability ``tbytes/255`` is
+    >= ``hard_threshold``, else 0.0 - gold entries (source gold) are
+    already 0/1 and are never touched, and the stored arrays (RAM or the
+    disk cache) are never modified.
     """
 
     def __init__(self, entries: list[ByteDoc], receptive_field: int,
-                 window: int, edge_frac: float = 0.05):
+                 window: int, edge_frac: float = 0.05,
+                 target_mode: str = "soft", hard_threshold: float = 0.25):
         if not entries:
             raise ValueError("empty corpus")
+        if target_mode not in ("soft", "hard"):
+            raise ValueError(f"target_mode must be 'soft' or 'hard', "
+                             f"got {target_mode!r}")
+        self.target_mode = str(target_mode)
+        self.hard_threshold = float(hard_threshold)
         self.entries = list(entries)
         self.safe = safe_margin(receptive_field)   # asserts rf sanity
         self.half = self.safe
@@ -544,8 +557,18 @@ class ByteDistillCorpus:
             assert pad_tail >= half
             keep &= (local_r >= (end - o) - half)
         sel = np.flatnonzero(keep)
+        vals = tbytes[lb[sel]]
+        if self.target_mode == "hard" \
+                and int(doc.source) == sdata.SOURCE_WEB:
+            # D40 --target-mode hard: threshold the teacher's soft
+            # targets (probability = tbytes/255) to 0/1 at SAMPLING time;
+            # gold entries are 0/1 already and stay unchanged, and the
+            # stored arrays (RAM or the disk cache) are never touched.
+            probs = vals.astype(np.float64) / 255.0
+            vals = np.where(probs >= self.hard_threshold, np.uint8(255),
+                            np.uint8(0))
         return WindowSample(row, o, end, n, local_r[sel].astype(np.int64),
-                            tbytes[lb[sel]])
+                            vals)
 
     def batch(self, rng: np.random.Generator, batch: int):
         """B windows -> (xs int64 [B, W], flat readout rows (K,), flat local

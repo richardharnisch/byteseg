@@ -38,6 +38,15 @@ of --seed; the checkpoint stores model/optimizer/scheduler/RNG states, so
 a resumed run continues the exact stream (resume-equals-uninterrupted is
 tested).
 
+D40 ablations (Vibe q36; defaults keep every existing run bit-identical):
+``--target-mode hard`` thresholds every WEB (teacher) per-byte target to
+0/1 at SAMPLING time (probability tbytes/255 >= --hard-threshold; gold
+targets are 0/1 already and stay unchanged); ``--data-fraction F`` keeps,
+per (language, source) pair, the first ceil(F*n) entries for SAMPLING
+only.  Both are recorded in config.json / train_summary.json and are part
+of the resume identity; neither touches the corpus cache (its identity is
+unchanged, an existing cache is reused).
+
 Corpus storage (Q29): by default the viewed training corpus is built to a
 DISK-BACKED cache (``--corpus-cache DIR``, default ``<run dir>/
 corpus_cache``) and sampled through np.load(..., mmap_mode="r") views -
@@ -68,10 +77,12 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 import os
 import statistics
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -346,6 +357,41 @@ def build_corpus(data_spec: dict, views: dict, piece_chars: int,
     return entries, manifests
 
 
+def keep_data_fraction(docs, fraction: float):
+    """D40 ``--data-fraction``: keep, for every (language, source) pair,
+    the FIRST ceil(fraction * n) entries in their existing order (n = the
+    pair's entry count), for SAMPLING only - the corpus cache on disk, its
+    identity and the corpus manifests are untouched, and a fraction of 1.0
+    keeps every entry (bit-identical sampling).  Sampling weights are
+    recomputed by ByteDistillCorpus over the kept entries (by bytes).
+
+    Returns (kept_docs, report); report is per language the kept/total
+    entries and bytes."""
+    docs = list(docs)
+    n_pair = Counter((d.lang, int(d.source)) for d in docs)
+    limits = {k: math.ceil(float(fraction) * n)
+              for k, n in n_pair.items()}
+    seen: Counter = Counter()
+    kept = []
+    for d in docs:
+        key = (d.lang, int(d.source))
+        seen[key] += 1
+        if seen[key] <= limits[key]:
+            kept.append(d)
+    report: dict = {}
+    for d in docs:
+        r = report.setdefault(
+            d.lang, {"kept_entries": 0, "total_entries": 0,
+                     "kept_bytes": 0, "total_bytes": 0})
+        r["total_entries"] += 1
+        r["total_bytes"] += int(d.n_bytes)
+    for d in kept:
+        r = report[d.lang]
+        r["kept_entries"] += 1
+        r["kept_bytes"] += int(d.n_bytes)
+    return kept, report
+
+
 def build_dev_packs(dev_langs, ud_root: Path, dev_views, filter_mode: str,
                     treebanks: dict | None = None):
     from microsplit import byte_student as bs
@@ -434,13 +480,10 @@ def run_training(args, cfg, out: Path) -> int:
     window = (int(args.window) if args.window
               else max(2048, min_chunk(safe_margin(cfg.receptive_field))))
     if args.corpus_in_memory:
-        entries, manifests = build_corpus(data_spec, views,
-                                          int(args.piece_chars),
-                                          float(args.gold_weight), seed,
-                                          decontam_index)
-        corpus = ByteDistillCorpus(entries, cfg.receptive_field,
-                                   window=window,
-                                   edge_frac=float(args.edge_frac))
+        docs, manifests = build_corpus(data_spec, views,
+                                       int(args.piece_chars),
+                                       float(args.gold_weight), seed,
+                                       decontam_index)
     else:
         cache_dir = Path(args.corpus_cache) if args.corpus_cache \
             else out / "corpus_cache"
@@ -458,9 +501,24 @@ def run_training(args, cfg, out: Path) -> int:
             sys.exit(str(e))
         manifests = {rec["lang"]: rec["manifest"]
                      for rec in cache_manifest["langs"]}
-        corpus = ByteDistillCorpus(docs, cfg.receptive_field,
-                                   window=window,
-                                   edge_frac=float(args.edge_frac))
+
+    # ---- D40 ablations: --data-fraction keeps the first ceil(F*n) entries
+    # per (language, source) pair for SAMPLING only (the cache on disk and
+    # its identity are untouched); --target-mode thresholds the teacher
+    # targets at sampling time (inside ByteDistillCorpus).  Both default
+    # to today's behaviour (all entries, soft targets).
+    docs, data_fraction_report = keep_data_fraction(
+        docs, float(args.data_fraction))
+    for lang in sorted(data_fraction_report):
+        r = data_fraction_report[lang]
+        print(f"  data fraction {float(args.data_fraction):g}: {lang} "
+              f"entries {r['kept_entries']}/{r['total_entries']}, "
+              f"bytes {r['kept_bytes']:,}/{r['total_bytes']:,}")
+    corpus = ByteDistillCorpus(docs, cfg.receptive_field,
+                               window=window,
+                               edge_frac=float(args.edge_frac),
+                               target_mode=str(args.target_mode),
+                               hard_threshold=float(args.hard_threshold))
     (out / "corpus_manifest.json").write_text(
         json.dumps({"langs": manifests,
                     "total_bytes": corpus.total_bytes}, indent=1),
@@ -530,6 +588,9 @@ def run_training(args, cfg, out: Path) -> int:
         "data_sha256": data_sha256,
         "decontam_index": (str(args.decontam_index)
                            if args.decontam_index else None),
+        "target_mode": str(args.target_mode),
+        "hard_threshold": float(args.hard_threshold),
+        "data_fraction": float(args.data_fraction),
     }
 
     def save_last(step: int) -> None:
@@ -664,6 +725,10 @@ def run_training(args, cfg, out: Path) -> int:
         "batch": batch, "seed": seed, "device": str(device),
         "threads": threads, "window": corpus.window, "best": best,
         "criterion_views": criterion_views,
+        "target_mode": str(args.target_mode),
+        "hard_threshold": float(args.hard_threshold),
+        "data_fraction": float(args.data_fraction),
+        "data_fraction_by_lang": data_fraction_report,
     }
     (out / "train_summary.json").write_text(json.dumps(summary, indent=1),
                                             encoding="utf-8")
@@ -674,6 +739,18 @@ def run_training(args, cfg, out: Path) -> int:
 
 
 # ---------------------------------------------------------------------------
+def _fraction_in_open0_closed1(s: str) -> float:
+    """argparse type for --data-fraction: float in (0, 1]."""
+    try:
+        f = float(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"invalid float: {s!r}")
+    if not 0.0 < f <= 1.0:
+        raise argparse.ArgumentTypeError(
+            f"must be in (0, 1], got {s!r}")
+    return f
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -713,6 +790,26 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--views", default=DEFAULT_VIEWS,
                     help="view mix, 'kind:weight' comma-separated (weights "
                          "normalized); the Moses kinds follow --moses-backend")
+    ap.add_argument("--target-mode", choices=["soft", "hard"],
+                    default="soft",
+                    help="D40 ablation: 'soft' (default) trains on the "
+                         "teacher's per-byte probabilities (tbytes/255); "
+                         "'hard' replaces every WEB (teacher) target at "
+                         "SAMPLING time by 1.0 if its probability >= "
+                         "--hard-threshold, else 0.0 - gold targets are "
+                         "0/1 already and stay unchanged; the corpus "
+                         "cache is not touched")
+    ap.add_argument("--hard-threshold", type=float, default=0.25,
+                    help="threshold of --target-mode hard (default 0.25, "
+                         "the -sm library threshold)")
+    ap.add_argument("--data-fraction", type=_fraction_in_open0_closed1,
+                    default=1.0,
+                    help="D40 ablation: keep, per (language, source) pair, "
+                         "the first ceil(F*n) entries in their existing "
+                         "order for SAMPLING only (default 1.0 = all; the "
+                         "corpus cache on disk and its identity are "
+                         "untouched; weights recomputed over the kept "
+                         "entries)")
     ap.add_argument("--piece-chars", type=int, default=3000)
     ap.add_argument("--gold-weight", type=float, default=0.1,
                     help="target gold:web char ratio per language")
