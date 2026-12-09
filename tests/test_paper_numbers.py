@@ -125,6 +125,25 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
              "chars": 238643,
              "per_slice_chars": {f"L{i}__clean": 1 for i in range(12)}}),
             encoding="utf-8")
+    # recipe run (synthetic config and student.json)
+    rr = tmp_path / "results/phase1/runs/byte-4x-hash-t3l"
+    (rr / "export").mkdir(parents=True)
+    (rr / "config.json").write_text(json.dumps(
+        {"steps": 12000, "batch": 16, "window": 4096, "warmup": 100,
+         "lr": 0.001, "weight_decay": 0.0001, "clip": 1.0, "eval_every": 500,
+         "gold_weight": 0.1,
+         "views": "clean:0.34,moses_lower:0.33,nopunct_lower:0.17,"
+                  "lower:0.08,moses_nopunct:0.08"}), encoding="utf-8")
+    (rr / "export/student.json").write_text(json.dumps(
+        {"receptive_field": 269, "sizes": {"model.onnx": 67945749},
+         "arch": {"dim": 16, "width": 96,
+                  "dilations": [1, 2, 4, 8, 16, 32, 64],
+                  "hash_orders": [3, 4, 6, 8], "hash_buckets": 1048576,
+                  "hash_dim": 16}}), encoding="utf-8")
+    wr = tmp_path / "results/phase1/runs/byte-w120-t3l"
+    wr.mkdir(parents=True)
+    (wr / "config.json").write_text(json.dumps({"width": 120}),
+                                    encoding="utf-8")
     # final students' label plan (synthetic: 3 languages, cap 2M)
     (tmp_path / "results/phase2").mkdir(parents=True)
     (tmp_path / "results/phase2/label_plan.json").write_text(json.dumps(
@@ -135,7 +154,8 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
     g1 = tmp_path / "results/phase1/g1"
     g1.mkdir(parents=True)
     for s, ca in (("byte-4x-t3l", 0.80), ("byte-4x-t12l", 0.79),
-                  ("byte-4x-hash-t3l", 0.85)):
+                  ("byte-4x-hash-t3l", 0.85), ("byte-w120-t3l", 0.81),
+                  ("byte-4x-hash2-t3l", 0.84)):
         var = lambda a, b: {"macro_a": a, "macro_b": b, "point": a - b,
                             "ci_low": a - b - 0.003, "ci_high": a - b + 0.003,
                             "cells": [["en", "ud", "clean"],
@@ -211,6 +231,15 @@ def test_collect_macros_synthetic(tmp_path):
     assert macros["DevHashClean"] == "85"
     assert macros["DevHashCleanDiff"] == "$-$5.00"
     assert macros["FinalNumLangs"] == "3"
+    assert macros["RecipeMacs"] == "196{,}704"
+    assert macros["HashOrders"] == "3, 4, 6 and 8"
+    assert macros["HashBucketsLog"] == "20"
+    assert macros["HashTableMB"] == "67.1"
+    assert macros["TrainLrExp"] == "-3"
+    assert macros["ViewCleanPct"] == "34"
+    assert macros["DevWideClean"] == "81"
+    assert macros["DevHashLargeClean"] == "84"
+    assert macros["WideWidth"] == "120"
     assert macros["FinalLabelCharsPerLangM"] == "2"
     assert macros["FinalLabelCharsTotalB"] == "0.01"
 
@@ -578,3 +607,18 @@ def test_real_repo_numbers_tex_is_fresh():
     )
     committed = (REPO / "paper/numbers.tex").read_text(encoding="utf-8")
     assert committed == text
+
+
+def test_recipe_macs_match_byte_student():
+    """make_numbers' inline MAC formula equals byte_student.per_byte_macs
+    for the committed recipe run."""
+    import sys
+    sys.path.insert(0, str(make_numbers.REPO_ROOT / "src"))
+    from microsplit.byte_student import ByteStudentConfig, per_byte_macs
+    sj = json.loads((make_numbers.REPO_ROOT / make_numbers.RECIPE_RUN /
+                     "export/student.json").read_text(encoding="utf-8"))
+    cfg = ByteStudentConfig.from_dict({**sj["arch"], "name": "x",
+                                       "variant": "hash", "threshold": 0.5})
+    macros = {m.name: m.value
+              for m in make_numbers.recipe_macros(make_numbers.REPO_ROOT)}
+    assert macros["RecipeMacs"] == make_numbers.fmt_int(per_byte_macs(cfg))

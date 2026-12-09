@@ -1,0 +1,44 @@
+{
+ "kind": "bytestudent",
+ "name": "byte-4x-t3l",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ]
+ },
+ "receptive_field": 255,
+ "variant": "res",
+ "threshold": 0.55,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t3l/best.pt",
+  "sha256": "5d8787e6bc87960f46168ab3ece141592cebf3865ba8de165c9ba6044013efff"
+ },
+ "best": {
+  "criterion": 0.946313308276264,
+  "step": 9000
+ },
+ "sha256": {
+  "model.onnx": "fb7220ced16ecbe2d2f9e4b92e98773a6f095b961542925079f503bda0a89e4e"
+ },
+ "sizes": {
+  "model.onnx": 810704
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 9.5367431640625e-06,
+  "max_abs_prob_diff": 1.0613796739833425e-06,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 16
+ },
+ "export_wall_s": 0.27481292099946586
+}

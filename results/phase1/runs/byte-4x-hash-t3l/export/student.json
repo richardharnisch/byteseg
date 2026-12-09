@@ -1,0 +1,52 @@
+{
+ "kind": "bytestudent",
+ "name": "byte-4x-hash-t3l",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "hash_orders": [
+   3,
+   4,
+   6,
+   8
+  ],
+  "hash_buckets": 1048576,
+  "hash_dim": 16
+ },
+ "receptive_field": 269,
+ "variant": "hash",
+ "threshold": 0.6,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/best.pt",
+  "sha256": "d58044d49869790fc2de924ac616f2fd72bd77a0bf772119edacf58fc165ee38"
+ },
+ "best": {
+  "criterion": 0.9546717420095852,
+  "step": 11000
+ },
+ "sha256": {
+  "model.onnx": "6490bfb6f7e6d9ae59acb1e4c492b09829db60d87a168851a7b8fafca7fd5016"
+ },
+ "sizes": {
+  "model.onnx": 67945749
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 1.049041748046875e-05,
+  "max_abs_prob_diff": 5.411296780111208e-07,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 17
+ },
+ "export_wall_s": 1.4686644860012166
+}

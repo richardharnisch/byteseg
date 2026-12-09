@@ -28,8 +28,13 @@ Gold sentences from the training splits of Universal Dependencies v2.13
 sets, are mixed in with hard labels and joined as SaT's evaluation joins
 sentences. Web documents and gold sentences that overlap any evaluation
 set are removed before training (Appendix~\ref{app:decontam}).
-% TODO(results): mixing ratios, data sizes, languages, decontamination
-% statistics from the data manifest.
+Training windows draw \ViewCleanPct\% of their text from the clean
+view, \ViewMosesLowerPct\% from the benchmark's corruption,
+\ViewNopunctLowerPct\% from text with punctuation removed and lowercased
+by a simpler rule, \ViewLowerPct\% from lowercased text and
+\ViewMosesNopunctPct\% from the benchmark's punctuation removal without
+lowercasing. Gold sentences add \GoldWeightPct\% of each language's web
+characters where a treebank exists.
 
 \paragraph{Student.}
 The student reads the UTF-8 bytes of the text and needs no tokenizer.
@@ -48,9 +53,9 @@ multiply-accumulates, so the table adds only the projection's $d_h w$
 per byte, while its $B d_h$ parameters outnumber those of the rest of the
 model many times over. The hash is integer arithmetic inside the exported
 graph, so the model still reads raw bytes.
-% TODO(results): orders, B, d_h, table size in MB and the MACs per byte
-% of the final variant (D36), as macros; the ablation without the table
-% (byte-4x-t3l vs byte-4x-hash-t3l, D34) in the analysis.
+We use orders \HashOrders{}, $B=2^{\HashBucketsLog}$ and
+$d_h=\HashDim{}$, a table of \HashTableMB{}\,MB that makes up most of the
+\ModelMB{}\,MB model.
 A stack of residual blocks follows, each a convolution of kernel width
 three with dilation doubling from block to block, normalization and a
 GELU; a pointwise classifier gives one boundary logit per byte. Dilated
@@ -63,9 +68,10 @@ output at the first byte of the next character, which has the whole
 character inside its field; the teacher's probability for the character
 is the target of that output, gold boundaries are hard targets, and the
 loss is binary cross-entropy over these positions only.
-% TODO(results): (d, w, dilations), receptive field and multiply-
-% accumulates per byte of the chosen student(s), from the Phase-1 choice
-% (docs/STATUS.md).
+The student has $d=\RecipeDim{}$, $w=\RecipeWidth{}$ and
+\RecipeBlocks{} blocks with dilations up to \RecipeDilMax{}, a receptive
+field of \RecipeRf{} bytes and \RecipeMacs{} multiply-accumulates per
+byte. Appendix~\ref{app:training} gives the training details.
 
 \paragraph{One-pass inference.}
 SaT scores text in windows of 512 tokens that overlap and averages the

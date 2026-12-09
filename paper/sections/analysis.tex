@@ -37,5 +37,8 @@ costs memory but almost no computation, gives \DevHashClean{} and
 \DevHashNoisy{}, the largest gain of any change we tried. The clean gap
 to SaT shrinks from \DevBaseCleanDiff{} to \DevHashCleanDiff{} points
 (95\% CI \DevHashCleanLo{} to \DevHashCleanHi{}), but does not close.
-% TODO(results): hash2 and w120 (D36) when their dev cells exist;
-% per-language and per-corpus behaviour, error analysis.
+More of either kind of capacity does not help: a wider network
+(width \WideWidth{}) gives \DevWideClean{} and \DevWideNoisy{}, and a table
+twice as large with seven $n$-gram orders gives \DevHashLargeClean{}
+and \DevHashLargeNoisy{}.
+% TODO(results): per-language and per-corpus behaviour, error analysis.

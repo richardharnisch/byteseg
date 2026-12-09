@@ -50,7 +50,19 @@ thread on the slices of the languages they support, counting only the
 tool's own segmentation call.
 
 \section{Training details}
-% TODO: hyperparameters, schedule, data mixture, compute.
+\label{app:training}
+Every student trains for \TrainSteps{} steps on batches of
+\TrainBatch{} windows of \TrainWindow{} bytes with AdamW (learning rate
+$10^{\TrainLrExp{}}$, weight decay $10^{\TrainWdExp{}}$), a linear
+warm-up over \TrainWarmup{} steps followed by cosine decay, and gradient
+clipping at norm \TrainClip{}. Every \TrainEvalEvery{} steps it is
+evaluated on the development text of the Universal Dependencies
+treebanks, and the checkpoint and decision threshold with the highest
+clean F1 are kept. Training ran on one consumer GPU with 6\,GB of
+memory. The final students repeat this recipe on all
+\FinalNumLangs{} languages with three seeds.
+% TODO(results): the D35 threshold rule of the final students
+% (scripts/final_eval/apply_threshold.py) once applied.
 
 \section{Additional baselines}
 \label{app:baselines}

@@ -69,6 +69,34 @@
 \newcommand{\FinalLabelCharsPerLangM}{20} % results/phase2/label_plan.json: units[].label_chars_cap / 10^6 (equal for every language)
 \newcommand{\FinalLabelCharsTotalB}{1.62} % results/phase2/label_plan.json: sum of units[].chars / 10^9, 2 decimals
 
+% --- Recipe --------------------------------------------------------------
+\newcommand{\RecipeDim}{16} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.dim
+\newcommand{\RecipeWidth}{96} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.width
+\newcommand{\RecipeBlocks}{7} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: len(arch.dilations)
+\newcommand{\RecipeDilMax}{64} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: max(arch.dilations)
+\newcommand{\RecipeRf}{269} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: receptive_field (bytes)
+\newcommand{\RecipeMacs}{196{,}704} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: d*w + n_blocks*3*w^2 + w + hash_dim*w (byte_student.per_byte_macs, variant hash)
+\newcommand{\HashOrders}{3, 4, 6 and 8} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.hash_orders
+\newcommand{\HashBucketsLog}{20} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: log2(arch.hash_buckets)
+\newcommand{\HashDim}{16} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.hash_dim
+\newcommand{\HashTableMB}{67.1} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: hash_buckets * hash_dim * 4 bytes (fp32) / 10^6
+\newcommand{\ModelMB}{67.9} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: sizes.model.onnx / 10^6
+\newcommand{\TrainSteps}{12{,}000} % results/phase1/runs/byte-4x-hash-t3l/config.json: steps
+\newcommand{\TrainBatch}{16} % results/phase1/runs/byte-4x-hash-t3l/config.json: batch
+\newcommand{\TrainWindow}{4{,}096} % results/phase1/runs/byte-4x-hash-t3l/config.json: window (bytes)
+\newcommand{\TrainWarmup}{100} % results/phase1/runs/byte-4x-hash-t3l/config.json: warmup
+\newcommand{\TrainLrExp}{-3} % results/phase1/runs/byte-4x-hash-t3l/config.json: log10(lr)
+\newcommand{\TrainWdExp}{-4} % results/phase1/runs/byte-4x-hash-t3l/config.json: log10(weight_decay)
+\newcommand{\TrainClip}{1} % results/phase1/runs/byte-4x-hash-t3l/config.json: clip
+\newcommand{\TrainEvalEvery}{500} % results/phase1/runs/byte-4x-hash-t3l/config.json: eval_every
+\newcommand{\GoldWeightPct}{10} % results/phase1/runs/byte-4x-hash-t3l/config.json: gold_weight x 100 (gold:web chars per language)
+\newcommand{\WideWidth}{120} % results/phase1/runs/byte-w120-t3l/config.json: width (the wider Phase-1 student)
+\newcommand{\ViewCleanPct}{34} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[clean] x 100
+\newcommand{\ViewMosesLowerPct}{33} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[moses_lower] x 100
+\newcommand{\ViewNopunctLowerPct}{17} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[nopunct_lower] x 100
+\newcommand{\ViewLowerPct}{8} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[lower] x 100
+\newcommand{\ViewMosesNopunctPct}{8} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[moses_nopunct] x 100
+
 % --- Phase-1 dev ---------------------------------------------------------
 \newcommand{\DevNumLangs}{20} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells
 \newcommand{\DevSatClean}{89.6} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)
@@ -88,3 +116,13 @@
 \newcommand{\DevHashCleanDiff}{$-$4.18} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
 \newcommand{\DevHashCleanLo}{$-$4.48} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
 \newcommand{\DevHashCleanHi}{$-$3.93} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevWideClean}{82.9} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevWideNoisy}{18.1} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevWideCleanDiff}{$-$6.70} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevWideCleanLo}{$-$7.09} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevWideCleanHi}{$-$6.43} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevHashLargeClean}{85.3} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevHashLargeNoisy}{38.4} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevHashLargeCleanDiff}{$-$4.23} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevHashLargeCleanLo}{$-$4.53} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevHashLargeCleanHi}{$-$4.00} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100

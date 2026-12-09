@@ -488,7 +488,98 @@ PHASE1_G1 = Path("results/phase1/g1")
 # Phase-1 students on the 20-language dev cells (D32/D34), each against
 # fastsat sat-3l-sm s256 fp32; macro name stem -> student.
 PHASE1_STUDENTS = {"Base": "byte-4x-t3l", "TeacherTwelve": "byte-4x-t12l",
-                   "Hash": "byte-4x-hash-t3l"}
+                   "Hash": "byte-4x-hash-t3l", "Wide": "byte-w120-t3l",
+                   "HashLarge": "byte-4x-hash2-t3l"}
+
+# The training recipe and architecture the paper describes: the Phase-1
+# hash student (D34), whose recipe the final students repeat on all
+# languages (scripts/desktop/drivers/p2_train2.sh, preset "hash": same
+# architecture flags, steps, batch, window, lr; views and the other
+# hyperparameters are the trainer's defaults in both). Re-point to a
+# final seed's run directory once it exists.
+RECIPE_RUN = Path("results/phase1/runs/byte-4x-hash-t3l")
+VIEW_MACROS = {"clean": "ViewCleanPct", "moses_lower": "ViewMosesLowerPct",
+               "nopunct_lower": "ViewNopunctLowerPct",
+               "lower": "ViewLowerPct", "moses_nopunct": "ViewMosesNopunctPct"}
+
+
+def _and_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else (
+        ", ".join(items[:-1]) + " and " + items[-1])
+
+
+def recipe_macros(root: Path) -> list[Macro]:
+    """Architecture and training hyperparameters of the described student
+    (RECIPE_RUN's config.json and export/student.json)."""
+    crel, srel = RECIPE_RUN / "config.json", RECIPE_RUN / "export/student.json"
+    c, sj = _read_json(root / crel), _read_json(root / srel)
+    arch = _field(sj, "arch", srel, "student.json")
+    w, d = int(arch["width"]), int(arch["dim"])
+    dil = [int(x) for x in arch["dilations"]]
+    hd, nb = int(arch["hash_dim"]), int(arch["hash_buckets"])
+    log2 = nb.bit_length() - 1
+    if 2 ** log2 != nb:
+        raise ValueError(f"{srel}: hash_buckets {nb} is not a power of two")
+    # byte_student.per_byte_macs for variant "hash" (matmuls only):
+    # projection d*w, n_blocks * 3*w^2, head w, hashed-feature projection
+    macs = d * w + len(dil) * 3 * w * w + w + hd * w
+    views = {}
+    for part in str(c["views"]).split(","):
+        k, v = part.split(":")
+        views[k.strip()] = float(v)
+    if set(views) != set(VIEW_MACROS) or abs(sum(views.values()) - 1) > 1e-9:
+        raise ValueError(f"{crel}: unexpected view mix {views}")
+    out = [
+        Macro("RecipeDim", str(d), str(srel), "arch.dim", "Recipe"),
+        Macro("RecipeWidth", str(w), str(srel), "arch.width", "Recipe"),
+        Macro("RecipeBlocks", str(len(dil)), str(srel),
+              "len(arch.dilations)", "Recipe"),
+        Macro("RecipeDilMax", str(max(dil)), str(srel),
+              "max(arch.dilations)", "Recipe"),
+        Macro("RecipeRf", str(int(sj["receptive_field"])), str(srel),
+              "receptive_field (bytes)", "Recipe"),
+        Macro("RecipeMacs", fmt_int(macs), str(srel),
+              "d*w + n_blocks*3*w^2 + w + hash_dim*w (byte_student."
+              "per_byte_macs, variant hash)", "Recipe"),
+        Macro("HashOrders", _and_list([str(int(x)) for x in
+                                       arch["hash_orders"]]), str(srel),
+              "arch.hash_orders", "Recipe"),
+        Macro("HashBucketsLog", str(log2), str(srel),
+              "log2(arch.hash_buckets)", "Recipe"),
+        Macro("HashDim", str(hd), str(srel), "arch.hash_dim", "Recipe"),
+        Macro("HashTableMB", fmt_float(nb * hd * 4 / 1e6, 1), str(srel),
+              "hash_buckets * hash_dim * 4 bytes (fp32) / 10^6", "Recipe"),
+        Macro("ModelMB", fmt_float(int(sj["sizes"]["model.onnx"]) / 1e6, 1),
+              str(srel), "sizes.model.onnx / 10^6", "Recipe"),
+        Macro("TrainSteps", fmt_int(int(c["steps"])), str(crel), "steps",
+              "Recipe"),
+        Macro("TrainBatch", str(int(c["batch"])), str(crel), "batch",
+              "Recipe"),
+        Macro("TrainWindow", fmt_int(int(c["window"])), str(crel),
+              "window (bytes)", "Recipe"),
+        Macro("TrainWarmup", str(int(c["warmup"])), str(crel), "warmup",
+              "Recipe"),
+        Macro("TrainLrExp", str(round(__import__("math").log10(
+            float(c["lr"])))), str(crel), "log10(lr)", "Recipe"),
+        Macro("TrainWdExp", str(round(__import__("math").log10(
+            float(c["weight_decay"])))), str(crel), "log10(weight_decay)",
+              "Recipe"),
+        Macro("TrainClip", fmt_float(float(c["clip"]), 1), str(crel), "clip",
+              "Recipe"),
+        Macro("TrainEvalEvery", str(int(c["eval_every"])), str(crel),
+              "eval_every", "Recipe"),
+        Macro("GoldWeightPct", str(round(100 * float(c["gold_weight"]))),
+              str(crel), "gold_weight x 100 (gold:web chars per language)",
+              "Recipe"),
+    ]
+    wrel = Path("results/phase1/runs/byte-w120-t3l/config.json")
+    out.append(Macro("WideWidth", str(int(_field(_read_json(root / wrel),
+                                                   "width", wrel, "config"))),
+                     str(wrel), "width (the wider Phase-1 student)", "Recipe"))
+    for k, name in VIEW_MACROS.items():
+        out.append(Macro(name, str(round(100 * views[k])), str(crel),
+                         f"views[{k}] x 100", "Recipe"))
+    return out
 
 
 def phase1_ablation_macros(root: Path) -> list[Macro]:
@@ -597,6 +688,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += subword_cost_macros(root)
     macros += speed_bench12_macros(root)
     macros += phase2_data_macros(root)
+    macros += recipe_macros(root)
     macros += phase1_ablation_macros(root)
 
     seen: set[str] = set()
