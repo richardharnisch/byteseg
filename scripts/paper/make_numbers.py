@@ -381,22 +381,49 @@ def g0a_macros(root: Path) -> list[Macro]:
     ]
 
 
-G0B_SUMMARY = Path("results/speed2/timing/summary.json")
+TIMING_D31 = Path("results/speed2/timing_d31")
+
+
+def _d31_cps(root: Path, cid: str) -> tuple[float, str]:
+    rel = TIMING_D31 / f"{cid}.json"
+    doc = _read_json(root / rel)
+    return float(_field(doc, "chars_per_s_median", rel, cid)), str(rel)
 
 
 def sat_default_speed_macros(root: Path) -> list[Macro]:
     """SaT's library defaults (wtpsplit SaT.split, sat-3l-sm, stride 64,
-    batch 32) on one thread, G0b timing (bench10clean). To be re-pointed
-    at the final timing (results/speed2/timing_final) once it exists."""
-    doc = _read_json(root / G0B_SUMMARY)
-    rid = "wtpsplit__sat-3l-sm__s64b32__t1"
-    rows = [r for r in doc["rows"] if r["id"] == rid]
-    if len(rows) != 1:
-        raise ValueError(f"{G0B_SUMMARY}: expected one row {rid}")
-    cps = float(rows[0]["chars_per_s_median"])
+    batch 32) on one thread, bench12clean (the D31 directory's copy of the
+    final timing's line; one 357 s pass, longer than D31's preheat and
+    repetition minimum)."""
+    cps, rel = _d31_cps(root, "wtpsplit__sat-3l-sm__s64b32__t1")
     return [Macro("SatDefaultOneThreadCps", fmt_int(int(round(cps))),
-                  str(G0B_SUMMARY), f"rows[id={rid}].chars_per_s_median",
-                  "Speed")]
+                  rel, "chars_per_s_median", "Speed")]
+
+
+def subword_cost_macros(root: Path) -> list[Macro]:
+    """D25: the subword student kept from G0b (s1_4L_d256_w128, int8) and
+    the tokenizer-plus-offset-mapping call it makes, 1 thread,
+    bench12clean, D31 protocol; against the optimized SaT (sat-3l-sm s256
+    int8pc, batch 1, the fastest batch at 1 thread)."""
+    stu, r1 = _d31_cps(root, "student__s1_4L_d256_w128__int8__t1")
+    tok, r2 = _d31_cps(root, "tokenizer__xlmr-offsets__t1")
+    sat, r3 = _d31_cps(root, "fastsat__sat-3l-sm__s256b1int8pc__t1")
+    share = 100.0 * stu / tok      # tokenizer time / student time
+    return [
+        Macro("SubwordStudentOneThreadCps", fmt_int(int(round(stu))), r1,
+              "chars_per_s_median (4 layers, width 256, int8)", "Speed"),
+        Macro("SubwordTokenizerOneThreadCps", fmt_int(int(round(tok))), r2,
+              "chars_per_s_median (XLM-R tokenizer with offsets)", "Speed"),
+        Macro("SubwordTokenizerSharePct", fmt_float(share, 1), r1,
+              "tokenizer time as % of the student's end-to-end time: this "
+              f"file's chars_per_s_median / that of {r2} x 100, 1 decimal",
+              "Speed"),
+        Macro("SatQuantOneThreadCps", fmt_int(int(round(sat))), r3,
+              "chars_per_s_median (sat-3l-sm s256 int8pc b1)", "Speed"),
+        Macro("SubwordSpeedupOverSat", fmt_float(stu / sat, 1), r1,
+              f"this file's chars_per_s_median / that of {r3} (optimized "
+              "SaT), 1 decimal", "Speed"),
+    ]
 
 
 def collect_macros(sources: Sources) -> list[Macro]:
@@ -463,6 +490,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += recall_audit_macros(root)
     macros += g0a_macros(root)
     macros += sat_default_speed_macros(root)
+    macros += subword_cost_macros(root)
 
     seen: set[str] = set()
     for macro in macros:

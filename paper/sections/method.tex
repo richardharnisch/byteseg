@@ -35,9 +35,6 @@ The student reads the UTF-8 bytes of the text and needs no tokenizer.
 The subword students we built first, which keep SaT's tokenizer and
 shrink the transformer on top of it, stayed well below a tenfold
 speed-up (\S\ref{sec:analysis}).
-% TODO(results): fastest subword student vs the bar and the tokenizer-only
-% throughput, from the final-subword timing preset, as macros; the
-% mechanism sentence follows the D25 rule (docs/STATUS.md).
 Each byte is embedded in $d$ dimensions and projected to width $w$.
 Hashed byte $n$-gram embeddings add capacity that costs memory instead of
 computation, as character $n$-grams do in fastText

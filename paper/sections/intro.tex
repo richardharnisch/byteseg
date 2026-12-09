@@ -12,9 +12,8 @@ punctuation, in \SatNumLanguages{} languages. It is accurate and slow. At its de
 settings SaT scores every token in up to eight overlapping windows of 512
 tokens, and its recommended three-layer model segments only
 \SatDefaultOneThreadCps{} characters per second on one CPU thread.
-% TODO(results): re-point SatDefaultOneThreadCps at the final timing
-% (results/speed2/timing_final) when it exists; now G0b. Corpora of
-billions of characters either pay that cost or fall back to rules.
+Corpora of billions of characters either pay that cost or fall back to
+rules.
 
 A speed-up is only meaningful against a SaT configured for speed. With a
 stride of 256 instead of 64, each token is scored about twice instead of

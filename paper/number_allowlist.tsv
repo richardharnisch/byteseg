@@ -54,3 +54,5 @@ literal	file	reason	source
 20	paper/sections/appendix.tex	recall audit sampling parameter: up to 20 sentences per benchmark file (protocol constant, not a measurement)	docs/STATUS.md D23; results/corpus/recall_audit_v2.json (parameters.sents_per_file)
 6	paper/sections/ethics.tex	GPU memory in GB of the one consumer GPU used for labelling and training (hardware fact, not a measurement)	BRIEF.md Section 3, desktop table (GTX 1660 SUPER, 6 GB)
 0.05	paper/sections/setup.tex	step of the student threshold grid (protocol constant, D35)	scripts/final_eval/threshold_sweep.py default_grid (0.05 to 0.95)
+256	paper/sections/analysis.tex	width of the subword student s1_4L_d256_w128 (configuration constant, not a measurement)	src/microsplit/students.py S1_CONFIGS
+8	paper/sections/analysis.tex	8-bit weights (int8 ONNX export; configuration constant)	scripts/speed2/run_timing.py (precision of the timed subword student)
