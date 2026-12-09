@@ -66,3 +66,7 @@ data/corpus/samples/smoke1/manifest.lock
 #     in results/speed2/bytestudents.sha256; released models are packaged
 #     with scripts/release/package_model.py ---
 results/speed2/bytestudents/
+
+# --- final student exports copied for the test evaluation (ONNX; sha256 in
+#     results/phase2/exports/<name>.sha256; student.json is committed) ---
+results/phase2/exports/*/*.onnx

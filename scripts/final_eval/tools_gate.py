@@ -82,6 +82,10 @@ def main(argv=None) -> int:
     ap.add_argument("--datasets", nargs="+", default=["ud", "opus100", "ersatz"])
     ap.add_argument("--variants", nargs="+", default=["clean", "sacrene"])
     ap.add_argument("--n", type=int, default=10000)
+    ap.add_argument("--split", choices=["dev", "test"], default="dev",
+                    help="dev: the D34 gate; test: the paper's comparison "
+                         "of a final student with every tool (cells must "
+                         "exist; compare.py only reads them)")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--tools", nargs="*", default=None,
                     help="restrict to these tool system ids")
@@ -101,7 +105,7 @@ def main(argv=None) -> int:
         name = out_name(sid, [s for s, _ in tools])
         out = out_dir / f"{args.tag}__vs__{name}.json"
         cmd = [sys.executable, str(ROOT / "scripts/final_eval/compare.py"),
-               "--a", args.student, "--b", sid, "--split", "dev",
+               "--a", args.student, "--b", sid, "--split", args.split,
                "--results-root", args.results_root, "--langs", *langs,
                "--datasets", *args.datasets, "--variants", *args.variants,
                "--n", str(args.n), "--seed", "0", "--margin-clean", "0",
@@ -128,6 +132,7 @@ def main(argv=None) -> int:
     beats_all = bool(ok) and len(ok) == len(rows) and all(
         r["clean"]["ci_low"] > 0 for r in ok)
     summary = {"student": args.student, "tag": args.tag,
+               "split": args.split,
                "langs_requested": args.langs, "rows": rows,
                "best_tool_by_clean_macro": best["tool"] if best else None,
                "beats_best_tool_clean": (best["clean"]["ci_low"] > 0
@@ -136,7 +141,8 @@ def main(argv=None) -> int:
     (out_dir / f"{args.tag}__tools_gate.json").write_text(
         json.dumps(summary, indent=1), encoding="utf-8")
     pct = lambda x: f"{100 * x:.2f}"
-    lines = [f"# Tools gate: {args.tag} (dev, D34)", "",
+    lines = [f"# Tools gate: {args.tag} ({args.split}"
+             + (", D34)" if args.split == "dev" else ")"), "",
              "Student minus tool, macro F1 x 100 over the languages the "
              "tool supports, paired block bootstrap 95% CI.", "",
              "| tool | langs | tool clean | student clean | diff [95% CI] "
