@@ -89,14 +89,16 @@ machine is now available (see below).
   see the repository. Pull and push through the deploy-key SSH alias
   `git@github-sat-cascade:richardharnisch/sat-cascade.git`.
 - `uv` is at `~/.local/bin/uv`.
-- Quiet hours: codeserver's fans are loud, so the owner may cap its CPU at
-  night (turbo off, lower frequency ceiling) with
-  `~/sat-cascade-staging/quiet.sh`; a scheduled job lifts the cap in the
-  morning, and a reboot lifts it too. `~/sat-cascade-staging/quiet.sh status`
-  shows what is in effect. While the CPU is capped, jobs run slower and
-  accuracy results are unaffected, but **no speed measurement is valid**:
-  do not run timing for the paper then, and discard any taken under the cap.
-  Do not change the power settings yourself.
+- Quiet hours: codeserver's fans are loud, so **every day from 23:00 to
+  08:00 Europe/Amsterdam** its CPU is capped (turbo off, 20% frequency
+  ceiling, 4 W package limit, about 400 MHz). The cap is applied by
+  `sat-quiet.timer` (systemd), which runs `~/sat-cascade-staging/quiet.sh
+  auto` at 23:00, at 08:00 and 3 minutes after every boot.
+  `~/sat-cascade-staging/quiet.sh status` shows what is in effect. While the
+  CPU is capped, jobs run at about a fifth of their speed and accuracy
+  results are unaffected, but **no speed measurement is valid**: plan timing
+  for the paper between 08:00 and 23:00, and discard any timing taken under
+  the cap. Do not change the power settings or the timer yourself.
 
 ### Second machine: `desktop`
 
@@ -105,19 +107,24 @@ own desktop: Windows 11 with WSL2 Ubuntu 26.04, user `richard` inside WSL.
 Treat it as a shared personal machine: check that it is free before heavy
 work, and expect it to be used or to reboot.
 
-**Availability.** The desktop stands in the owner's bedroom. The owner
-switches it off at night and whenever it is in the way, without warning, and
-switches it on again later (usually the next morning). It is not available
-while it is off, and nothing can wake it remotely. Consequences:
+**Availability.** The desktop stands in the owner's bedroom.
 
+- **Every day it sleeps (S3) from 23:00 to 08:00 Europe/Amsterdam.**
+  Windows scheduled tasks under `\sat-cascade\` put it to sleep at 23:00 and
+  a wake timer wakes it at 08:00. It is unreachable while asleep, and
+  nothing can wake it remotely.
+- **Sleep freezes WSL; it does not kill it.** Tested 9 December: tmux, the
+  Phase-1 driver, a GPU labeller (ONNX Runtime CUDA) and a CPU evaluation
+  all continued after both a hibernation and a sleep, and the label units
+  that ran across the gap finished with full output and no errors. Wall
+  clocks jump by the length of the night. Long jobs may run through the
+  night this way, but keep them resumable: the owner may also switch the
+  desktop off by hand, and a full shutdown or power loss kills everything,
+  tmux included, and then it stays off until the owner switches it on.
 - Before using it, check that it answers: `dsh <<< true` fails within about
-  10 seconds when it is off.
-- A shutdown kills everything running in WSL. Anything you run there must
-  checkpoint and resume, as on codeserver after a reboot. tmux sessions do
-  not survive either.
-- When it is off, do not wait for it: continue with work on codeserver
-  (CPU jobs, evaluation, writing, reviews), and resume the desktop work once
-  `dsh` reaches it again.
+  10 seconds when it is asleep or off.
+- While it is unavailable, do not wait for it: continue with work on
+  codeserver, and resume the desktop work once `dsh` reaches it again.
 
 | | |
 |---|---|
