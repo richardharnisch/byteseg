@@ -52,7 +52,7 @@ the GPU memory leak is fixed, D21). If the GPU is short by Fri 18, the
 SaT test references may move to it only if its outputs equal the CPU
 pipeline's on every cell (D15 measured boundary agreement 1.000 on six
 scripts, not cell-for-cell identity).
-Capacity estimate (00:55 UTC, 9 Dec, from the dev-refs log's own cell
+Capacity estimate (00:53 UTC, 9 Dec, from the dev-refs log's own cell
 times): under the cap fastsat sat-3l-sm s256 fp32 ran about 5,000
 chars/s, int8pc about 11,000, sat-12l-sm fp32 about 850 (1,850 on its
 first cells before the cap). The test sets hold about 1.1 times the
