@@ -281,6 +281,15 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+Full suite 18:05-18:21 UTC at `dd0aae2`: 1,003 passed, 4 skipped, 0
+failed (`full_suite_d36.log`). The A11 tool test evaluations appended to
+`TEST_LOG.jsonl` throughout, and the new fixture told them apart from
+test-session writes. Timing block 5 (D36's speed condition: byte-w120-t3l
+and byte-4x-hash2-t3l, fp32 at 1 and 4 threads, latency) is queued
+(`timing_block5.sh`). It starts when both exports exist or have failed,
+and refuses to start after 21:30 UTC. `paper_timing.sh` now also waits
+for `run_secondary.py` processes before timing.
+
 Final-student data checks (18:30 UTC, 9 Dec, before the 81-language data
 phase has run; these change what the final students train on):
 - The desktop held only the 19 UD v2.13 treebanks of Phase 1. The 35
