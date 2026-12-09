@@ -1,0 +1,541 @@
+{
+ "system": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export",
+ "system_id": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export",
+ "lang": "zh",
+ "dataset": "ud",
+ "variant": "sacrene",
+ "threshold": 0.6,
+ "evalset": "/home/richard/sat-cascade-src/data/sateval/devsets/zh/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "8387dbf4a32cb36c91174ba05e4ae6688bfd46f854217022ad13f37034b045d2",
+ "n_sentences": 500,
+ "n_chars": 18199,
+ "f1": 0.2318840579710145,
+ "precision": 0.6274509803921569,
+ "recall": 0.14222222222222222,
+ "seconds": 0.11613253900213749,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export/model.onnx": {
+   "sha256": "6490bfb6f7e6d9ae59acb1e4c492b09829db60d87a168851a7b8fafca7fd5016",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export/student.json": {
+   "sha256": "867217b885601753e4ae379cee27287e8e8824637ccef5a3365d72b830f9138e",
+   "bytes": 1010
+  }
+ },
+ "predicted_offsets": [
+  123,
+  239,
+  362,
+  498,
+  566,
+  580,
+  646,
+  870,
+  981,
+  1252,
+  1412,
+  1465,
+  1525,
+  1963,
+  2125,
+  2138,
+  2483,
+  2570,
+  2737,
+  2752,
+  2847,
+  3285,
+  3406,
+  3677,
+  3740,
+  3870,
+  4265,
+  4322,
+  4559,
+  5329,
+  5562,
+  6074,
+  6265,
+  6299,
+  6429,
+  6474,
+  6581,
+  6653,
+  6884,
+  6964,
+  7089,
+  7434,
+  7483,
+  7577,
+  7772,
+  8052,
+  8311,
+  8392,
+  8453,
+  8616,
+  8686,
+  8737,
+  8767,
+  9190,
+  9292,
+  9453,
+  9571,
+  9635,
+  9669,
+  9839,
+  9879,
+  9968,
+  10001,
+  10107,
+  10150,
+  10340,
+  10838,
+  10946,
+  10967,
+  11521,
+  11720,
+  11859,
+  11910,
+  12044,
+  13351,
+  13426,
+  13547,
+  13579,
+  13653,
+  13758,
+  13949,
+  14014,
+  14218,
+  14500,
+  14529,
+  14909,
+  15175,
+  15201,
+  15335,
+  15494,
+  15830,
+  16022,
+  16043,
+  16319,
+  16554,
+  17056,
+  17187,
+  17324,
+  17585,
+  17705,
+  17837,
+  17890,
+  17937,
+  17956,
+  18027,
+  18199
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 2,
+   "fn": 6
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 1,
+   "fn": 6
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 8,
+   "first_sentence": 80,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 9,
+   "first_sentence": 90,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 10,
+   "first_sentence": 100,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 11,
+   "first_sentence": 110,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 12,
+   "first_sentence": 120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 13,
+   "first_sentence": 130,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 14,
+   "first_sentence": 140,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 15,
+   "first_sentence": 150,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 16,
+   "first_sentence": 160,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 17,
+   "first_sentence": 170,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 18,
+   "first_sentence": 180,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 19,
+   "first_sentence": 190,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 20,
+   "first_sentence": 200,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 21,
+   "first_sentence": 210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 22,
+   "first_sentence": 220,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 23,
+   "first_sentence": 230,
+   "n_sentences": 10,
+   "tp": 4,
+   "fp": 1,
+   "fn": 5
+  },
+  {
+   "block": 24,
+   "first_sentence": 240,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 25,
+   "first_sentence": 250,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 26,
+   "first_sentence": 260,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 1,
+   "fn": 6
+  },
+  {
+   "block": 27,
+   "first_sentence": 270,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 2,
+   "fn": 7
+  },
+  {
+   "block": 28,
+   "first_sentence": 280,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 29,
+   "first_sentence": 290,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 30,
+   "first_sentence": 300,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 31,
+   "first_sentence": 310,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 32,
+   "first_sentence": 320,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 33,
+   "first_sentence": 330,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 34,
+   "first_sentence": 340,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 35,
+   "first_sentence": 350,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 36,
+   "first_sentence": 360,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 37,
+   "first_sentence": 370,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 2,
+   "fn": 7
+  },
+  {
+   "block": 38,
+   "first_sentence": 380,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 39,
+   "first_sentence": 390,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 40,
+   "first_sentence": 400,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 41,
+   "first_sentence": 410,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 42,
+   "first_sentence": 420,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 43,
+   "first_sentence": 430,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 44,
+   "first_sentence": 440,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 45,
+   "first_sentence": 450,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 46,
+   "first_sentence": 460,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 47,
+   "first_sentence": 470,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 48,
+   "first_sentence": 480,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 49,
+   "first_sentence": 490,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 4,
+   "fn": 8
+  }
+ ],
+ "split": "dev",
+ "git_commit": "d9a203b44483c23ca7367dc38a50fe159d35d87c",
+ "command_line": "/home/richard/sat-cascade-hash/scripts/final_eval/run_eval.py --system bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export --langs en de fr es ru pl it tr hi ko zh ja th ar fa he el vi fi ta --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets --out-root /home/richard/sat-cascade-src/results/phase1/dev/cells --threads 4"
+}

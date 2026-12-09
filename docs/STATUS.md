@@ -281,6 +281,54 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+D34 results so far (17:08 UTC, 9 Dec; dev, 20 languages, each student at
+its exported threshold, paired block bootstrap, 10,000 resamples).
+
+G1 against fastsat sat-3l-sm s256 fp32 (89.56 clean / 64.59 sacrene):
+
+| student | threshold | clean macro, diff [95% CI] | sacrene macro, diff [95% CI] |
+|---|---|---|---|
+| byte-4x-t3l | 0.55 | 82.74, -6.82 [-7.20, -6.55] | 18.47, -46.12 |
+| byte-4x-t12l (leg 2) | 0.60 | 82.53, -7.03 [-7.40, -6.76] | 17.28, -47.31 [-48.13, -46.82] |
+| byte-4x-hash-t3l (c) | 0.60 | 85.38, -4.18 [-4.48, -3.93] | 40.63, -23.96 [-24.71, -23.45] |
+
+- None passes G1.
+- The larger teacher does not help: -0.21 clean. By the teacher rule
+  (STATUS, before the result), the 81-language labels use sat-3l-sm; the
+  sequencer applied it at 17:05 and started the labels.
+- Lookup capacity helps on both kinds of text: +2.64 clean, +22.16
+  sacrene over the same student without the table. On UD dev, the
+  trainer's criterion reached 0.9547 vs 0.9463.
+- leg 2's first dev evaluation collided with the driver's own dev phase
+  (run_eval refused on its PID file). I reran it at 17:05; cells were
+  reused and nothing was recomputed differently.
+
+Tools gate (b), student minus tool, clean, over the tool's languages:
+
+| tool | langs | byte-4x-t12l | byte-4x-hash-t3l |
+|---|---|---|---|
+| Punkt (best by clean macro) | 10 | +1.82 [1.48, 2.18] | +3.64 [3.19, 4.11] |
+| spaCy sentencizer | 16 | +4.14 [3.73, 4.61] | +5.46 [5.01, 6.02] |
+| nnsplit | 6 | +4.66 [3.96, 5.30] | +6.54 [5.86, 7.17] |
+| blingfire | 20 | +5.34 [5.10, 5.64] | +8.20 [7.91, 8.56] |
+| syntok / spaCy xx_sent_ud | 20 | +12.60 / +12.62 | +15.45 / +15.47 |
+| segtok | 20 | +14.81 | +17.66 |
+| razdel (ru) | 1 | +10.41 | +15.43 [11.26, 20.07] |
+| PySBD | 13 | +17.69 | +19.43 [18.49, 20.53] |
+| anySeg (es, ru) | 2 | -2.60 [-4.83, -0.18] | +0.26 [-1.86, 2.64] |
+
+The hash student beats 9 of the 10 tools clearly. Against anySeg it is
+level:
+- es +0.77 [0.18, 1.35];
+- ru -0.25 [-4.46, 4.44] (one cell, Russian UD dev: anySeg 63.8, hash
+  student 63.6, SaT 70.2).
+On noisy text the hash student beats every tool except nnsplit:
+nnsplit 49.91 vs the student's 36.34 on nnsplit's 6 languages, -13.57
+[-14.77, -12.43]; this was -41.98 for byte-4x-t3l.
+Outstanding: byte-w120-t3l (training since 17:04) and the hash student's
+speed (timing block 4 on codeserver from 17:08 UTC; the hash lookups add
+memory traffic, so the 10x bar must be measured, not assumed).
+
 **D35 (16:31 UTC, 9 Dec, before any 81-language student exists): the
 final student's decision threshold.**
 

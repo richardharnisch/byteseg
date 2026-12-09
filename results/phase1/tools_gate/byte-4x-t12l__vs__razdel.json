@@ -1,0 +1,125 @@
+{
+ "a": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t12l/export",
+ "b": "tool:razdel:default:razdel-0.5.0",
+ "split": "dev",
+ "n_resamples": 10000,
+ "seed": 0,
+ "margins": {
+  "clean": 0.0,
+  "corrupted": 0.0
+ },
+ "results_root": "/home/richard/.hermes-sat-cascade/cache/scratch/tg_root",
+ "langs": [
+  "ru"
+ ],
+ "langs_source": "explicit --langs list",
+ "datasets": [
+  "ud",
+  "opus100",
+  "ersatz"
+ ],
+ "allow_partial": true,
+ "compared_langs": [
+  "ru"
+ ],
+ "n_compared_langs": 1,
+ "partial": false,
+ "provenance": {
+  "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t12l/export": {
+   "git_commits": [
+    "dfb682affc489d968cce414e4b872e790dac6ea2"
+   ],
+   "threshold": 0.6
+  },
+  "tool:razdel:default:razdel-0.5.0": {
+   "git_commits": [
+    "74a3e8032bf24df2e68a8e060ca6b8c05162b435"
+   ],
+   "threshold": null
+  }
+ },
+ "variants": {
+  "clean": {
+   "macro_a": 0.5856929955290611,
+   "macro_b": 0.48154657293497366,
+   "point": 0.1041464225940874,
+   "ci_low": 0.07489704676946729,
+   "ci_high": 0.1368646128521976,
+   "n_resamples": 10000,
+   "seed": 0,
+   "cells": [
+    [
+     "ru",
+     "ud",
+     "clean"
+    ]
+   ],
+   "compared_grid": [
+    [
+     "ru",
+     "ud"
+    ]
+   ],
+   "missing_cells": {
+    "present_only_for_a": [],
+    "present_only_for_b": []
+   },
+   "margin_points": 0.0,
+   "verdict": "NON-INFERIOR",
+   "per_language": {
+    "ru": {
+     "macro_a": 0.5856929955290611,
+     "macro_b": 0.48154657293497366,
+     "point": 0.1041464225940874,
+     "ci_low": 0.07489704676946729,
+     "ci_high": 0.1368646128521976,
+     "datasets": [
+      "ud"
+     ]
+    }
+   }
+  },
+  "sacrene": {
+   "macro_a": 0.06423034330011074,
+   "macro_b": 0.0,
+   "point": 0.06423034330011074,
+   "ci_low": 0.035754189944134075,
+   "ci_high": 0.09729992979992977,
+   "n_resamples": 10000,
+   "seed": 3,
+   "cells": [
+    [
+     "ru",
+     "ud",
+     "sacrene"
+    ]
+   ],
+   "compared_grid": [
+    [
+     "ru",
+     "ud"
+    ]
+   ],
+   "missing_cells": {
+    "present_only_for_a": [],
+    "present_only_for_b": []
+   },
+   "margin_points": 0.0,
+   "verdict": "NON-INFERIOR",
+   "per_language": {
+    "ru": {
+     "macro_a": 0.06423034330011074,
+     "macro_b": 0.0,
+     "point": 0.06423034330011074,
+     "ci_low": 0.035754189944134075,
+     "ci_high": 0.09729992979992977,
+     "datasets": [
+      "ud"
+     ]
+    }
+   }
+  }
+ },
+ "seconds": 0.09049233500263654,
+ "claim": null
+}
