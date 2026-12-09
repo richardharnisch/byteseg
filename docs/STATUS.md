@@ -379,6 +379,34 @@ Tools gate, partial (14:44 UTC, `scripts/final_eval/tools_gate.py`,
 PySBD is slow on the Arabic OPUS100 cell (470 s for 1.17M chars). The
 remaining tools run in reverse order in a second runner
 (`tools_dev_rev.sh`); `run_eval` reuses existing cells.
+Tools gate for byte-4x-t3l, 9 of 10 tools (14:46 UTC; PySBD still
+running). nnsplit was rerun after an adapter fix (`5cfe84e`: zh is
+cached but was missing from the smoke-era code map). Student minus tool,
+macro F1 x 100 over each tool's languages, 95% CI:
+
+| tool | langs | clean: tool / student, diff | sacrene: tool / student, diff |
+|---|---|---|---|
+| blingfire | 20 | 77.18 / 82.74, +5.56 [5.30, 5.85] | 1.27 / 18.47, +17.20 |
+| segtok | 20 | 67.71 / 82.74, +15.02 [14.74, 15.35] | 3.74 / 18.47, +14.73 |
+| syntok | 20 | 69.93 / 82.74, +12.81 [12.56, 13.12] | 1.15 / 18.47, +17.32 |
+| spaCy xx_sent_ud | 20 | 69.91 / 82.74, +12.83 [12.50, 13.14] | 1.60 / 18.47, +16.86 |
+| spaCy sentencizer | 16 | 81.86 / 86.02, +4.16 [3.75, 4.63] | 0.47 / 15.11, +14.64 |
+| Punkt | 10 | 87.53 / 89.48, +1.95 [1.59, 2.32] | 0.24 / 6.89, +6.64 |
+| nnsplit | 6 | 81.18 / 86.04, +4.86 [4.17, 5.50] | 49.91 / 7.93, -41.98 [-43.13, -40.85] |
+| anyseg (es, ru) | 2 | 78.69 / 76.20, -2.49 [-4.78, 0.01] | 0.00 / 5.40, +5.40 |
+| razdel (ru) | 1 | 48.15 / 58.60, +10.45 [7.16, 14.00] | 0.00 / 6.95, +6.95 |
+
+Reading against D34's rule (every tool, lower bound above zero, clean):
+byte-4x-t3l beats Punkt (the best tool by clean macro) and 7 others, but
+not anyseg. The anyseg gap is one cell: Russian UD dev, anyseg 63.8
+(precision 0.95, recall 0.48) vs student 58.6 (0.75, 0.48); SaT scores
+70.2. On Spanish the student is ahead (+0.3). So byte-4x-t3l does NOT
+pass D34's tools gate. The decision uses the best of the four students
+(D34); the rule is not changed after this result.
+On noisy text nnsplit, a small GRU trained for unpunctuated text, beats
+the student by 25 to 62 points per language (en 53.1 vs 2.8). Whatever
+the outcome, the paper reports this: at comparable speed, a tool built
+for unpunctuated text is far better on noisy input than this student.
 
 Timing block 3 (D33 follow-up, 13:19 to 14:04 UTC, codeserver alone,
 D31 steady state, 3 repetitions, 9 configurations ok, no cap events;

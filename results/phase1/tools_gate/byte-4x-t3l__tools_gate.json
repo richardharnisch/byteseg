@@ -25,6 +25,28 @@
  ],
  "rows": [
   {
+   "tool": "tool:anyseg:default:anyseg-0.5.0",
+   "langs": [
+    "es",
+    "ru"
+   ],
+   "n_langs": 2,
+   "clean": {
+    "macro_a": 0.7619904748637453,
+    "macro_b": 0.786873133699862,
+    "point": -0.024882658836116733,
+    "ci_low": -0.047788295356813934,
+    "ci_high": 9.225012411609607e-05
+   },
+   "sacrene": {
+    "macro_a": 0.05395696749340103,
+    "macro_b": 0.0,
+    "point": 0.05395696749340103,
+    "ci_low": 0.03886211432039248,
+    "ci_high": 0.07048857998820302
+   }
+  },
+  {
    "tool": "tool:blingfire:default:blingfire-0.1.8",
    "langs": [
     "ar",
@@ -65,6 +87,32 @@
    }
   },
   {
+   "tool": "tool:nnsplit:default:nnsplit-0.5.9-post0",
+   "langs": [
+    "de",
+    "en",
+    "fr",
+    "ru",
+    "tr",
+    "zh"
+   ],
+   "n_langs": 6,
+   "clean": {
+    "macro_a": 0.8604308868884291,
+    "macro_b": 0.8117907178368369,
+    "point": 0.048640169051592186,
+    "ci_low": 0.04168626306295455,
+    "ci_high": 0.05504661599455608
+   },
+   "sacrene": {
+    "macro_a": 0.07931625133690458,
+    "macro_b": 0.4991091428820735,
+    "point": -0.4197928915451689,
+    "ci_low": -0.43126982914850825,
+    "ci_high": -0.40849822782314066
+   }
+  },
+  {
    "tool": "tool:punkt:pretrained:nltk-3.10.4",
    "langs": [
     "de",
@@ -93,9 +141,186 @@
     "ci_low": 0.06139307200485585,
     "ci_high": 0.07168804035997198
    }
+  },
+  {
+   "tool": "tool:razdel:default:razdel-0.5.0",
+   "langs": [
+    "ru"
+   ],
+   "n_langs": 1,
+   "clean": {
+    "macro_a": 0.5860331173506119,
+    "macro_b": 0.48154657293497366,
+    "point": 0.10448654441563826,
+    "ci_low": 0.07158573643621402,
+    "ci_high": 0.14001112465904259
+   },
+   "sacrene": {
+    "macro_a": 0.06948968512486428,
+    "macro_b": 0.0,
+    "point": 0.06948968512486428,
+    "ci_low": 0.04013377926421405,
+    "ci_high": 0.1014799154334038
+   }
+  },
+  {
+   "tool": "tool:segtok:default:segtok-1.5.11",
+   "langs": [
+    "ar",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "ru",
+    "ta",
+    "th",
+    "tr",
+    "vi",
+    "zh"
+   ],
+   "n_langs": 20,
+   "clean": {
+    "macro_a": 0.8273826657882001,
+    "macro_b": 0.6771495978104344,
+    "point": 0.1502330679777657,
+    "ci_low": 0.14740053525242566,
+    "ci_high": 0.15352424734014783
+   },
+   "sacrene": {
+    "macro_a": 0.1846592905296681,
+    "macro_b": 0.03735982838740283,
+    "point": 0.14729946214226525,
+    "ci_low": 0.1442667885897695,
+    "ci_high": 0.15048006377616613
+   }
+  },
+  {
+   "tool": "tool:spacy:sentencizer:spacy-3.8.18",
+   "langs": [
+    "ar",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "pl",
+    "ru",
+    "ta",
+    "tr",
+    "zh"
+   ],
+   "n_langs": 16,
+   "clean": {
+    "macro_a": 0.8602121008281702,
+    "macro_b": 0.81861531160823,
+    "point": 0.041596789219940256,
+    "ci_low": 0.03745353911519572,
+    "ci_high": 0.04632814786756777
+   },
+   "sacrene": {
+    "macro_a": 0.1510512995410449,
+    "macro_b": 0.0046854452072286135,
+    "point": 0.1463658543338163,
+    "ci_low": 0.1423603689049989,
+    "ci_high": 0.15052433491958014
+   }
+  },
+  {
+   "tool": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+   "langs": [
+    "ar",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "ru",
+    "ta",
+    "th",
+    "tr",
+    "vi",
+    "zh"
+   ],
+   "n_langs": 20,
+   "clean": {
+    "macro_a": 0.8273826657882001,
+    "macro_b": 0.6990611538890419,
+    "point": 0.1283215118991582,
+    "ci_low": 0.12500424060639007,
+    "ci_high": 0.13135292644925908
+   },
+   "sacrene": {
+    "macro_a": 0.1846592905296681,
+    "macro_b": 0.01602147487078469,
+    "point": 0.1686378156588834,
+    "ci_low": 0.165125071319774,
+    "ci_high": 0.1722606643674649
+   }
+  },
+  {
+   "tool": "tool:syntok:default:syntok-1.4.4",
+   "langs": [
+    "ar",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "ru",
+    "ta",
+    "th",
+    "tr",
+    "vi",
+    "zh"
+   ],
+   "n_langs": 20,
+   "clean": {
+    "macro_a": 0.8273826657882001,
+    "macro_b": 0.699308763655065,
+    "point": 0.12807390213313508,
+    "ci_low": 0.12555240260832334,
+    "ci_high": 0.13116198082029568
+   },
+   "sacrene": {
+    "macro_a": 0.1846592905296681,
+    "macro_b": 0.01148567635306319,
+    "point": 0.1731736141766049,
+    "ci_low": 0.16967201639181276,
+    "ci_high": 0.17681651604225557
+   }
   }
  ],
  "best_tool_by_clean_macro": "tool:punkt:pretrained:nltk-3.10.4",
  "beats_best_tool_clean": true,
- "beats_every_tool_clean": true
+ "beats_every_tool_clean": false
 }
