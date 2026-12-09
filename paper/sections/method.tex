@@ -38,8 +38,22 @@ speed-up (\S\ref{sec:analysis}).
 % TODO(results): fastest subword student vs the bar and the tokenizer-only
 % throughput, from the final-subword timing preset, as macros; the
 % mechanism sentence follows the D25 rule (docs/STATUS.md).
-Each byte is embedded in $d$ dimensions and projected to width $w$. A
-stack of residual blocks follows, each a convolution of kernel width
+Each byte is embedded in $d$ dimensions and projected to width $w$.
+Hashed byte $n$-gram embeddings add capacity that costs memory instead of
+computation, as character $n$-grams do in fastText
+\citep{bojanowski-etal-2017-enriching} and hash embeddings in CANINE
+\citep{clark-etal-2022-canine}. For every byte and every order $n$ in a
+small set, the $n$-gram that ends at the byte is hashed into one shared
+table of $B$ rows of dimension $d_h$; the rows are summed, projected to
+width $w$ and added to the byte embedding. A lookup needs no
+multiply-accumulates, so the table adds only the projection's $d_h w$
+per byte, while its $B d_h$ parameters outnumber those of the rest of the
+model many times over. The hash is integer arithmetic inside the exported
+graph, so the model still reads raw bytes.
+% TODO(results): orders, B, d_h, table size in MB and the MACs per byte
+% of the final variant (D36), as macros; the ablation without the table
+% (byte-4x-t3l vs byte-4x-hash-t3l, D34) in the analysis.
+A stack of residual blocks follows, each a convolution of kernel width
 three with dilation doubling from block to block, normalization and a
 GELU; a pointwise classifier gives one boundary logit per byte. Dilated
 convolutions give a receptive field that grows exponentially with depth

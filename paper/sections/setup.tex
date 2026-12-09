@@ -28,7 +28,9 @@ surprise test set with its official scorer
 \citep{tuggener-aghaebrahimian-2021-sepp}, and short sequences (sentence
 pairs and tweets). Every model uses one decision threshold for all
 corpora: 0.25 for SaT, as in its library, and for the student the value
-that maximizes F1 on development data. Model, checkpoint and threshold
+on a grid of steps of 0.05 that maximizes the mean of its clean and
+corrupted macro F1 on the development sets of all benchmark languages,
+chosen for each seed before its test run. Model, checkpoint and threshold
 selection use development data only: a mirror of the benchmark built by
 the same scripts from the development splits (UD development files,
 OPUS-100 validation pairs, Ersatz development sets), from which every

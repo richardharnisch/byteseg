@@ -28,6 +28,8 @@ pasted unchanged (with one exception, marked). Verification date: 2026-12-08.
 | `koehn-etal-2007-moses` | https://aclanthology.org/P07-2045.bib | Moses, ACL 2007 demo |
 | `koehn-2004-statistical` | https://aclanthology.org/W04-3250.bib | EMNLP 2004 |
 | `berg-kirkpatrick-etal-2012-empirical` | https://aclanthology.org/D12-1091.bib | EMNLP-CoNLL 2012 |
+| `bojanowski-etal-2017-enriching` | https://aclanthology.org/Q17-1010.bib | fastText, TACL 2017 (fetched 2026-12-09) |
+| `clark-etal-2022-canine` | https://aclanthology.org/2022.tacl-1.5.bib | CANINE, TACL 2022 (fetched 2026-12-09) |
 | `dror-etal-2018-hitchhikers` | https://aclanthology.org/P18-1128.bib | ACL 2018 |
 | `spacy` | https://pypi.org/pypi/spacy/json | year = release year of the version pinned in requirements/ |
 | `nnsplit` | https://pypi.org/pypi/nnsplit/json | year = release year of the pinned version; repo URL verified live (redirects to the successor wtpsplit repo) |
