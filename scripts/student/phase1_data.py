@@ -117,7 +117,17 @@ def main(argv=None) -> int:
             web.append({"lang": lang, "shards": shards, "chars": cap})
         gold = []
         for lang in langs:
-            tb = ud_treebank_for_lang(lang)
+            try:
+                tb = ud_treebank_for_lang(lang)
+            except KeyError:
+                # D26: about 27 benchmark languages have no UD treebank in
+                # the benchmark at all (language_info.csv 'ud' empty);
+                # like a treebank without a train split, they train on
+                # web targets only, recorded in the manifest
+                print(f"data[{teacher}] WARNING: {lang}: no UD treebank "
+                      "in the benchmark (web-only; no gold supervision)",
+                      flush=True)
+                continue
             train = sorted((Path(args.ud_root) / tb).glob(
                 "*-ud-train.conllu"))
             if not train:
