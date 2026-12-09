@@ -182,6 +182,24 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D24 (01:27 UTC, 9 Dec, before any student is evaluated): the
+development mirror stays as built, including one anomalous Arabic
+OPUS100 row.** The SaT dev references show ar/opus100 at F1 0.22
+(sat-3l-sm fp32, 6,860 predicted boundaries for 1,968 gold sentences;
+sat-12l-sm 0.31). Cause, from the dev file only: one of the 1,968
+validation rows of the en-ar pair is 1,069,490 characters long, 91.5% of
+the cell's 1,169,000 characters (median row 31 characters); no other dev
+file has a row above 5,000 characters except be/opus100 (5,659, 10.7% of
+its cell). The row comes from the OPUS-100 validation split itself (the
+build applies the authors' filter only), so the dev mirror reproduces
+the test construction faithfully, and whether the test split has such
+rows is not looked at. Decision: no dev row is removed; threshold
+selection and G1 use every dev cell as built, so student and references
+are compared on the same text. The paired bootstrap resamples blocks of
+10 gold sentences, so the block holding this row carries most of the
+cell's variance; the per-language differences of G1 are reported with
+ar/opus100 named as this case.
+
 **D23 (00:20 UTC, 9 Dec, before the audit runs): the paper's
 decontamination recall comes from a new audit on the v2 index under the
 current rules.** The appendix's recall figure (`DecontamRecall*`) came
