@@ -278,3 +278,176 @@
 [2026-12-09T18:29:30] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
 [2026-12-09T18:42:01] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
 [2026-12-09T20:09:42] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:16] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:14:16] start pid=490269 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:16] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:16] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:16] [not supported] tool:ersatz:default:ersatz-1.0.0 eu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:17] start pid=490273 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:17] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:17] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:17] [not supported] tool:ersatz:default:ersatz-1.0.0 fi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:17] start pid=490277 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:17] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:17] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:17] [not supported] tool:ersatz:default:ersatz-1.0.0 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:17] start pid=490281 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:17] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:17] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:17] [not supported] tool:ersatz:default:ersatz-1.0.0 gd: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:18] start pid=490285 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:18] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:18] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:18] [not supported] tool:ersatz:default:ersatz-1.0.0 gu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:18] start pid=490289 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:18] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:18] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:18] [not supported] tool:ersatz:default:ersatz-1.0.0 he: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:18] start pid=490293 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:18] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:18] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:18] [not supported] tool:ersatz:default:ersatz-1.0.0 hu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:18] start pid=490297 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:18] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:18] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:18] [not supported] tool:ersatz:default:ersatz-1.0.0 id: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:19] start pid=490301 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:19] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:19] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:19] [not supported] tool:ersatz:default:ersatz-1.0.0 is: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:19] start pid=490305 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:19] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:19] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:19] [not supported] tool:ersatz:default:ersatz-1.0.0 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:19] start pid=490309 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:19] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:19] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:19] [not supported] tool:ersatz:default:ersatz-1.0.0 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:19] start pid=490313 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:19] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:20] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:20] [not supported] tool:ersatz:default:ersatz-1.0.0 kn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:20] start pid=490317 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:20] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:20] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:20] [not supported] tool:ersatz:default:ersatz-1.0.0 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:20] start pid=490321 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:20] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:20] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:20] [not supported] tool:ersatz:default:ersatz-1.0.0 la: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:20] start pid=490325 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:20] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:20] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:20] [not supported] tool:ersatz:default:ersatz-1.0.0 lv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:21] start pid=490329 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:21] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:21] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:21] [not supported] tool:ersatz:default:ersatz-1.0.0 mk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:21] start pid=490333 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:21] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:21] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:21] [not supported] tool:ersatz:default:ersatz-1.0.0 mr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:21] start pid=490337 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:21] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:21] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:21] [not supported] tool:ersatz:default:ersatz-1.0.0 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:21] start pid=490341 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:21] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:22] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:22] [not supported] tool:ersatz:default:ersatz-1.0.0 ne: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:22] start pid=490345 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:22] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:22] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:22] [not supported] tool:ersatz:default:ersatz-1.0.0 no: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:22] start pid=490349 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:22] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:22] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:22] loading system tool:ersatz:default (threads=1, lang=pl)
+[2026-12-09T21:14:23] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T21:14:24] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:24] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T21:14:26] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:26] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T21:14:27] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:27] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:14:27] start pid=490355 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:27] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:27] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:27] [not supported] tool:ersatz:default:ersatz-1.0.0 pt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:27] start pid=490359 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:27] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:28] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:28] loading system tool:ersatz:default (threads=1, lang=ru)
+[2026-12-09T21:14:28] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T21:14:28] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:29] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T21:14:31] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:32] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T21:14:32] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T21:14:33] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T21:14:33] start pid=490374 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:33] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:33] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:33] [not supported] tool:ersatz:default:ersatz-1.0.0 sk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:33] start pid=490378 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:33] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:33] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:33] [not supported] tool:ersatz:default:ersatz-1.0.0 sq: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:34] start pid=490382 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:34] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:34] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:34] [not supported] tool:ersatz:default:ersatz-1.0.0 sv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:34] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:34] start pid=490386 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:34] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:34] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:34] [not supported] tool:ersatz:default:ersatz-1.0.0 te: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:34] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:34] start pid=490390 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:34] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:34] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:34] [not supported] tool:ersatz:default:ersatz-1.0.0 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:34] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:34] start pid=490394 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:34] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:35] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:35] [not supported] tool:ersatz:default:ersatz-1.0.0 uk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:35] start pid=490398 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:35] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:35] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:35] [not supported] tool:ersatz:default:ersatz-1.0.0 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:35] start pid=490402 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:35] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:35] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:35] [not supported] tool:ersatz:default:ersatz-1.0.0 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T21:14:35] start pid=490406 commit=e6fa2a7196f05228e11b101acfcb43720fef9f2e
+[2026-12-09T21:14:35] command: scripts/final_eval/run_eval.py --system tool:ersatz:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T21:14:35] tool coverage: 8/85 benchmark languages supported -> tool_ersatz_default_ersatz-1.0.0.coverage.json
+[2026-12-09T21:14:35] [not supported] tool:ersatz:default:ersatz-1.0.0 zh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - ersatz/default does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T21:14:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
