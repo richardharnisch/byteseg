@@ -1,6 +1,7 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Item 0 is resolved.
+Written 8 December 2026 by the lead orchestrator. **Item 6 (added 9
+December) is a decision about the claim and needs your answer.** Item 0 is resolved.
 Item 1 is no longer needed (update below). Item 2 is needed before the
 submission on 4 January 2027 and does not block the work before it.
 
@@ -210,6 +211,58 @@ three models (largest macro difference 0.05; 10 of 10 languages within
 
 **Meanwhile.** Nothing waits on this. The session proceeds as under
 option 1 and switches if you choose option 2.
+
+## 6. DECISION NEEDED: the first student fails G1 by a wide margin (added 9 December, 11:51 UTC; blocks the primary claim if leg 2 also fails, about 16:30 UTC)
+
+**What happened.** The first Phase-1 byte student (byte-4x-t3l: 4x the
+pilot's cost, sat-3l-sm targets, 20 languages, 20M characters each,
+12,000 steps) was evaluated on dev against fastsat sat-3l-sm stride 256
+(20 languages, UD/OPUS100/Ersatz, paired block bootstrap; D32 in
+`docs/STATUS.md`, files in `results/phase1/g1/`):
+
+| text | student | SaT sat-3l-sm | difference | 95% CI | needed |
+|---|---:|---:|---:|---|---|
+| clean | 82.74 | 89.56 | -6.82 | [-7.20, -6.55] | lower bound above -0.5 |
+| noisy (sacrene) | 18.47 | 64.59 | -46.12 | | above -1.0 |
+
+By corpus (clean): UD 94.5 vs 96.9, OPUS100 71.2 vs 81.5, Ersatz 90.2
+vs 92.3. The training curves were flat for the last half of training, so
+this is the model's capacity, not too little training. No test data has
+been touched.
+
+**What I am doing without you.** The last pre-registered lever (D17)
+runs now: the same student trained on the larger teacher's targets
+(sat-12l-sm), result about 16:30 UTC. I expect it to fail too (recorded in
+D32 before the result). The speed measurements of this student, the SaT
+test references and the paper material that any claim needs continue.
+
+**Why it is your decision.** Within ten times SaT's speed, the student
+cannot be made much larger (it already costs about a quarter of the
+pilot's speed, and the bar is about 78,000 characters per second at one
+thread), and sending uncertain text back to SaT cannot recover the
+accuracy inside 10x (SaT may see at most about 2% of the text). If leg 2
+fails, the goal as written (10x at non-inferior accuracy) is not
+reachable with this approach by 15 December. Every remaining paper
+changes the goal:
+
+- **A. Speed-accuracy result (my recommendation).** Report the student
+  as a point on SaT's speed-accuracy frontier: its speed against
+  optimized SaT (being measured this afternoon under the steady-state
+  protocol, D31) at a stated accuracy cost on clean text (-2.4 on UD,
+  -6.8 macro over the three corpora), and show that the noisy-text gap
+  is a capacity limit of byte models at this cost. An honest short
+  paper, weaker than planned.
+- **B. The research plan's router fallback (Section 7).** Fast student
+  on punctuated text, SaT on spans without punctuation; report the gain
+  on realistic corpora and SaT-equal accuracy on the corrupted tables.
+  Needs a router, a definition of "realistic corpora", and still fails
+  the clean non-inferiority unless the router also defers uncertain
+  clean text (which costs most of the speed).
+- **C. More time and compute** (Snellius, item 1) for larger students
+  and teachers on more data, beyond 15 December.
+
+**Please answer** by editing this section: A, B or C (or another
+claim). Until then I finish only work that every option needs.
 
 ## What happens meanwhile
 

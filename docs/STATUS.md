@@ -281,6 +281,42 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D32 (11:46 UTC, 9 Dec, dev data only; no student has seen test data):
+G1 FAILS for byte-4x-t3l; the pre-registered levers run next and the
+owner is asked now.** Dev, 20 Phase-1 languages, ud/opus100/ersatz,
+`compare.py` block bootstrap (`results/phase1/g1/`):
+- clean: student 82.74 vs fastsat sat-3l-sm s256 fp32 89.56, difference
+  -6.82, 95% CI [-7.20, -6.55] (vs int8pc 89.55: -6.81 [-7.19, -6.53]);
+  NOT NON-INFERIOR (needs lower bound above -0.5).
+- sacrene (reported, not gated since D13): 18.47 vs 64.59, -46.12.
+- per corpus (macro over languages, clean): UD 94.5 vs 96.9 (19 langs),
+  OPUS100 71.2 vs 81.5 (18; th -50, ja -29, ta -22, hi -15, ko -13),
+  Ersatz 90.2 vs 92.3 (5). Noisy: UD 24.2 vs 70.5, OPUS100 14.1 vs 59.4.
+- the training dev curve (UD dev) is flat from about step 6,000 on both
+  the clean criterion (0.944 to 0.946) and the corrupted views (en
+  moses_lower 0.27, de 0.40, zh 0.22; only hi, ko, fa, ta, ja above
+  0.6): a capacity limit, not an unfinished schedule.
+Decision under D17/D30 ("before any change of claim: the larger
+teacher's targets, longer training, the 4x size"; "decided on the 4x dev
+curves"): the 4x size is this run; the flat curves rule out a longer
+schedule as a lever; the teacher lever runs now: leg 2 (sat-12l-sm
+targets for the 20 languages, 20M characters each, ORT batch 32 from
+the GPU bench, about 3.1 h; then byte-4x-t12l, same recipe, about 40
+min; G1 via `g1_fast.sh`), expected about 16:30 UTC. The all-language
+sat-3l-sm labels (`p2_label.sh`, started 11:40) stop: they serve only a
+student that has just failed. My expectation, recorded before leg 2's
+result: it will not pass (the student is 2.4 points below its teacher on
+UD clean and 10 on OPUS100, more than the 2.8-point clean gain from the
+larger teacher). The 10x budget does not allow a much larger student
+(the 4x is about 4x the pilot's 412,678 chars/s cost against a bar of
+about 78,000), and a confidence cascade to SaT cannot recover accuracy
+inside 10x (at about 100,000 chars/s for the student and 7,800 for SaT
+it may send at most about 2% of the text to SaT). If leg 2 fails, the
+goal as written is not reachable with this approach in this time, and
+any remaining claim (the research plan's Section 7 router fallback, or a
+speed-accuracy trade-off result) changes the goal: an owner decision,
+asked in `OWNER_ACTION_NEEDED.md` now so that it does not wait for leg 2.
+
 **D31 (11:27 UTC, 9 Dec, before any byte student is timed): steady-state
 timing.** Timing block 1 (`paper-t4sweep` + `paper`, 10:28 to 11:23 UTC,
 all 10 configurations ok) measured sat-3l-sm int8pc b8 at 4 threads at
