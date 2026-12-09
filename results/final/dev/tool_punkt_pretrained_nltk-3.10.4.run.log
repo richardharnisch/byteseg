@@ -1,0 +1,84 @@
+[2026-12-09T14:08:16] start pid=421499 commit=9f37110dac465aaba81ab9c2369e7d3be4513485
+[2026-12-09T14:08:16] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs en de fr es ru pl it tr hi ko zh ja th ar fa he el vi fi ta --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets --out-root results/final/dev --threads 1 --worker-tag toolsdev
+[2026-12-09T14:08:21] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T14:08:21] loading system tool:punkt:pretrained (threads=1, lang=en)
+[2026-12-09T14:08:25] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/en/ud.jsonl
+[2026-12-09T14:08:25] cell en/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:25] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/en/opus100.jsonl
+[2026-12-09T14:08:26] cell en/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:26] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/en/ersatz.jsonl
+[2026-12-09T14:08:26] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:26] loading system tool:punkt:pretrained (threads=1, lang=de)
+[2026-12-09T14:08:30] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/de/ud.jsonl
+[2026-12-09T14:08:30] cell de/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:30] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/de/opus100.jsonl
+[2026-12-09T14:08:31] cell de/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:31] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/de/ersatz.jsonl
+[2026-12-09T14:08:31] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:31] loading system tool:punkt:pretrained (threads=1, lang=fr)
+[2026-12-09T14:08:36] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/fr/ud.jsonl
+[2026-12-09T14:08:36] cell fr/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:36] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fr/opus100.jsonl
+[2026-12-09T14:08:36] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:36] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fr/ersatz.jsonl
+[2026-12-09T14:08:36] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:36] loading system tool:punkt:pretrained (threads=1, lang=es)
+[2026-12-09T14:08:41] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/es/ud.jsonl
+[2026-12-09T14:08:41] cell es/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:41] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/es/opus100.jsonl
+[2026-12-09T14:08:41] cell es/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:41] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/es/ersatz.jsonl
+[2026-12-09T14:08:41] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:41] loading system tool:punkt:pretrained (threads=1, lang=ru)
+[2026-12-09T14:08:46] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/ru/ud.jsonl
+[2026-12-09T14:08:46] cell ru/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:46] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/ru/opus100.jsonl
+[2026-12-09T14:08:46] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:46] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/ru/ersatz.jsonl
+[2026-12-09T14:08:46] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:46] loading system tool:punkt:pretrained (threads=1, lang=pl)
+[2026-12-09T14:08:51] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/ud.jsonl
+[2026-12-09T14:08:51] cell pl/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:51] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/opus100.jsonl
+[2026-12-09T14:08:51] cell pl/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:52] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/ersatz.jsonl
+[2026-12-09T14:08:52] cell pl/ersatz__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:52] loading system tool:punkt:pretrained (threads=1, lang=it)
+[2026-12-09T14:08:57] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/it/ud.jsonl
+[2026-12-09T14:08:57] cell it/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:57] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/it/opus100.jsonl
+[2026-12-09T14:08:57] cell it/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:57] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/it/ersatz.jsonl
+[2026-12-09T14:08:57] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:08:57] loading system tool:punkt:pretrained (threads=1, lang=tr)
+[2026-12-09T14:09:02] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/tr/ud.jsonl
+[2026-12-09T14:09:02] cell tr/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:02] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/tr/opus100.jsonl
+[2026-12-09T14:09:02] cell tr/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:02] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/tr/ersatz.jsonl
+[2026-12-09T14:09:02] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 hi: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 ko: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 zh: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 ja: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 th: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 ar: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 fa: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 he: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:02] loading system tool:punkt:pretrained (threads=1, lang=el)
+[2026-12-09T14:09:07] cell el/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/el/ud.jsonl
+[2026-12-09T14:09:07] cell el/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/el/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:07] cell el/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/el/opus100.jsonl
+[2026-12-09T14:09:07] cell el/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/el/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:07] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/el/ersatz.jsonl
+[2026-12-09T14:09:07] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:07] [not supported] tool:punkt:pretrained:nltk-3.10.4 vi: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:07] loading system tool:punkt:pretrained (threads=1, lang=fi)
+[2026-12-09T14:09:12] cell fi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/fi/ud.jsonl
+[2026-12-09T14:09:12] cell fi/ud__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/fi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:12] cell fi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/devsets/fi/opus100.jsonl
+[2026-12-09T14:09:12] cell fi/opus100__sacrene evalset=/home/richard/sat-cascade/data/sateval/devsets/fi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:12] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fi/ersatz.jsonl
+[2026-12-09T14:09:12] MISSING evalset /home/richard/sat-cascade/data/sateval/devsets/fi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T14:09:13] [not supported] tool:punkt:pretrained:nltk-3.10.4 ta: ud/clean, ud/sacrene, opus100/clean, opus100/sacrene, ersatz/clean, ersatz/sacrene - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T14:09:13] finished: 38 done, 0 skipped (existing), 22 missing evalsets, 60 unsupported

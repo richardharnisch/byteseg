@@ -1,0 +1,447 @@
+[2026-12-09T17:36:52] start pid=454008 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:52] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:52] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:52] [not supported] tool:spacy:senter:spacy-3.8.18 af: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:53] start pid=454016 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:53] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:53] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:53] [not supported] tool:spacy:senter:spacy-3.8.18 ar: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:53] start pid=454022 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:53] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:53] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:53] [not supported] tool:spacy:senter:spacy-3.8.18 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:53] start pid=454026 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:53] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:53] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:53] [not supported] tool:spacy:senter:spacy-3.8.18 bn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:54] start pid=454030 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:54] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:54] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:54] [not supported] tool:spacy:senter:spacy-3.8.18 cs: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:54] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:54] start pid=454034 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:54] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:54] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:54] [not supported] tool:spacy:senter:spacy-3.8.18 da: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:54] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:54] start pid=454038 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:54] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:55] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:55] [not supported] tool:spacy:senter:spacy-3.8.18 el: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:55] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:55] start pid=454042 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:55] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:55] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:55] [not supported] tool:spacy:senter:spacy-3.8.18 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:55] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:55] start pid=454046 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:55] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:55] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:55] [not supported] tool:spacy:senter:spacy-3.8.18 et: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:55] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:56] start pid=454050 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:56] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:56] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:56] [not supported] tool:spacy:senter:spacy-3.8.18 fa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:36:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:36:56] start pid=454055 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:36:56] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:56] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:56] loading system tool:spacy:senter (threads=1, lang=fr)
+[2026-12-09T17:37:01] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-09T17:37:02] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:02] start pid=454080 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:02] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:02] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:02] [not supported] tool:spacy:senter:spacy-3.8.18 am: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:02] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-09T17:37:02] start pid=454084 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:02] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:02] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:02] [not supported] tool:spacy:senter:spacy-3.8.18 az: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:02] start pid=454088 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:02] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:02] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:02] [not supported] tool:spacy:senter:spacy-3.8.18 bg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:03] start pid=454094 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:03] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:03] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:03] [not supported] tool:spacy:senter:spacy-3.8.18 ca: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:03] start pid=454098 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:03] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:03] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:03] [not supported] tool:spacy:senter:spacy-3.8.18 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:03] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:04] start pid=454102 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:04] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:04] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:04] loading system tool:spacy:senter (threads=1, lang=de)
+[2026-12-09T17:37:05] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-09T17:37:06] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:06] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-09T17:37:07] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:08] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-09T17:37:08] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:37:08] start pid=454111 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:08] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:08] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:08] [not supported] tool:spacy:senter:spacy-3.8.18 ga: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:08] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:08] start pid=454115 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:08] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:09] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:09] [not supported] tool:spacy:senter:spacy-3.8.18 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:09] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:09] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:09] start pid=454119 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:09] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:09] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:09] [not supported] tool:spacy:senter:spacy-3.8.18 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:09] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:09] start pid=454123 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:09] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:09] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:09] [not supported] tool:spacy:senter:spacy-3.8.18 hi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:09] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:10] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-09T17:37:10] start pid=454127 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:10] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:10] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:10] [not supported] tool:spacy:senter:spacy-3.8.18 hy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:10] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:10] start pid=454131 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:10] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:10] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:10] [not supported] tool:spacy:senter:spacy-3.8.18 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:10] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:11] start pid=454135 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:11] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:11] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:11] loading system tool:spacy:senter (threads=1, lang=it)
+[2026-12-09T17:37:11] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:12] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:37:13] start pid=454142 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:13] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:13] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:13] loading system tool:spacy:senter (threads=1, lang=en)
+[2026-12-09T17:37:13] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-09T17:37:13] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:14] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-09T17:37:15] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:15] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-09T17:37:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T17:37:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:16] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:16] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:37:16] start pid=454148 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:16] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:16] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:16] [not supported] tool:spacy:senter:spacy-3.8.18 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:16] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-09T17:37:17] start pid=454152 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:17] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:17] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:17] [not supported] tool:spacy:senter:spacy-3.8.18 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:17] start pid=454156 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:17] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:17] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:17] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:17] [not supported] tool:spacy:senter:spacy-3.8.18 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:17] start pid=454160 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:17] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:18] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-09T17:37:18] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:18] [not supported] tool:spacy:senter:spacy-3.8.18 ky: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:18] start pid=454164 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:18] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:18] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:18] [not supported] tool:spacy:senter:spacy-3.8.18 lt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:18] start pid=454168 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:18] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:18] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:18] [not supported] tool:spacy:senter:spacy-3.8.18 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:19] start pid=454172 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:19] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:19] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:19] [not supported] tool:spacy:senter:spacy-3.8.18 ml: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:19] start pid=454178 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:19] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:19] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:19] [not supported] tool:spacy:senter:spacy-3.8.18 ms: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:19] start pid=454182 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:19] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:20] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:20] [not supported] tool:spacy:senter:spacy-3.8.18 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:20] start pid=454186 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:20] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:20] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:20] [not supported] tool:spacy:senter:spacy-3.8.18 nl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:20] start pid=454190 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:20] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:20] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:20] [not supported] tool:spacy:senter:spacy-3.8.18 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:21] start pid=454194 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:21] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:21] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:21] [not supported] tool:spacy:senter:spacy-3.8.18 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:21] start pid=454198 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:21] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:21] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:21] [not supported] tool:spacy:senter:spacy-3.8.18 ro: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:22] start pid=454202 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:22] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:22] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:22] [not supported] tool:spacy:senter:spacy-3.8.18 si: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:22] start pid=454206 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:22] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:22] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:22] [not supported] tool:spacy:senter:spacy-3.8.18 sl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:22] start pid=454210 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:22] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:23] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:23] [not supported] tool:spacy:senter:spacy-3.8.18 sr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:23] start pid=454214 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:23] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:23] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:23] [not supported] tool:spacy:senter:spacy-3.8.18 ta: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:23] start pid=454218 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:23] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:23] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:23] [not supported] tool:spacy:senter:spacy-3.8.18 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:24] start pid=454222 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:24] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:24] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:24] [not supported] tool:spacy:senter:spacy-3.8.18 tr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:24] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:24] start pid=454226 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:24] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:24] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:24] [not supported] tool:spacy:senter:spacy-3.8.18 ur: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:24] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:25] start pid=454230 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:25] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:25] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:25] [not supported] tool:spacy:senter:spacy-3.8.18 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:25] start pid=454234 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:25] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:25] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:25] [not supported] tool:spacy:senter:spacy-3.8.18 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:25] start pid=454238 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:25] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:37:26] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:26] [not supported] tool:spacy:senter:spacy-3.8.18 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:26] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:26] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:33] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:37:33] start pid=454253 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:33] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:33] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:33] loading system tool:spacy:senter (threads=1, lang=es)
+[2026-12-09T17:37:35] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-09T17:37:37] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:39] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-09T17:37:40] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:41] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-09T17:37:43] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:45] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:37:46] start pid=454260 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:46] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:46] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:46] [not supported] tool:spacy:senter:spacy-3.8.18 eu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:46] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:46] start pid=454264 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:46] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:46] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:46] [not supported] tool:spacy:senter:spacy-3.8.18 fi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:46] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:46] start pid=454268 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:46] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:47] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:47] [not supported] tool:spacy:senter:spacy-3.8.18 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:47] start pid=454272 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:47] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:47] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:47] [not supported] tool:spacy:senter:spacy-3.8.18 gd: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:47] start pid=454276 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:47] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:47] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:47] [not supported] tool:spacy:senter:spacy-3.8.18 gu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:48] start pid=454280 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:48] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:48] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:48] [not supported] tool:spacy:senter:spacy-3.8.18 he: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:48] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:48] start pid=454284 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:48] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:48] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:48] [not supported] tool:spacy:senter:spacy-3.8.18 hu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:48] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:48] start pid=454288 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:48] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:49] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:49] [not supported] tool:spacy:senter:spacy-3.8.18 id: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:49] start pid=454292 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:49] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:49] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:49] [not supported] tool:spacy:senter:spacy-3.8.18 is: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:49] start pid=454296 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:49] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:49] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:49] [not supported] tool:spacy:senter:spacy-3.8.18 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:50] start pid=454300 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:50] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:50] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:50] [not supported] tool:spacy:senter:spacy-3.8.18 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:50] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:50] start pid=454304 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:50] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:50] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:50] [not supported] tool:spacy:senter:spacy-3.8.18 kn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:50] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:50] start pid=454308 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:50] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:50] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:50] [not supported] tool:spacy:senter:spacy-3.8.18 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:50] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:51] start pid=454312 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:51] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:51] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:51] [not supported] tool:spacy:senter:spacy-3.8.18 la: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:51] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:51] start pid=454316 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:51] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:51] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:51] [not supported] tool:spacy:senter:spacy-3.8.18 lv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:51] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:52] start pid=454320 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:52] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:52] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:52] [not supported] tool:spacy:senter:spacy-3.8.18 mk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:52] start pid=454324 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:52] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:52] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:52] [not supported] tool:spacy:senter:spacy-3.8.18 mr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:52] start pid=454328 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:52] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:52] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:52] [not supported] tool:spacy:senter:spacy-3.8.18 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:53] start pid=454332 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:53] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:53] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:53] [not supported] tool:spacy:senter:spacy-3.8.18 ne: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:53] start pid=454336 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:53] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:53] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:53] [not supported] tool:spacy:senter:spacy-3.8.18 no: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:37:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:37:54] start pid=454340 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:37:54] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:37:54] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:37:54] loading system tool:spacy:senter (threads=1, lang=pl)
+[2026-12-09T17:37:56] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T17:37:57] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:37:58] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T17:37:59] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:38:00] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T17:38:00] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:38:01] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:38:02] start pid=454348 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:02] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:02] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:02] [not supported] tool:spacy:senter:spacy-3.8.18 pt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:02] start pid=454352 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:02] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:02] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:02] loading system tool:spacy:senter (threads=1, lang=ru)
+[2026-12-09T17:38:05] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T17:38:05] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:38:06] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T17:38:08] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:38:10] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T17:38:10] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:38:11] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:38:12] start pid=454360 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:12] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:12] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:12] [not supported] tool:spacy:senter:spacy-3.8.18 sk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:12] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:12] start pid=454364 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:12] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:12] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:12] [not supported] tool:spacy:senter:spacy-3.8.18 sq: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:12] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:12] start pid=454368 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:12] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:13] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:13] [not supported] tool:spacy:senter:spacy-3.8.18 sv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:13] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:13] start pid=454372 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:13] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:13] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:13] [not supported] tool:spacy:senter:spacy-3.8.18 te: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:13] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:13] start pid=454376 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:13] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:13] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:13] [not supported] tool:spacy:senter:spacy-3.8.18 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:13] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:14] start pid=454380 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:14] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:14] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:14] [not supported] tool:spacy:senter:spacy-3.8.18 uk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:14] start pid=454384 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:14] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:14] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:14] [not supported] tool:spacy:senter:spacy-3.8.18 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:14] start pid=454388 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:14] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:15] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:15] [not supported] tool:spacy:senter:spacy-3.8.18 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:38:15] start pid=454392 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:38:15] command: scripts/final_eval/run_eval.py --system tool:spacy:senter --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:38:15] tool coverage: 7/85 benchmark languages supported -> tool_spacy_senter_spacy-3.8.18.coverage.json
+[2026-12-09T17:38:15] [not supported] tool:spacy:senter:spacy-3.8.18 zh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/senter does not support this language (supported: 7/85 benchmark languages)
+[2026-12-09T17:38:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported

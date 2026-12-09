@@ -1,0 +1,1183 @@
+[2026-12-09T16:52:02] start pid=441702 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:52:02] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:52:23] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:52:23] loading system tool:spacy:sentencizer (threads=1, lang=af)
+[2026-12-09T16:52:26] cell af/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud.jsonl
+[2026-12-09T16:52:26] cell af/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:26] cell af/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100.jsonl
+[2026-12-09T16:52:27] cell af/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-09T16:52:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:28] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:52:28] start pid=441748 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:52:28] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:52:51] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:52:51] loading system tool:spacy:sentencizer (threads=1, lang=ar)
+[2026-12-09T16:52:54] cell ar/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud.jsonl
+[2026-12-09T16:52:55] cell ar/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:55] cell ar/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100.jsonl
+[2026-12-09T16:52:55] cell ar/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:55] cell ar/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz.jsonl
+[2026-12-09T16:52:56] cell ar/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:52:56] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:52:57] start pid=441790 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:52:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:53:04] start pid=441797 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:04] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:53:13] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:13] [not supported] tool:spacy:sentencizer:spacy-3.8.18 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:53:13] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:53:14] start pid=441801 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:14] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:53:20] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-09T16:53:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:20] loading system tool:spacy:sentencizer (threads=1, lang=am)
+[2026-12-09T16:53:22] cell am/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100.jsonl
+[2026-12-09T16:53:23] cell am/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-09T16:53:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:23] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:53:24] start pid=441810 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:24] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:53:28] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:28] loading system tool:spacy:sentencizer (threads=1, lang=bn)
+[2026-12-09T16:53:31] cell bn/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud.jsonl
+[2026-12-09T16:53:31] cell bn/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:31] cell bn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100.jsonl
+[2026-12-09T16:53:31] cell bn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-09T16:53:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:32] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:53:32] start pid=441824 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:32] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:53:38] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-09T16:53:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:38] loading system tool:spacy:sentencizer (threads=1, lang=az)
+[2026-12-09T16:53:41] cell az/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100.jsonl
+[2026-12-09T16:53:41] cell az/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-09T16:53:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:42] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:53:42] start pid=441833 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:53:47] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:47] loading system tool:spacy:sentencizer (threads=1, lang=cs)
+[2026-12-09T16:53:49] cell cs/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud.jsonl
+[2026-12-09T16:53:53] cell cs/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:56] cell cs/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100.jsonl
+[2026-12-09T16:53:57] cell cs/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:57] cell cs/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz.jsonl
+[2026-12-09T16:53:57] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:53:57] loading system tool:spacy:sentencizer (threads=1, lang=bg)
+[2026-12-09T16:53:57] cell cs/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:53:58] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:53:58] start pid=441858 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:53:58] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:53:59] cell bg/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud.jsonl
+[2026-12-09T16:54:00] cell bg/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:00] cell bg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100.jsonl
+[2026-12-09T16:54:00] cell bg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-09T16:54:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:01] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:54:01] start pid=441862 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:01] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:54:13] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:13] loading system tool:spacy:sentencizer (threads=1, lang=da)
+[2026-12-09T16:54:15] cell da/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud.jsonl
+[2026-12-09T16:54:16] cell da/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:16] cell da/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100.jsonl
+[2026-12-09T16:54:16] cell da/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:16] loading system tool:spacy:sentencizer (threads=1, lang=ca)
+[2026-12-09T16:54:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T16:54:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:17] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:54:17] start pid=441872 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:54:18] cell ca/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud.jsonl
+[2026-12-09T16:54:19] cell ca/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:20] cell ca/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100.jsonl
+[2026-12-09T16:54:20] cell ca/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-09T16:54:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:21] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:54:21] start pid=441876 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:54:32] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:32] loading system tool:spacy:sentencizer (threads=1, lang=el)
+[2026-12-09T16:54:35] cell el/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud.jsonl
+[2026-12-09T16:54:35] cell el/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:35] cell el/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100.jsonl
+[2026-12-09T16:54:36] cell el/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T16:54:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:36] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:36] [not supported] tool:spacy:sentencizer:spacy-3.8.18 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:54:36] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:54:36] start pid=441914 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:36] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:54:36] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:54:37] start pid=441918 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:37] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:54:51] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:51] loading system tool:spacy:sentencizer (threads=1, lang=de)
+[2026-12-09T16:54:52] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:54:52] [not supported] tool:spacy:sentencizer:spacy-3.8.18 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:54:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:54:52] start pid=441938 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:52] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:54:54] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-09T16:54:54] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:54] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-09T16:54:55] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:55] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-09T16:54:56] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:54:56] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:54:57] start pid=441943 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:54:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:55:07] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:07] loading system tool:spacy:sentencizer (threads=1, lang=et)
+[2026-12-09T16:55:09] cell et/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud.jsonl
+[2026-12-09T16:55:10] cell et/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:10] cell et/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100.jsonl
+[2026-12-09T16:55:11] cell et/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:11] cell et/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz.jsonl
+[2026-12-09T16:55:11] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:11] loading system tool:spacy:sentencizer (threads=1, lang=en)
+[2026-12-09T16:55:11] cell et/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:12] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:55:13] start pid=441969 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:55:13] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:55:14] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-09T16:55:14] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:14] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-09T16:55:14] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:14] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-09T16:55:17] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:20] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:55:21] start pid=441973 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:55:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:55:28] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:28] loading system tool:spacy:sentencizer (threads=1, lang=fa)
+[2026-12-09T16:55:30] cell fa/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud.jsonl
+[2026-12-09T16:55:30] cell fa/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:31] cell fa/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100.jsonl
+[2026-12-09T16:55:31] cell fa/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-09T16:55:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:32] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:55:32] start pid=441979 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:55:32] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:55:36] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:36] loading system tool:spacy:sentencizer (threads=1, lang=es)
+[2026-12-09T16:55:38] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-09T16:55:39] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:39] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-09T16:55:39] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:40] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-09T16:55:40] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:41] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:55:42] start pid=441985 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:55:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:55:47] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:47] loading system tool:spacy:sentencizer (threads=1, lang=fr)
+[2026-12-09T16:55:54] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-09T16:55:54] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:54] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-09T16:55:55] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:55] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-09T16:55:56] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:56] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:55:56] loading system tool:spacy:sentencizer (threads=1, lang=eu)
+[2026-12-09T16:55:57] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:55:57] start pid=441993 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:55:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:55:59] cell eu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud.jsonl
+[2026-12-09T16:55:59] cell eu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:55:59] cell eu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100.jsonl
+[2026-12-09T16:56:00] cell eu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-09T16:56:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:00] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:56:01] start pid=441997 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:01] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:56:13] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:13] loading system tool:spacy:sentencizer (threads=1, lang=ga)
+[2026-12-09T16:56:15] cell ga/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud.jsonl
+[2026-12-09T16:56:15] cell ga/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:15] cell ga/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100.jsonl
+[2026-12-09T16:56:16] cell ga/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-09T16:56:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:16] loading system tool:spacy:sentencizer (threads=1, lang=fi)
+[2026-12-09T16:56:17] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:56:17] start pid=442011 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:56:19] cell fi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl
+[2026-12-09T16:56:19] cell fi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:19] cell fi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100.jsonl
+[2026-12-09T16:56:20] cell fi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:20] cell fi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz.jsonl
+[2026-12-09T16:56:20] cell fi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:21] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:56:21] start pid=442023 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:56:31] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:31] [not supported] tool:spacy:sentencizer:spacy-3.8.18 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:56:31] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:56:32] start pid=442047 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:32] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:56:37] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:37] [not supported] tool:spacy:sentencizer:spacy-3.8.18 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:56:37] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:56:38] start pid=442065 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:38] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:56:47] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:47] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:56:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:56:47] start pid=442069 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:47] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:56:53] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:56:53] loading system tool:spacy:sentencizer (threads=1, lang=gd)
+[2026-12-09T16:56:55] cell gd/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud.jsonl
+[2026-12-09T16:56:56] cell gd/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:56] cell gd/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100.jsonl
+[2026-12-09T16:56:56] cell gd/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-09T16:56:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:56:57] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:56:57] start pid=442075 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:56:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:57:03] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:03] loading system tool:spacy:sentencizer (threads=1, lang=hi)
+[2026-12-09T16:57:05] cell hi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud.jsonl
+[2026-12-09T16:57:05] cell hi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:05] cell hi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100.jsonl
+[2026-12-09T16:57:06] cell hi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:06] cell hi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz.jsonl
+[2026-12-09T16:57:06] cell hi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:07] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:57:07] start pid=442083 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:07] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:57:12] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-09T16:57:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:12] loading system tool:spacy:sentencizer (threads=1, lang=gu)
+[2026-12-09T16:57:14] cell gu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100.jsonl
+[2026-12-09T16:57:14] cell gu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:14] cell gu/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz.jsonl
+[2026-12-09T16:57:15] cell gu/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:15] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:57:16] start pid=442089 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:16] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:57:22] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:22] loading system tool:spacy:sentencizer (threads=1, lang=hy)
+[2026-12-09T16:57:25] cell hy/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud.jsonl
+[2026-12-09T16:57:25] cell hy/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:25] cell hy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100.jsonl
+[2026-12-09T16:57:26] cell hy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-09T16:57:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:27] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:57:27] start pid=442097 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:57:31] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:32] loading system tool:spacy:sentencizer (threads=1, lang=he)
+[2026-12-09T16:57:34] cell he/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud.jsonl
+[2026-12-09T16:57:34] cell he/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:34] cell he/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100.jsonl
+[2026-12-09T16:57:34] cell he/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-09T16:57:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:35] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:57:35] start pid=442103 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:35] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:57:42] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:42] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:57:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:57:43] start pid=442107 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:43] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:57:50] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:50] loading system tool:spacy:sentencizer (threads=1, lang=hu)
+[2026-12-09T16:57:53] cell hu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud.jsonl
+[2026-12-09T16:57:53] cell hu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:53] cell hu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100.jsonl
+[2026-12-09T16:57:54] cell hu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-09T16:57:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:57:54] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:57:55] start pid=442113 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:57:55] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:57:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:57:58] loading system tool:spacy:sentencizer (threads=1, lang=it)
+[2026-12-09T16:58:00] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-09T16:58:00] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:00] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-09T16:58:01] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T16:58:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:01] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:58:02] start pid=442120 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:02] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:58:09] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:09] loading system tool:spacy:sentencizer (threads=1, lang=id)
+[2026-12-09T16:58:14] cell id/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud.jsonl
+[2026-12-09T16:58:14] cell id/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:15] cell id/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100.jsonl
+[2026-12-09T16:58:15] cell id/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-09T16:58:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:16] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:58:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:16] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:58:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:58:17] start pid=442131 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:58:17] start pid=442141 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:58:32] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:32] loading system tool:spacy:sentencizer (threads=1, lang=is)
+[2026-12-09T16:58:33] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:33] [not supported] tool:spacy:sentencizer:spacy-3.8.18 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:58:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:58:34] start pid=442161 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:34] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:58:35] cell is/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud.jsonl
+[2026-12-09T16:58:37] cell is/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:38] cell is/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100.jsonl
+[2026-12-09T16:58:38] cell is/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-09T16:58:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:58:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:58:39] start pid=442179 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:39] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:58:48] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:48] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:58:48] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:58:48] start pid=442185 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:48] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:58:54] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:58:54] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:58:54] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:58:54] start pid=442189 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:58:54] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:59:04] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-09T16:59:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:04] loading system tool:spacy:sentencizer (threads=1, lang=ky)
+[2026-12-09T16:59:06] cell ky/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100.jsonl
+[2026-12-09T16:59:06] cell ky/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-09T16:59:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:07] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:59:07] start pid=442211 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:07] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:59:09] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:09] [not supported] tool:spacy:sentencizer:spacy-3.8.18 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:59:09] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:59:09] start pid=442215 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:09] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:59:22] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:22] loading system tool:spacy:sentencizer (threads=1, lang=lt)
+[2026-12-09T16:59:24] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-09T16:59:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:24] loading system tool:spacy:sentencizer (threads=1, lang=kn)
+[2026-12-09T16:59:24] cell lt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud.jsonl
+[2026-12-09T16:59:24] cell lt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:24] cell lt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100.jsonl
+[2026-12-09T16:59:25] cell lt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:25] cell lt/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz.jsonl
+[2026-12-09T16:59:26] cell lt/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:26] cell kn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100.jsonl
+[2026-12-09T16:59:27] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:59:27] cell kn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-09T16:59:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:27] start pid=442224 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:59:27] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:59:27] start pid=442228 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:59:42] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:42] [not supported] tool:spacy:sentencizer:spacy-3.8.18 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:59:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:59:42] start pid=442239 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:59:42] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:42] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T16:59:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:59:42] start pid=442243 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:59:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:59:57] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T16:59:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:59:57] loading system tool:spacy:sentencizer (threads=1, lang=ml)
+[2026-12-09T16:59:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T16:59:58] loading system tool:spacy:sentencizer (threads=1, lang=la)
+[2026-12-09T17:00:00] cell ml/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100.jsonl
+[2026-12-09T17:00:00] cell ml/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T17:00:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:00] cell la/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud.jsonl
+[2026-12-09T17:00:01] cell la/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-09T17:00:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-09T17:00:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:01] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:00:01] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:00:01] start pid=442254 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:01] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:00:01] start pid=442256 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:01] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:00:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-09T17:00:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:16] loading system tool:spacy:sentencizer (threads=1, lang=ms)
+[2026-12-09T17:00:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:16] loading system tool:spacy:sentencizer (threads=1, lang=lv)
+[2026-12-09T17:00:19] cell lv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud.jsonl
+[2026-12-09T17:00:19] cell lv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:20] cell lv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100.jsonl
+[2026-12-09T17:00:20] cell ms/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100.jsonl
+[2026-12-09T17:00:20] cell lv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:21] cell lv/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz.jsonl
+[2026-12-09T17:00:21] cell ms/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-09T17:00:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:21] cell lv/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:21] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:00:22] start pid=442269 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:22] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:00:22] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:00:22] start pid=442273 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:22] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:00:37] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:37] [not supported] tool:spacy:sentencizer:spacy-3.8.18 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:00:37] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:00:38] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-09T17:00:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:38] start pid=442327 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:38] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:00:38] loading system tool:spacy:sentencizer (threads=1, lang=mk)
+[2026-12-09T17:00:40] cell mk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100.jsonl
+[2026-12-09T17:00:41] cell mk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-09T17:00:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:41] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:00:42] start pid=442366 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:00:53] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:53] loading system tool:spacy:sentencizer (threads=1, lang=nl)
+[2026-12-09T17:00:56] cell nl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud.jsonl
+[2026-12-09T17:00:56] cell nl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:56] cell nl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100.jsonl
+[2026-12-09T17:00:56] cell nl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T17:00:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:57] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:00:57] loading system tool:spacy:sentencizer (threads=1, lang=mr)
+[2026-12-09T17:00:57] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:00:57] start pid=442447 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:00:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:00:59] cell mr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud.jsonl
+[2026-12-09T17:00:59] cell mr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:00:59] cell mr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100.jsonl
+[2026-12-09T17:00:59] cell mr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-09T17:01:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:00] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:01:00] start pid=442452 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:00] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:01:12] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:12] [not supported] tool:spacy:sentencizer:spacy-3.8.18 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:01:12] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:01:13] start pid=442503 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:13] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:01:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:16] [not supported] tool:spacy:sentencizer:spacy-3.8.18 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:01:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:01:16] start pid=442566 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:16] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:01:29] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:29] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:01:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:01:29] start pid=442592 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:29] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:01:32] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-09T17:01:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:32] loading system tool:spacy:sentencizer (threads=1, lang=ne)
+[2026-12-09T17:01:35] cell ne/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100.jsonl
+[2026-12-09T17:01:35] cell ne/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-09T17:01:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:35] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:01:36] start pid=442606 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:36] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:01:43] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:44] loading system tool:spacy:sentencizer (threads=1, lang=ro)
+[2026-12-09T17:01:46] cell ro/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud.jsonl
+[2026-12-09T17:01:46] cell ro/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:46] cell ro/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100.jsonl
+[2026-12-09T17:01:47] cell ro/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:47] cell ro/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz.jsonl
+[2026-12-09T17:01:47] cell ro/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:01:48] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:01:49] start pid=442617 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:49] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:01:50] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:01:50] [not supported] tool:spacy:sentencizer:spacy-3.8.18 no: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:01:50] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:01:50] start pid=442621 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:01:50] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:02:03] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-09T17:02:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:03] loading system tool:spacy:sentencizer (threads=1, lang=si)
+[2026-12-09T17:02:05] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:05] loading system tool:spacy:sentencizer (threads=1, lang=pl)
+[2026-12-09T17:02:06] cell si/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100.jsonl
+[2026-12-09T17:02:06] cell si/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-09T17:02:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:07] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:02:07] start pid=442646 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:07] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:02:08] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T17:02:08] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:08] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T17:02:09] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:09] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T17:02:09] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:10] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:02:10] start pid=442650 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:10] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:02:22] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:22] loading system tool:spacy:sentencizer (threads=1, lang=sl)
+[2026-12-09T17:02:25] cell sl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud.jsonl
+[2026-12-09T17:02:25] cell sl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:25] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:25] cell sl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100.jsonl
+[2026-12-09T17:02:25] loading system tool:spacy:sentencizer (threads=1, lang=pt)
+[2026-12-09T17:02:26] cell sl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T17:02:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:26] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:02:26] start pid=442673 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:26] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:02:27] cell pt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud.jsonl
+[2026-12-09T17:02:28] cell pt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:28] cell pt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100.jsonl
+[2026-12-09T17:02:28] cell pt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T17:02:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:29] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:02:29] start pid=442677 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:29] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:02:41] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:42] loading system tool:spacy:sentencizer (threads=1, lang=sr)
+[2026-12-09T17:02:44] cell sr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud.jsonl
+[2026-12-09T17:02:44] cell sr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:44] cell sr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100.jsonl
+[2026-12-09T17:02:45] cell sr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-09T17:02:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:45] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:02:45] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:02:45] loading system tool:spacy:sentencizer (threads=1, lang=ru)
+[2026-12-09T17:02:46] start pid=442773 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:46] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:02:48] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T17:02:48] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:48] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T17:02:50] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:50] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T17:02:51] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:02:52] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:02:52] start pid=443024 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:02:52] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:03:02] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:02] loading system tool:spacy:sentencizer (threads=1, lang=ta)
+[2026-12-09T17:03:04] cell ta/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud.jsonl
+[2026-12-09T17:03:04] cell ta/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:04] cell ta/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100.jsonl
+[2026-12-09T17:03:05] cell ta/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:05] cell ta/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz.jsonl
+[2026-12-09T17:03:05] cell ta/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:05] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:03:06] start pid=443055 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:06] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:03:07] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:07] loading system tool:spacy:sentencizer (threads=1, lang=sk)
+[2026-12-09T17:03:09] cell sk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud.jsonl
+[2026-12-09T17:03:09] cell sk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:09] cell sk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100.jsonl
+[2026-12-09T17:03:10] cell sk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-09T17:03:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:10] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:03:11] start pid=443065 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:11] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:03:21] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:21] [not supported] tool:spacy:sentencizer:spacy-3.8.18 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:03:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:03:21] start pid=443069 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:03:27] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:27] loading system tool:spacy:sentencizer (threads=1, lang=sq)
+[2026-12-09T17:03:29] cell sq/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud.jsonl
+[2026-12-09T17:03:29] cell sq/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:29] cell sq/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100.jsonl
+[2026-12-09T17:03:29] cell sq/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:29] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-09T17:03:29] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:30] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:03:30] start pid=443076 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:30] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:03:37] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:37] loading system tool:spacy:sentencizer (threads=1, lang=tr)
+[2026-12-09T17:03:39] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud.jsonl
+[2026-12-09T17:03:39] cell tr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:39] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100.jsonl
+[2026-12-09T17:03:40] cell tr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:40] cell tr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz.jsonl
+[2026-12-09T17:03:41] cell tr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:42] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:03:42] start pid=443124 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:03:45] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:46] loading system tool:spacy:sentencizer (threads=1, lang=sv)
+[2026-12-09T17:03:48] cell sv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud.jsonl
+[2026-12-09T17:03:48] cell sv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:48] cell sv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100.jsonl
+[2026-12-09T17:03:49] cell sv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T17:03:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:50] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:03:50] start pid=443139 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:03:50] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:03:57] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:03:57] loading system tool:spacy:sentencizer (threads=1, lang=ur)
+[2026-12-09T17:03:59] cell ur/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud.jsonl
+[2026-12-09T17:03:59] cell ur/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:03:59] cell ur/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100.jsonl
+[2026-12-09T17:04:00] cell ur/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-09T17:04:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:00] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:04:01] start pid=443149 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:01] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:04:05] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-09T17:04:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:05] loading system tool:spacy:sentencizer (threads=1, lang=te)
+[2026-12-09T17:04:08] cell te/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100.jsonl
+[2026-12-09T17:04:08] cell te/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-09T17:04:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:09] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:04:09] start pid=443193 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:09] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:04:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:16] [not supported] tool:spacy:sentencizer:spacy-3.8.18 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:04:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:04:17] start pid=443198 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:04:28] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:28] [not supported] tool:spacy:sentencizer:spacy-3.8.18 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:04:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:04:29] start pid=443349 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:29] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:04:33] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:33] [not supported] tool:spacy:sentencizer:spacy-3.8.18 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:04:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:04:33] start pid=443384 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:33] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:04:46] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:46] loading system tool:spacy:sentencizer (threads=1, lang=uk)
+[2026-12-09T17:04:48] cell uk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud.jsonl
+[2026-12-09T17:04:48] cell uk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:48] cell uk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100.jsonl
+[2026-12-09T17:04:49] cell uk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-09T17:04:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:04:49] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:04:50] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:04:50] [not supported] tool:spacy:sentencizer:spacy-3.8.18 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:04:50] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:04:50] start pid=443538 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:04:50] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:05:05] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:05:05] [not supported] tool:spacy:sentencizer:spacy-3.8.18 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:05:05] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:05:05] start pid=443654 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:05:05] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:05:22] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:05:22] [not supported] tool:spacy:sentencizer:spacy-3.8.18 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:05:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:05:22] start pid=443750 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T17:05:22] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:05:40] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:05:40] loading system tool:spacy:sentencizer (threads=1, lang=zh)
+[2026-12-09T17:05:43] cell zh/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud.jsonl
+[2026-12-09T17:05:43] cell zh/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:05:43] cell zh/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100.jsonl
+[2026-12-09T17:05:44] cell zh/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:05:44] cell zh/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz.jsonl
+[2026-12-09T17:05:45] cell zh/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:05:46] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:27:09] start pid=452419 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:09] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:27:18] start pid=452530 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:18] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:27:21] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-09T17:27:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-09T17:27:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:21] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:27:21] start pid=452534 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:27:31] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-09T17:27:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:31] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:27:31] start pid=452538 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:31] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:27:34] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-09T17:27:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-09T17:27:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:34] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:27:34] start pid=452543 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:34] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:27:44] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:44] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:27:44] start pid=452547 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:44] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:27:47] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-09T17:27:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:27:47] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:27:47] start pid=452551 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:47] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:27:56] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:27:56] [not supported] tool:spacy:sentencizer:spacy-3.8.18 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:27:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:27:57] start pid=452556 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:27:57] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:28:00] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-09T17:28:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:28:00] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:28:00] start pid=452560 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:00] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:28:09] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-09T17:28:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:28:09] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:28:09] start pid=452570 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:09] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:28:13] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:13] [not supported] tool:spacy:sentencizer:spacy-3.8.18 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:28:13] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:28:13] start pid=452574 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:13] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:28:22] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:22] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:28:22] start pid=452584 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:22] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:28:25] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:25] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:28:25] start pid=452588 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:25] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:28:35] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T17:28:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:28:35] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:28:35] start pid=452604 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:35] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:28:38] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:38] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:28:38] start pid=452608 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:38] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:28:48] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T17:28:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:28:48] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:28:48] start pid=452629 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:48] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:28:51] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:28:51] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:28:51] start pid=452633 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:28:51] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:29:00] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:00] [not supported] tool:spacy:sentencizer:spacy-3.8.18 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:29:00] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:29:00] start pid=452638 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:00] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:29:03] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-09T17:29:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:29:03] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:29:04] start pid=452647 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:04] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:29:13] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:13] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:29:13] start pid=452651 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:13] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:29:16] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:16] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:29:16] start pid=452656 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:16] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:29:26] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-09T17:29:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:29:26] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:29:27] start pid=452676 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:29:30] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:30] [not supported] tool:spacy:sentencizer:spacy-3.8.18 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:29:30] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:29:30] start pid=452680 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:30] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:29:39] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:39] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:29:39] start pid=452692 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:39] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:29:42] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-09T17:29:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:29:42] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:29:42] start pid=452696 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:42] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:29:52] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-09T17:29:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:29:52] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:29:52] start pid=452701 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:52] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:29:55] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:29:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-09T17:29:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:29:55] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:29:55] start pid=452705 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:29:55] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:30:04] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:04] [not supported] tool:spacy:sentencizer:spacy-3.8.18 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:30:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:30:05] start pid=452717 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:05] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:30:08] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-09T17:30:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:30:08] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:30:08] start pid=452721 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:08] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:30:17] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:17] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:30:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:30:17] start pid=452726 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:17] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:30:20] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-09T17:30:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:30:20] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:30:21] start pid=452731 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:21] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:30:30] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:30] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:30:30] start pid=452735 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:30] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:30:33] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-09T17:30:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:30:33] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:30:33] start pid=452741 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:33] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:30:42] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-09T17:30:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:30:42] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:30:43] start pid=452770 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:43] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:30:45] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-09T17:30:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:30:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:30:46] start pid=452777 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:46] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:30:55] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:55] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:30:55] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:30:55] start pid=452782 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:55] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:30:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:30:58] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:30:58] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:30:58] start pid=452786 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:30:58] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:31:07] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T17:31:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:07] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:31:08] start pid=452806 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:08] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:31:11] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:11] [not supported] tool:spacy:sentencizer:spacy-3.8.18 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:31:11] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:31:11] start pid=452810 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:11] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:31:20] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:20] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:31:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:31:20] start pid=452819 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:20] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:31:23] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-09T17:31:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-09T17:31:23] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:23] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:31:23] start pid=452823 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:23] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:31:33] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:33] [not supported] tool:spacy:sentencizer:spacy-3.8.18 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:31:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:31:33] start pid=452836 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:33] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:31:36] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:36] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:31:36] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:31:36] start pid=452840 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:36] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:31:45] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:45] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:31:45] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:31:46] start pid=452844 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:46] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:31:49] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-09T17:31:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-09T17:31:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:49] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:31:49] start pid=452849 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:49] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:31:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:31:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-09T17:31:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-09T17:31:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:31:58] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:31:58] start pid=452853 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:31:58] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:32:01] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:01] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:32:02] start pid=452859 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:02] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:32:10] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:11] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:32:11] start pid=452867 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:11] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:32:14] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-09T17:32:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-09T17:32:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:14] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:32:14] start pid=452871 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:14] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:32:23] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:23] [not supported] tool:spacy:sentencizer:spacy-3.8.18 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:32:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:32:24] start pid=452880 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:24] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:32:27] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-09T17:32:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:27] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:32:27] start pid=452884 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:32:36] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T17:32:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T17:32:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:36] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:32:36] start pid=452889 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:36] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:32:40] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:40] [not supported] tool:spacy:sentencizer:spacy-3.8.18 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:32:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:32:40] start pid=452907 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:40] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:32:49] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-09T17:32:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-09T17:32:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:49] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:32:49] start pid=452915 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:49] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:32:52] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:32:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-09T17:32:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-09T17:32:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:32:52] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:32:52] start pid=452927 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:32:52] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:33:01] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:01] [not supported] tool:spacy:sentencizer:spacy-3.8.18 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:33:01] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:33:02] start pid=452936 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:02] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:33:05] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:05] [not supported] tool:spacy:sentencizer:spacy-3.8.18 no: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:33:05] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:33:05] start pid=452943 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:05] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:33:14] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T17:33:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:33:14] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:33:14] start pid=452982 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:14] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:33:18] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:18] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:33:18] start pid=453002 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:18] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:33:27] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:27] [not supported] tool:spacy:sentencizer:spacy-3.8.18 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:33:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:33:27] start pid=453056 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:33:31] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T17:33:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:33:31] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:33:31] start pid=453060 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:31] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:33:40] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:40] [not supported] tool:spacy:sentencizer:spacy-3.8.18 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:33:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:33:41] start pid=453109 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:41] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:33:44] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:44] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:33:45] start pid=453282 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:45] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:33:54] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:54] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:33:54] start pid=453371 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:54] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:33:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:33:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-09T17:33:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:33:58] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:33:58] start pid=453377 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:33:58] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:34:07] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-09T17:34:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-09T17:34:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:07] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:34:07] start pid=453515 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:07] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:34:11] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-09T17:34:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:11] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:34:11] start pid=453519 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:11] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:34:20] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T17:34:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:20] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:34:20] start pid=453526 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:20] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:34:23] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T17:34:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:24] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:34:24] start pid=453530 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:24] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:34:33] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-09T17:34:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:33] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:34:33] start pid=453541 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:33] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:34:36] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-09T17:34:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-09T17:34:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:34:36] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:34:36] start pid=453546 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:36] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:34:45] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:45] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:34:46] start pid=453564 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:46] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:34:49] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:49] [not supported] tool:spacy:sentencizer:spacy-3.8.18 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:34:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:34:50] start pid=453568 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:50] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:34:58] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:34:58] [not supported] tool:spacy:sentencizer:spacy-3.8.18 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:34:58] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:34:59] start pid=453572 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:34:59] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:35:02] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-09T17:35:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:35:02] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:35:02] start pid=453581 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:02] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:35:11] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:11] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:35:11] start pid=453587 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:11] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:35:14] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:14] [not supported] tool:spacy:sentencizer:spacy-3.8.18 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:35:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:35:15] start pid=453591 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:15] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:35:24] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-09T17:35:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:35:24] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:35:24] start pid=453595 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:24] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:35:27] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:27] [not supported] tool:spacy:sentencizer:spacy-3.8.18 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:35:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:35:27] start pid=453599 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:27] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:35:37] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:37] [not supported] tool:spacy:sentencizer:spacy-3.8.18 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:35:37] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:35:37] start pid=453603 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:37] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:35:40] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:40] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:35:49] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:35:49] [not supported] tool:spacy:sentencizer:spacy-3.8.18 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:35:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:35:49] start pid=453700 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:35:49] command: scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:36:02] tool coverage: 56/85 benchmark languages supported -> tool_spacy_sentencizer_spacy-3.8.18.coverage.json
+[2026-12-09T17:36:02] [not supported] tool:spacy:sentencizer:spacy-3.8.18 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - spacy/sentencizer does not support this language (supported: 56/85 benchmark languages)
+[2026-12-09T17:36:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported

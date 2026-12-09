@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "id": "sweep__sat-3l-sm__s256b8int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 17080.21368450587,
+   "chars_per_s_min": 16954.211864038447,
+   "chars_per_s_max": 17304.858755570647,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 19487.664090288246,
+    "Cyrillic": 20697.34384727233,
+    "Devanagari": 17563.25348560146,
+    "Hangul": 8276.427599610906
+   },
+   "peak_rss_kb": 1434596,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.6085575190081727
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b16int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 14799.758366976952,
+   "chars_per_s_min": 14457.814622050813,
+   "chars_per_s_max": 14851.905703902648,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 16871.97233866159,
+    "Cyrillic": 17879.18355008178,
+    "Devanagari": 15373.743192186259,
+    "Hangul": 7123.967730132499
+   },
+   "peak_rss_kb": 1986116,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.87683961300354
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b32int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 14531.637708680966,
+   "chars_per_s_min": 14175.305661705203,
+   "chars_per_s_max": 14667.632719605233,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 16632.002659371752,
+    "Cyrillic": 17991.04568626121,
+    "Devanagari": 15071.132024121483,
+    "Hangul": 7129.531106189837
+   },
+   "peak_rss_kb": 3404492,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.97295521000342
+  },
+  {
+   "id": "sweep__sat-3l-sm__s256b64int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 14659.695134891372,
+   "chars_per_s_min": 14324.440666786,
+   "chars_per_s_max": 14678.51176564667,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 16684.115565564218,
+    "Cyrillic": 17933.77443355166,
+    "Devanagari": 15024.018585869424,
+    "Hangul": 7115.328996470707
+   },
+   "peak_rss_kb": 4150168,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.9552720049978234
+  }
+ ],
+ "failures": [],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ }
+}

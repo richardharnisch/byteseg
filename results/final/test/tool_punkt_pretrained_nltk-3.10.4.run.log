@@ -1,0 +1,925 @@
+[2026-12-09T16:39:31] start pid=438846 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:39:31] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:39:37] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:39:37] [not supported] tool:punkt:pretrained:nltk-3.10.4 am: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:39:37] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:39:41] start pid=438857 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:39:41] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:39:46] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:39:46] [not supported] tool:punkt:pretrained:nltk-3.10.4 az: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:39:46] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:39:50] start pid=438863 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:39:50] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:39:55] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:39:55] [not supported] tool:punkt:pretrained:nltk-3.10.4 bg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:39:55] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:39:59] start pid=438930 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:39:59] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:40:05] start pid=438977 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:05] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:40:05] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:05] [not supported] tool:punkt:pretrained:nltk-3.10.4 ca: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:05] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:09] start pid=438988 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:09] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:40:10] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:10] [not supported] tool:punkt:pretrained:nltk-3.10.4 af: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:10] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:14] start pid=438992 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:14] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:40:14] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:14] [not supported] tool:punkt:pretrained:nltk-3.10.4 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:18] start pid=438996 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:18] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:40:19] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:19] [not supported] tool:punkt:pretrained:nltk-3.10.4 ar: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:23] start pid=439000 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:23] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:40:23] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:23] loading system tool:punkt:pretrained (threads=1, lang=de)
+[2026-12-09T16:40:28] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:28] [not supported] tool:punkt:pretrained:nltk-3.10.4 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:29] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-09T16:40:29] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:29] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-09T16:40:29] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:29] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-09T16:40:29] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:30] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:40:32] start pid=439015 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:32] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:40:34] start pid=439017 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:34] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:40:38] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:38] [not supported] tool:punkt:pretrained:nltk-3.10.4 bn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:40:38] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:40:40] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:40] loading system tool:punkt:pretrained (threads=1, lang=en)
+[2026-12-09T16:40:42] start pid=439040 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:42] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:40:45] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-09T16:40:45] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:45] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-09T16:40:45] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:45] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-09T16:40:47] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:48] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:48] loading system tool:punkt:pretrained (threads=1, lang=cs)
+[2026-12-09T16:40:48] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:40:52] start pid=439051 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:40:52] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:40:53] cell cs/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud.jsonl
+[2026-12-09T16:40:55] cell cs/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:57] cell cs/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100.jsonl
+[2026-12-09T16:40:57] cell cs/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:57] cell cs/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz.jsonl
+[2026-12-09T16:40:57] cell cs/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:40:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:40:58] loading system tool:punkt:pretrained (threads=1, lang=es)
+[2026-12-09T16:40:58] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:41:01] start pid=439068 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:41:03] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-09T16:41:03] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:03] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-09T16:41:03] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:03] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-09T16:41:04] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:04] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:41:07] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:07] loading system tool:punkt:pretrained (threads=1, lang=da)
+[2026-12-09T16:41:09] start pid=439074 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:09] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:41:13] cell da/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud.jsonl
+[2026-12-09T16:41:13] cell da/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:13] cell da/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100.jsonl
+[2026-12-09T16:41:13] cell da/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:13] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T16:41:13] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:13] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:41:14] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:14] [not supported] tool:punkt:pretrained:nltk-3.10.4 eu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:41:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:41:17] start pid=439083 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:17] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:41:17] start pid=439085 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:17] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:41:22] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:22] loading system tool:punkt:pretrained (threads=1, lang=el)
+[2026-12-09T16:41:23] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:23] loading system tool:punkt:pretrained (threads=1, lang=fi)
+[2026-12-09T16:41:27] cell el/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud.jsonl
+[2026-12-09T16:41:27] cell el/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:27] cell el/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100.jsonl
+[2026-12-09T16:41:28] cell el/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T16:41:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:28] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:41:28] cell fi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl
+[2026-12-09T16:41:29] cell fi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:29] cell fi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100.jsonl
+[2026-12-09T16:41:29] cell fi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:29] cell fi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz.jsonl
+[2026-12-09T16:41:29] cell fi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:30] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:41:32] start pid=439128 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:32] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:41:33] start pid=439130 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:33] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:41:37] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:37] [not supported] tool:punkt:pretrained:nltk-3.10.4 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:41:37] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:41:39] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:39] [not supported] tool:punkt:pretrained:nltk-3.10.4 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:41:39] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:41:41] start pid=439138 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:41] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:41:43] start pid=439140 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:43] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:41:47] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:47] loading system tool:punkt:pretrained (threads=1, lang=et)
+[2026-12-09T16:41:49] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:49] [not supported] tool:punkt:pretrained:nltk-3.10.4 gd: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:41:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:41:53] cell et/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud.jsonl
+[2026-12-09T16:41:53] start pid=439148 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:53] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:41:53] cell et/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:53] cell et/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100.jsonl
+[2026-12-09T16:41:53] cell et/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:53] cell et/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz.jsonl
+[2026-12-09T16:41:53] cell et/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:41:54] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:41:58] start pid=439152 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:41:58] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:41:58] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:41:58] [not supported] tool:punkt:pretrained:nltk-3.10.4 gu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:41:58] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:02] start pid=439156 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:02] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:03] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:03] [not supported] tool:punkt:pretrained:nltk-3.10.4 fa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:07] start pid=439162 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:07] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:42:07] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:07] [not supported] tool:punkt:pretrained:nltk-3.10.4 he: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:07] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:11] start pid=439166 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:11] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:13] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:13] loading system tool:punkt:pretrained (threads=1, lang=fr)
+[2026-12-09T16:42:16] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:16] [not supported] tool:punkt:pretrained:nltk-3.10.4 hu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:18] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-09T16:42:18] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:42:19] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-09T16:42:19] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:42:19] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-09T16:42:19] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:42:19] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:42:20] start pid=439174 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:20] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:23] start pid=439176 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:23] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:42:26] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:26] [not supported] tool:punkt:pretrained:nltk-3.10.4 id: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:26] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:29] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:29] [not supported] tool:punkt:pretrained:nltk-3.10.4 ga: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:30] start pid=439191 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:30] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:33] start pid=439196 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:33] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:42:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:35] [not supported] tool:punkt:pretrained:nltk-3.10.4 is: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:38] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:38] [not supported] tool:punkt:pretrained:nltk-3.10.4 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:38] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:39] start pid=439224 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:39] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:42] start pid=439229 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:42] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:42:44] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:44] [not supported] tool:punkt:pretrained:nltk-3.10.4 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:48] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:48] [not supported] tool:punkt:pretrained:nltk-3.10.4 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:48] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:48] start pid=439235 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:48] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:42:51] start pid=439237 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:51] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:42:54] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:54] [not supported] tool:punkt:pretrained:nltk-3.10.4 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:54] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:42:57] [not supported] tool:punkt:pretrained:nltk-3.10.4 hi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:42:57] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:42:58] start pid=439243 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:42:58] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:01] start pid=439245 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:04] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:04] [not supported] tool:punkt:pretrained:nltk-3.10.4 kn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:07] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:07] [not supported] tool:punkt:pretrained:nltk-3.10.4 hy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:07] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:08] start pid=439253 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:08] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:10] start pid=439255 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:10] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:14] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:14] [not supported] tool:punkt:pretrained:nltk-3.10.4 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:16] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:16] [not supported] tool:punkt:pretrained:nltk-3.10.4 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:18] start pid=439261 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:18] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:20] start pid=439263 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:20] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:23] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:23] [not supported] tool:punkt:pretrained:nltk-3.10.4 la: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:25] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:25] loading system tool:punkt:pretrained (threads=1, lang=it)
+[2026-12-09T16:43:27] start pid=439269 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:27] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:30] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-09T16:43:31] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:43:31] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-09T16:43:31] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:43:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T16:43:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:43:31] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:43:32] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:32] [not supported] tool:punkt:pretrained:nltk-3.10.4 lv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:32] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:35] start pid=439275 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:35] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:36] start pid=439277 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:36] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:41] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:41] [not supported] tool:punkt:pretrained:nltk-3.10.4 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:41] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:42] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:42] [not supported] tool:punkt:pretrained:nltk-3.10.4 mk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:45] start pid=439284 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:45] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:46] start pid=439286 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:46] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:43:51] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:51] [not supported] tool:punkt:pretrained:nltk-3.10.4 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:51] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:52] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:43:52] [not supported] tool:punkt:pretrained:nltk-3.10.4 mr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:43:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:43:54] start pid=439292 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:54] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:43:55] start pid=439294 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:43:55] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:44:00] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:00] [not supported] tool:punkt:pretrained:nltk-3.10.4 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:00] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:01] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:01] [not supported] tool:punkt:pretrained:nltk-3.10.4 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:01] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:04] start pid=439300 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:04] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:44:04] start pid=439302 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:04] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:44:09] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:09] [not supported] tool:punkt:pretrained:nltk-3.10.4 ky: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:09] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:10] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:10] [not supported] tool:punkt:pretrained:nltk-3.10.4 ne: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:10] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:13] start pid=439311 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:13] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:44:14] start pid=439313 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:14] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:44:19] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:19] [not supported] tool:punkt:pretrained:nltk-3.10.4 lt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:19] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:19] loading system tool:punkt:pretrained (threads=1, lang=no)
+[2026-12-09T16:44:23] start pid=439320 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:23] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:44:25] cell no/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud.jsonl
+[2026-12-09T16:44:25] cell no/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:25] cell no/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100.jsonl
+[2026-12-09T16:44:25] cell no/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-09T16:44:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:25] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:44:28] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:28] [not supported] tool:punkt:pretrained:nltk-3.10.4 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:29] start pid=439338 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:29] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:44:33] start pid=439348 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:33] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:44:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:35] loading system tool:punkt:pretrained (threads=1, lang=pl)
+[2026-12-09T16:44:38] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T16:44:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:38] loading system tool:punkt:pretrained (threads=1, lang=ml)
+[2026-12-09T16:44:41] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T16:44:41] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:41] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T16:44:41] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:41] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T16:44:41] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:42] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:44:43] cell ml/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100.jsonl
+[2026-12-09T16:44:44] cell ml/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T16:44:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:44] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:44:45] start pid=439383 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:45] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:44:48] start pid=439385 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:48] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:44:51] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:51] loading system tool:punkt:pretrained (threads=1, lang=pt)
+[2026-12-09T16:44:53] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:44:53] [not supported] tool:punkt:pretrained:nltk-3.10.4 ms: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:44:53] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:44:56] cell pt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud.jsonl
+[2026-12-09T16:44:56] cell pt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:56] cell pt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100.jsonl
+[2026-12-09T16:44:56] cell pt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T16:44:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:44:57] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:44:57] start pid=439394 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:44:57] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:01] start pid=439396 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:45:03] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:03] [not supported] tool:punkt:pretrained:nltk-3.10.4 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:07] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:07] loading system tool:punkt:pretrained (threads=1, lang=ru)
+[2026-12-09T16:45:07] start pid=439407 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:07] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:12] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T16:45:12] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:12] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T16:45:12] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:12] loading system tool:punkt:pretrained (threads=1, lang=nl)
+[2026-12-09T16:45:12] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:12] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T16:45:13] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:13] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:45:17] start pid=439415 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:17] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:45:17] cell nl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud.jsonl
+[2026-12-09T16:45:17] cell nl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:17] cell nl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100.jsonl
+[2026-12-09T16:45:17] cell nl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T16:45:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:18] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:45:22] start pid=439419 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:22] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:22] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:22] [not supported] tool:punkt:pretrained:nltk-3.10.4 sk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:26] start pid=439423 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:26] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:45:27] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:27] [not supported] tool:punkt:pretrained:nltk-3.10.4 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:32] start pid=439427 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:32] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:32] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:32] [not supported] tool:punkt:pretrained:nltk-3.10.4 sq: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:32] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:36] start pid=439431 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:36] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:45:38] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:38] [not supported] tool:punkt:pretrained:nltk-3.10.4 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:38] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:41] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:41] loading system tool:punkt:pretrained (threads=1, lang=sv)
+[2026-12-09T16:45:41] start pid=439435 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:41] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:47] cell sv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud.jsonl
+[2026-12-09T16:45:47] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:47] [not supported] tool:punkt:pretrained:nltk-3.10.4 ro: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:47] cell sv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:47] cell sv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100.jsonl
+[2026-12-09T16:45:47] cell sv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T16:45:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:45:47] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:45:50] start pid=439441 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:50] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:45:51] start pid=439444 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:45:51] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:45:56] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:56] [not supported] tool:punkt:pretrained:nltk-3.10.4 si: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:45:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:45:57] [not supported] tool:punkt:pretrained:nltk-3.10.4 te: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:45:57] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:00] start pid=439450 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:46:01] start pid=439452 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:05] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:05] loading system tool:punkt:pretrained (threads=1, lang=sl)
+[2026-12-09T16:46:06] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:06] [not supported] tool:punkt:pretrained:nltk-3.10.4 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:06] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:10] start pid=439463 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:10] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:11] cell sl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud.jsonl
+[2026-12-09T16:46:11] cell sl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:11] cell sl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100.jsonl
+[2026-12-09T16:46:11] cell sl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T16:46:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:12] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:46:15] start pid=439467 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:15] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:46:16] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:16] [not supported] tool:punkt:pretrained:nltk-3.10.4 uk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:19] start pid=439471 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:19] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:21] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:21] [not supported] tool:punkt:pretrained:nltk-3.10.4 sr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:26] start pid=439475 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:26] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:46:26] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:26] [not supported] tool:punkt:pretrained:nltk-3.10.4 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:26] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:30] start pid=439487 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:30] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:31] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:31] [not supported] tool:punkt:pretrained:nltk-3.10.4 ta: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:31] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:35] start pid=439499 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:35] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:46:36] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:36] [not supported] tool:punkt:pretrained:nltk-3.10.4 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:36] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:39] start pid=439517 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:39] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:40] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:40] [not supported] tool:punkt:pretrained:nltk-3.10.4 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:44] start pid=439521 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:44] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:46:45] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:45] [not supported] tool:punkt:pretrained:nltk-3.10.4 zh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:46:45] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:46:50] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:46:50] loading system tool:punkt:pretrained (threads=1, lang=tr)
+[2026-12-09T16:46:55] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud.jsonl
+[2026-12-09T16:46:55] cell tr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:55] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100.jsonl
+[2026-12-09T16:46:56] cell tr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:56] cell tr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz.jsonl
+[2026-12-09T16:46:56] cell tr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:57] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:00] start pid=439584 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:06] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:47:06] [not supported] tool:punkt:pretrained:nltk-3.10.4 ur: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:47:06] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:47:10] start pid=439612 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:10] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:15] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:47:15] [not supported] tool:punkt:pretrained:nltk-3.10.4 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:47:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:47:19] start pid=439656 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:19] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:25] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:47:25] [not supported] tool:punkt:pretrained:nltk-3.10.4 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:47:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T16:47:29] start pid=439708 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:29] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T16:47:35] [not supported] tool:punkt:pretrained:nltk-3.10.4 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T16:47:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:19:50] start pid=449138 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:19:50] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:19:51] start pid=449144 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:19:51] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:19:56] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:19:56] [not supported] tool:punkt:pretrained:nltk-3.10.4 am: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:19:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:19:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:19:57] [not supported] tool:punkt:pretrained:nltk-3.10.4 af: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:19:57] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:00] start pid=449166 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:00] start pid=449168 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:05] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:05] [not supported] tool:punkt:pretrained:nltk-3.10.4 az: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:05] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:06] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:06] [not supported] tool:punkt:pretrained:nltk-3.10.4 ar: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:06] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:09] start pid=449179 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:09] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:10] start pid=449182 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:10] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:14] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:14] [not supported] tool:punkt:pretrained:nltk-3.10.4 bg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:16] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:16] [not supported] tool:punkt:pretrained:nltk-3.10.4 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:18] start pid=449188 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:18] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:20] start pid=449190 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:20] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:23] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:23] [not supported] tool:punkt:pretrained:nltk-3.10.4 ca: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:23] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:25] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:25] [not supported] tool:punkt:pretrained:nltk-3.10.4 bn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:27] start pid=449198 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:27] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:29] start pid=449200 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:29] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:33] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:33] [not supported] tool:punkt:pretrained:nltk-3.10.4 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:20:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:20:34] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:34] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:20:37] start pid=449207 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:37] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:38] start pid=449209 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:38] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:42] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:42] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:20:44] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T17:20:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:20:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:20:46] start pid=449229 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:46] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:47] start pid=449231 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:47] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:20:51] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:52] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:20:53] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:20:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T17:20:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:20:53] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:20:55] start pid=449238 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:55] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:20:57] start pid=449240 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:20:57] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:01] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:01] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:21:02] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:04] start pid=449248 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:04] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:06] start pid=449251 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:06] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:10] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:10] [not supported] tool:punkt:pretrained:nltk-3.10.4 eu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:10] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:11] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:12] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:21:14] start pid=449257 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:14] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:16] start pid=449259 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:16] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:20] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:20] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:21:22] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:22] [not supported] tool:punkt:pretrained:nltk-3.10.4 fa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:22] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:24] start pid=449267 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:24] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:26] start pid=449269 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:26] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:29] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:29] [not supported] tool:punkt:pretrained:nltk-3.10.4 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:31] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:31] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:21:33] start pid=449276 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:33] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:35] start pid=449285 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:35] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:38] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:38] [not supported] tool:punkt:pretrained:nltk-3.10.4 gd: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:38] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:40] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:40] [not supported] tool:punkt:pretrained:nltk-3.10.4 ga: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:42] start pid=449295 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:42] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:44] start pid=449305 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:44] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:47] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:47] [not supported] tool:punkt:pretrained:nltk-3.10.4 gu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:47] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:49] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:49] [not supported] tool:punkt:pretrained:nltk-3.10.4 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:49] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:51] start pid=449316 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:51] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:21:53] start pid=449319 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:21:53] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:21:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:57] [not supported] tool:punkt:pretrained:nltk-3.10.4 he: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:57] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:21:58] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:21:58] [not supported] tool:punkt:pretrained:nltk-3.10.4 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:21:58] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:01] start pid=449375 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:22:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:02] start pid=449377 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:22:02] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:07] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:07] [not supported] tool:punkt:pretrained:nltk-3.10.4 hu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:07] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:08] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:08] [not supported] tool:punkt:pretrained:nltk-3.10.4 hi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:08] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:11] start pid=449449 commit=785113625e3b4f07ca0e6be9aa59f27cd5e37a14
+[2026-12-09T17:22:11] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:12] start pid=449452 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:12] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:17] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:17] [not supported] tool:punkt:pretrained:nltk-3.10.4 id: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:18] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:18] [not supported] tool:punkt:pretrained:nltk-3.10.4 hy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:21] start pid=449577 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:21] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:22] start pid=449583 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:22] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:26] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:26] [not supported] tool:punkt:pretrained:nltk-3.10.4 is: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:26] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:27] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:27] [not supported] tool:punkt:pretrained:nltk-3.10.4 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:30] start pid=449595 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:30] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:31] start pid=449599 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:31] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:35] [not supported] tool:punkt:pretrained:nltk-3.10.4 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:37] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T17:22:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:22:37] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:22:40] start pid=449678 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:40] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:41] start pid=449701 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:41] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:45] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:45] [not supported] tool:punkt:pretrained:nltk-3.10.4 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:45] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:46] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:46] [not supported] tool:punkt:pretrained:nltk-3.10.4 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:46] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:49] start pid=449772 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:49] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:22:50] start pid=449791 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:22:50] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:22:56] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:56] [not supported] tool:punkt:pretrained:nltk-3.10.4 kn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:22:57] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:22:57] [not supported] tool:punkt:pretrained:nltk-3.10.4 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:22:57] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:00] start pid=449907 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:01] start pid=449910 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:01] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:06] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:06] [not supported] tool:punkt:pretrained:nltk-3.10.4 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:06] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:06] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:06] [not supported] tool:punkt:pretrained:nltk-3.10.4 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:06] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:09] start pid=449987 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:09] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:10] start pid=449989 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:10] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:15] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:15] [not supported] tool:punkt:pretrained:nltk-3.10.4 la: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:15] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:15] [not supported] tool:punkt:pretrained:nltk-3.10.4 ky: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:19] start pid=450007 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:19] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:19] start pid=450009 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:19] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:24] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:24] [not supported] tool:punkt:pretrained:nltk-3.10.4 lv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:24] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:25] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:25] [not supported] tool:punkt:pretrained:nltk-3.10.4 lt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:29] start pid=450147 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:29] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:30] start pid=450177 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:30] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:34] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:34] [not supported] tool:punkt:pretrained:nltk-3.10.4 mk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:34] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:36] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:36] [not supported] tool:punkt:pretrained:nltk-3.10.4 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:36] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:39] start pid=450280 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:39] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:40] start pid=450283 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:40] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:44] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:44] [not supported] tool:punkt:pretrained:nltk-3.10.4 mr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:45] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T17:23:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:23:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T17:23:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:23:45] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:23:48] start pid=450420 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:48] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:49] start pid=450423 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:49] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:23:52] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:52] [not supported] tool:punkt:pretrained:nltk-3.10.4 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:54] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:23:54] [not supported] tool:punkt:pretrained:nltk-3.10.4 ms: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:23:54] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:23:56] start pid=450432 commit=38aed9f7de966765d26b80aaab9dca8dd3678ab1
+[2026-12-09T17:23:56] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:23:57] start pid=450434 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:23:57] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:01] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:01] [not supported] tool:punkt:pretrained:nltk-3.10.4 ne: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:01] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:02] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:02] [not supported] tool:punkt:pretrained:nltk-3.10.4 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:04] start pid=450599 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:04] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:05] start pid=450602 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:05] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:09] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-09T17:24:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:24:09] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:24:10] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T17:24:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:24:10] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:24:12] start pid=450673 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:12] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:13] start pid=450675 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:13] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:16] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:16] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:24:17] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:17] [not supported] tool:punkt:pretrained:nltk-3.10.4 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:20] start pid=450699 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:20] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:20] start pid=450702 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:20] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:24] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T17:24:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:24:24] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:24:25] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:25] [not supported] tool:punkt:pretrained:nltk-3.10.4 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:25] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:27] start pid=450720 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:27] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:28] start pid=450722 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:28] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:32] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:32] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:24:33] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:33] [not supported] tool:punkt:pretrained:nltk-3.10.4 ro: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:33] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:36] start pid=450736 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:36] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:36] start pid=450738 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:36] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:40] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:40] [not supported] tool:punkt:pretrained:nltk-3.10.4 sk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:41] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:41] [not supported] tool:punkt:pretrained:nltk-3.10.4 si: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:41] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:43] start pid=450758 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:43] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:44] start pid=450760 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:44] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:48] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:48] [not supported] tool:punkt:pretrained:nltk-3.10.4 sq: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:48] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:48] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T17:24:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:24:48] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:24:51] start pid=450767 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:51] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:24:52] start pid=450769 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:52] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:24:56] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T17:24:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:24:56] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:24:56] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:24:56] [not supported] tool:punkt:pretrained:nltk-3.10.4 sr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:24:56] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:24:59] start pid=450775 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:24:59] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:00] start pid=450777 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:00] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:04] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:04] [not supported] tool:punkt:pretrained:nltk-3.10.4 te: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:04] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:04] [not supported] tool:punkt:pretrained:nltk-3.10.4 ta: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:07] start pid=450791 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:07] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:07] start pid=450793 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:07] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:11] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:11] [not supported] tool:punkt:pretrained:nltk-3.10.4 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:11] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:12] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:12] [not supported] tool:punkt:pretrained:nltk-3.10.4 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:12] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:15] start pid=450800 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:15] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:15] start pid=450802 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:15] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:19] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:19] [not supported] tool:punkt:pretrained:nltk-3.10.4 uk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:20] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:20] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:23] start pid=450810 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:23] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:23] start pid=450812 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:23] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:27] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:27] [not supported] tool:punkt:pretrained:nltk-3.10.4 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:27] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:28] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:28] [not supported] tool:punkt:pretrained:nltk-3.10.4 ur: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:30] start pid=450818 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:30] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:31] start pid=450820 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:31] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:35] [not supported] tool:punkt:pretrained:nltk-3.10.4 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:35] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:35] [not supported] tool:punkt:pretrained:nltk-3.10.4 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:35] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:38] start pid=450827 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:38] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:39] start pid=450829 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:39] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:43] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:43] [not supported] tool:punkt:pretrained:nltk-3.10.4 zh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:43] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:43] [not supported] tool:punkt:pretrained:nltk-3.10.4 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:25:46] start pid=450841 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:46] command: scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:51] tool coverage: 19/85 benchmark languages supported -> tool_punkt_pretrained_nltk-3.10.4.coverage.json
+[2026-12-09T17:25:51] [not supported] tool:punkt:pretrained:nltk-3.10.4 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - punkt/pretrained does not support this language (supported: 19/85 benchmark languages)
+[2026-12-09T17:25:51] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported

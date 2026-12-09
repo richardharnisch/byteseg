@@ -51,3 +51,18 @@ results/distill0/**/onnx/
 #     deterministic clean->corrupted index maps from the corpus text,
 #     scripts/distill0/rebuild_corr_maps.py ---
 data/distill_pilot/targets/*/corr_train_map.npz
+
+# --- large intermediate corpus builds (superseded decontamination indexes
+#     and a one-off check; multi-GB, regenerable; their results and the
+#     decisions they informed are in docs/STATUS.md and results/corpus/) ---
+data/corpus/decontam_v1_th_wordlevel/
+data/corpus/decontam_v1norm_d12/
+data/corpus/decontam_v2_partial_oom/
+data/corpus/q21_check/
+data/corpus/samples/smoke1/manifest.lock
+
+# --- exported student models copied for timing (68-134 MB ONNX; the
+#     134 MB ones exceed GitHub's 100 MB file limit). sha256 of every file
+#     in results/speed2/bytestudents.sha256; released models are packaged
+#     with scripts/release/package_model.py ---
+results/speed2/bytestudents/

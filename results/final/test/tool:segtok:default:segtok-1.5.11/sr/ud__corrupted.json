@@ -1,0 +1,545 @@
+{
+ "system": "tool:segtok:default",
+ "system_id": "tool:segtok:default:segtok-1.5.11",
+ "lang": "sr",
+ "dataset": "ud",
+ "variant": "corrupted",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sr/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "e1edeafbbf62981e1e43f4ac849c1cdcab6cd4b2e031956c3988c1ced592c6c0",
+ "n_sentences": 520,
+ "n_chars": 65594,
+ "f1": 0.010714285714285714,
+ "precision": 0.03260869565217391,
+ "recall": 0.00641025641025641,
+ "seconds": 0.06721939399722032,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {},
+ "predicted_offsets": [
+  1653,
+  3968,
+  3984,
+  4170,
+  4451,
+  4536,
+  4558,
+  4574,
+  4981,
+  7659,
+  7665,
+  7806,
+  11455,
+  11514,
+  12109,
+  14034,
+  14148,
+  15677,
+  20776,
+  21926,
+  21937,
+  22091,
+  22102,
+  24084,
+  24214,
+  24284,
+  25236,
+  25421,
+  25651,
+  26314,
+  26355,
+  26480,
+  27064,
+  27567,
+  27635,
+  28076,
+  28439,
+  28612,
+  28755,
+  28841,
+  29682,
+  31694,
+  31851,
+  33347,
+  35036,
+  35334,
+  36035,
+  37406,
+  37726,
+  37930,
+  37981,
+  39889,
+  41853,
+  41859,
+  41946,
+  42245,
+  42567,
+  42585,
+  43145,
+  43281,
+  44387,
+  46668,
+  47532,
+  48764,
+  48773,
+  49046,
+  50086,
+  50113,
+  52581,
+  52679,
+  53640,
+  53731,
+  53739,
+  54787,
+  55321,
+  55443,
+  55576,
+  56945,
+  57596,
+  59559,
+  59575,
+  59775,
+  60098,
+  60833,
+  60875,
+  60958,
+  61814,
+  62135,
+  62343,
+  63173,
+  63939,
+  64703,
+  65594
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 5,
+   "fn": 9
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 8,
+   "first_sentence": 80,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 9,
+   "first_sentence": 90,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 10,
+   "first_sentence": 100,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 11,
+   "first_sentence": 110,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 12,
+   "first_sentence": 120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 13,
+   "first_sentence": 130,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 14,
+   "first_sentence": 140,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 15,
+   "first_sentence": 150,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 16,
+   "first_sentence": 160,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 4,
+   "fn": 9
+  },
+  {
+   "block": 17,
+   "first_sentence": 170,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 18,
+   "first_sentence": 180,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 19,
+   "first_sentence": 190,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 20,
+   "first_sentence": 200,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 21,
+   "first_sentence": 210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 5,
+   "fn": 9
+  },
+  {
+   "block": 22,
+   "first_sentence": 220,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 4,
+   "fn": 9
+  },
+  {
+   "block": 23,
+   "first_sentence": 230,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 24,
+   "first_sentence": 240,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 25,
+   "first_sentence": 250,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 26,
+   "first_sentence": 260,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 27,
+   "first_sentence": 270,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 28,
+   "first_sentence": 280,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 29,
+   "first_sentence": 290,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 30,
+   "first_sentence": 300,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 31,
+   "first_sentence": 310,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 32,
+   "first_sentence": 320,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 6,
+   "fn": 9
+  },
+  {
+   "block": 33,
+   "first_sentence": 330,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 34,
+   "first_sentence": 340,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 35,
+   "first_sentence": 350,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 36,
+   "first_sentence": 360,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 37,
+   "first_sentence": 370,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 38,
+   "first_sentence": 380,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 39,
+   "first_sentence": 390,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 40,
+   "first_sentence": 400,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 41,
+   "first_sentence": 410,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 42,
+   "first_sentence": 420,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 4,
+   "fn": 9
+  },
+  {
+   "block": 43,
+   "first_sentence": 430,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 44,
+   "first_sentence": 440,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 45,
+   "first_sentence": 450,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 46,
+   "first_sentence": 460,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 4,
+   "fn": 9
+  },
+  {
+   "block": 47,
+   "first_sentence": 470,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 48,
+   "first_sentence": 480,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 49,
+   "first_sentence": 490,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 50,
+   "first_sentence": 500,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 51,
+   "first_sentence": 510,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  }
+ ],
+ "split": "test",
+ "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
+ "command_line": "scripts/final_eval/run_eval.py --system tool:segtok:default --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "tool": "segtok",
+ "tool_variant": "default",
+ "tool_version": "segtok-1.5.11",
+ "tool_versions": {
+  "segtok": "1.5.11"
+ },
+ "tool_env": "main",
+ "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_model_files": {},
+ "contamination": "no training data - hand-written regexes, latin-script oriented (AUDIT.md)"
+}

@@ -1,0 +1,206 @@
+{
+ "rows": [
+  {
+   "id": "wtpsplit__sat-3l-sm__s64b32__t1",
+   "kind": "wtpsplit",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": 666.9969890611976,
+   "chars_per_s_min": 665.906915537663,
+   "chars_per_s_max": 667.7358763647665,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 927.0008358167303,
+    "Cyrillic": 993.4238794337585,
+    "Devanagari": 863.1783784730156,
+    "Hangul": 387.34616770011,
+    "CJK": 350.04064629654596
+   },
+   "peak_rss_kb": 3700740,
+   "model_size_mb": 427.756189,
+   "model_load_s": 3.7144212770072045
+  },
+  {
+   "id": "fastsat__sat-3l-sm__s256b4fp32__t1",
+   "kind": "fastsat",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": 2627.7836993037317,
+   "chars_per_s_min": 2594.8425065180145,
+   "chars_per_s_max": 2652.286356447502,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 3638.0252902859015,
+    "Cyrillic": 3882.6427030578698,
+    "Devanagari": 3253.710792607724,
+    "Hangul": 1521.5998445718094,
+    "CJK": 1403.5091068946338
+   },
+   "peak_rss_kb": 1433668,
+   "model_size_mb": 427.756189,
+   "model_load_s": 3.1050971359945834
+  },
+  {
+   "id": "fastsat__sat-3l-sm__s256b4int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 6447.677929930401,
+   "chars_per_s_min": 6421.3084989675335,
+   "chars_per_s_max": 6521.963502444825,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 8903.908197980356,
+    "Cyrillic": 9538.743331155421,
+    "Devanagari": 7872.612654323192,
+    "Hangul": 3819.8138016557537,
+    "CJK": 3442.1204952489234
+   },
+   "peak_rss_kb": 1145764,
+   "model_size_mb": 214.865118,
+   "model_load_s": 3.043064547004178
+  },
+  {
+   "id": "fastsat__sat-3l-sm__s256b8fp32__t4",
+   "kind": "fastsat",
+   "onnx": "fp32",
+   "threads": 4,
+   "chars_per_s_median": 5727.172741702341,
+   "chars_per_s_min": 5718.6166395386135,
+   "chars_per_s_max": 5728.028700433626,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 7861.674026006649,
+    "Cyrillic": 8370.427312256728,
+    "Devanagari": 7161.356411587299,
+    "Hangul": 3342.6122631670564,
+    "CJK": 3066.2881349817926
+   },
+   "peak_rss_kb": 1825692,
+   "model_size_mb": 427.756189,
+   "model_load_s": 3.144129222986521
+  },
+  {
+   "id": "fastsat__sat-3l-sm__s256b8int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 12551.446168483266,
+   "chars_per_s_min": 12550.655316675164,
+   "chars_per_s_max": 12574.317754543888,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 17266.812043465146,
+    "Cyrillic": 18377.93620266253,
+    "Devanagari": 15677.374382161239,
+    "Hangul": 7347.656237900161,
+    "CJK": 6736.897381206187
+   },
+   "peak_rss_kb": 1434788,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.9312781339976937
+  },
+  {
+   "id": "fastsat__sat-1l-sm__s256b16int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 18023.334078913314,
+   "chars_per_s_min": 17802.832868856556,
+   "chars_per_s_max": 18090.93789642536,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 24648.42377489265,
+    "Cyrillic": 26536.80233034766,
+    "Devanagari": 22597.25517832606,
+    "Hangul": 10448.355065389589,
+    "CJK": 9673.625554337277
+   },
+   "peak_rss_kb": 1968444,
+   "model_size_mb": 199.983794,
+   "model_load_s": 2.901058107992867
+  },
+  {
+   "id": "fastsat__sat-3l__s256b16int8pc__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": 5550.557362107262,
+   "chars_per_s_min": 5550.459474152026,
+   "chars_per_s_max": 5555.553912520999,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 7630.662172799691,
+    "Cyrillic": 8113.0449326650205,
+    "Devanagari": 6985.641945752628,
+    "Hangul": 3231.0305733251416,
+    "CJK": 2972.4540562147545
+   },
+   "peak_rss_kb": 2003604,
+   "model_size_mb": 214.97241,
+   "model_load_s": 2.9488209710107185
+  },
+  {
+   "id": "fastsat__sat-3l-sm__s256b32int8pc__latency__t1",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 1,
+   "chars_per_s_median": null,
+   "chars_per_s_min": null,
+   "chars_per_s_max": null,
+   "latency_ms": {
+    "prefix100": 5.53646800108254,
+    "prefix1000": 46.59049600013532
+   },
+   "per_script_chars_per_s": {},
+   "peak_rss_kb": 936304,
+   "model_size_mb": 214.865118,
+   "model_load_s": 2.814871000009589
+  },
+  {
+   "id": "tokenizer__xlmr-offsets__t1",
+   "kind": "tokenizer",
+   "onnx": "none",
+   "threads": 1,
+   "chars_per_s_median": 1577952.1960149442,
+   "chars_per_s_min": 1559250.4045992587,
+   "chars_per_s_max": 1602007.1828919055,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 2087504.544258408,
+    "Cyrillic": 2071320.4632794,
+    "Devanagari": 1153844.2685605364,
+    "Hangul": 1031577.2624267886,
+    "CJK": 1118505.477271671
+   },
+   "peak_rss_kb": 695908,
+   "model_size_mb": null,
+   "model_load_s": 2.5292512259911746
+  },
+  {
+   "id": "student__s1_4L_d256_w128__int8__t1",
+   "kind": "student",
+   "onnx": "int8",
+   "threads": 1,
+   "chars_per_s_median": 16743.141175455006,
+   "chars_per_s_min": 16729.034617492896,
+   "chars_per_s_max": 16831.489670310817,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 22505.131935128764,
+    "Cyrillic": 22584.05835780389,
+    "Devanagari": 22445.473999092585,
+    "Hangul": 10304.834588987285,
+    "CJK": 9073.273496250758
+   },
+   "peak_rss_kb": 2074184,
+   "model_size_mb": 67.53183,
+   "model_load_s": 2.698165992012946
+  }
+ ],
+ "failures": [],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ }
+}

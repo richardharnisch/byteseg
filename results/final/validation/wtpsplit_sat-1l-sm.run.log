@@ -1,0 +1,4 @@
+[2026-12-08T01:24:48] start pid=35394 commit=9f1bc8206e714ed6e9cb62a84f0b6c9d934c352b
+[2026-12-08T01:24:48] command: scripts/final_eval/run_eval.py --system wtpsplit:sat-1l-sm --langs en tr --datasets ud --variants clean corrupted --split test --threads 2 --out-root results/final/validation/
+[2026-12-08T01:24:48] loading system wtpsplit:sat-1l-sm (threads=2)
+[2026-12-08T01:24:54] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl

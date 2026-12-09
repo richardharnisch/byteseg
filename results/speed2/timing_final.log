@@ -252,3 +252,4 @@ wrote results/speed2/timing_d31/summary__paper.json; failures: []
 === timing_block5 queued 2026-12-09T18:32:13Z: byte-w120-t3l byte-4x-hash2-t3l
 === timing_block5.sh (PID 466197) stopped by the lead 2026-12-09T19:24:49Z while it waited (nothing pulled or timed): replaced by timing_block5b.sh, which waits for the 07:00 UTC window instead of refusing after 21:30 (hash2 runs at 0.58 s/step beside the labeller, so its export lands around 21:30 UTC)
 === timing_block5 queued 2026-12-09T19:24:50Z: byte-w120-t3l byte-4x-hash2-t3l
+=== tools_timing queued 2026-12-09T19:35:09Z (after PID 474027)

@@ -1,0 +1,99 @@
+{
+ "system": "tool:pysbd:default",
+ "system_id": "tool:pysbd:default:pysbd-0.3.4",
+ "lang": "mr",
+ "dataset": "ud",
+ "variant": "clean",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/mr/ud.jsonl",
+ "evalset_sha256": "de4997787b69cdcabcbf86e070cd17fdae16d971a430d8675ac26472aa2bc993",
+ "n_sentences": 47,
+ "n_chars": 1748,
+ "f1": 0.6031746031746031,
+ "precision": 0.9047619047619048,
+ "recall": 0.4523809523809524,
+ "seconds": 0.011056516988901421,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {},
+ "predicted_offsets": [
+  35,
+  69,
+  98,
+  131,
+  165,
+  191,
+  211,
+  262,
+  305,
+  339,
+  394,
+  436,
+  643,
+  801,
+  820,
+  844,
+  868,
+  910,
+  1644,
+  1676,
+  1697,
+  1732,
+  1748
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 5,
+   "fp": 0,
+   "fn": 4
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 7,
+   "tp": 3,
+   "fp": 1,
+   "fn": 3
+  }
+ ],
+ "split": "test",
+ "git_commit": "2bc2a4a2632108cee3668211f0e087ed6832bcd3",
+ "command_line": "scripts/final_eval/run_eval.py --system tool:pysbd:default --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "tool": "pysbd",
+ "tool_variant": "default",
+ "tool_version": "pysbd-0.3.4",
+ "tool_versions": {
+  "pysbd": "0.3.4"
+ },
+ "tool_env": "main",
+ "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_model_files": {},
+ "contamination": "none - rule-based (Pragmatic Segmenter port, AUDIT.md)"
+}

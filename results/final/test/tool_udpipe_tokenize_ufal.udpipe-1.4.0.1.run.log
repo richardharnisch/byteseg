@@ -1,0 +1,453 @@
+[2026-12-09T17:44:02] start pid=454708 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:02] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:02] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:02] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 af: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:02] start pid=454712 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:02] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:02] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:02] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ar: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:02] start pid=454716 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:02] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:02] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:02] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 be: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:02] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:02] start pid=454722 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:02] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:03] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:03] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 bn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:03] start pid=454726 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:03] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:03] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:03] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 cs: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:03] start pid=454730 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:03] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:03] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:03] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 da: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:03] start pid=454734 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:03] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:03] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:03] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 el: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:03] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:04] start pid=454738 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:04] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:04] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:04] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 eo: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:04] start pid=454742 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:04] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:04] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:04] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 et: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:04] start pid=454746 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:04] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:04] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:04] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 fa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:04] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:05] start pid=454750 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:05] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:05] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:05] loading system tool:udpipe:tokenize (threads=1, lang=fr)
+[2026-12-09T17:44:06] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-09T17:44:08] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:09] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-09T17:44:13] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:17] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-09T17:44:22] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:27] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:44:28] start pid=454756 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:28] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:28] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:28] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ga: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:28] start pid=454760 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:28] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:28] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:28] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 gl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:28] start pid=454764 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:28] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:28] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:28] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ha: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:28] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:29] start pid=454768 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:29] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:29] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:29] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 hi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:29] start pid=454772 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:29] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:29] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:29] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 hy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:29] start pid=454776 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:29] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:29] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:29] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ig: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:29] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:30] start pid=454780 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:30] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:30] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:30] loading system tool:udpipe:tokenize (threads=1, lang=it)
+[2026-12-09T17:44:31] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-09T17:44:32] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:33] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-09T17:44:36] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T17:44:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:44:40] start pid=454793 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:40] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:40] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:40] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ka: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:40] start pid=454811 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:40] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:40] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:40] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 km: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:40] start pid=454815 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:40] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:40] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:40] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ko: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:40] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:41] start pid=454819 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:41] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:41] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:41] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ky: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:41] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:41] start pid=454823 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:41] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:41] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:41] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 lt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:41] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:41] start pid=454827 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:41] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:41] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:41] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 mg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:41] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:41] start pid=454831 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:41] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ml: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:42] start pid=454835 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ms: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:42] start pid=454839 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 my: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:42] start pid=454843 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 nl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:43] start pid=454847 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 pa: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:43] start pid=454851 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ps: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:43] start pid=454855 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ro: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:44] start pid=454859 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:44] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:44] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:44] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 si: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:44] start pid=454863 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:44] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:44] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:44] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 sl: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:44] start pid=454867 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:44] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:44] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:44] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 sr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:45] start pid=454871 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:45] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:45] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:45] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ta: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:45] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:45] start pid=454875 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:45] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:45] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:45] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 tg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:45] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:45] start pid=454879 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:45] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:45] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:45] loading system tool:udpipe:tokenize (threads=1, lang=tr)
+[2026-12-09T17:44:46] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud.jsonl
+[2026-12-09T17:44:46] cell tr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:47] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100.jsonl
+[2026-12-09T17:44:47] cell tr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:48] cell tr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz.jsonl
+[2026-12-09T17:44:49] cell tr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:44:51] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:44:51] start pid=454885 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:51] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:51] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:51] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ur: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:51] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:51] start pid=454889 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:51] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:52] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:52] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 vi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:52] start pid=454894 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:52] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:52] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:52] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 yi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T17:44:52] start pid=454903 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:44:52] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:44:52] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T17:44:52] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 zu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T17:44:52] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:14] start pid=455652 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:14] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:14] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:14] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 am: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:01:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:14] start pid=455656 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:14] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:14] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:14] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 az: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:01:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:14] start pid=455660 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:14] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:14] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:14] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 bg: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:01:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:14] start pid=455664 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:14] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:14] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:14] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ca: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:01:14] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:15] start pid=455668 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:15] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:15] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:15] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 cy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:01:15] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:01:15] start pid=455672 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:15] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:15] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:15] loading system tool:udpipe:tokenize (threads=1, lang=de)
+[2026-12-09T18:01:16] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-09T18:01:18] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:20] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-09T18:01:22] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:25] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-09T18:01:29] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:32] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T18:01:32] start pid=455678 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:32] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:33] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:33] loading system tool:udpipe:tokenize (threads=1, lang=en)
+[2026-12-09T18:01:33] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-09T18:01:34] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:34] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-09T18:01:34] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:35] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-09T18:01:39] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:43] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T18:01:43] start pid=455692 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:01:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:01:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:01:43] loading system tool:udpipe:tokenize (threads=1, lang=es)
+[2026-12-09T18:01:45] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-09T18:01:50] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:01:55] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-09T18:01:58] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:01] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-09T18:02:09] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:16] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T18:02:16] start pid=455703 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:16] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:16] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:16] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 eu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:16] start pid=455707 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:16] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:16] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:16] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 fi: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:16] start pid=455711 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:16] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:16] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:16] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 fy: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:16] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:17] start pid=455715 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:17] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:17] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:17] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 gd: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:17] start pid=455719 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:17] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:17] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:17] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 gu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:17] start pid=455723 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:17] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:17] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:17] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 he: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:17] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:17] start pid=455727 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:17] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:18] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:18] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 hu: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:18] start pid=455731 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:18] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:18] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:18] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 id: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:18] start pid=455735 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:18] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:18] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:18] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 is: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:18] start pid=455739 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:18] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:18] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:18] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ja: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:18] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:18] start pid=455743 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:18] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:19] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:19] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 kk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:19] start pid=455747 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:19] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:19] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:19] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 kn: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:19] start pid=455751 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:19] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:19] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:19] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ku: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:19] start pid=455755 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:19] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:19] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:19] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 la: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:19] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:20] start pid=455759 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:20] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:20] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:20] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 lv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:20] start pid=455763 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:20] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:20] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:20] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 mk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:20] start pid=455769 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:20] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:20] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:20] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 mr: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:20] start pid=455773 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:20] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:20] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:20] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 mt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:20] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:21] start pid=455777 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:21] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:21] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:21] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 ne: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:21] start pid=455781 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:21] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:21] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:21] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 no: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:21] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:21] start pid=455785 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:21] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:21] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:21] loading system tool:udpipe:tokenize (threads=1, lang=pl)
+[2026-12-09T18:02:23] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T18:02:26] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:29] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T18:02:31] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:32] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T18:02:34] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:36] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T18:02:36] start pid=455792 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:36] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:36] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:36] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 pt: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:36] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:37] start pid=455796 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:37] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:37] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:37] loading system tool:udpipe:tokenize (threads=1, lang=ru)
+[2026-12-09T18:02:37] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T18:02:38] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:38] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T18:02:39] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:40] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T18:02:41] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T18:02:41] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T18:02:42] start pid=455845 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 sk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:42] start pid=455864 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 sq: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:42] start pid=455881 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 sv: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:42] start pid=455889 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:42] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:42] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:42] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 te: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:42] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:43] start pid=455893 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 th: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:43] start pid=455897 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 uk: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:43] start pid=455901 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:43] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:43] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 uz: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:43] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:43] start pid=455905 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:43] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:44] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:44] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 xh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported
+[2026-12-09T18:02:44] start pid=455909 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T18:02:44] command: scripts/final_eval/run_eval.py --system tool:udpipe:tokenize --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T18:02:44] tool coverage: 8/85 benchmark languages supported -> tool_udpipe_tokenize_ufal.udpipe-1.4.0.1.coverage.json
+[2026-12-09T18:02:44] [not supported] tool:udpipe:tokenize:ufal.udpipe-1.4.0.1 zh: ud/clean, ud/corrupted, opus100/clean, opus100/corrupted, ersatz/clean, ersatz/corrupted - udpipe/tokenize does not support this language (supported: 8/85 benchmark languages)
+[2026-12-09T18:02:44] finished: 0 done, 0 skipped (existing), 0 missing evalsets, 6 unsupported

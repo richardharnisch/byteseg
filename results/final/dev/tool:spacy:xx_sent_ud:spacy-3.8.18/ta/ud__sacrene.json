@@ -1,0 +1,129 @@
+{
+ "system": "tool:spacy:xx_sent_ud",
+ "system_id": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+ "lang": "ta",
+ "dataset": "ud",
+ "variant": "sacrene",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sateval/devsets/ta/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "1d193c406ed4e65faea15b54f0936fd2e0bd13bfa7013cf0739e92d711e3ecf0",
+ "n_sentences": 80,
+ "n_chars": 8921,
+ "f1": 0.020833333333333332,
+ "precision": 0.041666666666666664,
+ "recall": 0.013888888888888888,
+ "seconds": 0.006200920004630461,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {},
+ "predicted_offsets": [
+  466,
+  599,
+  883,
+  1501,
+  2365,
+  2486,
+  2781,
+  2852,
+  2871,
+  2954,
+  2968,
+  2983,
+  3030,
+  3278,
+  3392,
+  3806,
+  3953,
+  4816,
+  7047,
+  7196,
+  7500,
+  8232,
+  8498,
+  8810,
+  8921
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 11,
+   "fn": 9
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  }
+ ],
+ "split": "dev",
+ "git_commit": "74a3e8032bf24df2e68a8e060ca6b8c05162b435",
+ "command_line": "scripts/final_eval/run_eval.py --system tool:spacy:xx_sent_ud --langs en de fr es ru pl it tr hi ko zh ja th ar fa he el vi fi ta --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets --out-root results/final/dev --threads 1 --worker-tag toolsrev",
+ "tool": "spacy",
+ "tool_variant": "xx_sent_ud",
+ "tool_version": "spacy-3.8.18",
+ "tool_versions": {
+  "spacy": "3.8.18"
+ },
+ "tool_env": "main",
+ "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_model_files": {
+  "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
+   "error": "[Errno 21] Is a directory: '/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
+  }
+ },
+ "contamination": "senter trained on a UD v2.8 subset (AUDIT.md); no overlap with this language's eval treebank"
+}

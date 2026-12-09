@@ -1,0 +1,1389 @@
+[2026-12-09T16:46:45] start pid=439529 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:45] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:45] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-09T16:46:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:45] loading system tool:syntok:default (threads=1, lang=am)
+[2026-12-09T16:46:45] cell am/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100.jsonl
+[2026-12-09T16:46:46] cell am/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-09T16:46:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:46] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:46:46] start pid=439543 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:46] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:46] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-09T16:46:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:46] loading system tool:syntok:default (threads=1, lang=az)
+[2026-12-09T16:46:47] cell az/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100.jsonl
+[2026-12-09T16:46:47] cell az/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-09T16:46:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:47] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:46:47] start pid=439549 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:47] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:48] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:48] loading system tool:syntok:default (threads=1, lang=bg)
+[2026-12-09T16:46:48] cell bg/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud.jsonl
+[2026-12-09T16:46:48] cell bg/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:48] cell bg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100.jsonl
+[2026-12-09T16:46:48] cell bg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-09T16:46:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:48] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:46:49] start pid=439555 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:49] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:49] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:49] loading system tool:syntok:default (threads=1, lang=ca)
+[2026-12-09T16:46:49] cell ca/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud.jsonl
+[2026-12-09T16:46:49] cell ca/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:50] cell ca/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100.jsonl
+[2026-12-09T16:46:50] cell ca/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-09T16:46:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:50] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:46:51] start pid=439563 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:51] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:51] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:51] loading system tool:syntok:default (threads=1, lang=cy)
+[2026-12-09T16:46:51] cell cy/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/ud.jsonl
+[2026-12-09T16:46:51] cell cy/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:51] cell cy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/opus100.jsonl
+[2026-12-09T16:46:51] cell cy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz.jsonl
+[2026-12-09T16:46:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:51] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:46:52] start pid=439572 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:52] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:52] loading system tool:syntok:default (threads=1, lang=de)
+[2026-12-09T16:46:52] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-09T16:46:52] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:52] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-09T16:46:52] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:53] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-09T16:46:53] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:53] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:46:54] start pid=439578 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:46:54] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:46:54] loading system tool:syntok:default (threads=1, lang=en)
+[2026-12-09T16:46:54] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-09T16:46:54] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:54] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-09T16:46:54] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:54] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-09T16:46:57] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:46:59] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:46:59] start pid=439586 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:46:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:00] loading system tool:syntok:default (threads=1, lang=es)
+[2026-12-09T16:47:00] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-09T16:47:00] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:01] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-09T16:47:01] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:01] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-09T16:47:02] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:02] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:03] start pid=439596 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:03] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:03] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:03] loading system tool:syntok:default (threads=1, lang=eu)
+[2026-12-09T16:47:03] cell eu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud.jsonl
+[2026-12-09T16:47:03] cell eu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:04] cell eu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100.jsonl
+[2026-12-09T16:47:04] cell eu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-09T16:47:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:04] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:04] start pid=439602 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:04] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:04] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:04] loading system tool:syntok:default (threads=1, lang=fi)
+[2026-12-09T16:47:05] cell fi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl
+[2026-12-09T16:47:05] cell fi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:05] cell fi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100.jsonl
+[2026-12-09T16:47:05] cell fi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:05] cell fi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz.jsonl
+[2026-12-09T16:47:05] cell fi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:06] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:06] start pid=439608 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:06] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:06] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud.jsonl
+[2026-12-09T16:47:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:06] loading system tool:syntok:default (threads=1, lang=fy)
+[2026-12-09T16:47:06] cell fy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fy/opus100.jsonl
+[2026-12-09T16:47:06] cell fy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz.jsonl
+[2026-12-09T16:47:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:07] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:07] start pid=439616 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:07] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:07] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:07] loading system tool:syntok:default (threads=1, lang=gd)
+[2026-12-09T16:47:07] cell gd/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud.jsonl
+[2026-12-09T16:47:07] cell gd/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:07] cell gd/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100.jsonl
+[2026-12-09T16:47:07] cell gd/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-09T16:47:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:08] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:08] start pid=439622 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:08] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:08] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-09T16:47:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:08] loading system tool:syntok:default (threads=1, lang=gu)
+[2026-12-09T16:47:08] cell gu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100.jsonl
+[2026-12-09T16:47:08] cell gu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:08] cell gu/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz.jsonl
+[2026-12-09T16:47:08] cell gu/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:09] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:09] start pid=439628 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:09] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:09] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:09] loading system tool:syntok:default (threads=1, lang=he)
+[2026-12-09T16:47:09] cell he/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud.jsonl
+[2026-12-09T16:47:09] cell he/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:09] cell he/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100.jsonl
+[2026-12-09T16:47:10] cell he/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-09T16:47:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:10] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:10] start pid=439634 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:10] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:10] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:10] loading system tool:syntok:default (threads=1, lang=hu)
+[2026-12-09T16:47:10] cell hu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud.jsonl
+[2026-12-09T16:47:10] cell hu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:11] cell hu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100.jsonl
+[2026-12-09T16:47:11] cell hu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-09T16:47:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:11] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:11] start pid=439642 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:11] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:11] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:11] loading system tool:syntok:default (threads=1, lang=id)
+[2026-12-09T16:47:11] cell id/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud.jsonl
+[2026-12-09T16:47:12] cell id/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:12] cell id/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100.jsonl
+[2026-12-09T16:47:12] cell id/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-09T16:47:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:12] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:12] start pid=439648 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:12] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:13] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:13] loading system tool:syntok:default (threads=1, lang=is)
+[2026-12-09T16:47:13] cell is/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud.jsonl
+[2026-12-09T16:47:14] cell is/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:15] cell is/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100.jsonl
+[2026-12-09T16:47:15] cell is/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-09T16:47:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:16] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:16] start pid=439658 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:16] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:16] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:16] loading system tool:syntok:default (threads=1, lang=ja)
+[2026-12-09T16:47:16] cell ja/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ud.jsonl
+[2026-12-09T16:47:16] cell ja/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:16] cell ja/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/opus100.jsonl
+[2026-12-09T16:47:16] cell ja/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:16] cell ja/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ersatz.jsonl
+[2026-12-09T16:47:16] cell ja/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:16] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:17] start pid=439664 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:17] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:17] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:17] loading system tool:syntok:default (threads=1, lang=kk)
+[2026-12-09T16:47:17] cell kk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ud.jsonl
+[2026-12-09T16:47:17] cell kk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:17] cell kk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/opus100.jsonl
+[2026-12-09T16:47:17] cell kk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:17] cell kk/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ersatz.jsonl
+[2026-12-09T16:47:18] cell kk/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:18] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:18] start pid=439670 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:18] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:18] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-09T16:47:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:18] loading system tool:syntok:default (threads=1, lang=kn)
+[2026-12-09T16:47:18] cell kn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100.jsonl
+[2026-12-09T16:47:19] cell kn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-09T16:47:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:19] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:19] start pid=439676 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:19] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:19] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud.jsonl
+[2026-12-09T16:47:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:19] loading system tool:syntok:default (threads=1, lang=ku)
+[2026-12-09T16:47:19] cell ku/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ku/opus100.jsonl
+[2026-12-09T16:47:19] cell ku/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ku/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz.jsonl
+[2026-12-09T16:47:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:20] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:20] start pid=439684 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:20] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:20] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:20] loading system tool:syntok:default (threads=1, lang=la)
+[2026-12-09T16:47:20] cell la/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud.jsonl
+[2026-12-09T16:47:21] cell la/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-09T16:47:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-09T16:47:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:21] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:21] start pid=439690 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:21] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:21] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:21] loading system tool:syntok:default (threads=1, lang=lv)
+[2026-12-09T16:47:21] cell lv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud.jsonl
+[2026-12-09T16:47:22] cell lv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:22] cell lv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100.jsonl
+[2026-12-09T16:47:23] cell lv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:23] cell lv/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz.jsonl
+[2026-12-09T16:47:23] cell lv/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:24] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:24] start pid=439696 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:24] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:24] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-09T16:47:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:24] loading system tool:syntok:default (threads=1, lang=mk)
+[2026-12-09T16:47:24] cell mk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100.jsonl
+[2026-12-09T16:47:25] cell mk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-09T16:47:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:25] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:25] start pid=439702 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:25] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:25] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:25] loading system tool:syntok:default (threads=1, lang=mr)
+[2026-12-09T16:47:25] cell mr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud.jsonl
+[2026-12-09T16:47:25] cell mr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:25] cell mr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100.jsonl
+[2026-12-09T16:47:26] cell mr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-09T16:47:26] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:26] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:26] start pid=439710 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:26] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:26] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:26] loading system tool:syntok:default (threads=1, lang=mt)
+[2026-12-09T16:47:27] cell mt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/ud.jsonl
+[2026-12-09T16:47:27] cell mt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:27] cell mt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/opus100.jsonl
+[2026-12-09T16:47:27] cell mt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz.jsonl
+[2026-12-09T16:47:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:28] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:28] start pid=439716 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:28] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:28] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-09T16:47:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:28] loading system tool:syntok:default (threads=1, lang=ne)
+[2026-12-09T16:47:28] cell ne/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100.jsonl
+[2026-12-09T16:47:29] cell ne/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:29] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-09T16:47:29] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:29] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:29] start pid=439722 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:29] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:29] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:29] loading system tool:syntok:default (threads=1, lang=no)
+[2026-12-09T16:47:29] cell no/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud.jsonl
+[2026-12-09T16:47:30] cell no/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:30] cell no/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100.jsonl
+[2026-12-09T16:47:30] cell no/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-09T16:47:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:30] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:30] start pid=439733 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:30] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:30] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:30] loading system tool:syntok:default (threads=1, lang=pl)
+[2026-12-09T16:47:31] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-09T16:47:31] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:31] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-09T16:47:31] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:31] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-09T16:47:32] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:32] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:32] start pid=439739 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:32] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:32] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:32] loading system tool:syntok:default (threads=1, lang=pt)
+[2026-12-09T16:47:32] cell pt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud.jsonl
+[2026-12-09T16:47:32] cell pt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:33] cell pt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100.jsonl
+[2026-12-09T16:47:33] cell pt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T16:47:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:33] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:33] start pid=439745 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:33] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:34] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:34] loading system tool:syntok:default (threads=1, lang=ru)
+[2026-12-09T16:47:34] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-09T16:47:34] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:34] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-09T16:47:34] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:35] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-09T16:47:35] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:35] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:35] start pid=439760 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:35] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:35] start pid=439761 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:35] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:35] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:35] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:35] loading system tool:syntok:default (threads=1, lang=af)
+[2026-12-09T16:47:35] loading system tool:syntok:default (threads=1, lang=sk)
+[2026-12-09T16:47:36] cell af/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud.jsonl
+[2026-12-09T16:47:36] cell sk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud.jsonl
+[2026-12-09T16:47:36] cell af/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] cell sk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] cell af/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100.jsonl
+[2026-12-09T16:47:36] cell sk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100.jsonl
+[2026-12-09T16:47:36] cell af/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-09T16:47:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:36] cell sk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-09T16:47:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:36] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:36] start pid=439772 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:36] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:36] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:36] loading system tool:syntok:default (threads=1, lang=ar)
+[2026-12-09T16:47:37] start pid=439774 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:37] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:37] cell ar/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud.jsonl
+[2026-12-09T16:47:37] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:37] loading system tool:syntok:default (threads=1, lang=sq)
+[2026-12-09T16:47:37] cell ar/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:37] cell sq/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud.jsonl
+[2026-12-09T16:47:37] cell sq/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:37] cell sq/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100.jsonl
+[2026-12-09T16:47:37] cell ar/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100.jsonl
+[2026-12-09T16:47:37] cell sq/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:37] cell ar/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:37] cell ar/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz.jsonl
+[2026-12-09T16:47:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-09T16:47:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:37] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:38] cell ar/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:38] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:38] start pid=439784 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:38] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:38] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:38] loading system tool:syntok:default (threads=1, lang=sv)
+[2026-12-09T16:47:38] start pid=439788 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:38] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:38] cell sv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud.jsonl
+[2026-12-09T16:47:38] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:38] cell sv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:38] loading system tool:syntok:default (threads=1, lang=be)
+[2026-12-09T16:47:38] cell sv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100.jsonl
+[2026-12-09T16:47:38] cell be/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/ud.jsonl
+[2026-12-09T16:47:39] cell sv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] cell be/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] cell be/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/opus100.jsonl
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:39] cell be/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz.jsonl
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:39] start pid=439799 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:39] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:39] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-09T16:47:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:39] start pid=439801 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:39] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:39] loading system tool:syntok:default (threads=1, lang=te)
+[2026-12-09T16:47:39] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:39] cell te/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100.jsonl
+[2026-12-09T16:47:39] loading system tool:syntok:default (threads=1, lang=bn)
+[2026-12-09T16:47:39] cell te/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] cell bn/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud.jsonl
+[2026-12-09T16:47:40] cell bn/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-09T16:47:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] cell bn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100.jsonl
+[2026-12-09T16:47:40] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:40] cell bn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] start pid=439811 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:40] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-09T16:47:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:40] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:40] loading system tool:syntok:default (threads=1, lang=th)
+[2026-12-09T16:47:40] cell th/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/ud.jsonl
+[2026-12-09T16:47:40] cell th/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:40] start pid=439817 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:40] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:40] cell th/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/opus100.jsonl
+[2026-12-09T16:47:41] cell th/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:41] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:41] loading system tool:syntok:default (threads=1, lang=cs)
+[2026-12-09T16:47:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz.jsonl
+[2026-12-09T16:47:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:41] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:41] cell cs/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud.jsonl
+[2026-12-09T16:47:41] start pid=439823 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:41] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:41] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:41] loading system tool:syntok:default (threads=1, lang=uk)
+[2026-12-09T16:47:41] cell uk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud.jsonl
+[2026-12-09T16:47:41] cell uk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:42] cell uk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100.jsonl
+[2026-12-09T16:47:42] cell uk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-09T16:47:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:42] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:42] start pid=439829 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:42] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:42] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud.jsonl
+[2026-12-09T16:47:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:42] loading system tool:syntok:default (threads=1, lang=uz)
+[2026-12-09T16:47:43] cell uz/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uz/opus100.jsonl
+[2026-12-09T16:47:43] cell uz/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uz/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz.jsonl
+[2026-12-09T16:47:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:43] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:43] start pid=439835 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:43] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:43] cell cs/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:44] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud.jsonl
+[2026-12-09T16:47:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:44] loading system tool:syntok:default (threads=1, lang=xh)
+[2026-12-09T16:47:44] cell xh/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/xh/opus100.jsonl
+[2026-12-09T16:47:44] cell xh/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/xh/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz.jsonl
+[2026-12-09T16:47:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:44] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:45] start pid=439841 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:45] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T16:47:45] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:45] loading system tool:syntok:default (threads=1, lang=zh)
+[2026-12-09T16:47:45] cell zh/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud.jsonl
+[2026-12-09T16:47:45] cell zh/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:45] cell zh/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100.jsonl
+[2026-12-09T16:47:45] cell zh/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:45] cell zh/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz.jsonl
+[2026-12-09T16:47:45] cell zh/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:45] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:46] cell cs/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100.jsonl
+[2026-12-09T16:47:46] cell cs/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:46] cell cs/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz.jsonl
+[2026-12-09T16:47:47] cell cs/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:47] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:47] start pid=439860 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:47] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:47] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:47] loading system tool:syntok:default (threads=1, lang=da)
+[2026-12-09T16:47:47] cell da/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud.jsonl
+[2026-12-09T16:47:48] cell da/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:48] cell da/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100.jsonl
+[2026-12-09T16:47:48] cell da/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T16:47:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:48] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:48] start pid=439872 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:48] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:49] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:49] loading system tool:syntok:default (threads=1, lang=el)
+[2026-12-09T16:47:49] cell el/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud.jsonl
+[2026-12-09T16:47:49] cell el/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:49] cell el/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100.jsonl
+[2026-12-09T16:47:49] cell el/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T16:47:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:49] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:50] start pid=439884 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:50] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:50] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud.jsonl
+[2026-12-09T16:47:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:50] loading system tool:syntok:default (threads=1, lang=eo)
+[2026-12-09T16:47:50] cell eo/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eo/opus100.jsonl
+[2026-12-09T16:47:50] cell eo/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eo/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz.jsonl
+[2026-12-09T16:47:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:50] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:47:51] start pid=439890 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:51] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:51] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:51] loading system tool:syntok:default (threads=1, lang=et)
+[2026-12-09T16:47:51] cell et/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud.jsonl
+[2026-12-09T16:47:51] cell et/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:52] cell et/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100.jsonl
+[2026-12-09T16:47:52] cell et/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:52] cell et/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz.jsonl
+[2026-12-09T16:47:52] cell et/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:53] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:53] start pid=439908 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:53] loading system tool:syntok:default (threads=1, lang=fa)
+[2026-12-09T16:47:53] cell fa/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud.jsonl
+[2026-12-09T16:47:53] cell fa/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:54] cell fa/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100.jsonl
+[2026-12-09T16:47:54] cell fa/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-09T16:47:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:54] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:54] start pid=439918 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:55] loading system tool:syntok:default (threads=1, lang=fr)
+[2026-12-09T16:47:55] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-09T16:47:55] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:55] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-09T16:47:55] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:55] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-09T16:47:56] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:56] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:47:56] start pid=439926 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:57] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:57] loading system tool:syntok:default (threads=1, lang=ga)
+[2026-12-09T16:47:57] cell ga/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud.jsonl
+[2026-12-09T16:47:57] cell ga/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:57] cell ga/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100.jsonl
+[2026-12-09T16:47:57] cell ga/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-09T16:47:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:58] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:58] start pid=439932 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:58] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:58] loading system tool:syntok:default (threads=1, lang=gl)
+[2026-12-09T16:47:58] cell gl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/ud.jsonl
+[2026-12-09T16:47:58] cell gl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:58] cell gl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/opus100.jsonl
+[2026-12-09T16:47:58] cell gl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz.jsonl
+[2026-12-09T16:47:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:59] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:47:59] start pid=439938 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:47:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:47:59] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:47:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud.jsonl
+[2026-12-09T16:47:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:47:59] loading system tool:syntok:default (threads=1, lang=ha)
+[2026-12-09T16:47:59] cell ha/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ha/opus100.jsonl
+[2026-12-09T16:48:00] cell ha/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ha/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz.jsonl
+[2026-12-09T16:48:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:00] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:00] start pid=439944 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:00] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:00] loading system tool:syntok:default (threads=1, lang=hi)
+[2026-12-09T16:48:01] cell hi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud.jsonl
+[2026-12-09T16:48:01] cell hi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:01] cell hi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100.jsonl
+[2026-12-09T16:48:02] cell hi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:02] cell hi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz.jsonl
+[2026-12-09T16:48:03] cell hi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:03] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:48:03] start pid=439958 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:03] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:04] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:04] loading system tool:syntok:default (threads=1, lang=hy)
+[2026-12-09T16:48:04] cell hy/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud.jsonl
+[2026-12-09T16:48:04] cell hy/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:04] cell hy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100.jsonl
+[2026-12-09T16:48:04] cell hy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-09T16:48:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:05] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:05] start pid=439970 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:05] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:05] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud.jsonl
+[2026-12-09T16:48:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:05] loading system tool:syntok:default (threads=1, lang=ig)
+[2026-12-09T16:48:06] cell ig/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ig/opus100.jsonl
+[2026-12-09T16:48:06] cell ig/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ig/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz.jsonl
+[2026-12-09T16:48:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:06] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:06] start pid=439982 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:06] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:06] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:06] loading system tool:syntok:default (threads=1, lang=it)
+[2026-12-09T16:48:06] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-09T16:48:06] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:07] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-09T16:48:07] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T16:48:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:07] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:07] start pid=439993 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:07] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:08] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud.jsonl
+[2026-12-09T16:48:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:08] loading system tool:syntok:default (threads=1, lang=ka)
+[2026-12-09T16:48:08] cell ka/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ka/opus100.jsonl
+[2026-12-09T16:48:08] cell ka/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ka/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz.jsonl
+[2026-12-09T16:48:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:08] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:09] start pid=440005 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:09] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:09] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud.jsonl
+[2026-12-09T16:48:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:09] loading system tool:syntok:default (threads=1, lang=km)
+[2026-12-09T16:48:09] cell km/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/opus100.jsonl
+[2026-12-09T16:48:09] cell km/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:09] cell km/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/ersatz.jsonl
+[2026-12-09T16:48:09] cell km/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:10] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:10] start pid=440021 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:10] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:10] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:10] loading system tool:syntok:default (threads=1, lang=ko)
+[2026-12-09T16:48:10] cell ko/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/ud.jsonl
+[2026-12-09T16:48:11] cell ko/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:11] cell ko/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/opus100.jsonl
+[2026-12-09T16:48:11] cell ko/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz.jsonl
+[2026-12-09T16:48:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:11] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:12] start pid=440033 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:12] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:12] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-09T16:48:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:12] loading system tool:syntok:default (threads=1, lang=ky)
+[2026-12-09T16:48:12] cell ky/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100.jsonl
+[2026-12-09T16:48:12] cell ky/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-09T16:48:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:12] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:13] start pid=440051 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:13] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:13] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:13] loading system tool:syntok:default (threads=1, lang=lt)
+[2026-12-09T16:48:13] cell lt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud.jsonl
+[2026-12-09T16:48:13] cell lt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:13] cell lt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100.jsonl
+[2026-12-09T16:48:13] cell lt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:14] cell lt/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz.jsonl
+[2026-12-09T16:48:14] cell lt/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:14] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:48:14] start pid=440065 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:14] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:15] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud.jsonl
+[2026-12-09T16:48:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:15] loading system tool:syntok:default (threads=1, lang=mg)
+[2026-12-09T16:48:15] cell mg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mg/opus100.jsonl
+[2026-12-09T16:48:15] cell mg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz.jsonl
+[2026-12-09T16:48:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:16] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:16] start pid=440080 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:16] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:16] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T16:48:16] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:16] loading system tool:syntok:default (threads=1, lang=ml)
+[2026-12-09T16:48:16] cell ml/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100.jsonl
+[2026-12-09T16:48:16] cell ml/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T16:48:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:17] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:17] start pid=440086 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:17] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:17] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-09T16:48:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:17] loading system tool:syntok:default (threads=1, lang=ms)
+[2026-12-09T16:48:17] cell ms/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100.jsonl
+[2026-12-09T16:48:17] cell ms/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:18] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:18] start pid=440092 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:18] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:18] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud.jsonl
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:18] loading system tool:syntok:default (threads=1, lang=my)
+[2026-12-09T16:48:18] cell my/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/my/opus100.jsonl
+[2026-12-09T16:48:18] cell my/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/my/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz.jsonl
+[2026-12-09T16:48:18] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:19] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:19] start pid=440100 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:19] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:19] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:19] loading system tool:syntok:default (threads=1, lang=nl)
+[2026-12-09T16:48:19] cell nl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud.jsonl
+[2026-12-09T16:48:19] cell nl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:19] cell nl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100.jsonl
+[2026-12-09T16:48:20] cell nl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T16:48:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:20] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:20] start pid=440116 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:20] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:20] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud.jsonl
+[2026-12-09T16:48:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:20] loading system tool:syntok:default (threads=1, lang=pa)
+[2026-12-09T16:48:20] cell pa/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pa/opus100.jsonl
+[2026-12-09T16:48:21] cell pa/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pa/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz.jsonl
+[2026-12-09T16:48:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:21] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:21] start pid=440123 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:21] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:21] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud.jsonl
+[2026-12-09T16:48:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:21] loading system tool:syntok:default (threads=1, lang=ps)
+[2026-12-09T16:48:21] cell ps/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/opus100.jsonl
+[2026-12-09T16:48:21] cell ps/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:21] cell ps/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/ersatz.jsonl
+[2026-12-09T16:48:22] cell ps/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:22] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:23] start pid=440140 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:23] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:23] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:23] loading system tool:syntok:default (threads=1, lang=ro)
+[2026-12-09T16:48:23] cell ro/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud.jsonl
+[2026-12-09T16:48:23] cell ro/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:23] cell ro/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100.jsonl
+[2026-12-09T16:48:24] cell ro/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:24] cell ro/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz.jsonl
+[2026-12-09T16:48:24] cell ro/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:24] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:48:25] start pid=440158 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:25] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:25] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-09T16:48:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:25] loading system tool:syntok:default (threads=1, lang=si)
+[2026-12-09T16:48:25] cell si/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100.jsonl
+[2026-12-09T16:48:25] cell si/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-09T16:48:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:25] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:26] start pid=440164 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:26] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:26] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:26] loading system tool:syntok:default (threads=1, lang=sl)
+[2026-12-09T16:48:26] cell sl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud.jsonl
+[2026-12-09T16:48:26] cell sl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:26] cell sl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100.jsonl
+[2026-12-09T16:48:27] cell sl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T16:48:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:27] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:27] start pid=440183 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:27] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:27] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:27] loading system tool:syntok:default (threads=1, lang=sr)
+[2026-12-09T16:48:27] cell sr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud.jsonl
+[2026-12-09T16:48:28] cell sr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:28] cell sr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100.jsonl
+[2026-12-09T16:48:28] cell sr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-09T16:48:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:28] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:28] start pid=440197 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:28] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:28] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:28] loading system tool:syntok:default (threads=1, lang=ta)
+[2026-12-09T16:48:29] cell ta/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud.jsonl
+[2026-12-09T16:48:29] cell ta/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:29] cell ta/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100.jsonl
+[2026-12-09T16:48:29] cell ta/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:29] cell ta/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz.jsonl
+[2026-12-09T16:48:29] cell ta/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:29] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:48:30] start pid=440209 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:30] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:30] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud.jsonl
+[2026-12-09T16:48:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:30] loading system tool:syntok:default (threads=1, lang=tg)
+[2026-12-09T16:48:30] cell tg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tg/opus100.jsonl
+[2026-12-09T16:48:30] cell tg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz.jsonl
+[2026-12-09T16:48:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:30] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:31] start pid=440219 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:31] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:31] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:31] loading system tool:syntok:default (threads=1, lang=tr)
+[2026-12-09T16:48:31] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud.jsonl
+[2026-12-09T16:48:31] cell tr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:31] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100.jsonl
+[2026-12-09T16:48:31] cell tr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:31] cell tr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz.jsonl
+[2026-12-09T16:48:32] cell tr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:32] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T16:48:33] start pid=440235 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:33] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:33] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:33] loading system tool:syntok:default (threads=1, lang=ur)
+[2026-12-09T16:48:33] cell ur/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud.jsonl
+[2026-12-09T16:48:33] cell ur/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:33] cell ur/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100.jsonl
+[2026-12-09T16:48:34] cell ur/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-09T16:48:34] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:34] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:34] start pid=440259 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:34] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:35] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:35] loading system tool:syntok:default (threads=1, lang=vi)
+[2026-12-09T16:48:35] cell vi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/ud.jsonl
+[2026-12-09T16:48:35] cell vi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:35] cell vi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/opus100.jsonl
+[2026-12-09T16:48:35] cell vi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz.jsonl
+[2026-12-09T16:48:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:35] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T16:48:36] start pid=440271 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:36] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:36] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud.jsonl
+[2026-12-09T16:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:36] loading system tool:syntok:default (threads=1, lang=yi)
+[2026-12-09T16:48:36] cell yi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/yi/opus100.jsonl
+[2026-12-09T16:48:36] cell yi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/yi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz.jsonl
+[2026-12-09T16:48:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:36] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T16:48:36] start pid=440281 commit=ad133dec72c51a76e1b32fc65995b0cb6b250525
+[2026-12-09T16:48:36] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T16:48:37] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T16:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud.jsonl
+[2026-12-09T16:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:37] loading system tool:syntok:default (threads=1, lang=zu)
+[2026-12-09T16:48:37] cell zu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zu/opus100.jsonl
+[2026-12-09T16:48:37] cell zu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz.jsonl
+[2026-12-09T16:48:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T16:48:37] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:43] start pid=450836 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:43] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:43] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:43] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:43] start pid=450840 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:43] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:43] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-09T17:25:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:43] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:44] start pid=450846 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:44] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:44] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-09T17:25:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:44] start pid=450850 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:44] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:44] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-09T17:25:44] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:44] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:45] start pid=450854 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:45] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:45] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz.jsonl
+[2026-12-09T17:25:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:45] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:45] start pid=450858 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:45] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:45] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:45] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:46] start pid=450862 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:46] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:46] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:46] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:46] start pid=450866 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:46] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:46] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:46] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:47] start pid=450870 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:47] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:47] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-09T17:25:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:47] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:47] start pid=450876 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:47] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:47] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:47] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:47] start pid=450881 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:47] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:48] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud.jsonl
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz.jsonl
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:48] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:48] start pid=450885 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:48] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:48] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:48] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:48] start pid=450889 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:48] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:48] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-09T17:25:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:48] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:49] start pid=450893 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:49] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:49] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-09T17:25:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:49] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:49] start pid=450897 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:49] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:49] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-09T17:25:49] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:49] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:50] start pid=450901 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:50] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:50] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-09T17:25:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:50] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:50] start pid=450905 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:50] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:50] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-09T17:25:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:50] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:51] start pid=450909 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:51] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:51] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:51] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:51] start pid=450913 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:51] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:51] start pid=450915 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:51] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:51] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:51] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:51] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-09T17:25:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:51] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:52] start pid=450922 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:52] start pid=450923 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:52] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:52] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:52] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:52] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:52] start pid=450930 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:52] start pid=450931 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:52] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:52] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:52] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz.jsonl
+[2026-12-09T17:25:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:52] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:52] start pid=450938 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:52] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:53] start pid=450940 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:53] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:53] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:53] start pid=450946 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:53] start pid=450948 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:53] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:53] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:53] start pid=450954 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:53] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-09T17:25:53] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:53] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:53] start pid=450956 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:53] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:54] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:54] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:54] start pid=450962 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:54] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:54] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:54] start pid=450964 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:54] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:54] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:54] start pid=450969 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:54] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz.jsonl
+[2026-12-09T17:25:54] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:54] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:54] start pid=450972 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:54] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:55] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:55] start pid=450978 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:55] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:55] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:55] start pid=450980 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:55] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:55] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:55] start pid=450984 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:55] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-09T17:25:55] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:55] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:55] start pid=450990 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:55] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:55] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:56] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:56] start pid=450992 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:56] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:56] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:56] start pid=450998 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:56] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:56] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:56] start pid=451000 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:56] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:56] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:56] start pid=451006 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:56] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-09T17:25:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:56] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:56] start pid=451008 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:56] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:57] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:57] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:57] start pid=451014 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:57] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:57] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz.jsonl
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:57] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:57] start pid=451016 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:57] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:57] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:57] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:57] start pid=451020 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:57] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:57] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud.jsonl
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz.jsonl
+[2026-12-09T17:25:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:57] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:57] start pid=451024 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:57] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:58] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:58] start pid=451028 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:58] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:58] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:25:58] start pid=451034 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:58] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:58] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:58] start pid=451036 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:58] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:58] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:58] start pid=451040 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:58] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:58] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-09T17:25:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:58] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:59] start pid=451046 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:59] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud.jsonl
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:59] start pid=451048 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz.jsonl
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:59] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:25:59] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz.jsonl
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:59] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:59] start pid=451054 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:25:59] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:59] start pid=451056 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:59] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:59] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-09T17:25:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:25:59] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:25:59] start pid=451062 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:25:59] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:00] start pid=451064 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:00] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:26:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:00] start pid=451070 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:00] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] start pid=451072 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:00] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:26:00] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:00] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz.jsonl
+[2026-12-09T17:26:00] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:00] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:00] start pid=451078 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:00] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:01] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:01] start pid=451080 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:01] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz.jsonl
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:01] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:01] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:01] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:26:01] start pid=451086 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:01] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:01] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-09T17:26:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:01] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:01] start pid=451097 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:01] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:01] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:02] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:26:02] start pid=451105 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:02] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:02] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:02] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:02] start pid=451114 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:02] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:02] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-09T17:26:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:02] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:03] start pid=451124 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:03] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:03] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:03] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:03] start pid=451132 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:03] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:03] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz.jsonl
+[2026-12-09T17:26:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:03] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:04] start pid=451138 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:04] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:04] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:04] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:04] start pid=451146 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:04] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:04] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud.jsonl
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz.jsonl
+[2026-12-09T17:26:04] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:04] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:04] start pid=451154 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:04] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:05] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud.jsonl
+[2026-12-09T17:26:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:05] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:05] start pid=451161 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:05] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:05] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:05] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:26:05] start pid=451170 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:05] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:06] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:06] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:06] start pid=451177 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:06] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:06] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:06] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:06] start pid=451186 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:06] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:06] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-09T17:26:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:06] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:07] start pid=451194 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:07] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:07] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:07] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:26:07] start pid=451202 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:07] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:07] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud.jsonl
+[2026-12-09T17:26:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz.jsonl
+[2026-12-09T17:26:07] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:07] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:08] start pid=451210 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:08] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:08] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:08] finished: 0 done, 6 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-09T17:26:08] start pid=451218 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:08] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:08] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-09T17:26:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:08] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:09] start pid=451226 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:09] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:09] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz.jsonl
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:09] finished: 0 done, 4 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-09T17:26:09] start pid=451234 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:09] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:09] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud.jsonl
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz.jsonl
+[2026-12-09T17:26:09] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:09] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-09T17:26:10] start pid=451242 commit=2bc2a4a2632108cee3668211f0e087ed6832bcd3
+[2026-12-09T17:26:10] command: scripts/final_eval/run_eval.py --system tool:syntok:default --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0
+[2026-12-09T17:26:10] tool coverage: 85/85 benchmark languages supported -> tool_syntok_default_syntok-1.4.4.coverage.json
+[2026-12-09T17:26:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud.jsonl
+[2026-12-09T17:26:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz.jsonl
+[2026-12-09T17:26:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-09T17:26:10] finished: 0 done, 2 skipped (existing), 4 missing evalsets, 0 unsupported
