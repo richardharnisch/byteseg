@@ -58,7 +58,9 @@ def load(variant: str, lang: str, treebank: str):
     from nnsplit import NNSplit
 
     if lang not in _cache:
-        _cache[lang] = NNSplit.load(CODES[lang])
+        # final_eval's bench_langs probes the model cache (e.g. zh is
+        # cached but not in the smoke-era CODES): load by the code itself
+        _cache[lang] = NNSplit.load(CODES.get(lang, lang))
 
     splitter = _cache[lang]
 

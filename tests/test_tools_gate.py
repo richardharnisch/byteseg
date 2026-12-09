@@ -34,3 +34,24 @@ def test_tool_dirs_and_supported_langs(tmp_path):
                               langs) == ["en", "de"]
     assert tg.supported_langs({"languages": {"th": {"supported": False}}},
                               langs) == ["en", "de", "ja"]
+
+
+def test_nnsplit_load_uses_probed_code(monkeypatch):
+    """bench_langs supports every language whose model is cached; load()
+    must then not KeyError on a code outside the smoke-era CODES (zh)."""
+    import sys
+    import types
+    loaded = []
+
+    class _NN:
+        @staticmethod
+        def load(code):
+            loaded.append(code)
+            return types.SimpleNamespace(split=lambda texts: [[t] for t in texts])
+
+    monkeypatch.setitem(sys.modules, "nnsplit", types.SimpleNamespace(NNSplit=_NN))
+    sys.path.insert(0, str(ROOT / "scripts" / "baselines"))
+    import adapter_nnsplit as an
+    an._cache.pop("zh", None)
+    an.load("default", "zh", None)
+    assert loaded == ["zh"]
