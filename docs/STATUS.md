@@ -310,6 +310,14 @@ its done line, or until there have been 10 idle minutes in a row. Before
 each step it also waits for any timing script or A11 worker. At 19:35 UTC
 A11 had 1,101 of 1,134 done lines (only Ersatz left).
 
+D29's stride check is queued as `stride_dev.sh`, on dev only: fastsat
+sat-3l-sm int8pc at strides 64 and 128 on the 20 Phase-1 dev languages,
+clean and sacrene, 2 workers on codeserver. It starts after
+`secondary_refs3.sh` and pauses for timing. Its result is what the intro
+says stride 256 costs against SaT's default stride of 64. The paper's
+Baselines paragraph now describes the D29 frontier (stride 256 only), not
+the dropped stride grid.
+
 Full suite 18:05-18:21 UTC at `dd0aae2`: 1,003 passed, 4 skipped, 0
 failed (`full_suite_d36.log`). The A11 tool test evaluations appended to
 `TEST_LOG.jsonl` throughout, and the new fixture told them apart from
