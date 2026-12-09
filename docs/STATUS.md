@@ -281,6 +281,36 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D36 (17:19 UTC, 9 Dec, before the results it refers to): the hash
+student's speed, one more lookup run, and the final variant rule.**
+
+Speed: timing block 4, D31 protocol, codeserver, bench12clean,
+`results/speed2/timing_d31/`. byte-4x-hash-t3l fp32 at 1 thread runs at
+108,164 chars/s (repetitions 2.21 / 2.21 / 2.21 s), 6.4% below
+byte-4x-t3l's 115,553, and 15.8x the optimized SaT (sat-3l-sm int8pc,
+6,860). The four lookups cost little, so lookup memory has room left
+under the 10x bar (68,601).
+
+Run `byte-4x-hash2-t3l` (`hash2_train.sh`, desktop, after byte-w120-t3l,
+beside the labeller):
+- byte n-gram orders 2, 3, 4, 5, 6, 8 and 12 (7 lookups per byte);
+- 2^21 buckets x 16, i.e. 33.6M table parameters, 134 MB fp32;
+- everything else as byte-4x-hash-t3l: same corpus cache, recipe, seed,
+  dev languages and selection.
+
+Final variant for the 81-language students (`/home/richard/p2_variant.txt`,
+read by `seq_p2.sh` when the labels end):
+- Candidates: hash, hash2, and w120 (res, width 120).
+- The variant with the highest clean dev macro on the 20-language G1
+  cells (exported thresholds) wins, provided it meets both conditions:
+  - its fp32 throughput at 1 thread on bench12clean is at least
+    1.2 x 68,601 = 82,321 chars/s;
+  - its sacrene dev macro is no more than 1.0 point below the hash
+    student's 40.63.
+- A candidate must beat hash's 85.38 by at least 0.3 clean points to
+  replace it; otherwise the variant is hash.
+- hash2 and w120 are timed in one block as soon as both exports exist.
+
 D34 results so far (17:08 UTC, 9 Dec; dev, 20 languages, each student at
 its exported threshold, paired block bootstrap, 10,000 resamples).
 
