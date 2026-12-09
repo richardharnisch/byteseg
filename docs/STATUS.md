@@ -73,6 +73,20 @@ Estimate (re-done when training speed is measured): G1 about 12:30 if a
 leg-1 run takes under an hour; all-language student about 2 h after the
 labels; finish today about 21:00 to 23:00 UTC if both hold, otherwise
 Thursday.
+Re-timed 11:11 UTC on measurements: byte-4x trains at 6.2 steps/s (m: step
+1,100 at 176.9 s), so 12,000 steps plus dev checks take about 40 min
+(ends about 11:47); its corpus cache took 31 s per language (m), about
+42 min for 81 languages; GPU memory 2.35 GB for training (m) vs 4.6 GB for
+the labeller (m), so they cannot share the 6 GB GPU, but two trainings
+can. Queue (all scripted, running): `g1_fast.sh` (4x dev cells + compare
+when exported), `p2_switch.sh` (stops the leg-1 driver, starts the
+all-language labels: 61 new languages at about 2.7 min each (m), about
+2.75 h, to about 14:35), `timing_block2.sh` on codeserver (pulls the 4x
+export; after block 1: small batches, paper preset, student speed). Then
+`p2_train.sh 4x 12000 1e-3 0 1 2` (seeds in parallel: caches about 42 min
+on CPU, training about 40 to 60 min on the shared GPU): about 16:30.
+Dev check, test evaluation, student timing by about 18:30 (before the
+22:00 cap); paper and both reviews by about 21:30 UTC.
 
 ## Plan (07:52 UTC, under the owner's revised BRIEF of 07:41)
 
