@@ -281,6 +281,31 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D35 (16:31 UTC, 9 Dec, before any 81-language student exists): the
+final student's decision threshold.**
+
+The decisive runs (D34) keep the threshold their trainer exported. It is
+chosen on clean UD dev text of the UD languages, which under-calibrates
+OPUS100-style text and the languages without UD: byte-4x-t3l's Thai
+OPUS100 F1 is 24.0 at its 0.55 and 65.8 at 0.1. For every final
+(81-language) student the threshold is chosen instead as follows.
+- Per seed, `scripts/final_eval/threshold_sweep.py` runs on the dev cells
+  of all benchmark languages (ud, opus100, ersatz; clean and sacrene).
+  The sweep computes the probabilities once per cell and scores every
+  threshold with the official scorer. At the exported threshold it
+  equals run_eval exactly: checked on 6 cells of byte-4x-t3l, and the
+  test does the same on its synthetic cells at every threshold.
+- The threshold is the one on the grid 0.05, 0.10, ..., 0.95 that
+  maximizes the mean of the clean and sacrene dev macro F1; ties go to
+  the higher threshold. One threshold serves both kinds of text, as SaT
+  uses one per model (0.25 for its -sm models, chosen by its authors on
+  their own data).
+- It is written into the student's `student.json` before the student's
+  single test evaluation, and it is never chosen or changed on test data.
+The paper states that the student's threshold is chosen on our dev split
+while SaT's is its published default. The decisive runs' G1 and tools
+results stay on their exported thresholds, as D34 fixed.
+
 **D34 (13:50 UTC, 9 Dec, before any of these results): the owner's
 decisive runs (BRIEF Section 9 item 1, owner 14:30 CET) and the decision
 rule.** All on dev.
