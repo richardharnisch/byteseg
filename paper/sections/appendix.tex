@@ -32,8 +32,8 @@ end offsets; we report the median and the minimum and maximum. Before the
 warm-up and before every repetition, the harness waits until the
 one-minute load average, minus an estimate of its own recent activity, is
 below 1.5, and it refuses to run while the processor's turbo mode is
-off or its frequency is capped; every record stores these power
-settings. A repetition is repeated if the wall clock and the
+off, its frequency is capped or its package power limit is lowered;
+every record stores these power settings. A repetition is repeated if the wall clock and the
 performance counter disagree, which indicates that the machine was
 suspended. Latency is the median of 30 calls on a single string of 100 or
 1,000 characters taken from the English EWT test text, on one thread.
