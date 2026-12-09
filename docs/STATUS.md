@@ -281,6 +281,35 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D31 (11:27 UTC, 9 Dec, before any byte student is timed): steady-state
+timing.** Timing block 1 (`paper-t4sweep` + `paper`, 10:28 to 11:23 UTC,
+all 10 configurations ok) measured sat-3l-sm int8pc b8 at 4 threads at
+12,551 chars/s on bench12clean; on the 10 slices it shares with the sweep
+that is 15,153 vs the sweep's 17,080 (-11.3%), while the 1-thread runs
+agree (-0.7% for sat-3l-sm b4, -3.8% for sat-1l-sm b16). Repetitions
+within each run agree to 0.2%, so this is not noise: the package (PL1
+15 W over a 56 s window, PL2 60 W) gives a turbo burst to a measurement
+that starts after idle (the sweep configuration ran right after a
+cool-down) and not to one after a long run. A fast system's short passes
+would sit entirely inside the burst, which favours the student. Rule from
+now on (`run_timing.py`): every throughput configuration runs
+continuously for PREHEAT_S = 180 s (about 3 windows) before its first
+measured repetition, and each repetition repeats whole passes for at
+least MIN_REP_S = 30 s; the record holds seconds per pass, the protocol
+name, preheat time and passes per repetition. Latency configurations are
+unchanged. All claim numbers (SaT and student) come from one directory,
+`results/speed2/timing_d31/`, measured under this rule: block 2 re-runs
+`paper-t4sweep` (sat-3l-sm int8pc, the speed reference: b2/4/8/16 at 4
+threads, b1/2/4/8 at 1 thread, each bracketing the pre-D31 best) and
+`paper` there, with byte-4x-t3l. Precisions and models not swept under
+D31 (fp32, sat-1l-sm, sat-3l) take their batch from the pre-D31 sweep's
+ranking at the same thread count (`best_batch_prec`; a ranking, not an
+absolute speed), never the default 32 when a sweep exists. The wtpsplit default line is copied
+from block 1 with a note (its single pass takes 357 s, longer than the
+preheat and the repetition minimum, so the rule changes nothing for it).
+Block-1 and sweep files stay in `timing_final/` as the pre-D31 record.
+The test-reference SaT accuracy is not affected.
+
 **D30 (10:57 UTC, 9 Dec, before any leg-1 student is trained): G1 on the
 first student, and the GPU order for today.** Leg 1 attempt 3 failed at
 10:49:45 UTC building the training corpus (clean->sacrene alignment on

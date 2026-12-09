@@ -25,6 +25,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -227,11 +228,14 @@ def test_preset_batchsweep_and_best_batch(tmp_path, monkeypatch):
 def test_preset_paper_d29(tmp_path, monkeypatch):
     """D29: the cut protocol - t4 mini-sweep, then the paper preset."""
     monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path)
+    old = tmp_path / "pre_d31"           # stands in for timing_final
+    old.mkdir()
+    monkeypatch.setattr(run_timing, "FINAL_TIMING_DIR", old)
     sw = run_timing.configs("paper-t4sweep", [1], 3)
     assert [c["id"] for c in sw] == [
         f"sweep__sat-3l-sm__s256b{b}int8pc__t4"
-        for b in (2, 4, 8, 16, 32, 64)] + [
-        f"sweep__sat-3l-sm__s256b{b}int8pc__t1" for b in (1, 2)]
+        for b in (2, 4, 8, 16)] + [
+        f"sweep__sat-3l-sm__s256b{b}int8pc__t1" for b in (1, 2, 4, 8)]
     # an int8pc-only t4 sweep decides the t4 batch
     for b, s in ((8, 30.0), (16, 20.0), (32, 25.0), (64, 28.0)):
         (tmp_path / f"sweep__sat-3l-sm__s256b{b}int8pc__t4.json").write_text(
@@ -248,11 +252,23 @@ def test_preset_paper_d29(tmp_path, monkeypatch):
     assert run_timing.best_batch_prec("sat-3l-sm", 1, "int8pc")[0] == 2
     assert run_timing.best_batch_prec("sat-3l-sm", 1, "fp32")[0] == 16
     assert run_timing.best_batch_prec("sat-3l-sm", 4, "fp32")[0] == 16
+    # D31: a precision or model swept only before D31 takes that ranking
+    (old / "sweep__sat-1l-sm__s256b16int8pc__t1.json").write_text(
+        json.dumps({"median_perf_s": 5.0}), encoding="utf-8")
+    (old / "sweep__sat-1l-sm__s256b32int8pc__t1.json").write_text(
+        json.dumps({"median_perf_s": 6.0}), encoding="utf-8")
+    (old / "sweep__sat-3l-sm__s256b8fp32__t4.json").write_text(
+        json.dumps({"median_perf_s": 7.0}), encoding="utf-8")
+    b, src = run_timing.best_batch_prec("sat-1l-sm", 1, "int8pc")
+    assert b == 16 and "pre_d31" in src
+    assert run_timing.best_batch_prec("sat-3l-sm", 4, "fp32")[0] == 8
+    assert run_timing.best_batch_prec("sat-3l", 1, "int8pc")[0] == 32
     cs = run_timing.configs("paper", [1], 3)
     ids = [c["id"] for c in cs]
     assert "fastsat__sat-3l-sm__s256b16int8pc__t4" in ids
-    assert "fastsat__sat-3l-sm__s256b16fp32__t4" in ids
+    assert "fastsat__sat-3l-sm__s256b8fp32__t4" in ids
     assert "fastsat__sat-3l-sm__s256b2int8pc__t1" in ids
+    assert "fastsat__sat-1l-sm__s256b16int8pc__t1" in ids
     assert "fastsat__sat-3l-sm__s256b16fp32__t1" in ids
     assert "wtpsplit__sat-3l-sm__s64b32__t1" in ids
     assert not any("sat-12l-sm" in i or "__t8" in i for i in ids)
@@ -530,3 +546,49 @@ def test_summarizer_on_fake_jsons(tmp_path):
     # the --pattern filter restricts rows
     doc2 = sf.summarize(tmp_path, ref_a, ref_b, ["bytestudent*"])
     assert {r["kind"] for r in doc2["rows"]} == {"bytestudent"}
+
+
+def test_worker_steady_state_d31(tmp_path, monkeypatch):
+    """D31: a throughput configuration preheats for PREHEAT_S before its
+    first repetition and repeats whole passes until MIN_REP_S per
+    repetition; the recorded time is seconds per pass."""
+    monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path)
+    monkeypatch.setattr(run_timing, "ACTIVITY", tmp_path / "activity.jsonl")
+    monkeypatch.setattr(run_timing, "gate",
+                        lambda label, max_wait, poll_s=1.0:
+                        {"label": label, "waited_s": 0.0, "polls": []})
+    monkeypatch.setattr(run_timing, "cpu_power_state",
+                        lambda: {"available": False, "capped": False})
+    monkeypatch.setattr(run_timing, "PREHEAT_S", 0.25)
+    monkeypatch.setattr(run_timing, "MIN_REP_S", 0.12)
+    slices = [("English-EWT__clean", "One. Two. " * 20),
+              ("German-GSD__clean", "Eins. Zwei. " * 20)]
+    monkeypatch.setattr(run_timing, "_text_set", lambda name: slices)
+    calls = []
+
+    def fake_engine(cfg, threads):
+        def one_pass(sl):
+            calls.append(1)
+            out = []
+            for k, txt in sl:
+                time.sleep(0.01)
+                out.append((k, len(txt), 0.01))
+            return out
+        return {"fake": True}, one_pass
+
+    monkeypatch.setattr(run_timing, "_build_engine", fake_engine)
+    cfg = dict(kind="fastsat", model="sat-3l-sm", stride=256, batch=4,
+               threads=1, reps=2, texts="bench10clean", onnx="perchannel",
+               id="fake__d31__t1")
+    cfg_path = tmp_path / "pending.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    run_timing.run_worker(cfg_path, SimpleNamespace(max_wait=1.0))
+    doc = json.loads((tmp_path / "fake__d31__t1.json").read_text(
+        encoding="utf-8"))
+    assert doc["protocol"] == "D31 steady-state"
+    assert doc["preheat_passes"] >= 5 and doc["preheat_s"] >= 0.25
+    assert len(doc["passes_per_rep"]) == 2
+    assert all(n >= 5 for n in doc["passes_per_rep"])
+    assert len(calls) == doc["preheat_passes"] + sum(doc["passes_per_rep"])
+    # seconds per pass, not per repetition: about 2 x 10 ms
+    assert 0.015 < doc["median_perf_s"] < 0.06

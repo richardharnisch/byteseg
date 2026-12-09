@@ -115,6 +115,18 @@ FINAL_TIMING_DIR = c2.OUT / "timing_final"
 ACTIVITY = c2.OUT / "activity.jsonl"
 LOAD_GATE = 1.5
 SUSPEND_GAP_S = 2.0
+# D31 (9 Dec): steady-state timing.  The laptop's package runs at up to
+# PL2 (60 W) until a 56 s moving average reaches PL1 (15 W), so a short
+# measurement after idle gets a turbo burst that a long one does not (seen:
+# sat-3l-sm int8pc b8 at 4 threads, 17,080 chars/s after a cool-down vs
+# 15,153 on the same slices after a long run).  Every throughput
+# configuration therefore runs continuously for PREHEAT_S (about 3 time
+# windows) before its first measured repetition, and each repetition
+# repeats whole passes until at least MIN_REP_S have elapsed, so fast and
+# slow systems are measured in the same sustained power state.  Latency
+# configurations are unchanged.
+PREHEAT_S = 180.0
+MIN_REP_S = 30.0
 LATENCY_KEYS = ("prefix100", "prefix1000")
 
 # CPU power state. The owner may cap codeserver's CPU at night (quiet
@@ -450,22 +462,34 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
 #       D25's subword cost at 1 thread (tokenizer, s1_4L_d256_w128 int8),
 #       plus every --bytestudent (fp32 + int8 at 1 and 4 threads, latency
 #       at 1 thread).  Without --bytestudent it is the SaT side only.
-PAPER_T4_BATCHES = [2, 4, 8, 16, 32, 64]   # 2 and 4 added: 8 was the
-#                                           fastest of 8..64 at 4 threads
-PAPER_T1_EXTRA_BATCHES = [1, 2]   # at 1 thread batch 4 (the smallest of the
-#                                   first sweep) was fastest for int8pc
+# D31 sweep of the speed reference (sat-3l-sm int8pc), steady state.  The
+# pre-D31 sweep had the best batch at the grid's lower edge (b4 at 1
+# thread, b8 at 4 threads; b16 and up slower), so each grid brackets the
+# old best from both sides.
+PAPER_T4_BATCHES = [2, 4, 8, 16]
+PAPER_T1_BATCHES = [1, 2, 4, 8]
 
 
 def best_batch_prec(model: str, threads: int, tag: str) -> tuple[int, str]:
-    """D29: the batch for ONE precision: the swept batch with the smallest
-    median pass time for (model, threads, tag); if that precision was not
-    swept at this thread count, the other precision's best; else 32."""
+    """D29/D31: the batch for ONE precision: the swept batch with the
+    smallest median pass time for (model, threads, tag), looked up in this
+    run's timing directory first and then in the pre-D31 sweep
+    (timing_final; batch rankings at a fixed thread count, not absolute
+    speeds); if that precision was swept in neither, the other
+    precision's best by the same order; else 32."""
     import glob
     import re
 
     def best(t):
+        for d in dict.fromkeys([TIMING_DIR, FINAL_TIMING_DIR]):
+            r = best_in(d, t)
+            if r[0] is not None:
+                return r[0], r[1], d
+        return None, 0, None
+
+    def best_in(d, t):
         rows = {}
-        for p in glob.glob(str(TIMING_DIR / f"sweep__{model}__s256b*{t}"
+        for p in glob.glob(str(d / f"sweep__{model}__s256b*{t}"
                                   f"__t{threads}.json")):
             m = re.match(rf"sweep__{model}__s256b(\d+){t}__t{threads}\.json$",
                          Path(p).name)
@@ -474,13 +498,14 @@ def best_batch_prec(model: str, threads: int, tag: str) -> tuple[int, str]:
                 rows[int(m.group(1))] = float(d["median_perf_s"])
         return (min(rows, key=rows.get), len(rows)) if rows else (None, 0)
 
-    b, n = best(tag)
+    b, n, d = best(tag)
     if b is not None:
-        return b, f"batch sweep, {tag} ({n} batches)"
+        return b, f"batch sweep, {tag} ({n} batches, {d.name})"
     other = "fp32" if tag == "int8pc" else "int8pc"
-    b, n = best(other)
+    b, n, d = best(other)
     if b is not None:
-        return b, f"batch sweep, {other} ({n} batches; {tag} not swept)"
+        return b, (f"batch sweep, {other} ({n} batches, {d.name}; "
+                   f"{tag} not swept)")
     return DEFAULT_BATCH, "default (no sweep)"
 
 
@@ -489,7 +514,7 @@ def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
     sat3 = "sat-3l-sm"
     if preset == "paper-t4sweep":
         for threads, batches in ((4, PAPER_T4_BATCHES),
-                                 (1, PAPER_T1_EXTRA_BATCHES)):
+                                 (1, PAPER_T1_BATCHES)):
             for batch in batches:
                 out.append(dict(kind="fastsat", model=sat3, stride=256,
                                 batch=batch, threads=threads, reps=reps,
@@ -1006,10 +1031,17 @@ def run_worker(cfg_path: Path, args) -> None:
     power = [require_uncapped(f"{cfg['id']} warmup")]
     gates = []
     gates.append(gate(f"{cfg['id']} warmup", args.max_wait))
+    steady = cfg["texts"] != "latency"          # D31
     tw0, tp0 = time.time(), time.perf_counter()
     one_pass(slices)
-    append_activity(tw0, time.time(), threads)
     warm_s = time.perf_counter() - tp0
+    preheat_passes = 1
+    while steady and time.perf_counter() - tp0 < PREHEAT_S:
+        one_pass(slices)
+        preheat_passes += 1
+    preheat_s = time.perf_counter() - tp0
+    append_activity(tw0, time.time(), threads)
+    passes_per_rep: list[int] = []
 
     per_rep_perf: list[float] = []
     per_slice_perf: list[list[tuple[str, int, float]]] = []
@@ -1021,10 +1053,18 @@ def run_worker(cfg_path: Path, args) -> None:
             power.append(require_uncapped(f"{cfg['id']} rep{r + 1}"))
             tw0, tp0 = time.time(), time.perf_counter()
             per = one_pass(slices)
-            perf = time.perf_counter() - tp0
+            n_pass = 1
+            while steady and time.perf_counter() - tp0 < MIN_REP_S:
+                more = one_pass(slices)
+                per = [(k, n, t0 + t1) for (k, n, t0), (_k, _n, t1)
+                       in zip(per, more)]
+                n_pass += 1
+            total = time.perf_counter() - tp0
             tw1 = time.time()
             append_activity(tw0, tw1, threads)
-            gap = tw1 - tw0 - perf
+            gap = tw1 - tw0 - total
+            perf = total / n_pass                   # seconds per pass
+            per = [(k, n, s / n_pass) for k, n, s in per]
             if gap > SUSPEND_GAP_S and redone < 3:
                 suspends.append({"rep": r + 1, "gap_s": gap})
                 redone += 1
@@ -1032,6 +1072,7 @@ def run_worker(cfg_path: Path, args) -> None:
             break
         per_rep_perf.append(perf)
         per_slice_perf.append(per)
+        passes_per_rep.append(n_pass)
     power.append(require_uncapped(f"{cfg['id']} end"))
     med = sorted(per_rep_perf)[len(per_rep_perf) // 2]
 
@@ -1061,6 +1102,10 @@ def run_worker(cfg_path: Path, args) -> None:
         "model_info": model_info,
         "chars": n_chars,
         "warmup_perf_s": warm_s,
+        "protocol": ("D31 steady-state" if steady else "latency"),
+        "preheat_s": preheat_s,
+        "preheat_passes": preheat_passes,
+        "passes_per_rep": passes_per_rep,
         "reps_perf_s": per_rep_perf,
         "median_perf_s": med,
         "min_perf_s": min(per_rep_perf),
