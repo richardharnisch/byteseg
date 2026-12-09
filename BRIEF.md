@@ -150,8 +150,8 @@ repository read-only from here for the duration of the fetch:
     kill $D
 
 Use it for work that needs a GPU (teacher labelling, student training) and
-for CPU-heavy runs that would compete with jobs here: one heavy job per
-machine at a time. Timing measurements that go into the paper should state
+for CPU-heavy runs that would compete with jobs here (Section 6 says what
+may run in parallel). Timing measurements that go into the paper should state
 the hardware; this machine is shared, so prefer `codeserver`, or record that
 the desktop was idle, when you produce the official numbers.
 
@@ -207,19 +207,26 @@ checked against a hand calculation from token counts.
 
 ### Time
 
-**Target: everything in Section 9 done by Tuesday 15 December 2026.**
-(Owner, 9 December.) The ARR deadline of 4 January 2027 is the submission
-date, not the working schedule. Do not plan backwards from it.
+**Target: everything in Section 9 done today, Wednesday 9 December, if the
+first Phase-1 student passes G1; at the latest Thursday 10 December.**
+(Owner, 9 December, 11:00 CET; replaces the earlier 15 December.) The ARR
+deadline of 4 January 2027 is the submission date, not the working
+schedule.
 
-- Start each step as soon as its inputs exist. Do not schedule anything for
-  a later date that could run now.
-- A review round is done as soon as the draft it reviews exists, by a
-  subagent, in hours.
-- Keep both machines busy while they are on. Most of the time goes to
-  compute, so the order of the queue matters more than anything else.
-- If the real durations make 15 December impossible, write the new
-  estimate and its reason in `docs/STATUS.md`. Do not lower the quality bar
-  to meet the date.
+- Start each step as soon as its inputs exist. A subagent review takes
+  about 20 minutes: run each review round as soon as its draft exists.
+- Measure durations before planning on them. Do not plan on guesses.
+- Size the protocol to the paper. Run only what a claim, a table or a
+  figure in the paper needs, and cut everything else. Speed measurements
+  need the configurations the claim and the Pareto figure use, not every
+  combination. Reference runs for a dropped operating point are not needed.
+- Use both machines fully and in parallel. GPU runs that fit in memory
+  together can run together. The desktop's spare CPU cores can run
+  accuracy evaluations while its GPU trains. The one-heavy-job rule exists
+  for timing runs only.
+- The quality bar stays (Section 4 and Section 9). If G1 fails and more
+  iterations are needed, record the new estimate and its reason in
+  `docs/STATUS.md`.
 
 Running until January also costs the owner's Claude weekly limit and the
 Vibe allowance.
@@ -295,9 +302,10 @@ start; you are responsible for what your subagents do.
   the owner.
 - **Credentials.** Never use other credentials you find on this machine.
   Never commit secrets, tokens, keys or personal data.
-- **Compute.** At most one CPU-heavy job at a time: parallel heavy jobs make
-  every timing invalid, and 15 GB of RAM must not swap. Kill only PIDs you
-  started, never by name pattern.
+- **Compute.** A timing run that goes into the paper runs alone on its
+  machine, because parallel jobs make timings invalid. Other jobs may run in
+  parallel as long as no machine swaps (codeserver 15 GB, desktop 7.6 GB).
+  Kill only PIDs you started, never by name pattern.
 - **Evaluation integrity.** Model, threshold and checkpoint selection on dev
   data only. Evaluate each final configuration on the test sets once, and
   keep the log that shows it. Decontaminate every training corpus against
