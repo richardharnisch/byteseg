@@ -165,7 +165,7 @@ Presets added to `run_timing.py`:
 
 - `final-batchsweep` - the batch sweep that fixes the final preset's
   batch: fastsat sat-1l-sm / sat-3l-sm / sat-12l-sm / sat-3l at stride
-  256, ONNX batch {16, 32, 64}, fp32 + int8 per-channel, threads 1 and
+  256, ONNX batch {16, 32, 64} (extended to {4, 8, 16, 32, 64} by D27, 9 Dec), fp32 + int8 per-channel, threads 1 and
   4, bench10clean, reps 2 (48 configs).  The final preset then uses,
   per (model, threads), the swept batch with the smallest SUM of median
   fp32 + int8pc pass times - one batch per (model, threads), as the

@@ -34,7 +34,8 @@ and 4 for the G0b gate, "final" adds 8):
 Q30 presets (the paper's speed table, BRIEF section 4):
 
 - "final-batchsweep": fastsat sat-1l-sm / sat-3l-sm / sat-12l-sm /
-  sat-3l at stride 256, ONNX batch 16/32/64, fp32 + int8 per-channel
+  sat-3l at stride 256, ONNX batch 4/8/16/32/64 (4 and 8 added by
+  D27), fp32 + int8 per-channel
   (where the quantized model exists), bench10clean.  The final preset
   takes, per (model, threads), the batch with the smallest SUM of median
   fp32 + int8pc pass times from these JSONs (one batch per
@@ -308,7 +309,7 @@ def _subword_configs(stu_dir: Path, threads_list: list[int],
 
 FINAL_MODELS = ["sat-1l-sm", "sat-3l-sm", "sat-12l-sm", "sat-3l"]
 FINAL_STRIDES = [64, 128, 256, 512]
-SWEEP_BATCHES = [16, 32, 64]
+SWEEP_BATCHES = [4, 8, 16, 32, 64]   # D27: 4 and 8 added
 DEFAULT_BATCH = 32          # G0b's choice when the sweep has not run
 BENCH_CHARS = {"bench10clean": 199_448, "bench12clean": 238_643}
 

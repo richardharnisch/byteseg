@@ -199,7 +199,7 @@ def test_preset_final_subword_and_tokenizer_engine(tmp_path, monkeypatch):
 
 def test_preset_batchsweep_and_best_batch(tmp_path, monkeypatch):
     cs = run_timing.configs("final-batchsweep", [1, 4], 2)
-    assert len(cs) == 4 * 3 * 2 * 2
+    assert len(cs) == 4 * 5 * 2 * 2          # D27: batches 4/8/16/32/64
     assert all(c["texts"] == "bench10clean" for c in cs)
     assert "sweep__sat-3l__s256b64int8pc__t4" in [c["id"] for c in cs]
     # a completed sweep decides the batch per (model, threads): the

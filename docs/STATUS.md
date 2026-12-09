@@ -196,6 +196,20 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D27 (07:59 UTC, 9 Dec, from the first 14 sweep configurations, speed
+only): the batch sweep extends down to batches 4 and 8.** At 1 thread the
+fastest swept batch is the smallest in the grid (16) for every -sm model
+measured so far (sat-1l-sm fp32 9,861 vs 9,473 chars/s at 32; int8pc
+22,338 vs 21,814; sat-3l-sm fp32 3,149 vs 3,098; int8pc 7,545 vs 7,395;
+spreads under 1.5%), so the optimum may lie below the grid and the SaT
+frontier would be understated by a few percent. `SWEEP_BATCHES` becomes
+[4, 8, 16, 32, 64] for every model and thread count; the running sweep
+finishes its 48 configurations, then the preset is rerun (only the 32 new
+ones run; about 3 h), then `final-reduced` takes the best batch over all
+five (`best_batch` already globs every swept batch), then `final-subword`.
+The waiter `morning_timing2.sh` is replaced by `morning_timing3.sh`
+(stopped, not edited); the sweep's Python process keeps running.
+
 **D26 (07:38 UTC, 9 Dec, before any student exists): the final student
 covers every benchmark language; Phase 1's 20 languages select the recipe
 only.** The claim (BRIEF Section 9 item 1) is non-inferiority on SaT's
