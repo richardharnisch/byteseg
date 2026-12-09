@@ -1747,7 +1747,10 @@ total reaches USD 200; then ask the owner.
 | q31-decontam-hardening | 2026-12-08 23:51 | Q31 after R4: `sample_documents` refuses a resume under other decontamination rules/hash backend/policy and writes `state.json` atomically; `measure_contamination.py` uses `DecontamIndex.measure` and records the rules; new `recall_audit.py` (synthetic tests only; the lead runs it, TEST_ACCESS B12) (max-price 5) | finished, 40 steps; accepted with a lead fix (the refusal also reads the closed shards' sidecars, because a killed run leaves no state file; the run's check only fired after an invocation that had ended); committed with this row | 1.20 |
 | r4-d20-decontam-review | 2026-12-08 23:12 | R4 independent review of D20 (run rule and space-delimited candidates for th/km/my, self-check, provenance) and the two small lead fixes of tonight (FastSatGPU persistent ORT thread, run_timing CPU-cap guard), Mistral Large 4 high, export of `bc01db8` (max-price 3) | finished; filed `docs/reviews/code/2026-12-08_R4_d20_decontam.md`: 3 major (2 confirmed -> Q31; 1 partly rejected with evidence, residuals documented) | 0.33 |
 | q29-memmap-corpus | 2026-12-08 21:20 | Q29 the byte trainer's corpus on disk (memmapped flat arrays, `lmask` derived from `enc`, cache manifest incl. the Moses backend, atomic writes), bitwise-equal batches to the in-memory corpus, RSS and steps/s measurements; for Phase 2 (81 languages x 20M chars about 8.7 GB of arrays in RAM, desktop 7.6 GB) (max-price 7) | finished; accepted `cf06d83` | 1.94 |
-| **December total** | | | | **114.11** |
+| q36-ablation-flags | 2026-12-09 23:04 | Q36 trainer flags `--target-mode`, `--data-fraction` (D40) | running | |
+| p1-paper-review | 2026-12-09 23:07 | P1 paper review round 1 (Mistral Large 4, thinking high) on `8354858` | finished, filed (`bbabd67`, `docs/reviews/paper/2026-12-09_P1_round1.md`) | 0.39 |
+| q37-tables-real | 2026-12-09 23:09 | Q37 tables and figure from real result files (preview/final configs) | running | |
+| **December total** | | | | **114.50** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
