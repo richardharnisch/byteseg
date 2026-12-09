@@ -41,9 +41,21 @@ under option A.** BRIEF Section 9 item 3 requires the ablations of Section
   that student by compare.py on the same dev cells (clean and sacrene,
   paired bootstrap).
 - The runs:
-  1. `abl-views-clean`: hash, `--views clean:1.0`, training on clean text
-     only, against the view mix. This tests whether the corrupted views,
-     carrying clean-text targets, give the noisy-text accuracy.
+  1. `abl-views-clean`: hash, trained only on the clean-view pieces of
+     the same cache (`--view-filter clean`, Vibe q36b; about 34% of the
+     pieces), against the view mix. This tests whether the corrupted
+     views, carrying clean-text targets, give the noisy-text accuracy.
+     The data-size effect alone is measured by run 2. (Amended 23:12
+     UTC, before any run: `--views clean:1.0` would rebuild the cache
+     from the Phase-1 cut targets, which hold sat-12l-sm labels since
+     leg 2 (D34); only byte-4x-t3l's cache still holds the sat-3l-sm
+     targets.) BRIEF Section 4 also names "clean-view against
+     corrupted-view targets", i.e. targets from the teacher reading the
+     corrupted text. Training on those would need sat-3l-sm labels for
+     every corrupted view. Their quality is bounded by SaT's own F1 on
+     corrupted dev text, 64.6 against 89.6 on clean (`DevSatNoisy`,
+     `DevSatClean`), so they are not run. The paper states the 25-point
+     drop as the reason for mapping clean-text targets.
   2. `abl-data25`, `abl-data50`: hash, 25% and 50% of each language's
      training pieces (per language and source, the first pieces in cache
      order), with the same 12,000 steps. This is the data-size curve,
