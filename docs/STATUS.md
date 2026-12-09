@@ -408,6 +408,24 @@ the student by 25 to 62 points per language (en 53.1 vs 2.8). Whatever
 the outcome, the paper reports this: at comparable speed, a tool built
 for unpunctuated text is far better on noisy input than this student.
 
+Teacher for the 81-language labels (rule fixed 15:04 UTC, before leg 2's
+result). sat-12l-sm costs about 12.5 min of GPU per language and
+sat-3l-sm about 4.2 min. For the 61 non-P1 languages that is 12.7 h vs
+4.3 h; with sat-3l-sm the 20 P1 languages are also relabelled, +1.4 h,
+because their files now hold sat-12l-sm labels. The labels use
+sat-12l-sm only if byte-4x-t12l's clean dev macro beats byte-4x-t3l's
+(82.74) by at least 1.0 point on the same 20-language cells; otherwise
+sat-3l-sm.
+Sequencing on the desktop (`seq_after_leg2.sh`, replaces
+`w120_train.sh`, which was waiting and had started nothing):
+1. When leg 2's driver ends, update the main clone to `bd1564a`
+   (fast-forward; adds the opt-in ORT arena cap).
+2. Start byte-w120-t3l.
+3. When byte-4x-t12l's G1 compare exists, apply the teacher rule.
+4. Start the 81-language labels with that teacher (ORT batch 16, arena
+   capped at 3,000 MiB) once the GPU has 3,300 MiB free and RAM has
+   3,000 MiB available, i.e. after the hash run.
+
 Timing block 3 (D33 follow-up, 13:19 to 14:04 UTC, codeserver alone,
 D31 steady state, 3 repetitions, 9 configurations ok, no cap events;
 `results/speed2/timing_d31/`). bench12clean, chars/s:
