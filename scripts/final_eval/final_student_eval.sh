@@ -45,8 +45,17 @@ if "threshold_exported" not in d or not rec:
 print("threshold", d["threshold"], "exported", d["threshold_exported"], rec.get("rule"))
 EOF
   (cd results/phase2/exports && sha256sum $N/* ) > results/phase2/exports/$N.sha256
-  pause
-  bash $S/par_eval.sh test "clean corrupted" 2 final$s "bytestudent:$E" >> $L 2>&1
+  # main cells: re-run the par_eval shards until all 81 languages have their
+  # done line (a timing block's stop file makes par_eval return early)
+  NL=$(echo $LANGS | wc -w)
+  for attempt in 1 2 3 4 5 6; do
+    have=$(sort -u results/final/par_eval_final$s.log.done 2>/dev/null | grep -c "\"bytestudent:$E ")
+    [ "$have" -ge "$NL" ] && break
+    pause
+    bash scripts/final_eval/par_eval.sh test "clean corrupted" 2 final$s "bytestudent:$E" >> $L 2>&1
+  done
+  have=$(sort -u results/final/par_eval_final$s.log.done 2>/dev/null | grep -c "\"bytestudent:$E ")
+  [ "$have" -ge "$NL" ] || { echo "=== $N main cells incomplete ($have/$NL); stop" >> $L; exit 1; }
   for task in sepp tweets; do
     pause
     HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 nice -n 5 .venv/bin/python scripts/final_eval/run_secondary.py \
