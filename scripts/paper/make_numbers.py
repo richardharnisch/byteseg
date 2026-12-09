@@ -407,6 +407,28 @@ def sat_default_speed_macros(root: Path) -> list[Macro]:
                   rel, "chars_per_s_median", "Speed")]
 
 
+def speed_bench12_macros(root: Path) -> list[Macro]:
+    """The D31 timing input (bench12clean): characters and languages, read
+    from the claim reference's timing record (every bench12clean record
+    times the same slices)."""
+    cid = "fastsat__sat-3l-sm__s256b1int8pc__t1"
+    rel = TIMING_D31 / f"{cid}.json"
+    doc = _read_json(root / rel)
+    chars = int(_field(doc, "chars", rel, cid))
+    n = len(_field(doc, "per_slice_chars", rel, cid))
+    if _field(doc, "texts", rel, cid) != "bench12clean":
+        raise ValueError(f"{rel}: not a bench12clean record")
+    return [
+        Macro("SpeedBenchChars", fmt_int(chars), str(rel), "chars",
+              "Speed"),
+        Macro("SpeedBenchCharsApprox", fmt_int(approx_chars(chars)),
+              str(rel), "chars, rounded to the nearest 10,000", "Speed"),
+        Macro("SpeedBenchLangs", str(n), str(rel),
+              "number of per_slice_chars entries (one slice per language)",
+              "Speed"),
+    ]
+
+
 def subword_cost_macros(root: Path) -> list[Macro]:
     """D25: the subword student kept from G0b (s1_4L_d256_w128, int8) and
     the tokenizer-plus-offset-mapping call it makes, 1 thread,
@@ -544,6 +566,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += g0a_macros(root)
     macros += sat_default_speed_macros(root)
     macros += subword_cost_macros(root)
+    macros += speed_bench12_macros(root)
     macros += phase1_ablation_macros(root)
 
     seen: set[str] = set()

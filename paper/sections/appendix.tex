@@ -16,28 +16,38 @@ Table~\ref{tab:repro} lists every cell.
 \section{Speed protocol details}
 \label{app:speed}
 
-Each configuration (system, precision, stride, batch size and thread
-count) runs in a separate operating-system process, one after the other.
-The input is the clean test text of ten languages (about \SpeedProtoCharsApprox{}
-characters, in Latin, Cyrillic, Devanagari and Hangul script); the time of
-every language slice is recorded in every repetition, so throughput per
-script comes from the same runs as the total. A run consists of one
-warm-up pass and five timed passes, each measured with Python's
-\texttt{time.perf\_counter} from the input string to the list of sentence
-end offsets; we report the median and the minimum and maximum. Before the
-warm-up and before every repetition, the harness waits until the
-one-minute load average, minus an estimate of its own recent activity, is
-below 1.5, and it refuses to run while the processor's turbo mode is
-off, its frequency is capped or its package power limit is lowered;
-every record stores these power settings. A repetition is repeated if the wall clock and the
-performance counter disagree, which indicates that the machine was
-suspended. Latency is the median of 30 calls on a single string of 100 or
-1,000 characters taken from the English EWT test text, on one thread.
-Peak memory is the maximum resident set size of the worker process. Load
-time is measured in a fresh process and includes importing the inference
+Each configuration (system, precision, batch size and thread count) runs
+in a separate operating-system process, one after the other, on a
+\HwCores{}-core laptop processor; ``all cores'' means \HwCores{} threads.
+The input is the clean test text of \SpeedBenchLangs{} languages (about
+\SpeedBenchCharsApprox{} characters, in Latin, Cyrillic, Devanagari,
+Hangul and CJK script). Every pass segments each language slice
+separately, and the time of every slice is recorded, so throughput per
+script comes from the same runs as the total. After one warm-up pass, a
+configuration runs whole passes for three minutes before it is timed; it
+then runs three repetitions, each of whole passes for at least thirty
+seconds, timed with Python's \texttt{time.perf\_counter} from the input
+string to the list of sentence end offsets. We report the median
+repetition and the range. Before the warm-up and before every
+repetition, the harness waits until the one-minute load average, minus
+an estimate of its own recent activity, is below 1.5. It refuses to run
+while the processor's turbo mode is off, its frequency is capped or its
+package power limit is lowered, and every record stores these power
+settings. A repetition is repeated if the wall clock and the performance
+counter disagree, which indicates that the machine was suspended.
+Latency is the median of 30 calls on a single string of 100 or 1,000
+characters taken from the English EWT test text, on one thread. Peak
+memory is the maximum resident set size of the worker process. Load time
+is measured in a fresh process and includes importing the inference
 libraries, reading the model and creating the inference session.
-% TODO(results): thread counts used for "all cores" and the batch size
-% chosen for each system; ONNX Runtime session options.
+
+SaT runs at the batch size with the smallest median time in a sweep over
+batch sizes for its precision and thread count; the sweep brackets the
+chosen batch size from both sides. Both systems use ONNX Runtime with
+one intra-operator thread per requested thread, one inter-operator
+thread and all graph optimizations. The common tools are timed on one
+thread on the slices of the languages they support, counting only the
+tool's own segmentation call.
 
 \section{Training details}
 % TODO: hyperparameters, schedule, data mixture, compute.
