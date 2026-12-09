@@ -55,11 +55,10 @@ per-channel 8-bit dynamic quantization, at a tuned batch size, all inside
 the pipeline that the student uses. We also run Punkt, PySBD, spaCy's
 sentencizer and senter, Stanza, UDPipe~1, nnsplit, Ersatz, blingfire and,
 for Russian and Spanish, anySeg
-\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire}.
+\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,anyseg}.
 Several of these tools were trained on the training splits of the
 treebanks we test on, which favours them on UD; the appendix lists the
 overlap per tool.
-% TODO(bib): anySeg entry; cite per tool once the bib entry exists.
 
 \paragraph{Speed.}
 Throughput is measured end to end, from an input string to sentence end
