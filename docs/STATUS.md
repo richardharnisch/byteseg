@@ -64,6 +64,18 @@ the test references run all 81 languages, so roughly 2 h (3l-sm fp32),
 Wednesday night, 12l-sm by Friday morning. On Thursday, after the
 timing, the 12l-sm remainder may run in daytime (uncapped, about twice
 as fast), paused for the student's quick speed check.
+Correction (04:39 UTC, 9 Dec, measured): the estimate above is wrong by a
+factor of about five. Since 22:58 UTC the cap is tighter (max_perf_pct 20,
+PL1 4 W, about 400 MHz per quiet.sh status), and the first six test cells
+of sat-3l-sm s256 fp32 ran at 1,037 chars/s (510,912 characters in 493 s).
+At that rate sat-3l-sm fp32 on test (about 58 MB clean plus corrupted)
+needs about 15 capped hours, int8pc about half, sat-12l-sm several nights.
+Revised order: nights keep running the test references in the queue
+order (they are free); every uncapped day after the timing is done (from
+Thu 10 or Fri 11) runs the remaining test references first, one heavy job
+at a time, where sat-3l-sm runs several times faster. The claim needs only
+the point-A references (sat-3l-sm fp32, int8pc) before the student's
+test run; sat-12l-sm (frontier context, point B) may finish later.
 
 Compute check: the research plan budgets 50 to 100 A100-hours for about
 25 training runs; the GTX 1660 SUPER is several times slower, so the run
