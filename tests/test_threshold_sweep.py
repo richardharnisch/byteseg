@@ -89,3 +89,44 @@ def test_refuses_test_split(export_dir, tmp_path):
         ts.main(["--export", str(export_dir), "--langs", "en",
                  "--evalsets-root", str(tmp_path), "--split", "test",
                  "--out", str(tmp_path / "x.json")])
+
+
+def test_apply_threshold_rule_and_refusals(export_dir, tmp_path):
+    import shutil
+    spec2 = importlib.util.spec_from_file_location(
+        "apply_threshold", ROOT / "scripts/final_eval/apply_threshold.py")
+    at = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(at)
+    exp = tmp_path / "export"
+    shutil.copytree(export_dir, exp)
+    grid = [0.2, 0.3, 0.5]
+    sweep = {"export": str(exp), "split": "dev", "exported_threshold": 0.5,
+             "grid": grid, "langs": ["en"], "datasets": ["ud"],
+             "macro": {"clean": {"0.2": 0.80, "0.3": 0.86, "0.5": 0.90},
+                       "sacrene": {"0.2": 0.60, "0.3": 0.54, "0.5": 0.30}}}
+    # means: 0.2 -> 0.70, 0.3 -> 0.70 (tie -> higher), 0.5 -> 0.60
+    sp = tmp_path / "sweep.json"
+    sp.write_text(json.dumps(sweep), encoding="utf-8")
+    assert at.main(["--export", str(exp), "--sweep", str(sp)]) == 0
+    sj = json.loads((exp / "student.json").read_text(encoding="utf-8"))
+    assert sj["threshold"] == 0.3 and sj["threshold_exported"] == 0.5
+    assert sj["threshold_selection"]["selected"] == 0.3
+    # idempotent with the same sweep
+    assert at.main(["--export", str(exp), "--sweep", str(sp)]) == 0
+    # another sweep is refused once re-thresholded
+    sweep2 = dict(sweep, grid=[0.2, 0.3, 0.5, 0.6])
+    sweep2["macro"] = {v: dict(m, **{"0.6": 0.0})
+                       for v, m in sweep["macro"].items()}
+    sp2 = tmp_path / "sweep2.json"
+    sp2.write_text(json.dumps(sweep2), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        at.main(["--export", str(exp), "--sweep", str(sp2)])
+    # a test-split sweep and a sweep of another export are refused
+    for bad in (dict(sweep, split="test"), dict(sweep, export=str(tmp_path))):
+        bp = tmp_path / "bad.json"
+        bp.write_text(json.dumps(bad), encoding="utf-8")
+        with pytest.raises(SystemExit):
+            at.main(["--export", str(exp), "--sweep", str(bp)])
+    # final_eval's bytestudent system then runs at the new threshold
+    system = fe.parse_system(f"bytestudent:{exp}")
+    assert system.threshold == 0.3
