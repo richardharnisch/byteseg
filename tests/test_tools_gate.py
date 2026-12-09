@@ -55,3 +55,12 @@ def test_nnsplit_load_uses_probed_code(monkeypatch):
     an._cache.pop("zh", None)
     an.load("default", "zh", None)
     assert loaded == ["zh"]
+
+
+def test_out_names_unique_for_tools_sharing_a_name():
+    sids = ["tool:spacy:sentencizer:spacy-3.8.18",
+            "tool:spacy:xx_sent_ud:spacy-3.8.18",
+            "tool:punkt:pretrained:nltk-3.10.4"]
+    names = [tg.out_name(s, sids) for s in sids]
+    assert names == ["spacy-sentencizer", "spacy-xx_sent_ud", "punkt"]
+    assert len(set(names)) == len(names)

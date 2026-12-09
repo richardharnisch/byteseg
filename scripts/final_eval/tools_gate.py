@@ -61,6 +61,16 @@ def supported_langs(cov, langs):
     return list(langs)
 
 
+def out_name(sid: str, all_sids: list[str]) -> str:
+    """File stem for a tool's comparison: the tool name ('punkt'), or
+    'tool-config' ('spacy-sentencizer', 'spacy-xx_sent_ud') when another
+    tool in the set has the same name, so no tool overwrites another's
+    files."""
+    parts = sid.split(":")
+    same = [s for s in all_sids if s.split(":")[1] == parts[1]]
+    return parts[1] if len(same) <= 1 else f"{parts[1]}-{parts[2]}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -80,14 +90,15 @@ def main(argv=None) -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for sid, cov in tool_dirs(Path(args.tools_root)):
+    tools = list(tool_dirs(Path(args.tools_root)))
+    for sid, cov in tools:
         if args.tools and sid not in args.tools:
             continue
         langs = supported_langs(cov, args.langs)
         if not langs:
             rows.append({"tool": sid, "langs": [], "error": "no supported language"})
             continue
-        name = sid.split(":")[1]
+        name = out_name(sid, [s for s, _ in tools])
         out = out_dir / f"{args.tag}__vs__{name}.json"
         cmd = [sys.executable, str(ROOT / "scripts/final_eval/compare.py"),
                "--a", args.student, "--b", sid, "--split", "dev",

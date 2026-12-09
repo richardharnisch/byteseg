@@ -1,0 +1,55 @@
+=== g1_fast byte-4x-t12l queued 2026-12-09T11:48:03Z commit dfb682affc489d968cce414e4b872e790dac6ea2
+=== byte-4x-t12l exported 2026-12-09T17:02:37Z
+=== refs61b paused 2026-12-09T17:02:37Z
+another run appears active (pid 56151); refusing to start
+=== dev eval exit 1 2026-12-09T17:02:37Z
+=== byte-4x-t12l vs fastsat:sat-3l-sm:s256:fp32: exit 1 2026-12-09T17:02:38Z
+REFUSING the comparison: the two systems do not cover the same (lang, dataset) cells (pass --allow-partial to compare the common grid anyway; the missing cells are then listed in the output JSON):
+  variant clean: 32 cell(s) present only for fastsat:sat-3l-sm:s256:fp32: ar/ersatz, ar/opus100, ar/ud, el/opus100, el/ud, fa/opus100, fa/ud, fi/opus100, fi/ud, he/opus100, he/ud, hi/ersatz, hi/opus100, hi/ud, it/opus100, it/ud, ja/ersatz, ja/opus100, ja/ud, ko/opus100, ko/ud, pl/ersatz, ta/ersatz, ta/opus100, ta/ud, th/opus100, tr/opus100, tr/ud, vi/opus100, vi/ud, zh/opus100, zh/ud
+  variant sacrene: 32 cell(s) present only for fastsat:sat-3l-sm:s256:fp32: ar/ersatz, ar/opus100, ar/ud, el/opus100, el/ud, fa/opus100, fa/ud, fi/opus100, fi/ud, he/opus100, he/ud, hi/ersatz, hi/opus100, hi/ud, it/opus100, it/ud, ja/ersatz, ja/opus100, ja/ud, ko/opus100, ko/ud, pl/ersatz, ta/ersatz, ta/opus100, ta/ud, th/opus100, tr/opus100, tr/ud, vi/opus100, vi/ud, zh/opus100, zh/ud
+=== byte-4x-t12l vs fastsat:sat-3l-sm:s256:int8pc: exit 1 2026-12-09T17:02:38Z
+REFUSING the comparison: the two systems do not cover the same (lang, dataset) cells (pass --allow-partial to compare the common grid anyway; the missing cells are then listed in the output JSON):
+  variant clean: 32 cell(s) present only for fastsat:sat-3l-sm:s256:int8pc: ar/ersatz, ar/opus100, ar/ud, el/opus100, el/ud, fa/opus100, fa/ud, fi/opus100, fi/ud, he/opus100, he/ud, hi/ersatz, hi/opus100, hi/ud, it/opus100, it/ud, ja/ersatz, ja/opus100, ja/ud, ko/opus100, ko/ud, pl/ersatz, ta/ersatz, ta/opus100, ta/ud, th/opus100, tr/opus100, tr/ud, vi/opus100, vi/ud, zh/opus100, zh/ud
+  variant sacrene: 32 cell(s) present only for fastsat:sat-3l-sm:s256:int8pc: ar/ersatz, ar/opus100, ar/ud, el/opus100, el/ud, fa/opus100, fa/ud, fi/opus100, fi/ud, he/opus100, he/ud, hi/ersatz, hi/opus100, hi/ud, it/opus100, it/ud, ja/ersatz, ja/opus100, ja/ud, ko/opus100, ko/ud, pl/ersatz, ta/ersatz, ta/opus100, ta/ud, th/opus100, tr/opus100, tr/ud, vi/opus100, vi/ud, zh/opus100, zh/ud
+=== refs61 resumed as refs61c 2026-12-09T17:02:38Z
+=== g1_fast byte-4x-t12l done 2026-12-09T17:02:38Z
+=== 2026-12-09T17:05:01Z rerun by the lead: the first dev eval collided with the driver's own dev phase (run_eval PID file), which has since finished
+=== g1_fast byte-4x-t12l queued 2026-12-09T17:05:01Z commit dfb682affc489d968cce414e4b872e790dac6ea2
+=== byte-4x-t12l exported 2026-12-09T17:05:01Z
+=== refs61b paused 2026-12-09T17:05:01Z
+cells: 0 evaluated, 84 skipped, 36 missing
+=== dev eval exit 0 2026-12-09T17:05:02Z
+=== byte-4x-t12l vs fastsat:sat-3l-sm:s256:fp32: exit 0 2026-12-09T17:05:05Z
+| hi | ersatz,opus100,ud | 62.80 | 77.56 | -14.76 | [-15.85, -13.72] |
+| it | opus100,ud | 3.01 | 58.22 | -55.21 | [-58.01, -52.34] |
+| ja | ersatz,opus100,ud | 40.12 | 75.56 | -35.43 | [-37.31, -33.62] |
+| ko | opus100,ud | 72.23 | 86.25 | -14.02 | [-15.05, -13.02] |
+| pl | ersatz,opus100,ud | 2.73 | 61.01 | -58.28 | [-59.38, -57.19] |
+| ru | ud | 6.42 | 52.07 | -45.65 | [-49.45, -41.72] |
+| ta | ersatz,opus100,ud | 59.13 | 78.78 | -19.65 | [-21.31, -18.07] |
+| th | opus100 | 6.53 | 48.26 | -41.73 | [-44.37, -39.06] |
+| tr | opus100,ud | 24.16 | 64.60 | -40.45 | [-42.82, -38.08] |
+| vi | opus100,ud | 6.17 | 50.81 | -44.65 | [-46.64, -42.71] |
+| zh | opus100,ud | 0.54 | 54.67 | -54.13 | [-56.04, -52.18] |
+
+
+JSON: /home/richard/sat-cascade-src/results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json
+markdown: /home/richard/sat-cascade-src/results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.md
+=== byte-4x-t12l vs fastsat:sat-3l-sm:s256:int8pc: exit 0 2026-12-09T17:05:08Z
+| hi | ersatz,opus100,ud | 62.80 | 77.58 | -14.78 | [-15.87, -13.74] |
+| it | opus100,ud | 3.01 | 57.62 | -54.61 | [-57.43, -51.75] |
+| ja | ersatz,opus100,ud | 40.12 | 75.39 | -35.27 | [-37.13, -33.46] |
+| ko | opus100,ud | 72.23 | 86.29 | -14.06 | [-15.10, -13.03] |
+| pl | ersatz,opus100,ud | 2.73 | 60.81 | -58.08 | [-59.18, -56.99] |
+| ru | ud | 6.42 | 51.74 | -45.32 | [-49.22, -41.40] |
+| ta | ersatz,opus100,ud | 59.13 | 78.94 | -19.81 | [-21.49, -18.22] |
+| th | opus100 | 6.53 | 48.23 | -41.70 | [-44.33, -39.00] |
+| tr | opus100,ud | 24.16 | 64.31 | -40.16 | [-42.56, -37.80] |
+| vi | opus100,ud | 6.17 | 50.58 | -44.41 | [-46.43, -42.48] |
+| zh | opus100,ud | 0.54 | 54.83 | -54.29 | [-56.24, -52.29] |
+
+
+JSON: /home/richard/sat-cascade-src/results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_int8pc.json
+markdown: /home/richard/sat-cascade-src/results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_int8pc.md
+=== refs61 resumed as refs61c 2026-12-09T17:05:08Z
+=== g1_fast byte-4x-t12l done 2026-12-09T17:05:08Z

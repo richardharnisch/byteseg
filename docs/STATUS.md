@@ -415,6 +415,27 @@ So for this student, the exported threshold costs about 12 sacrene
 points and almost nothing on clean text, and the noisy gap to SaT is
 about half calibration and half signal.
 
+byte-w120-t3l (19:19 UTC; trained 17:04-19:18 at `dfb682a`, threshold
+0.60, criterion best 0.9486):
+- G1 clean: 82.86, -6.70 [-7.09, -6.43]; sacrene: 18.06, -46.53
+  [-47.37, -46.02]. It fails G1.
+- Width 120 instead of 96 gains +0.12 clean over byte-4x-t3l and loses
+  0.41 sacrene, so the wider convolution does not help. Under D36 it
+  cannot be the final variant: it is 2.52 below hash on clean and 22.57
+  below on sacrene.
+- Tools gate, clean: it beats 9 of 10 tools (Punkt +2.23 [1.86, 2.62]);
+  anySeg -2.30 [-4.74, 0.28].
+- The D34 decision now waits only on byte-4x-hash2-t3l. It started at
+  19:19 UTC; result about 20:45 UTC.
+- `tools_gate.py` wrote both spaCy tools to the same `__vs__spacy.*`
+  file, so the sentencizer's comparison file was overwritten. The
+  summary rows were unaffected, since they are kept in memory.
+  - Fix: a tool that shares its name with another is written as
+    `<tool>-<config>` (test added).
+  - All four gates were rerun into the same directory (deterministic,
+    seed 0), and their summaries were compared with the committed ones.
+  - The old `__vs__spacy.*` files stay; they hold xx_sent_ud.
+
 **D35 (16:31 UTC, 9 Dec, before any 81-language student exists): the
 final student's decision threshold.**
 

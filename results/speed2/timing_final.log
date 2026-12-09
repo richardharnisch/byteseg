@@ -249,3 +249,6 @@ wrote results/speed2/timing_d31/summary__paper.json; failures: []
 === timing '--preset paper --reps 3 --timing-dir results/speed2/timing_d31 --bytestudent results/speed2/bytestudents/byte-4x-hash-t3l' exit 0 2026-12-09T17:19:24Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.71 3.57 3.65
 === paper_timing.sh done 2026-12-09T17:19:24Z; accuracy workers resume
 === timing_block4 done 2026-12-09T17:19:24Z
+=== timing_block5 queued 2026-12-09T18:32:13Z: byte-w120-t3l byte-4x-hash2-t3l
+=== timing_block5.sh (PID 466197) stopped by the lead 2026-12-09T19:24:49Z while it waited (nothing pulled or timed): replaced by timing_block5b.sh, which waits for the 07:00 UTC window instead of refusing after 21:30 (hash2 runs at 0.58 s/step beside the labeller, so its export lands around 21:30 UTC)
+=== timing_block5 queued 2026-12-09T19:24:50Z: byte-w120-t3l byte-4x-hash2-t3l
