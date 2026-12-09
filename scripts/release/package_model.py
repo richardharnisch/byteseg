@@ -162,6 +162,9 @@ untrained: random-init weights, for packaging and speed tests only).
 def byte_model_card(cfg_doc: dict) -> str:
     s = cfg_doc["student"]
     a = s["arch"]
+    hash_row = ("" if s["variant"] != "hash" else
+                f"\n| hashed byte n-grams (orders / buckets / dim) | "
+                f"{a['hash_orders']} / {a['hash_buckets']} / {a['hash_dim']} |")
     return f"""# microsplit byte student segmenter `{s['name']}`
 
 Sentence segmentation model of the `microsplit` inference package
@@ -178,7 +181,7 @@ the Python and CLI API are the same as the subword model's.
 |---|---|
 | architecture | ByteFC byte-level dilated-conv residual stack (`{s['architecture']}`) |
 | variant | `{s['variant']}` |
-| dim / width / dilations | {a['dim']} / {a['width']} / {a['dilations']} |
+| dim / width / dilations | {a['dim']} / {a['width']} / {a['dilations']} |{hash_row}
 | receptive field (bytes) | {s['receptive_field']} |
 | inference window / batch | {s['params']['inf_win']} bytes / {s['params']['batch']} windows |
 | precision | {cfg_doc['precision']} (ONNX, CPUExecutionProvider) |
@@ -248,14 +251,20 @@ def load_byte_student_doc(d: Path) -> dict:
     for key in ("receptive_field", "threshold", "variant"):
         if key not in doc:
             raise SystemExit(f"{p}: missing {key}")
-    if doc["variant"] not in ("res", "gate"):
+    if doc["variant"] not in ("res", "gate", "hash"):
         raise SystemExit(f"{p}: unknown variant {doc['variant']!r}")
     dil = [int(x) for x in arch["dilations"]]
     rf = int(doc["receptive_field"])
-    if rf != 1 + 2 * sum(dil):
+    want = 1 + 2 * sum(dil)
+    if doc["variant"] == "hash":     # n-gram reach, both sides (D34)
+        orders = [int(n) for n in arch.get("hash_orders", ())]
+        if not orders:
+            raise SystemExit(f"{p}: variant 'hash' without arch.hash_orders")
+        want += 2 * (max(orders) - 1)
+    if rf != want:
         raise SystemExit(
-            f"{p}: receptive_field {rf} does not match dilations {dil} "
-            f"(receptive field {1 + 2 * sum(dil)}); refusing to package")
+            f"{p}: receptive_field {rf} does not match arch {arch} "
+            f"(receptive field {want}); refusing to package")
     return doc
 
 
@@ -309,7 +318,13 @@ def package_byte(args, out: Path) -> None:
             "variant": str(doc["variant"]),
             "arch": {"dim": int(doc["arch"]["dim"]),
                      "width": int(doc["arch"]["width"]),
-                     "dilations": [int(x) for x in doc["arch"]["dilations"]]},
+                     "dilations": [int(x) for x in doc["arch"]["dilations"]],
+                     # D34 hash variant: the n-gram table's shape (the
+                     # hash itself runs inside model.onnx)
+                     **({"hash_orders": [int(n) for n in doc["arch"]["hash_orders"]],
+                         "hash_buckets": int(doc["arch"]["hash_buckets"]),
+                         "hash_dim": int(doc["arch"]["hash_dim"])}
+                        if doc["variant"] == "hash" else {})},
             "receptive_field": int(doc["receptive_field"]),
             "params": {"inf_win": int(inf_win),
                        "batch": BYTE_DEFAULT_BATCH},

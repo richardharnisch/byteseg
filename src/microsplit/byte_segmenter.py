@@ -67,7 +67,22 @@ __all__ = ["ByteSegmenter"]
 
 STUDENT_FILE = "student.json"
 ARCHITECTURE = "bytefc"
-VARIANTS = ("res", "gate")
+VARIANTS = ("res", "gate", "hash")
+
+
+def expected_receptive_field(variant: str, arch: dict) -> int:
+    """The receptive field a ByteFC export must declare: 1 + sum((3-1)*d)
+    over the dilations; the "hash" variant (D34) adds its n-gram reach
+    (max order - 1 bytes to the left) on both sides, as
+    byte_student.ByteStudentConfig.receptive_field does."""
+    dil = [int(d) for d in arch["dilations"]]
+    rf = 1 + 2 * sum(dil)
+    if variant == "hash":
+        orders = [int(n) for n in arch.get("hash_orders", ())]
+        if not orders:
+            raise ValueError("variant 'hash' without arch.hash_orders")
+        rf += 2 * (max(orders) - 1)
+    return rf
 DEFAULT_BATCH = 8           # students.StudentS3 / OnnxByteStudent default
 ONNX_INPUT = "bytes"        # students.export_bytefc_onnx input name
 
@@ -188,12 +203,12 @@ class ByteSegmenter:
         # config whose declared receptive field disagrees with its arch
         # (the same refusal byte_student.load_checkpoint makes on the
         # checkpoint side)
-        if rf != 1 + 2 * sum(dilations):
+        want_rf = expected_receptive_field(student["variant"], arch)
+        if rf != want_rf:
             raise ValueError(
                 f"{cfg_path}: student.receptive_field {rf} does not match "
-                f"arch dilations {dilations!r} (receptive field "
-                f"{1 + 2 * sum(dilations)}); refusing to run a model whose "
-                "metadata does not match its architecture")
+                f"arch {arch!r} (receptive field {want_rf}); refusing to "
+                "run a model whose metadata does not match its architecture")
 
         self.safe = safe_margin(rf)
         self.overlap = inf_overlap(self.safe)

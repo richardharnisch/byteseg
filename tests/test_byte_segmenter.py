@@ -140,12 +140,16 @@ def byte_dirs(tmp_path_factory) -> dict:
     packaged (fp32, inf_win 256) like the release flow."""
     base = tmp_path_factory.mktemp("byte")
     out: dict = {}
-    for variant in ("res", "gate"):
+    for variant in ("res", "gate", "hash"):
         vdir = base / variant
         vdir.mkdir()
+        # D34: the hashed byte n-gram variant (tiny table; the n-gram reach
+        # widens the declared receptive field on both sides)
+        hash_kw = (dict(hash_orders=(3, 4), hash_buckets=4099, hash_dim=8)
+                   if variant == "hash" else {})
         cfg = bs.ByteStudentConfig(name=f"byte_q34_{variant}", dim=16,
                                    width=24, dilations=DILATIONS,
-                                   variant=variant)
+                                   variant=variant, **hash_kw)
         model = bs.build_model(cfg, seed=0).eval()
         ckpt = vdir / "best.pt"
         bs.save_checkpoint(model, cfg, ckpt, threshold=0.5)
@@ -193,7 +197,7 @@ def _assert_parity(seg, stu, text: str) -> float:
 # ---------------------------------------------------------------------------
 # 2. parity (the acceptance core)
 # ---------------------------------------------------------------------------
-@pytest.mark.parametrize("variant", ["res", "gate"])
+@pytest.mark.parametrize("variant", ["res", "gate", "hash"])
 def test_parity_edge_and_multibyte_texts(byte_dirs, variant):
     """ByteSegmenter == OnnxByteStudent at threshold 0.5, threads 1, on
     edge/multi-byte texts (max abs difference per variant reported by
@@ -212,7 +216,7 @@ def test_parity_edge_and_multibyte_texts(byte_dirs, variant):
     assert maxd <= TOL
 
 
-@pytest.mark.parametrize("variant", ["res", "gate"])
+@pytest.mark.parametrize("variant", ["res", "gate", "hash"])
 def test_parity_median_threshold_yields_boundaries(byte_dirs, variant):
     """Same parity at a threshold that yields boundaries on random
     weights: the median candidate probability over the parity texts."""
@@ -237,7 +241,7 @@ def test_parity_median_threshold_yields_boundaries(byte_dirs, variant):
     assert maxd <= TOL
 
 
-@pytest.mark.parametrize("variant", ["res", "gate"])
+@pytest.mark.parametrize("variant", ["res", "gate", "hash"])
 def test_parity_threads2(byte_dirs, variant):
     """Parity once at threads 2 (both sides)."""
     entry = byte_dirs[variant]
