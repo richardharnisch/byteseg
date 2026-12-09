@@ -185,6 +185,11 @@
       "b": "student:syn/student_a"
      }
     ]
+   },
+   "repro": {
+    "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
+    "sacrene": "results/sateval/compare/referee_sat3l_sacrene.json",
+    "model": "sat-3l"
    }
   },
   "figures": {
@@ -312,6 +317,12 @@
     "table": "ablations",
     "synthetic": true,
     "sha256": "126d9ed8bd75aeef9a957cad5c3be430b856aaeeaa476e16f8ab12dd61f3fe4a"
+   },
+   {
+    "path": "paper/tables/repro.tex",
+    "table": "repro",
+    "synthetic": false,
+    "sha256": "592d4b53dc9cc4f3aeb5e65c36ddc4c7a3bef9e8e51780e4b690e9e5a4c89cfb"
    }
   ],
   "figures": [

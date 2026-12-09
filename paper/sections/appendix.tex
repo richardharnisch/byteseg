@@ -10,12 +10,8 @@ scores a corrupted macro F1 of \ReproCorrOurs{} on the
 \ReproLangs{} reproduction languages, against \ReproCorrReleased{} in
 the authors' released results; \ReproCorrLangsWithin{} of
 \ReproLangs{} languages are within half a point.
-% TODO(results): per-cell table of SaT-3L (threshold 0.025) on the 28
-% corrupted cells of the ten reproduction languages: released, Perl Moses
-% without escaping, sacremoses without escaping
-% (results/sateval/compare/referee_sat3l_{mosesne,sacrene}.json; D16, D19),
-% with the two artefacts of the Perl build (split viramas, joined Korean
-% words) counted on the UD files.
+Table~\ref{tab:repro} lists every cell.
+\input{tables/repro}
 
 \section{Speed protocol details}
 \label{app:speed}

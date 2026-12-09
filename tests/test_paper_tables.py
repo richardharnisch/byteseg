@@ -574,6 +574,162 @@ def test_ablations_from_compare_files(tmp_path):
             ) in row
 
 
+# ------------------------------------------------------------- repro table
+REPRO_RELEASED = {                    # (lang, corpus) -> released F1
+    ("de", "ud"): 0.6267, ("de", "opus100"): 0.5334,
+    ("de", "ersatz"): 0.6134, ("en", "ud"): 0.5666,
+    ("en", "opus100"): 0.6893,
+}
+
+
+def write_repro_compare(compare_dir: Path, name: str, *,
+                        ours: dict, macro_ours: float,
+                        released: dict, macro_released: float,
+                        macro_delta: float, model: str = "sat-3l") -> Path:
+    """A compare file in the shape of compare_released.py's output (the
+    two referee files under results/sateval/compare/): the subset the
+    repro table reads -- per-cell ours/released/delta (a cell's delta is
+    ours minus released, as compare_released.py records it) and the
+    macros of the corrupted variant."""
+    cells = []
+    for (lang, corpus), ours_f1 in ours.items():
+        released_f1 = released[(lang, corpus)]
+        cells.append({
+            "lang": lang, "dataset": f"{corpus}-corrupted-asr",
+            "released_key": f"{corpus}-corrupted-asr",
+            "ours": ours_f1, "released": released_f1,
+            "delta": ours_f1 - released_f1,
+        })
+    doc = {
+        "datasets": list(DATASETS), "our_metric": "f1",
+        "released_metric": "u", "units": "F1 values are fractions on the "
+        "0-1 scale", "within_points": 0.005,
+        "models": {model: {
+            "released_stem": model,
+            "variants": {"corrupted": {
+                "our_cells": len(cells), "n_cells": len(cells),
+                "macro_ours": macro_ours, "macro_released": macro_released,
+                "macro_delta": macro_delta, "cells": cells,
+            }},
+        }},
+    }
+    p = compare_dir / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    return p
+
+
+def repro_config(mosesne: str, sacrene: str) -> dict:
+    """A config whose only table is repro, with inputs.kind 'results' and
+    results roots that do not exist: the repro table never reads the
+    shared input tree, whatever inputs.kind is."""
+    return {
+        "threads": {"one": 1, "all_cores": 4},
+        "datasets": list(DATASETS),
+        "inputs": {"kind": "results",
+                   "results": {"cells_root": "results/final/test",
+                               "compare_dir": "results/final/compare",
+                               "timing_dir": "results/speed2/timing"}},
+        "tables": {"repro": {"mosesne": mosesne, "sacrene": sacrene,
+                              "model": "sat-3l"}},
+    }
+
+
+def test_repro_table_from_two_compare_files(tmp_path):
+    """The repro table builds from two tiny compare files in the
+    compare_released.py shape -- although inputs.kind is 'results' and
+    those roots do not exist, because it always reads committed files --
+    with one row per cell sorted by language then ud, opus100, ersatz,
+    one known cell's formatted values, the macro row and no SYNTHETIC
+    marker."""
+    compare_dir = tmp_path / "results" / "sateval" / "compare"
+    moses_ours = {("de", "ud"): 0.6438, ("de", "opus100"): 0.5318,
+                  ("de", "ersatz"): 0.6139, ("en", "ud"): 0.5780,
+                  ("en", "opus100"): 0.6922}
+    sacre_ours = {("de", "ud"): 0.6438, ("de", "opus100"): 0.5312,
+                  ("de", "ersatz"): 0.6139, ("en", "ud"): 0.5780,
+                  ("en", "opus100"): 0.6917}
+    write_repro_compare(compare_dir, "referee_mosesne.json",
+                        ours=moses_ours, macro_ours=0.6220,
+                        released=REPRO_RELEASED, macro_released=0.6040,
+                        macro_delta=0.0180)
+    write_repro_compare(compare_dir, "referee_sacrene.json",
+                        ours=sacre_ours, macro_ours=0.6118,
+                        released=REPRO_RELEASED, macro_released=0.6040,
+                        macro_delta=0.0078)
+    out = tmp_path / "tables"
+    entries = mt.generate_tables(
+        repro_config("results/sateval/compare/referee_mosesne.json",
+                     "results/sateval/compare/referee_sacrene.json"),
+        tmp_path, out)
+    assert [e["table"] for e in entries] == ["repro"]
+    assert entries[0]["path"] == "paper/tables/repro.tex"
+    assert entries[0]["synthetic"] is False
+    tex = (out / "repro.tex").read_text(encoding="utf-8")
+    # never synthetic; the header says it always reads committed files
+    assert "SYNTHETIC" not in tex
+    assert "GENERATED FILE -- DO NOT EDIT BY HAND." in tex
+    assert "does not depend on inputs.kind" in tex
+    assert "always reads the two committed compare files" in tex
+    for name in ("referee_mosesne.json", "referee_sacrene.json"):
+        assert f"results/sateval/compare/{name}  sha256=" in tex
+    # a single-column float, not a table*
+    assert "\\begin{table}[t]" in tex
+    assert "\\begin{table*}" not in tex
+    assert "\\label{tab:repro}" in tex
+    # one row per cell (5 cells), sorted by language then ud, opus100,
+    # ersatz -- NOT the alphabetical ersatz, opus100, ud
+    rows = [ln for ln in tex.splitlines()
+            if re.match(r"^[a-z]+ & (UD|OPUS-100|Ersatz) & ", ln)]
+    assert len(rows) == 5
+    assert [tuple(r.split(" & ")[:2]) for r in rows] == [
+        ("de", "UD"), ("de", "OPUS-100"), ("de", "Ersatz"),
+        ("en", "UD"), ("en", "OPUS-100")]
+    # one known cell, formatted by fmt_f1 / fmt_diff, never inline
+    key = ("en", "opus100")
+    assert rows[-1] == (
+        f"en & OPUS-100 & {mt.fmt_f1(REPRO_RELEASED[key])} & "
+        f"{mt.fmt_f1(moses_ours[key])} & {mt.fmt_f1(sacre_ours[key])} & "
+        f"{mt.fmt_diff(sacre_ours[key] - REPRO_RELEASED[key])} \\\\")
+    # the macro row: released, Perl Moses, sacremoses and the sacremoses
+    # minus released difference, copied from the two files (the label
+    # spans the Lang and Corpus columns to keep the table one column wide)
+    macro = [ln for ln in tex.splitlines()
+             if ln.startswith("\\multicolumn{2}{l}{Macro}")][0]
+    assert macro == (f"\\multicolumn{{2}}{{l}}{{Macro}} & "
+                     f"{mt.fmt_f1(0.6040)} & "
+                     f"{mt.fmt_f1(0.6220)} & {mt.fmt_f1(0.6118)} & "
+                     f"{mt.fmt_diff(0.0078)} \\\\")
+    # the caption: sat-3l at threshold 0.025, corrupted variants, the
+    # paper uses the sacremoses build
+    assert "sat-3l model at threshold 0.025" in tex
+    assert "corrupted variants" in tex
+    assert "with sacremoses, which the paper uses" in tex
+
+
+def test_repro_released_mismatch_raises(tmp_path):
+    """The released F1 of every cell must be identical in the two compare
+    files; a mismatch is an error naming the cell and both files."""
+    compare_dir = tmp_path / "results" / "sateval" / "compare"
+    cell = {("de", "ud"): 0.6438}
+    write_repro_compare(compare_dir, "referee_mosesne.json", ours=cell,
+                        macro_ours=0.6220,
+                        released={("de", "ud"): 0.6267},
+                        macro_released=0.6267, macro_delta=0.0180)
+    write_repro_compare(compare_dir, "referee_sacrene.json", ours=cell,
+                        macro_ours=0.6118,
+                        released={("de", "ud"): 0.6268},   # differs
+                        macro_released=0.6267, macro_delta=0.0078)
+    with pytest.raises(
+            ValueError,
+            match=r"cell de/ud.*released F1 differs between "
+                   r"results/sateval/compare/referee_mosesne.json"):
+        mt.generate_tables(
+            repro_config("results/sateval/compare/referee_mosesne.json",
+                         "results/sateval/compare/referee_sacrene.json"),
+            tmp_path, tmp_path / "out")
+
+
 # ------------------------------------------------------------------- figures
 def test_pareto_front_and_vertices():
     # both coordinates are maximised: faster AND more accurate is better
@@ -1091,4 +1247,50 @@ def test_real_repo_manifest_names_every_generated_file():
                  for p in (REPO / "paper" / d).iterdir()
                  if p.is_file() and p.name != "README.md"}
     assert committed == named
-    assert all(entry["synthetic"] for entry in mt.manifest_entries(doc))
+    # every generated output is a synthetic placeholder except the repro
+    # table, which always reads the two committed compare files
+    for entry in mt.manifest_entries(doc):
+        assert entry["synthetic"] == (entry.get("table") != "repro")
+
+
+def test_real_repo_repro_table_matches_generator(tmp_path):
+    """The committed config entry points at the two committed referee
+    compare files, and the committed paper/tables/repro.tex is exactly
+    what the generator produces from them: 28 cell rows and the macro row
+    of the two builds against the released results."""
+    doc = mt.load_config(REPO / "paper" / "generated.json")
+    cfg = doc["config"]["tables"]["repro"]
+    assert cfg == {
+        "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
+        "sacrene": "results/sateval/compare/referee_sat3l_sacrene.json",
+        "model": "sat-3l"}
+    for key in ("mosesne", "sacrene"):
+        assert (REPO / cfg[key]).is_file()
+    entries = mt.generate_tables(doc["config"], REPO, tmp_path / "tables")
+    repro = [e for e in entries if e["table"] == "repro"][0]
+    assert repro["synthetic"] is False
+    regen = (tmp_path / "tables" / "repro.tex").read_text(encoding="utf-8")
+    committed = (REPO / "paper" / "tables" / "repro.tex").read_text(
+        encoding="utf-8")
+    assert regen == committed
+    # 28 cell rows, sorted by language then ud, opus100, ersatz
+    rows = [ln for ln in committed.splitlines()
+            if re.match(r"^[a-z]+ & (UD|OPUS-100|Ersatz) & ", ln)]
+    assert len(rows) == 28
+    assert [tuple(r.split(" & ")[:2]) for r in rows][:6] == [
+        ("de", "UD"), ("de", "OPUS-100"), ("de", "Ersatz"),
+        ("en", "UD"), ("en", "OPUS-100"), ("en", "Ersatz")]
+    # the macro row pins the two builds against the released results
+    mos = json.loads((REPO / cfg["mosesne"]).read_text("utf-8"))
+    sac = json.loads((REPO / cfg["sacrene"]).read_text("utf-8"))
+    mcor = mos["models"]["sat-3l"]["variants"]["corrupted"]
+    scor = sac["models"]["sat-3l"]["variants"]["corrupted"]
+    assert len(scor["cells"]) == 28
+    macro = [ln for ln in committed.splitlines()
+             if ln.startswith("\\multicolumn{2}{l}{Macro}")][0]
+    assert macro == (
+        f"\\multicolumn{{2}}{{l}}{{Macro}} & "
+        f"{mt.fmt_f1(scor['macro_released'])} & "
+        f"{mt.fmt_f1(mcor['macro_ours'])} & "
+        f"{mt.fmt_f1(scor['macro_ours'])} & "
+        f"{mt.fmt_diff(scor['macro_delta'])} \\\\")

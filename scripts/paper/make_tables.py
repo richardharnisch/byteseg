@@ -46,7 +46,12 @@ PAPER_DIR = REPO_ROOT / "paper"
 GENERATED_JSON = PAPER_DIR / "generated.json"
 TABLES_DIR = PAPER_DIR / "tables"
 
-TABLE_NAMES = ("main", "speed", "baselines", "perlang", "ablations")
+TABLE_NAMES = ("main", "speed", "baselines", "perlang", "ablations", "repro")
+# repro is the one table that never reads the shared input tree: it always
+# reads the committed compare files named in its own config entry,
+# whatever inputs.kind is, so it is never built from the synthetic
+# placeholder tree and never marked SYNTHETIC (see build_repro)
+REAL_INPUT_TABLES = frozenset({"repro"})
 VARIANTS = ("clean", "corrupted")          # cell variants (corrupted = "noisy")
 VARIANT_LABELS = {"clean": "clean", "corrupted": "noisy"}
 # compare.py's --seed default; per-variant bootstrap seed = --seed + the
@@ -1070,12 +1075,24 @@ def _validate_ablations(cfg: dict) -> None:
         _require(row, ("compare",), f"config tables.ablations.rows[{i}]")
 
 
+def _validate_repro(cfg: dict) -> None:
+    _require(cfg, ("mosesne", "sacrene", "model"), "config tables.repro")
+    for key in ("mosesne", "sacrene"):
+        if not isinstance(cfg[key], str) or not cfg[key]:
+            raise ValueError(f"config tables.repro.{key} must be a "
+                             "non-empty path of a committed compare file")
+    if not isinstance(cfg["model"], str) or not cfg["model"]:
+        raise ValueError("config tables.repro.model must be a non-empty "
+                         "model name")
+
+
 TABLE_VALIDATORS = {
     "main": _validate_main,
     "speed": _validate_speed,
     "baselines": _validate_baselines,
     "perlang": _validate_perlang,
     "ablations": _validate_ablations,
+    "repro": _validate_repro,
 }
 
 
@@ -1595,12 +1612,152 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
     return "\n".join(out)
 
 
+# -- reproduction table (appendix, column) -----------------------------------
+
+REPRO_CORPUS_ORDER = ("ud", "opus100", "ersatz")
+# cell datasets are named '<corpus>-corrupted-asr' (compare_released.py);
+# within a language the table orders them ud, opus100, ersatz -- NOT
+# alphabetically
+REPRO_CORPUS_LABELS = {"ud": "UD", "opus100": "OPUS-100", "ersatz": "Ersatz"}
+
+
+def _repro_corpus(dataset: str) -> tuple[int, str]:
+    """(row order, column label) of a cell's dataset name; an unknown
+    corpus is an error, never a guess."""
+    stem = dataset.split("-", 1)[0]
+    if stem not in REPRO_CORPUS_ORDER:
+        raise ValueError(
+            f"repro table: cell dataset {dataset!r} is not one of the "
+            f"known corpora {list(REPRO_CORPUS_ORDER)} (expected dataset "
+            "names such as 'ud-corrupted-asr', as compare_released.py "
+            "writes them)")
+    return REPRO_CORPUS_ORDER.index(stem), REPRO_CORPUS_LABELS[stem]
+
+
+def _repro_corrupted(doc: dict, model: str, name: str) -> dict:
+    """The corrupted variant of the model's entry in a compare file, with
+    a precise error when the model or the variant is missing -- never an
+    empty table."""
+    models = doc.get("models")
+    if not isinstance(models, dict) or model not in models:
+        held = sorted(models) if isinstance(models, dict) else []
+        raise ValueError(
+            f"{name}: the compare file holds no model {model!r}"
+            + (f" (its models are {held})" if held else ""))
+    variants = models[model].get("variants")
+    if not isinstance(variants, dict) or "corrupted" not in variants:
+        raise ValueError(
+            f"{name}: model {model!r} has no corrupted variant (expected "
+            "a compare file of the corrupted cells, as "
+            "compare_released.py writes it)")
+    return variants["corrupted"]
+
+
+def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """Reproduction table (appendix, column): every (language, corpus) cell
+    of the corrupted-benchmark reproduction with SaT's sat-3l at threshold
+    0.025 -- the released F1, the F1 on our two rebuilds of the corrupted
+    sets without HTML escaping (the Perl Moses build and the sacremoses
+    build) and the sacremoses minus released difference -- plus
+    the final language-macro row.  UNLIKE EVERY OTHER TABLE this one never
+    reads the shared input tree: it always reads the two committed compare
+    files named in config.tables.repro, whatever inputs.kind is
+    (generate_tables hands it an Inputs rooted at the repository root), so
+    it is never built from the synthetic placeholder tree and never
+    marked SYNTHETIC.  The released F1 of every cell must be identical in
+    the two files; the builder asserts it."""
+    model = cfg["model"]
+    mos = _repro_corrupted(inputs.compare(cfg["mosesne"]), model,
+                           cfg["mosesne"])
+    sac = _repro_corrupted(inputs.compare(cfg["sacrene"]), model,
+                           cfg["sacrene"])
+    for where, var in ((cfg["mosesne"], mos), (cfg["sacrene"], sac)):
+        _require(var, ("cells", "macro_ours", "macro_released",
+                       "macro_delta"), where)
+    cells_mos = {(c["lang"], c["dataset"]): c for c in mos["cells"]}
+    cells_sac = {(c["lang"], c["dataset"]): c for c in sac["cells"]}
+    if set(cells_mos) != set(cells_sac):
+        extra = sorted(set(cells_mos) ^ set(cells_sac))
+        raise ValueError(
+            f"repro table: {cfg['mosesne']} and {cfg['sacrene']} cover "
+            "different cells ("
+            + ", ".join(f"{l}/{d}" for l, d in extra)
+            + "); the table needs the same (language, dataset) grid")
+    if mos["macro_released"] != sac["macro_released"]:
+        raise ValueError(
+            f"repro table: the released macro F1 differs between "
+            f"{cfg['mosesne']} ({mos['macro_released']!r}) and "
+            f"{cfg['sacrene']} ({sac['macro_released']!r}); the released "
+            "results must be identical in both compare files")
+    rows = []
+    for lang, dataset in sorted(
+            cells_sac, key=lambda k: (k[0], _repro_corpus(k[1])[0])):
+        m, s = cells_mos[(lang, dataset)], cells_sac[(lang, dataset)]
+        if m["released"] != s["released"]:
+            raise ValueError(
+                f"repro table: cell {lang}/{dataset}: the released F1 "
+                f"differs between {cfg['mosesne']} ({m['released']!r}) "
+                f"and {cfg['sacrene']} ({s['released']!r}); the released "
+                "value of every cell must be identical in both compare "
+                "files")
+        rows.append(
+            f"{tex_escape(lang)} & {_repro_corpus(dataset)[1]} & "
+            f"{fmt_f1(s['released'])} & {fmt_f1(m['ours'])} & "
+            f"{fmt_f1(s['ours'])} & {fmt_diff(s['delta'])} \\\\")
+    body = "\n".join([
+        _header("repro", inputs, extra=[
+            "Unlike every other table this one does not depend on "
+            "inputs.kind: it",
+            "always reads the two committed compare files named in",
+            "config.tables.repro, so it is never built from the synthetic",
+            "placeholder tree.",
+        ]),
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\footnotesize",
+        "\\setlength{\\tabcolsep}{3pt}",
+        "\\begin{tabular}{llrrrr}",
+        "\\toprule",
+        # 'Lang' (as the perlang table) and the stacked 'Perl Moses' header
+        # keep the six columns within the ACL \\columnwidth (the full
+        # headers 'Language' and 'Perl Moses' make the tabular 65 pt too
+        # wide); the macro label then spans the Lang and Corpus columns
+        "Lang & Corpus & Released & \\shortstack{Perl\\\\Moses} & "
+        "sacremoses & $\\Delta$ \\\\",
+        "\\midrule",
+        "\n".join(rows),
+        "\\midrule",
+        f"\\multicolumn{{2}}{{l}}{{Macro}} & {fmt_f1(sac['macro_released'])}"
+        f" & {fmt_f1(mos['macro_ours'])} & {fmt_f1(sac['macro_ours'])} & "
+        f"{fmt_diff(sac['macro_delta'])} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{Every cell of the corrupted-benchmark reproduction with "
+        f"SaT's {tex_escape(model)} model at threshold 0.025 on the "
+        "corrupted variants of the three corpora: the F1 of the authors' "
+        "released results and on our two rebuilds of the corrupted sets "
+        "(Moses tokenization without HTML escaping, punctuation tokens "
+        "removed, detokenization), with the Perl tokenizer, which splits "
+        "Devanagari conjuncts and joins Korean words, and with "
+        "sacremoses, which the paper uses. "
+        "$\\Delta$ is the sacremoses build minus the released "
+        "results. The final row is the language macro (per-language mean "
+        "over the corpora, macro over the languages) as recorded in the "
+        "comparison files.}",
+        "\\label{tab:repro}",
+        "\\end{table}",
+        "",
+    ])
+    return body
+
+
 BUILDERS = {
     "main": build_main,
     "speed": build_speed,
     "baselines": build_baselines,
     "perlang": build_perlang,
     "ablations": build_ablations,
+    "repro": build_repro,
 }
 
 
@@ -1615,9 +1772,19 @@ def generate_tables(config: dict, root: Path, out_dir: Path) -> list[dict]:
         if name not in config["tables"]:
             continue
         TABLE_VALIDATORS[name](config["tables"][name])
-        with tempfile.TemporaryDirectory(prefix="tables_inputs_") as td:
-            inputs = resolve_inputs(config, root, Path(td))
+        if name in REAL_INPUT_TABLES:
+            # a table that always reads committed files named by its own
+            # config entry, independent of inputs.kind: no shared input
+            # tree to materialize, and never synthetic (see build_repro)
+            inputs = Inputs(cells_root=root, compare_dir=root,
+                            timing_dir=root, synthetic=False, seed=None,
+                            root=root)
             content = BUILDERS[name](config["tables"][name], inputs, config)
+        else:
+            with tempfile.TemporaryDirectory(prefix="tables_inputs_") as td:
+                inputs = resolve_inputs(config, root, Path(td))
+                content = BUILDERS[name](config["tables"][name], inputs,
+                                         config)
         rel = f"paper/tables/{name}.tex"
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{name}.tex").write_text(content, encoding="utf-8")

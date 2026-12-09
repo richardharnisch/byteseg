@@ -97,6 +97,12 @@ contain a single number that differs from the committed result files.**
     student): clean/noisy macro and the difference to the main student;
     partial compare JSONs are gated exactly like the main table's
     (`allow_partial: true` shows a dagger the caption explains).
+  - **repro** (appendix, column): every (language, corpus) cell of the
+    corrupted-benchmark reproduction with sat-3l at threshold 0.025 --
+    released, Perl Moses and sacremoses F1, the sacremoses minus released
+    difference and the macro row; unlike the other tables it always reads
+    the two committed compare files named in `config.tables.repro`,
+    independent of `inputs.kind`, so it is never synthetic.
   Every cell value is formatted by the `fmt_*` functions at the top of the
   script (one place); every table file starts with a comment listing its
   inputs and their sha256. `--check` compares without writing.
