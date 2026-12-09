@@ -296,6 +296,41 @@ def d20_macros(root: Path) -> list[Macro]:
     ]
 
 
+RECALL_AUDIT = Path("results/corpus/recall_audit_v2.json")
+
+
+def recall_audit_macros(root: Path) -> list[Macro]:
+    """D23 (docs/STATUS.md): recall self-audit of the v2 index under the
+    current rules (scripts/corpus/recall_audit.py, TEST_ACCESS B12), the
+    'sateval' source (every benchmark file, all variants). Replaces the
+    CORPUS.md audit (v1 index) in the paper's text."""
+    doc = _read_json(root / RECALL_AUDIT)
+    s = _field(doc.get("by_source", {}), "sateval", root / RECALL_AUDIT,
+               "by_source")
+    sampled = int(s["n_sampled"])
+    eligible = int(s["n_eligible"])
+    flagged = int(s["n_flagged_eligible"])
+    if not 0 < eligible <= sampled or flagged > eligible:
+        raise ValueError(f"implausible counts in {RECALL_AUDIT}: "
+                         f"{flagged}/{eligible}/{sampled}")
+    return [
+        Macro("DecontamAuditSampled", fmt_int(sampled), str(RECALL_AUDIT),
+              "by_source.sateval.n_sampled", "Decontamination"),
+        Macro("DecontamAuditEligible", fmt_int(eligible), str(RECALL_AUDIT),
+              "by_source.sateval.n_eligible", "Decontamination"),
+        Macro("DecontamAuditFlagged", fmt_int(flagged), str(RECALL_AUDIT),
+              "by_source.sateval.n_flagged_eligible", "Decontamination"),
+        Macro("DecontamAuditPct", fmt_pct(100.0 * flagged / eligible),
+              str(RECALL_AUDIT), "flagged/eligible x 100, 2 decimals",
+              "Decontamination"),
+        Macro("DecontamAuditShortPct",
+              fmt_pct(100.0 * (sampled - eligible) / sampled, 1),
+              str(RECALL_AUDIT),
+              "(n_sampled - n_eligible)/n_sampled x 100, 1 decimal",
+              "Decontamination"),
+    ]
+
+
 G0A_CLEAN = [Path(f"results/sateval/repro/compare_{m}.json")
              for m in ("sat-1l-sm", "sat-3l-sm", "sat-12l-sm")]
 G0A_CORR = Path("results/sateval/repro/compare_sat-3l_sacrene.json")
@@ -425,6 +460,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
 
     macros += hardware_macros(sources.hardware, root)
     macros += d20_macros(root)
+    macros += recall_audit_macros(root)
     macros += g0a_macros(root)
     macros += sat_default_speed_macros(root)
 

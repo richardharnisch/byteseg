@@ -291,7 +291,24 @@ document): **18,282/18,314 = 99.83%** of eligible eval sentences are
 flagged. The 32 misses are short (<13 words) sentences whose punctuation
 fragments into 3+ pieces (URLs, emails, "Il fut dédié en 493 av. J.-C.",
 "Durun! Gitmeyin! diye ..."). Everything at 13+ words is caught by the
-n-gram rule by construction.
+n-gram rule by construction. (History: this audit ran on the v1 index
+under the rules of that time. The paper uses the audit below.)
+
+**Recall self-audit on the v2 index** (9 Dec 2026, D23, TEST_ACCESS B12,
+`scripts/corpus/recall_audit.py --files-per-source 2000 --sents-per-file
+20 --seed 0`, `results/corpus/recall_audit_v2.json`, counts only): every
+file of the index's three sources, up to 20 sentences each, measured as
+standalone documents with `DecontamIndex.measure` under `DECONTAM_RULES`
+(D12 + D20). All 17,162 eligible sentences of 21,935 sampled are flagged
+(benchmark files, `sateval`: 16,253 of 16,253 of 20,935 sampled; v219
+679 of 679; sepp 230 of 230); by channel 9,059 n-gram, 8,100 exact
+sentence, 3 exact document. None of the 4,773 ineligible ones (22%,
+shorter than 5 words or 10 characters) is flagged. The v1 misses (short
+sentences that punctuation splits into 3+ fragments) are covered since
+R2 minor 2: `candidate_sentences` also emits every window of 5 to 12
+words (10 to 12 characters) ending at a punctuation run or at the
+document end, and a standalone sentence ends at the document end. A standalone measure only shows the index covers the
+sentences; embedding robustness for th/km/my is B8 (D20).
 
 **Contamination measured on the smoke samples**
 (`results/corpus/contamination_smoke1.json`): 1,609 documents,

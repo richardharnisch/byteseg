@@ -106,6 +106,12 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
         json.dumps({"langs": {"th": {"drop_by_run_threshold": {
             "26": {"docs_dropped": 0.05}}}}}), encoding="utf-8")
 
+    # D23 recall audit (synthetic counts)
+    (tmp_path / "results/corpus").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "results/corpus/recall_audit_v2.json").write_text(json.dumps(
+        {"by_source": {"sateval": {"n_sampled": 1000, "n_eligible": 800,
+                                   "n_flagged_eligible": 796}}}),
+        encoding="utf-8")
     # G0b summary row of SaT's library defaults (synthetic value)
     (tmp_path / "results/speed2/timing").mkdir(parents=True)
     (tmp_path / "results/speed2/timing/summary.json").write_text(json.dumps(
