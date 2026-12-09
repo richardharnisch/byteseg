@@ -56,3 +56,5 @@ literal	file	reason	source
 0.05	paper/sections/setup.tex	step of the student threshold grid (protocol constant, D35)	scripts/final_eval/threshold_sweep.py default_grid (0.05 to 0.95)
 256	paper/sections/analysis.tex	width of the subword student s1_4L_d256_w128 (configuration constant, not a measurement)	src/microsplit/students.py S1_CONFIGS
 8	paper/sections/analysis.tex	8-bit weights (int8 ONNX export; configuration constant)	scripts/speed2/run_timing.py (precision of the timed subword student)
+256	paper/sections/method.tex	teacher stride in tokens (D21; configuration constant)	scripts/student/phase1_label.py --stride default
+95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)

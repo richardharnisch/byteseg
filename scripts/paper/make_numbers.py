@@ -109,6 +109,13 @@ def fmt_float(x: float, decimals: int = 2) -> str:
     return s
 
 
+def fmt_signed(x: float, decimals: int = 2) -> str:
+    """-4.178 -> '$-$4.18', 0.26 -> '$+$0.26' (signed differences; fixed
+    decimals so CI bounds line up)."""
+    s = f"{abs(x):.{decimals}f}"
+    return ("$-$" if x < 0 else "$+$") + s
+
+
 def fmt_pct(x: float, decimals: int = 2) -> str:
     """99.82543... -> '99.83' (percentages keep their decimals)."""
     return f"{x:.{decimals}f}"
@@ -426,6 +433,52 @@ def subword_cost_macros(root: Path) -> list[Macro]:
     ]
 
 
+PHASE1_G1 = Path("results/phase1/g1")
+# Phase-1 students on the 20-language dev cells (D32/D34), each against
+# fastsat sat-3l-sm s256 fp32; macro name stem -> student.
+PHASE1_STUDENTS = {"Base": "byte-4x-t3l", "TeacherTwelve": "byte-4x-t12l",
+                   "Hash": "byte-4x-hash-t3l"}
+
+
+def phase1_ablation_macros(root: Path) -> list[Macro]:
+    """Dev ablations (20 languages, exported thresholds): clean and
+    sacrene macro F1 x 100 of each Phase-1 student and of the reference,
+    and the clean difference with its 95% CI."""
+    out: list[Macro] = []
+    ref = None
+    for stem, s in PHASE1_STUDENTS.items():
+        rel = PHASE1_G1 / f"{s}__vs__sat-3l-sm_fp32.json"
+        doc = _read_json(root / rel)
+        c, n = doc["variants"]["clean"], doc["variants"]["sacrene"]
+        r = (c["macro_b"], n["macro_b"])
+        if ref is None:
+            ref = r
+            langs = sorted({cell[0] for cell in c["cells"]})
+            out.append(Macro("DevNumLangs", str(len(langs)), str(rel),
+                             "distinct languages in variants.clean.cells",
+                             "Phase-1 dev"))
+            out += [Macro("DevSatClean", fmt_float(100 * r[0], 1), str(rel),
+                          "variants.clean.macro_b x 100 (fastsat sat-3l-sm "
+                          "s256 fp32)", "Phase-1 dev"),
+                    Macro("DevSatNoisy", fmt_float(100 * r[1], 1), str(rel),
+                          "variants.sacrene.macro_b x 100", "Phase-1 dev")]
+        elif r != ref:
+            raise ValueError(f"{rel}: reference macros differ between files")
+        out += [
+            Macro(f"Dev{stem}Clean", fmt_float(100 * c["macro_a"], 1),
+                  str(rel), "variants.clean.macro_a x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}Noisy", fmt_float(100 * n["macro_a"], 1),
+                  str(rel), "variants.sacrene.macro_a x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}CleanDiff", fmt_signed(100 * c["point"], 2),
+                  str(rel), "variants.clean.point x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}CleanLo", fmt_signed(100 * c["ci_low"], 2),
+                  str(rel), "variants.clean.ci_low x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}CleanHi", fmt_signed(100 * c["ci_high"], 2),
+                  str(rel), "variants.clean.ci_high x 100", "Phase-1 dev"),
+        ]
+    return out
+
+
 def collect_macros(sources: Sources) -> list[Macro]:
     macros: list[Macro] = []
     root = sources.root
@@ -491,6 +544,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += g0a_macros(root)
     macros += sat_default_speed_macros(root)
     macros += subword_cost_macros(root)
+    macros += phase1_ablation_macros(root)
 
     seen: set[str] = set()
     for macro in macros:

@@ -18,9 +18,10 @@ view takes their maximum. For example, the teacher's boundary after
 ``home.'' in the clean text lands on the final ``e'' of ``home'' in the
 unpunctuated view, where a teacher reading the view itself may miss it.
 The student thus learns the teacher's clean-text decisions from the
-evidence that survives the corruption.
-% TODO(results): name the teacher per operating point (sat-3l-sm for A,
-% sat-12l-sm for B) once fixed; stride and storage precision from config.
+evidence that survives the corruption. The teacher is sat-3l-sm, the
+model we compare against, run at a stride of 256 tokens; probabilities
+are stored as one byte per character. Targets from the larger
+sat-12l-sm did not give a better student (\S\ref{sec:analysis}).
 
 Gold sentences from the training splits of Universal Dependencies v2.13
 \citep{nivre-etal-2020-universal}, the release of the benchmark's UD test

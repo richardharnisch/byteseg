@@ -26,5 +26,16 @@ fixed, small number of multiply-accumulates per byte.
 % punctuation need lexical and syntactic knowledge that a model of this
 % size does not hold.
 
-% TODO(results): per-language and per-corpus behaviour, distillation
-% ablations (teacher, targets vs gold only, views), error analysis.
+\paragraph{What closes the gap.}
+On the \DevNumLangs{} development languages of our first training round,
+sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
+text without punctuation. The byte student alone reaches \DevBaseClean{}
+and \DevBaseNoisy{}. Targets from the larger sat-12l-sm give
+\DevTeacherTwelveClean{} and \DevTeacherTwelveNoisy{}: a better teacher
+does not help a student of this size. The hashed $n$-gram table, which
+costs memory but almost no computation, gives \DevHashClean{} and
+\DevHashNoisy{}, the largest gain of any change we tried. The clean gap
+to SaT shrinks from \DevBaseCleanDiff{} to \DevHashCleanDiff{} points
+(95\% CI \DevHashCleanLo{} to \DevHashCleanHi{}), but does not close.
+% TODO(results): hash2 and w120 (D36) when their dev cells exist;
+% per-language and per-corpus behaviour, error analysis.
