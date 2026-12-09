@@ -281,6 +281,45 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D34 (13:50 UTC, 9 Dec, before any of these results): the owner's
+decisive runs (BRIEF Section 9 item 1, owner 14:30 CET) and the decision
+rule.** All on dev.
+(a) leg 2 (byte-4x-t12l; sat-12l-sm labels at 10 of 20 languages at
+13:50, about 12 min each, so training about 15:50 to 16:50) and
+byte-w120-t3l (after leg 2's driver ends).
+(b) the fast common tools on the same 20-language dev cells (ud,
+opus100, ersatz; clean and sacrene), `tools_dev.sh` on codeserver after
+timing block 3: blingfire, Punkt (NLTK pretrained), PySBD, nnsplit,
+segtok, syntok, anyseg, razdel, spaCy sentencizer, spaCy xx_sent_ud. These
+are the tools within about 4x of the student's speed or faster in the
+smoke runs (rough chars/s from `results/baselines/smoke_*.json`, load
+included: blingfire about 2.8M, Punkt 400k, segtok/syntok over 1M, PySBD
+60k, spaCy sentencizer 60k, spaCy xx_sent_ud 35k, nnsplit 34k); stanza
+and UDPipe (about 9k, SaT's speed class, UD-trained) and ersatz (about
+2k) are not "comparable speed". Comparison: `compare.py` student minus
+tool, per tool over the languages the tool covers (block bootstrap,
+10,000 resamples), clean is decisive; the best tool is the one with the
+highest clean macro on its covered languages, and the student must beat
+EVERY tool in this set with the lower CI bound above zero.
+(c) byte-4x-hash-t3l (`hash_train.sh`, code `d9a203b` in a desktop
+worktree): byte-4x-t3l plus hashed byte n-gram embeddings, orders
+3/4/6/8, one shared table of 2^20 x 16 (16.8M parameters, 67 MB fp32,
+about 8% of SaT sat-3l-sm's fp32 size), 1,536 extra MACs per byte;
+starts when leg 2's labels end (GPU memory), trains beside byte-4x-t12l.
+Thai: not a data-volume problem. The Thai training text is the full
+20M-character cap (5,479 documents; no Thai UD treebank, so no gold), and
+candidate recall on Thai OPUS100 dev is 1.0. The student predicts 321
+boundaries where gold has 1,939 (precision 0.84, recall 0.14; SaT 2,862
+predictions, recall 0.94). The same pattern, high precision and low
+recall, holds on OPUS100 ja/ta/hi/ko. A threshold sweep of byte-4x-t3l on
+the dev cells (`diag_thr.sh`, 0.05 to 0.55) runs as a DIAGNOSTIC only. It
+says whether the gap is calibration (a threshold chosen on punctuated UD
+text) or missing signal. It selects nothing: any change of the selection
+rule would come from a selection set, never from these cells.
+Decision (owner's rule, fixed now): a student passes G1 -> primary claim
+continues; else the best student clearly beats every tool in (b) on
+clean dev -> option A; else -> report to the owner with the numbers.
+
 **D33 (12:57 UTC, 9 Dec, before leg 2's or this run's result): first
 steady-state speeds (D31), a correction to D32, and the size lever at
 its admissible maximum.** `results/speed2/timing_d31/` (block 2b,
