@@ -35,23 +35,68 @@ import run_secondary  # noqa: E402  (scripts/final_eval/run_secondary.py)
 # the real test log is never written by any test (whole session)
 # ---------------------------------------------------------------------------
 
+def foreign_appends(before: bytes, after: bytes, tmp_markers) -> list:
+    """Lines appended to the real log during a test session that a test
+    could have written: the log must be append-only (its earlier bytes
+    unchanged), and every appended line must come from a real evaluation
+    run - a command line that is neither pytest's argv (an in-process
+    run_eval/run_secondary call) nor one naming a pytest temporary
+    directory (a subprocess run on synthetic roots).  Real test
+    evaluations may run beside the suite (they append legitimately); a
+    final line still being written (no newline yet) is ignored."""
+    if not after.startswith(before):
+        return ["the log's earlier contents changed (not append-only)"]
+    bad = []
+    for line in after[len(before):].decode("utf-8", "replace").split("\n")[:-1]:
+        if not line.strip():
+            continue
+        try:
+            cmd = str(json.loads(line).get("command_line", ""))
+        except json.JSONDecodeError:
+            bad.append(f"unparsable line: {line[:200]}")
+            continue
+        if "pytest" in cmd or any(m and m in cmd for m in tmp_markers):
+            bad.append(line[:300])
+    return bad
+
+
 @pytest.fixture(scope="session", autouse=True)
-def real_test_log_untouched():
-    """The one real log must come out of the whole test session with its
-    mtime and size unchanged (and must not be created if absent)."""
+def real_test_log_untouched(tmp_path_factory):
+    """No test may write to the one real log (nor create it).  It may grow
+    during the session only through real evaluation runs going on beside
+    the suite; foreign_appends() tells the two apart."""
     p = Path(run_eval.REAL_TEST_LOG)
-
-    def snap():
-        st = p.stat() if p.exists() else None
-        return (p.exists(), st.st_size if st else None,
-                st.st_mtime_ns if st else None)
-
-    before = snap()
+    existed = p.exists()
+    before = p.read_bytes() if existed else b""
+    markers = (str(tmp_path_factory.getbasetemp().parent), "pytest-of-")
     yield
-    after = snap()
-    assert after == before, (
-        f"the real test log {p} was modified during the test session "
-        f"({before} -> {after})")
+    if not existed:
+        assert not p.exists(), f"the real test log {p} was created by the tests"
+        return
+    bad = foreign_appends(before, p.read_bytes(), markers)
+    assert not bad, (f"the real test log {p} was written by the test "
+                     "session:\n" + "\n".join(bad))
+
+
+def test_foreign_appends_tells_tests_from_real_runs():
+    real = json.dumps({"event": "start", "command_line":
+                       "scripts/final_eval/run_eval.py --system tool:x "
+                       "--split test --worker-tag w1"}) + "\n"
+    inproc = json.dumps({"event": "start", "command_line":
+                         "/v/lib/python3.12/site-packages/pytest/__main__.py "
+                         "--system fake --split test"}) + "\n"
+    subproc = json.dumps({"event": "start", "command_line":
+                          "scripts/final_eval/run_eval.py --evalsets-root "
+                          "/s/pytest-of-r/pytest-3/t0/ev --split test"}) + "\n"
+    before = b'{"event": "done"}\n'
+    m = ("/s", "pytest-of-")
+    assert foreign_appends(before, before, m) == []
+    assert foreign_appends(before, before + real.encode(), m) == []
+    # a line still being written by a concurrent real run is ignored
+    assert foreign_appends(before, before + real.encode() + b'{"ev', m) == []
+    assert len(foreign_appends(before, before + inproc.encode(), m)) == 1
+    assert len(foreign_appends(before, before + subproc.encode(), m)) == 1
+    assert foreign_appends(before, b"x" + before, m) != []
 
 
 # ---------------------------------------------------------------------------
