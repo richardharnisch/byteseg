@@ -21,14 +21,11 @@ literal	file	reason	source
 1.5	paper/sections/setup.tex	idle-machine gate: one-minute load average below 1.5 (protocol constant)	scripts/speed2/run_timing.py LOAD_GATE (line 66)
 10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	BRIEF.md line 297 (statistics protocol)
 100	paper/sections/setup.tex	corpus name "OPUS-100" and latency input length of 100 characters	scripts/speed2/run_timing.py LATENCY_KEYS prefix100; external: OPUS-100 corpus (zhang-etal-2020-improving)
-128	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
 2.13	paper/sections/setup.tex	Universal Dependencies release of the rebuilt benchmark, "v2.13" (dataset version)	results/sateval/SATEVAL.md section 1 (UD treebanks v2.13)
 2.13	paper/sections/method.tex	Universal Dependencies release of the gold training splits, "v2.13" (dataset version, same release as the benchmark's UD test sets)	docs/STATUS.md D6; scripts/student/build_blocks.py --gold-ud
 2.5	paper/sections/setup.tex	2.5th percentile of the paired-bootstrap difference (protocol constant)	scripts/final_eval/compare.py (np.percentile [2.5, 97.5], line 179)
 256	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
 32	paper/sections/setup.tex	32-bit (fp32) weights (protocol constant)	scripts/speed2/run_timing.py (precision matrix)
-512	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
-64	paper/sections/setup.tex	stride-grid value; SaT default stride (protocol constant)	scripts/speed2/run_timing.py (stride grid); src/microsplit/fastinfer.py
 8	paper/sections/setup.tex	per-channel 8-bit dynamic quantization (protocol constant)	scripts/speed2/run_timing.py; scripts/speed2/quantize_sat.py
 512	paper/sections/limitations.tex	part of the instruction-set name "AVX-512" (hardware feature name, not a measurement)	results/hardware/codeserver.json (avx512_vnni and lscpu flags)
 8	paper/sections/limitations.tex	8-bit (int8) inference (protocol constant)	scripts/speed2/run_timing.py (precision matrix)

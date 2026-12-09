@@ -51,13 +51,16 @@ on corrupted text. The main student is trained with three seeds; we report
 their mean and standard deviation, and the bootstrap for each seed.
 
 \paragraph{Baselines.}
-The SaT frontier contains sat-1l-sm, sat-3l-sm, sat-12l-sm and sat-3l at
-strides 64, 128, 256 and 512, in ONNX Runtime with 32-bit weights and with
-per-channel 8-bit dynamic quantization, at a tuned batch size, all inside
-the pipeline that the student uses. We also run Punkt, PySBD, spaCy's
-sentencizer and senter, Stanza, UDPipe~1, nnsplit, Ersatz, blingfire and,
-for Russian and Spanish, anySeg
-\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,anyseg}.
+The SaT frontier is sat-1l-sm, sat-3l-sm and sat-3l at a stride of 256
+with per-channel 8-bit dynamic quantization, at the batch size that is
+fastest for each thread count, all inside the pipeline that the student
+uses; sat-3l-sm, the accuracy reference, also runs with 32-bit weights.
+SaT's library at its default settings is timed as a reference line. We
+also run Punkt, PySBD, spaCy's rule-based sentencizer and its two
+statistical sentence models, Stanza, UDPipe~1, nnsplit, Ersatz,
+blingfire, syntok and segtok, and, for the languages they support, razdel
+and anySeg
+\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,syntok,segtok,razdel,anyseg}.
 Several of these tools were trained on the training splits of the
 treebanks we test on, which favours them on UD; the appendix lists the
 overlap per tool.
