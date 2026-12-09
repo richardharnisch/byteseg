@@ -466,6 +466,7 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
 # pre-D31 sweep had the best batch at the grid's lower edge (b4 at 1
 # thread, b8 at 4 threads; b16 and up slower), so each grid brackets the
 # old best from both sides.
+TOOLS_ONLY: list = []          # --tool filter of the tools preset
 PAPER_T4_BATCHES = [2, 4, 8, 16]
 PAPER_T1_BATCHES = [1, 2, 4, 8]
 
@@ -507,6 +508,51 @@ def best_batch_prec(model: str, threads: int, tag: str) -> tuple[int, str]:
         return b, (f"batch sweep, {other} ({n} batches, {d.name}; "
                    f"{tag} not swept)")
     return DEFAULT_BATCH, "default (no sweep)"
+
+
+# The common tools of BRIEF Section 4 (the Pareto figure's tool points),
+# in their evaluated configurations (results/final/*/tool:*). Timed at 1
+# thread on the bench12clean slices of the languages each tool supports
+# (its coverage file; none = all twelve); the time is the adapter call
+# alone, measured inside the tool's worker (tool_worker.py `adapter_s`),
+# so pipe and JSON costs are not charged to the tool.
+TOOL_TIMING = [("blingfire", "default"), ("punkt", "pretrained"),
+               ("syntok", "default"), ("segtok", "default"),
+               ("razdel", "default"), ("anyseg", "default"),
+               ("nnsplit", "default"), ("spacy", "sentencizer"),
+               ("spacy", "xx_sent_ud"), ("spacy", "senter"),
+               ("pysbd", "default"), ("udpipe", "tokenize"),
+               ("stanza", "tokenize"), ("ersatz", "default")]
+
+
+def tool_bench_langs(name: str, variant: str) -> list[str]:
+    """bench12 languages the tool supports, from its dev coverage file
+    (results/final/dev/tool_<name>_<variant>_<version>.coverage.json);
+    no coverage file -> all twelve (language-agnostic tools)."""
+    import glob
+    bench = list(c2.LANGS.values())
+    files = sorted(glob.glob(str(c2.ROOT / "results" / "final" / "dev" /
+                                 f"tool_{name}_{variant}_*.coverage.json")))
+    if not files:
+        return bench
+    sup = set(json.loads(Path(files[-1]).read_text(encoding="utf-8"))
+              ["supported"])
+    return [lang for lang in bench if lang in sup]
+
+
+def _tool_configs(reps: int, only: list | None = None) -> list[dict]:
+    out = []
+    for name, variant in TOOL_TIMING:
+        if only and f"{name}:{variant}" not in only:
+            continue
+        langs = tool_bench_langs(name, variant)
+        if not langs:
+            continue
+        out.append(dict(kind="tool", adapter=name, variant=variant,
+                        langs=langs, threads=1, reps=reps,
+                        texts="bench12clean",
+                        id=f"tool__{name}__{variant}__t1"))
+    return out
 
 
 def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
@@ -567,6 +613,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
     bytestudents = bytestudents or []
     if preset in ("paper", "paper-t4sweep"):
         return _paper_configs(preset, reps, bytestudents)
+    if preset == "tools":
+        return _tool_configs(reps, TOOLS_ONLY)
     if preset in ("final", "final-reduced"):
         return _final_configs(preset, threads_list, reps, bytestudents)
     if preset == "final-subword":
@@ -794,6 +842,43 @@ def _build_engine(cfg: dict, threads: int):
                 stu.boundary_offsets(text)
                 per.append((key, len(text), time.perf_counter() - t1))
             return per
+        return info, one_pass
+
+    if kind == "tool":
+        # one worker per supported language, in the tool's own environment
+        # (final_eval.ToolSegmenter, the evaluation path); the timed span is
+        # the adapter call inside the worker (`adapter_s`)
+        from microsplit.final_eval import ToolSegmenter
+
+        workers = {lang: ToolSegmenter(cfg["adapter"], cfg["variant"], lang,
+                                       threads)
+                   for lang in cfg["langs"]}
+        any_w = next(iter(workers.values()))
+        info = {"type": "tool (final_eval ToolSegmenter worker; adapter "
+                        "call timed inside the worker)",
+                "adapter": cfg["adapter"], "variant": cfg["variant"],
+                "versions": any_w.versions, "langs": cfg["langs"],
+                "worker_pids": {k: w.pid for k, w in workers.items()},
+                "load_s": time.perf_counter() - t0,
+                "note": "peak_rss_kb is the timing process, not the "
+                        "tool workers"}
+
+        def timed(w, text):
+            w.proc.stdin.write(json.dumps({"text": text}) + "\n")
+            w.proc.stdin.flush()
+            resp = json.loads(w._readline())
+            if "error" in resp or "adapter_s" not in resp:
+                raise RuntimeError(f"tool worker: {str(resp)[:400]}")
+            return float(resp["adapter_s"])
+
+        def one_pass(slices):
+            per = []
+            for key, text in slices:
+                w = workers.get(c2.LANGS[key.split("__")[0]])
+                if w is not None:
+                    per.append((key, len(text), timed(w, text)))
+            return per
+        info["_workers"] = workers          # kept alive; dropped below
         return info, one_pass
 
     raise SystemExit(f"unknown kind {kind}")
@@ -1024,6 +1109,15 @@ def run_worker(cfg_path: Path, args) -> None:
     threads = int(cfg["threads"])
     reps = int(cfg["reps"])
     model_info, one_pass = _build_engine(cfg, threads)
+    is_tool = cfg["kind"] == "tool"
+    if is_tool:
+        # only the slices of the tool's languages; its time is the sum of
+        # the adapter calls (worker-side), not the wall time of the pass
+        keep = set(cfg["langs"])
+        slices = [(k, x) for k, x in slices
+                  if c2.LANGS[k.split("__")[0]] in keep]
+        n_chars = sum(len(x) for _k, x in slices)
+        workers_alive = model_info.pop("_workers")  # noqa: F841
 
     # ---- warm-up + repetitions with the idle gate -------------------------
     power = [require_uncapped(f"{cfg['id']} warmup")]
@@ -1063,6 +1157,8 @@ def run_worker(cfg_path: Path, args) -> None:
             gap = tw1 - tw0 - total
             perf = total / n_pass                   # seconds per pass
             per = [(k, n, s / n_pass) for k, n, s in per]
+            if is_tool:
+                perf = sum(s for _k, _n, s in per)
             if gap > SUSPEND_GAP_S and redone < 3:
                 suspends.append({"rep": r + 1, "gap_s": gap})
                 redone += 1
@@ -1143,7 +1239,7 @@ def main() -> None:
                                          "final-reduced",
                                          "final-batchsweep",
                                          "final-subword", "paper",
-                                         "paper-t4sweep"],
+                                         "paper-t4sweep", "tools"],
                     default="headline")
     ap.add_argument("--threads", nargs="+", type=int, default=None,
                     help="thread counts (default: 1 4 8 for the final "
@@ -1172,11 +1268,16 @@ def main() -> None:
                          "results/speed2/timing for headline/full, "
                          "results/speed2/timing_final for the final "
                          "presets and the batch sweep)")
+    ap.add_argument("--tool", action="append", default=[],
+                    metavar="NAME:CONFIG",
+                    help="tools preset: time only these (e.g. "
+                         "punkt:pretrained); repeatable")
     ap.add_argument("--worker", type=str, default=None,
                     help=argparse.SUPPRESS)
     args = ap.parse_args()
 
-    global TIMING_DIR
+    global TIMING_DIR, TOOLS_ONLY
+    TOOLS_ONLY = list(args.tool)
     if args.timing_dir is not None:
         TIMING_DIR = args.timing_dir
     elif args.preset.startswith(("final", "paper")):

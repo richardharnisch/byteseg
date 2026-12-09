@@ -147,6 +147,21 @@ def test_tool_segmenter_offsets_semantics():
         seg.close()      # closing twice is safe
 
 
+def test_tool_worker_reports_adapter_seconds():
+    """run_timing's tool kind times the adapter call inside the worker:
+    every response carries adapter_s, and the evaluation path ignores it."""
+    seg = fe.ToolSegmenter("pysbd", "default", "en", threads=1)
+    try:
+        seg.proc.stdin.write(json.dumps({"text": EN_TEXT}) + "\n")
+        seg.proc.stdin.flush()
+        resp = json.loads(seg._readline())
+        assert resp["offsets"] == [29, 59]
+        assert isinstance(resp["adapter_s"], float) and resp["adapter_s"] >= 0
+        assert seg.raw_offsets(EN_TEXT) == [29, 59]
+    finally:
+        seg.close()
+
+
 def test_tool_segmenter_one_worker_per_language():
     segs = {l: fe.ToolSegmenter("pysbd", "default", l, threads=1)
             for l in ("en", "de")}

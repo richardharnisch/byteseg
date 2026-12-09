@@ -1,0 +1,5 @@
+=== secondary_refs queued 2026-12-09T17:24:02Z commit 2bc2a4a
+=== secondary_refs.sh (PID 450612) stopped by the lead 2026-12-09T18:32:13Z while waiting for A11 (nothing started): replaced by secondary_refs2.sh (pairs one language per process, timing stop checks)
+=== secondary_refs2 queued 2026-12-09T18:32:13Z commit 8502772
+=== secondary_refs2.sh (PID 466171) stopped by the lead 2026-12-09T19:35:09Z while waiting for A11 (nothing started): replaced by secondary_refs3.sh (waits for A11 completeness or 10 idle minutes, and before every step for timing scripts and A11 workers)
+=== secondary_refs3 queued 2026-12-09T19:35:09Z commit a6f27c3

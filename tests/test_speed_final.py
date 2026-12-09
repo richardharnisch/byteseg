@@ -592,3 +592,19 @@ def test_worker_steady_state_d31(tmp_path, monkeypatch):
     assert len(calls) == doc["preheat_passes"] + sum(doc["passes_per_rep"])
     # seconds per pass, not per repetition: about 2 x 10 ms
     assert 0.015 < doc["median_perf_s"] < 0.06
+
+
+def test_tools_preset_configs():
+    """tools preset: one 1-thread bench12clean config per evaluated tool,
+    each restricted to the bench12 languages its coverage file lists."""
+    rt = run_timing
+    cfgs = rt._tool_configs(3)
+    ids = [c["id"] for c in cfgs]
+    assert len(ids) == len(set(ids)) == len(rt.TOOL_TIMING)
+    bench = set(rt.c2.LANGS.values())
+    for c in cfgs:
+        assert c["kind"] == "tool" and c["threads"] == 1
+        assert c["texts"] == "bench12clean" and c["reps"] == 3
+        assert c["langs"] and set(c["langs"]) <= bench
+    only = rt._tool_configs(3, ["punkt:pretrained"])
+    assert [c["id"] for c in only] == ["tool__punkt__pretrained__t1"]

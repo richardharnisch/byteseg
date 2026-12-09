@@ -281,6 +281,35 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D37 (19:35 UTC, 9 Dec, before any tool timing): tool speeds for the
+Pareto figure.** BRIEF Section 8 asks for the speed-accuracy plot against
+the SaT frontier and the other tools. This holds whatever the D34 outcome.
+- What is timed: the 14 tools of the test baselines (A11), each in its
+  evaluated configuration.
+- How: `run_timing.py --preset tools`, D31 protocol, 1 thread only (the
+  tools are single-threaded), on the bench12clean slices of the languages
+  each tool supports (its coverage file).
+- What counts: the adapter call alone, timed inside the tool's own worker
+  (`tool_worker.py` now reports `adapter_s`), so pipe and JSON costs are
+  not charged to the tools.
+- Comparing tools with SaT and the students: on the same slices, using
+  those systems' per-slice medians from their timing files.
+- Scheduling: `tools_timing.sh`, one block in the next timing window
+  after timing block 5b (07:00 UTC on 10 Dec at the latest).
+- Nothing is selected on these numbers.
+- Smoke (no timing, first pass, codeserver under load): Punkt about 1.8M
+  chars/s, blingfire 3.0M, nnsplit 61k; the worker's own time matches the
+  pass's wall time within 3%.
+
+`secondary_refs2.sh` (A12) was stopped while it waited and replaced by
+`secondary_refs3.sh`. The old wait could start the SaT secondary test
+references in the seconds between the end of a timing block and the
+restart of the A11 tool test workers, which would have broken "one CPU
+job at a time". The new one waits until every (tool, language) pair has
+its done line, or until there have been 10 idle minutes in a row. Before
+each step it also waits for any timing script or A11 worker. At 19:35 UTC
+A11 had 1,101 of 1,134 done lines (only Ersatz left).
+
 Full suite 18:05-18:21 UTC at `dd0aae2`: 1,003 passed, 4 skipped, 0
 failed (`full_suite_d36.log`). The A11 tool test evaluations appended to
 `TEST_LOG.jsonl` throughout, and the new fixture told them apart from

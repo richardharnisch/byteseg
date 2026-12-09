@@ -18,7 +18,13 @@ it cannot corrupt the channel):
 
     request  {"text": "<the joined cell text>"}
     response {"offsets": [<smoke-protocol offsets: position after the last
-                           non-whitespace character of each segment>]}
+                           non-whitespace character of each segment>],
+              "adapter_s": <seconds spent in the adapter call alone>}
+
+`adapter_s` (time.perf_counter around the adapter call, excluding the
+pipe and JSON) is what scripts/speed2/run_timing.py's `tool` kind times,
+so a tool is timed as if called in-process; the evaluation driver
+ignores it.
 
 Startup line before the first request:
 
@@ -45,6 +51,7 @@ import importlib.metadata
 import json
 import os
 import sys
+import time
 import traceback
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -145,8 +152,11 @@ def main():
             continue
         try:
             text = json.loads(line)["text"]
+            t0 = time.perf_counter()
             offsets = seg(text)
-            send({"offsets": sorted(int(o) for o in offsets)})
+            dt = time.perf_counter() - t0
+            send({"offsets": sorted(int(o) for o in offsets),
+                  "adapter_s": dt})
         except Exception:
             send({"error": traceback.format_exc(limit=12)})
 
