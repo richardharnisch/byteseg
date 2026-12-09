@@ -329,6 +329,19 @@ Outstanding: byte-w120-t3l (training since 17:04) and the hash student's
 speed (timing block 4 on codeserver from 17:08 UTC; the hash lookups add
 memory traffic, so the 10x bar must be measured, not assumed).
 
+Threshold diagnostic for byte-4x-hash-t3l (17:20 UTC; desktop CPU,
+`threshold_sweep.py` at `849c66f`; 84 cells equal to run_eval at the
+exported 0.60; `results/phase1/diag/threshold_sweep_byte-4x-hash-t3l.json`;
+selects nothing for D34):
+- clean macro: 85.38 at 0.60, best 85.89 at 0.40;
+- sacrene macro: 40.63 at 0.60, best 53.01 at 0.20;
+- D35's rule (max of the clean/sacrene mean) would pick 0.25: 85.04
+  clean, 52.92 sacrene (SaT fp32 89.56 / 64.59). Thai OPUS100 clean:
+  48.7 at 0.60, 68.0 at 0.25.
+So for this student, the exported threshold costs about 12 sacrene
+points and almost nothing on clean text, and the noisy gap to SaT is
+about half calibration and half signal.
+
 **D35 (16:31 UTC, 9 Dec, before any 81-language student exists): the
 final student's decision threshold.**
 
