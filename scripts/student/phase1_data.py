@@ -128,13 +128,15 @@ def main(argv=None) -> int:
                       "in the benchmark (web-only; no gold supervision)",
                       flush=True)
                 continue
+            # "*-ud-train*.conllu": Czech PDT splits its train set into
+            # cs_pdt-ud-train-{ca,ct,la,lt,ma,mt,va}.conllu (UD v2.13)
             train = sorted((Path(args.ud_root) / tb).glob(
-                "*-ud-train.conllu"))
+                "*-ud-train*.conllu"))
             if not train:
                 # some treebanks have no train split (Thai-PUD is
                 # test-only): the language trains on web targets only,
                 # recorded in the manifest
-                print(f"data[{teacher}] WARNING: {lang}: no *-ud-train."
+                print(f"data[{teacher}] WARNING: {lang}: no *-ud-train*."
                       f"conllu under {Path(args.ud_root) / tb} "
                       "(web-only; no gold supervision)", flush=True)
                 continue

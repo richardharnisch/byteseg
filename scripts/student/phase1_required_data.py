@@ -138,14 +138,15 @@ def main(argv=None) -> int:
                      "web targets only, no gold supervision, no dev pack)")
             continue
         seen_langs.add(lang)
-        train = sorted((args.ud_root / tb).glob("*-ud-train.conllu"))
+        # Czech PDT: split train files (cs_pdt-ud-train-ca.conllu, ...)
+        train = sorted((args.ud_root / tb).glob("*-ud-train*.conllu"))
         dev = sorted((args.ud_root / tb).glob("*-ud-dev.conllu"))
         if train:
             for t in train:
                 add("file", t, note=f"{lang} gold train "
                     f"({tb})")
         else:
-            add("file", args.ud_root / tb / "*-ud-train.conllu",
+            add("file", args.ud_root / tb / "*-ud-train*.conllu",
                 required=False,
                 note=f"{lang}: NO train conllu in {tb} "
                      "(web-only supervision; not an error)")

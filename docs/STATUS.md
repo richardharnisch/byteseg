@@ -281,6 +281,40 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+Final-student data checks (18:30 UTC, 9 Dec, before the 81-language data
+phase has run; these change what the final students train on):
+- The desktop held only the 19 UD v2.13 treebanks of Phase 1. The 35
+  other benchmark treebanks are now staged:
+  - all 4,448 files are sha256-identical to codeserver's;
+  - without them, the 81-language data phase would have given 34
+    languages no gold sentences, silently (it warns and goes web-only),
+    and the UD dev languages used for checkpoint selection would have
+    stayed at the 19.
+  My first copy unpacked the 35 treebanks loose into `v2.13/`, because
+  `dpush` copies a directory's contents. None of the 109 misplaced
+  entries existed before 18:16 UTC, and codeserver has no loose entries
+  at that level. They are in `/home/richard/ud_misplaced_20261209T1816`
+  on the desktop, and the treebanks were re-copied into their own
+  directories.
+- `phase1_data.py` (and `phase1_required_data.py`) looked for gold with
+  `*-ud-train.conllu`. That misses Czech PDT, whose v2.13 train set is
+  split into 7 files (`cs_pdt-ud-train-ca.conllu`, ...). Czech would
+  have trained without gold. The pattern is now `*-ud-train*.conllu`:
+  - in all 54 benchmark treebanks this adds only Czech's 7 files;
+  - the trainer scales gold to a fixed gold:web character ratio per
+    language, so Czech's size does not shift the mix;
+  - new test `tests/test_phase1_data_split_train.py`.
+  Phase 1's languages are unaffected; their data spec was written
+  earlier and contains no Czech.
+- The 81-language labeller started at 17:05 at `dfb682a`, because the
+  sequencer's fast-forward had failed (see above). Its first units ran
+  without the ORT arena cap. Units started after the clone moved to
+  `0f96aa5` at 17:14 run the new code. The difference is a memory
+  setting of ONNX Runtime only; labels are identical. The GPU held both
+  jobs throughout (about 4.9 of 6 GB).
+- `p2_train2.sh` gained the `hash2` preset, which D36 may select; it
+  had only 4x, hash and w120.
+
 **D36 (17:19 UTC, 9 Dec, before the results it refers to): the hash
 student's speed, one more lookup run, and the final variant rule.**
 
