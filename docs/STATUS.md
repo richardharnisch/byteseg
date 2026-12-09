@@ -301,6 +301,15 @@ its admissible maximum.** `results/speed2/timing_d31/` (block 2b,
   estimated bench12clean bar (SaT about 0.83 x its bench10 speed, as in
   block 1) by about 1.7x at 1 thread and 1.9x at 4 threads. A student
   with about 1.6x the 4x's compute is admissible.
+Full test suite (12:56 to 13:15 UTC, codeserver, `prlimit --as` 8 GB,
+2 threads): 987 passed, 4 skipped, 1 ERROR at teardown of the last test:
+the session fixture `real_test_log_untouched` (`tests/test_secondary_eval.py`)
+saw `results/final/TEST_LOG.jsonl` grow from 248,535 to 266,161 bytes.
+All 82 entries written in that window are start/done pairs of the real
+SaT test-reference workers (`run_eval.py --system
+fastsat:sat-3l-sm:s256:fp32 --langs <one language>`), which ran beside
+the suite; none came from a test. The suite is rerun for the record in
+a window without test evaluations.
 Lever, decided now: byte-w120-t3l (ByteFC width 120, 304,440 MACs per
 byte = 1.56x the 4x, everything else as byte-4x-t3l, its corpus cache),
 on the desktop GPU after leg 2 (`w120_train.sh`), G1 by `g1_fast.sh`;
