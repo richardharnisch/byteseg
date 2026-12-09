@@ -12,7 +12,9 @@ learn segmentation jointly with tokenization from Universal Dependencies
 treebanks \citep{nivre-etal-2020-universal}, with one model per language
 or treebank. Ersatz classifies candidate punctuation positions with a small
 transformer over a local context window \citep{wicks-post-2021-unified}, so
-it can only place a boundary where punctuation occurs. WtP trains a
+it can only place a boundary where punctuation occurs. NNSplit runs a small
+byte-level recurrent model, with prebuilt models for nine languages
+\citep{nnsplit}. WtP trains a
 character-level model to predict newlines in web text from which
 punctuation is randomly removed, which makes it usable on unpunctuated text
 \citep{minixhofer-etal-2023-wheres}. SaT replaces the character model with a
@@ -34,9 +36,10 @@ multilingual BERT into a three-layer model that tags parts of speech 27
 times faster on CPU, and XtremeDistil reports 51 times lower
 batch-inference latency for named-entity recognition in 41 languages at
 95\% of the teacher's F1 \citep{mukherjee-hassan-awadallah-2020-xtremedistil}.
-Both teachers have twelve layers. SaT's recommended model has three, so a
-tenfold gain cannot come from fewer layers alone; it has to remove the
-subword tokenizer as well, whose cost does not shrink with the model. Our
+Both teachers have twelve layers. SaT's recommended model already has
+three, so the depth reduction behind those speed-ups is largely spent, and
+the subword students we tried first stayed below a tenfold gain
+(\S\ref{sec:analysis}). Our
 student reads bytes with dilated convolutions
 \citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
 model reads characters \citep{minixhofer-etal-2023-wheres}, and scores

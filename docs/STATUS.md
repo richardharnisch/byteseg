@@ -219,6 +219,11 @@ time at the same thread count; otherwise it attributes the subword
 students' cost to the transformer over tokens and says that smaller
 subword students were not tried. The G0b note's "tokenizer-bound ... at
 any size" is superseded by this entry and kept as written.
+Addendum (07:10 UTC): Related Work carried the same unsupported sentence
+("it has to remove the subword tokenizer as well, whose cost does not
+shrink with the model"); replaced by the measured statement, and NNSplit
+(BRIEF Section 8 positioning list) added there. PDF rebuild deferred to
+the next pause of the timing run (no CPU work beside it).
 
 **D24 (01:27 UTC, 9 Dec, before any student is evaluated): the
 development mirror stays as built, including one anomalous Arabic
