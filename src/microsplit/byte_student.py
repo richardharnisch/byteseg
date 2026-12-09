@@ -122,28 +122,57 @@ class ByteStudentConfig:
     dilations: tuple = (1, 2, 4, 8, 16, 32, 64)
     variant: str = "res"
     threshold: float = 0.5
+    # variant "hash" only (D34): hashed byte n-gram embeddings (one shared
+    # table of hash_buckets x hash_dim, one lookup per order and byte)
+    hash_orders: tuple = ()
+    hash_buckets: int = 0
+    hash_dim: int = 0
 
     def __post_init__(self):
-        if self.variant not in ("res", "gate"):
+        if self.variant not in ("res", "gate", "hash"):
             raise ValueError(f"unknown variant {self.variant!r}")
         if not self.dilations or any(d < 1 for d in self.dilations):
             raise ValueError(f"bad dilations {self.dilations!r}")
+        if self.variant == "hash":
+            if (not self.hash_orders or any(int(n) < 1 for n in self.hash_orders)
+                    or int(self.hash_buckets) < 2 or int(self.hash_dim) < 1):
+                raise ValueError(
+                    f"variant 'hash' needs hash_orders, hash_buckets >= 2 and "
+                    f"hash_dim >= 1 (got {self.hash_orders!r}, "
+                    f"{self.hash_buckets!r}, {self.hash_dim!r})")
+            if len(self.hash_orders) > len(HASH_MULTS):
+                raise ValueError(f"at most {len(HASH_MULTS)} hash orders")
 
     @property
     def receptive_field(self) -> int:
-        return 1 + sum((3 - 1) * d for d in self.dilations)
+        rf = 1 + sum((3 - 1) * d for d in self.dilations)
+        if self.variant == "hash":   # n-grams reach n-1 bytes further left
+            rf += max(int(n) for n in self.hash_orders) - 1
+        return rf
+
+    def hash_dict(self) -> dict:
+        return {"hash_orders": [int(n) for n in self.hash_orders],
+                "hash_buckets": int(self.hash_buckets),
+                "hash_dim": int(self.hash_dim)}
 
     def arch_dict(self) -> dict:
-        """The MicroSplit-compatible arch dict (variant-free)."""
-        return {"dim": int(self.dim), "width": int(self.width),
-                "dilations": tuple(int(d) for d in self.dilations)}
+        """The MicroSplit-compatible arch dict (variant-free; the hash
+        variant adds its three keys, it is never MicroSplit.load-ed)."""
+        d = {"dim": int(self.dim), "width": int(self.width),
+             "dilations": tuple(int(d) for d in self.dilations)}
+        if self.variant == "hash":
+            d.update(self.hash_dict())
+        return d
 
     def to_dict(self) -> dict:
-        return {"name": self.name, "dim": int(self.dim),
-                "width": int(self.width),
-                "dilations": list(int(d) for d in self.dilations),
-                "variant": self.variant,
-                "threshold": float(self.threshold)}
+        d = {"name": self.name, "dim": int(self.dim),
+             "width": int(self.width),
+             "dilations": list(int(d) for d in self.dilations),
+             "variant": self.variant,
+             "threshold": float(self.threshold)}
+        if self.variant == "hash":
+            d.update(self.hash_dict())
+        return d
 
     @classmethod
     def from_dict(cls, doc: dict) -> "ByteStudentConfig":
@@ -152,7 +181,10 @@ class ByteStudentConfig:
                    dilations=tuple(int(d) for d in
                                    doc.get("dilations", (1, 2, 4, 8, 16, 32, 64))),
                    variant=str(doc.get("variant", "res")),
-                   threshold=float(doc.get("threshold", 0.5)))
+                   threshold=float(doc.get("threshold", 0.5)),
+                   hash_orders=tuple(int(n) for n in doc.get("hash_orders", ())),
+                   hash_buckets=int(doc.get("hash_buckets", 0)),
+                   hash_dim=int(doc.get("hash_dim", 0)))
 
 
 def dilations_from_rf(rf: int) -> tuple:
@@ -181,7 +213,10 @@ def per_byte_macs(cfg: ByteStudentConfig) -> int:
     (49,200) in tests."""
     w = int(cfg.width)
     per_block = 3 * w * w * (2 if cfg.variant == "gate" else 1)
-    return int(cfg.dim) * w + len(cfg.dilations) * per_block + w
+    macs = int(cfg.dim) * w + len(cfg.dilations) * per_block + w
+    if cfg.variant == "hash":     # the hashed-feature projection; lookups free
+        macs += int(cfg.hash_dim) * w
+    return macs
 
 
 def build_model(cfg: ByteStudentConfig, seed: int = 0) -> nn.Module:
@@ -192,7 +227,85 @@ def build_model(cfg: ByteStudentConfig, seed: int = 0) -> nn.Module:
     if cfg.variant == "gate":
         return GatedByteFC(dim=cfg.dim, width=cfg.width,
                            dilations=cfg.dilations)
+    if cfg.variant == "hash":
+        return HashByteFC(dim=cfg.dim, width=cfg.width,
+                          dilations=cfg.dilations,
+                          hash_orders=cfg.hash_orders,
+                          hash_buckets=cfg.hash_buckets,
+                          hash_dim=cfg.hash_dim)
     raise ValueError(cfg.variant)
+
+
+# D34: capacity through lookups.  Each byte position i gets, for every order
+# n, the id of the byte n-gram ending at i (a polynomial hash over the
+# shifted byte codes, reduced mod a prime after every step so int64 never
+# overflows, then mixed per order into [0, hash_buckets)).  Integer ops
+# only (Pad/Slice/Mul/Add/Div/Sub), so the hash runs inside the ONNX graph
+# and the inference contract stays "(B, L) int64 bytes -> (B, L) logits".
+HASH_PRIME = 2_147_483_629                      # prime < 2^31
+HASH_MULTS = (1_000_003, 998_244_353, 1_610_612_741, 805_306_457,
+              402_653_189, 201_326_611, 100_663_319, 50_331_653)
+
+
+def byte_ngram_ids(x: torch.Tensor, orders, buckets: int) -> list:
+    """[(B, L) int64 ids in [0, buckets)] per order for byte codes x
+    (0..255; positions before the start count as code 0, real bytes as
+    code + 1)."""
+    xi = x + 1
+    L = xi.shape[1]
+    out = []
+    for j, n in enumerate(orders):
+        code = xi
+        for k in range(1, int(n)):
+            sh = torch.nn.functional.pad(xi, (k, 0))[:, :L]
+            code = torch.remainder(code * 257 + sh, HASH_PRIME)
+        out.append(torch.remainder(code * HASH_MULTS[j] + j, int(buckets)))
+    return out
+
+
+class HashByteFC(nn.Module):
+    """ByteFC ("res") plus hashed byte n-gram embeddings: one shared table
+    (buckets x hash_dim) looked up once per order and byte, summed, and
+    projected (1x1 conv) into the residual stream before the dilated
+    blocks.  Parameters cost memory, not multiply-accumulates (D34)."""
+
+    def __init__(self, dim: int = 16, width: int = 48,
+                 dilations=(1, 2, 4, 8, 16, 32, 64), hash_orders=(3, 4, 6, 8),
+                 hash_buckets: int = 1 << 20, hash_dim: int = 16):
+        super().__init__()
+        self.dilations = tuple(dilations)
+        self.dim = int(dim)
+        self.width = int(width)
+        self.hash_orders = tuple(int(n) for n in hash_orders)
+        self.hash_buckets = int(hash_buckets)
+        self.hash_dim = int(hash_dim)
+        self.embed = nn.Embedding(257, dim)  # 0 = pad, bytes shifted +1
+        self.proj = nn.Conv1d(dim, width, 1)
+        self.hash_embed = nn.Embedding(self.hash_buckets, self.hash_dim)
+        nn.init.normal_(self.hash_embed.weight, std=0.05)
+        self.hproj = nn.Conv1d(self.hash_dim, width, 1)
+        blocks = []
+        for d in self.dilations:
+            blocks.append(nn.Sequential(
+                nn.Conv1d(width, width, 3, padding=d, dilation=d),
+                nn.BatchNorm1d(width), nn.GELU()))
+        self.blocks = nn.ModuleList(blocks)
+        self.head = nn.Conv1d(width, 1, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.proj(self.embed(x + 1).transpose(1, 2))  # (B, W, L)
+        ids = byte_ngram_ids(x, self.hash_orders, self.hash_buckets)
+        e = self.hash_embed(ids[0])
+        for i in ids[1:]:
+            e = e + self.hash_embed(i)
+        h = h + self.hproj(e.transpose(1, 2))
+        for blk in self.blocks:
+            h = h + blk(h)
+        return self.head(h).squeeze(1)
+
+    def receptive_field(self) -> int:
+        return (1 + sum((3 - 1) * d for d in self.dilations)
+                + max(self.hash_orders) - 1)
 
 
 class GatedByteFC(nn.Module):

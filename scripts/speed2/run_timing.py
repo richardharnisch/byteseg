@@ -819,12 +819,10 @@ def _load_bytestudent(student_dir, onnx_file, threads: int):
     d = Path(student_dir)
     sj = json.loads((d / "student.json").read_text(encoding="utf-8"))
     arch = dict(sj["arch"])
-    cfg = ByteStudentConfig(
-        name=str(sj.get("name", "bytestudent")),
-        dim=int(arch["dim"]), width=int(arch["width"]),
-        dilations=tuple(int(x) for x in arch["dilations"]),
-        variant=str(sj.get("variant", "res")),
-        threshold=float(sj["threshold"]))
+    cfg = ByteStudentConfig.from_dict({
+        **arch, "name": str(sj.get("name", "bytestudent")),
+        "variant": str(sj.get("variant", "res")),
+        "threshold": float(sj["threshold"])})
     model = build_model(cfg, seed=0)
     declared = int(sj["receptive_field"])
     actual = int(model.receptive_field())

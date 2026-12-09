@@ -916,12 +916,10 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
         from .model import MicroSplit
 
         arch = dict(spec.extra["arch"])
-        cfg = ByteStudentConfig(
-            name=str(spec.extra.get("name", "bytestudent")),
-            dim=int(arch["dim"]), width=int(arch["width"]),
-            dilations=tuple(int(d) for d in arch["dilations"]),
-            variant=str(spec.extra.get("variant", "res")),
-            threshold=float(spec.extra["threshold"]))
+        cfg = ByteStudentConfig.from_dict({
+            **arch, "name": str(spec.extra.get("name", "bytestudent")),
+            "variant": str(spec.extra.get("variant", "res")),
+            "threshold": float(spec.extra["threshold"])})
         from .byte_student import build_model
         model = build_model(cfg, seed=0)
         declared = int(spec.extra["receptive_field"])

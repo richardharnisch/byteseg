@@ -108,11 +108,18 @@ def parse_size(args) -> "ByteStudentConfig":
                      "--dilations/--rf")
         cfg = size_config(args.size, args.variant)
     else:
+        hash_kw = {}
+        if args.variant == "hash":
+            hash_kw = dict(
+                hash_orders=tuple(int(n) for n in
+                                  str(args.hash_orders).split(",")),
+                hash_buckets=int(args.hash_buckets),
+                hash_dim=int(args.hash_dim))
         cfg = ByteStudentConfig(
             name=args.name or "bytefc",
             dim=args.dim or 16, width=args.width or 48,
             dilations=dilations or (1, 2, 4, 8, 16, 32, 64),
-            variant=args.variant)
+            variant=args.variant, **hash_kw)
     if args.name:
         cfg = replace(cfg, name=args.name)
     return cfg
@@ -679,9 +686,17 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--dilations", help="comma-separated, e.g. 1,2,4,...,64")
     ap.add_argument("--rf", type=int,
                     help="receptive field 2^k-1 (255 -> 1..64 doubling)")
-    ap.add_argument("--variant", choices=["res", "gate"], default="res",
+    ap.add_argument("--variant", choices=["res", "gate", "hash"],
+                    default="res",
                     help="res = the pilot ByteFC (default); gate = the "
-                    "two-sided gated residual variant")
+                    "two-sided gated residual variant; hash = res plus "
+                    "hashed byte n-gram embeddings (D34; --hash-*)")
+    ap.add_argument("--hash-orders", default="3,4,6,8",
+                    help="variant hash: byte n-gram orders, comma-separated")
+    ap.add_argument("--hash-buckets", type=int, default=1 << 20,
+                    help="variant hash: rows of the shared n-gram table")
+    ap.add_argument("--hash-dim", type=int, default=16,
+                    help="variant hash: width of the n-gram embeddings")
     ap.add_argument("--moses-backend", choices=["perl", "sacre"],
                     default="perl",
                     help="backend of the Moses view kinds (moses_lower / "
