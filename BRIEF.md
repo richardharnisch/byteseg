@@ -207,9 +207,22 @@ checked against a hand calculation from token counts.
 
 ### Time
 
-ARR deadline: 4 January 2027, anywhere on earth. Quality decides; if the full
-claim is not ready, submit the strongest claim the evidence supports, or
-prepare for the next ARR cycle.
+**Target: everything in Section 9 done by Tuesday 15 December 2026.**
+(Owner, 9 December.) The ARR deadline of 4 January 2027 is the submission
+date, not the working schedule. Do not plan backwards from it.
+
+- Start each step as soon as its inputs exist. Do not schedule anything for
+  a later date that could run now.
+- A review round is done as soon as the draft it reviews exists, by a
+  subagent, in hours.
+- Keep both machines busy while they are on. Most of the time goes to
+  compute, so the order of the queue matters more than anything else.
+- If the real durations make 15 December impossible, write the new
+  estimate and its reason in `docs/STATUS.md`. Do not lower the quality bar
+  to meet the date.
+
+Running until January also costs the owner's Claude weekly limit and the
+Vibe allowance.
 
 ---
 
