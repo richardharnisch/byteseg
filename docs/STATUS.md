@@ -52,6 +52,16 @@ the GPU memory leak is fixed, D21). If the GPU is short by Fri 18, the
 SaT test references may move to it only if its outputs equal the CPU
 pipeline's on every cell (D15 measured boundary agreement 1.000 on six
 scripts, not cell-for-cell identity).
+Capacity estimate (00:55 UTC, 9 Dec, from the dev-refs log's own cell
+times): under the cap fastsat sat-3l-sm s256 fp32 ran about 5,000
+chars/s, int8pc about 11,000, sat-12l-sm fp32 about 850 (1,850 on its
+first cells before the cap). The test sets hold about 1.1 times the
+bytes of the full dev sets (29.5 vs 26.9 MB clean, 161 vs 137 files) and
+the test references run all 81 languages, so roughly 2 h (3l-sm fp32),
+1 h (int8pc) and 13 h (12l-sm) capped: 3l-sm complete tonight or on
+Wednesday night, 12l-sm by Friday morning. On Thursday, after the
+timing, the 12l-sm remainder may run in daytime (uncapped, about twice
+as fast), paused for the student's quick speed check.
 
 Compute check: the research plan budgets 50 to 100 A100-hours for about
 25 training runs; the GTX 1660 SUPER is several times slower, so the run
