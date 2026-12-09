@@ -560,7 +560,8 @@ def _moses_backend_texts(texts: list, lang: str, kind: str) -> list[str]:
     raise AssertionError(f"unreachable: kind={kind!r} backend={backend!r}")
 
 
-def make_views(texts, kind: str, lang: str) -> list[str]:
+def make_views(texts, kind: str, lang: str,
+               skip_misaligned: bool = False) -> list[str]:
     """Apply one view kind to every text; ONE batched call per (kind, lang).
 
     ``texts``: any iterable of flat (newline-free) strings - Moses
@@ -570,6 +571,12 @@ def make_views(texts, kind: str, lang: str) -> list[str]:
     The Moses kinds start one Perl tokenizer/detokenizer pair for the
     whole list, so batch here rather than calling :func:`make_view` per
     text.
+
+    ``skip_misaligned`` (training data only, 9 Dec): a Moses-kind text whose
+    clean->view alignment fails (``_align_view`` raises ValueError; seen on
+    Arabic web text where a comma precedes a combining mark) becomes
+    ``None`` instead of failing the whole batch; the caller drops it and
+    counts it.  Evaluation never sets it.
     """
     texts = list(texts)
     if kind == "clean":
@@ -584,16 +591,21 @@ def make_views(texts, kind: str, lang: str) -> list[str]:
             out.append(ViewText(cv.text, cv.kept_clean_idx,
                                 cv.corr_pos_of_kept))
         return out
-    if kind == "moses_lower":
-        # SaT's benchmark corruption verbatim, under MOSES_BACKEND
-        # (perl = the mosesne build; sacre = the sacrene build).
+    if kind in ("moses_lower", "moses_nopunct"):
+        # moses_lower: SaT's benchmark corruption verbatim, under
+        # MOSES_BACKEND (perl = the mosesne build; sacre = the sacrene
+        # build).
         out = _moses_backend_texts(texts, lang, kind)
-        return [_with_alignment(c, v, lang, kind)
-                for c, v in zip(texts, out)]
-    if kind == "moses_nopunct":
-        out = _moses_backend_texts(texts, lang, kind)
-        return [_with_alignment(c, v, lang, kind)
-                for c, v in zip(texts, out)]
+        if not skip_misaligned:
+            return [_with_alignment(c, v, lang, kind)
+                    for c, v in zip(texts, out)]
+        res = []
+        for c, v in zip(texts, out):
+            try:
+                res.append(_with_alignment(c, v, lang, kind))
+            except ValueError:
+                res.append(None)
+        return res
     raise ValueError(
         f"unknown view kind {kind!r}; expected one of {VIEW_KINDS}")
 

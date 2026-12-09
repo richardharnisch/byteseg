@@ -690,3 +690,18 @@ def test_piece_targets_all_kinds(kind):
     # the '.'/'!' boundaries merged into the last kept char of each
     # sentence survive as 255 somewhere in the view
     assert (vtarg == 255).any()
+
+
+def test_make_views_skip_misaligned(monkeypatch):
+    """9 Dec: training data may drop a Moses-kind piece whose alignment
+    fails (skip_misaligned=True -> None); the default still raises."""
+    good, bad = "Hello world. Bye.", "abc def."
+    # the second "view" holds a character the clean text never had
+    monkeypatch.setattr(views, "_moses_backend_texts",
+                        lambda texts, lang, kind: ["hello world bye", "abc xyz"])
+    with pytest.raises(ValueError):
+        views.make_views([good, bad], "moses_lower", "en")
+    out = views.make_views([good, bad], "moses_lower", "en",
+                           skip_misaligned=True)
+    assert out[1] is None
+    assert isinstance(out[0], str) and out[0] == "hello world bye"

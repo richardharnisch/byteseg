@@ -629,8 +629,13 @@ def build_language_windows(lang: str, web_shards: list[dict],
         if not kind_jobs:
             continue
         kind_views = views_module.make_views(
-            [t[s:e] for (_src, t, s, e, _tg) in kind_jobs], kind, lang)
+            [t[s:e] for (_src, t, s, e, _tg) in kind_jobs], kind, lang,
+            skip_misaligned=True)
         for (source, t, s, e, tg), view in zip(kind_jobs, kind_views):
+            if view is None:        # alignment failed: piece dropped
+                counts[kind]["skipped_misaligned"] = \
+                    counts[kind].get("skipped_misaligned", 0) + 1
+                continue
             vtext, vtarg = sdata.map_piece_targets(t, s, e, tg, view)
             if not vtext:
                 continue
