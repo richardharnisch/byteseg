@@ -151,6 +151,42 @@ family than the code's author: Mistral Large 4 reviews code written by
 GLM-5.3 (`docs/STATUS.md`, decision D8). If Codex comes back, the paper's
 second review round uses it as a third model family.
 
+## 5. Reproduction gate G0a: corrupted half cannot be met (decision; does not block the claim; added 9 December, 04:41 UTC)
+
+**What.** BRIEF Section 9 item 2 asks for SaT's published numbers within
+G0a's tolerances (every table within 0.3 macro F1 points, at least 90% of
+languages within 0.5, clean and corrupted). The clean half passes for all
+three models (largest macro difference 0.05; 10 of 10 languages within
+0.5). The corrupted half does not, and cannot be made to by the session:
+
+- The authors built the corrupted ("-corrupted-asr") test files with a
+  Moses tokenizer wrapper whose version is not recorded anywhere public.
+  We tried the Perl Moses tokenizer with and without HTML escaping and
+  sacremoses without escaping. The closest build (sacremoses, no escaping) gives
+  sat-3l a corrupted macro of 61.18 against the published 60.40 (+0.78),
+  with 4 of 10 languages within 0.5. Most of the gap is three cells:
+  Hindi (UD -3.79, OPUS-100 +9.44 points), Korean OPUS-100 (+3.22),
+  Russian OPUS-100 (+2.46). Every cell is in the paper's appendix table
+  (`paper/tables/repro.tex`); the evidence is in `docs/STATUS.md`
+  (G0a row, D16, D19) and `results/sateval/compare/`.
+- The project's own comparisons are unaffected: SaT and the student are
+  scored on the same rebuilt files, so their paired differences are valid.
+  The paper says this and claims reproduction of the clean half only.
+
+**Decision needed (one of):**
+
+1. Accept item 2 as met by the clean half plus the documented,
+   cell-by-cell corrupted discrepancy and its cause. (Recommended: nothing
+   else the session can do will close it.)
+2. Ask the SaT authors (an external contact, so only you can) for their
+   corrupted test files or the exact tokenizer wrapper and version. If
+   they answer before about 20 December, the session rebuilds the files,
+   reruns the 28 corrupted cells (about an hour), and re-checks G0a.
+   Options 1 and 2 can run together.
+
+**Meanwhile.** Nothing waits on this. The session proceeds as under
+option 1 and switches if you choose option 2.
+
 ## What happens meanwhile
 
 Update 11:52 UTC: the desktop GPU (BRIEF Section 3) now takes the GPU work
