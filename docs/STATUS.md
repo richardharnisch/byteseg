@@ -3,69 +3,56 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
-## Plan now (09:43 UTC, Wed 9 Dec): BRIEF Section 9 done by Tue 15 Dec
+## Plan now (09:51 UTC, Wed 9 Dec): BRIEF Section 9 done today if G1 passes, Thu 10 at the latest
 
-Owner, 9 Dec 10:50 CET (BRIEF Section 3 "Time", `1c68962`): everything in
-Section 9 done by Tuesday 15 December; 4 January is only the submission
-date. Each step starts when its inputs exist; reviews run as soon as their
-draft exists. The older schedules below (13:11 and 23:43 UTC on 8 Dec) are
-superseded. Measured durations are marked (m), estimates (e).
+Owner, 9 Dec 11:00 CET (BRIEF Section 3 "Time" and Section 6 "Compute",
+`ae22df3`): done today if the first Phase-1 student passes G1, at the
+latest Thursday; size the protocol to the paper (D29); GPU jobs in
+parallel where they fit; accuracy runs in parallel anywhere, timing runs
+alone on their machine; each review round as soon as its draft exists
+(about 20 min). Superseded: the 15 Dec plan of 09:43 and the schedules
+of 8 Dec below. (m) measured, (e) estimate to be replaced by a
+measurement.
 
-Critical path: leg 1 -> G1 (today) -> all-language labels -> all-language
-student, 3 seeds -> dev check on 81 languages -> one logged test
-evaluation -> paper numbers -> review rounds 1 and 2 -> final checks.
+Critical path: leg-1 training -> G1 (dev + speed) -> all-language
+student (D26; labels for the other languages can start before G1) ->
+dev check on 81 languages -> one logged test evaluation -> student timing
+-> paper numbers -> reviews 1 and 2 -> final checks.
 
-Desktop (GPU, on from about 09:30 to 22:30 UTC, off at night; every job
-resumes):
-- Wed 9: leg 1 running since 09:28 (labels 20 x 20M chars, about 50 min
-  (m: 6 of 20 units in 15 min); 2 students x 12,000 steps, 1 to 3 h each
-  (e, measured today); dev about 5 min). G1 the moment its dev numbers
-  and the student's speed check exist (`g1_run.sh`), today. Then at once
-  the all-language labels (D26, sat-3l-sm, the about 59 other training
-  languages, 2.5 to 3.5 h (e)), then seed 0 of the all-language student
-  (resumes Thu if the desktop goes off).
-- Thu 10: seeds 0 to 2 (1 to 3 h each (e)), then the D18 ablations on the
-  Phase-1 languages (5 training runs (1, 2 at 25% and 50%, 3, 5), 1 to 3 h
-  each (e), D18's int8 ablation needs no training).
-- Fri 11: ablations finish; Trankit baseline on the GPU (about 240
-  chars/s on the CPU (m, smoke), 27 h for clean test there: GPU only).
-- Leg 2 (sat-12l-sm teacher, 3.1 h labels) runs only if G1 fails with the
-  sat-3l-sm teacher, as the next lever for accuracy (decided now).
+Desktop GPU: leg-1 labels finish about 10:20 (m: 20M chars per 150 s per
+unit). Training speed is measured in the first minutes of byte-4x-t3l
+and the rest of this plan is re-timed on it. Then: the all-language
+labels (sat-3l-sm, about 59 more languages x 20M, about 2.5 h (m-based))
+as soon as Q35 lands, in parallel with leg-1 training if GPU memory
+allows (labeller about 4.8 GB of 6 GB (m)), else right after it; the
+all-language student, seeds 0 to 2 (in parallel if memory allows); the
+D18 ablations on the Phase-1 languages in parallel slots. Leg 2
+(sat-12l-sm teacher) only if G1 fails.
 
-Codeserver (CPU; uncapped 07:00 to 22:49 UTC; capped nights carry
-accuracy jobs only at about a fifth of the speed):
-- Wed 9: Q35 (D26 plumbing, Vibe) now, with the timing stopped for it
-  (the timing's in-flight configuration is discarded; Vibe's tests would
-  otherwise disturb it); the leg-1 students' speed check for G1 (about
-  15 min, stops the timing between configurations again); the timing
-  resumes after each (remaining: sweep about 2.5 h, `final-reduced` 71
-  configurations about 8.6 h, `final-subword` about 1 h; it will spill
-  into Thu morning). Night: SaT test references (sat-3l-sm fp32 from
-  `eo`, then int8pc), behind the timing waiter.
-- Thu 10: timing remainder; full test suite and paper build; SaT dev
-  references for the 61 other languages (sat-3l-sm fp32 about 1.3 h (e),
-  int8pc about 0.6 h (e)); the all-language students' dev evaluations as
-  they arrive (minutes each); Night: test references continue.
-- Fri 11: final configuration fixed on dev; test references for point A
-  completed in daytime if the nights did not finish them; the one logged
-  test evaluation of each final configuration (minutes); the student's
-  final timing (about 1 h); tool baselines on test (Stanza, UDPipe,
-  Ersatz, spaCy, the rule-based tools: about 3 to 6 h (e)); SaT secondary
-  references on test (pairs, tweets, SEPP-NLG).
-- Sat 12: sat-12l-sm test references (about 9 h (e), frontier row and
-  point B context), SaT stride frontier on dev if time remains.
+Desktop CPU (spare cores while the GPU trains): parity check of fastsat
+dev cells against codeserver's (running), then the SaT dev references
+for the 61 other languages (sat-3l-sm fp32, 3 workers), then the stride
+check on dev (sat-3l-sm int8pc s64 and s128, 20 Phase-1 languages), and
+the students' dev evaluations.
 
-Paper and reviews: prose as results land (Wed to Fri); full draft with
-dev and test numbers Fri 11 evening; review round 1 (Vibe, Mistral Large
-4, ARR form) at once, fixes Sat 12; round 2 Sun 13, fixes Sun 13 to Mon
-14; Mon 14: full test suite, latexmk, check_numbers, anonymity, secrets
-scan, HANDOFF; Tue 15 buffer.
+Codeserver: since 09:50 the SaT test references in 3 parallel workers
+(sat-3l-sm fp32 remainder, then int8pc, sat-1l-sm int8pc, sat-3l
+int8pc; about 2,400 chars/s per worker for fp32 (m), about 4 h for all
+four (e)), beside Q35 (Vibe, D26 plumbing, dispatched 09:5x). Timing
+block 1 when the leg-1 students are exported (accuracy workers paused
+by the stop file): `paper-t4sweep`, `paper` (SaT side, about 1.4 h by
+the G0b-based estimate) and the leg-1 students (G1's speed half). Then
+tool baselines on test (parallel shards). Timing block 2: the final
+student. Full test suite and paper build in the gaps.
 
-Feasibility: on the current estimates the compute fits by Sat 12 and the
-paper by Mon 14. The two unmeasured durations that decide it are the
-training time per run (leg 1 measures it today) and the tool baselines on
-test. If one training run takes over 4 h, seeds plus ablations no longer
-fit by Fri 11; the new estimate and its reason go here the same day.
+Paper: sections with dev numbers now; full draft when the test numbers
+exist; review round 1 (Vibe, Mistral Large 4) at once, fixes, round 2,
+fixes; final checks; HANDOFF.
+
+Estimate (re-done when training speed is measured): G1 about 12:30 if a
+leg-1 run takes under an hour; all-language student about 2 h after the
+labels; finish today about 21:00 to 23:00 UTC if both hold, otherwise
+Thursday.
 
 ## Plan (07:52 UTC, under the owner's revised BRIEF of 07:41)
 
