@@ -206,6 +206,12 @@ def main():
                          "data/sateval/devsets (does not exist yet) and "
                          "refuses --evalsets-root inside the real test tree")
     ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--worker-tag", default=None,
+                    help="parallel workers of ONE system over DISJOINT "
+                         "--langs sets: each worker holds its own PID file "
+                         "<system>.<tag>.pid (cells, the run log and the "
+                         "test log are shared; every cell is written "
+                         "atomically and every log line in one write)")
     ap.add_argument("--out-root", default=None,
                     help="default results/final/<split>/")
     ap.add_argument("--evalsets-root", default=None,
@@ -298,7 +304,10 @@ def main():
         with open(run_log, "a", encoding="utf-8") as f:
             f.write(f"[{time.strftime('%Y-%m-%dT%H:%M:%S')}] {msg}\n")
 
-    pid_path = out_root / f"{flat_id}.pid"
+    tag = getattr(args, "worker_tag", None)
+    if tag is not None and not all(c.isalnum() or c in "-_" for c in tag):
+        raise SystemExit(f"--worker-tag {tag!r}: letters, digits, - and _ only")
+    pid_path = out_root / (f"{flat_id}.{tag}.pid" if tag else f"{flat_id}.pid")
     _acquire_pid_file(pid_path, runlog)
     command_line = " ".join([sys.argv[0]] + sys.argv[1:])
     commit = git_commit()

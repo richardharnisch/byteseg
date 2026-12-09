@@ -260,6 +260,39 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D29 (09:48 UTC, 9 Dec, owner's 11:00 CET note; before any of the runs it
+names): the protocol is cut to what the paper's claim, tables and Pareto
+figure need.** Point B is dropped (owner).
+- Timing: the full sweep and `final-reduced` are cancelled (the sweep was
+  stopped at 09:47:05 inside a sat-12l-sm configuration, nothing written).
+  Kept: the claim pair (fastsat sat-3l-sm s256 fp32 and int8pc vs the
+  final student fp32 and int8) at 1 and 4 threads; the Pareto figure's
+  1-thread points (sat-1l-sm and sat-3l s256 int8pc, plus the two
+  sat-3l-sm points); the wtpsplit default as a 1-thread speed line only;
+  latency at 1 thread for sat-3l-sm int8pc and the student; D25's
+  subword cost at 1 thread (tokenizer, s1_4L_d256_w128 int8). Batch at 1
+  thread: the best of the completed sweep (16/32/64 for every model, 4
+  and 8 for the -sm models); at 4 threads a mini-sweep of sat-3l-sm
+  int8pc over 8/16/32/64, fp32 at the same batch. No 8-thread line, no
+  strides other than 256 in the timing. Text set bench12clean.
+- Test accuracy (81 languages, clean and corrupted, one logged run per
+  system): fastsat sat-3l-sm s256 fp32 (claim reference; 14 languages
+  done) and int8pc, sat-1l-sm s256 int8pc and sat-3l s256 int8pc (the
+  Pareto points). No sat-12l-sm test references; its 20-language dev
+  references stay as appendix context.
+- Stride: 256 for every SaT system; a dev check of sat-3l-sm int8pc at
+  strides 64 and 128 on the 20 Phase-1 languages runs on the desktop CPU
+  when it has spare cores, so the paper can state what stride 256 costs.
+- Tool baselines on test, in parallel language shards; Trankit (about
+  240 chars/s on the CPU, measured in the smoke) only on the desktop GPU
+  if it fits beside the training, otherwise reported as not run with the
+  reason.
+- Parallel accuracy runs: `run_eval.py --worker-tag` (this change) gives
+  each worker over a disjoint language shard its own PID file; cells and
+  both logs are shared (atomic cell writes, one write per log line).
+  Accuracy jobs pause (stop file, no new language) while a timing block
+  runs on the same machine.
+
 **D28 (09:06 UTC, 9 Dec, speed protocol): thermal power-limit dips void the
 repetition and are retried; they are not the owner's cap.** At 09:01:47
 the sweep stopped in its first 4-thread configuration
