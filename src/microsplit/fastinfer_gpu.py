@@ -82,6 +82,33 @@ from .fastinfer import (CONTENT_BLOCK, MAX_BLOCK, _ragged_arange,
 
 CUDA_PROVIDERS = ["CUDAExecutionProvider", "CPUExecutionProvider"]
 
+#: opt-in cap on ONNX Runtime's CUDA arena (MiB), so a labeller can share
+#: the 6 GB card with a training run (D34); unset = ORT defaults (unchanged)
+GPU_MEM_ENV = "SATC_ORT_GPU_MEM_MB"
+
+
+def cuda_provider_list(providers) -> list:
+    """`providers` with the CUDA entry carrying provider options when
+    $SATC_ORT_GPU_MEM_MB is set (gpu_mem_limit + kSameAsRequested, so the
+    arena never grows past the cap); otherwise returned unchanged."""
+    mb = os.environ.get(GPU_MEM_ENV, "").strip()
+    if not mb:
+        return list(providers)
+    lim = int(float(mb) * (1 << 20))
+    if lim <= 0:
+        raise ValueError(f"{GPU_MEM_ENV}={mb!r}: must be positive")
+    out = []
+    for prov in providers:
+        name = prov[0] if isinstance(prov, tuple) else prov
+        if name == "CUDAExecutionProvider":
+            opts = dict(prov[1]) if isinstance(prov, tuple) else {}
+            opts.update({"gpu_mem_limit": lim,
+                         "arena_extend_strategy": "kSameAsRequested"})
+            out.append(("CUDAExecutionProvider", opts))
+        else:
+            out.append(prov)
+    return out
+
 # CUDA runtime libraries onnxruntime-gpu's CUDA EP dlopens (the pip
 # nvidia-*cu12 wheels install them under site-packages/nvidia/<pkg>/lib;
 # there are no system CUDA packages on the target machine).  libnvjitlink
@@ -377,7 +404,8 @@ class FastSatGPU:
             self._profiling = False
         t0 = time.perf_counter()
         self.sess = ort.InferenceSession(str(self.onnx_path), so,
-                                         providers=self.providers)
+                                         providers=cuda_provider_list(
+                                             self.providers))
         self.load_s = time.perf_counter() - t0
         eff = self.sess.get_providers()
         self._in_names = {i.name for i in self.sess.get_inputs()}
