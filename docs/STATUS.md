@@ -281,6 +281,34 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D33 (12:57 UTC, 9 Dec, before leg 2's or this run's result): first
+steady-state speeds (D31), a correction to D32, and the size lever at
+its admissible maximum.** `results/speed2/timing_d31/` (block 2b,
+11:44 to 12:55 UTC, two thermal PL1 dips voided and rerun per D28):
+- byte-4x-t3l fp32 on bench12clean: 115,552 chars/s at 1 thread (15
+  passes per repetition), 242,361 at 4 threads; latency 1.35 ms (100
+  chars) and 5.65 ms (1,000 chars) at 1 thread; per script at 1 thread
+  Latin 181,924, Cyrillic 104,678, Devanagari 74,560, Hangul 77,139, CJK
+  67,560.
+- SaT speed reference sat-3l-sm int8pc on bench10clean: 1 thread b1
+  8,256, b2 8,142, b4 7,945, b8 7,658; 4 threads b4 15,760, b2 14,985,
+  b8 15,111, b16 14,860. The SaT `paper` configurations on bench12clean
+  were NOT measured in block 2b: `paper` with `--bytestudent` selects the
+  student configurations only (my launcher error); they run in block 3,
+  queued after the test suite.
+- Correction to the D32 addendum ("the size lever is used up", from the
+  quick checks on a busy machine): in steady state the 4x clears an
+  estimated bench12clean bar (SaT about 0.83 x its bench10 speed, as in
+  block 1) by about 1.7x at 1 thread and 1.9x at 4 threads. A student
+  with about 1.6x the 4x's compute is admissible.
+Lever, decided now: byte-w120-t3l (ByteFC width 120, 304,440 MACs per
+byte = 1.56x the 4x, everything else as byte-4x-t3l, its corpus cache),
+on the desktop GPU after leg 2 (`w120_train.sh`), G1 by `g1_fast.sh`;
+its speed in block 3 or 4. Expectation recorded now: clean improves by
+at most 1 to 2 points (the 4x curve is flat), so it does not pass G1; it
+measures how accuracy grows with compute, which the owner's choice
+between A and C needs.
+
 **D32 (11:46 UTC, 9 Dec, dev data only; no student has seen test data):
 G1 FAILS for byte-4x-t3l; the pre-registered levers run next and the
 owner is asked now.** Dev, 20 Phase-1 languages, ud/opus100/ersatz,

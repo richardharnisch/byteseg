@@ -237,9 +237,11 @@ D32 before the result). The speed measurements of this student, the SaT
 test references and the paper material that any claim needs continue.
 
 **Why it is your decision.** Within ten times SaT's speed, the student
-cannot be made much larger (it already costs about a quarter of the
-pilot's speed, and the bar is about 78,000 characters per second at one
-thread), and sending uncertain text back to SaT cannot recover the
+can be made at most about 1.6 times larger (measured at 13:00 UTC: the
+current student runs at 115,552 characters per second at one thread and
+242,361 at four, an estimated 17x and 18x SaT (SaT's figures on the same
+texts are measured this afternoon); that larger student is being
+trained after leg 2, about 17:30 UTC, D33), and sending uncertain text back to SaT cannot recover the
 accuracy inside 10x (SaT may see at most about 2% of the text). If leg 2
 fails, the goal as written (10x at non-inferior accuracy) is not
 reachable with this approach by 15 December. Every remaining paper
