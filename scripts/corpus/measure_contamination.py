@@ -3,19 +3,25 @@
 
 Reads every document of every shard under the given directories (the
 pipeline's jsonl.zst shards, or any jsonl/jsonl.zst with {"text", "lang"}
-records, e.g. data/distill_pilot/raw once it exists), runs the
-decontamination index checks (exact doc, exact sentence, 13-gram overlap)
-and writes a per-language report.
+records, e.g. data/distill_pilot/raw once it exists) and measures every
+document with DecontamIndex.measure - the index's own channels (exact
+doc, exact sentence, 13-gram overlap with the D20 run>=26 rule for
+th/km/my), exactly the rule the sampler enforces (review R4 M2: this
+script used to re-implement the channels inline with the old any-hit
+rule for every language, so its th/km/my numbers did not describe what
+the sampler filters). The report records the measure-time rules and the
+index provenance, so every report says which rule produced it.
 
 Usage:
   envs/corpus/bin/python scripts/corpus/measure_contamination.py \
       --index data/corpus/decontam --dirs data/corpus/samples/smoke1 \
-      --name smoke1
+      --name smoke1 [--out PATH] [--verbose]
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -25,13 +31,24 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from microsplit.corpus import (  # noqa: E402
+    DECONTAM_RULES,
     DecontamIndex,
-    candidate_sentences,
-    hash64,
     iter_jsonl_zst,
-    ngrams,
-    normalize_eval_text,
 )
+
+
+def sha256_of_file(path: Path, chunk: int = 1 << 20) -> str:
+    """sha256 of a file (microsplit.student_data.decontam_provenance's
+    helper, replicated here so this light script does not import the
+    heavy student_data module for one hash)."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(chunk)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
 
 
 def shard_files(d: Path):
@@ -47,8 +64,6 @@ def shard_files(d: Path):
 
 
 def measure_dir(index: DecontamIndex, d: Path, verbose: bool = False) -> dict:
-    import numpy as np
-
     per_lang: dict[str, dict] = {}
     examples = []
     t0 = time.time()
@@ -58,34 +73,10 @@ def measure_dir(index: DecontamIndex, d: Path, verbose: bool = False) -> dict:
         for _, rec in iter_jsonl_zst(path):
             lang = rec.get("lang") or path.name.split(".")[0]
             text = rec["text"]
-            norm = normalize_eval_text(text)
-            grams = ngrams(norm, lang, index.NGRAM_N)
-            gvals = (
-                np.asarray([hash64(g) for g in grams], dtype=np.uint64)
-                if grams else np.zeros(0, dtype=np.uint64)
-            )
-            reason = None
-            if index._contains(
-                index.doc_hashes, np.asarray([hash64(norm)], dtype=np.uint64)
-            )[0]:
-                reason = "exact_doc"
-            n_hits = 0
-            if len(gvals):
-                n_hits = int(index._contains(index.ngram_hashes, gvals).sum())
-                if n_hits and reason is None:
-                    reason = "ngram13"
-            n_sent_hits = 0
-            if reason != "exact_doc":
-                cands = np.asarray(
-                    [hash64(c) for c in candidate_sentences(text, lang)],
-                    dtype=np.uint64,
-                )
-                if len(cands):
-                    n_sent_hits = int(
-                        index._contains(index.sentence_hashes, cands).sum()
-                    )
-                if n_sent_hits and reason is None:
-                    reason = "exact_sentence"
+            # the index's own channels, the exact rule the sampler
+            # enforces (exact doc, exact sentence, 13-grams with the D20
+            # run>=26 requirement for th/km/my)
+            m = index.measure(text, lang)
             st = per_lang.setdefault(
                 lang,
                 {"docs": 0, "chars": 0, "contaminated": 0, "by_reason": {},
@@ -93,16 +84,19 @@ def measure_dir(index: DecontamIndex, d: Path, verbose: bool = False) -> dict:
             )
             st["docs"] += 1
             st["chars"] += len(text)
-            st["ngram_total"] += len(grams)
-            st["ngram_hits_total"] += n_hits
-            if reason:
+            st["ngram_total"] += m["ngram_total"]
+            st["ngram_hits_total"] += m["ngram_hits"]
+            if m["contaminated"]:
                 st["contaminated"] += 1
-                st["by_reason"][reason] = st["by_reason"].get(reason, 0) + 1
+                st["by_reason"][m["reason"]] = \
+                    st["by_reason"].get(m["reason"], 0) + 1
                 if verbose and len(examples) < 20:
                     examples.append(
-                        {"id": rec.get("id"), "lang": lang, "reason": reason,
-                         "ngram_hits": n_hits,
-                         "ngram_total": len(grams),
+                        {"id": rec.get("id"), "lang": lang,
+                         "reason": m["reason"],
+                         "ngram_hits": m["ngram_hits"],
+                         "ngram_total": m["ngram_total"],
+                         "ngram_max_run": m["ngram_max_run"],
                          "head": text[:160]}
                     )
     return {
@@ -113,14 +107,17 @@ def measure_dir(index: DecontamIndex, d: Path, verbose: bool = False) -> dict:
     }
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", type=Path,
                     default=ROOT / "data" / "corpus" / "decontam")
     ap.add_argument("--dirs", nargs="+", type=Path, required=True)
     ap.add_argument("--name", required=True)
+    ap.add_argument("--out", type=Path, default=None,
+                    help="report path (default "
+                         "results/corpus/contamination_<name>.json)")
     ap.add_argument("--verbose", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     index = DecontamIndex(args.index)
     print(
@@ -128,7 +125,17 @@ def main() -> int:
         f"{index.meta['totals']['n_sentences']:,} sentences, "
         f"{index.meta['totals']['n_ngrams']:,} n-grams"
     )
-    report = {}
+    # the rules these numbers were produced with + the index provenance
+    # (the same fields microsplit.student_data.decontam_provenance
+    # records in the gold manifests)
+    report = {
+        "decontam": {
+            "measure_rules": DECONTAM_RULES,
+            "index_dir": str(args.index),
+            "index_built_at": index.meta.get("built_at"),
+            "index_sha256": sha256_of_file(args.index / "index.json"),
+        },
+    }
     for d in args.dirs:
         res = measure_dir(index, d, args.verbose)
         report[str(d)] = res
@@ -152,8 +159,10 @@ def main() -> int:
         for ex in res["examples"]:
             print(f"  example: {ex['lang']} {ex['reason']} "
                   f"ngrams {ex['ngram_hits']}/{ex['ngram_total']} "
+                  f"(max run {ex['ngram_max_run']}) "
                   f"{ex['head']!r}")
-    out = ROOT / "results" / "corpus" / f"contamination_{args.name}.json"
+    out = args.out or (ROOT / "results" / "corpus"
+                       / f"contamination_{args.name}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(f"\nwrote {out}")

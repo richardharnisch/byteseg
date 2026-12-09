@@ -11,6 +11,7 @@ envs/corpus (zstandard + xxhash installed):
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import sys
@@ -819,3 +820,262 @@ def test_build_index_rejects_unmapped_treebank(tmp_path):
     # SaT codes by design (sateval, sepp)
     mod.check_lang_maps(
         {"s": {"kind": "sateval", "globs": ["*/test"]}}, tmp_path)
+
+
+# ------------------------------------------------- Q31 / review R4 fixes --
+
+
+def _tiny_decontam_index(tmp_path):
+    """Synthetic one-file eval index in the v219 layout (invented text),
+    shared by the Q31 sampler/measure tests."""
+    import microsplit.corpus as C
+
+    ev = tmp_path / "English-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    sent = ("This is an invented evaluation sentence with enough "
+            "words in it to be indexed and measured.")
+    (ev / "sentences.json").write_text(json.dumps([sent]),
+                                       encoding="utf-8")
+    (ev / "text.txt").write_text(sent, encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"English-TEST": "en"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    return C.DecontamIndex(idx_dir)
+
+
+def test_sampler_resume_refuses_setting_mismatch(tmp_path, monkeypatch):
+    """Q31 / R4 M1: a resume whose stored decontamination settings
+    (rules, hash backend, contaminated-document policy) differ from the
+    current ones is refused before anything is written; an unchanged
+    resume continues as before; a state written before decontam_rules
+    existed is refused while an index is in use; the state file is
+    written atomically (no tmp file left behind)."""
+    pytest.importorskip("zstandard")
+    import microsplit.corpus as C
+
+    idx = _tiny_decontam_index(tmp_path)
+    out = tmp_path / "out"
+    kw = dict(
+        lang="en", budget_chars=1_000_000,
+        out_dir=out, source="test", config="synthetic",
+        revision="deadbeef", min_chars=50,
+        decontam_index=idx, on_contaminated="drop",
+    )
+
+    def run(**overrides):
+        # a fresh document stream per call: a resumed run replays the
+        # same documents, an exhausted generator would hide that
+        return C.sample_documents(
+            **{**kw, "docs": _synthetic_docs(12), **overrides})
+
+    stats = run()
+    assert not stats["done"]  # the stream exhausted before the budget
+    state_path = out / "state.en.test.json"
+    state = json.loads(state_path.read_text())
+    # the state records everything the resume comparison needs
+    assert state["decontam_rules"] == C.DECONTAM_RULES
+    assert state["hash_backend"] == C.HASH_BACKEND
+    assert state["on_contaminated"] == "drop"
+    # atomic write: nothing but the final state file remains
+    assert not list(out.glob("*.tmp"))
+
+    # an unchanged resume continues as before: the replayed documents
+    # are exact duplicates and no new shard is written
+    stats2 = run()
+    assert stats2["accepted"] == 0
+    assert stats2["skipped_dup"] == 12
+    assert stats2["n_docs_out"] == stats["n_docs_out"]
+    assert not list(out.glob("*.tmp"))
+
+    def shard_names():
+        return sorted(p.name for p in out.glob("en.test-*.jsonl.zst"))
+
+    shards_before = shard_names()
+    state_before = state_path.read_bytes()
+
+    # changed DECONTAM_RULES: refused, no new shard, state untouched
+    with monkeypatch.context() as m:
+        m.setattr(C, "DECONTAM_RULES", "ngram13 any-hit (D12)")
+        with pytest.raises(RuntimeError, match="decontam_rules"):
+            run()
+    assert shard_names() == shards_before
+    assert state_path.read_bytes() == state_before
+
+    # changed hash backend: refused
+    with monkeypatch.context() as m:
+        m.setattr(C, "HASH_BACKEND", "some_other_backend")
+        with pytest.raises(RuntimeError, match="hash_backend"):
+            run()
+
+    # changed contaminated-document policy: refused
+    with pytest.raises(RuntimeError, match="on_contaminated"):
+        run(on_contaminated="flag")
+    assert shard_names() == shards_before
+
+    # a state written before decontam_rules existed: refused while an
+    # index is in use (the rules the closed shards were filtered under
+    # are unknown)
+    state = json.loads(state_path.read_text())
+    del state["decontam_rules"]
+    state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="unknown"):
+        run()
+    # without an index the state alone would let it resume, but the
+    # closed shards' sidecars record that they were filtered with an
+    # index (lead fix after Q31), so an unfiltered continuation is
+    # refused as well
+    with pytest.raises(RuntimeError, match="decontam_rules"):
+        run(decontam_index=None)
+    assert shard_names() == shards_before
+    assert not list(out.glob("*.tmp"))
+
+    # a DONE state with mismatched settings is refused too (the refusal
+    # precedes the done-return)
+    state = json.loads(state_path.read_text())
+    state["done"] = True
+    state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    with monkeypatch.context() as m:
+        m.setattr(C, "DECONTAM_RULES", "ngram13 any-hit (D12)")
+        with pytest.raises(RuntimeError, match="decontam_rules"):
+            run()
+
+
+def test_sampler_refuses_resume_of_killed_run_under_other_rules(
+        tmp_path, monkeypatch):
+    """Lead fix after Q31: a killed run leaves closed shards but no state
+    file (the state is written only when an invocation ends), so the
+    refusal must also read the closed shards' sidecars, which record the
+    settings each shard was filtered under."""
+    pytest.importorskip("zstandard")
+    import microsplit.corpus as C
+
+    idx = _tiny_decontam_index(tmp_path)
+    out = tmp_path / "out"
+    kw = dict(lang="en", budget_chars=1_000_000, out_dir=out,
+              source="test", config="synthetic", revision="deadbeef",
+              min_chars=50, shard_chars=1_000, decontam_index=idx,
+              on_contaminated="drop")
+
+    def killed_after(n):
+        # yields n documents, then dies like a SIGKILL would end the
+        # stream: no state file is written
+        for i, d in enumerate(_synthetic_docs(40)):
+            if i == n:
+                raise KeyboardInterrupt("simulated kill")
+            yield d
+
+    with pytest.raises(KeyboardInterrupt):
+        C.sample_documents(**kw, docs=killed_after(10))
+    state_path = out / "state.en.test.json"
+    assert not state_path.exists()
+    closed = C.closed_shards(out, "en.test")
+    assert closed, "the test needs closed shards (shard_chars too large?)"
+    side = json.loads((closed[0].parent
+                       / (closed[0].name + ".json")).read_text())
+    assert side["decontam_rules"] == C.DECONTAM_RULES
+    assert side["hash_backend"] == C.HASH_BACKEND
+    assert side["on_contaminated"] == "drop"
+
+    def names():
+        return sorted(p.name for p in out.iterdir())
+
+    before = names()
+    # resume under other rules: refused before anything is written
+    with monkeypatch.context() as m:
+        m.setattr(C, "DECONTAM_RULES", "ngram13 any-hit (D12)")
+        with pytest.raises(RuntimeError, match="decontam_rules"):
+            C.sample_documents(**kw, docs=_synthetic_docs(40))
+    assert names() == before
+    assert not state_path.exists()
+    # a sidecar from before the fix (no settings) with an index: unknown
+    # rules, refused
+    legacy = closed[0].parent / (closed[0].name + ".json")
+    side_legacy = {k: v for k, v in side.items()
+                   if k not in ("decontam_rules", "hash_backend",
+                                "on_contaminated")}
+    legacy.write_text(json.dumps(side_legacy), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="unknown"):
+        C.sample_documents(**kw, docs=_synthetic_docs(40))
+    legacy.write_text(json.dumps(side), encoding="utf-8")
+    # an unchanged resume continues and finishes the stream
+    stats = C.sample_documents(**kw, docs=_synthetic_docs(40))
+    assert stats["n_docs_out"] == 40
+    assert json.loads(state_path.read_text())["decontam_rules"] == \
+        C.DECONTAM_RULES
+
+
+def test_measure_contamination_script_uses_index_measure(tmp_path):
+    """Q31 / R4 M2: measure_contamination.py measures every document
+    through DecontamIndex.measure, so its th/km/my verdicts follow the
+    D20 run rule: a Thai document with one isolated 13-character hit is
+    NOT flagged, the same hit inside a >= 38-character all-hit span IS
+    flagged, matching measure(); the report records the rules and the
+    index provenance. Invented Thai text."""
+    import microsplit.corpus as C
+
+    th_sent = ("ระบบใหม่นี้ทำงานได้ดีมากในการทดสอบครั้งแรก"
+               "และทีมงานตัดสินใจใช้ต่อไปอีกหลายเดือนข้างหน้า")
+    ev = tmp_path / "Thai-TEST" / "test" / "clean"
+    ev.mkdir(parents=True)
+    (ev / "sentences.json").write_text(json.dumps([th_sent]),
+                                       encoding="utf-8")
+    (ev / "text.txt").write_text(th_sent, encoding="utf-8")
+    sources = {"t": {"kind": "v219", "globs": ["*/test"],
+                     "lang_from": "parent_dir",
+                     "lang_map": {"Thai-TEST": "th"}}}
+    idx_dir = tmp_path / "index"
+    C.DecontamIndex(idx_dir, load=False).build(sources, idx_dir,
+                                               root=tmp_path)
+    idx = C.DecontamIndex(idx_dir)
+
+    filler = "ข้อความอื่นที่ไม่เกี่ยวข้องกับเรื่องนี้ " * 10
+    # the hit content is a slice of the NORMALIZED sentence, so its
+    # length in normalized characters (and thus its window count) is
+    # exact: NFKC expands Thai SARA AM, raw-code-point slices are not
+    isolated_hit = C.normalize_eval_text(th_sent)[:13]   # one 13-gram
+    run_hit = C.normalize_eval_text(th_sent)[:40]        # 28 windows
+    isolated = filler + isolated_hit + " " + filler
+    run_span = filler + run_hit + " " + filler
+    m1 = idx.measure(isolated, "th")
+    m2 = idx.measure(run_span, "th")
+    assert m1["ngram_hits"] == 1 and m1["ngram_max_run"] == 1
+    assert not m1["contaminated"]
+    assert m2["ngram_max_run"] >= C.NGRAM_RUN_MIN
+    assert m2["contaminated"] and m2["reason"] == "ngram13"
+
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    with open(docs / "th.jsonl", "w", encoding="utf-8") as fh:
+        for i, text in enumerate((isolated, run_span)):
+            fh.write(json.dumps({"id": f"th-{i}", "lang": "th",
+                                 "text": text},
+                                ensure_ascii=False) + "\n")
+
+    spec = importlib.util.spec_from_file_location(
+        "measure_contamination_mod",
+        ROOT / "scripts" / "corpus" / "measure_contamination.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = tmp_path / "report.json"
+    assert mod.main(["--index", str(idx_dir), "--dirs", str(docs),
+                     "--name", "synthetic", "--out", str(out),
+                     "--verbose"]) == 0
+    report = json.loads(out.read_text(encoding="utf-8"))
+    # exactly the run-span document is flagged, like measure() says
+    st = report[str(docs)]["per_lang"]["th"]
+    assert st["docs"] == 2 and st["contaminated"] == 1
+    assert st["by_reason"] == {"ngram13": 1}
+    assert st["ngram_hits_total"] == m1["ngram_hits"] + m2["ngram_hits"]
+    ex = report[str(docs)]["examples"]
+    assert len(ex) == 1 and ex[0]["reason"] == "ngram13"
+    assert ex[0]["ngram_max_run"] >= C.NGRAM_RUN_MIN
+    # the report records the measure-time rules and the index provenance
+    dec = report["decontam"]
+    assert dec["measure_rules"] == C.DECONTAM_RULES
+    assert dec["index_dir"] == str(idx_dir)
+    assert dec["index_built_at"] == idx.meta["built_at"]
+    assert dec["index_sha256"] == hashlib.sha256(
+        (idx_dir / "index.json").read_bytes()).hexdigest()

@@ -172,6 +172,21 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D23 (00:20 UTC, 9 Dec, before the audit runs): the paper's
+decontamination recall comes from a new audit on the v2 index under the
+current rules.** The appendix's recall figure (`DecontamRecall*`) came
+from CORPUS.md's first self-audit, on the v1 index under the rules of
+that time (review R4, lead's response to M2). Q31 added
+`scripts/corpus/recall_audit.py`; the lead runs it once (TEST_ACCESS B12:
+every file of the index's three sources, up to 20 sentences per file,
+seed 0, `results/corpus/recall_audit_v2.json`). The macros take the
+`sateval` source's eligible, flagged and recall counts (the benchmark the
+paper evaluates on); the v219 and sepp sources and the per-language
+counts (th, km, my among them) are reported in the appendix or CORPUS.md
+as they come out, whatever they are. The old CORPUS.md audit stays as
+history. No rule changes on this number: it describes the corpus that
+was built.
+
 **D22 (23:25 UTC, before any test-set evaluation of a final
 configuration): the code follows D19, and the SaT references are
 evaluated on test at night.** (1) `final_eval`'s variant "corrupted" (the
@@ -726,10 +741,10 @@ total reaches USD 200; then ask the owner.
 | q28-release-checks | 2026-12-08 19:04 | Q28 release checks: history-wide secret scan with masking and allow-list, paper anonymity (sources, PDF text and metadata), privacy by an unauthenticated request, `check_all.sh`, `docs/RELEASE.md` (max-price 4) | finished; accepted with the lead's decisions `0a163f7` (`check_all.sh` PASS) | 2.18 |
 | q26b-sacrene | 2026-12-08 19:40 | Q26b the `sacrene` corruption build (sacremoses, no escaping) for all languages in both trees, a Moses-backend switch for the training views, variant plumbing, sat-3l on the 10 reproduction languages' sacrene cells (TEST_ACCESS A9) (max-price 6) | finished; accepted `1027c7c` (D19: sacrene adopted) | 6.01 |
 | q30-speed-final-harness | 2026-12-08 20:51 | Q30 the final speed harness: `--bytestudent` systems in `run_timing.py` with offset parity to `final_eval`, int8 export of byte students (D18 ablation 4), CJK speed slices, a `final` preset over the SaT frontier (1l/3l/12l-sm, 3l; strides; fp32/int8pc; batch sweep; threads 1/4/8) with a duration estimate, `summarize_final.py`; no timing taken on the busy machine (max-price 6) | finished; accepted with a lead fix `9c69c32` | 4.09 |
-| q31-decontam-hardening | 2026-12-08 23:51 | Q31 after R4: `sample_documents` refuses a resume under other decontamination rules/hash backend/policy and writes `state.json` atomically; `measure_contamination.py` uses `DecontamIndex.measure` and records the rules; new `recall_audit.py` (synthetic tests only; the lead runs it, TEST_ACCESS B12) (max-price 5) | running | |
+| q31-decontam-hardening | 2026-12-08 23:51 | Q31 after R4: `sample_documents` refuses a resume under other decontamination rules/hash backend/policy and writes `state.json` atomically; `measure_contamination.py` uses `DecontamIndex.measure` and records the rules; new `recall_audit.py` (synthetic tests only; the lead runs it, TEST_ACCESS B12) (max-price 5) | finished, 40 steps; accepted with a lead fix (the refusal also reads the closed shards' sidecars, because a killed run leaves no state file; the run's check only fired after an invocation that had ended); committed with this row | 1.20 |
 | r4-d20-decontam-review | 2026-12-08 23:12 | R4 independent review of D20 (run rule and space-delimited candidates for th/km/my, self-check, provenance) and the two small lead fixes of tonight (FastSatGPU persistent ORT thread, run_timing CPU-cap guard), Mistral Large 4 high, export of `bc01db8` (max-price 3) | finished; filed `docs/reviews/code/2026-12-08_R4_d20_decontam.md`: 3 major (2 confirmed -> Q31; 1 partly rejected with evidence, residuals documented) | 0.33 |
 | q29-memmap-corpus | 2026-12-08 21:20 | Q29 the byte trainer's corpus on disk (memmapped flat arrays, `lmask` derived from `enc`, cache manifest incl. the Moses backend, atomic writes), bitwise-equal batches to the in-memory corpus, RSS and steps/s measurements; for Phase 2 (81 languages x 20M chars about 8.7 GB of arrays in RAM, desktop 7.6 GB) (max-price 7) | finished; accepted `cf06d83` | 1.94 |
-| **December total** | | | | **102.98** |
+| **December total** | | | | **104.19** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all

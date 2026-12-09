@@ -485,11 +485,17 @@ class ShardWriter:
         prefix: str,
         shard_chars: int = 100_000_000,
         dedup_bytes_fn=None,
+        sidecar_extra: dict | None = None,
     ):
         """`dedup_bytes_fn` (optional) is queried at every shard close to
         record the durable dedup-log position in the shard sidecar; resume
-        rewinds the log to the last closed shard's position."""
+        rewinds the log to the last closed shard's position.
+        `sidecar_extra` (optional) is copied into every sidecar: the
+        sampler records the decontamination settings each shard was
+        filtered under there (lead fix after Q31), because a killed run
+        leaves closed shards but no state file."""
         self.out_dir = Path(out_dir)
+        self._sidecar_extra = dict(sidecar_extra or {})
         self.out_dir.mkdir(parents=True, exist_ok=True)
         self.prefix = prefix
         self.shard_chars = max(1, shard_chars)
@@ -570,6 +576,7 @@ class ShardWriter:
             "n_chars": self._shard_chars,
             "dedup_log_bytes": dedup_log_bytes,
             "closed_at": time.time(),
+            **self._sidecar_extra,
         }
         (path.parent / (path.name + ".json")).write_text(
             json.dumps(sidecar), encoding="utf-8"
@@ -654,6 +661,67 @@ class DedupLog:
         self._fh.close()
 
 
+def _write_state_atomic(state_path: Path, stats: dict) -> None:
+    """Atomic state.json write: a tmp file in the same directory, then
+    os.replace (same filesystem, so the rename is atomic). A kill
+    mid-write leaves either the old state or the new one, never a torn
+    file the resume path would fail to parse (R4 minor issue)."""
+    tmp = state_path.with_name(state_path.name + ".tmp")
+    tmp.write_text(json.dumps(stats, indent=1), encoding="utf-8")
+    os.replace(tmp, state_path)
+
+
+def _refuse_resume_mismatch(
+    state: dict, state_path: Path, decontam_index, on_contaminated: str
+) -> None:
+    """Refuse to resume a sample whose stored decontamination settings
+    differ from the current ones (Q31, review R4 M1).
+
+    Shards already closed by the stored run were filtered under the
+    stored ``decontam_rules``, ``hash_backend`` and ``on_contaminated``;
+    a resume under different values would measure only the new documents
+    with them, while the state written at the end records only the new
+    values - a silent mix inside one sample (the D20 attempt-2 ->
+    attempt-4 scenario). Raises RuntimeError naming the differing field,
+    the stored and the current value; the remedy is to move the
+    language's outputs aside and restart the sample.
+
+    A state written before ``decontam_rules`` was recorded (key missing)
+    counts as a mismatch while an index is in use: the rules its shards
+    were filtered under are unknown. Without an index nothing is or was
+    filtered, so it resumes. ``on_contaminated`` is compared only with
+    an index: without one no document is ever flagged, so the policy is
+    never consulted.
+    """
+    current = {
+        "decontam_rules": (DECONTAM_RULES if decontam_index is not None
+                           else None),
+        "hash_backend": HASH_BACKEND,
+    }
+    if decontam_index is not None:
+        current["on_contaminated"] = on_contaminated
+    for field, cur in current.items():
+        missing = field not in state
+        if missing and field == "decontam_rules" and cur is None:
+            continue
+        if not missing and state[field] == cur:
+            continue
+        if missing and field == "decontam_rules":
+            why = ("the state was written before decontam_rules was "
+                   "recorded, so the rules its already-written shards "
+                   f"were filtered under are unknown (this run uses "
+                   f"{cur!r})")
+        else:
+            stored = "<not recorded>" if missing else repr(state[field])
+            why = (f"{field} differs between the stored run and this "
+                   f"run (stored {stored}, current {cur!r})")
+        raise RuntimeError(
+            f"refusing to resume sampling with state {state_path}: "
+            f"{why}; move this language's existing outputs (shards, "
+            "dedup log and state file) aside and restart the sample"
+        )
+
+
 def sample_documents(
     lang: str,
     docs,
@@ -677,17 +745,32 @@ def sample_documents(
     against all previously accepted documents of this language, and (with
     a decontamination index and on_contaminated="drop") is checked against
     the frozen evaluation sets. Returns a stats dict; `state.json` marks
-    the run done so a re-invocation skips it.
+    the run done so a re-invocation skips it. A re-invocation refuses to
+    resume when the stored decontamination settings differ from the
+    current ones (see `_refuse_resume_mismatch`).
     """
     out_dir = Path(out_dir)
     state_path = out_dir / f"state.{lang}.{source}.json"
     if state_path.exists():
         state = json.loads(state_path.read_text())
+        # Q31 / R4 M1: a resume must continue under the same
+        # decontamination settings the closed shards were filtered with
+        _refuse_resume_mismatch(state, state_path, decontam_index,
+                                on_contaminated)
         if state.get("done") and state.get("config") == config:
             return state
     prefix = f"{lang}.{source}"
-    log = DedupLog(out_dir / f"{prefix}.dedup.bin")
     closed = closed_shards(out_dir, prefix)
+    # Lead fix after Q31: the state file is written only when an
+    # invocation ends, so a killed run leaves closed shards and no state;
+    # every closed shard's sidecar records the settings it was filtered
+    # under and must match too (a sidecar from before this fix has none:
+    # with an index that counts as unknown rules and is refused)
+    for shard in closed:
+        side_path = shard.parent / (shard.name + ".json")
+        _refuse_resume_mismatch(json.loads(side_path.read_text()),
+                                side_path, decontam_index, on_contaminated)
+    log = DedupLog(out_dir / f"{prefix}.dedup.bin")
     if closed:
         # resume: rewind the dedup log to the last durable position
         side = json.loads(
@@ -700,6 +783,12 @@ def sample_documents(
         prefix,
         shard_chars=shard_chars,
         dedup_bytes_fn=lambda: log.n_bytes,
+        sidecar_extra={
+            "decontam_rules": (DECONTAM_RULES if decontam_index is not None
+                               else None),
+            "hash_backend": HASH_BACKEND,
+            "on_contaminated": on_contaminated,
+        },
     )
     stats = {
         "lang": lang,
@@ -714,6 +803,10 @@ def sample_documents(
         # an index rebuild (None: no decontamination)
         "decontam_rules": (DECONTAM_RULES if decontam_index is not None
                            else None),
+        # Q31: compared on resume - the policy decides whether a flagged
+        # document is dropped or written with a decontam flag, so a
+        # resume under another policy would mix the two shard contents
+        "on_contaminated": on_contaminated,
         "seen": 0,
         "accepted": 0,
         "skipped_short": 0,
@@ -785,7 +878,7 @@ def sample_documents(
     stats["dedup_hashes"] = len(log.hashes)
     if last_path is not None:
         stats["last_shard"] = last_path.name
-    state_path.write_text(json.dumps(stats, indent=1), encoding="utf-8")
+    _write_state_atomic(state_path, stats)
     return stats
 
 
