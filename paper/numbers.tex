@@ -42,6 +42,12 @@
 \newcommand{\SpeedBenchChars}{238{,}643} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json: chars
 \newcommand{\SpeedBenchCharsApprox}{240{,}000} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json: chars, rounded to the nearest 10,000
 \newcommand{\SpeedBenchLangs}{12} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json: number of per_slice_chars entries (one slice per language)
+\newcommand{\StudentOneThreadCps}{108{,}164} % results/speed2/timing_d31/bytestudent__byte-4x-hash-t3l__fp32__t1.json: chars_per_s_median
+\newcommand{\StudentSpeedupOneThread}{15.8} % results/speed2/timing_d31/bytestudent__byte-4x-hash-t3l__fp32__t1.json: chars_per_s_median / that of results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json (optimized SaT)
+\newcommand{\SatQuantFourThreadCps}{12{,}575} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4int8pc__t4.json: chars_per_s_median
+\newcommand{\StudentFourThreadCps}{220{,}821} % results/speed2/timing_d31/bytestudent__byte-4x-hash-t3l__fp32__t4.json: chars_per_s_median
+\newcommand{\StudentSpeedupFourThread}{17.6} % results/speed2/timing_d31/bytestudent__byte-4x-hash-t3l__fp32__t4.json: chars_per_s_median / that of results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4int8pc__t4.json (optimized SaT)
+\newcommand{\SatOptSpeedupOverDefault}{10.3} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json: chars_per_s_median / that of results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1.json (library default), 1 thread
 
 % --- Hardware ------------------------------------------------------------
 \newcommand{\HwCpuModel}{i7-1195G7} % results/hardware/codeserver.json: cpu_model (lscpu 'Model name', marketing name extracted)
@@ -126,3 +132,5 @@
 \newcommand{\DevHashLargeCleanDiff}{$-$4.23} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
 \newcommand{\DevHashLargeCleanLo}{$-$4.53} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
 \newcommand{\DevHashLargeCleanHi}{$-$4.00} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevHashGainClean}{2.6} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100 minus that of results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json
+\newcommand{\DevHashGainNoisy}{22.2} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100 minus that of results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json

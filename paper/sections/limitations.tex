@@ -24,9 +24,8 @@ Our confidence intervals come from a paired bootstrap over blocks of
 sentences within each language and corpus of the benchmark. They describe
 the uncertainty due to the sampled sentences, not due to the choice of
 languages or corpora, and a different benchmark could give a different
-answer. We train the main student with three seeds and claim
-non-inferiority only if every seed passes; three seeds do not describe
-the full variance of training.
+answer. We train the final student with three seeds and report each;
+three seeds do not describe the full variance of training.
 
 \paragraph{Dependence on the teacher.}
 The student learns SaT's decisions, including its errors and its

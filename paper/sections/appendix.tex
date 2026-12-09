@@ -61,8 +61,13 @@ treebanks, and the checkpoint and decision threshold with the highest
 clean F1 are kept. Training ran on one consumer GPU with 6\,GB of
 memory. The final students repeat this recipe on all
 \FinalNumLangs{} languages with three seeds.
-% TODO(results): the D35 threshold rule of the final students
-% (scripts/final_eval/apply_threshold.py) once applied.
+Training windows draw \ViewCleanPct\% of their text from the clean
+view, \ViewMosesLowerPct\% from the benchmark's corruption,
+\ViewNopunctLowerPct\% from text with punctuation removed and lowercased
+by a simpler rule, \ViewLowerPct\% from lowercased text and
+\ViewMosesNopunctPct\% from the benchmark's punctuation removal without
+lowercasing. Gold sentences add \GoldWeightPct\% of each language's web
+characters where a treebank exists.
 
 \section{Additional baselines}
 \label{app:baselines}

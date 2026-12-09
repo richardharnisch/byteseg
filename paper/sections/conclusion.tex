@@ -1,2 +1,11 @@
 \section{Conclusion}
-% TODO: summary of contributions.
+We distilled SaT into a byte-level student that segments text
+\StudentSpeedupOneThread{} times as fast as an optimized SaT on one CPU
+thread. Within the computation a tenfold speed target allows, a table of
+hashed byte $n$-gram embeddings was the only change that moved accuracy;
+a stronger teacher, a wider network and a larger table did not. The
+student does not reach SaT's accuracy, especially on text without
+punctuation, so it suits pipelines that would otherwise use a fast
+rule-based tool, not those that need SaT's quality.
+% TODO(results): one sentence with the test numbers (gap to SaT; the
+% fast tools), as macros.

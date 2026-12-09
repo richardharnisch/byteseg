@@ -15,25 +15,51 @@ tokens, and its recommended three-layer model segments only
 Corpora of billions of characters either pay that cost or fall back to
 rules.
 
-A speed-up is only meaningful against a SaT configured for speed. With a
-stride of 256 instead of 64, each token is scored about twice instead of
-eight times, and the three-layer model loses almost no accuracy.
-% TODO(results): stride-64 vs stride-256 F1 (clean, corrupted) per model
-% from the frontier run, as macros.
-We therefore compare against SaT's
-speed--accuracy frontier: its models of one, three and twelve layers,
-strides from 64 to 512, and 32- and 8-bit weights, all run through the
-same optimized pre- and post-processing as our model. Equal accuracy means
-non-inferiority: the lower bound of the 95\% confidence interval of the F1
-difference to SaT must lie above $-0.5$ points on clean text and above
-$-1.0$ points on text without punctuation and casing.
-% TODO(results): stride-256 accuracy and speed ratios from the frontier run.
+Much of that cost can be removed without changing the model. With a
+stride of 256 tokens instead of 64, each token is scored about twice
+instead of eight times; with 8-bit weights and batched inference, the
+three-layer model segments \SatQuantOneThreadCps{} characters per second
+on one thread, \SatOptSpeedupOverDefault{} times its library default. A
+speed-up is only meaningful against this optimized SaT, so all our
+comparisons use it, together with SaT's one-layer model sat-1l-sm and
+its base three-layer model sat-3l in the same configuration, all run
+through the same pre- and post-processing as our model.
+% TODO(results): stride-64 vs stride-256 F1 of sat-3l-sm on dev (the D29
+% stride check), as macros.
 
-% TODO(claim): one paragraph stating the result as the gates decide it:
-% the student, its operating point (A: sat-3l-sm at stride 256; B:
-% sat-12l-sm), its speed-up on 1 thread and on all cores, and the
-% non-inferiority result on clean and on corrupted text, scoped to the
-% languages it covers. Then the contributions: (1) the model and its
-% training recipe with targets from the clean view; (2) a frontier
-% comparison under one protocol; (3) the release (model, package,
-% reproduction command), upon publication.
+We set out to match sat-3l-sm at ten times its optimized speed, with
+equal accuracy defined as non-inferiority: the lower bound of the 95\%
+confidence interval of the F1 difference above $-0.5$ points on clean
+text and above $-1.0$ points on text without punctuation and casing. We
+distil sat-3l-sm into a student that reads UTF-8 bytes, needs no
+tokenizer and finds boundaries with a stack of dilated convolutions.
+The speed target caps its computation, and a student of that size
+learns too little about where sentences end without punctuation. We
+therefore add capacity that costs memory instead of computation: a table
+of hashed byte $n$-gram embeddings that the model looks up rather than
+multiplies. The student segments \StudentOneThreadCps{} characters per
+second on one thread, \StudentSpeedupOneThread{} times the optimized
+SaT, and \StudentSpeedupFourThread{} times on four cores.
+
+The student does not reach SaT's accuracy, and we report it as a
+speed--accuracy trade-off rather than as a replacement.
+% TODO(results): the test result with CIs (3 seeds): the gap to
+% sat-3l-sm on clean and corrupted text; the comparison with the fast
+% common tools (Punkt the strongest; nine clear wins on clean text; the
+% tie with the rule-based anySeg on its two languages; nnsplit on
+% corrupted text), as macros from the final evaluation.
+Which capacity helps is the clearest finding. On the development sets,
+the hashed table raised the student's F1 from \DevBaseClean{} to
+\DevHashClean{} on clean text and from \DevBaseNoisy{} to \DevHashNoisy{}
+without punctuation, at the same computation. Targets from the
+twelve-layer sat-12l-sm, a wider network and a table twice as large did
+not help (\S\ref{sec:analysis}).
+
+Our contributions are (1)~a byte-level student and a training recipe
+that carries the teacher's clean-text decisions over to corrupted views
+of the same text; (2)~a comparison with an optimized SaT and fourteen
+common segmenters under one speed protocol, with paired confidence
+intervals; (3)~evidence that within a fixed compute budget, memory
+reached by lookup, not a stronger teacher or a wider network, moves
+accuracy; and (4)~the model, a package and a reproduction command, to
+be released upon publication.

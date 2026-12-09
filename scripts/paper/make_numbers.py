@@ -407,6 +407,42 @@ def sat_default_speed_macros(root: Path) -> list[Macro]:
                   rel, "chars_per_s_median", "Speed")]
 
 
+# The student whose speed the prose quotes. Its architecture is the final
+# students' (D36/D38: hash); re-point to the final seed-0 export's timing
+# records once they exist (same ids with the export's name).
+STUDENT_TIMING = "bytestudent__byte-4x-hash-t3l__fp32"
+SAT_REF_TIMING = {1: "fastsat__sat-3l-sm__s256b1int8pc__t1",
+                  4: "fastsat__sat-3l-sm__s256b4int8pc__t4"}
+
+
+def student_speed_macros(root: Path) -> list[Macro]:
+    """Optimized SaT (sat-3l-sm s256 int8pc, best batch) at 1 and 4
+    threads, its gain over the library default, and the student's
+    throughput and speed-up at 1 and 4 threads (D31, bench12clean)."""
+    out: list[Macro] = []
+    dflt, drel = _d31_cps(root, "wtpsplit__sat-3l-sm__s64b32__t1")
+    sat = {}
+    for th, word in ((1, "One"), (4, "Four")):
+        cps, rel = _d31_cps(root, SAT_REF_TIMING[th])
+        sat[th] = cps
+        if th == 4:
+            out.append(Macro("SatQuantFourThreadCps", fmt_int(int(round(cps))),
+                             rel, "chars_per_s_median", "Speed"))
+        scps, srel = _d31_cps(root, f"{STUDENT_TIMING}__t{th}")
+        out += [
+            Macro(f"Student{word}ThreadCps", fmt_int(int(round(scps))), srel,
+                  "chars_per_s_median", "Speed"),
+            Macro(f"StudentSpeedup{word}Thread", fmt_float(scps / cps, 1),
+                  srel, f"chars_per_s_median / that of {rel} (optimized "
+                  "SaT)", "Speed"),
+        ]
+    out.append(Macro("SatOptSpeedupOverDefault", fmt_float(sat[1] / dflt, 1),
+                     str(TIMING_D31 / (SAT_REF_TIMING[1] + ".json")),
+                     f"chars_per_s_median / that of {drel} (library "
+                     "default), 1 thread", "Speed"))
+    return out
+
+
 def speed_bench12_macros(root: Path) -> list[Macro]:
     """The D31 timing input (bench12clean): characters and languages, read
     from the claim reference's timing record (every bench12clean record
@@ -618,6 +654,15 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
             Macro(f"Dev{stem}CleanHi", fmt_signed(100 * c["ci_high"], 2),
                   str(rel), "variants.clean.ci_high x 100", "Phase-1 dev"),
         ]
+    # the table's gain over the base student at equal compute (D34 (c))
+    base, hsh = PHASE1_G1 / "byte-4x-t3l__vs__sat-3l-sm_fp32.json", \
+        PHASE1_G1 / "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
+    db, dh = _read_json(root / base), _read_json(root / hsh)
+    for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
+        gain = 100 * (dh["variants"][v]["macro_a"] - db["variants"][v]["macro_a"])
+        out.append(Macro(f"DevHashGain{word}", fmt_float(gain, 1), str(hsh),
+                         f"variants.{v}.macro_a x 100 minus that of {base}",
+                         "Phase-1 dev"))
     return out
 
 
@@ -687,6 +732,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += sat_default_speed_macros(root)
     macros += subword_cost_macros(root)
     macros += speed_bench12_macros(root)
+    macros += student_speed_macros(root)
     macros += phase2_data_macros(root)
     macros += recipe_macros(root)
     macros += phase1_ablation_macros(root)

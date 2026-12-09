@@ -6,83 +6,56 @@ We rebuilt SaT's evaluation data from the authors' scripts: the test sets
 of Universal Dependencies v2.13, OPUS-100 \citep{zhang-etal-2020-improving}
 and the Ersatz test suite \citep{wicks-post-2021-unified}. As in SaT's main
 table, a sentence-boundary F1 is computed per language and corpus with
-every tenth boundary excluded, averaged over the corpora of a language,
-and macro-averaged over languages. The corrupted variant removes
-punctuation tokens and casing as described in \S\ref{sec:method}.
-Before any of our models was evaluated, we scored SaT's released
-sat-1l-sm, sat-3l-sm and sat-12l-sm models on a subset of
-\ReproLangs{} languages: on clean text the macro F1 is within
-\ReproCleanMaxMacroDelta{} points of the authors' released results for
-each model, and \ReproCleanLangsWithin{} of \ReproLangs{} languages are within half a
-point. The corrupted variant could not be rebuilt exactly. The authors' script
-calls a Moses tokenizer wrapper whose version cannot be recovered, and
-the Perl tokenizer we tried first splits Devanagari conjuncts and joins
-Korean words. We use sacremoses \citep{koehn-etal-2007-moses} without
-HTML escaping, the build closest to the released corrupted results
-(Appendix~\ref{app:repro}); Hindi and the OPUS-100 sets of Korean and
-Russian still differ from them. All systems, SaT included, are scored on
-the same rebuilt files, so the comparisons in this paper do not depend
-on this gap.
-We also report the SEPP-NLG
-surprise test set with its official scorer
-\citep{tuggener-aghaebrahimian-2021-sepp}, and short sequences (sentence
-pairs and tweets). Every model uses one decision threshold for all
-corpora: 0.25 for SaT, as in its library, and for the student the value
-on a grid of steps of 0.05 that maximizes the mean of its clean and
-corrupted macro F1 on the development sets of all benchmark languages,
-chosen for each seed before its test run. Model, checkpoint and threshold
-selection use development data only: a mirror of the benchmark built by
-the same scripts from the development splits (UD development files,
-OPUS-100 validation pairs, Ersatz development sets), from which every
-sentence that also occurs in a test set is removed. Each final
-configuration was run on the test sets once, and the log of these runs
-is released.
-The student covers all \FinalNumLangs{} languages of the benchmark. Its
-teacher targets come from \FinalLabelCharsPerLangM{} million characters
-of web text per language (\FinalLabelCharsTotalB{} billion in total),
-a cap set by labelling time on one consumer GPU.
+every tenth boundary excluded, averaged over the corpora of a language
+and macro-averaged over languages. Our scores of SaT's released models on
+clean text are within \ReproCleanMaxMacroDelta{} macro F1 points of the
+authors' results on \ReproLangs{} languages. The corrupted variant could
+not be rebuilt exactly; we use sacremoses \citep{koehn-etal-2007-moses}
+without HTML escaping, the build closest to the released results
+(Appendix~\ref{app:repro}), and score all systems on the same files. We
+also report the SEPP-NLG surprise test set with its official scorer
+\citep{tuggener-aghaebrahimian-2021-sepp} and short sequences (sentence
+pairs and tweets). The student covers all \FinalNumLangs{} languages of
+the benchmark, with teacher targets on \FinalLabelCharsPerLangM{}
+million characters of web text per language (\FinalLabelCharsTotalB{}
+billion in total), a cap set by labelling time on one consumer GPU.
 
-\paragraph{Statistics.}
+\paragraph{Selection and statistics.}
+Every model uses one decision threshold for all corpora: 0.25 for SaT,
+as in its library, and for the student the value on a grid of steps of
+0.05 that maximizes the mean of its clean and corrupted macro F1 on
+development data, chosen for each seed before its test run. All
+selection uses development data only: a mirror of the benchmark built by
+the same scripts from the development splits, from which every sentence
+that also occurs in a test set is removed. Each final configuration was
+run on the test sets once, and the log of these runs is released.
 Confidence intervals come from a paired bootstrap with 10,000 resamples
-\citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical}. The
-resampling unit is a block of ten consecutive test sentences, drawn
-within each language and corpus; both systems are scored on the same
-blocks, and the macro difference is recomputed in every resample. A
-student is non-inferior to a SaT configuration if the 2.5th percentile of
-the difference lies above $-0.5$ F1 points on clean text and above $-1.0$
-on corrupted text. The main student is trained with three seeds; we report
-their mean and standard deviation, and the bootstrap for each seed.
+of blocks of ten consecutive sentences, drawn within each language and
+corpus \citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical};
+the macro difference is recomputed in every resample. The final student
+is trained with three seeds, each compared with SaT separately.
 
 \paragraph{Baselines.}
 The SaT frontier is sat-1l-sm, sat-3l-sm and sat-3l at a stride of 256
-with per-channel 8-bit dynamic quantization, at the batch size that is
-fastest for each thread count, all inside the pipeline that the student
-uses; sat-3l-sm, the accuracy reference, also runs with 32-bit weights.
-SaT's library at its default settings is timed as a reference line. We
-also run Punkt, PySBD, spaCy's rule-based sentencizer and its two
-statistical sentence models, Stanza, UDPipe~1, nnsplit, Ersatz,
-blingfire, syntok and segtok, and, for the languages they support, razdel
-and anySeg
+with per-channel 8-bit dynamic quantization, at the fastest batch size
+for each thread count, inside the same pipeline as the student;
+sat-3l-sm, the accuracy reference, also runs with 32-bit weights, and
+SaT's library at its default settings is timed as a reference. We also
+run fourteen common segmenters: Punkt, PySBD, spaCy's rule-based
+sentencizer and its two statistical sentence models, Stanza, UDPipe~1,
+nnsplit, Ersatz, blingfire, syntok, segtok, and, for their languages,
+razdel and anySeg
 \citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,syntok,segtok,razdel,anyseg}.
-Several of these tools were trained on the training splits of the
-treebanks we test on, which favours them on UD; the appendix lists the
-overlap per tool.
+Several were trained on the training splits of the treebanks we test
+on, which favours them on UD (Appendix~\ref{app:baselines}).
 
 \paragraph{Speed.}
 Throughput is measured end to end, from an input string to sentence end
-offsets, including tokenization. Each configuration runs in its own
-process on an otherwise idle machine (one-minute load average below 1.5
-before every repetition). A laptop package runs above its sustained
-power limit for about a minute after idle, which would favour a system
-whose timed passes are short; each configuration therefore runs
-continuously for three minutes before it is timed, and each of three
-repetitions repeats whole passes for at least thirty seconds. We report
-the median and the range, measured with a monotonic high-resolution
-clock, and discard and rerun any configuration during which the power
-limit changed. SaT runs at the batch size that is fastest for its
-precision and thread count. The machine is an Intel Core \HwCpuModel{}
-laptop CPU (\HwCores{} cores, \HwThreads{} hardware threads) with ONNX
-Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime}; we report one thread
-and all \HwCores{} cores, throughput per
-script (Latin, Cyrillic, Devanagari, Hangul, CJK), latency for inputs of
-100 and 1,000 characters, peak memory, model size and load time.
+offsets, on an Intel Core \HwCpuModel{} laptop CPU with ONNX Runtime
+\HwOnnxRuntimeVersion{} \citep{onnxruntime}, on one thread and on all
+\HwCores{} cores. Each configuration runs alone in its own process, runs
+for three minutes before it is timed so that the processor's short power
+boost does not favour short runs, and is then timed in three repetitions
+of at least thirty seconds; we report the median
+(Appendix~\ref{app:speed}), with throughput per script, latency, peak
+memory, model size and load time.

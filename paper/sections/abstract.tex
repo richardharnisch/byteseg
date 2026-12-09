@@ -1,3 +1,20 @@
+
 \begin{abstract}
-% TODO: abstract (problem, distilled segmenter, >=10x CPU speedup over SaT at non-inferior accuracy, headline numbers via macros from numbers.tex).
+Segment any Text (SaT) finds sentence boundaries with and without
+punctuation in \SatNumLanguages{} languages, but at its default settings
+it segments only \SatDefaultOneThreadCps{} characters per second on one
+CPU thread. We distil it into a byte-level convolutional student whose
+compute is capped by a tenfold speed target and whose extra capacity is
+a table of hashed byte $n$-gram embeddings, which costs memory instead
+of computation. The student segments \StudentSpeedupOneThread{} times as
+many characters per second as SaT optimized for speed on one thread, and
+\StudentSpeedupFourThread{} times as many on four cores.
+% TODO(results): one sentence with the test F1 of the student (3 seeds)
+% vs sat-3l-sm, clean and corrupted, with CIs; and the comparison with
+% the fast common tools on test (nine clear wins, the anySeg tie), as
+% macros from the final evaluation.
+It does not reach SaT's accuracy. The table is the only change that
+moved accuracy at equal compute, by \DevHashGainClean{} F1 points on
+clean and \DevHashGainNoisy{} on unpunctuated development text; a larger
+teacher, a wider network and a table twice as large did not.
 \end{abstract}

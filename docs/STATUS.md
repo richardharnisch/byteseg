@@ -32,6 +32,37 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**D39 (22:40 UTC, 9 Dec, before any of these timings): the speed table
+under option A.** It contains:
+- the final student (seed 0 export, hash, fp32) at 1 and 4 threads, with
+  latency;
+- the optimized SaT frontier at both thread counts: sat-3l-sm int8pc
+  (done: 6,860 and 12,575 chars/s) and fp32 (done), plus sat-1l-sm and
+  sat-3l int8pc at 4 threads, which D29 had at 1 thread only. These two
+  are added because BRIEF Section 9 asks for the frontier on all cores.
+  Batch at 4 threads: a mini-sweep of 2, 4 and 8 per model; the fastest
+  batch is used, and an edge optimum extends the sweep;
+- the library default (1 thread);
+- the tool speeds (D37).
+
+All of it runs in one timing block per window, alone on codeserver. The
+student's int8 export (D29) is timed only if quantization keeps its dev
+F1 within 0.1 of fp32 on the 20 Phase-1 languages; otherwise fp32 is the
+reported student.
+
+**Paper reframed for option A (22:35 UTC).**
+- Title: "Memory, Not Compute: Distilling SaT into a Fast Byte-Level
+  Sentence Segmenter".
+- The abstract, intro and conclusion are drafted around the evidence. The
+  test numbers are TODOs, written as comments, so the PDF states no
+  unverified result.
+- Method and setup were compressed by about 470 words; the protocol
+  details moved to the appendix. Limitations now starts on page 4, which
+  leaves about half a page for the results table and the Pareto figure.
+- Student speed macros (`StudentSpeedup*`) point at the Phase-1 hash
+  export, which has the same architecture. They are re-pointed to the
+  final seed-0 export once it is timed.
+
 ## Plan now (21:30 UTC, Wed 9 Dec): Phase-1 decision is "report to owner" (OWNER_ACTION_NEEDED item 7)
 
 **byte-4x-hash2-t3l (D36 candidate) finished.** It was trained at

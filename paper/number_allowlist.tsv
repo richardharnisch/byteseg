@@ -2,7 +2,6 @@ literal	file	reason	source
 0.5	paper/sections/intro.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	PLAN.md line 18 (non-inferiority definition)
 1.0	paper/sections/intro.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	PLAN.md line 19
 256	paper/sections/intro.tex	SaT stride value discussed in the frontier comparison (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
-32	paper/sections/intro.tex	32-bit (fp32) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 512	paper/sections/intro.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
 64	paper/sections/intro.tex	SaT default stride; stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid); src/microsplit/fastinfer.py
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
@@ -14,16 +13,11 @@ literal	file	reason	source
 512	paper/sections/method.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
 64	paper/sections/method.tex	SaT default stride (model constant)	src/microsplit/fastinfer.py; wtpsplit library default
 0.25	paper/sections/setup.tex	fixed decision threshold of the SaT -sm models (protocol constant)	src/microsplit/final_eval.py SAT_SM_THRESHOLD (line 77)
-0.5	paper/sections/setup.tex	non-inferiority margin on clean text (protocol constant)	PLAN.md line 18
 1	paper/sections/setup.tex	versioned tool name "UDPipe~1" (baseline identifier, not a measurement)	external: UDPipe 1.x tool release line; no repo constant
-1,000	paper/sections/setup.tex	latency input length in characters (speed-protocol constant)	scripts/speed2/run_timing.py LATENCY_KEYS prefix1000 (lines 68, 210)
-1.0	paper/sections/setup.tex	non-inferiority margin on corrupted text (protocol constant)	PLAN.md line 19
-1.5	paper/sections/setup.tex	idle-machine gate: one-minute load average below 1.5 (protocol constant)	scripts/speed2/run_timing.py LOAD_GATE (line 66)
 10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	BRIEF.md line 297 (statistics protocol)
 100	paper/sections/setup.tex	corpus name "OPUS-100" and latency input length of 100 characters	scripts/speed2/run_timing.py LATENCY_KEYS prefix100; external: OPUS-100 corpus (zhang-etal-2020-improving)
 2.13	paper/sections/setup.tex	Universal Dependencies release of the rebuilt benchmark, "v2.13" (dataset version)	results/sateval/SATEVAL.md section 1 (UD treebanks v2.13)
 2.13	paper/sections/method.tex	Universal Dependencies release of the gold training splits, "v2.13" (dataset version, same release as the benchmark's UD test sets)	docs/STATUS.md D6; scripts/student/build_blocks.py --gold-ud
-2.5	paper/sections/setup.tex	2.5th percentile of the paired-bootstrap difference (protocol constant)	scripts/final_eval/compare.py (np.percentile [2.5, 97.5], line 179)
 256	paper/sections/setup.tex	stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
 32	paper/sections/setup.tex	32-bit (fp32) weights (protocol constant)	scripts/speed2/run_timing.py (precision matrix)
 8	paper/sections/setup.tex	per-channel 8-bit dynamic quantization (protocol constant)	scripts/speed2/run_timing.py; scripts/speed2/quantize_sat.py
@@ -57,3 +51,7 @@ literal	file	reason	source
 95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 6	paper/sections/appendix.tex	GPU memory of the training GPU, "6\,GB" (hardware fact, not a measurement)	docs/STATUS.md D5 (desktop GTX 1660 SUPER, 6 GB; nvidia-smi 6144 MiB)
 2	paper/sections/method.tex	base of the power-of-two table size $B=2^{k}$ (notation; the exponent is the macro HashBucketsLog)	scripts/paper/make_numbers.py recipe_macros
+1	paper/sections/intro.tex	enumeration label (1) of the contribution list (not a number)	paper/sections/intro.tex
+2	paper/sections/intro.tex	enumeration label (2) of the contribution list (not a number)	paper/sections/intro.tex
+3	paper/sections/intro.tex	enumeration label (3) of the contribution list (not a number)	paper/sections/intro.tex
+4	paper/sections/intro.tex	enumeration label (4) of the contribution list (not a number)	paper/sections/intro.tex
