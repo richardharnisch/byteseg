@@ -196,6 +196,30 @@ later) and large-scale teacher labelling go to the desktop GPU. Setup:
 Vibe run q15-desktop-g0c. Paused runs reviewed after the usage-window
 gap: Q12 `cf34c81`, Q6 `b2af17d`, Q14 `9be331e`.
 
+**D26 (07:38 UTC, 9 Dec, before any student exists): the final student
+covers every benchmark language; Phase 1's 20 languages select the recipe
+only.** The claim (BRIEF Section 9 item 1) is non-inferiority on SaT's
+main benchmark, whose macro runs over 81 languages. A student trained on
+the 20 Phase-1 languages cannot be scored on the other 61, and narrowing
+the claim to 20 languages (the fallback scope `docs/PHASE1_CPU_PLAN.md`
+Section 2 allowed) would change the goal, which is the owner's decision.
+Plan: (1) G1 decides the recipe (size, teacher, schedule) on the Phase-1
+dev cells as D17 says. (2) P2-data on the desktop: corpus build,
+decontamination and sat-3l-sm teacher labels for the remaining benchmark
+languages (`build_p1_corpus.sh --langs`, `phase1_label.py --langs`),
+characters per language capped by availability (CORPUS.md tiers); at leg
+1's labelling rate about 2.5 to 3.5 GPU hours. Languages without a UD
+v2.13 train split train on web text only; `phase1_data.py` currently
+refuses them and needs that option. (3) P2-main: the G1 recipe retrained
+on all languages, seeds 0, 1, 2. (4) Dev check on all 81 languages
+against fastsat sat-3l-sm s256 fp32 and int8pc; the dev references so far
+cover the 20 Phase-1 languages, the other 61 (32.9 MB of dev files, clean plus sacrene)
+run on codeserver after the timing, uncapped days first. (5) Only then
+the logged test evaluation. If the all-language student misses clean
+non-inferiority on dev while a 20-language one passed, the session does
+not narrow the claim: the numbers go to the owner in
+OWNER_ACTION_NEEDED.md.
+
 **D25 (03:12 UTC, 9 Dec, before the subword timing runs): the paper
 claims only the measured cost of keeping SaT's subword tokenizer.** The
 method section and the G0b note below ("tokenizer-bound, below the bar at
