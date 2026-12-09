@@ -52,3 +52,4 @@ literal	file	reason	source
 37	paper/sections/appendix.tex	D20 rule constant: longest space-delimited exact-sentence candidate, 37 characters	src/microsplit/corpus.py (NGRAM_RUN_MIN + NGRAM_N - 2)
 0.025	paper/sections/appendix.tex	decision threshold of SaT base (non -sm) models in the authors' evaluation, used for the G0a corrupted referee	docs/STATUS.md D3; results/sateval/repro/referee_sat3l_sacrene.json
 20	paper/sections/appendix.tex	recall audit sampling parameter: up to 20 sentences per benchmark file (protocol constant, not a measurement)	docs/STATUS.md D23; results/corpus/recall_audit_v2.json (parameters.sents_per_file)
+6	paper/sections/ethics.tex	GPU memory in GB of the one consumer GPU used for labelling and training (hardware fact, not a measurement)	BRIEF.md Section 3, desktop table (GTX 1660 SUPER, 6 GB)
