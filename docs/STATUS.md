@@ -252,9 +252,10 @@ the 20 Phase-1 languages cannot be scored on the other 61, and narrowing
 the claim to 20 languages (the fallback scope `docs/PHASE1_CPU_PLAN.md`
 Section 2 allowed) would change the goal, which is the owner's decision.
 Plan: (1) G1 decides the recipe (size, teacher, schedule) on the Phase-1
-dev cells as D17 says. (2) P2-data on the desktop: corpus build,
-decontamination and sat-3l-sm teacher labels for the remaining benchmark
-languages (`build_p1_corpus.sh --langs`, `phase1_label.py --langs`),
+dev cells as D17 says. (2) P2-data on the desktop: sat-3l-sm teacher
+labels for the remaining benchmark languages (`phase1_label.py --langs`;
+the decontaminated 85-language corpus already exists on the desktop,
+finished 85/85 at 21:59:45 UTC on 8 Dec),
 characters per language capped by availability (CORPUS.md tiers); at leg
 1's labelling rate about 2.5 to 3.5 GPU hours. Languages without a UD
 v2.13 train split train on web text only; `phase1_data.py` currently

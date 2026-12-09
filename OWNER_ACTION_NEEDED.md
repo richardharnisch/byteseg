@@ -166,6 +166,9 @@ session may not touch login files, so it cannot sign in itself.
 
 **Steps (only if you want Codex back as a reviewer).** On codeserver run
 `codex logout` and then `codex login` with your ChatGPT account.
+Re-checked 9 December, 08:32 UTC: `codex login status` prints "Logged in
+using ChatGPT", but every `codex exec` still fails with the same refresh
+error, so a fresh `codex logout` / `codex login` is needed.
 
 **Meanwhile.** Independent reviews run through Vibe on a different model
 family than the code's author: Mistral Large 4 reviews code written by
