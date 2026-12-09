@@ -1,3 +1,7 @@
 === night timing: waiting for PID 261880 2026-12-08T22:44:36Z
 === night timing (night_timing.sh) stopped by the lead 2026-12-08T22:53:17Z before it started anything: owner quiet hours since 22:49:30 UTC (CPU capped); no configuration was written
 === morning timing queued 2026-12-08T22:53:47Z: waits for 07:00 UTC, uncapped CPU, PID 261880
+=== morning_timing.sh (queued 22:53:47Z) stopped by the lead 2026-12-08T23:27:04Z to requeue it behind the night's test-set references (D22); nothing was timed
+=== morning timing queued 2026-12-08T23:40:27Z: waits for 07:00 UTC, uncapped CPU, PIDs 261880 307408 307504
+=== morning_timing.sh (queued 23:40:27Z) stopped by the lead 2026-12-09T01:31:01Z to requeue it as morning_timing2.sh, whose cap check also reads the package power limit PL1 (the owner's cap set PL1 to 4 W at 22:58:43Z; run_timing.py reads it too since this commit); nothing was timed
+=== morning timing queued 2026-12-09T01:31:14Z: waits for 07:00 UTC, uncapped CPU, PIDs 261880 307408

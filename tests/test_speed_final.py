@@ -301,8 +301,13 @@ def test_cpu_power_state_rule(tmp_path, monkeypatch):
     epp = tmp_path / "epp"
     monkeypatch.setattr(run_timing, "PSTATE_DIR", ps)
     monkeypatch.setattr(run_timing, "EPP_FILE", epp)
+    # RAPL files of the test, absent at first (other machines)
+    mmio, msr = tmp_path / "pl1_mmio", tmp_path / "pl1_msr"
+    monkeypatch.setattr(run_timing, "RAPL_PL1_FILES",
+                        {"rapl_mmio_pl1_uw": mmio, "rapl_pl1_uw": msr})
     st = run_timing.cpu_power_state()
     assert st["available"] is False and st["capped"] is False
+    assert st["rapl_mmio_pl1_uw"] is None
 
     def setp(nt, pct, e):
         (ps / "no_turbo").write_text(f"{nt}\n")
@@ -320,6 +325,22 @@ def test_cpu_power_state_rule(tmp_path, monkeypatch):
         assert run_timing.cpu_power_state()["capped"]
         with pytest.raises(run_timing.CpuCapped, match="quiet"):
             run_timing.require_uncapped("x")
+    # the package power limit (PL1): the normal values (15 W / 200 W) are
+    # not a cap, a lower one is (the owner's 4 W), on either interface
+    setp(0, 100, "balance_performance")
+    mmio.write_text("15000000\n")
+    msr.write_text("200000000\n")
+    st = run_timing.cpu_power_state()
+    assert not st["capped"] and st["rapl_mmio_pl1_uw"] == 15_000_000
+    for a, b in ((4_000_000, 200_000_000), (15_000_000, 4_000_000)):
+        mmio.write_text(f"{a}\n")
+        msr.write_text(f"{b}\n")
+        assert run_timing.cpu_power_state()["capped"]
+        with pytest.raises(run_timing.CpuCapped, match="PL1"):
+            run_timing.require_uncapped("x")
+    # the orchestrator refusal below runs under a PL1-only cap
+    mmio.write_text("4000000\n")
+    msr.write_text("4000000\n")
 
     monkeypatch.setattr(run_timing, "TIMING_DIR", tmp_path / "timing")
     args = SimpleNamespace(preset="final-batchsweep", threads=[1], reps=1,

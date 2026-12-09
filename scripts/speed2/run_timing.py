@@ -127,6 +127,20 @@ LATENCY_KEYS = ("prefix100", "prefix1000")
 PSTATE_DIR = Path("/sys/devices/system/cpu/intel_pstate")
 EPP_FILE = Path(
     "/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference")
+# The owner's cap may also lower the sustained package power limit (PL1,
+# RAPL constraint 0; quiet.sh "on ... PL1_WATTS", seen at 4 W on 9 Dec).
+# Normal values are the ones quiet.sh saves and restores on this machine
+# (quiet.state / its "off" defaults): 15 W on intel-rapl-mmio, 200 W on
+# intel-rapl. A readable limit below its normal value is a cap; an
+# unreadable one (other machines) is recorded as None and not judged.
+RAPL_PL1_FILES = {
+    "rapl_mmio_pl1_uw": Path(
+        "/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw"),
+    "rapl_pl1_uw": Path(
+        "/sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw"),
+}
+RAPL_PL1_NORMAL_UW = {"rapl_mmio_pl1_uw": 15_000_000,
+                      "rapl_pl1_uw": 200_000_000}
 CAPPED_EXIT = 75
 
 
@@ -143,13 +157,20 @@ def cpu_power_state() -> dict:
 
     nt, pct, epp = (rd(PSTATE_DIR / "no_turbo"),
                     rd(PSTATE_DIR / "max_perf_pct"), rd(EPP_FILE))
+    rapl = {}
+    for key, path in RAPL_PL1_FILES.items():
+        v = rd(path)
+        rapl[key] = int(v) if v is not None and v.isdigit() else None
+    rapl_capped = any(v is not None and v < RAPL_PL1_NORMAL_UW[k]
+                      for k, v in rapl.items())
     if nt is None or pct is None:      # no intel_pstate (other machines)
-        return {"available": False, "capped": False, "epp": epp,
-                "t": time.time()}
-    capped = nt == "1" or int(pct) < 100 or epp == "power"
+        return {"available": False, "capped": rapl_capped, "epp": epp,
+                **rapl, "t": time.time()}
+    capped = (nt == "1" or int(pct) < 100 or epp == "power"
+              or rapl_capped)
     return {"available": True, "no_turbo": int(nt),
-            "max_perf_pct": int(pct), "epp": epp, "capped": capped,
-            "t": time.time()}
+            "max_perf_pct": int(pct), "epp": epp, **rapl,
+            "capped": capped, "t": time.time()}
 
 
 def require_uncapped(label: str) -> dict:
@@ -157,7 +178,8 @@ def require_uncapped(label: str) -> dict:
     if st["capped"]:
         raise CpuCapped(
             f"CPU capped at {label}: no_turbo={st.get('no_turbo')} "
-            f"max_perf_pct={st.get('max_perf_pct')} epp={st.get('epp')}; "
+            f"max_perf_pct={st.get('max_perf_pct')} epp={st.get('epp')} "
+            f"PL1_uW={st.get('rapl_mmio_pl1_uw')}/{st.get('rapl_pl1_uw')}; "
             "no timing is valid under the cap (quiet hours, BRIEF "
             "Section 3) - run again once quiet.sh status says NORMAL")
     return st
