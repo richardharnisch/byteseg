@@ -34,7 +34,7 @@ listed. The rules:
 | `sk_key` | `sk-`, `sk-ant-`, `sk-proj-` style keys |
 | `assigned_secret` | long base62 values in `*_API_KEY` / `*_TOKEN` / `*_SECRET` / `password`-style variables (OpenAI/Anthropic/Mistral-style keys, also the "config.toml with keys" case) |
 | `aws_key` | `AKIA`/`ASIA`/`ABIA`/`ACCA` + 16 |
-| `url_credentials` | `scheme://user:pass@host` |
+| `url_credentials` | a URL whose authority holds `user:password` before `@` |
 | `filename:...` | login files by name: `.env`, `.netrc`, `id_rsa*`, `*.pem`, `*.p12`, `auth.json`, `credentials.json`, `.credentials.json` |
 | `corpus_text` | tracked files under `data/corpus/` that contain corpus text (JSON `text`/`content`/`body` records or raw natural-language text, raw or zstd/gzip/xz/bzip2-compressed); the corpus is not redistributed, and a corpus file that cannot be decoded is reported as well (fail closed) |
 
