@@ -450,26 +450,60 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
 #       D25's subword cost at 1 thread (tokenizer, s1_4L_d256_w128 int8),
 #       plus every --bytestudent (fp32 + int8 at 1 and 4 threads, latency
 #       at 1 thread).  Without --bytestudent it is the SaT side only.
-PAPER_T4_BATCHES = [8, 16, 32, 64]
+PAPER_T4_BATCHES = [2, 4, 8, 16, 32, 64]   # 2 and 4 added: 8 was the
+#                                           fastest of 8..64 at 4 threads
+PAPER_T1_EXTRA_BATCHES = [1, 2]   # at 1 thread batch 4 (the smallest of the
+#                                   first sweep) was fastest for int8pc
+
+
+def best_batch_prec(model: str, threads: int, tag: str) -> tuple[int, str]:
+    """D29: the batch for ONE precision: the swept batch with the smallest
+    median pass time for (model, threads, tag); if that precision was not
+    swept at this thread count, the other precision's best; else 32."""
+    import glob
+    import re
+
+    def best(t):
+        rows = {}
+        for p in glob.glob(str(TIMING_DIR / f"sweep__{model}__s256b*{t}"
+                                  f"__t{threads}.json")):
+            m = re.match(rf"sweep__{model}__s256b(\d+){t}__t{threads}\.json$",
+                         Path(p).name)
+            if m:
+                d = json.loads(Path(p).read_text(encoding="utf-8"))
+                rows[int(m.group(1))] = float(d["median_perf_s"])
+        return (min(rows, key=rows.get), len(rows)) if rows else (None, 0)
+
+    b, n = best(tag)
+    if b is not None:
+        return b, f"batch sweep, {tag} ({n} batches)"
+    other = "fp32" if tag == "int8pc" else "int8pc"
+    b, n = best(other)
+    if b is not None:
+        return b, f"batch sweep, {other} ({n} batches; {tag} not swept)"
+    return DEFAULT_BATCH, "default (no sweep)"
 
 
 def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
     if preset == "paper-t4sweep":
-        for batch in PAPER_T4_BATCHES:
-            out.append(dict(kind="fastsat", model=sat3, stride=256,
-                            batch=batch, threads=4, reps=reps,
-                            texts="bench10clean", onnx="perchannel",
-                            id=f"sweep__{sat3}__s256b{batch}int8pc__t4"))
+        for threads, batches in ((4, PAPER_T4_BATCHES),
+                                 (1, PAPER_T1_EXTRA_BATCHES)):
+            for batch in batches:
+                out.append(dict(kind="fastsat", model=sat3, stride=256,
+                                batch=batch, threads=threads, reps=reps,
+                                texts="bench10clean", onnx="perchannel",
+                                id=f"sweep__{sat3}__s256b{batch}int8pc"
+                                   f"__t{threads}"))
         return out
     if not bytestudents:
         out.append(dict(kind="wtpsplit", model=sat3, stride=64, batch=32,
                         threads=1, reps=reps, texts="bench12clean",
                         onnx="fp32", id=f"wtpsplit__{sat3}__s64b32__t1"))
         for threads in (1, 4):
-            batch, src = best_batch(sat3, threads)
             for onnx, tag in (("fp32", "fp32"), ("perchannel", "int8pc")):
+                batch, src = best_batch_prec(sat3, threads, tag)
                 out.append(dict(kind="fastsat", model=sat3, stride=256,
                                 batch=batch, threads=threads, reps=reps,
                                 texts="bench12clean", onnx=onnx,
@@ -477,7 +511,7 @@ def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
                                 id=f"fastsat__{sat3}__s256b{batch}{tag}"
                                    f"__t{threads}"))
         for model in ("sat-1l-sm", "sat-3l"):
-            batch, src = best_batch(model, 1)
+            batch, src = best_batch_prec(model, 1, "int8pc")
             out.append(dict(kind="fastsat", model=model, stride=256,
                             batch=batch, threads=1, reps=reps,
                             texts="bench12clean", onnx="perchannel",

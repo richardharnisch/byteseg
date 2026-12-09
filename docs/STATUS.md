@@ -299,6 +299,15 @@ figure need.** Point B is dropped (owner).
   both logs are shared (atomic cell writes, one write per log line).
   Accuracy jobs pause (stop file, no new language) while a timing block
   runs on the same machine.
+- Addendum (10:46 UTC, from the sweep, speed only): the speed reference's
+  fastest batch sits at the edge of every grid so far (sat-3l-sm int8pc:
+  batch 4 at 1 thread, 7,862 chars/s vs 7,589 at 8; batch 8 at 4 threads,
+  17,080 vs 14,799 at 16). The sweep extends to batches 1 and 2 at 1
+  thread and 2 and 4 at 4 threads (int8pc), and every SaT configuration
+  in the `paper` preset takes the fastest batch of its OWN precision
+  (`best_batch_prec`; an unswept precision takes the other one's), which
+  can only make SaT faster. Configurations measured at a batch that turns
+  out slower are kept as files but not used.
 
 **D28 (09:06 UTC, 9 Dec, speed protocol): thermal power-limit dips void the
 repetition and are retried; they are not the owner's cap.** At 09:01:47
