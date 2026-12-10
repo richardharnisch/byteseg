@@ -1,396 +1,170 @@
-# Microsplit (µ-split): local byte-level sentence segmentation with a confidence cascade
+# sat-cascade: a fast byte-level sentence segmenter distilled from SaT
 
-> **New to the repository?** Read [HANDOFF.md](HANDOFF.md) for the current
-> project status and next steps, and [SETUP.md](SETUP.md) for how to set up
-> a fresh clone (environments, third-party assets, caches, licences).
+> **New to the repository?** [HANDOFF.md](HANDOFF.md) gives the project
+> state and how to continue. [SETUP.md](SETUP.md) explains how to set up a
+> fresh clone (environments, third-party assets, caches, licences).
+> [docs/STATUS.md](docs/STATUS.md) is the decision log.
 
-Research work on the speed-accuracy Pareto frontier of sentence splitting,
-attacking SaT (wtpsplit, EMNLP 2024) - the current state-of-the-art - on CPU.
+This repository distills SaT (wtpsplit; the `sat-3l-sm` model) into a small
+byte-level student for multilingual sentence segmentation on CPU. The
+student is a dilated convolutional network over UTF-8 bytes. It adds a
+hashed table of byte n-gram embeddings: about 67 MB of memory that it
+reads by lookup, at 0.8% extra computation. It was trained on SaT's
+probabilities over web text in 81 languages. Those probabilities come from
+clean text and are carried over to corrupted views of the same text
+(lowercased, punctuation removed, Moses-tokenized).
 
-**Headline result.** A 54k-parameter byte-level CNN (220 KB) trained only on
-raw UD train text, evaluated through the exact anySeg protocol on 25 UD sets
-(14 treebanks × dev+test), retains **98.9% of SaT-3l-sm's pooled F1**
-(0.9745 vs 0.9792; paired bootstrap over sets: mean −0.0108, 95% CI
-[−0.0209, −0.0041]) while running **62x faster than SaT-3l-sm** at its
-library defaults on the same machine (2,041 vs 127,148 chars/s on
-Russian-SynTagRus test; 225x with ONNX fp32 inference), and **beats the
-previous fast baselines by 3.0-10.1 pooled F1 points** (Punkt-trained 0.9441,
-PySBD 0.8731). It wins some treebanks outright over SaT-3l-sm (Italian-ISDT
-test +0.30, Russian-Taiga test +0.69) and is within noise of the teacher on
-the largest set (SynTagRus 0.99211 vs 0.99279). A paragraph-granularity
-confidence cascade recovers ~half of the remaining gap on hard text for
-~6% of the teacher's runtime (English-EWT test: 0.93404 → 0.93619 toward
-the teacher's 0.93815; teacher compute 9.0s vs 160.9s full).
+The student is meant for pipelines that would otherwise use a fast
+rule-based splitter. **It is not a replacement for SaT**: it is less
+accurate, especially on text without punctuation.
 
-The SaT-12l-sm saturation reference macro-averages at 0.98834 over all 14
-test sets (separate run; per-set rows at the end), vs 0.98354 macro for
-SaT-3l-sm and 0.97558 for Microsplit on the same sets. The SaT-3l → SaT-12l
-headroom (+0.48pt macro) is about half the Microsplit → SaT-3l gap
-(−0.80pt macro): Microsplit does not sit between the two SaT models
-everywhere, but it delivers SaT-3l-class quality on the large news corpora
-(SynTagRus −0.07pt) at 1/3700 the size.
+The accompanying paper is "Memory, Not Compute: Distilling SaT into a Fast
+Byte-Level Sentence Segmenter" (`paper/`, ACL 2027 short-paper submission,
+anonymous). Every number in it is generated from a committed result file
+(`scripts/paper/make_numbers.py`, `make_tables.py`); `check_numbers.py`
+verifies them.
 
-## Background and strategy
+## Results so far
 
-SaT is a 184M-parameter XLM-R-based segmenter that scores every subword of
-the document. Punkt/pySBD-class fast tools lose 3-10 pooled F1 points on the
-same benchmark. The question this work answers: **how much of SaT's accuracy
-is available from a purely local, byte-level decision at candidate
-positions, at what compute cost?**
+The final test results (three seeds, 81 languages, 95% CIs) are written to
+`results/final/` and `paper/tables/` by the final evaluation. Until then,
+the committed development evidence is the following.
 
-1. **Candidates.** Sentence boundaries sit only (a) after terminal
-   punctuation, or (b) at the start of any inter-word whitespace gap
-   (unpunctuated sentence ends land exactly there). Measured ceiling of this
-   candidate set: **99.987% of gold sentence ends across all 14 treebanks**
-   (`scripts/build_ud.py`, `trigger_stats`). Paragraph ends are free hard
-   boundaries. So recall is essentially not candidate-limited; the problem
-   becomes local disambiguation.
+**Accuracy.** Development data, 20 languages; each student at the
+threshold the D35 rule picks for it:
 
-2. **Microsplit v2 (ByteFC).** One dilated-residual CNN over the raw UTF-8
-   byte stream - `Embedding(257,16) → Conv1x1(48) → 7 × [Conv1d(k3, dil
-   1..64, 48ch) + BatchNorm + GELU, residual] → Conv1x1(1)` - emits one logit
-   per byte: "a sentence boundary sits immediately before this byte".
-   Receptive field 255 bytes; **54,369 parameters; 220 KB ONNX fp32**
-   (SaT-3l-sm: 184M parameters, 815 MB). One forward pass labels every
-   candidate in a chunk.
-
-3. **Training.** Only raw UD train text (11 treebanks, 43 MB corpus), the
-   exact deployment distribution: random 2048-byte chunks, BCE at the
-   natural positive rate (calibration), candidates within 256 bytes of a
-   chunk edge masked out. 8 epochs × 1500 steps, AdamW lr 1e-3 OneCycle,
-   ~54 min on 12 CPU cores. Decision threshold tuned on dev: 0.45 (dev F1 is
-   flat across 0.35-0.55, i.e. well-calibrated; `scripts/tune_threshold.py`).
-
-4. **Cascade.** Uncertainty `u = min(q, 1-q)` per candidate. Any paragraph
-   containing a candidate with `u ≥ u0` escalates to the teacher
-   (SaT-3l-sm), which sees the paragraph as a separate text - its native
-   input unit, so no fragment artifacts. Microsplit serves everything else.
-   `u0` is the budget knob. (A span-based variant with ±256B context was
-   measured and **failed** - see "Cascade design lessons".)
-
-## Result 1: accuracy and speed
-
-### Pooled boundary-F1, 14 test sets (the canonical benchmark subset)
-
-| Model | pooled F1 | retained vs teacher |
-|---|---:|---:|
-| SaT-12l-sm (saturation reference; macro over 14 sets) | 0.98834 | - |
-| **SaT-3l-sm (teacher)** | **0.98443** | 100% |
-| **Microsplit** | **0.97991** | 99.54% (Δ −0.45pt) |
-| Punkt (fit per treebank) | 0.9441 (25-set) | - |
-| PySBD | 0.8731 (25-set) | - |
-
-### All 25 sets (dev+test, anySeg protocol, identical segment mapping for all tools)
-
-| Tool | n_sets | pooled F1 | pooled non-paragraph-end F1 |
-|---|---:|---:|---:|
-| **SaT-12l-sm** | 14 test | macro 0.98834 | - |
-| **SaT-3l-sm (teacher)** | 25 | **0.9792** | 0.9768 |
-| **Microsplit** | 25 | **0.9745** | 0.9715 |
-| Punkt (fit per treebank) | 22 | 0.9441 | 0.9551 |
-| PySBD | 20 | 0.8731 | 0.8412 |
-
-Paired bootstrap over the 25 sets (10k resamples), Microsplit vs SaT-3l-sm:
-**mean −0.0108, 95% CI [−0.0209, −0.0041]**; Punkt vs SaT-3l-sm
-−0.0473 [−0.0667, −0.0303]; PySBD −0.1354 [−0.2024, −0.0747].
-
-### Per-set F1 (standard / non-paragraph-end)
-
-| Set | SaT-3l | Microsplit | Punkt | PySBD |
-|---|---:|---:|---:|---:|
-| English-EWT/dev | 0.9428/0.9085 | 0.9396/0.9007 | 0.8310/0.8776 | 0.9080/0.8479 |
-| English-EWT/test | 0.9382/0.8945 | 0.9340/0.8841 | 0.8031/0.8686 | 0.9108/0.8425 |
-| English-GUM/dev | 0.9782/0.9662 | 0.9762/0.9627 | 0.9314/0.9486 | 0.9668/0.9478 |
-| English-GUM/test | 0.9807/0.9688 | 0.9773/0.9629 | 0.9242/0.9534 | 0.9681/0.9477 |
-| English-PUD/test | 0.9970/0.9951 | 0.9955/0.9926 | - | 0.9980/0.9967 |
-| French-GSD/dev | 0.9943/0.9943 | 0.9888/0.9888 | 0.9775/0.9775 | 0.7172/0.7172 |
-| French-GSD/test | 0.9833/0.9833 | 0.9722/0.9722 | 0.9610/0.9610 | 0.6192/0.6192 |
-| German-GSD/dev | 0.9938/0.9938 | 0.9812/0.9812 | 0.9730/0.9730 | 0.5492/0.5492 |
-| German-GSD/test | 0.9750/0.9750 | 0.9256/0.9256 | 0.9107/0.9107 | 0.7967/0.7967 |
-| Italian-ISDT/dev | 0.9817/0.9816 | 0.9813/0.9812 | 0.9349/0.9347 | 0.8630/0.8625 |
-| Italian-ISDT/test | 0.9887/0.9887 | **0.9917**/0.9916 | 0.9660/0.9659 | 0.8495/0.8488 |
-| Polish-PDB/dev | 0.9880/0.9880 | 0.9788/0.9788 | 0.9681/0.9681 | 0.7420/0.7420 |
-| Polish-PDB/test | 0.9887/0.9887 | 0.9845/0.9845 | 0.9731/0.9731 | 0.8506/0.8506 |
-| Russian-PUD/test | 0.9980/0.9967 | 0.9950/0.9918 | - | 0.9915/0.9861 |
-| Russian-SynTagRus/dev | 0.9914/0.9914 | 0.9911/0.9911 | 0.9766/0.9767 | - |
-| Russian-SynTagRus/test | 0.9928/0.9928 | 0.9921/0.9921 | 0.9754/0.9754 | - |
-| Russian-Taiga/dev | 0.7903/0.7813 | 0.6842/0.6652 | 0.6316/0.6337 | - |
-| Russian-Taiga/test | 0.9493/0.9203 | **0.9562**/0.9294 | 0.8246/0.8957 | 0.8867/0.8156 |
-| Spanish-AnCora/dev | 0.9919/0.9911 | 0.9823/0.9804 | 0.9799/0.9789 | 0.9735/0.9708 |
-| Spanish-AnCora/test | 0.9942/0.9936 | 0.9863/0.9849 | 0.9852/0.9846 | 0.9723/0.9693 |
-| Spanish-GSD/dev | 0.9957/0.9957 | 0.9914/0.9914 | 0.9812/0.9812 | 0.5305/0.5305 |
-| Spanish-GSD/test | 0.9929/0.9929 | 0.9737/0.9737 | 0.9652/0.9652 | 0.8587/0.8587 |
-| Spanish-PUD/test | 0.9980/0.9967 | 0.9915/0.9859 | - | 0.9890/0.9817 |
-| Turkish-IMST/dev | 0.9780/0.9766 | 0.9715/0.9696 | 0.9428/0.9417 | - |
-| Turkish-IMST/test | 0.9928/0.9925 | 0.9823/0.9815 | 0.9450/0.9426 | - |
-
-Punkt is trained per-treebank on the train split (top of anySeg's protocol);
-it has no fit data for PUD. PySBD lacks Turkish, alters Russian-Taiga text
-(errors recorded), and is excluded from >300k-char texts (measured quadratic
-blowup; anySeg observed the same).
-
-### Throughput (Russian-SynTagRus test, 903,087 chars, 10 CPU threads)
-
-| System | time | chars/s | F1 | size |
-|---|---:|---:|---:|---:|
-| SaT-3l-sm, library defaults (stride 64) | 442.7 s | 2,041 | 0.99279 | 815 MB |
-| SaT-3l-sm, tuned (stride=block 512, batch 96) | rejected | - | 0.98308 (–0.8pt) | 815 MB |
-| **Microsplit, torch fp32** | **7.10 s** | **127,148** | 0.99199 | 231 KB |
-| **Microsplit, ONNX fp32** | **1.97 s** | **458,348** | 0.99211 | 220 KB |
-| Microsplit, ONNX int8 dyn. quant | 8.21 s | 110,018 | 0.99206 | 79 KB |
-
-- Speedup vs SaT-3l defaults: **62.3x (torch), 225x (ONNX fp32)** in the
-  head-to-head benchmark; a contended run measured 94.7x. ONNX fp32 parity
-  with torch: max |Δprob| = 6.9e-07. int8 dynamic quantization is *slower*
-  than fp32 here (small convs + per-op overhead) - reported as measured.
-- The stride/batch "tuned" SaT config was **rejected** because it loses
-  0.8-1.6 F1 points (the 8x overlap is not waste; it is part of SaT's
-  precision), so the default configuration is the honest speed baseline.
-
-## Result 2: cascade (teacher escalation, budget curve)
-
-Paragraph-granularity cascade (`scripts/cascade_paras.py`), u0 grid
-(escalate a paragraph iff it contains a candidate with min(q,1−q) ≥ u0;
-teacher wall-time measured per point, generator fully consumed):
-
-| Set | micro | SaT-3l full | u0=0.30 | u0=0.20 | u0=0.10 | u0=0.05 | u0=0.02 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| English-EWT/dev (750 paras) | 0.93961 | 0.94276 | 0.93744 (23.0%, 5.95s) | 0.93882 (34.4%, 11.26s) | 0.93836 (43.8%, 16.42s) | **0.94046** (52.0%, 21.23s) | 0.93753 (67.1%, 27.46s) |
-| English-EWT/test (854 paras) | 0.93404 | 0.93815 | **0.93619** (25.7%, 9.0s) | 0.93403 (33.3%, 12.97s) | 0.93432 (45.4%, 18.48s) | 0.93350 (53.4%, 23.65s) | 0.93262 (63.5%, 29.8s) |
-| German-GSD/dev (1 para) | 0.98118 | 0.99375 | 0.99375 (100%, 24.56s) | = (25.31s) | = (29.93s) | = (25.02s) | = (25.15s) |
-| German-GSD/test (1 para) | 0.92565 | 0.97500 | 0.97500 (100%, 34.19s) | = (34.55s) | = (34.18s) | = (36.75s) | = (34.44s) |
-| Russian-SynTagRus/dev (9 paras) | 0.99109 | 0.99142 | 0.99120 (97.6%, 353.0s) | 0.99126 (100%, 353.6s) | 0.99126 (100%, 348.4s) | 0.99126 (100%, 343.5s) | 0.99126 (100%, 334.0s) |
-| Russian-SynTagRus/test (11 paras) | 0.99211 | 0.99279 | **0.99325** (94.6%, 350.6s) | 0.99296 (96.8%, 423.2s) | 0.99296 (99.3%, 436.5s) | 0.99296 (100%, 423.3s) | 0.99296 (100%, 451.9s) |
-| Russian-Taiga/dev (57 paras) | 0.68424 | 0.79030 | 0.77332 (74.1%, 20.74s) | 0.77728 (78.6%, 21.13s) | 0.78574 (83.4%, 21.93s) | 0.78663 (91.7%, 25.43s) | 0.78679 (97.3%, 25.08s) |
-| Russian-Taiga/test (461 paras) | 0.95623 | 0.94933 | **0.96365** (60.5%, 17.32s) | 0.96171 (64.0%, 19.62s) | 0.95795 (67.5%, 23.14s) | 0.95840 (70.4%, 26.52s) | 0.95197 (79.0%, 30.37s) |
-| Spanish-GSD/dev (1 para) | 0.99138 | 0.99571 | 0.99571 (100%, 69.84s) | = | = | = | = |
-| Spanish-GSD/test (1 para) | 0.97375 | 0.99294 | 0.99294 (100%, 21.23s) | = | = | = | = |
-
-(Taiga/dev: escalating ~75-97% of chars recovers 80-88% of the noisy
-stream's 10.6pt dev gap; the fraction stays high because most paragraphs
-contain at least one uncertain candidate.)
-
-Reading:
-- On paragraph-structured hard text, escalation of 26% of characters
-  recovers **~50-55% of the micro→teacher gap at 5.6% of the teacher's wall
-  time** on EWT-test (9.0s vs 160.9s): batched small paragraphs also avoid
-  SaT's 8x block overlap, so escalated chars are ~2x cheaper than they are
-  inside one huge text.
-- **The cascade can beat the full teacher**: Russian-Taiga test at u0=0.3
-  scores **0.96365 vs 0.94933 full-text** (fewer paragraph-fragmentation
-  errors than a single 83k-char pass), at 60.5% of chars escalated.
-- Treebanks without paragraph markers (German/Spanish GSD: one giant
-  paragraph; SynTagRus: 9-11) degenerate the criterion - uncertainty
-  anywhere escalates everything. A density-scaled criterion (uncertain
-  candidates per Nk chars) or a learned deferral head is future work.
-
-### Cascade design lessons (measured, negative result included)
-
-- **Span escalation with ±256B spans fails**: the teacher loses document
-  context and performs *worse on fragments than Microsplit does globally*
-  (EWT dev: micro-only 0.9396 vs span-cascade 0.9362-0.9403 at 32-91%
-  escalated). Verification probe on German-GSD test (micro 0.9257, full
-  teacher 0.9750): teacher-on-spans recovers monotonically with span size -
-  F1 0.96825 at pad 1024 (86.4% chars, 24.9s), 0.97342 at pad 2048 (98.6%,
-  32.4s), 0.97447 at pad 3072 (100%, 33.5s) - but always at near-full
-  escalated cost on this one-paragraph set. Measure teacher quality against
-  span size before deploying cascades.
-- **Paragraph escalation is artifact-free** (a paragraph's last teacher
-  offset coincides with a true paragraph-end boundary by construction).
-- **Batched small texts are ~2.6x cheaper per char than one huge text for
-  the teacher**: 87 small EWT paragraphs batched = 6,458 chars/s
-  (2.24s/14.5k chars) vs ~2,040-2,500 chars/s single-text. So the cascade's
-  cost is markedly sublinear in escalated chars on paragraph-structured
-  input (EWT-test: 26% of chars = 5.6% of the teacher's wall time).
-
-## Result 3: where the local information lives (failure archaeology)
-
-- The **linear probe** over local lexical features (prev/next char identity,
-  case, word shape; 572 sparse features) scores **0.868 pooled dev F1**
-  (`scripts/linear_probe.py`): most of the signal is lexical-local.
-- Microsplit's remaining pooled gap to the teacher (~1.1pt) concentrates in:
-  German-GSD test (−4.9pt: wiki/FAQ dialog with unpunctuated turns),
-  Spanish-GSD test (−1.9pt), Taiga dev (−10.6pt: social-media streams with
-  diffuse uncertainty). On large news corpora it is within 0.1-0.4pt and on
-  Italian/Taiga test it *beats* the teacher, i.e. contexts where the local
-  decision may actually be *easier* than the global one.
-- v1 of the model (per-candidate window CNN + global pooling) failed
-  instructively: it could only learn the class prior (dev F1 0.19 after 8
-  epochs; loss plateaued exactly at the prior's BCE). Global max/mean pooling
-  destroys *which position in the window is the candidate* - windows around
-  positives pool to the same features as their neighbors' negatives. A hard
-  overfit eventually memorized 8k windows (~1000 full-batch steps), and the
-  position-anchored readout fixed generalization (dev F1 0.95 after 1 epoch).
-
-## Benchmark protocol (anySeg), externally validated
-
-- Raw text: byte-verified Python port of the official `conllu_to_text.pl`
-  (25/25 files byte-identical vs the Perl; `scripts/check_port.py`).
-- Tools receive paragraph-per-line text (UD's Perl wrapping at 80 chars is a
-  file artifact; feeding wrap-newlines to wtpsplit destroys its precision
-  because it cuts at every newline - measured).
-- Metric: char-offset F1 of sentence-end positions; every tool's output is
-  mapped through the same whitespace-tolerant segment walker
-  (`segments_to_offsets`); gold offsets are computed analytically during
-  construction and cross-checked against the walker (assertion in the
-  build).
-- **External validation** - my harness reproduces the published anySeg
-  numbers to ~0.01 F1 where they overlap, on a different UD checkout:
-
-| Set / model | my run | anySeg published |
+| System | Clean F1 | F1 without punctuation |
 |---|---|---|
-| SaT-3l SynTagRus test | 0.99279 | 99.28 |
-| SaT-12l SynTagRus test | 0.99682 | 99.68 |
-| SaT-3l Russian-PUD test | 0.99800 | 99.80 |
-| SaT-12l Russian-PUD test | 0.99850 | 99.85 |
-| Punkt SynTagRus test | 0.97541 | 97.61 |
+| SaT `sat-3l-sm` (fp32) | 89.56 | 64.59 |
+| Byte student with hashed table | 85.04 | 52.92 |
+| Byte student without table | 81.08 | 36.58 |
 
-## SaT-12l-sm reference rows (all 14 test sets)
+Paired differences of the table student, with 95% CIs from a block
+bootstrap:
 
-| Set | SaT-12l F1 | anySeg published |
-|---|---:|---|
-| English-EWT | 0.95751 | - |
-| English-GUM | 0.98364 | - |
-| English-PUD | 0.99751 | - |
-| French-GSD | 0.98558 | - |
-| German-GSD | 0.98552 | - |
-| Italian-ISDT | 0.99690 | - |
-| Polish-PDB | 0.99842 | - |
-| Russian-PUD | 0.99850 | 99.85 |
-| Russian-SynTagRus | 0.99682 | 99.68 |
-| Russian-Taiga | 0.95863 | 95.86 |
-| Spanish-AnCora | 0.99365 | 99.36 |
-| Spanish-GSD | 0.99648 | 99.65 |
-| Spanish-PUD | 0.99850 | 99.85 |
-| Turkish-IMST | 0.98913 | - |
+| Difference | Clean | Without punctuation |
+|---|---|---|
+| Table student − SaT | −4.51 [−4.74, −4.24] | −11.67 [−12.09, −11.21] |
+| Table student − student without table | +3.96 [+3.70, +4.22] | +16.34 [+15.92, +16.87] |
 
-Macro average over the 14 test sets: **0.98834**; all six overlapping
-anySeg rows match within ~0.01 F1.
+Against the same student without the table:
+- a larger teacher (`sat-12l-sm`) changes F1 by at most 0.3 points;
+- a wider network changes it by −0.2 clean and +2.4 without punctuation;
+- a table twice as large adds at most 0.3.
+
+Sources: `results/phase1/g1/*-d35__vs__*.json`, `docs/STATUS.md` D41.
+
+**Speed.** End-to-end characters per second on the paper's laptop CPU,
+fp32 student, optimized SaT (`sat-3l-sm`, int8, best batch), D31 protocol;
+`results/speed2/timing_d31/`:
+
+| Threads | SaT, optimized | Student | Speed-up |
+|---|---|---|---|
+| 1 | 6,860 | 108,164 | 15.8× |
+| 4 (all cores) | 12,575 | 220,821 | 17.6× |
+
+These speeds are those of the first-round student, which has the same
+architecture and size as the final one. The final student's own timing
+replaces them in `paper/tables/speed.tex`.
 
 ## Install and use
 
-The repository is also the source of the `microsplit` inference package:
-`pip install .` installs it with only the inference dependencies (numpy,
-onnxruntime, tokenizers) - `import microsplit` never imports torch. A model
-directory is packaged from a trained student export or checkpoint with
-`scripts/release/package_model.py`; it holds `model.onnx`, `config.json`
-(architecture, threshold, tokenizer name + revision, precision, package
-version, sha256 - verified at load), the offline `tokenizer.json`, and a
-model card.
+`pip install .` installs the `microsplit` inference package, which needs
+only numpy, onnxruntime and tokenizers; `import microsplit` never imports
+torch. The
+research code (training, evaluation, baselines) needs the `[research]`
+extra and the environments described in SETUP.md.
 
 ```python
 from microsplit import Segmenter
 
-seg = Segmenter.load(model_dir, threads=1, threshold=None)
-seg.split("Hello world. This is a test")   # -> list[str]
-seg.split(["doc one", "doc two"])           # -> list[list[str]] (eager)
-seg.split_offsets("text")                   # -> list[(start, end)] spans
-seg.predict_proba("text")                   # one probability per character
-seg.threshold                               # the model's, unless overridden
+seg = Segmenter.load(model_dir, threads=1)   # a packaged model directory
+seg.split("Hello world. This is a test")     # -> list[str]
+seg.split_offsets("text")                    # -> list[(start, end)]
+seg.predict_proba("text")                    # one probability per character
 ```
 
-Sentence strings follow wtpsplit `SaT.split`'s whitespace convention: the
-whitespace after a boundary attaches to the preceding sentence (so the
-first sentence keeps any leading and the last keeps trailing whitespace),
-and every input newline cuts (one trailing "\n" is dropped per non-final
-sentence; an empty line yields an empty sentence string). `split_offsets`
-instead returns one (start, end) span per model segment: consecutive spans
-tiling the text, `end` = position after the segment's last
-non-whitespace character. The package runs the same pre- and
-post-processing as the measured student code path
-(`microsplit.students.StudentS1.boundary_offsets`), so measured student
-speed applies to the installed package; parity is pinned by
-`tests/test_segmenter.py`.
-
-Command line:
+A model directory is built from a trained export:
 
 ```bash
-echo "Hello world. This is a test" | microsplit split --model DIR
-microsplit split --model DIR --offsets FILE...   # JSON lines [start, end]
+python scripts/release/package_model.py --byte-student-dir EXPORT_DIR --out MODEL_DIR
 ```
 
-stdin is one document per blank-line-separated block; each FILE is one
-document; output is one sentence per line with a blank line between
-documents. Research use (training, ONNX export, the SaT pipelines) needs
-the extras: `pip install ".[research]"`.
-
-### Byte-level models
-
-The byte-level student (the ByteFC family, `src/microsplit/
-byte_student.py`) is packaged from an `export_byte_student.py` export:
-
-```bash
-.venv/bin/python scripts/student/export_byte_student.py best.pt EXPORT \
-    [--int8]                     # writes model.onnx + student.json
-.venv/bin/python scripts/release/package_model.py \
-    --byte-student-dir EXPORT --out DIR [--precision int8]
-```
-
-The byte package holds `model.onnx`, `config.json` (architecture
-`bytefc`, variant, dim/width/dilations, receptive field, the window
-plan, threshold, precision, sha256) and the model card - no
-`tokenizer.json`: the model reads raw UTF-8 bytes. The API is the same
-as above (`microsplit.byte_segmenter.ByteSegmenter`, returned by
-`Segmenter.load` for `bytefc` packages): `split`, `split_offsets`,
-`predict_proba` (one probability per character) and the CLI all behave
-identically, with the same wtpsplit `SaT.split` convention. Parity with
-the evaluated inference path (`byte_student.OnnxByteStudent`, i.e.
-`students.StudentS3`'s windowed byte scoring over `model.MicroSplit`'s
-window plan) is pinned by `tests/test_byte_segmenter.py`.
+The directory holds `model.onnx`, `student.json` and `config.json`, which
+record the architecture, the threshold with how it was selected, and the
+sha256 values checked at load time. It also holds a model card. The model
+is released by the owner upon publication; nothing is published from this
+repository.
 
 ## Reproduction
 
+From a released model, one command reproduces the main table and the
+speed table (`docs/RELEASE.md`, "One-command reproduction"):
+
 ```bash
-uv venv .venv
-uv pip install --python .venv torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install --python .venv wtpsplit==2.2.2 "transformers==4.51.3" nltk conllu pysbd onnxruntime scikit-learn onnx
-# clone UD repos into data/ud (see scripts/build_ud.py)
-.venv/bin/python scripts/build_ud.py            # raw text + gold + candidate ceiling
-.venv/bin/python scripts/check_port.py          # needs `perl`; byte-identity vs UD script
-.venv/bin/python scripts/linear_probe.py        # the local-signal diagnostic (0.868)
-.venv/bin/python scripts/train_micro.py 8 1500 10
-.venv/bin/python scripts/tune_threshold.py
-.venv/bin/python scripts/run_eval.py --tools sat,micro,punkt,pysbd --threads 10 \
-    --splits dev,test --store-detail --out results/eval_final.json
-.venv/bin/python scripts/final_analysis.py      # pooled / non-para / bootstrap tables
-.venv/bin/python scripts/bench_fair.py 10       # SaT default vs tuned; Microsplit speed
-.venv/bin/python scripts/export_onnx.py 10     # ONNX fp32/int8 + parity + throughput
-.venv/bin/python scripts/cascade_paras.py --threads 8
-.venv/bin/python scripts/probe_cascade.py       # span-size design probe
+OMP_NUM_THREADS=1 bash scripts/release/reproduce.sh MODEL_DIR --out "$TMPDIR/repro" \
+    [--split test|dev] [--langs all | en de ...] [--threads-list 1 4] [--skip-speed]
 ```
 
-## Layout
+The command proceeds in five steps:
+1. It evaluates the model on the benchmark's 81 languages (UD, OPUS100,
+   Ersatz; clean and corrupted).
+2. It compares every cell with the committed cells of the same model.
+3. It compares the model with the committed SaT cells, with paired CIs.
+4. Unless `--skip-speed` is given, it times the model at 1 and 4 threads.
+5. It writes `REPRODUCTION.md`.
 
-- `src/microsplit/` - library: UD protocol (`ud_text`), candidates (`triggers`), byte model (`model`), byte helpers (`datax`), metrics (`evalx`)
-- `scripts/build_ud.py`, `scripts/check_port.py` - benchmark construction + Perl byte-identity check
-- `scripts/linear_probe.py` - local-signal diagnostic
-- `scripts/train_micro.py` - chunk training
-- `scripts/run_eval.py` - all tools, incremental merge, per-tool offsets
-- `scripts/final_analysis.py` - pooled / non-para / paired-bootstrap tables
-- `scripts/bench_fair.py`, `scripts/export_onnx.py` - speed + model size
-- `scripts/cascade_paras.py`, `scripts/probe_cascade.py` - cascade evaluation + design probe
-- `results/` - `eval_final.json` (main), `eval_sat12.json`, `cascade_paras.json`, `final_analysis.txt`, ONNX artifacts
+On the test split, it keeps its own test-access log and never touches
+`results/final/TEST_LOG.jsonl` (`docs/TEST_ACCESS.md`). The full run takes
+about 1 to 1.5 hours on one laptop CPU.
 
-## Honest limitations
+Training from scratch takes these steps; the drivers are in
+`scripts/desktop/drivers/` and each decision is recorded in
+`docs/STATUS.md`:
+1. Build the corpus (`scripts/corpus/`).
+2. Label it with the teacher (`scripts/student/phase1_label.py`).
+3. Train the student (`scripts/student/train_byte_student.py`).
+4. Export it (`scripts/student/export_byte_student.py`).
+5. Select its threshold on development data (`scripts/final_eval/threshold_sweep.py`, `apply_threshold.py`).
 
-- **In-domain scope**: Microsplit and Punkt are trained on the same UD train
-  splits the benchmark evaluates (SaT's `-sm` models are likewise fine-tuned
-  on sentence-segmented corpora incl. UD). Zero-shot/cross-domain claims are
-  not made; PUD rows are clean-text domain-shift probes only.
-- **Clean-text scope**: punctuation-present, gold-annotated text. SaT's
-  robustness regime (removed punctuation/casing, SEPP-NLG) is untested here;
-  Taiga-dev (0.684) shows how noisy streams degrade the local model harder
-  than the teacher (0.790). Corrupted-text evaluation is future work.
-- Batched `sat.split(list_texts)` returns a lazy generator - early cascade
-  timings that ignored this were wrong; all numbers here use forced
-  consumption inside the timing window.
-- PySBD/Turkish and PySBD/Taiga mismatches are recorded as errors, not
-  silently dropped; PySBD excludes >300k-char sets (quadratic blowup).
-- UD repos cloned from master, not a frozen release; the anySeg
-  cross-references above show the versions align to ~0.01 F1.
-- The speed baseline is SaT's *default* configuration; the stride/batch
-  tuned config was tested and rejected (loses 0.8-1.6pt F1). wtpsplit-lite's
-  ONNX SaT is documented by its authors as faster; it was not part of this
-  comparison (different distribution) and is listed as future work.
-- The cascade eval covers 5 representative treebanks (EWT, de-GSD,
-  SynTagRus, Taiga, es-GSD) × dev+test.
+## Repository layout
+
+- `src/microsplit/`: the inference package (`segmenter.py`,
+  `byte_segmenter.py`) and the research modules. These include the byte
+  student (`byte_student.py`), the evaluation harness (`final_eval.py`,
+  `sateval.py`) and the paired bootstrap (`paired.py`).
+- `scripts/final_eval/`: evaluation of every system on the SaT benchmark
+  (`run_eval.py`), paired comparisons (`compare.py`), the tools gate,
+  threshold selection, and the one logged test evaluation per final seed
+  (`final_student_eval.sh`).
+- `scripts/speed2/`: the speed protocol (`run_timing.py`). The optimized
+  SaT inference is `src/microsplit/fastinfer.py`.
+- `scripts/student/`, `scripts/corpus/`, `scripts/desktop/drivers/`:
+  corpus, labelling, training and the GPU-machine drivers.
+- `scripts/paper/`: generated numbers, tables and figure, and the checker.
+- `scripts/release/`: packaging, reproduction and the secrets checks.
+- `results/`: every result the paper uses, with logs.
+  `results/final/TEST_LOG.jsonl` records each test-set access.
+- `paper/`: the ACL submission (`latexmk -pdf main.tex`).
+- `docs/`: `STATUS.md` (decisions D1 to D41, spend), `TEST_ACCESS.md`,
+  `RELEASE.md`, `reviews/`.
+
+## Limitations
+
+- The student does not reach SaT's accuracy. The gap is largest on text
+  without punctuation (about 12 F1 points on development data).
+- Its accuracy comes from a 67 MB table. It is fast because each byte
+  costs little computation, not because the model is small.
+- Speeds were measured on one laptop CPU. Other machines will give other
+  absolute numbers; `reproduce.sh` prints both machines' descriptions
+  next to each other.
+- The benchmark's UD and OPUS100 parts overlap in domain with what some
+  baselines were trained on; the paper's tools table flags this.
+- The rule-based tools cover between 1 and 85 of the languages; each
+  comparison uses only the languages a tool covers.
+
+## Earlier phase
+
+This repository first held a UD-only byte CNN with a confidence cascade to
+SaT. That README, with its results, is kept at
+[docs/archive/README_previous_phase.md](docs/archive/README_previous_phase.md).

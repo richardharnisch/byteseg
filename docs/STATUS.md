@@ -1799,7 +1799,7 @@ total reaches USD 200; then ask the owner.
 | p1-paper-review | 2026-12-09 23:07 | P1 paper review round 1 (Mistral Large 4, thinking high) on `8354858` | finished, filed (`bbabd67`, `docs/reviews/paper/2026-12-09_P1_round1.md`) | 0.39 |
 | q37-tables-real | 2026-12-09 23:09 | Q37 tables and figure from real result files (preview/final configs) | price limit (155 steps): generator, configs and preview tables done (checked by the lead), 5 new tests failing; continued as q37b; accepted with it (`2c4ce23`) | 6.04 |
 | q36b-view-filter | 2026-12-09 23:52 | Q36b trainer flags `--view-filter`, `--train-seed` (D40, D41) | finished, accepted (`64e58d5`; 93 tests re-run by the lead) | 0.98 |
-| q38-reproduce | 2026-12-09 23:52 | Q38 one-command reproduction from a released model (`reproduce.sh`), dev-tested | finished; lead review in progress (dev smoke 8/8 cells identical, checked against the committed cells; test_segmenter/test_hash_student re-run pending) | 3.25 |
+| q38-reproduce | 2026-12-09 23:52 | Q38 one-command reproduction from a released model (`reproduce.sh`), dev-tested | finished, accepted (`ea69a62`; dev smoke 8/8 identical, 29 + 47 tests re-run by the lead) | 3.25 |
 | q37b-tables-finish | 2026-12-10 00:15 | Q37b finish q37: 5 failing tests, SYNTHETIC check (P1 M7), secondary and D41 ablation rows | finished, accepted with q37 (`2c4ce23`; 57 tests re-run by the lead; open: main table 114 pt too wide) | 3.95 |
 | **December total** | | | | **130.16** |
 
