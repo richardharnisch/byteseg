@@ -7,3 +7,573 @@
 === secondary_refs3.sh (PID 478159) stopped by the lead 2026-12-09T21:50:12Z while waiting (nothing started): its busy test counted idle waiters as timing; replaced by secondary_refs4.sh
 === secondary_refs4 queued 2026-12-09T21:50:12Z commit 16df1d1
 === A11 complete (1134/1134 done lines) 2026-12-09T21:50:12Z
+[done] fastsat:sat-3l-sm:s256:fp32 en/sepp/surprise_test: official_f1=0.6300 exact_f1=0.631149 (500 docs, 3489.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/sepp/surprise_test: official_f1=0.6800 exact_f1=0.677858 (500 docs, 9978.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/sepp/surprise_test: official_f1=0.6400 exact_f1=0.636127 (500 docs, 8847.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 it/sepp/surprise_test: official_f1=0.5900 exact_f1=0.593117 (500 docs, 7821.7s)
+cells: 4 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 sepp  exit 0 2026-12-10T06:15:30Z
+[done] fastsat:sat-3l-sm:s256:fp32 sr/tweets/short-sequences__clean: f1=0.9220 acc=0.7031 (192 docs, 13.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 sr/tweets/short-sequences__corrupted: f1=0.6952 acc=0.1927 (192 docs, 26.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 sl/tweets/short-sequences__clean: f1=0.8035 acc=0.3567 (2728 docs, 216.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 sl/tweets/short-sequences__corrupted: f1=0.6740 acc=0.1507 (2728 docs, 124.6s)
+cells: 4 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 tweets  exit 0 2026-12-10T06:22:14Z
+[done] fastsat:sat-3l-sm:s256:fp32 af/pairs/ud__clean: u=0.9981 u_acc=0.9906 (106 pairs, 12.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 af/pairs/ud__corrupted: u=0.9047 u_acc=0.7170 (106 pairs, 11.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 af/pairs/opus100__clean: u=0.9029 u_acc=0.6632 (484 pairs, 17.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 af/pairs/opus100__corrupted: u=0.7672 u_acc=0.3554 (484 pairs, 15.6s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs af exit 0 2026-12-10T06:23:31Z
+[done] fastsat:sat-3l-sm:s256:fp32 am/pairs/opus100__clean: u=0.8632 u_acc=0.5683 (498 pairs, 60.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 am/pairs/opus100__corrupted: u=0.8172 u_acc=0.4398 (498 pairs, 51.6s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs am exit 0 2026-12-10T06:25:40Z
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/ud__clean: u=0.9243 u_acc=0.7471 (170 pairs, 30.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/ud__corrupted: u=0.8222 u_acc=0.4882 (170 pairs, 28.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/opus100__clean: u=0.8498 u_acc=0.5482 (498 pairs, 31.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/opus100__corrupted: u=0.7436 u_acc=0.2791 (498 pairs, 28.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/ersatz__clean: u=0.9369 u_acc=0.7846 (376 pairs, 29.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ar/pairs/ersatz__corrupted: u=0.7110 u_acc=0.1888 (376 pairs, 26.6s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ar exit 0 2026-12-10T06:28:56Z
+[done] fastsat:sat-3l-sm:s256:fp32 az/pairs/opus100__clean: u=0.8789 u_acc=0.6004 (498 pairs, 48.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 az/pairs/opus100__corrupted: u=0.8200 u_acc=0.4357 (498 pairs, 39.5s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs az exit 0 2026-12-10T06:30:41Z
+[done] fastsat:sat-3l-sm:s256:fp32 be/pairs/ud__clean: u=0.9357 u_acc=0.8030 (269 pairs, 28.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 be/pairs/ud__corrupted: u=0.7422 u_acc=0.3160 (269 pairs, 26.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 be/pairs/opus100__clean: u=0.9144 u_acc=0.7230 (491 pairs, 17.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 be/pairs/opus100__corrupted: u=0.8270 u_acc=0.5010 (491 pairs, 14.9s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs be exit 0 2026-12-10T06:32:28Z
+[done] fastsat:sat-3l-sm:s256:fp32 bg/pairs/ud__clean: u=0.9945 u_acc=0.9749 (279 pairs, 19.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 bg/pairs/ud__corrupted: u=0.8446 u_acc=0.5197 (279 pairs, 17.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 bg/pairs/opus100__clean: u=0.9632 u_acc=0.8317 (499 pairs, 22.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 bg/pairs/opus100__corrupted: u=0.8111 u_acc=0.4289 (499 pairs, 19.0s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs bg exit 0 2026-12-10T06:34:06Z
+[done] fastsat:sat-3l-sm:s256:fp32 bn/pairs/ud__clean: u=0.9857 u_acc=0.9286 (14 pairs, 0.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 bn/pairs/ud__corrupted: u=0.8881 u_acc=0.6429 (14 pairs, 0.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 bn/pairs/opus100__clean: u=0.9117 u_acc=0.6700 (497 pairs, 40.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 bn/pairs/opus100__corrupted: u=0.7853 u_acc=0.3581 (497 pairs, 37.1s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs bn exit 0 2026-12-10T06:35:43Z
+[done] fastsat:sat-3l-sm:s256:fp32 ca/pairs/ud__clean: u=0.9960 u_acc=0.9827 (462 pairs, 94.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 ca/pairs/ud__corrupted: u=0.8254 u_acc=0.4762 (462 pairs, 57.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ca/pairs/opus100__clean: u=0.9460 u_acc=0.7850 (493 pairs, 26.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ca/pairs/opus100__corrupted: u=0.7464 u_acc=0.2921 (493 pairs, 23.0s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ca exit 0 2026-12-10T06:39:24Z
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/ud__clean: u=0.9637 u_acc=0.8746 (2536 pairs, 238.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/ud__corrupted: u=0.7750 u_acc=0.3655 (2536 pairs, 218.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/opus100__clean: u=0.9344 u_acc=0.7480 (492 pairs, 24.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/opus100__corrupted: u=0.7950 u_acc=0.4024 (492 pairs, 21.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/ersatz__clean: u=0.9833 u_acc=0.9259 (432 pairs, 40.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 cs/pairs/ersatz__corrupted: u=0.7790 u_acc=0.3727 (432 pairs, 37.4s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs cs exit 0 2026-12-10T06:49:30Z
+[done] fastsat:sat-3l-sm:s256:fp32 cy/pairs/ud__clean: u=0.9896 u_acc=0.9538 (238 pairs, 20.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 cy/pairs/ud__corrupted: u=0.8036 u_acc=0.4412 (238 pairs, 19.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 cy/pairs/opus100__clean: u=0.8789 u_acc=0.5939 (458 pairs, 18.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 cy/pairs/opus100__corrupted: u=0.7442 u_acc=0.2773 (458 pairs, 15.7s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs cy exit 0 2026-12-10T06:51:04Z
+[done] fastsat:sat-3l-sm:s256:fp32 da/pairs/ud__clean: u=0.9856 u_acc=0.9433 (141 pairs, 11.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 da/pairs/ud__corrupted: u=0.8376 u_acc=0.5390 (141 pairs, 10.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 da/pairs/opus100__clean: u=0.9561 u_acc=0.8185 (496 pairs, 31.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 da/pairs/opus100__corrupted: u=0.8011 u_acc=0.4073 (496 pairs, 28.1s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs da exit 0 2026-12-10T06:52:45Z
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/ud__clean: u=0.9847 u_acc=0.9426 (244 pairs, 19.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/ud__corrupted: u=0.8232 u_acc=0.4877 (244 pairs, 18.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/opus100__clean: u=0.9182 u_acc=0.6962 (474 pairs, 34.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/opus100__corrupted: u=0.7919 u_acc=0.4008 (474 pairs, 31.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/ersatz__clean: u=0.9849 u_acc=0.9369 (491 pairs, 43.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 de/pairs/ersatz__corrupted: u=0.8265 u_acc=0.4847 (491 pairs, 43.1s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs de exit 0 2026-12-10T06:56:18Z
+[done] fastsat:sat-3l-sm:s256:fp32 el/pairs/ud__clean: u=0.9912 u_acc=0.9561 (114 pairs, 14.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 el/pairs/ud__corrupted: u=0.8591 u_acc=0.5526 (114 pairs, 13.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 el/pairs/opus100__clean: u=0.9591 u_acc=0.8253 (498 pairs, 27.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 el/pairs/opus100__corrupted: u=0.7744 u_acc=0.3614 (498 pairs, 24.9s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs el exit 0 2026-12-10T06:57:57Z
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/ud__clean: u=0.9721 u_acc=0.9051 (274 pairs, 21.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/ud__corrupted: u=0.7762 u_acc=0.3650 (274 pairs, 19.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/opus100__clean: u=0.9571 u_acc=0.8226 (496 pairs, 18.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/opus100__corrupted: u=0.8275 u_acc=0.5040 (496 pairs, 16.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/ersatz__clean: u=0.9821 u_acc=0.9232 (1926 pairs, 74.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 en/pairs/ersatz__corrupted: u=0.7778 u_acc=0.3962 (1926 pairs, 50.7s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs en exit 0 2026-12-10T07:01:39Z
+[done] fastsat:sat-3l-sm:s256:fp32 eo/pairs/opus100__clean: u=0.9577 u_acc=0.8185 (496 pairs, 6.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 eo/pairs/opus100__corrupted: u=0.8244 u_acc=0.4738 (496 pairs, 5.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs eo exit 0 2026-12-10T07:01:55Z
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/ud__clean: u=0.9929 u_acc=0.9674 (430 pairs, 15.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/ud__corrupted: u=0.7955 u_acc=0.4116 (430 pairs, 13.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/opus100__clean: u=0.9585 u_acc=0.8279 (494 pairs, 9.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/opus100__corrupted: u=0.7765 u_acc=0.3765 (494 pairs, 8.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/ersatz__clean: u=0.9957 u_acc=0.9804 (766 pairs, 20.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 es/pairs/ersatz__corrupted: u=0.7876 u_acc=0.4125 (766 pairs, 18.6s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs es exit 0 2026-12-10T07:03:26Z
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/ud__clean: u=0.9813 u_acc=0.9328 (804 pairs, 19.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/ud__corrupted: u=0.7585 u_acc=0.3221 (804 pairs, 18.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/opus100__clean: u=0.9443 u_acc=0.7895 (494 pairs, 8.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/opus100__corrupted: u=0.7526 u_acc=0.2976 (494 pairs, 7.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/ersatz__clean: u=0.9905 u_acc=0.9563 (504 pairs, 14.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 et/pairs/ersatz__corrupted: u=0.8169 u_acc=0.4702 (504 pairs, 13.1s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs et exit 0 2026-12-10T07:04:53Z
+[done] fastsat:sat-3l-sm:s256:fp32 eu/pairs/ud__clean: u=0.9899 u_acc=0.9511 (450 pairs, 11.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 eu/pairs/ud__corrupted: u=0.7932 u_acc=0.4000 (450 pairs, 11.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 eu/pairs/opus100__clean: u=0.9422 u_acc=0.7773 (494 pairs, 10.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 eu/pairs/opus100__corrupted: u=0.7132 u_acc=0.2571 (494 pairs, 9.3s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs eu exit 0 2026-12-10T07:56:42Z
+[done] fastsat:sat-3l-sm:s256:fp32 fa/pairs/ud__clean: u=0.9910 u_acc=0.9588 (364 pairs, 9.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 fa/pairs/ud__corrupted: u=0.9491 u_acc=0.7995 (364 pairs, 9.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 fa/pairs/opus100__clean: u=0.8088 u_acc=0.4549 (499 pairs, 10.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 fa/pairs/opus100__corrupted: u=0.7402 u_acc=0.3206 (499 pairs, 9.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs fa exit 0 2026-12-10T10:07:34Z
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/ud__clean: u=0.9826 u_acc=0.9278 (388 pairs, 10.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/ud__corrupted: u=0.8170 u_acc=0.4562 (388 pairs, 10.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/opus100__clean: u=0.9718 u_acc=0.8753 (497 pairs, 10.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/opus100__corrupted: u=0.7856 u_acc=0.3903 (497 pairs, 9.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/ersatz__clean: u=0.9887 u_acc=0.9479 (499 pairs, 19.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 fi/pairs/ersatz__corrupted: u=0.8138 u_acc=0.4589 (499 pairs, 17.4s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs fi exit 0 2026-12-10T10:25:59Z
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/ud__clean: u=0.9891 u_acc=0.9519 (104 pairs, 5.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/ud__corrupted: u=0.8191 u_acc=0.4904 (104 pairs, 4.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/opus100__clean: u=0.9417 u_acc=0.7667 (493 pairs, 17.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/opus100__corrupted: u=0.7810 u_acc=0.3590 (493 pairs, 16.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/ersatz__clean: u=0.9902 u_acc=0.9541 (414 pairs, 19.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 fr/pairs/ersatz__corrupted: u=0.7895 u_acc=0.4203 (414 pairs, 18.2s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs fr exit 0 2026-12-10T10:27:30Z
+[done] fastsat:sat-3l-sm:s256:fp32 fy/pairs/opus100__clean: u=0.9159 u_acc=0.7124 (466 pairs, 7.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 fy/pairs/opus100__corrupted: u=0.7846 u_acc=0.3820 (466 pairs, 6.7s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs fy exit 0 2026-12-10T10:27:52Z
+[done] fastsat:sat-3l-sm:s256:fp32 ga/pairs/ud__clean: u=0.9609 u_acc=0.8421 (114 pairs, 5.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 ga/pairs/ud__corrupted: u=0.7519 u_acc=0.2982 (114 pairs, 5.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 ga/pairs/opus100__clean: u=0.9115 u_acc=0.7218 (496 pairs, 27.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 ga/pairs/opus100__corrupted: u=0.7322 u_acc=0.2681 (496 pairs, 25.8s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ga exit 0 2026-12-10T10:29:05Z
+[done] fastsat:sat-3l-sm:s256:fp32 gd/pairs/ud__clean: u=0.8735 u_acc=0.6029 (136 pairs, 6.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 gd/pairs/ud__corrupted: u=0.7525 u_acc=0.3015 (136 pairs, 6.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 gd/pairs/opus100__clean: u=0.9080 u_acc=0.6963 (270 pairs, 7.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 gd/pairs/opus100__corrupted: u=0.7369 u_acc=0.2667 (270 pairs, 7.1s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs gd exit 0 2026-12-10T10:29:42Z
+[done] fastsat:sat-3l-sm:s256:fp32 gl/pairs/ud__clean: u=0.9804 u_acc=0.9200 (100 pairs, 4.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 gl/pairs/ud__corrupted: u=0.7647 u_acc=0.3500 (100 pairs, 4.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 gl/pairs/opus100__clean: u=0.9455 u_acc=0.7762 (496 pairs, 10.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 gl/pairs/opus100__corrupted: u=0.7457 u_acc=0.2923 (496 pairs, 9.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs gl exit 0 2026-12-10T10:30:20Z
+[done] fastsat:sat-3l-sm:s256:fp32 gu/pairs/opus100__clean: u=0.8966 u_acc=0.6563 (483 pairs, 9.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 gu/pairs/opus100__corrupted: u=0.8623 u_acc=0.5611 (483 pairs, 8.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 gu/pairs/ersatz__clean: u=0.8832 u_acc=0.6220 (254 pairs, 10.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 gu/pairs/ersatz__corrupted: u=0.8587 u_acc=0.5472 (254 pairs, 10.7s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs gu exit 0 2026-12-10T10:31:09Z
+[done] fastsat:sat-3l-sm:s256:fp32 ha/pairs/opus100__clean: u=0.9331 u_acc=0.7280 (500 pairs, 24.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 ha/pairs/opus100__corrupted: u=0.7481 u_acc=0.3060 (500 pairs, 23.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ha exit 0 2026-12-10T10:32:04Z
+[done] fastsat:sat-3l-sm:s256:fp32 he/pairs/ud__clean: u=0.9776 u_acc=0.9082 (98 pairs, 4.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 he/pairs/ud__corrupted: u=0.7827 u_acc=0.4082 (98 pairs, 4.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 he/pairs/opus100__clean: u=0.9356 u_acc=0.7535 (499 pairs, 8.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 he/pairs/opus100__corrupted: u=0.7473 u_acc=0.3006 (499 pairs, 7.7s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs he exit 0 2026-12-10T10:32:38Z
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/ud__clean: u=0.9971 u_acc=0.9857 (421 pairs, 15.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/ud__corrupted: u=0.9705 u_acc=0.8955 (421 pairs, 14.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/opus100__clean: u=0.8319 u_acc=0.5202 (494 pairs, 15.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/opus100__corrupted: u=0.7601 u_acc=0.3623 (494 pairs, 14.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/ersatz__clean: u=0.9747 u_acc=0.8937 (630 pairs, 27.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 hi/pairs/ersatz__corrupted: u=0.9041 u_acc=0.6746 (630 pairs, 26.2s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs hi exit 0 2026-12-10T10:34:41Z
+[done] fastsat:sat-3l-sm:s256:fp32 hu/pairs/ud__clean: u=0.9821 u_acc=0.9107 (112 pairs, 5.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 hu/pairs/ud__corrupted: u=0.7462 u_acc=0.3214 (112 pairs, 5.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 hu/pairs/opus100__clean: u=0.9634 u_acc=0.8306 (496 pairs, 9.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 hu/pairs/opus100__corrupted: u=0.7563 u_acc=0.3206 (496 pairs, 7.1s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs hu exit 0 2026-12-10T10:35:16Z
+[done] fastsat:sat-3l-sm:s256:fp32 hy/pairs/ud__clean: u=0.9901 u_acc=0.9595 (148 pairs, 4.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 hy/pairs/ud__corrupted: u=0.7286 u_acc=0.3041 (148 pairs, 4.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 hy/pairs/opus100__clean: u=0.9265 u_acc=0.7181 (1756 pairs, 25.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 hy/pairs/opus100__corrupted: u=0.8156 u_acc=0.4618 (1756 pairs, 23.0s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs hy exit 0 2026-12-10T10:36:20Z
+[done] fastsat:sat-3l-sm:s256:fp32 id/pairs/ud__clean: u=0.9867 u_acc=0.9360 (250 pairs, 7.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 id/pairs/ud__corrupted: u=0.7744 u_acc=0.3880 (250 pairs, 6.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 id/pairs/opus100__clean: u=0.9453 u_acc=0.7787 (488 pairs, 6.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 id/pairs/opus100__corrupted: u=0.7777 u_acc=0.3443 (488 pairs, 5.6s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs id exit 0 2026-12-10T10:36:52Z
+[done] fastsat:sat-3l-sm:s256:fp32 ig/pairs/opus100__clean: u=0.9420 u_acc=0.7864 (412 pairs, 8.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 ig/pairs/opus100__corrupted: u=0.7508 u_acc=0.2985 (412 pairs, 8.1s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ig exit 0 2026-12-10T10:37:14Z
+[done] fastsat:sat-3l-sm:s256:fp32 is/pairs/ud__clean: u=0.9677 u_acc=0.8673 (1289 pairs, 56.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 is/pairs/ud__corrupted: u=0.7294 u_acc=0.2987 (1289 pairs, 52.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 is/pairs/opus100__clean: u=0.9653 u_acc=0.8511 (497 pairs, 8.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 is/pairs/opus100__corrupted: u=0.7323 u_acc=0.2515 (497 pairs, 7.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs is exit 0 2026-12-10T10:39:24Z
+[done] fastsat:sat-3l-sm:s256:fp32 it/pairs/ud__clean: u=0.9950 u_acc=0.9750 (120 pairs, 3.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 it/pairs/ud__corrupted: u=0.8456 u_acc=0.5583 (120 pairs, 3.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 it/pairs/opus100__clean: u=0.9334 u_acc=0.7278 (496 pairs, 10.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 it/pairs/opus100__corrupted: u=0.7374 u_acc=0.2863 (496 pairs, 9.4s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs it exit 0 2026-12-10T10:39:58Z
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/ud__clean: u=0.9846 u_acc=0.9338 (136 pairs, 3.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/ud__corrupted: u=0.9140 u_acc=0.6912 (136 pairs, 3.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/opus100__clean: u=0.8669 u_acc=0.5823 (498 pairs, 6.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/opus100__corrupted: u=0.8224 u_acc=0.4739 (498 pairs, 6.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/ersatz__clean: u=0.9148 u_acc=0.7239 (268 pairs, 9.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ja/pairs/ersatz__corrupted: u=0.8121 u_acc=0.4552 (268 pairs, 8.1s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ja exit 0 2026-12-10T10:40:41Z
+[done] fastsat:sat-3l-sm:s256:fp32 ka/pairs/opus100__clean: u=0.9376 u_acc=0.7640 (500 pairs, 12.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ka/pairs/opus100__corrupted: u=0.7030 u_acc=0.2400 (500 pairs, 12.1s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ka exit 0 2026-12-10T10:41:12Z
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/ud__clean: u=0.9927 u_acc=0.9695 (262 pairs, 4.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/ud__corrupted: u=0.8972 u_acc=0.6679 (262 pairs, 4.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/opus100__clean: u=0.9359 u_acc=0.7624 (484 pairs, 5.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/opus100__corrupted: u=0.8130 u_acc=0.4318 (484 pairs, 4.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/ersatz__clean: u=0.9866 u_acc=0.9480 (250 pairs, 7.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 kk/pairs/ersatz__corrupted: u=0.8973 u_acc=0.6640 (250 pairs, 7.2s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs kk exit 0 2026-12-10T10:41:54Z
+[done] fastsat:sat-3l-sm:s256:fp32 km/pairs/opus100__clean: u=0.8936 u_acc=0.6536 (485 pairs, 8.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 km/pairs/opus100__corrupted: u=0.8835 u_acc=0.6309 (485 pairs, 7.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 km/pairs/ersatz__clean: u=0.7922 u_acc=0.3695 (590 pairs, 21.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 km/pairs/ersatz__corrupted: u=0.6574 u_acc=0.1831 (590 pairs, 20.4s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs km exit 0 2026-12-10T10:42:58Z
+[done] fastsat:sat-3l-sm:s256:fp32 kn/pairs/opus100__clean: u=0.9007 u_acc=0.6947 (226 pairs, 2.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 kn/pairs/opus100__corrupted: u=0.8744 u_acc=0.6062 (226 pairs, 2.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs kn exit 0 2026-12-10T10:43:09Z
+[done] fastsat:sat-3l-sm:s256:fp32 ko/pairs/ud__clean: u=0.9965 u_acc=0.9825 (572 pairs, 16.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 ko/pairs/ud__corrupted: u=0.9910 u_acc=0.9633 (572 pairs, 15.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ko/pairs/opus100__clean: u=0.8758 u_acc=0.5911 (494 pairs, 7.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ko/pairs/opus100__corrupted: u=0.8304 u_acc=0.4615 (494 pairs, 6.8s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ko exit 0 2026-12-10T10:44:02Z
+[done] fastsat:sat-3l-sm:s256:fp32 ku/pairs/opus100__clean: u=0.9192 u_acc=0.7360 (481 pairs, 12.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ku/pairs/opus100__corrupted: u=0.7936 u_acc=0.4075 (481 pairs, 12.0s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ku exit 0 2026-12-10T10:44:32Z
+[done] fastsat:sat-3l-sm:s256:fp32 ky/pairs/opus100__clean: u=0.9539 u_acc=0.8429 (420 pairs, 4.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ky/pairs/opus100__corrupted: u=0.8750 u_acc=0.6190 (420 pairs, 4.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ky exit 0 2026-12-10T10:44:47Z
+[done] fastsat:sat-3l-sm:s256:fp32 la/pairs/ud__clean: u=0.9721 u_acc=0.8952 (525 pairs, 12.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 la/pairs/ud__corrupted: u=0.9092 u_acc=0.7086 (525 pairs, 10.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs la exit 0 2026-12-10T10:45:15Z
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/ud__clean: u=0.9844 u_acc=0.9415 (171 pairs, 5.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/ud__corrupted: u=0.7239 u_acc=0.3041 (171 pairs, 4.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/opus100__clean: u=0.9295 u_acc=0.7621 (496 pairs, 16.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/opus100__corrupted: u=0.7254 u_acc=0.2601 (496 pairs, 19.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/ersatz__clean: u=0.9837 u_acc=0.9240 (250 pairs, 11.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 lt/pairs/ersatz__corrupted: u=0.7652 u_acc=0.3320 (250 pairs, 10.3s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs lt exit 0 2026-12-10T11:07:32Z
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/ud__clean: u=0.9897 u_acc=0.9552 (603 pairs, 22.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/ud__corrupted: u=0.7246 u_acc=0.2653 (603 pairs, 19.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/opus100__clean: u=0.9397 u_acc=0.7911 (493 pairs, 21.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/opus100__corrupted: u=0.7530 u_acc=0.3002 (493 pairs, 19.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/ersatz__clean: u=0.9918 u_acc=0.9603 (504 pairs, 22.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 lv/pairs/ersatz__corrupted: u=0.7957 u_acc=0.4167 (504 pairs, 21.0s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs lv exit 0 2026-12-10T11:09:47Z
+[done] fastsat:sat-3l-sm:s256:fp32 mg/pairs/opus100__clean: u=0.9520 u_acc=0.8117 (494 pairs, 28.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 mg/pairs/opus100__corrupted: u=0.7100 u_acc=0.2368 (494 pairs, 25.8s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs mg exit 0 2026-12-10T11:10:48Z
+[done] fastsat:sat-3l-sm:s256:fp32 mk/pairs/opus100__clean: u=0.9507 u_acc=0.7880 (500 pairs, 11.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 mk/pairs/opus100__corrupted: u=0.7947 u_acc=0.3700 (500 pairs, 11.0s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs mk exit 0 2026-12-10T11:11:17Z
+[done] fastsat:sat-3l-sm:s256:fp32 ml/pairs/opus100__clean: u=0.8949 u_acc=0.6124 (498 pairs, 10.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 ml/pairs/opus100__corrupted: u=0.7838 u_acc=0.3635 (498 pairs, 8.9s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ml exit 0 2026-12-10T11:11:43Z
+[done] fastsat:sat-3l-sm:s256:fp32 mr/pairs/ud__clean: u=0.9667 u_acc=0.8333 (12 pairs, 0.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 mr/pairs/ud__corrupted: u=0.8333 u_acc=0.5833 (12 pairs, 0.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 mr/pairs/opus100__clean: u=0.9596 u_acc=0.8508 (496 pairs, 8.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 mr/pairs/opus100__corrupted: u=0.9128 u_acc=0.7177 (496 pairs, 7.9s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs mr exit 0 2026-12-10T11:12:07Z
+[done] fastsat:sat-3l-sm:s256:fp32 ms/pairs/opus100__clean: u=0.9370 u_acc=0.7407 (486 pairs, 8.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ms/pairs/opus100__corrupted: u=0.7721 u_acc=0.3642 (486 pairs, 7.3s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ms exit 0 2026-12-10T11:12:30Z
+[done] fastsat:sat-3l-sm:s256:fp32 mt/pairs/ud__clean: u=0.9495 u_acc=0.8308 (130 pairs, 7.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 mt/pairs/ud__corrupted: u=0.6414 u_acc=0.1308 (130 pairs, 7.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 mt/pairs/opus100__clean: u=0.9089 u_acc=0.7206 (494 pairs, 34.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 mt/pairs/opus100__corrupted: u=0.6659 u_acc=0.1579 (494 pairs, 29.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs mt exit 0 2026-12-10T11:13:57Z
+[done] fastsat:sat-3l-sm:s256:fp32 my/pairs/opus100__clean: u=0.9352 u_acc=0.7802 (496 pairs, 9.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 my/pairs/opus100__corrupted: u=0.9256 u_acc=0.7480 (496 pairs, 9.1s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs my exit 0 2026-12-10T11:14:21Z
+[done] fastsat:sat-3l-sm:s256:fp32 ne/pairs/opus100__clean: u=0.8826 u_acc=0.6195 (473 pairs, 6.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 ne/pairs/opus100__corrupted: u=0.8630 u_acc=0.5624 (473 pairs, 5.5s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ne exit 0 2026-12-10T11:14:39Z
+[done] fastsat:sat-3l-sm:s256:fp32 nl/pairs/ud__clean: u=0.9727 u_acc=0.8993 (149 pairs, 4.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 nl/pairs/ud__corrupted: u=0.8246 u_acc=0.4899 (149 pairs, 4.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 nl/pairs/opus100__clean: u=0.9515 u_acc=0.7780 (500 pairs, 7.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 nl/pairs/opus100__corrupted: u=0.8069 u_acc=0.4220 (500 pairs, 7.0s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs nl exit 0 2026-12-10T11:15:10Z
+[done] fastsat:sat-3l-sm:s256:fp32 no/pairs/ud__clean: u=0.9875 u_acc=0.9442 (484 pairs, 12.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 no/pairs/ud__corrupted: u=0.8415 u_acc=0.5103 (484 pairs, 11.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 no/pairs/opus100__clean: u=0.9658 u_acc=0.8548 (496 pairs, 6.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 no/pairs/opus100__corrupted: u=0.8251 u_acc=0.4718 (496 pairs, 6.9s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs no exit 0 2026-12-10T11:15:54Z
+[done] fastsat:sat-3l-sm:s256:fp32 pa/pairs/opus100__clean: u=0.8805 u_acc=0.6250 (488 pairs, 6.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 pa/pairs/opus100__corrupted: u=0.8481 u_acc=0.5430 (488 pairs, 5.5s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs pa exit 0 2026-12-10T11:16:12Z
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/ud__clean: u=0.9931 u_acc=0.9693 (554 pairs, 16.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/ud__corrupted: u=0.7931 u_acc=0.4007 (554 pairs, 14.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/opus100__clean: u=0.9543 u_acc=0.8044 (496 pairs, 8.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/opus100__corrupted: u=0.7662 u_acc=0.3367 (496 pairs, 7.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/ersatz__clean: u=0.9862 u_acc=0.9442 (251 pairs, 8.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 pl/pairs/ersatz__corrupted: u=0.7969 u_acc=0.4263 (251 pairs, 7.7s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs pl exit 0 2026-12-10T11:17:21Z
+[done] fastsat:sat-3l-sm:s256:fp32 ps/pairs/opus100__clean: u=0.8843 u_acc=0.6169 (449 pairs, 4.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 ps/pairs/opus100__corrupted: u=0.8544 u_acc=0.5390 (449 pairs, 4.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 ps/pairs/ersatz__clean: u=0.8721 u_acc=0.5689 (682 pairs, 26.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ps/pairs/ersatz__corrupted: u=0.7313 u_acc=0.2757 (682 pairs, 23.3s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ps exit 0 2026-12-10T11:18:26Z
+[done] fastsat:sat-3l-sm:s256:fp32 pt/pairs/ud__clean: u=0.9812 u_acc=0.9247 (292 pairs, 10.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 pt/pairs/ud__corrupted: u=0.7912 u_acc=0.3973 (292 pairs, 8.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 pt/pairs/opus100__clean: u=0.9579 u_acc=0.8178 (494 pairs, 11.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 pt/pairs/opus100__corrupted: u=0.7762 u_acc=0.3644 (494 pairs, 10.4s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs pt exit 0 2026-12-10T11:19:13Z
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/ud__clean: u=0.9890 u_acc=0.9582 (263 pairs, 9.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/ud__corrupted: u=0.7066 u_acc=0.1977 (263 pairs, 8.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/opus100__clean: u=0.9643 u_acc=0.8606 (495 pairs, 8.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/opus100__corrupted: u=0.7373 u_acc=0.2687 (495 pairs, 7.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/ersatz__clean: u=0.9921 u_acc=0.9660 (500 pairs, 19.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ro/pairs/ersatz__corrupted: u=0.7698 u_acc=0.3500 (500 pairs, 17.6s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ro exit 0 2026-12-10T11:20:33Z
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/ud__clean: u=0.9400 u_acc=0.7682 (220 pairs, 5.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/ud__corrupted: u=0.7146 u_acc=0.2727 (220 pairs, 4.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/opus100__clean: u=0.9236 u_acc=0.7398 (488 pairs, 22.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/opus100__corrupted: u=0.7670 u_acc=0.3504 (488 pairs, 21.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/ersatz__clean: u=0.9890 u_acc=0.9556 (248 pairs, 8.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 ru/pairs/ersatz__corrupted: u=0.8371 u_acc=0.4798 (248 pairs, 7.1s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ru exit 0 2026-12-10T11:21:50Z
+[done] fastsat:sat-3l-sm:s256:fp32 si/pairs/opus100__clean: u=0.8777 u_acc=0.5504 (496 pairs, 7.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 si/pairs/opus100__corrupted: u=0.7706 u_acc=0.3145 (496 pairs, 7.2s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs si exit 0 2026-12-10T11:22:11Z
+[done] fastsat:sat-3l-sm:s256:fp32 sk/pairs/ud__clean: u=0.9697 u_acc=0.8868 (265 pairs, 7.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 sk/pairs/ud__corrupted: u=0.8024 u_acc=0.4377 (265 pairs, 6.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 sk/pairs/opus100__clean: u=0.9649 u_acc=0.8609 (496 pairs, 10.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 sk/pairs/opus100__corrupted: u=0.7843 u_acc=0.3891 (496 pairs, 9.4s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs sk exit 0 2026-12-10T11:22:51Z
+[done] fastsat:sat-3l-sm:s256:fp32 sl/pairs/ud__clean: u=0.9930 u_acc=0.9719 (320 pairs, 10.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 sl/pairs/ud__corrupted: u=0.8120 u_acc=0.4688 (320 pairs, 10.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 sl/pairs/opus100__clean: u=0.9626 u_acc=0.8333 (498 pairs, 8.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 sl/pairs/opus100__corrupted: u=0.7639 u_acc=0.3474 (498 pairs, 7.2s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs sl exit 0 2026-12-10T11:23:34Z
+[done] fastsat:sat-3l-sm:s256:fp32 sq/pairs/ud__clean: u=0.9444 u_acc=0.8667 (15 pairs, 0.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 sq/pairs/ud__corrupted: u=0.8778 u_acc=0.6667 (15 pairs, 0.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 sq/pairs/opus100__clean: u=0.9563 u_acc=0.8089 (492 pairs, 11.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 sq/pairs/opus100__corrupted: u=0.7855 u_acc=0.3780 (492 pairs, 10.6s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs sq exit 0 2026-12-10T11:24:03Z
+[done] fastsat:sat-3l-sm:s256:fp32 sr/pairs/ud__clean: u=0.9938 u_acc=0.9692 (130 pairs, 5.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 sr/pairs/ud__corrupted: u=0.8431 u_acc=0.5077 (130 pairs, 4.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 sr/pairs/opus100__clean: u=0.9655 u_acc=0.8394 (498 pairs, 8.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 sr/pairs/opus100__corrupted: u=0.7604 u_acc=0.3153 (498 pairs, 7.8s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs sr exit 0 2026-12-10T11:24:36Z
+[done] fastsat:sat-3l-sm:s256:fp32 sv/pairs/ud__clean: u=0.9649 u_acc=0.8566 (258 pairs, 7.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 sv/pairs/ud__corrupted: u=0.8505 u_acc=0.5310 (258 pairs, 6.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 sv/pairs/opus100__clean: u=0.9631 u_acc=0.8333 (498 pairs, 9.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 sv/pairs/opus100__corrupted: u=0.8239 u_acc=0.4859 (498 pairs, 8.8s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs sv exit 0 2026-12-10T11:25:15Z
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/ud__clean: u=0.9933 u_acc=0.9667 (30 pairs, 1.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/ud__corrupted: u=0.9889 u_acc=0.9667 (30 pairs, 1.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/opus100__clean: u=0.8525 u_acc=0.5386 (492 pairs, 9.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/opus100__corrupted: u=0.7751 u_acc=0.3598 (492 pairs, 8.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/ersatz__clean: u=0.9781 u_acc=0.9124 (251 pairs, 10.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 ta/pairs/ersatz__corrupted: u=0.9405 u_acc=0.7809 (251 pairs, 9.8s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ta exit 0 2026-12-10T11:26:04Z
+[done] fastsat:sat-3l-sm:s256:fp32 te/pairs/opus100__clean: u=0.9074 u_acc=0.6673 (490 pairs, 6.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 te/pairs/opus100__corrupted: u=0.8188 u_acc=0.4388 (490 pairs, 6.4s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs te exit 0 2026-12-10T11:26:23Z
+[done] fastsat:sat-3l-sm:s256:fp32 tg/pairs/opus100__clean: u=0.9376 u_acc=0.7631 (498 pairs, 18.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 tg/pairs/opus100__corrupted: u=0.8270 u_acc=0.4779 (498 pairs, 18.2s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs tg exit 0 2026-12-10T11:27:06Z
+[done] fastsat:sat-3l-sm:s256:fp32 th/pairs/ud__clean: u=0.8638 u_acc=0.5960 (250 pairs, 9.1s)
+[done] fastsat:sat-3l-sm:s256:fp32 th/pairs/ud__corrupted: u=0.6610 u_acc=0.1800 (250 pairs, 15.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 th/pairs/opus100__clean: u=0.8098 u_acc=0.3394 (495 pairs, 7.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 th/pairs/opus100__corrupted: u=0.7134 u_acc=0.2343 (495 pairs, 11.6s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs th exit 0 2026-12-10T11:27:57Z
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/ud__clean: u=0.9859 u_acc=0.9345 (275 pairs, 8.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/ud__corrupted: u=0.8320 u_acc=0.5055 (275 pairs, 6.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/opus100__clean: u=0.9561 u_acc=0.8158 (494 pairs, 9.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/opus100__corrupted: u=0.7993 u_acc=0.3988 (494 pairs, 8.8s)
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/ersatz__clean: u=0.9798 u_acc=0.9176 (752 pairs, 36.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 tr/pairs/ersatz__corrupted: u=0.8778 u_acc=0.5891 (752 pairs, 32.5s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs tr exit 0 2026-12-10T11:29:49Z
+[done] fastsat:sat-3l-sm:s256:fp32 uk/pairs/ud__clean: u=0.9780 u_acc=0.9196 (224 pairs, 11.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 uk/pairs/ud__corrupted: u=0.7518 u_acc=0.3170 (224 pairs, 9.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 uk/pairs/opus100__clean: u=0.9465 u_acc=0.7651 (498 pairs, 11.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 uk/pairs/opus100__corrupted: u=0.7765 u_acc=0.3534 (498 pairs, 9.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs uk exit 0 2026-12-10T11:30:40Z
+[done] fastsat:sat-3l-sm:s256:fp32 ur/pairs/ud__clean: u=0.9824 u_acc=0.9254 (134 pairs, 7.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 ur/pairs/ud__corrupted: u=0.9717 u_acc=0.9030 (134 pairs, 7.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ur/pairs/opus100__clean: u=0.7644 u_acc=0.3453 (472 pairs, 22.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 ur/pairs/opus100__corrupted: u=0.7366 u_acc=0.2903 (472 pairs, 22.5s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs ur exit 0 2026-12-10T11:31:50Z
+[done] fastsat:sat-3l-sm:s256:fp32 uz/pairs/opus100__clean: u=0.9123 u_acc=0.6939 (490 pairs, 26.3s)
+[done] fastsat:sat-3l-sm:s256:fp32 uz/pairs/opus100__corrupted: u=0.8727 u_acc=0.5755 (490 pairs, 23.1s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs uz exit 0 2026-12-10T11:32:48Z
+[done] fastsat:sat-3l-sm:s256:fp32 vi/pairs/ud__clean: u=0.9870 u_acc=0.9350 (200 pairs, 5.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 vi/pairs/ud__corrupted: u=0.7442 u_acc=0.3200 (200 pairs, 4.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 vi/pairs/opus100__clean: u=0.9462 u_acc=0.7757 (486 pairs, 8.9s)
+[done] fastsat:sat-3l-sm:s256:fp32 vi/pairs/opus100__corrupted: u=0.7345 u_acc=0.2942 (486 pairs, 8.9s)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs vi exit 0 2026-12-10T11:33:24Z
+[done] fastsat:sat-3l-sm:s256:fp32 xh/pairs/opus100__clean: u=0.9113 u_acc=0.6722 (482 pairs, 19.2s)
+[done] fastsat:sat-3l-sm:s256:fp32 xh/pairs/opus100__corrupted: u=0.7204 u_acc=0.2531 (482 pairs, 16.5s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs xh exit 0 2026-12-10T11:34:07Z
+[done] fastsat:sat-3l-sm:s256:fp32 yi/pairs/opus100__clean: u=0.9199 u_acc=0.7461 (319 pairs, 4.4s)
+[done] fastsat:sat-3l-sm:s256:fp32 yi/pairs/opus100__corrupted: u=0.8916 u_acc=0.6520 (319 pairs, 4.2s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs yi exit 0 2026-12-10T11:34:23Z
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/ud__clean: u=0.9896 u_acc=0.9600 (125 pairs, 4.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/ud__corrupted: u=0.8180 u_acc=0.4640 (125 pairs, 4.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/opus100__clean: u=0.8992 u_acc=0.6801 (497 pairs, 17.7s)
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/opus100__corrupted: u=0.7740 u_acc=0.3441 (497 pairs, 13.6s)
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/ersatz__clean: u=0.9584 u_acc=0.8900 (500 pairs, 20.5s)
+[done] fastsat:sat-3l-sm:s256:fp32 zh/pairs/ersatz__corrupted: u=0.8094 u_acc=0.4280 (500 pairs, 17.8s)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs zh exit 0 2026-12-10T11:35:50Z
+[done] fastsat:sat-3l-sm:s256:fp32 zu/pairs/opus100__clean: u=0.9322 u_acc=0.7436 (468 pairs, 8.0s)
+[done] fastsat:sat-3l-sm:s256:fp32 zu/pairs/opus100__corrupted: u=0.8125 u_acc=0.4466 (468 pairs, 6.5s)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== fastsat:sat-3l-sm:s256:fp32 pairs zu exit 0 2026-12-10T11:36:11Z
+=== secondary_refs4 done 2026-12-10T11:36:11Z
