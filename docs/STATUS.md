@@ -44,6 +44,21 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Released seed; stride check scope (09:55 UTC, 10 Dec).**
+- Released seed: the release package (ONNX and PyTorch weights, model
+  card) is seed 0, `p2-hash-t3l-s0`. This is fixed now, before the dev
+  cells of seeds 1 and 2 or any test result exist. It is not a
+  selection: seed 0 is the seed that the int8 check (D40 ablation 4) and
+  the dev-20 comparison also use. The paper reports all three seeds.
+- Stride check scope (D29): only stride 64 is run against our 256;
+  stride 128 is dropped. At one thread beside the final test evaluation,
+  s64 alone takes most of a day, and the paper needs only SaT's default.
+  `stride_dev4.sh` replaces `stride_dev3.sh`; that script was stopped
+  while both of its workers waited for timing, with no run in progress.
+- Gold sentences: the three seeds' corpus manifests are committed under
+  `results/phase2/runs/`. They give the gold-sentence decontamination
+  counts that the appendix cites through macros.
+
 **Final seeds trained; test-evaluation launch rule (09:40 UTC, 10 Dec,
 before any seed's dev threshold or dev cells are seen).** All three seeds
 of the final student are trained and exported (`p2_train2 exit 0`,

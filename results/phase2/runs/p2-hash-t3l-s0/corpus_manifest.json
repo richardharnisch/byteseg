@@ -1,0 +1,5892 @@
+{
+ "langs": {
+  "af": {
+   "lang": "af",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001072,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "results/phase2/cuts/af/af.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/af/af.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3944,
+    "chars": 20001072,
+    "paragraph_breaks_forced": 117958
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Afrikaans-AfriBooms/af_afribooms-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 1315,
+    "chars": 198824,
+    "repetitions": 10.059686959320807,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 1315,
+     "dropped_exact": 1,
+     "dropped_ngram": 3,
+     "kept": 1311,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3216,
+     "chars": 7542986
+    },
+    "lower": {
+     "entries": 757,
+     "chars": 1730680
+    },
+    "moses_lower": {
+     "entries": 3093,
+     "chars": 7010139
+    },
+    "moses_nopunct": {
+     "entries": 774,
+     "chars": 1736311
+    },
+    "nopunct_lower": {
+     "entries": 1601,
+     "chars": 3595253
+    }
+   },
+   "entries": 9441,
+   "total_bytes": 21735596,
+   "build_s": 28.2
+  },
+  "am": {
+   "lang": "am",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001047,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6256,
+    "chars": 20001047,
+    "paragraph_breaks_forced": 164638
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3439,
+     "chars": 6806713
+    },
+    "lower": {
+     "entries": 808,
+     "chars": 1637614
+    },
+    "moses_lower": {
+     "entries": 3324,
+     "chars": 6386231,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 829,
+     "chars": 1596805
+    },
+    "nopunct_lower": {
+     "entries": 1707,
+     "chars": 3244943
+    }
+   },
+   "entries": 10107,
+   "total_bytes": 48663497,
+   "build_s": 21.8
+  },
+  "ar": {
+   "lang": "ar",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20005214,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 2107,
+    "chars": 20005214,
+    "paragraph_breaks_forced": 132610
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Arabic-PADT/ar_padt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 6075,
+    "chars": 1042702,
+    "repetitions": 1.9185936154337482,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 6075,
+     "dropped_exact": 1,
+     "dropped_ngram": 0,
+     "kept": 6074,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 2895,
+     "chars": 7502199
+    },
+    "lower": {
+     "entries": 693,
+     "chars": 1792822
+    },
+    "moses_lower": {
+     "entries": 2772,
+     "chars": 7015304,
+     "skipped_misaligned": 4
+    },
+    "moses_nopunct": {
+     "entries": 692,
+     "chars": 1754044,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 1420,
+     "chars": 3555973
+    }
+   },
+   "entries": 8472,
+   "total_bytes": 38804647,
+   "build_s": 26.1
+  },
+  "az": {
+   "lang": "az",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001412,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7695,
+    "chars": 20001412,
+    "paragraph_breaks_forced": 89495
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3793,
+     "chars": 6862912
+    },
+    "lower": {
+     "entries": 901,
+     "chars": 1640730
+    },
+    "moses_lower": {
+     "entries": 3685,
+     "chars": 6391246
+    },
+    "moses_nopunct": {
+     "entries": 919,
+     "chars": 1582880
+    },
+    "nopunct_lower": {
+     "entries": 1876,
+     "chars": 3226869
+    }
+   },
+   "entries": 11174,
+   "total_bytes": 22880594,
+   "build_s": 27.2
+  },
+  "be": {
+   "lang": "be",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002749,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5809,
+    "chars": 20002749,
+    "paragraph_breaks_forced": 92154
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Belarusian-HSE/be_hse-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 22852,
+    "chars": 1667763,
+    "repetitions": 1.1993759904734667,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 22852,
+     "dropped_exact": 2,
+     "dropped_ngram": 10,
+     "kept": 22840,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3570,
+     "chars": 7612149
+    },
+    "lower": {
+     "entries": 837,
+     "chars": 1755149
+    },
+    "moses_lower": {
+     "entries": 3435,
+     "chars": 6934045
+    },
+    "moses_nopunct": {
+     "entries": 860,
+     "chars": 1689261
+    },
+    "nopunct_lower": {
+     "entries": 1763,
+     "chars": 3526784
+    }
+   },
+   "entries": 10465,
+   "total_bytes": 39132498,
+   "build_s": 31.9
+  },
+  "bg": {
+   "lang": "bg",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004167,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4987,
+    "chars": 20004167,
+    "paragraph_breaks_forced": 114258
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Bulgarian-BTB/bg_btb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 8907,
+    "chars": 683022,
+    "repetitions": 2.9287734509283743,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 8907,
+     "dropped_exact": 1,
+     "dropped_ngram": 0,
+     "kept": 8906,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3445,
+     "chars": 7501740
+    },
+    "lower": {
+     "entries": 809,
+     "chars": 1759642
+    },
+    "moses_lower": {
+     "entries": 3324,
+     "chars": 6985018
+    },
+    "moses_nopunct": {
+     "entries": 828,
+     "chars": 1731889
+    },
+    "nopunct_lower": {
+     "entries": 1712,
+     "chars": 3629821
+    }
+   },
+   "entries": 10118,
+   "total_bytes": 38701109,
+   "build_s": 31.4
+  },
+  "bn": {
+   "lang": "bn",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001108,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7258,
+    "chars": 20001108,
+    "paragraph_breaks_forced": 84191
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3580,
+     "chars": 6772591
+    },
+    "lower": {
+     "entries": 839,
+     "chars": 1595628
+    },
+    "moses_lower": {
+     "entries": 3453,
+     "chars": 6478565,
+     "skipped_misaligned": 7
+    },
+    "moses_nopunct": {
+     "entries": 867,
+     "chars": 1616630,
+     "skipped_misaligned": 4
+    },
+    "nopunct_lower": {
+     "entries": 1774,
+     "chars": 3235991
+    }
+   },
+   "entries": 10513,
+   "total_bytes": 52086235,
+   "build_s": 21.1
+  },
+  "ca": {
+   "lang": "ca",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003259,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5964,
+    "chars": 20003259,
+    "paragraph_breaks_forced": 90759
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Catalan-AnCora/ca_ancora-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 13123,
+    "chars": 2144340,
+    "repetitions": 0.9328398947928035,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 13123,
+     "dropped_exact": 0,
+     "dropped_ngram": 4,
+     "kept": 13119,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3608,
+     "chars": 7425691
+    },
+    "lower": {
+     "entries": 846,
+     "chars": 1771079
+    },
+    "moses_lower": {
+     "entries": 3497,
+     "chars": 7141420
+    },
+    "moses_nopunct": {
+     "entries": 876,
+     "chars": 1800186
+    },
+    "nopunct_lower": {
+     "entries": 1782,
+     "chars": 3511644
+    }
+   },
+   "entries": 10609,
+   "total_bytes": 22145201,
+   "build_s": 28.5
+  },
+  "cs": {
+   "lang": "cs",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000535,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6279,
+    "chars": 20000535,
+    "paragraph_breaks_forced": 102543
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-ca.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-ct.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-la.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-lt.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-ma.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-mt.conllu",
+     "data/sateval/external/ud/v2.13/UD_Czech-PDT/cs_pdt-ud-train-va.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 68491,
+    "chars": 6657376,
+    "repetitions": 0.30042669964863034,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 68491,
+     "dropped_exact": 114,
+     "dropped_ngram": 29,
+     "kept": 68348,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3643,
+     "chars": 7443685
+    },
+    "lower": {
+     "entries": 856,
+     "chars": 1710996
+    },
+    "moses_lower": {
+     "entries": 3501,
+     "chars": 6967383
+    },
+    "moses_nopunct": {
+     "entries": 889,
+     "chars": 1839532
+    },
+    "nopunct_lower": {
+     "entries": 1792,
+     "chars": 3549069
+    }
+   },
+   "entries": 10681,
+   "total_bytes": 23858986,
+   "build_s": 36.0
+  },
+  "cy": {
+   "lang": "cy",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000378,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6658,
+    "chars": 20000378,
+    "paragraph_breaks_forced": 105540
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Welsh-CCG/cy_ccg-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 1111,
+    "chars": 108469,
+    "repetitions": 18.438796338124256,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 1111,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 1111,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3716,
+     "chars": 7443613
+    },
+    "lower": {
+     "entries": 874,
+     "chars": 1757244
+    },
+    "moses_lower": {
+     "entries": 3604,
+     "chars": 7145425
+    },
+    "moses_nopunct": {
+     "entries": 899,
+     "chars": 1783155
+    },
+    "nopunct_lower": {
+     "entries": 1836,
+     "chars": 3553862
+    }
+   },
+   "entries": 10929,
+   "total_bytes": 21838363,
+   "build_s": 28.4
+  },
+  "da": {
+   "lang": "da",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003346,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6601,
+    "chars": 20003346,
+    "paragraph_breaks_forced": 121820
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Danish-DDT/da_ddt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 4383,
+    "chars": 423865,
+    "repetitions": 4.719272881695823,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 4383,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 4383,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3750,
+     "chars": 7456741
+    },
+    "lower": {
+     "entries": 885,
+     "chars": 1763227
+    },
+    "moses_lower": {
+     "entries": 3642,
+     "chars": 7106255
+    },
+    "moses_nopunct": {
+     "entries": 907,
+     "chars": 1783839
+    },
+    "nopunct_lower": {
+     "entries": 1849,
+     "chars": 3543904
+    }
+   },
+   "entries": 11033,
+   "total_bytes": 22122531,
+   "build_s": 30.2
+  },
+  "de": {
+   "lang": "de",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002143,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5828,
+    "chars": 20002143,
+    "paragraph_breaks_forced": 105784
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_German-GSD/de_gsd-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 13814,
+    "chars": 1590114,
+    "repetitions": 1.2579062255913727,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 13814,
+     "dropped_exact": 24,
+     "dropped_ngram": 3,
+     "kept": 13787,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3559,
+     "chars": 7437275
+    },
+    "lower": {
+     "entries": 838,
+     "chars": 1787910
+    },
+    "moses_lower": {
+     "entries": 3438,
+     "chars": 7045098
+    },
+    "moses_nopunct": {
+     "entries": 863,
+     "chars": 1810134
+    },
+    "nopunct_lower": {
+     "entries": 1755,
+     "chars": 3578050
+    }
+   },
+   "entries": 10453,
+   "total_bytes": 21964966,
+   "build_s": 29.3
+  },
+  "el": {
+   "lang": "el",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20022740,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5042,
+    "chars": 20022740,
+    "paragraph_breaks_forced": 82159
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Greek-GDT/el_gdt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 1662,
+    "chars": 247691,
+    "repetitions": 8.083757585055574,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 1662,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 1662,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3443,
+     "chars": 7430530
+    },
+    "lower": {
+     "entries": 809,
+     "chars": 1797537
+    },
+    "moses_lower": {
+     "entries": 3328,
+     "chars": 7074657
+    },
+    "moses_nopunct": {
+     "entries": 830,
+     "chars": 1810333
+    },
+    "nopunct_lower": {
+     "entries": 1709,
+     "chars": 3597919
+    }
+   },
+   "entries": 10119,
+   "total_bytes": 39255540,
+   "build_s": 30.1
+  },
+  "en": {
+   "lang": "en",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003048,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6252,
+    "chars": 20003048,
+    "paragraph_breaks_forced": 100670
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_English-GUM/en_gum-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 8548,
+    "chars": 722537,
+    "repetitions": 2.7684461833788445,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 8548,
+     "dropped_exact": 16,
+     "dropped_ngram": 0,
+     "kept": 8532,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3633,
+     "chars": 7504296
+    },
+    "lower": {
+     "entries": 851,
+     "chars": 1693765
+    },
+    "moses_lower": {
+     "entries": 3521,
+     "chars": 7101577
+    },
+    "moses_nopunct": {
+     "entries": 884,
+     "chars": 1810545
+    },
+    "nopunct_lower": {
+     "entries": 1794,
+     "chars": 3539244
+    }
+   },
+   "entries": 10683,
+   "total_bytes": 21713618,
+   "build_s": 30.5
+  },
+  "eo": {
+   "lang": "eo",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20017866,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5405,
+    "chars": 20017866,
+    "paragraph_breaks_forced": 105578
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3315,
+     "chars": 6875392
+    },
+    "lower": {
+     "entries": 781,
+     "chars": 1606958
+    },
+    "moses_lower": {
+     "entries": 3193,
+     "chars": 6304662
+    },
+    "moses_nopunct": {
+     "entries": 798,
+     "chars": 1573961,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1640,
+     "chars": 3260313
+    }
+   },
+   "entries": 9727,
+   "total_bytes": 19987561,
+   "build_s": 26.0
+  },
+  "es": {
+   "lang": "es",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002409,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5122,
+    "chars": 20002409,
+    "paragraph_breaks_forced": 91741
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Spanish-AnCora/es_ancora-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 14287,
+    "chars": 2353054,
+    "repetitions": 0.850061622045223,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 14287,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 14287,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3417,
+     "chars": 7460171
+    },
+    "lower": {
+     "entries": 805,
+     "chars": 1757796
+    },
+    "moses_lower": {
+     "entries": 3299,
+     "chars": 7063738
+    },
+    "moses_nopunct": {
+     "entries": 824,
+     "chars": 1766821
+    },
+    "nopunct_lower": {
+     "entries": 1698,
+     "chars": 3684596
+    }
+   },
+   "entries": 10043,
+   "total_bytes": 22141269,
+   "build_s": 28.0
+  },
+  "et": {
+   "lang": "et",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000279,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6777,
+    "chars": 20000279,
+    "paragraph_breaks_forced": 122581
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Estonian-EDT/et_edt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 24615,
+    "chars": 2204177,
+    "repetitions": 0.9073808047175885,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 24615,
+     "dropped_exact": 1,
+     "dropped_ngram": 0,
+     "kept": 24614,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3751,
+     "chars": 7386008
+    },
+    "lower": {
+     "entries": 891,
+     "chars": 1784133
+    },
+    "moses_lower": {
+     "entries": 3651,
+     "chars": 7123171
+    },
+    "moses_nopunct": {
+     "entries": 911,
+     "chars": 1774679
+    },
+    "nopunct_lower": {
+     "entries": 1851,
+     "chars": 3549421
+    }
+   },
+   "entries": 11055,
+   "total_bytes": 22289727,
+   "build_s": 31.0
+  },
+  "eu": {
+   "lang": "eu",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002142,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6649,
+    "chars": 20002142,
+    "paragraph_breaks_forced": 91308
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Basque-BDT/eu_bdt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 5396,
+    "chars": 469435,
+    "repetitions": 4.2608970357983535,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 5396,
+     "dropped_exact": 6,
+     "dropped_ngram": 1,
+     "kept": 5389,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3715,
+     "chars": 7471627
+    },
+    "lower": {
+     "entries": 880,
+     "chars": 1762032
+    },
+    "moses_lower": {
+     "entries": 3605,
+     "chars": 7064797
+    },
+    "moses_nopunct": {
+     "entries": 901,
+     "chars": 1775444
+    },
+    "nopunct_lower": {
+     "entries": 1843,
+     "chars": 3576371
+    }
+   },
+   "entries": 10944,
+   "total_bytes": 21705796,
+   "build_s": 28.6
+  },
+  "fa": {
+   "lang": "fa",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20029328,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 2435,
+    "chars": 20029328,
+    "paragraph_breaks_forced": 128425
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Persian-PerDT/fa_perdt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 26196,
+    "chars": 2106903,
+    "repetitions": 0.9506525929290528,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 26196,
+     "dropped_exact": 6,
+     "dropped_ngram": 10,
+     "kept": 26180,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 2952,
+     "chars": 7511019
+    },
+    "lower": {
+     "entries": 708,
+     "chars": 1832736
+    },
+    "moses_lower": {
+     "entries": 2815,
+     "chars": 7020096
+    },
+    "moses_nopunct": {
+     "entries": 706,
+     "chars": 1770623
+    },
+    "nopunct_lower": {
+     "entries": 1448,
+     "chars": 3592332
+    }
+   },
+   "entries": 8629,
+   "total_bytes": 38437604,
+   "build_s": 30.1
+  },
+  "fi": {
+   "lang": "fi",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20009454,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6051,
+    "chars": 20009454,
+    "paragraph_breaks_forced": 114377
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Finnish-TDT/fi_tdt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 12217,
+    "chars": 1193009,
+    "repetitions": 1.6772257376096913,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 12217,
+     "dropped_exact": 14,
+     "dropped_ngram": 3,
+     "kept": 12200,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3630,
+     "chars": 7435108
+    },
+    "lower": {
+     "entries": 857,
+     "chars": 1775963
+    },
+    "moses_lower": {
+     "entries": 3526,
+     "chars": 7080172,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 887,
+     "chars": 1819131
+    },
+    "nopunct_lower": {
+     "entries": 1806,
+     "chars": 3622611
+    }
+   },
+   "entries": 10706,
+   "total_bytes": 22603534,
+   "build_s": 31.5
+  },
+  "fr": {
+   "lang": "fr",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001266,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6091,
+    "chars": 20001266,
+    "paragraph_breaks_forced": 107072
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_French-GSD/fr_gsd-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 14450,
+    "chars": 1811373,
+    "repetitions": 1.1042047110120334,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 14450,
+     "dropped_exact": 12,
+     "dropped_ngram": 9,
+     "kept": 14429,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3616,
+     "chars": 7484853
+    },
+    "lower": {
+     "entries": 850,
+     "chars": 1742826
+    },
+    "moses_lower": {
+     "entries": 3515,
+     "chars": 7105917
+    },
+    "moses_nopunct": {
+     "entries": 881,
+     "chars": 1767335
+    },
+    "nopunct_lower": {
+     "entries": 1791,
+     "chars": 3525306
+    }
+   },
+   "entries": 10653,
+   "total_bytes": 22317464,
+   "build_s": 29.4
+  },
+  "fy": {
+   "lang": "fy",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004270,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7181,
+    "chars": 20004270,
+    "paragraph_breaks_forced": 100564
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3701,
+     "chars": 6780614
+    },
+    "lower": {
+     "entries": 873,
+     "chars": 1623108
+    },
+    "moses_lower": {
+     "entries": 3589,
+     "chars": 6384504
+    },
+    "moses_nopunct": {
+     "entries": 898,
+     "chars": 1588375
+    },
+    "nopunct_lower": {
+     "entries": 1834,
+     "chars": 3305860
+    }
+   },
+   "entries": 10895,
+   "total_bytes": 19946237,
+   "build_s": 27.1
+  },
+  "ga": {
+   "lang": "ga",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000838,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6265,
+    "chars": 20000838,
+    "paragraph_breaks_forced": 116389
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Irish-IDT/ga_idt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 4005,
+    "chars": 515341,
+    "repetitions": 3.8810880562578953,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 4005,
+     "dropped_exact": 10,
+     "dropped_ngram": 13,
+     "kept": 3982,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3699,
+     "chars": 7457242
+    },
+    "lower": {
+     "entries": 870,
+     "chars": 1782341
+    },
+    "moses_lower": {
+     "entries": 3596,
+     "chars": 7127639
+    },
+    "moses_nopunct": {
+     "entries": 899,
+     "chars": 1732279
+    },
+    "nopunct_lower": {
+     "entries": 1834,
+     "chars": 3618506
+    }
+   },
+   "entries": 10898,
+   "total_bytes": 22977102,
+   "build_s": 29.3
+  },
+  "gd": {
+   "lang": "gd",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000614,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5104,
+    "chars": 20000614,
+    "paragraph_breaks_forced": 116201
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Scottish_Gaelic-ARCOSG/gd_arcosg-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 3541,
+    "chars": 338487,
+    "repetitions": 5.908827813180418,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 3541,
+     "dropped_exact": 6,
+     "dropped_ngram": 0,
+     "kept": 3535,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3466,
+     "chars": 7540070
+    },
+    "lower": {
+     "entries": 814,
+     "chars": 1760905
+    },
+    "moses_lower": {
+     "entries": 3341,
+     "chars": 7043762
+    },
+    "moses_nopunct": {
+     "entries": 834,
+     "chars": 1693181
+    },
+    "nopunct_lower": {
+     "entries": 1717,
+     "chars": 3527385
+    }
+   },
+   "entries": 10172,
+   "total_bytes": 22077002,
+   "build_s": 27.6
+  },
+  "gl": {
+   "lang": "gl",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000519,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6515,
+    "chars": 20000519,
+    "paragraph_breaks_forced": 91513
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Galician-TreeGal/gl_treegal-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 600,
+    "chars": 76903,
+    "repetitions": 26.007462647751066,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 600,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 600,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3714,
+     "chars": 7475171
+    },
+    "lower": {
+     "entries": 874,
+     "chars": 1762186
+    },
+    "moses_lower": {
+     "entries": 3602,
+     "chars": 7049607
+    },
+    "moses_nopunct": {
+     "entries": 900,
+     "chars": 1793615
+    },
+    "nopunct_lower": {
+     "entries": 1838,
+     "chars": 3627036
+    }
+   },
+   "entries": 10928,
+   "total_bytes": 22242517,
+   "build_s": 27.1
+  },
+  "gu": {
+   "lang": "gu",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20021862,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6610,
+    "chars": 20021862,
+    "paragraph_breaks_forced": 85936
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3427,
+     "chars": 6770041
+    },
+    "lower": {
+     "entries": 806,
+     "chars": 1656904
+    },
+    "moses_lower": {
+     "entries": 3311,
+     "chars": 6395001
+    },
+    "moses_nopunct": {
+     "entries": 827,
+     "chars": 1633146
+    },
+    "nopunct_lower": {
+     "entries": 1698,
+     "chars": 3289874
+    }
+   },
+   "entries": 10069,
+   "total_bytes": 51054582,
+   "build_s": 29.3
+  },
+  "ha": {
+   "lang": "ha",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002093,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 9572,
+    "chars": 20002093,
+    "paragraph_breaks_forced": 105676
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 4079,
+     "chars": 6874459
+    },
+    "lower": {
+     "entries": 971,
+     "chars": 1592766
+    },
+    "moses_lower": {
+     "entries": 3959,
+     "chars": 6387413
+    },
+    "moses_nopunct": {
+     "entries": 998,
+     "chars": 1604885
+    },
+    "nopunct_lower": {
+     "entries": 2024,
+     "chars": 3304613
+    }
+   },
+   "entries": 12031,
+   "total_bytes": 19881446,
+   "build_s": 23.8
+  },
+  "he": {
+   "lang": "he",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000626,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5329,
+    "chars": 20000626,
+    "paragraph_breaks_forced": 134041
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Hebrew-IAHLTwiki/he_iahltwiki-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 4298,
+    "chars": 436979,
+    "repetitions": 4.577022236766527,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 4298,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 4298,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3460,
+     "chars": 7533367
+    },
+    "lower": {
+     "entries": 812,
+     "chars": 1777403
+    },
+    "moses_lower": {
+     "entries": 3335,
+     "chars": 6911094
+    },
+    "moses_nopunct": {
+     "entries": 835,
+     "chars": 1752302,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1713,
+     "chars": 3599551
+    }
+   },
+   "entries": 10155,
+   "total_bytes": 38335500,
+   "build_s": 30.4
+  },
+  "hi": {
+   "lang": "hi",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001949,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6960,
+    "chars": 20001949,
+    "paragraph_breaks_forced": 89569
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 13306,
+    "chars": 1350907,
+    "repetitions": 1.4806310871140649,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 13306,
+     "dropped_exact": 5,
+     "dropped_ngram": 7,
+     "kept": 13294,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3752,
+     "chars": 7501589
+    },
+    "lower": {
+     "entries": 892,
+     "chars": 1779118
+    },
+    "moses_lower": {
+     "entries": 3657,
+     "chars": 7163730
+    },
+    "moses_nopunct": {
+     "entries": 908,
+     "chars": 1708639
+    },
+    "nopunct_lower": {
+     "entries": 1857,
+     "chars": 3569830
+    }
+   },
+   "entries": 11066,
+   "total_bytes": 54675512,
+   "build_s": 25.6
+  },
+  "hu": {
+   "lang": "hu",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20085676,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3729,
+    "chars": 20085676,
+    "paragraph_breaks_forced": 109259
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Hungarian-Szeged/hu_szeged-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 910,
+    "chars": 127633,
+    "repetitions": 15.737055463712364,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 910,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 910,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3194,
+     "chars": 7515826
+    },
+    "lower": {
+     "entries": 751,
+     "chars": 1789796
+    },
+    "moses_lower": {
+     "entries": 3065,
+     "chars": 7035709
+    },
+    "moses_nopunct": {
+     "entries": 771,
+     "chars": 1808807
+    },
+    "nopunct_lower": {
+     "entries": 1590,
+     "chars": 3554934
+    }
+   },
+   "entries": 9371,
+   "total_bytes": 23782423,
+   "build_s": 30.5
+  },
+  "hy": {
+   "lang": "hy",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001736,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6266,
+    "chars": 20001736,
+    "paragraph_breaks_forced": 93094
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Armenian-BSUT/hy_bsut-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 1226,
+    "chars": 123130,
+    "repetitions": 16.244405100300497,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 1226,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 1226,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3687,
+     "chars": 7440232
+    },
+    "lower": {
+     "entries": 866,
+     "chars": 1764293
+    },
+    "moses_lower": {
+     "entries": 3572,
+     "chars": 7091340
+    },
+    "moses_nopunct": {
+     "entries": 898,
+     "chars": 1782760
+    },
+    "nopunct_lower": {
+     "entries": 1826,
+     "chars": 3567343
+    }
+   },
+   "entries": 10849,
+   "total_bytes": 39593703,
+   "build_s": 26.1
+  },
+  "id": {
+   "lang": "id",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002181,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3647,
+    "chars": 20002181,
+    "paragraph_breaks_forced": 101613
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 2904,
+     "chars": 6877039
+    },
+    "lower": {
+     "entries": 693,
+     "chars": 1629514
+    },
+    "moses_lower": {
+     "entries": 2781,
+     "chars": 6313104
+    },
+    "moses_nopunct": {
+     "entries": 696,
+     "chars": 1568336
+    },
+    "nopunct_lower": {
+     "entries": 1424,
+     "chars": 3339315
+    }
+   },
+   "entries": 8498,
+   "total_bytes": 19789084,
+   "build_s": 25.9
+  },
+  "ig": {
+   "lang": "ig",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20022832,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5678,
+    "chars": 20022832,
+    "paragraph_breaks_forced": 113124
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3299,
+     "chars": 6771458
+    },
+    "lower": {
+     "entries": 778,
+     "chars": 1620948
+    },
+    "moses_lower": {
+     "entries": 3178,
+     "chars": 6426471
+    },
+    "moses_nopunct": {
+     "entries": 793,
+     "chars": 1545655
+    },
+    "nopunct_lower": {
+     "entries": 1636,
+     "chars": 3305215
+    }
+   },
+   "entries": 9684,
+   "total_bytes": 23471375,
+   "build_s": 27.0
+  },
+  "is": {
+   "lang": "is",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002186,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6187,
+    "chars": 20002186,
+    "paragraph_breaks_forced": 108198
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Icelandic-IcePaHC/is_icepahc-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 34007,
+    "chars": 3472887,
+    "repetitions": 0.5759526872023191,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 34007,
+     "dropped_exact": 3,
+     "dropped_ngram": 1,
+     "kept": 34003,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3645,
+     "chars": 7468844
+    },
+    "lower": {
+     "entries": 860,
+     "chars": 1723644
+    },
+    "moses_lower": {
+     "entries": 3547,
+     "chars": 7112509
+    },
+    "moses_nopunct": {
+     "entries": 885,
+     "chars": 1758897
+    },
+    "nopunct_lower": {
+     "entries": 1810,
+     "chars": 3601344
+    }
+   },
+   "entries": 10747,
+   "total_bytes": 23960993,
+   "build_s": 33.6
+  },
+  "it": {
+   "lang": "it",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000679,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5634,
+    "chars": 20000679,
+    "paragraph_breaks_forced": 108198
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Italian-ISDT/it_isdt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 13121,
+    "chars": 1412559,
+    "repetitions": 1.4159181315612304,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 13121,
+     "dropped_exact": 10,
+     "dropped_ngram": 19,
+     "kept": 13092,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3542,
+     "chars": 7561784
+    },
+    "lower": {
+     "entries": 832,
+     "chars": 1769734
+    },
+    "moses_lower": {
+     "entries": 3419,
+     "chars": 7051393
+    },
+    "moses_nopunct": {
+     "entries": 855,
+     "chars": 1735807
+    },
+    "nopunct_lower": {
+     "entries": 1745,
+     "chars": 3554124
+    }
+   },
+   "entries": 10393,
+   "total_bytes": 21863928,
+   "build_s": 28.5
+  },
+  "ja": {
+   "lang": "ja",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000447,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 11893,
+    "chars": 20000447,
+    "paragraph_breaks_forced": 360471
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Japanese-GSD/ja_gsd-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 7050,
+    "chars": 276793,
+    "repetitions": 7.225777747269621,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 7050,
+     "dropped_exact": 4,
+     "dropped_ngram": 11,
+     "kept": 7035,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 4693,
+     "chars": 7382026
+    },
+    "lower": {
+     "entries": 1124,
+     "chars": 1722584
+    },
+    "moses_lower": {
+     "entries": 4610,
+     "chars": 6769262,
+     "skipped_misaligned": 19
+    },
+    "moses_nopunct": {
+     "entries": 1140,
+     "chars": 1685071,
+     "skipped_misaligned": 6
+    },
+    "nopunct_lower": {
+     "entries": 2364,
+     "chars": 3438196
+    }
+   },
+   "entries": 13931,
+   "total_bytes": 58607679,
+   "build_s": 25.3
+  },
+  "ka": {
+   "lang": "ka",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001962,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6118,
+    "chars": 20001962,
+    "paragraph_breaks_forced": 98536
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3451,
+     "chars": 6819554
+    },
+    "lower": {
+     "entries": 809,
+     "chars": 1587740
+    },
+    "moses_lower": {
+     "entries": 3330,
+     "chars": 6341242
+    },
+    "moses_nopunct": {
+     "entries": 830,
+     "chars": 1644244
+    },
+    "nopunct_lower": {
+     "entries": 1713,
+     "chars": 3249885
+    }
+   },
+   "entries": 10133,
+   "total_bytes": 52523797,
+   "build_s": 28.6
+  },
+  "kk": {
+   "lang": "kk",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004440,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4651,
+    "chars": 20004440,
+    "paragraph_breaks_forced": 112328
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Kazakh-KTB/kk_ktb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 31,
+    "chars": 2900,
+    "repetitions": 689.808275862069,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 31,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 31,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3367,
+     "chars": 7499507
+    },
+    "lower": {
+     "entries": 793,
+     "chars": 1735179
+    },
+    "moses_lower": {
+     "entries": 3248,
+     "chars": 6979975,
+     "skipped_misaligned": 3
+    },
+    "moses_nopunct": {
+     "entries": 811,
+     "chars": 1773284
+    },
+    "nopunct_lower": {
+     "entries": 1659,
+     "chars": 3577355
+    }
+   },
+   "entries": 9878,
+   "total_bytes": 39639136,
+   "build_s": 33.8
+  },
+  "km": {
+   "lang": "km",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002126,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 8571,
+    "chars": 20002126,
+    "paragraph_breaks_forced": 94822
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3820,
+     "chars": 6787892
+    },
+    "lower": {
+     "entries": 911,
+     "chars": 1615699
+    },
+    "moses_lower": {
+     "entries": 3726,
+     "chars": 6512064,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 927,
+     "chars": 1611592
+    },
+    "nopunct_lower": {
+     "entries": 1890,
+     "chars": 3309809
+    }
+   },
+   "entries": 11274,
+   "total_bytes": 56264548,
+   "build_s": 21.2
+  },
+  "kn": {
+   "lang": "kn",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000015,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7154,
+    "chars": 20000015,
+    "paragraph_breaks_forced": 83214
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3576,
+     "chars": 6866521
+    },
+    "lower": {
+     "entries": 838,
+     "chars": 1573531
+    },
+    "moses_lower": {
+     "entries": 3452,
+     "chars": 6426090,
+     "skipped_misaligned": 2
+    },
+    "moses_nopunct": {
+     "entries": 870,
+     "chars": 1657246
+    },
+    "nopunct_lower": {
+     "entries": 1770,
+     "chars": 3224775
+    }
+   },
+   "entries": 10506,
+   "total_bytes": 53088198,
+   "build_s": 30.0
+  },
+  "ko": {
+   "lang": "ko",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000535,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 10089,
+    "chars": 20000535,
+    "paragraph_breaks_forced": 317477
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Korean-Kaist/ko_kaist-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 23010,
+    "chars": 1105443,
+    "repetitions": 1.8092778189377472,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 23010,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 23010,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 4421,
+     "chars": 7458442
+    },
+    "lower": {
+     "entries": 1062,
+     "chars": 1796655
+    },
+    "moses_lower": {
+     "entries": 4308,
+     "chars": 6898596
+    },
+    "moses_nopunct": {
+     "entries": 1086,
+     "chars": 1750875,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 2233,
+     "chars": 3546987
+    }
+   },
+   "entries": 13110,
+   "total_bytes": 49186988,
+   "build_s": 38.4
+  },
+  "ku": {
+   "lang": "ku",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001687,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6878,
+    "chars": 20001687,
+    "paragraph_breaks_forced": 97559
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3631,
+     "chars": 6922698
+    },
+    "lower": {
+     "entries": 853,
+     "chars": 1590675
+    },
+    "moses_lower": {
+     "entries": 3518,
+     "chars": 6344492,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 885,
+     "chars": 1569886
+    },
+    "nopunct_lower": {
+     "entries": 1795,
+     "chars": 3269126
+    }
+   },
+   "entries": 10682,
+   "total_bytes": 21765550,
+   "build_s": 27.2
+  },
+  "ky": {
+   "lang": "ky",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000677,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7971,
+    "chars": 20000677,
+    "paragraph_breaks_forced": 82764
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3905,
+     "chars": 6767116
+    },
+    "lower": {
+     "entries": 923,
+     "chars": 1594439
+    },
+    "moses_lower": {
+     "entries": 3801,
+     "chars": 6440441
+    },
+    "moses_nopunct": {
+     "entries": 946,
+     "chars": 1604052
+    },
+    "nopunct_lower": {
+     "entries": 1927,
+     "chars": 3254311
+    }
+   },
+   "entries": 11502,
+   "total_bytes": 36213359,
+   "build_s": 29.8
+  },
+  "la": {
+   "lang": "la",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000430,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4930,
+    "chars": 20000430,
+    "paragraph_breaks_forced": 85083
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Latin-ITTB/la_ittb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 22775,
+    "chars": 2312927,
+    "repetitions": 0.864723789380296,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 22775,
+     "dropped_exact": 20,
+     "dropped_ngram": 0,
+     "kept": 22755,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3443,
+     "chars": 7461475
+    },
+    "lower": {
+     "entries": 812,
+     "chars": 1778697
+    },
+    "moses_lower": {
+     "entries": 3310,
+     "chars": 7045317
+    },
+    "moses_nopunct": {
+     "entries": 826,
+     "chars": 1738881
+    },
+    "nopunct_lower": {
+     "entries": 1699,
+     "chars": 3616461
+    }
+   },
+   "entries": 10090,
+   "total_bytes": 21669647,
+   "build_s": 32.9
+  },
+  "lt": {
+   "lang": "lt",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000908,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5527,
+    "chars": 20000908,
+    "paragraph_breaks_forced": 109454
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Lithuanian-ALKSNIS/lt_alksnis-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 2341,
+    "chars": 305401,
+    "repetitions": 6.549064344910462,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 2341,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 2341,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3524,
+     "chars": 7509191
+    },
+    "lower": {
+     "entries": 829,
+     "chars": 1737867
+    },
+    "moses_lower": {
+     "entries": 3404,
+     "chars": 7059030
+    },
+    "moses_nopunct": {
+     "entries": 855,
+     "chars": 1759491
+    },
+    "nopunct_lower": {
+     "entries": 1743,
+     "chars": 3502211
+    }
+   },
+   "entries": 10355,
+   "total_bytes": 22869536,
+   "build_s": 31.4
+  },
+  "lv": {
+   "lang": "lv",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003203,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6139,
+    "chars": 20003203,
+    "paragraph_breaks_forced": 107620
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Latvian-LVTB/lv_lvtb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 13803,
+    "chars": 1415091,
+    "repetitions": 1.4135630146753813,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 13803,
+     "dropped_exact": 2,
+     "dropped_ngram": 1,
+     "kept": 13800,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3646,
+     "chars": 7351834
+    },
+    "lower": {
+     "entries": 864,
+     "chars": 1767505
+    },
+    "moses_lower": {
+     "entries": 3538,
+     "chars": 7050193
+    },
+    "moses_nopunct": {
+     "entries": 893,
+     "chars": 1806665
+    },
+    "nopunct_lower": {
+     "entries": 1808,
+     "chars": 3579723
+    }
+   },
+   "entries": 10749,
+   "total_bytes": 23533112,
+   "build_s": 33.3
+  },
+  "mg": {
+   "lang": "mg",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003228,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4828,
+    "chars": 20003228,
+    "paragraph_breaks_forced": 96048
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3134,
+     "chars": 6788687
+    },
+    "lower": {
+     "entries": 742,
+     "chars": 1638012
+    },
+    "moses_lower": {
+     "entries": 3010,
+     "chars": 6422590
+    },
+    "moses_nopunct": {
+     "entries": 758,
+     "chars": 1595096,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1559,
+     "chars": 3231153
+    }
+   },
+   "entries": 9203,
+   "total_bytes": 19952670,
+   "build_s": 25.2
+  },
+  "mk": {
+   "lang": "mk",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002091,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7284,
+    "chars": 20002091,
+    "paragraph_breaks_forced": 87558
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3661,
+     "chars": 6727006
+    },
+    "lower": {
+     "entries": 863,
+     "chars": 1611165
+    },
+    "moses_lower": {
+     "entries": 3554,
+     "chars": 6431476
+    },
+    "moses_nopunct": {
+     "entries": 894,
+     "chars": 1661690
+    },
+    "nopunct_lower": {
+     "entries": 1816,
+     "chars": 3276960
+    }
+   },
+   "entries": 10788,
+   "total_bytes": 35521124,
+   "build_s": 27.3
+  },
+  "ml": {
+   "lang": "ml",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20015894,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5859,
+    "chars": 20015894,
+    "paragraph_breaks_forced": 67176
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3303,
+     "chars": 6907182
+    },
+    "lower": {
+     "entries": 778,
+     "chars": 1601491
+    },
+    "moses_lower": {
+     "entries": 3168,
+     "chars": 6322400,
+     "skipped_misaligned": 13
+    },
+    "moses_nopunct": {
+     "entries": 791,
+     "chars": 1545879,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 1638,
+     "chars": 3399427
+    }
+   },
+   "entries": 9678,
+   "total_bytes": 54211233,
+   "build_s": 28.6
+  },
+  "mr": {
+   "lang": "mr",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001794,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6320,
+    "chars": 20001794,
+    "paragraph_breaks_forced": 76330
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Marathi-UFAL/mr_ufal-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 373,
+    "chars": 13196,
+    "repetitions": 151.5746741436799,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 373,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 373,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3640,
+     "chars": 7410714
+    },
+    "lower": {
+     "entries": 855,
+     "chars": 1768038
+    },
+    "moses_lower": {
+     "entries": 3533,
+     "chars": 7106476
+    },
+    "moses_nopunct": {
+     "entries": 888,
+     "chars": 1761769
+    },
+    "nopunct_lower": {
+     "entries": 1801,
+     "chars": 3629786
+    }
+   },
+   "entries": 10717,
+   "total_bytes": 57307780,
+   "build_s": 34.4
+  },
+  "ms": {
+   "lang": "ms",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004297,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4062,
+    "chars": 20004297,
+    "paragraph_breaks_forced": 112414
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3002,
+     "chars": 6825646
+    },
+    "lower": {
+     "entries": 717,
+     "chars": 1674674
+    },
+    "moses_lower": {
+     "entries": 2868,
+     "chars": 6352723
+    },
+    "moses_nopunct": {
+     "entries": 720,
+     "chars": 1615485
+    },
+    "nopunct_lower": {
+     "entries": 1473,
+     "chars": 3277954
+    }
+   },
+   "entries": 8780,
+   "total_bytes": 19818913,
+   "build_s": 26.1
+  },
+  "mt": {
+   "lang": "mt",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20007230,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5317,
+    "chars": 20007230,
+    "paragraph_breaks_forced": 93007
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Maltese-MUDT/mt_mudt-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 1123,
+    "chars": 121488,
+    "repetitions": 16.46848248386672,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 1123,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 1123,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3443,
+     "chars": 7434856
+    },
+    "lower": {
+     "entries": 809,
+     "chars": 1777762
+    },
+    "moses_lower": {
+     "entries": 3322,
+     "chars": 7072838
+    },
+    "moses_nopunct": {
+     "entries": 828,
+     "chars": 1750329
+    },
+    "nopunct_lower": {
+     "entries": 1707,
+     "chars": 3546741
+    }
+   },
+   "entries": 10109,
+   "total_bytes": 22459231,
+   "build_s": 28.8
+  },
+  "my": {
+   "lang": "my",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000902,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5301,
+    "chars": 20000902,
+    "paragraph_breaks_forced": 75432
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3193,
+     "chars": 6769024
+    },
+    "lower": {
+     "entries": 752,
+     "chars": 1587594
+    },
+    "moses_lower": {
+     "entries": 3041,
+     "chars": 6386977,
+     "skipped_misaligned": 22
+    },
+    "moses_nopunct": {
+     "entries": 765,
+     "chars": 1609810,
+     "skipped_misaligned": 5
+    },
+    "nopunct_lower": {
+     "entries": 1588,
+     "chars": 3317578
+    }
+   },
+   "entries": 9339,
+   "total_bytes": 54626231,
+   "build_s": 20.4
+  },
+  "ne": {
+   "lang": "ne",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000684,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 7701,
+    "chars": 20000684,
+    "paragraph_breaks_forced": 77777
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3707,
+     "chars": 6800929
+    },
+    "lower": {
+     "entries": 874,
+     "chars": 1617191
+    },
+    "moses_lower": {
+     "entries": 3596,
+     "chars": 6437169,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 898,
+     "chars": 1591617,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1837,
+     "chars": 3243907
+    }
+   },
+   "entries": 10912,
+   "total_bytes": 52720301,
+   "build_s": 20.8
+  },
+  "nl": {
+   "lang": "nl",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000551,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6465,
+    "chars": 20000551,
+    "paragraph_breaks_forced": 106697
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Dutch-Alpino/nl_alpino-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 12289,
+    "chars": 1041122,
+    "repetitions": 1.9210573784820608,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 12289,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 12289,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3712,
+     "chars": 7524733
+    },
+    "lower": {
+     "entries": 874,
+     "chars": 1728006
+    },
+    "moses_lower": {
+     "entries": 3594,
+     "chars": 7121401
+    },
+    "moses_nopunct": {
+     "entries": 898,
+     "chars": 1740555
+    },
+    "nopunct_lower": {
+     "entries": 1831,
+     "chars": 3585528
+    }
+   },
+   "entries": 10909,
+   "total_bytes": 21745160,
+   "build_s": 30.0
+  },
+  "no": {
+   "lang": "no",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000076,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6467,
+    "chars": 20000076,
+    "paragraph_breaks_forced": 129509
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Norwegian-Bokmaal/no_bokmaal-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 15696,
+    "chars": 1307295,
+    "repetitions": 1.5298823907381274,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 15696,
+     "dropped_exact": 2,
+     "dropped_ngram": 0,
+     "kept": 15694,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3712,
+     "chars": 7458138
+    },
+    "lower": {
+     "entries": 878,
+     "chars": 1703810
+    },
+    "moses_lower": {
+     "entries": 3606,
+     "chars": 7145888
+    },
+    "moses_nopunct": {
+     "entries": 901,
+     "chars": 1768327
+    },
+    "nopunct_lower": {
+     "entries": 1837,
+     "chars": 3543953
+    }
+   },
+   "entries": 10934,
+   "total_bytes": 22064840,
+   "build_s": 32.0
+  },
+  "pa": {
+   "lang": "pa",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001391,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6143,
+    "chars": 20001391,
+    "paragraph_breaks_forced": 81516
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3397,
+     "chars": 6879271
+    },
+    "lower": {
+     "entries": 798,
+     "chars": 1562641
+    },
+    "moses_lower": {
+     "entries": 3271,
+     "chars": 6419603,
+     "skipped_misaligned": 2
+    },
+    "moses_nopunct": {
+     "entries": 813,
+     "chars": 1597748,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 1678,
+     "chars": 3260682
+    }
+   },
+   "entries": 9957,
+   "total_bytes": 49850941,
+   "build_s": 22.4
+  },
+  "pl": {
+   "lang": "pl",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001700,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4209,
+    "chars": 20001700,
+    "paragraph_breaks_forced": 136743
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Polish-PDB/pl_pdb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 17722,
+    "chars": 1653384,
+    "repetitions": 1.209743169160945,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 17722,
+     "dropped_exact": 8,
+     "dropped_ngram": 1,
+     "kept": 17713,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3282,
+     "chars": 7574824
+    },
+    "lower": {
+     "entries": 762,
+     "chars": 1704922
+    },
+    "moses_lower": {
+     "entries": 3148,
+     "chars": 6992784
+    },
+    "moses_nopunct": {
+     "entries": 790,
+     "chars": 1732152
+    },
+    "nopunct_lower": {
+     "entries": 1639,
+     "chars": 3586880
+    }
+   },
+   "entries": 9621,
+   "total_bytes": 22703164,
+   "build_s": 31.6
+  },
+  "ps": {
+   "lang": "ps",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000904,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 8310,
+    "chars": 20000904,
+    "paragraph_breaks_forced": 108942
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3770,
+     "chars": 6729061
+    },
+    "lower": {
+     "entries": 897,
+     "chars": 1622780
+    },
+    "moses_lower": {
+     "entries": 3661,
+     "chars": 6503360,
+     "skipped_misaligned": 2
+    },
+    "moses_nopunct": {
+     "entries": 914,
+     "chars": 1620737
+    },
+    "nopunct_lower": {
+     "entries": 1862,
+     "chars": 3304459
+    }
+   },
+   "entries": 11104,
+   "total_bytes": 35076263,
+   "build_s": 25.2
+  },
+  "pt": {
+   "lang": "pt",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004294,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5050,
+    "chars": 20004294,
+    "paragraph_breaks_forced": 114181
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 7018,
+    "chars": 838751,
+    "repetitions": 2.3850098539375812,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 7018,
+     "dropped_exact": 1,
+     "dropped_ngram": 0,
+     "kept": 7017,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3416,
+     "chars": 7560518
+    },
+    "lower": {
+     "entries": 805,
+     "chars": 1752783
+    },
+    "moses_lower": {
+     "entries": 3302,
+     "chars": 7049867
+    },
+    "moses_nopunct": {
+     "entries": 822,
+     "chars": 1748381
+    },
+    "nopunct_lower": {
+     "entries": 1681,
+     "chars": 3532505
+    }
+   },
+   "entries": 10026,
+   "total_bytes": 22275987,
+   "build_s": 28.7
+  },
+  "ro": {
+   "lang": "ro",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000502,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3758,
+    "chars": 20000502,
+    "paragraph_breaks_forced": 143808
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Romanian-Nonstandard/ro_nonstandard-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 24121,
+    "chars": 2431575,
+    "repetitions": 0.8225328028129917,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 24121,
+     "dropped_exact": 2,
+     "dropped_ngram": 5,
+     "kept": 24114,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3193,
+     "chars": 7451608
+    },
+    "lower": {
+     "entries": 750,
+     "chars": 1764856
+    },
+    "moses_lower": {
+     "entries": 3058,
+     "chars": 7053429
+    },
+    "moses_nopunct": {
+     "entries": 765,
+     "chars": 1760267
+    },
+    "nopunct_lower": {
+     "entries": 1583,
+     "chars": 3634172
+    }
+   },
+   "entries": 9349,
+   "total_bytes": 22268582,
+   "build_s": 30.5
+  },
+  "ru": {
+   "lang": "ru",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000345,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3343,
+    "chars": 20000345,
+    "paragraph_breaks_forced": 108040
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Russian-Taiga/ru_taiga-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 16045,
+    "chars": 952179,
+    "repetitions": 2.100481632130093,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 16045,
+     "dropped_exact": 5,
+     "dropped_ngram": 1,
+     "kept": 16039,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3093,
+     "chars": 7436492
+    },
+    "lower": {
+     "entries": 736,
+     "chars": 1779078
+    },
+    "moses_lower": {
+     "entries": 2969,
+     "chars": 7041713
+    },
+    "moses_nopunct": {
+     "entries": 751,
+     "chars": 1744138
+    },
+    "nopunct_lower": {
+     "entries": 1532,
+     "chars": 3546227
+    }
+   },
+   "entries": 9081,
+   "total_bytes": 38971452,
+   "build_s": 33.4
+  },
+  "si": {
+   "lang": "si",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000193,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5455,
+    "chars": 20000193,
+    "paragraph_breaks_forced": 98060
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3295,
+     "chars": 6863255
+    },
+    "lower": {
+     "entries": 775,
+     "chars": 1565281
+    },
+    "moses_lower": {
+     "entries": 3175,
+     "chars": 6476868
+    },
+    "moses_nopunct": {
+     "entries": 793,
+     "chars": 1591656
+    },
+    "nopunct_lower": {
+     "entries": 1636,
+     "chars": 3278058
+    }
+   },
+   "entries": 9674,
+   "total_bytes": 51279346,
+   "build_s": 29.6
+  },
+  "sk": {
+   "lang": "sk",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20015507,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5293,
+    "chars": 20015507,
+    "paragraph_breaks_forced": 134660
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Slovak-SNK/sk_snk-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 8483,
+    "chars": 421525,
+    "repetitions": 4.748355850779907,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 8483,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 8483,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3491,
+     "chars": 7516535
+    },
+    "lower": {
+     "entries": 821,
+     "chars": 1770082
+    },
+    "moses_lower": {
+     "entries": 3368,
+     "chars": 6989433
+    },
+    "moses_nopunct": {
+     "entries": 844,
+     "chars": 1746505
+    },
+    "nopunct_lower": {
+     "entries": 1729,
+     "chars": 3574100
+    }
+   },
+   "entries": 10253,
+   "total_bytes": 23300096,
+   "build_s": 31.7
+  },
+  "sl": {
+   "lang": "sl",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000313,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6080,
+    "chars": 20000313,
+    "paragraph_breaks_forced": 110762
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Slovenian-SSJ/sl_ssj-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 10903,
+    "chars": 1165062,
+    "repetitions": 1.7166737049187082,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 10903,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 10903,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3665,
+     "chars": 7469810
+    },
+    "lower": {
+     "entries": 864,
+     "chars": 1779942
+    },
+    "moses_lower": {
+     "entries": 3554,
+     "chars": 7031128
+    },
+    "moses_nopunct": {
+     "entries": 892,
+     "chars": 1780668
+    },
+    "nopunct_lower": {
+     "entries": 1811,
+     "chars": 3598751
+    }
+   },
+   "entries": 10786,
+   "total_bytes": 22189950,
+   "build_s": 31.1
+  },
+  "sq": {
+   "lang": "sq",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001063,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5168,
+    "chars": 20001063,
+    "paragraph_breaks_forced": 107094
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3318,
+     "chars": 6903736
+    },
+    "lower": {
+     "entries": 782,
+     "chars": 1641809
+    },
+    "moses_lower": {
+     "entries": 3194,
+     "chars": 6352820
+    },
+    "moses_nopunct": {
+     "entries": 799,
+     "chars": 1551519
+    },
+    "nopunct_lower": {
+     "entries": 1641,
+     "chars": 3271055
+    }
+   },
+   "entries": 9734,
+   "total_bytes": 21071243,
+   "build_s": 25.6
+  },
+  "sr": {
+   "lang": "sr",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002421,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5380,
+    "chars": 20002421,
+    "paragraph_breaks_forced": 93289
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Serbian-SET/sr_set-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 3328,
+    "chars": 430832,
+    "repetitions": 4.642742646785754,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 3328,
+     "dropped_exact": 0,
+     "dropped_ngram": 1,
+     "kept": 3327,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3483,
+     "chars": 7490052
+    },
+    "lower": {
+     "entries": 824,
+     "chars": 1767433
+    },
+    "moses_lower": {
+     "entries": 3358,
+     "chars": 7023927
+    },
+    "moses_nopunct": {
+     "entries": 844,
+     "chars": 1745123
+    },
+    "nopunct_lower": {
+     "entries": 1727,
+     "chars": 3611954
+    }
+   },
+   "entries": 10236,
+   "total_bytes": 37569923,
+   "build_s": 31.6
+  },
+  "sv": {
+   "lang": "sv",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001540,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6300,
+    "chars": 20001540,
+    "paragraph_breaks_forced": 111580
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Swedish-LinES/sv_lines-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 3176,
+    "chars": 296511,
+    "repetitions": 6.745631696631828,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 3176,
+     "dropped_exact": 2,
+     "dropped_ngram": 0,
+     "kept": 3174,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3686,
+     "chars": 7489830
+    },
+    "lower": {
+     "entries": 863,
+     "chars": 1757321
+    },
+    "moses_lower": {
+     "entries": 3571,
+     "chars": 7166754
+    },
+    "moses_nopunct": {
+     "entries": 896,
+     "chars": 1732179
+    },
+    "nopunct_lower": {
+     "entries": 1827,
+     "chars": 3608932
+    }
+   },
+   "entries": 10843,
+   "total_bytes": 22691917,
+   "build_s": 32.2
+  },
+  "ta": {
+   "lang": "ta",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001198,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5330,
+    "chars": 20001198,
+    "paragraph_breaks_forced": 89823
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Tamil-TTB/ta_ttb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 400,
+    "chars": 46408,
+    "repetitions": 43.098599379417344,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 400,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 400,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3477,
+     "chars": 7539455
+    },
+    "lower": {
+     "entries": 817,
+     "chars": 1758163
+    },
+    "moses_lower": {
+     "entries": 3350,
+     "chars": 7139795,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 839,
+     "chars": 1741021
+    },
+    "nopunct_lower": {
+     "entries": 1719,
+     "chars": 3551152
+    }
+   },
+   "entries": 10202,
+   "total_bytes": 58838431,
+   "build_s": 33.2
+  },
+  "te": {
+   "lang": "te",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20017341,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5386,
+    "chars": 20017341,
+    "paragraph_breaks_forced": 90581
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3188,
+     "chars": 6920989
+    },
+    "lower": {
+     "entries": 750,
+     "chars": 1618632
+    },
+    "moses_lower": {
+     "entries": 3048,
+     "chars": 6298577,
+     "skipped_misaligned": 9
+    },
+    "moses_nopunct": {
+     "entries": 768,
+     "chars": 1526953,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 1588,
+     "chars": 3322020
+    }
+   },
+   "entries": 9342,
+   "total_bytes": 52329073,
+   "build_s": 29.5
+  },
+  "tg": {
+   "lang": "tg",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002944,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6637,
+    "chars": 20002944,
+    "paragraph_breaks_forced": 87957
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3577,
+     "chars": 6784291
+    },
+    "lower": {
+     "entries": 838,
+     "chars": 1592266
+    },
+    "moses_lower": {
+     "entries": 3454,
+     "chars": 6498012
+    },
+    "moses_nopunct": {
+     "entries": 870,
+     "chars": 1555671
+    },
+    "nopunct_lower": {
+     "entries": 1770,
+     "chars": 3265314
+    }
+   },
+   "entries": 10509,
+   "total_bytes": 35897500,
+   "build_s": 27.5
+  },
+  "th": {
+   "lang": "th",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000340,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5479,
+    "chars": 20000340,
+    "paragraph_breaks_forced": 141139
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3264,
+     "chars": 6731027
+    },
+    "lower": {
+     "entries": 767,
+     "chars": 1610316
+    },
+    "moses_lower": {
+     "entries": 3137,
+     "chars": 7755270,
+     "skipped_misaligned": 2
+    },
+    "moses_nopunct": {
+     "entries": 783,
+     "chars": 1892188,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1619,
+     "chars": 3382098
+    }
+   },
+   "entries": 9570,
+   "total_bytes": 56948403,
+   "build_s": 27.3
+  },
+  "tr": {
+   "lang": "tr",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20018739,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4292,
+    "chars": 20018739,
+    "paragraph_breaks_forced": 133735
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Turkish-IMST/tr_imst-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 3435,
+    "chars": 226904,
+    "repetitions": 8.822558879526143,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 3435,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 3435,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3307,
+     "chars": 7444601
+    },
+    "lower": {
+     "entries": 780,
+     "chars": 1787991
+    },
+    "moses_lower": {
+     "entries": 3191,
+     "chars": 7095616
+    },
+    "moses_nopunct": {
+     "entries": 799,
+     "chars": 1776260
+    },
+    "nopunct_lower": {
+     "entries": 1640,
+     "chars": 3604818
+    }
+   },
+   "entries": 9717,
+   "total_bytes": 23673781,
+   "build_s": 32.4
+  },
+  "uk": {
+   "lang": "uk",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20003398,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 2904,
+    "chars": 20003398,
+    "paragraph_breaks_forced": 115918
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Ukrainian-IU/uk_iu-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 5521,
+    "chars": 506993,
+    "repetitions": 3.9454978668344536,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 5521,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 5521,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3029,
+     "chars": 7467992
+    },
+    "lower": {
+     "entries": 723,
+     "chars": 1789365
+    },
+    "moses_lower": {
+     "entries": 2908,
+     "chars": 6924206
+    },
+    "moses_nopunct": {
+     "entries": 731,
+     "chars": 1765276
+    },
+    "nopunct_lower": {
+     "entries": 1492,
+     "chars": 3558403
+    }
+   },
+   "entries": 8883,
+   "total_bytes": 38874822,
+   "build_s": 33.9
+  },
+  "ur": {
+   "lang": "ur",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001651,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6681,
+    "chars": 20001651,
+    "paragraph_breaks_forced": 75279
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Urdu-UDTB/ur_udtb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 4043,
+    "chars": 491355,
+    "repetitions": 4.070712824739751,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 4043,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 4043,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3731,
+     "chars": 7544604
+    },
+    "lower": {
+     "entries": 879,
+     "chars": 1779747
+    },
+    "moses_lower": {
+     "entries": 3612,
+     "chars": 7085208,
+     "skipped_misaligned": 5
+    },
+    "moses_nopunct": {
+     "entries": 901,
+     "chars": 1786015,
+     "skipped_misaligned": 1
+    },
+    "nopunct_lower": {
+     "entries": 1840,
+     "chars": 3584682
+    }
+   },
+   "entries": 10963,
+   "total_bytes": 38637222,
+   "build_s": 23.3
+  },
+  "uz": {
+   "lang": "uz",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20004971,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 5155,
+    "chars": 20004971,
+    "paragraph_breaks_forced": 95702
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3205,
+     "chars": 6782752
+    },
+    "lower": {
+     "entries": 753,
+     "chars": 1663690
+    },
+    "moses_lower": {
+     "entries": 3080,
+     "chars": 6403583
+    },
+    "moses_nopunct": {
+     "entries": 772,
+     "chars": 1558414
+    },
+    "nopunct_lower": {
+     "entries": 1595,
+     "chars": 3245759
+    }
+   },
+   "entries": 9405,
+   "total_bytes": 20018108,
+   "build_s": 27.2
+  },
+  "vi": {
+   "lang": "vi",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20002598,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 3836,
+    "chars": 20002598,
+    "paragraph_breaks_forced": 87820
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Vietnamese-VTB/vi_vtb-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 0,
+     "dropped_exact": 0,
+     "dropped_ngram": 0,
+     "kept": 0,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 2947,
+     "chars": 6854273
+    },
+    "lower": {
+     "entries": 707,
+     "chars": 1616650
+    },
+    "moses_lower": {
+     "entries": 2823,
+     "chars": 6410785
+    },
+    "moses_nopunct": {
+     "entries": 707,
+     "chars": 1612193
+    },
+    "nopunct_lower": {
+     "entries": 1444,
+     "chars": 3188899
+    }
+   },
+   "entries": 8628,
+   "total_bytes": 25957337,
+   "build_s": 26.3
+  },
+  "xh": {
+   "lang": "xh",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20001660,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 6524,
+    "chars": 20001660,
+    "paragraph_breaks_forced": 208950
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3239,
+     "chars": 6758315
+    },
+    "lower": {
+     "entries": 759,
+     "chars": 1617630
+    },
+    "moses_lower": {
+     "entries": 3117,
+     "chars": 6454225
+    },
+    "moses_nopunct": {
+     "entries": 780,
+     "chars": 1618163
+    },
+    "nopunct_lower": {
+     "entries": 1612,
+     "chars": 3282334
+    }
+   },
+   "entries": 9507,
+   "total_bytes": 19805716,
+   "build_s": 25.3
+  },
+  "yi": {
+   "lang": "yi",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20006487,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4996,
+    "chars": 20006487,
+    "paragraph_breaks_forced": 88229
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3195,
+     "chars": 6783285
+    },
+    "lower": {
+     "entries": 752,
+     "chars": 1582418
+    },
+    "moses_lower": {
+     "entries": 3064,
+     "chars": 6367854,
+     "skipped_misaligned": 1
+    },
+    "moses_nopunct": {
+     "entries": 771,
+     "chars": 1638983
+    },
+    "nopunct_lower": {
+     "entries": 1592,
+     "chars": 3345086
+    }
+   },
+   "entries": 9374,
+   "total_bytes": 35232911,
+   "build_s": 26.7
+  },
+  "zh": {
+   "lang": "zh",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20000743,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 10666,
+    "chars": 20000743,
+    "paragraph_breaks_forced": 347536
+   },
+   "gold": {
+    "files": [
+     "data/sateval/external/ud/v2.13/UD_Chinese-GSDSimp/zh_gsdsimp-ud-train.conllu"
+    ],
+    "weight": 0.1,
+    "sentences": 3997,
+    "chars": 155058,
+    "repetitions": 12.898878484180113,
+    "decontam": {
+     "enabled": true,
+     "sentences_read": 3997,
+     "dropped_exact": 0,
+     "dropped_ngram": 38,
+     "kept": 3959,
+     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_built_at": 1796748714.635711,
+     "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
+     "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 4334,
+     "chars": 7277810
+    },
+    "lower": {
+     "entries": 1040,
+     "chars": 1767184
+    },
+    "moses_lower": {
+     "entries": 4239,
+     "chars": 6521924,
+     "skipped_misaligned": 5
+    },
+    "moses_nopunct": {
+     "entries": 1071,
+     "chars": 1717216,
+     "skipped_misaligned": 2
+    },
+    "nopunct_lower": {
+     "entries": 2179,
+     "chars": 3336079
+    }
+   },
+   "entries": 12863,
+   "total_bytes": 56837771,
+   "build_s": 25.5
+  },
+  "zu": {
+   "lang": "zu",
+   "seed": 0,
+   "piece_chars": 3000,
+   "chars_cap": 20006102,
+   "views": {
+    "clean": 0.34,
+    "lower": 0.08,
+    "moses_lower": 0.33,
+    "moses_nopunct": 0.08,
+    "nopunct_lower": 0.17
+   },
+   "view_kinds": [
+    "clean",
+    "lower",
+    "moses_lower",
+    "moses_nopunct",
+    "nopunct_lower"
+   ],
+   "web": {
+    "shards": [
+     {
+      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl"
+     }
+    ],
+    "docs": 4833,
+    "chars": 20006102,
+    "paragraph_breaks_forced": 82025
+   },
+   "gold": {
+    "files": [],
+    "weight": 0.1,
+    "sentences": 0,
+    "chars": 0,
+    "repetitions": 0.0,
+    "decontam": {
+     "enabled": true
+    }
+   },
+   "counts": {
+    "clean": {
+     "entries": 3094,
+     "chars": 6762934
+    },
+    "lower": {
+     "entries": 735,
+     "chars": 1575453
+    },
+    "moses_lower": {
+     "entries": 2977,
+     "chars": 6455909
+    },
+    "moses_nopunct": {
+     "entries": 755,
+     "chars": 1619194
+    },
+    "nopunct_lower": {
+     "entries": 1533,
+     "chars": 3319628
+    }
+   },
+   "entries": 9094,
+   "total_bytes": 19767395,
+   "build_s": 26.4
+  }
+ },
+ "total_bytes": 2655894107
+}
