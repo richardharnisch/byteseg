@@ -180,6 +180,12 @@
 \newcommand{\AblViewsNoisy}{$-$32.30} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
 \newcommand{\AblViewsNoisyLo}{$-$33.06} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
 \newcommand{\AblViewsNoisyHi}{$-$31.84} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\AblDataQuarterClean}{$-$1.68} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.clean.point x 100
+\newcommand{\AblDataQuarterCleanLo}{$-$1.88} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\AblDataQuarterCleanHi}{$-$1.50} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\AblDataQuarterNoisy}{$-$5.87} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\AblDataQuarterNoisyLo}{$-$6.28} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\AblDataQuarterNoisyHi}{$-$5.52} % results/phase1/g1/abl-data25v__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
 \newcommand{\AblHardClean}{$-$0.04} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.point x 100
 \newcommand{\AblHardCleanLo}{$-$0.12} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_low x 100
 \newcommand{\AblHardCleanHi}{$+$0.03} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_high x 100
@@ -257,6 +263,14 @@
 \newcommand{\TestOneLCorrLoMin}{$+$2.16} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: lowest variants.corrupted.ci_low over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
 \newcommand{\TestOneLCorrHiMax}{$+$3.21} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: highest variants.corrupted.ci_high over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
 \newcommand{\TestOneLCleanAbsMax}{0.63} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: max over the seeds of |variants.clean.point| x 100 (unsigned) (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+
+% --- Stride check (dev) --------------------------------------------------
+\newcommand{\StrideSixtyFourClean}{$+$0.07} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.clean.point x 100 (stride 64 minus 256)
+\newcommand{\StrideSixtyFourCleanLo}{$-$0.01} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.clean.ci_low x 100
+\newcommand{\StrideSixtyFourCleanHi}{$+$0.14} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.clean.ci_high x 100
+\newcommand{\StrideSixtyFourNoisy}{$+$0.97} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.sacrene.point x 100 (stride 64 minus 256)
+\newcommand{\StrideSixtyFourNoisyLo}{$+$0.78} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.sacrene.ci_low x 100
+\newcommand{\StrideSixtyFourNoisyHi}{$+$1.16} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.sacrene.ci_high x 100
 
 % --- Compute budget ------------------------------------------------------
 \newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded

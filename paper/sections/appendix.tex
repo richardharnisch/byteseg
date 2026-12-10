@@ -48,7 +48,14 @@ SaT runs at the batch size with the smallest median time in a sweep over
 batch sizes for its precision and thread count; the sweep brackets the
 chosen batch size from both sides or, where batch 1 was fastest, starts
 there. The sweeps time the ten slices without Chinese and Japanese; the
-reported throughput comes from separate runs on all twelve. The 8-bit
+reported throughput comes from separate runs on all twelve. The stride
+of 256 costs SaT little accuracy: on the development sets of the
+\DevNumLangs{} first-round languages, sat-3l-sm with 8-bit weights at its
+default stride of 64 differs from stride 256 by \StrideSixtyFourClean{}
+points on clean text (\StrideSixtyFourCleanLo{} to
+\StrideSixtyFourCleanHi{}) and by \StrideSixtyFourNoisy{} without
+punctuation (\StrideSixtyFourNoisyLo{} to \StrideSixtyFourNoisyHi{}).
+The 8-bit
 version of the student (dynamic quantization) changes its development F1
 by \IntEightDevClean{} on clean text and \IntEightDevNoisy{} without
 punctuation but runs slower than the 32-bit model

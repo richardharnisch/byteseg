@@ -42,7 +42,12 @@ the published corrupted results, with the largest differences on Hindi
 and on the Korean and Russian OPUS-100 sets
 (Appendix~\ref{app:repro}). Our corrupted numbers are therefore
 comparable with each other, since every system is scored on the same
-files, but not language by language with the published ones. Speech recognition output and informal text
+files, but not language by language with the published ones. Our SaT
+reference runs at a stride of 256; at its default stride of 64 its
+development F1 differs by \StrideSixtyFourClean{} points on clean text
+and by \StrideSixtyFourNoisy{} without punctuation
+(Appendix~\ref{app:speed}), so the gap to SaT's defaults is larger by
+about that much without punctuation. Speech recognition output and informal text
 differ in other ways (disfluencies, spelling, missing words), which the
 corrupted benchmark does not test. Two of SaT's evaluation sets could not
 be rebuilt: lyrics, whose source requires a signed agreement, and two

@@ -44,6 +44,26 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Stride check (D29) and the first D42 rerun (14:51 UTC, 10 Dec).**
+- Stride check: `stride_dev6.sh` finished at 14:48; `stride_compare.sh`
+  ran the paired comparison
+  (`results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json`).
+  On dev (20 languages), sat-3l-sm int8 at SaT's default stride of 64,
+  minus stride 256:
+  - clean: +0.07 [-0.01, +0.14];
+  - sacrene: +0.97 [+0.78, +1.16].
+
+  Stride 256 therefore costs SaT about a point without punctuation. The
+  paper says so in Appendix C (macros `StrideSixtyFour*`) and in
+  Limitations: the gap to SaT's defaults is about that much larger
+  without punctuation. This resolves round 2's M2 and round 1's M5.
+- abl-data25v (per-view fraction), against the table student:
+  - clean: -1.68 [-1.88, -1.50];
+  - sacrene: -5.87 [-6.28, -5.52].
+
+  It enters the ablations table as "25% of the training data".
+  abl-data50v is training.
+
 **D42 (14:04 UTC, 10 Dec): the data-size ablations were invalid; rerun
 with a fixed `--data-fraction`.**
 - Finding: the D40 data-size ablations dropped views, not data.

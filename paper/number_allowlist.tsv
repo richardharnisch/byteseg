@@ -51,3 +51,7 @@ literal	file	reason	source
 8	paper/sections/results.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 8	paper/sections/appendix.tex	8-bit (int8) weight variant of the student (dynamic quantization)	scripts/student/export_byte_student.py --int8
 32	paper/sections/appendix.tex	32-bit (fp32) weights of the student	scripts/student/export_byte_student.py (fp32 export)
+256	paper/sections/appendix.tex	SaT stride value of the optimized pipeline (protocol constant)	scripts/speed2/run_timing.py (stride grid)
+64	paper/sections/appendix.tex	SaT default stride (protocol constant)	src/microsplit/fastinfer.py; wtpsplit library default
+256	paper/sections/limitations.tex	SaT stride value of the optimized pipeline (protocol constant)	scripts/speed2/run_timing.py (stride grid)
+64	paper/sections/limitations.tex	SaT default stride (protocol constant)	src/microsplit/fastinfer.py; wtpsplit library default
