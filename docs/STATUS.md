@@ -32,6 +32,39 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**D41 results (01:16 UTC, 10 Dec; dev, 20 Phase-1 languages, each student at
+its D35-rule threshold, paired block bootstrap).** Files:
+`results/phase1/g1/*-d35__vs__*.json`.
+
+| Student | Threshold (exported) | Clean | Sacrene |
+|---|---|---|---|
+| byte-4x-t3l | 0.15 (0.55) | 81.08 | 36.58 |
+| byte-4x-t12l | 0.15 (0.60) | 81.38 | 36.43 |
+| byte-4x-hash-t3l | 0.25 (0.60) | 85.04 | 52.92 |
+| byte-w120-t3l | 0.15 (0.60) | 80.86 | 39.00 |
+| byte-4x-hash2-t3l | 0.25 (0.65) | 85.25 | 53.22 |
+
+SaT fp32 scores 89.56 clean and 64.59 sacrene. Paired differences:
+
+| Comparison | Clean [95% CI] | Sacrene [95% CI] |
+|---|---|---|
+| hash − base | +3.96 [+3.70, +4.22] | +16.34 [+15.92, +16.87] |
+| t12l − base | +0.30 [+0.18, +0.43] | −0.15 [−0.39, +0.10] |
+| w120 − base | −0.22 [−0.41, −0.03] | +2.42 [+2.10, +2.74] |
+| hash2 − hash | +0.21 [+0.04, +0.37] | +0.29 [−0.02, +0.59] |
+
+Against SaT, hash is −4.51 [−4.74, −4.24] clean and −11.67 [−12.09,
+−11.21] sacrene.
+
+The framing holds with corrected magnitudes. The table's gain is more
+than ten times any other change on clean text and almost seven times on
+sacrene. The other changes are not zero, though, so the paper says "moved
+F1 far more" rather than "the only change". The abstract, intro, analysis
+and conclusion were rewritten accordingly (macros from these files;
+`make_numbers.py` D41 section). The t12l D35 files were computed on the
+desktop and copied here; the sha256 of all 86 files are identical. The
+t12l−base comparison ran on codeserver.
+
 **Desktop restart (00:45 UTC, 10 Dec).** The desktop's WSL restarted at
 about 00:13 UTC. That was not sleep: the uptime reset. The labeller
 (`p2_label_t.sh`, 55 of 81 languages done) and `seq_p2.sh` were gone. The

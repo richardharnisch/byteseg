@@ -60,3 +60,11 @@ and `docs/STATUS.md`.
   through `scripts/final_eval/run_eval.py`; reruns need a logged reason
   and keep the earlier result.
 - Any other test access is added to this file the same day.
+- `scripts/release/reproduce.sh --split test` (Q38) evaluates a released
+  model on the test sets through a symlink alias of the evalsets and logs
+  to `<out>/TEST_LOG.jsonl`, not to `results/final/TEST_LOG.jsonl`. It
+  exists to reproduce an already-logged final configuration in a fresh
+  clone, never to select anything. Each such run is added to section A,
+  with its `<out>/TEST_LOG.jsonl` committed under `results/release/`, the
+  same day. Its test runs on 9 December used synthetic evalsets only
+  (`tests/test_reproduce.py`); the dev smoke read dev data only.

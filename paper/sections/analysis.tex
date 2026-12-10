@@ -30,17 +30,26 @@ table lookups add none.
 
 \paragraph{What closes the gap.}
 On the \DevNumLangs{} development languages of our first training round,
-sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
-text without punctuation. The byte student alone reaches \DevBaseClean{}
-and \DevBaseNoisy{}. Targets from the larger sat-12l-sm give
-\DevTeacherTwelveClean{} and \DevTeacherTwelveNoisy{}: a better teacher
-does not help a student of this size. The hashed $n$-gram table, which
-costs memory but almost no computation, gives \DevHashClean{} and
-\DevHashNoisy{}, the largest gain of any change we tried. The clean gap
-to SaT shrinks from \DevBaseCleanDiff{} to \DevHashCleanDiff{} points
-(95\% CI \DevHashCleanLo{} to \DevHashCleanHi{}), but does not close.
-More of either kind of capacity does not help: a wider network
-(width \WideWidth{}) gives \DevWideClean{} and \DevWideNoisy{}, and a table
-twice as large with seven $n$-gram orders gives \DevHashLargeClean{}
-and \DevHashLargeNoisy{}.
+with each student at the threshold our selection rule picks for it
+(\S\ref{sec:setup}) and SaT at its library threshold, sat-3l-sm scores \DevSatClean{} F1 on clean text and
+\DevSatNoisy{} on text without punctuation, and the byte student alone
+\DevBaseClean{} and \DevBaseNoisy{}. Against this student, paired over the
+same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
+points on clean text (95\% CI \DevHashGainCleanLo{} to
+\DevHashGainCleanHi{}) and by \DevHashGainNoisy{} without punctuation
+(\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{}), at \HashMacPct\% more
+computation. Targets from sat-12l-sm instead of sat-3l-sm change them by
+\DevTeacherTwelveGainClean{} and \DevTeacherTwelveGainNoisy{}. A wider
+network (width \WideWidth{}), which is slower but still within the speed
+target, changes them by \DevWideGainClean{} and \DevWideGainNoisy{}, and
+a table twice as large with seven $n$-gram orders adds
+\DevHashLargeGainClean{} and \DevHashLargeGainNoisy{} to the first table.
+The clean gap to SaT shrinks from \DevBaseCleanDiff{} to
+\DevHashCleanDiff{} points but does not close. The threshold matters
+for text without punctuation: at the threshold its trainer chose on
+clean text alone, instead of our rule's \DevHashThr{}, the table student
+scores \DevHashNoisyExported{} there instead of \DevHashNoisy{}. These
+intervals cover the sampled sentences of one training run per model.
+% TODO(results): seed replicates of the base and table students (D41)
+% and the D40 ablations, as macros, when they exist.
 % TODO(results): per-language and per-corpus behaviour, error analysis.

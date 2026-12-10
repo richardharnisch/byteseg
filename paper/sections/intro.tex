@@ -51,15 +51,16 @@ speed--accuracy trade-off rather than as a replacement.
 Which capacity helps is the clearest finding. On the development sets,
 the hashed table raised the student's F1 from \DevBaseClean{} to
 \DevHashClean{} on clean text and from \DevBaseNoisy{} to \DevHashNoisy{}
-without punctuation, at the same computation. Targets from the
-twelve-layer sat-12l-sm, a wider network and a table twice as large did
-not help (\S\ref{sec:analysis}).
+without punctuation, while adding \HashMacPct{}\% to its computation.
+Targets from the twelve-layer sat-12l-sm, a wider network and a table
+twice as large each changed clean F1 by less than half a point
+(\S\ref{sec:analysis}).
 
 Our contributions are (1)~a byte-level student and a training recipe
 that carries the teacher's clean-text decisions over to corrupted views
 of the same text; (2)~a comparison with an optimized SaT and fourteen
 common segmenters under one speed protocol, with paired confidence
-intervals; (3)~evidence that within a fixed compute budget, memory
-reached by lookup, not a stronger teacher or a wider network, moves
-accuracy; and (4)~the model, a package and a reproduction command, to
+intervals; (3)~evidence that within a tenfold speed target, memory
+reached by lookup moves a small student's accuracy far more than a
+stronger teacher or a wider network; and (4)~the model, a package and a reproduction command, to
 be released upon publication.

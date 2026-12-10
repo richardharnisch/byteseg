@@ -577,6 +577,9 @@ def recipe_macros(root: Path) -> list[Macro]:
         Macro("RecipeMacs", fmt_int(macs), str(srel),
               "d*w + n_blocks*3*w^2 + w + hash_dim*w (byte_student."
               "per_byte_macs, variant hash)", "Recipe"),
+        Macro("HashMacPct", fmt_float(100 * hd * w / (macs - hd * w), 1),
+              str(srel), "hash_dim*w as a percentage of the same network's "
+              "MACs without the table (d*w + n_blocks*3*w^2 + w)", "Recipe"),
         Macro("HashOrders", _and_list([str(int(x)) for x in
                                        arch["hash_orders"]]), str(srel),
               "arch.hash_orders", "Recipe"),
@@ -618,14 +621,26 @@ def recipe_macros(root: Path) -> list[Macro]:
     return out
 
 
+# D41: every Phase-1 comparison at each student's D35-rule threshold
+# (rethreshold_copy.py; files "<student>-d35__vs__..."); the exported-
+# threshold files stay for the appendix and DevHashNoisyExported.
+D35 = "-d35"
+# paired comparisons at D35 thresholds: macro stem -> (a, b)
+PHASE1_PAIRS = {"HashGain": ("byte-4x-hash-t3l", "byte-4x-t3l"),
+                "TeacherTwelveGain": ("byte-4x-t12l", "byte-4x-t3l"),
+                "WideGain": ("byte-w120-t3l", "byte-4x-t3l"),
+                "HashLargeGain": ("byte-4x-hash2-t3l", "byte-4x-hash-t3l")}
+
+
 def phase1_ablation_macros(root: Path) -> list[Macro]:
-    """Dev ablations (20 languages, exported thresholds): clean and
-    sacrene macro F1 x 100 of each Phase-1 student and of the reference,
-    and the clean difference with its 95% CI."""
+    """Dev ablations (20 languages; D41: each student at its D35-rule
+    threshold): clean and sacrene macro F1 x 100 of each Phase-1 student
+    and of the reference, the clean difference to SaT with its 95% CI, the
+    student's threshold, and the paired gains (with CIs) of PHASE1_PAIRS."""
     out: list[Macro] = []
     ref = None
     for stem, s in PHASE1_STUDENTS.items():
-        rel = PHASE1_G1 / f"{s}__vs__sat-3l-sm_fp32.json"
+        rel = PHASE1_G1 / f"{s}{D35}__vs__sat-3l-sm_fp32.json"
         doc = _read_json(root / rel)
         c, n = doc["variants"]["clean"], doc["variants"]["sacrene"]
         r = (c["macro_b"], n["macro_b"])
@@ -642,6 +657,8 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
                           "variants.sacrene.macro_b x 100", "Phase-1 dev")]
         elif r != ref:
             raise ValueError(f"{rel}: reference macros differ between files")
+        srel = Path(f"results/phase1/diag/exports/{s}{D35}/student.json")
+        thr = float(_field(_read_json(root / srel), "threshold", srel, s))
         out += [
             Macro(f"Dev{stem}Clean", fmt_float(100 * c["macro_a"], 1),
                   str(rel), "variants.clean.macro_a x 100", "Phase-1 dev"),
@@ -653,16 +670,32 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
                   str(rel), "variants.clean.ci_low x 100", "Phase-1 dev"),
             Macro(f"Dev{stem}CleanHi", fmt_signed(100 * c["ci_high"], 2),
                   str(rel), "variants.clean.ci_high x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}NoisyDiff", fmt_signed(100 * n["point"], 2),
+                  str(rel), "variants.sacrene.point x 100", "Phase-1 dev"),
+            Macro(f"Dev{stem}Thr", fmt_float(thr, 2), str(srel),
+                  "threshold (D35 rule, rethreshold_copy.py)", "Phase-1 dev"),
         ]
-    # the table's gain over the base student at equal compute (D34 (c))
-    base, hsh = PHASE1_G1 / "byte-4x-t3l__vs__sat-3l-sm_fp32.json", \
-        PHASE1_G1 / "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
-    db, dh = _read_json(root / base), _read_json(root / hsh)
-    for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
-        gain = 100 * (dh["variants"][v]["macro_a"] - db["variants"][v]["macro_a"])
-        out.append(Macro(f"DevHashGain{word}", fmt_float(gain, 1), str(hsh),
-                         f"variants.{v}.macro_a x 100 minus that of {base}",
-                         "Phase-1 dev"))
+    for stem, (a, b) in PHASE1_PAIRS.items():
+        rel = PHASE1_G1 / f"{a}{D35}__vs__{b}{D35}.json"
+        doc = _read_json(root / rel)
+        for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
+            x = doc["variants"][v]
+            out += [
+                Macro(f"Dev{stem}{word}", fmt_signed(100 * x["point"], 2),
+                      str(rel), f"variants.{v}.point x 100", "Phase-1 dev"),
+                Macro(f"Dev{stem}{word}Lo", fmt_signed(100 * x["ci_low"], 2),
+                      str(rel), f"variants.{v}.ci_low x 100", "Phase-1 dev"),
+                Macro(f"Dev{stem}{word}Hi", fmt_signed(100 * x["ci_high"], 2),
+                      str(rel), f"variants.{v}.ci_high x 100", "Phase-1 dev"),
+            ]
+    # the hash student at its trainer-exported threshold (chosen on clean
+    # UD dev only): the calibration effect the analysis mentions
+    rel = PHASE1_G1 / "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
+    doc = _read_json(root / rel)
+    out.append(Macro("DevHashNoisyExported",
+                     fmt_float(100 * doc["variants"]["sacrene"]["macro_a"], 1),
+                     str(rel), "variants.sacrene.macro_a x 100 (exported "
+                     "threshold)", "Phase-1 dev"))
     return out
 
 

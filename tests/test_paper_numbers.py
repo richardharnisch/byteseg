@@ -163,9 +163,24 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
                             "ci_low": a - b - 0.003, "ci_high": a - b + 0.003,
                             "cells": [["en", "ud", "clean"],
                                       ["de", "ud", "clean"]]}
-        (g1 / f"{s}__vs__sat-3l-sm_fp32.json").write_text(json.dumps(
-            {"variants": {"clean": var(ca, 0.90),
-                          "sacrene": var(ca - 0.5, 0.65)}}),
+        for suffix, shift in (("", 0.0), ("-d35", 0.01)):
+            (g1 / f"{s}{suffix}__vs__sat-3l-sm_fp32.json").write_text(
+                json.dumps({"variants": {
+                    "clean": var(ca - shift, 0.90),
+                    "sacrene": var(ca - 0.5 + 4 * shift, 0.65)}}),
+                encoding="utf-8")
+        ex = tmp_path / f"results/phase1/diag/exports/{s}-d35"
+        ex.mkdir(parents=True)
+        (ex / "student.json").write_text(json.dumps({"threshold": 0.25}),
+                                         encoding="utf-8")
+    for a, b, pc, pn in (("byte-4x-hash-t3l", "byte-4x-t3l", 0.05, 0.16),
+                         ("byte-4x-t12l", "byte-4x-t3l", 0.003, -0.001),
+                         ("byte-w120-t3l", "byte-4x-t3l", 0.002, 0.024),
+                         ("byte-4x-hash2-t3l", "byte-4x-hash-t3l", -0.001, 0.0)):
+        pv = lambda x: {"macro_a": 0.5, "macro_b": 0.5 - x, "point": x,
+                        "ci_low": x - 0.004, "ci_high": x + 0.004}
+        (g1 / f"{a}-d35__vs__{b}-d35.json").write_text(json.dumps(
+            {"variants": {"clean": pv(pc), "sacrene": pv(pn)}}),
             encoding="utf-8")
     # G0a compare_released outputs (synthetic values)
     repro = tmp_path / "results/sateval/repro"
@@ -231,23 +246,31 @@ def test_collect_macros_synthetic(tmp_path):
     assert macros["SpeedBenchChars"] == "238{,}643"
     assert macros["SpeedBenchLangs"] == "12"
     assert macros["DevNumLangs"] == "2"
-    assert macros["DevHashClean"] == "85"
-    assert macros["DevHashCleanDiff"] == "$-$5.00"
+    assert macros["DevHashClean"] == "84"
+    assert macros["DevHashCleanDiff"] == "$-$6.00"
+    assert macros["DevHashNoisy"] == "39"
+    assert macros["DevHashNoisyExported"] == "35"
+    assert macros["DevHashThr"] == "0.25"
+    assert macros["DevHashGainClean"] == "$+$5.00"
+    assert macros["DevHashGainNoisyLo"] == "$+$15.60"
+    assert macros["DevWideGainNoisy"] == "$+$2.40"
+    assert macros["DevHashLargeGainClean"] == "$-$0.10"
     assert macros["FinalNumLangs"] == "3"
     assert macros["RecipeMacs"] == "196{,}704"
+    assert macros["HashMacPct"] == "0.8"
+    assert macros["DevTeacherTwelveGainClean"] == "$+$0.30"
     assert macros["HashOrders"] == "3, 4, 6 and 8"
     assert macros["HashBucketsLog"] == "20"
     assert macros["HashTableMB"] == "67.1"
     assert macros["TrainLrExp"] == "-3"
     assert macros["ViewCleanPct"] == "34"
-    assert macros["DevWideClean"] == "81"
-    assert macros["DevHashLargeClean"] == "84"
+    assert macros["DevWideClean"] == "80"
+    assert macros["DevHashLargeClean"] == "83"
     assert macros["WideWidth"] == "120"
     assert macros["StudentOneThreadCps"] == "90{,}000"
     assert macros["StudentSpeedupOneThread"] == "15"
     assert macros["StudentSpeedupFourThread"] == "15"
     assert macros["SatOptSpeedupOverDefault"] == "7.5"
-    assert macros["DevHashGainClean"] == "5"
     assert macros["FinalLabelCharsPerLangM"] == "2"
     assert macros["FinalLabelCharsTotalB"] == "0.01"
 

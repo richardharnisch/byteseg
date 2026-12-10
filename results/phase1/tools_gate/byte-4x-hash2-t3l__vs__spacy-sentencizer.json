@@ -1,0 +1,1085 @@
+{
+ "a": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash2-t3l/export",
+ "b": "tool:spacy:sentencizer:spacy-3.8.18",
+ "split": "dev",
+ "n_resamples": 10000,
+ "seed": 0,
+ "margins": {
+  "clean": 0.0,
+  "corrupted": 0.0
+ },
+ "results_root": "/home/richard/.hermes-sat-cascade/cache/scratch/tg_root_hash2",
+ "langs": [
+  "en",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "pl",
+  "it",
+  "tr",
+  "hi",
+  "zh",
+  "ar",
+  "fa",
+  "he",
+  "el",
+  "fi",
+  "ta"
+ ],
+ "langs_source": "explicit --langs list",
+ "datasets": [
+  "ud",
+  "opus100",
+  "ersatz"
+ ],
+ "allow_partial": true,
+ "compared_langs": [
+  "ar",
+  "de",
+  "el",
+  "en",
+  "es",
+  "fa",
+  "fi",
+  "fr",
+  "he",
+  "hi",
+  "it",
+  "pl",
+  "ru",
+  "ta",
+  "tr",
+  "zh"
+ ],
+ "n_compared_langs": 16,
+ "partial": false,
+ "provenance": {
+  "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash2-t3l/export": {
+   "git_commits": [
+    "85027725df5cd387c555160d79b15e1875c157f4"
+   ],
+   "threshold": 0.65
+  },
+  "tool:spacy:sentencizer:spacy-3.8.18": {
+   "git_commits": [
+    "74a3e8032bf24df2e68a8e060ca6b8c05162b435"
+   ],
+   "threshold": null
+  }
+ },
+ "variants": {
+  "clean": {
+   "macro_a": 0.8748427454984096,
+   "macro_b": 0.81861531160823,
+   "point": 0.05622743389017959,
+   "ci_low": 0.0515367696026119,
+   "ci_high": 0.06213090513686007,
+   "n_resamples": 10000,
+   "seed": 0,
+   "cells": [
+    [
+     "ar",
+     "ersatz",
+     "clean"
+    ],
+    [
+     "ar",
+     "opus100",
+     "clean"
+    ],
+    [
+     "ar",
+     "ud",
+     "clean"
+    ],
+    [
+     "de",
+     "opus100",
+     "clean"
+    ],
+    [
+     "de",
+     "ud",
+     "clean"
+    ],
+    [
+     "el",
+     "opus100",
+     "clean"
+    ],
+    [
+     "el",
+     "ud",
+     "clean"
+    ],
+    [
+     "en",
+     "opus100",
+     "clean"
+    ],
+    [
+     "en",
+     "ud",
+     "clean"
+    ],
+    [
+     "es",
+     "opus100",
+     "clean"
+    ],
+    [
+     "es",
+     "ud",
+     "clean"
+    ],
+    [
+     "fa",
+     "opus100",
+     "clean"
+    ],
+    [
+     "fa",
+     "ud",
+     "clean"
+    ],
+    [
+     "fi",
+     "opus100",
+     "clean"
+    ],
+    [
+     "fi",
+     "ud",
+     "clean"
+    ],
+    [
+     "fr",
+     "ud",
+     "clean"
+    ],
+    [
+     "he",
+     "opus100",
+     "clean"
+    ],
+    [
+     "he",
+     "ud",
+     "clean"
+    ],
+    [
+     "hi",
+     "ersatz",
+     "clean"
+    ],
+    [
+     "hi",
+     "opus100",
+     "clean"
+    ],
+    [
+     "hi",
+     "ud",
+     "clean"
+    ],
+    [
+     "it",
+     "opus100",
+     "clean"
+    ],
+    [
+     "it",
+     "ud",
+     "clean"
+    ],
+    [
+     "pl",
+     "ersatz",
+     "clean"
+    ],
+    [
+     "pl",
+     "opus100",
+     "clean"
+    ],
+    [
+     "pl",
+     "ud",
+     "clean"
+    ],
+    [
+     "ru",
+     "ud",
+     "clean"
+    ],
+    [
+     "ta",
+     "ersatz",
+     "clean"
+    ],
+    [
+     "ta",
+     "opus100",
+     "clean"
+    ],
+    [
+     "ta",
+     "ud",
+     "clean"
+    ],
+    [
+     "tr",
+     "opus100",
+     "clean"
+    ],
+    [
+     "tr",
+     "ud",
+     "clean"
+    ],
+    [
+     "zh",
+     "opus100",
+     "clean"
+    ],
+    [
+     "zh",
+     "ud",
+     "clean"
+    ]
+   ],
+   "compared_grid": [
+    [
+     "ar",
+     "ersatz"
+    ],
+    [
+     "ar",
+     "opus100"
+    ],
+    [
+     "ar",
+     "ud"
+    ],
+    [
+     "de",
+     "opus100"
+    ],
+    [
+     "de",
+     "ud"
+    ],
+    [
+     "el",
+     "opus100"
+    ],
+    [
+     "el",
+     "ud"
+    ],
+    [
+     "en",
+     "opus100"
+    ],
+    [
+     "en",
+     "ud"
+    ],
+    [
+     "es",
+     "opus100"
+    ],
+    [
+     "es",
+     "ud"
+    ],
+    [
+     "fa",
+     "opus100"
+    ],
+    [
+     "fa",
+     "ud"
+    ],
+    [
+     "fi",
+     "opus100"
+    ],
+    [
+     "fi",
+     "ud"
+    ],
+    [
+     "fr",
+     "ud"
+    ],
+    [
+     "he",
+     "opus100"
+    ],
+    [
+     "he",
+     "ud"
+    ],
+    [
+     "hi",
+     "ersatz"
+    ],
+    [
+     "hi",
+     "opus100"
+    ],
+    [
+     "hi",
+     "ud"
+    ],
+    [
+     "it",
+     "opus100"
+    ],
+    [
+     "it",
+     "ud"
+    ],
+    [
+     "pl",
+     "ersatz"
+    ],
+    [
+     "pl",
+     "opus100"
+    ],
+    [
+     "pl",
+     "ud"
+    ],
+    [
+     "ru",
+     "ud"
+    ],
+    [
+     "ta",
+     "ersatz"
+    ],
+    [
+     "ta",
+     "opus100"
+    ],
+    [
+     "ta",
+     "ud"
+    ],
+    [
+     "tr",
+     "opus100"
+    ],
+    [
+     "tr",
+     "ud"
+    ],
+    [
+     "zh",
+     "opus100"
+    ],
+    [
+     "zh",
+     "ud"
+    ]
+   ],
+   "missing_cells": {
+    "present_only_for_a": [],
+    "present_only_for_b": []
+   },
+   "margin_points": 0.0,
+   "verdict": "NON-INFERIOR",
+   "per_language": {
+    "en": {
+     "macro_a": 0.9263770507537361,
+     "macro_b": 0.8901329994184575,
+     "point": 0.03624405133527864,
+     "ci_low": 0.027302439464765932,
+     "ci_high": 0.045392577195314567,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "de": {
+     "macro_a": 0.9013190663782624,
+     "macro_b": 0.8394988472238899,
+     "point": 0.061820219154372524,
+     "ci_low": 0.053052953188524224,
+     "ci_high": 0.07082355941861673,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "fr": {
+     "macro_a": 0.9890936442271531,
+     "macro_b": 0.9759082217973232,
+     "point": 0.013185422429829896,
+     "ci_low": 0.0065634458101407975,
+     "ci_high": 0.01991888487136775,
+     "datasets": [
+      "ud"
+     ]
+    },
+    "es": {
+     "macro_a": 0.9452870488391981,
+     "macro_b": 0.8315637318468668,
+     "point": 0.11372331699233129,
+     "ci_low": 0.10076696727054092,
+     "ci_high": 0.12683689223381706,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ru": {
+     "macro_a": 0.658311345646438,
+     "macro_b": 0.4825828377230246,
+     "point": 0.17572850792341338,
+     "ci_low": 0.13581107618038465,
+     "ci_high": 0.21809418970174987,
+     "datasets": [
+      "ud"
+     ]
+    },
+    "pl": {
+     "macro_a": 0.9391850725079903,
+     "macro_b": 0.8703826508587578,
+     "point": 0.06880242164923256,
+     "ci_low": 0.06200230666506271,
+     "ci_high": 0.07569966863312426,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "it": {
+     "macro_a": 0.9355888924353655,
+     "macro_b": 0.8799501941223772,
+     "point": 0.05563869831298829,
+     "ci_low": 0.04169759647823894,
+     "ci_high": 0.07007071177291295,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "tr": {
+     "macro_a": 0.9532345410483476,
+     "macro_b": 0.9161141443692573,
+     "point": 0.037120396679090284,
+     "ci_low": 0.029031902140413273,
+     "ci_high": 0.04549910462146445,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "hi": {
+     "macro_a": 0.8284662892291358,
+     "macro_b": 0.7940635617288881,
+     "point": 0.03440272750024764,
+     "ci_low": 0.027589688774824393,
+     "ci_high": 0.04124956503792317,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "zh": {
+     "macro_a": 0.8617210663071295,
+     "macro_b": 0.8013309198795565,
+     "point": 0.06039014642757301,
+     "ci_low": 0.04975551862166867,
+     "ci_high": 0.07145321220126803,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ar": {
+     "macro_a": 0.6541842992132049,
+     "macro_b": 0.627126026590689,
+     "point": 0.027058272622515922,
+     "ci_low": 0.015991651493733182,
+     "ci_high": 0.05744573172773037,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "fa": {
+     "macro_a": 0.7702564682737966,
+     "macro_b": 0.7503086849512646,
+     "point": 0.019947783322531998,
+     "ci_low": 0.012898063831466225,
+     "ci_high": 0.027164148840605844,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "he": {
+     "macro_a": 0.9251086608621434,
+     "macro_b": 0.9206531815032737,
+     "point": 0.004455479358869696,
+     "ci_low": -0.005361247459304902,
+     "ci_high": 0.0157417387800399,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "el": {
+     "macro_a": 0.9596482368292885,
+     "macro_b": 0.8859474844891857,
+     "point": 0.07370075234010276,
+     "ci_low": 0.06229359039651834,
+     "ci_high": 0.08573385504503334,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "fi": {
+     "macro_a": 0.9401762619941594,
+     "macro_b": 0.9130160405093803,
+     "point": 0.027160221484779035,
+     "ci_low": 0.018137677771180014,
+     "ci_high": 0.0366787649584083,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ta": {
+     "macro_a": 0.8095259834292029,
+     "macro_b": 0.7192654587194868,
+     "point": 0.09026052470971613,
+     "ci_low": 0.04320289260474617,
+     "ci_high": 0.15108965435707802,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    }
+   }
+  },
+  "sacrene": {
+   "macro_a": 0.36272110538032654,
+   "macro_b": 0.0046854452072286135,
+   "point": 0.3580356601730979,
+   "ci_low": 0.35193047842360226,
+   "ci_high": 0.36493707769046235,
+   "n_resamples": 10000,
+   "seed": 3,
+   "cells": [
+    [
+     "ar",
+     "ersatz",
+     "sacrene"
+    ],
+    [
+     "ar",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "ar",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "de",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "de",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "el",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "el",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "en",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "en",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "es",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "es",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "fa",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "fa",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "fi",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "fi",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "fr",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "he",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "he",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "hi",
+     "ersatz",
+     "sacrene"
+    ],
+    [
+     "hi",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "hi",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "it",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "it",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "pl",
+     "ersatz",
+     "sacrene"
+    ],
+    [
+     "pl",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "pl",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "ru",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "ta",
+     "ersatz",
+     "sacrene"
+    ],
+    [
+     "ta",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "ta",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "tr",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "tr",
+     "ud",
+     "sacrene"
+    ],
+    [
+     "zh",
+     "opus100",
+     "sacrene"
+    ],
+    [
+     "zh",
+     "ud",
+     "sacrene"
+    ]
+   ],
+   "compared_grid": [
+    [
+     "ar",
+     "ersatz"
+    ],
+    [
+     "ar",
+     "opus100"
+    ],
+    [
+     "ar",
+     "ud"
+    ],
+    [
+     "de",
+     "opus100"
+    ],
+    [
+     "de",
+     "ud"
+    ],
+    [
+     "el",
+     "opus100"
+    ],
+    [
+     "el",
+     "ud"
+    ],
+    [
+     "en",
+     "opus100"
+    ],
+    [
+     "en",
+     "ud"
+    ],
+    [
+     "es",
+     "opus100"
+    ],
+    [
+     "es",
+     "ud"
+    ],
+    [
+     "fa",
+     "opus100"
+    ],
+    [
+     "fa",
+     "ud"
+    ],
+    [
+     "fi",
+     "opus100"
+    ],
+    [
+     "fi",
+     "ud"
+    ],
+    [
+     "fr",
+     "ud"
+    ],
+    [
+     "he",
+     "opus100"
+    ],
+    [
+     "he",
+     "ud"
+    ],
+    [
+     "hi",
+     "ersatz"
+    ],
+    [
+     "hi",
+     "opus100"
+    ],
+    [
+     "hi",
+     "ud"
+    ],
+    [
+     "it",
+     "opus100"
+    ],
+    [
+     "it",
+     "ud"
+    ],
+    [
+     "pl",
+     "ersatz"
+    ],
+    [
+     "pl",
+     "opus100"
+    ],
+    [
+     "pl",
+     "ud"
+    ],
+    [
+     "ru",
+     "ud"
+    ],
+    [
+     "ta",
+     "ersatz"
+    ],
+    [
+     "ta",
+     "opus100"
+    ],
+    [
+     "ta",
+     "ud"
+    ],
+    [
+     "tr",
+     "opus100"
+    ],
+    [
+     "tr",
+     "ud"
+    ],
+    [
+     "zh",
+     "opus100"
+    ],
+    [
+     "zh",
+     "ud"
+    ]
+   ],
+   "missing_cells": {
+    "present_only_for_a": [],
+    "present_only_for_b": []
+   },
+   "margin_points": 0.0,
+   "verdict": "NON-INFERIOR",
+   "per_language": {
+    "en": {
+     "macro_a": 0.3074488052912785,
+     "macro_b": 0.000574052812858783,
+     "point": 0.3068747524784197,
+     "ci_low": 0.2839413876678894,
+     "ci_high": 0.3296239773901186,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "de": {
+     "macro_a": 0.4449308814636266,
+     "macro_b": 0.0022766078542970974,
+     "point": 0.44265427360932946,
+     "ci_low": 0.42014534630648537,
+     "ci_high": 0.46422704855627883,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "fr": {
+     "macro_a": 0.36182019977802443,
+     "macro_b": 0.005979073243647235,
+     "point": 0.3558411265343772,
+     "ci_low": 0.32176078170101907,
+     "ci_high": 0.38946195149259544,
+     "datasets": [
+      "ud"
+     ]
+    },
+    "es": {
+     "macro_a": 0.2400119687252007,
+     "macro_b": 0.002767017155506364,
+     "point": 0.23724495156969433,
+     "ci_low": 0.21974230059841418,
+     "ci_high": 0.25457035967187486,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ru": {
+     "macro_a": 0.2778242677824268,
+     "macro_b": 0.007033997655334115,
+     "point": 0.27079027012709267,
+     "ci_low": 0.23335171425962073,
+     "ci_high": 0.3089703711716422,
+     "datasets": [
+      "ud"
+     ]
+    },
+    "pl": {
+     "macro_a": 0.23636814351880076,
+     "macro_b": 0.03979019111793356,
+     "point": 0.1965779524008672,
+     "ci_low": 0.18153971076681594,
+     "ci_high": 0.21124541380026352,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "it": {
+     "macro_a": 0.2341267102736438,
+     "macro_b": 0.001692047377326565,
+     "point": 0.23243466289631723,
+     "ci_low": 0.20592106677253513,
+     "ci_high": 0.2600168992703844,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "tr": {
+     "macro_a": 0.42487293315318797,
+     "macro_b": 0.0,
+     "point": 0.42487293315318797,
+     "ci_low": 0.399348718373564,
+     "ci_high": 0.45071410914208687,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "hi": {
+     "macro_a": 0.685739782986524,
+     "macro_b": 0.0008348987685243164,
+     "point": 0.6849048842179998,
+     "ci_low": 0.6750865579296572,
+     "ci_high": 0.6945991936750839,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "zh": {
+     "macro_a": 0.1801333042751807,
+     "macro_b": 0.0,
+     "point": 0.1801333042751807,
+     "ci_low": 0.1579922642001219,
+     "ci_high": 0.20198417080620995,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ar": {
+     "macro_a": 0.23351202777755664,
+     "macro_b": 0.0008130081300813008,
+     "point": 0.23269901964747533,
+     "ci_low": 0.21098153380456391,
+     "ci_high": 0.2770310997036874,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    },
+    "fa": {
+     "macro_a": 0.5055615521983333,
+     "macro_b": 0.0,
+     "point": 0.5055615521983333,
+     "ci_low": 0.48969944080443595,
+     "ci_high": 0.5213009645755975,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "he": {
+     "macro_a": 0.3384027870829425,
+     "macro_b": 0.001148105625717566,
+     "point": 0.337254681457225,
+     "ci_low": 0.3025273894437692,
+     "ci_high": 0.37134346569664195,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "el": {
+     "macro_a": 0.35517554519022665,
+     "macro_b": 0.005003449853090525,
+     "point": 0.3501720953371361,
+     "ci_low": 0.32340570218180725,
+     "ci_high": 0.3772105507366206,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "fi": {
+     "macro_a": 0.31613927081195703,
+     "macro_b": 0.0,
+     "point": 0.31613927081195703,
+     "ci_low": 0.294377427259997,
+     "ci_high": 0.3377207376742934,
+     "datasets": [
+      "opus100",
+      "ud"
+     ]
+    },
+    "ta": {
+     "macro_a": 0.6614695057763141,
+     "macro_b": 0.007054673721340388,
+     "point": 0.6544148320549737,
+     "ci_low": 0.6301354945107066,
+     "ci_high": 0.6771871034961116,
+     "datasets": [
+      "ersatz",
+      "opus100",
+      "ud"
+     ]
+    }
+   }
+  }
+ },
+ "seconds": 1.9629423129954375,
+ "claim": null
+}

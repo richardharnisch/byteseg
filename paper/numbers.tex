@@ -82,6 +82,7 @@
 \newcommand{\RecipeDilMax}{64} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: max(arch.dilations)
 \newcommand{\RecipeRf}{269} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: receptive_field (bytes)
 \newcommand{\RecipeMacs}{196{,}704} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: d*w + n_blocks*3*w^2 + w + hash_dim*w (byte_student.per_byte_macs, variant hash)
+\newcommand{\HashMacPct}{0.8} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: hash_dim*w as a percentage of the same network's MACs without the table (d*w + n_blocks*3*w^2 + w)
 \newcommand{\HashOrders}{3, 4, 6 and 8} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.hash_orders
 \newcommand{\HashBucketsLog}{20} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: log2(arch.hash_buckets)
 \newcommand{\HashDim}{16} % results/phase1/runs/byte-4x-hash-t3l/export/student.json: arch.hash_dim
@@ -104,33 +105,66 @@
 \newcommand{\ViewMosesNopunctPct}{8} % results/phase1/runs/byte-4x-hash-t3l/config.json: views[moses_nopunct] x 100
 
 % --- Phase-1 dev ---------------------------------------------------------
-\newcommand{\DevNumLangs}{20} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells
-\newcommand{\DevSatClean}{89.6} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)
-\newcommand{\DevSatNoisy}{64.6} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_b x 100
-\newcommand{\DevBaseClean}{82.7} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevBaseNoisy}{18.5} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
-\newcommand{\DevBaseCleanDiff}{$-$6.82} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
-\newcommand{\DevBaseCleanLo}{$-$7.20} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
-\newcommand{\DevBaseCleanHi}{$-$6.55} % results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
-\newcommand{\DevTeacherTwelveClean}{82.5} % results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevTeacherTwelveNoisy}{17.3} % results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
-\newcommand{\DevTeacherTwelveCleanDiff}{$-$7.03} % results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
-\newcommand{\DevTeacherTwelveCleanLo}{$-$7.40} % results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
-\newcommand{\DevTeacherTwelveCleanHi}{$-$6.76} % results/phase1/g1/byte-4x-t12l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
-\newcommand{\DevHashClean}{85.4} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevHashNoisy}{40.6} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
-\newcommand{\DevHashCleanDiff}{$-$4.18} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
-\newcommand{\DevHashCleanLo}{$-$4.48} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
-\newcommand{\DevHashCleanHi}{$-$3.93} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
-\newcommand{\DevWideClean}{82.9} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevWideNoisy}{18.1} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
-\newcommand{\DevWideCleanDiff}{$-$6.70} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
-\newcommand{\DevWideCleanLo}{$-$7.09} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
-\newcommand{\DevWideCleanHi}{$-$6.43} % results/phase1/g1/byte-w120-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
-\newcommand{\DevHashLargeClean}{85.3} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevHashLargeNoisy}{38.4} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
-\newcommand{\DevHashLargeCleanDiff}{$-$4.23} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
-\newcommand{\DevHashLargeCleanLo}{$-$4.53} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
-\newcommand{\DevHashLargeCleanHi}{$-$4.00} % results/phase1/g1/byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
-\newcommand{\DevHashGainClean}{2.6} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100 minus that of results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json
-\newcommand{\DevHashGainNoisy}{22.2} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100 minus that of results/phase1/g1/byte-4x-t3l__vs__sat-3l-sm_fp32.json
+\newcommand{\DevNumLangs}{20} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells
+\newcommand{\DevSatClean}{89.6} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)
+\newcommand{\DevSatNoisy}{64.6} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_b x 100
+\newcommand{\DevBaseClean}{81.1} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevBaseNoisy}{36.6} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevBaseCleanDiff}{$-$8.48} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevBaseCleanLo}{$-$8.77} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevBaseCleanHi}{$-$8.14} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevBaseNoisyDiff}{$-$28.01} % results/phase1/g1/byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
+\newcommand{\DevBaseThr}{0.15} % results/phase1/diag/exports/byte-4x-t3l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
+\newcommand{\DevTeacherTwelveClean}{81.4} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevTeacherTwelveNoisy}{36.4} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevTeacherTwelveCleanDiff}{$-$8.18} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevTeacherTwelveCleanLo}{$-$8.45} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevTeacherTwelveCleanHi}{$-$7.85} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevTeacherTwelveNoisyDiff}{$-$28.16} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
+\newcommand{\DevTeacherTwelveThr}{0.15} % results/phase1/diag/exports/byte-4x-t12l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
+\newcommand{\DevHashClean}{85} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevHashNoisy}{52.9} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevHashCleanDiff}{$-$4.51} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevHashCleanLo}{$-$4.74} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevHashCleanHi}{$-$4.24} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevHashNoisyDiff}{$-$11.67} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
+\newcommand{\DevHashThr}{0.25} % results/phase1/diag/exports/byte-4x-hash-t3l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
+\newcommand{\DevWideClean}{80.9} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevWideNoisy}{39} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevWideCleanDiff}{$-$8.69} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevWideCleanLo}{$-$8.97} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevWideCleanHi}{$-$8.36} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevWideNoisyDiff}{$-$25.59} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
+\newcommand{\DevWideThr}{0.15} % results/phase1/diag/exports/byte-w120-t3l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
+\newcommand{\DevHashLargeClean}{85.2} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevHashLargeNoisy}{53.2} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevHashLargeCleanDiff}{$-$4.31} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
+\newcommand{\DevHashLargeCleanLo}{$-$4.52} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\DevHashLargeCleanHi}{$-$4.04} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\DevHashLargeNoisyDiff}{$-$11.37} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
+\newcommand{\DevHashLargeThr}{0.25} % results/phase1/diag/exports/byte-4x-hash2-t3l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
+\newcommand{\DevHashGainClean}{$+$3.96} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.point x 100
+\newcommand{\DevHashGainCleanLo}{$+$3.70} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\DevHashGainCleanHi}{$+$4.22} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\DevHashGainNoisy}{$+$16.34} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\DevHashGainNoisyLo}{$+$15.92} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\DevHashGainNoisyHi}{$+$16.87} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\DevTeacherTwelveGainClean}{$+$0.30} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.clean.point x 100
+\newcommand{\DevTeacherTwelveGainCleanLo}{$+$0.18} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\DevTeacherTwelveGainCleanHi}{$+$0.43} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\DevTeacherTwelveGainNoisy}{$-$0.15} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\DevTeacherTwelveGainNoisyLo}{$-$0.39} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\DevTeacherTwelveGainNoisyHi}{$+$0.10} % results/phase1/g1/byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\DevWideGainClean}{$-$0.22} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.point x 100
+\newcommand{\DevWideGainCleanLo}{$-$0.41} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\DevWideGainCleanHi}{$-$0.03} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\DevWideGainNoisy}{$+$2.42} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\DevWideGainNoisyLo}{$+$2.10} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\DevWideGainNoisyHi}{$+$2.74} % results/phase1/g1/byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\DevHashLargeGainClean}{$+$0.21} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.clean.point x 100
+\newcommand{\DevHashLargeGainCleanLo}{$+$0.04} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\DevHashLargeGainCleanHi}{$+$0.37} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\DevHashLargeGainNoisy}{$+$0.29} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\DevHashLargeGainNoisyLo}{$-$0.02} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\DevHashLargeGainNoisyHi}{$+$0.59} % results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\DevHashNoisyExported}{40.6} % results/phase1/g1/byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100 (exported threshold)
