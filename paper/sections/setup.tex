@@ -12,7 +12,9 @@ clean text are within \ReproCleanMaxMacroDelta{} macro F1 points of the
 authors' results on \ReproLangs{} languages. The corrupted variant could
 not be rebuilt exactly; we use sacremoses \citep{koehn-etal-2007-moses}
 without HTML escaping, the build closest to the released results
-(Appendix~\ref{app:repro}), and score all systems on the same files. We
+(Appendix~\ref{app:repro}), and score all systems on the same files.
+This corruption removes punctuation and casing from written text; it does
+not simulate speech transcripts. We
 also report the SEPP-NLG surprise test set with its official scorer
 \citep{tuggener-aghaebrahimian-2021-sepp} and short sequences (sentence
 pairs and tweets). Like SaT's main table, we average over the

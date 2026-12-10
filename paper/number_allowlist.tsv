@@ -1,8 +1,4 @@
 literal	file	reason	source
-0.5	paper/sections/intro.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	PLAN.md line 18 (non-inferiority definition)
-1.0	paper/sections/intro.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	PLAN.md line 19
-256	paper/sections/intro.tex	SaT stride value discussed in the frontier comparison (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
-64	paper/sections/intro.tex	SaT default stride; stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid); src/microsplit/fastinfer.py
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
 512	paper/sections/method.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)

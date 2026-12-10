@@ -1,50 +1,68 @@
 \section{Introduction}
 
-Machine translation, retrieval and corpus construction split their
-input into sentences first. Rule-based segmenters are fast but rely on
-punctuation and casing, so they miss boundaries in transcripts and
-user-generated text. SaT \citep{frohmann-etal-2024-segment}, an
-XLM-R-based subword model trained to find boundaries with and without
-punctuation in \SatNumLanguages{} languages, is accurate without them,
-but slow.
-At its default settings it scores every token in up to eight overlapping
-windows, and its recommended three-layer model segments
-\SatDefaultOneThreadCps{} characters per second on one CPU thread.
+Machine translation, retrieval and corpus construction split their input
+into sentences first. Most segmenters split at punctuation, so they find
+almost no boundaries where punctuation and casing are missing. SaT
+\citep{frohmann-etal-2024-segment}, an XLM-R-based subword model, finds
+them without punctuation in \SatNumLanguages{} languages, but slowly: its
+three-layer model segments \SatDefaultOneThreadCps{} characters per
+second on one CPU thread at its default settings, and
+\SatQuantOneThreadCps{} once optimized for speed (\S\ref{sec:setup}).
 
-Much of that cost can be removed without changing the model: with a
-stride of 256 tokens instead of 64, 8-bit weights and batched inference,
-the three-layer model segments \SatQuantOneThreadCps{} characters per
-second on one thread, \SatOptSpeedupOverDefault{} times its library
-default. A speed-up is only meaningful against this optimized SaT, so all
-our comparisons use it (\S\ref{sec:setup}).
+We distil SaT into a student that reads UTF-8 bytes, needs no tokenizer
+and finds boundaries with dilated convolutions. A cap on its computation
+keeps it fast. Its extra capacity is a table of hashed byte $n$-gram
+embeddings that it looks up rather than multiplies. It segments
+\StudentOneThreadCps{} characters per second on one thread,
+\StudentSpeedupOneThread{} times the optimized SaT.
 
-We set out to match sat-3l-sm at ten times its optimized speed, with
-equal accuracy defined as non-inferiority: the lower bound of the 95\%
-confidence interval of the F1 difference above $-0.5$ points on clean
-text and above $-1.0$ points on text without punctuation and casing. We
-distil sat-3l-sm into a student that reads UTF-8 bytes, needs no
-tokenizer and finds boundaries with a stack of dilated convolutions.
-The speed target caps its computation, and a student of that size
-learns too little about where sentences end without punctuation. We
-therefore add capacity that costs memory instead of computation: a table
-of hashed byte $n$-gram embeddings that the model looks up rather than
-multiplies. The student segments \StudentOneThreadCps{} characters per
-second on one thread, \StudentSpeedupOneThread{} times the optimized
-SaT, and \StudentSpeedupFourThread{} times on four cores.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pareto_corrupted}
+\caption{Speed on one CPU thread (log scale) and test F1 without
+punctuation and casing, relative to the student (released seed), paired
+on each system's languages, with 95\% CIs. No system lies in the shaded
+region, faster and more accurate than the student. The clean-text panel
+is Figure~\ref{fig:pareto-clean} in the appendix.}
+\label{fig:pareto}
+\end{figure}
 
-The student does not reach SaT's accuracy: averaged over three seeds,
-its test F1 differs from SaT's by \TestCleanDiffMean{} points on clean
-text and by \TestCorrDiffMean{} without punctuation and casing, so we
-report a speed--accuracy trade-off. On clean text it is more accurate
-than \TestToolsBeatClean{} of \TestToolsCount{} common segmenters and
-less accurate than the others by up to \TestToolsLoseCleanGapMax{}
-points; without punctuation, where the rule-based tools find almost no
-boundaries, only \TestToolsLoseCorrNames{} is more accurate.
-On development data the hashed table raised F1 by \DevHashGainClean{}
-points on clean text and \DevHashGainNoisy{} without punctuation at
-\HashMacPct{}\% more computation; a larger teacher, a wider network and
-a larger table changed clean F1 less than two seeds of one model differ
-(\S\ref{sec:analysis}).
+Our claim concerns text without punctuation and casing, which SaT's
+benchmark builds from written text by removing both; it is not speech
+recognition output. On this text, across all \TestNumLangs{} languages
+and in each of three seeds, the student lies on the speed--accuracy
+Pareto frontier of the \ParetoSystemsCount{} systems we measured
+(Figure~\ref{fig:pareto}): every faster system is
+\ParetoFasterCorrGapMin{} to \ParetoFasterCorrGapMax{} F1 points less
+accurate, every more accurate one is at least
+\StudentSpeedupOverNnsplit{} times slower, and SaT's smallest model,
+sat-1l-sm, is both slower and less accurate (\S\ref{sec:results}).
 
-The model, an inference package and a reproduction command will be
-released upon publication.
+Two things do not hold. We set out to match SaT at ten times its
+optimized speed, and the student does not: averaged over the seeds, it is
+\TestCorrDiffMean{} F1 points below SaT without punctuation and
+\TestCleanDiffMean{} on clean text. On clean text it is also not on the
+frontier: \ParetoCleanDominatorsNames{} are both faster and more accurate
+on the languages they support. We adopted the frontier framing after
+seeing the test results; every configuration was fixed on development
+data beforehand, each ran on the test sets once, and nothing was selected
+on test (\S\ref{sec:setup}).
+
+Is a macro F1 of \TestStudentCorr{} useful? Fewer than half of the
+student's boundaries are correct, and it finds fewer than half of the
+true ones (precision \UseCorrPrecision{}, recall \UseCorrRecall{}), so it
+is no substitute for SaT where boundaries matter. It beats sat-1l-sm
+(\OneLTestCorr{} F1) in \UseBeatsOneLLangs{} of \UseCorrLangsCount{}
+languages, its worst language scores \UseCorrLangMin{}
+(\UseCorrLangMinName; sat-1l-sm's \UseOneLCorrLangMin), and half of its
+languages lie between \UseCorrLangQOne{} and \UseCorrLangQThree{}. At
+its speed or higher, the alternatives score at most
+\ParetoFasterCorrFoneMax{} F1, leaving such text almost unsegmented. The
+student is useful where an approximate split beats none and SaT's
+throughput is too low.
+
+On development data, the table moved F1 most: by \DevHashGainNoisy{}
+points without punctuation and \DevHashGainClean{} on clean text, at
+\HashMacPct\% more computation (\S\ref{sec:analysis}). The model, an
+inference package and a reproduction command will be released upon
+publication.

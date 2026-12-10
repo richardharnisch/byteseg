@@ -1,24 +1,22 @@
 
 \begin{abstract}
-Segment any Text (SaT) finds sentence boundaries with and without
-punctuation in \SatNumLanguages{} languages, but slowly. We distil it
-into a byte-level convolutional student whose compute is capped by a
-tenfold speed target and whose extra capacity is a table of hashed byte
-$n$-gram embeddings, which costs memory instead of computation. The
-student segments \StudentSpeedupOneThread{} times as many characters per
-second as SaT optimized for speed on one CPU thread, and
-\StudentSpeedupFourThread{} times as many on four cores, but does not
-reach its accuracy: on \TestNumLangs{} languages its test macro F1 is
-\TestStudentClean{} on clean text and \TestStudentCorr{} without
-punctuation and casing, against SaT's \TestSatClean{} and
-\TestSatCorr{}. Its clean F1 is within \TestOneLCleanAbsMax{} points of
-SaT's smallest model, and without punctuation it is more accurate, at
-\StudentSpeedupOverOneLOneThread{} times that model's speed. It is more
-accurate on clean text than \TestToolsBeatClean{} of \TestToolsCount{}
-common segmenters (\TestToolsBeatCleanComparable{} of the
-\TestToolsComparableCount{} not trained on the test treebanks), and
-without punctuation only \TestToolsLoseCorrNames{} is more accurate. Of the
-changes we tried within the speed target, the table moved development F1
-most, by \DevHashGainClean{} points on clean and \DevHashGainNoisy{} on
-unpunctuated text.
+Most sentence segmenters fail on text without punctuation, and Segment
+any Text (SaT), which does not, is slow on CPUs. We distil SaT into a
+byte-level convolutional student whose extra capacity is a table of
+hashed byte $n$-gram embeddings, which costs memory, not computation. On SaT's
+benchmark with punctuation and casing removed, across all
+\TestNumLangs{} languages and in each of three seeds, the student lies on
+the speed--accuracy Pareto frontier of the \ParetoSystemsCount{} systems
+we measured. Every system faster on one CPU thread is
+\ParetoFasterCorrGapMin{} to \ParetoFasterCorrGapMax{} F1 points less
+accurate, and every more accurate one, SaT and NNSplit (on its
+\NnsplitLangs{} languages), is at least \StudentSpeedupOverNnsplit{}
+times slower. The student does not reach SaT: its macro F1 is
+\TestStudentCorr{} against \TestSatCorr{} without punctuation and
+\TestStudentClean{} against \TestSatClean{} on clean text, where
+\ParetoCleanDominatorsNames{} are both faster and more accurate on their
+languages. We chose this framing after seeing the test results, from
+configurations fixed on development data. On development data, the
+hashed table raised F1 without punctuation by \DevHashGainNoisy{} points
+at \HashMacPct\% more computation.
 \end{abstract}

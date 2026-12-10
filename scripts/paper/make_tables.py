@@ -392,7 +392,7 @@ TABLE_VALIDATORS = {
     "repro": _validate_repro,
 }
 
-FIGURE_NAMES = ("speed_accuracy",)
+FIGURE_NAMES = ("speed_accuracy", "pareto")
 
 
 def _sha(obj) -> str:
@@ -1924,6 +1924,15 @@ def collect_input_paths(config: dict,
         add_timing("timing_latency", row.get("latency"))
     for row in speed_cfg.get("tools") or []:
         add_timing("timing", row.get("timing_t1"))
+    pareto = (config.get("figures") or {}).get("pareto") or {}
+    for row in pareto.get("sat", []):
+        add_timing("timing", row.get("timing_t1"))
+        if row.get("compare"):
+            add("compare", root / inp["compare_dir"] / row["compare"])
+    for row in pareto.get("tools", []):
+        add_timing("timing", row.get("timing_t1"))
+    if pareto.get("tools_gate"):
+        add("tools_gate", root / inp["tools_gate_dir"] / pareto["tools_gate"])
     fig = (config.get("figures") or {}).get("speed_accuracy") or {}
     for row in fig.get("tools", []):
         add_timing("timing", row.get("timing_t1"))

@@ -1,5 +1,15 @@
 \section*{Limitations}
 
+\paragraph{A claim chosen after the test results.}
+We set out to show that the student matches SaT at ten times its speed.
+That failed, and we adopted the frontier framing after seeing the test
+results. The configurations, the comparison systems and the speed
+protocol were fixed beforehand, and nothing was selected on test, but the
+claim itself was chosen knowing the results. The frontier is over the
+\ParetoSystemsCount{} systems we measured, on one laptop CPU and one
+thread; another segmenter or hardware could move it, and so could running
+several single-threaded tool processes side by side.
+
 \paragraph{Hardware.}
 All speed measurements come from one laptop CPU with four cores and AVX-512
 VNNI instructions. Ratios between models depend on the hardware: 8-bit

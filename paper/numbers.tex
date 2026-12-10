@@ -278,6 +278,49 @@
 \newcommand{\StrideSixtyFourNoisyLo}{$+$0.78} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.sacrene.ci_low x 100
 \newcommand{\StrideSixtyFourNoisyHi}{$+$1.16} % results/final/compare/dev/sat-3l-sm_s64_int8pc__vs__s256_int8pc.json: variants.sacrene.ci_high x 100
 
+% --- Pareto frontier (test, D43) -----------------------------------------
+\newcommand{\ParetoSystemsCount}{18} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: systems of figures.pareto (tools and SaT rows; the student not counted)
+\newcommand{\ParetoFasterCount}{9} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools of figures.pareto whose 1-thread chars_per_s_median exceeds the student's (results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json)
+\newcommand{\ParetoFasterRulesCount}{7} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: of those, kind 'rules' (figures.pareto.tools)
+\newcommand{\ParetoFasterStatCount}{2} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: of those, kind 'statistical'
+\newcommand{\ParetoFasterStatNames}{spaCy senter and spaCy xx\_sent\_ud} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: their display labels, slowest first
+\newcommand{\ParetoFasterCorrGapMin}{36.89} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over the faster tools and the seeds of rows[tool].corrupted.point x 100 (student minus tool) (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\ParetoFasterCorrGapMax}{45.97} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: max of the same (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\ParetoFasterCorrFoneMin}{0.10} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over the faster tools of rows[tool].corrupted.macro_b x 100 (the tool's own F1 on its languages)
+\newcommand{\ParetoFasterCorrFoneMax}{3.41} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: max of the same
+\newcommand{\ParetoFasterSlowestName}{spaCy senter} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: the slowest of the faster tools
+\newcommand{\ParetoFasterSlowestRatio}{2.2} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: its chars_per_s_median / the student's
+\newcommand{\ParetoSeedsOnFrontier}{3} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: seeds in which every faster tool has corrupted.point > 0 (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\ParetoMoreAccurateCount}{4} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: systems of figures.pareto with a negative corrupted point in some seed (student minus system)
+\newcommand{\NnsplitCorrGainMin}{5.67} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over the seeds of -rows[NNSplit].corrupted.point x 100 (NNSplit minus student) (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\NnsplitCorrGainMax}{6.86} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: max of the same (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\NnsplitLangs}{9} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: rows[NNSplit].n_langs
+\newcommand{\StudentSpeedupOverNnsplit}{2.2} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / NNSplit's (timing_d31)
+\newcommand{\ParetoCleanDominatorsCount}{4} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: faster tools with a negative clean point in some seed
+\newcommand{\ParetoCleanDominatorsNames}{anySeg, Punkt, Razdel and spaCy senter} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: their display labels (figures.pareto order)
+\newcommand{\ParetoCleanDomGapMin}{0.78} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over them and the seeds of -clean.point x 100 (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\ParetoCleanDomGapMax}{5.11} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: max of the same (and the seeds' p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\SatIntEightCorrGainMin}{20.19} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json: min over the seeds of -variants.corrupted.point x 100
+\newcommand{\SatIntEightCorrGainMax}{20.63} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json: max over the seeds of -variants.corrupted.point x 100
+\newcommand{\StudentSpeedupOverSatIntEight}{15.5} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of sat-3l-sm int8
+\newcommand{\SatFullThreeCorrGainMin}{12.26} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l_int8pc.json: min over the seeds of -variants.corrupted.point x 100
+\newcommand{\SatFullThreeCorrGainMax}{12.70} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l_int8pc.json: max over the seeds of -variants.corrupted.point x 100
+\newcommand{\StudentSpeedupOverSatFullThree}{17.6} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of sat-3l int8
+\newcommand{\StudentSpeedupOverSatFp}{39.9} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of sat-3l-sm fp32
+\newcommand{\UseCorrLangMedian}{43.0} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: median over languages of variants.corrupted.per_language.macro_a x 100 (seed 0)
+\newcommand{\UseCorrLangQOne}{35.7} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: lower quartile of the same (statistics.quantiles, n=4)
+\newcommand{\UseCorrLangQThree}{52.9} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: upper quartile of the same
+\newcommand{\UseCorrLangMin}{15.2} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: min of the same
+\newcommand{\UseCorrLangMinName}{Hausa} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: its language (ha)
+\newcommand{\UseCorrLangMax}{81.5} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: max of the same
+\newcommand{\UseCorrLangMaxName}{Korean} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: its language (ko)
+\newcommand{\UseCorrLangsCount}{81} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: languages in per_language
+\newcommand{\UseBeatsOneLLangs}{51} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: languages with per_language.macro_a >= macro_b (corrupted; student vs sat-1l-sm int8, seed 0)
+\newcommand{\UseOneLCorrLangMin}{1.4} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: min over languages of corrupted per_language.macro_b x 100 (sat-1l-sm int8)
+\newcommand{\OneLTestCorr}{42.02} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: variants.corrupted.macro_b x 100 (sat-1l-sm int8)
+\newcommand{\UseCorrPrecision}{45.58} % results/final/test: precision of the seed-0 corrupted cells: per-language mean over the datasets present, macro over the languages, x 100
+\newcommand{\UseCorrRecall}{46.86} % results/final/test: recall of the seed-0 corrupted cells: per-language mean over the datasets present, macro over the languages, x 100
+
 % --- Compute budget ------------------------------------------------------
 \newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded
 \newcommand{\ComputeCpuCoreHours}{76} % results/compute/budget.json: cpu_core_hours rounded

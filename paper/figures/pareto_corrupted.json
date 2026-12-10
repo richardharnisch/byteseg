@@ -1,0 +1,325 @@
+{
+ "figure": "pareto_corrupted",
+ "generator": "scripts/paper/make_figures.py",
+ "x_axis": {
+  "metric": "end-to-end characters per second",
+  "threads": 1,
+  "scale": "log"
+ },
+ "y_axis": {
+  "metric": "system macro F1 minus the student's, paired on the system's languages (points), with the 95% CI",
+  "split": "test",
+  "variant": "corrupted"
+ },
+ "figure_size_in": [
+  3.042777777777778,
+  2.3
+ ],
+ "student": {
+  "label": "Student",
+  "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+  "chars_per_s": 106628.29778591744
+ },
+ "region": {
+  "faster": [
+   "anySeg",
+   "Blingfire",
+   "Punkt",
+   "Razdel",
+   "Segtok",
+   "Syntok",
+   "spaCy sentencizer",
+   "spaCy senter",
+   "spaCy xx_sent_ud"
+  ],
+  "more_accurate": [
+   "sat-3l-sm",
+   "sat-3l-sm int8",
+   "sat-3l int8",
+   "NNSplit"
+  ],
+  "faster_and_more_accurate": [],
+  "student_on_frontier": true
+ },
+ "points": [
+  {
+   "group": "sat",
+   "label": "sat-3l-sm",
+   "system": "fastsat:sat-3l-sm:s256:fp32",
+   "chars_per_s": 2675.0608211401,
+   "diff": 20.5793,
+   "ci_lo": 20.3291,
+   "ci_hi": 20.8262,
+   "n_langs": 81
+  },
+  {
+   "group": "sat",
+   "label": "sat-3l-sm int8",
+   "system": "fastsat:sat-3l-sm:s256:int8pc",
+   "chars_per_s": 6860.064028661862,
+   "diff": 20.3609,
+   "ci_lo": 20.1221,
+   "ci_hi": 20.6005,
+   "n_langs": 81
+  },
+  {
+   "group": "sat",
+   "label": "sat-3l int8",
+   "system": "fastsat:sat-3l:s256:int8pc",
+   "chars_per_s": 6041.883595725072,
+   "diff": 12.4357,
+   "ci_lo": 12.2036,
+   "ci_hi": 12.6889,
+   "n_langs": 81
+  },
+  {
+   "group": "sat",
+   "label": "sat-1l-sm int8",
+   "system": "fastsat:sat-1l-sm:s256:int8pc",
+   "chars_per_s": 20029.24732954616,
+   "diff": -2.7355,
+   "ci_lo": -3.0474,
+   "ci_hi": -2.4482,
+   "n_langs": 81
+  },
+  {
+   "group": "rules",
+   "label": "anySeg",
+   "system": "tool:anyseg:default:anyseg-0.5.0",
+   "chars_per_s": 51505736.77413708,
+   "diff": -39.1612,
+   "ci_lo": -40.0004,
+   "ci_hi": -38.3431,
+   "n_langs": 2
+  },
+  {
+   "group": "rules",
+   "label": "Blingfire",
+   "system": "tool:blingfire:default:blingfire-0.1.8",
+   "chars_per_s": 6377942.886409249,
+   "diff": -43.8419,
+   "ci_lo": -44.0875,
+   "ci_hi": -43.5993,
+   "n_langs": 81
+  },
+  {
+   "group": "rules",
+   "label": "Punkt",
+   "system": "tool:punkt:pretrained:nltk-3.10.4",
+   "chars_per_s": 2600191.8411686462,
+   "diff": -43.8975,
+   "ci_lo": -44.2636,
+   "ci_hi": -43.5382,
+   "n_langs": 19
+  },
+  {
+   "group": "rules",
+   "label": "PySBD",
+   "system": "tool:pysbd:default:pysbd-0.3.4",
+   "chars_per_s": 46952.714272341604,
+   "diff": -47.9601,
+   "ci_lo": -48.4934,
+   "ci_hi": -47.4931,
+   "n_langs": 23
+  },
+  {
+   "group": "rules",
+   "label": "Razdel",
+   "system": "tool:razdel:default:razdel-0.5.0",
+   "chars_per_s": 8492898.022299463,
+   "diff": -37.5658,
+   "ci_lo": -38.8718,
+   "ci_hi": -36.3069,
+   "n_langs": 1
+  },
+  {
+   "group": "rules",
+   "label": "Segtok",
+   "system": "tool:segtok:default:segtok-1.5.11",
+   "chars_per_s": 1738612.5539370773,
+   "diff": -41.3463,
+   "ci_lo": -41.6062,
+   "ci_hi": -41.0986,
+   "n_langs": 81
+  },
+  {
+   "group": "rules",
+   "label": "Syntok",
+   "system": "tool:syntok:default:syntok-1.4.4",
+   "chars_per_s": 1566216.8664517186,
+   "diff": -43.9627,
+   "ci_lo": -44.21,
+   "ci_hi": -43.722,
+   "n_langs": 81
+  },
+  {
+   "group": "rules",
+   "label": "spaCy sentencizer",
+   "system": "tool:spacy:sentencizer:spacy-3.8.18",
+   "chars_per_s": 1777080.5852688695,
+   "diff": -45.9717,
+   "ci_lo": -46.2866,
+   "ci_hi": -45.6647,
+   "n_langs": 55
+  },
+  {
+   "group": "statistical",
+   "label": "spaCy senter",
+   "system": "tool:spacy:senter:spacy-3.8.18",
+   "chars_per_s": 238137.84741405444,
+   "diff": -38.9541,
+   "ci_lo": -39.6001,
+   "ci_hi": -38.3198,
+   "n_langs": 7
+  },
+  {
+   "group": "statistical",
+   "label": "spaCy xx_sent_ud",
+   "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+   "chars_per_s": 2287404.7556325183,
+   "diff": -43.7388,
+   "ci_lo": -43.9891,
+   "ci_hi": -43.4963,
+   "n_langs": 81
+  },
+  {
+   "group": "statistical",
+   "label": "Stanza",
+   "system": "tool:stanza:tokenize:stanza-1.15.1",
+   "chars_per_s": 15629.36447509947,
+   "diff": -40.9687,
+   "ci_lo": -41.5813,
+   "ci_hi": -40.3628,
+   "n_langs": 8
+  },
+  {
+   "group": "statistical",
+   "label": "UDPipe",
+   "system": "tool:udpipe:tokenize:ufal.udpipe-1.4.0.1",
+   "chars_per_s": 80856.42509487981,
+   "diff": -40.6783,
+   "ci_lo": -41.2826,
+   "ci_hi": -40.0742,
+   "n_langs": 8
+  },
+  {
+   "group": "statistical",
+   "label": "NNSplit",
+   "system": "tool:nnsplit:default:nnsplit-0.5.9-post0",
+   "chars_per_s": 47826.037023247045,
+   "diff": 5.67,
+   "ci_lo": 5.0672,
+   "ci_hi": 6.2641,
+   "n_langs": 9
+  },
+  {
+   "group": "statistical",
+   "label": "Ersatz",
+   "system": "tool:ersatz:default:ersatz-1.0.0",
+   "chars_per_s": 12814.87782148456,
+   "diff": -42.8875,
+   "ci_lo": -43.4602,
+   "ci_hi": -42.3295,
+   "n_langs": 8
+  }
+ ],
+ "missing": [],
+ "inputs": [
+  {
+   "name": "results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json",
+   "sha256": "a48db66596ed687946c11b3a7a53f094030889458bb331cc418d78a99ba374af"
+  },
+  {
+   "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+   "sha256": "e31eada1033c1d1e846ac3bf9b8c03abe4c6b47d6f87d2bc9303e352cb1c77a1"
+  },
+  {
+   "name": "results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4fp32__t1.json",
+   "sha256": "455ea80948c10e175a1200defd09269722f88d783ac5dfdc171e000636642f30"
+  },
+  {
+   "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json",
+   "sha256": "477020c5c303aaedf5816defeff8f0fba8713c7a29d0e99460717f725db6332b"
+  },
+  {
+   "name": "results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json",
+   "sha256": "2861e651f955f9409489d5e63927baaf9e8cbc11e734c5855ecfad84b498e362"
+  },
+  {
+   "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l_int8pc.json",
+   "sha256": "8e17579d9f6436e83df42d351c265516f6a7ac7dc2686878f496c565c5b8240e"
+  },
+  {
+   "name": "results/speed2/timing_d31/fastsat__sat-3l__s256b1int8pc__t1.json",
+   "sha256": "b20312d4517918b584114ddd05c1f3a6e4868fe314a4dff7b8373cd64a2a5753"
+  },
+  {
+   "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json",
+   "sha256": "493899dc7b8d6caf69ccdab601cc02d30292f19c1f7ff65a804bf0248b2e2f27"
+  },
+  {
+   "name": "results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t1.json",
+   "sha256": "e9fde553c8dbc7587998e974a1b607e9d218ef88cc866cb48da1a47b210e8108"
+  },
+  {
+   "name": "results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json",
+   "sha256": "9ec11b19578dd77616e30095617e259483360baace88617b6e5ce97b5b8da1af"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__anyseg__default__t1.json",
+   "sha256": "7d7007250ded05c909cf18c1cff0333a5d52eac4963725ec83cce68ee62ff93a"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__blingfire__default__t1.json",
+   "sha256": "bcc0479923f7fff197202525d05aa954d48099dbd00edd7ee6443d8beff90d29"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__punkt__pretrained__t1.json",
+   "sha256": "5295be57b098d6a96f5a1599cdba29b4805f8be57915e254a44a09dadd0cacef"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__pysbd__default__t1.json",
+   "sha256": "43dbf03f7bb26ebac700c6cf81ce674a34a780170c16e33313fafdeb59d782f5"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__razdel__default__t1.json",
+   "sha256": "4e7b4b182c8db648bc668b7efb43bcee9bc561c82aa6d036d14ddf528268a510"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__segtok__default__t1.json",
+   "sha256": "a2ed963da65632efc61e1c0a428ae7fd83c1bdb51d5b8940b49becc70a49e149"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__syntok__default__t1.json",
+   "sha256": "4a9f777ce9c72f7ebd29597d06484ff2a0dec79516ba74f27aa8b1dbf4639af3"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__spacy__sentencizer__t1.json",
+   "sha256": "520628a70cf572431d213804844f511fd911a02e92a35706fc6c07911fb2b126"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__spacy__senter__t1.json",
+   "sha256": "8ba48e33ab8a2e2f7ea68d26979269d0aa6d579aace27e36e6927480e54c57e3"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__spacy__xx_sent_ud__t1.json",
+   "sha256": "164c01bef464eb3e2739619de819d797dc21830e652e95b747df9917c0e7bb1e"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__stanza__tokenize__t1.json",
+   "sha256": "f90a4d0b2a2bc287f64d8e2571af913a271f18a9ba886fe2a5a995604cb3fb71"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__udpipe__tokenize__t1.json",
+   "sha256": "2f447c93ce80a9b87201eceb6e6e4206d8823bd5cc02afb54aef92cc7a4c3664"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__nnsplit__default__t1.json",
+   "sha256": "d2be4b4ef472f2df40dbeb082d6360c730bf12355d927b4896951f9d46bec639"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__ersatz__default__t1.json",
+   "sha256": "37b1dc72a64d5e889bbbe2be83ca1da61da39d0acbf2dd8595f76fe8170da120"
+  }
+ ]
+}

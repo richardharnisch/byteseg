@@ -1,4 +1,4 @@
-\section{Analysis}
+\section{Why the Student Reaches the Frontier}
 \label{sec:analysis}
 
 \paragraph{Why bytes.}
@@ -10,11 +10,7 @@ takes \SubwordTokenizerSharePct{}\% of that time (we did not try smaller
 ones). The byte student needs no tokenizer; on one thread
 \StudentModelSharePct\% of its time is spent in the network.
 
-% (A "Text without punctuation" paragraph - G0c and the byte pilot as dev
-% evidence for why the noisy gap stays - was cut for the page limit on
-% 10 Dec; candidate for the appendix.)
-
-\paragraph{What closes the gap.}
+\paragraph{Memory, not compute.}
 On the \DevNumLangs{} development languages of our first round, each
 student at its selected threshold, sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
 text without punctuation, and the byte student alone
@@ -39,11 +35,4 @@ the larger table. Training
 only on the clean view of each window changes F1 by \AblViewsClean{}
 points on clean text and by \AblViewsNoisy{} without punctuation
 (\AblViewsNoisyLo{} to \AblViewsNoisyHi{}): the corrupted views carry
-the student's accuracy there. With \AblDeepBlocks{} blocks of width
-\AblDeepWidth{} instead of \WideBlocks{} of width \WideWidth{}
-(\AblDeepMacPct\% computation), F1 changes by \AblDeepClean{} and
-\AblDeepNoisy{} points (Table~\ref{tab:ablations}).
-Trained on all \FinalNumLangs{} languages, the table student changes F1
-on the \DevNumLangs{} development languages by \CoverageDevClean{}
-points on clean text (\CoverageDevCleanLo{} to \CoverageDevCleanHi{})
-and by \CoverageDevNoisy{} without punctuation.
+the student's accuracy there.

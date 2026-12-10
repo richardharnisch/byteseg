@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import re
+import statistics
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -918,6 +919,264 @@ def onel_macros(root: Path) -> list[Macro]:
     return out
 
 
+# D43 (owner decision on item 8): the speed-accuracy Pareto claim. Every
+# number comes from the logged test cells' compare and tools-gate files of
+# the three seeds and the 1-thread timing records the final control file's
+# figures.pareto section names; the systems are the figure's own list, so
+# prose and figure cannot disagree about who is faster or more accurate.
+PARETO_LANG_NAMES = {"ha": "Hausa", "km": "Khmer", "ko": "Korean",
+                     "hi": "Hindi", "ig": "Igbo", "ka": "Georgian",
+                     "zh": "Chinese", "mr": "Marathi", "ta": "Tamil"}
+
+
+def _pareto_cfg(root: Path) -> dict:
+    import make_tables  # noqa: E402  (lazy: it imports this module)
+    rel = make_tables.CONFIG_OF_SPLIT["test"]
+    config = make_tables.load_config(root / rel)["config"]
+    return config
+
+
+def _seed_name(name: str, seed: int) -> str:
+    """The seed-0 file name the figure config names, for another seed."""
+    if "-s0__" not in name:
+        raise ValueError(f"{name}: the Pareto files must be the seed-0 "
+                         "ones (p2-hash-t3l-s0__...)")
+    return name.replace("-s0__", f"-s{seed}__")
+
+
+def pareto_macros(root: Path) -> list[Macro]:
+    import make_tables  # noqa: E402
+    topic = "Pareto frontier (test, D43)"
+    rel = make_tables.CONFIG_OF_SPLIT["test"]
+    if not (root / rel).is_file():
+        print(f"no {rel}; no Pareto macros", file=sys.stderr)
+        return []
+    config = _pareto_cfg(root)
+    fig = (config.get("figures") or {}).get("pareto")
+    if not fig:
+        print("no figures.pareto in the final control file; no Pareto "
+              "macros", file=sys.stderr)
+        return []
+    gate_rels = [FINAL_TOOLS_DIR / _seed_name(fig["tools_gate"], s)
+                 for s in range(3)]
+    sat_rels = {row["label"]: [FINAL_COMPARE_DIR /
+                               _seed_name(row["compare"], s)
+                               for s in range(3)]
+                for row in fig["sat"]}
+    needed = gate_rels + [r for rs in sat_rels.values() for r in rs]
+    if not all((root / r).is_file() for r in needed):
+        print("Pareto: not every seed's gate/compare file exists; no "
+              "macros", file=sys.stderr)
+        return []
+    stu_cps, stu_rel = _d31_cps(root, f"{STUDENT_TIMING}__t1")
+    gate_src = str(gate_rels[0])
+    also = " (and the seeds' " + ", ".join(r.name for r in gate_rels[1:]) \
+        + ")"
+    gates = [{r["tool"]: r for r in _read_json(root / g)["rows"]}
+             for g in gate_rels]
+    tools = []     # (label, kind, cps, per-seed {clean, corrupted} rows)
+    for trow in fig["tools"]:
+        cps, _ = _d31_cps(root, trow["timing_t1"])
+        rows = [g[trow["system"]] for g in gates]
+        tools.append((trow["label"], trow["kind"], cps, rows,
+                      trow["system"]))
+    sats = []
+    for row in fig["sat"]:
+        cps, _ = _d31_cps(root, row["timing_t1"])
+        docs = [_read_json(root / r)["variants"] for r in sat_rels[row["label"]]]
+        sats.append((row["label"], cps, docs))
+    corr = config["corrupted_variant"]
+
+    # student minus system, per seed, in points
+    def tool_diffs(rows, key):
+        return [100.0 * r[key]["point"] for r in rows]
+
+    def sat_diffs(docs, key):
+        return [100.0 * d[key]["point"] for d in docs]
+
+    faster = [t for t in tools if t[2] > stu_cps]
+    faster_sat = [s for s in sats if s[1] > stu_cps]
+    if faster_sat:
+        raise ValueError(f"a SaT row is faster than the student: "
+                         f"{[s[0] for s in faster_sat]}")
+    faster_gaps = [d for t in faster for d in tool_diffs(t[3], "corrupted")]
+    # the frontier, per seed: no faster system is more accurate
+    on_frontier = sum(
+        all(t[3][s]["corrupted"]["point"] > 0 for t in faster)
+        for s in range(3))
+    stat = [t for t in faster if t[1] == "statistical"]
+    slowest = min(faster, key=lambda t: t[2])
+    better_tools = [t for t in tools
+                    if any(d < 0 for d in tool_diffs(t[3], "corrupted"))]
+    better_sat = [s for s in sats
+                  if any(d < 0 for d in sat_diffs(s[2], corr))]
+    if any(t[2] > stu_cps for t in better_tools):
+        raise ValueError("a faster tool is more accurate without punctuation")
+    if [t[0] for t in better_tools] != ["NNSplit"]:
+        raise ValueError(f"the tools more accurate without punctuation are "
+                         f"{[t[0] for t in better_tools]}; the prose names "
+                         "NNSplit only")
+    nn = better_tools[0]
+    clean_dom = [t for t in faster
+                 if any(d < 0 for d in tool_diffs(t[3], "clean"))]
+    clean_dom_gaps = [-d for t in clean_dom for d in tool_diffs(t[3], "clean")]
+    labels = make_tables.table_config(config, "tools").get("labels", {})
+
+    def name(t):
+        return make_tables.tex_escape(labels.get(t[4], t[0]))
+
+    out = [
+        Macro("ParetoSystemsCount", str(len(tools) + len(sats)), gate_src,
+              "systems of figures.pareto (tools and SaT rows; the student "
+              "not counted)", topic),
+        Macro("ParetoFasterCount", str(len(faster)), gate_src,
+              "tools of figures.pareto whose 1-thread chars_per_s_median "
+              f"exceeds the student's ({stu_rel})", topic),
+        Macro("ParetoFasterRulesCount",
+              str(sum(t[1] == "rules" for t in faster)), gate_src,
+              "of those, kind 'rules' (figures.pareto.tools)", topic),
+        Macro("ParetoFasterStatCount", str(len(stat)), gate_src,
+              "of those, kind 'statistical'", topic),
+        Macro("ParetoFasterStatNames",
+              _and_list([name(t) for t in sorted(stat, key=lambda t: t[2])]),
+              gate_src, "their display labels, slowest first", topic),
+        Macro("ParetoFasterCorrGapMin", fmt_fixed(min(faster_gaps), 2),
+              gate_src, "min over the faster tools and the seeds of "
+              "rows[tool].corrupted.point x 100 (student minus tool)"
+              + also, topic),
+        Macro("ParetoFasterCorrGapMax", fmt_fixed(max(faster_gaps), 2),
+              gate_src, "max of the same" + also, topic),
+        Macro("ParetoFasterCorrFoneMin",
+              fmt_fixed(100 * min(t[3][0]["corrupted"]["macro_b"]
+                                  for t in faster), 2), gate_src,
+              "min over the faster tools of rows[tool].corrupted.macro_b "
+              "x 100 (the tool's own F1 on its languages)", topic),
+        Macro("ParetoFasterCorrFoneMax",
+              fmt_fixed(100 * max(t[3][0]["corrupted"]["macro_b"]
+                                  for t in faster), 2), gate_src,
+              "max of the same", topic),
+        Macro("ParetoFasterSlowestName", name(slowest), gate_src,
+              "the slowest of the faster tools", topic),
+        Macro("ParetoFasterSlowestRatio", fmt_float(slowest[2] / stu_cps, 1),
+              stu_rel, "its chars_per_s_median / the student's", topic),
+        Macro("ParetoSeedsOnFrontier", str(on_frontier), gate_src,
+              "seeds in which every faster tool has corrupted.point > 0"
+              + also, topic),
+        Macro("ParetoMoreAccurateCount",
+              str(len(better_tools) + len(better_sat)), gate_src,
+              "systems of figures.pareto with a negative corrupted point "
+              "in some seed (student minus system)", topic),
+        Macro("NnsplitCorrGainMin",
+              fmt_fixed(min(-d for d in tool_diffs(nn[3], "corrupted")), 2),
+              gate_src, "min over the seeds of -rows[NNSplit].corrupted."
+              "point x 100 (NNSplit minus student)" + also, topic),
+        Macro("NnsplitCorrGainMax",
+              fmt_fixed(max(-d for d in tool_diffs(nn[3], "corrupted")), 2),
+              gate_src, "max of the same" + also, topic),
+        Macro("NnsplitLangs", str(nn[3][0]["n_langs"]), gate_src,
+              "rows[NNSplit].n_langs", topic),
+        Macro("StudentSpeedupOverNnsplit", fmt_float(stu_cps / nn[2], 1),
+              stu_rel, "chars_per_s_median / NNSplit's (timing_d31)", topic),
+        Macro("ParetoCleanDominatorsCount", str(len(clean_dom)), gate_src,
+              "faster tools with a negative clean point in some seed",
+              topic),
+        Macro("ParetoCleanDominatorsNames",
+              _and_list([name(t) for t in clean_dom]), gate_src,
+              "their display labels (figures.pareto order)", topic),
+        Macro("ParetoCleanDomGapMin", fmt_fixed(min(clean_dom_gaps), 2),
+              gate_src, "min over them and the seeds of -clean.point x 100"
+              + also, topic),
+        Macro("ParetoCleanDomGapMax", fmt_fixed(max(clean_dom_gaps), 2),
+              gate_src, "max of the same" + also, topic),
+    ]
+    words = {"sat-3l-sm int8": "SatIntEight", "sat-3l int8": "SatFullThree",
+             "sat-1l-sm int8": None, "sat-3l-sm": None}
+    for label, cps, docs in sats:
+        word = words.get(label)
+        if word is None:
+            continue
+        src = str(sat_rels[label][0])
+        gains = [-d for d in sat_diffs(docs, corr)]
+        out += [
+            Macro(f"{word}CorrGainMin", fmt_fixed(min(gains), 2), src,
+                  f"min over the seeds of -variants.{corr}.point x 100", topic),
+            Macro(f"{word}CorrGainMax", fmt_fixed(max(gains), 2), src,
+                  f"max over the seeds of -variants.{corr}.point x 100",
+                  topic),
+            Macro(f"StudentSpeedupOver{word}", fmt_float(stu_cps / cps, 1),
+                  stu_rel, f"chars_per_s_median / that of {label}", topic),
+        ]
+    fp = [s for s in sats if s[0] == "sat-3l-sm"][0]
+    out.append(Macro("StudentSpeedupOverSatFp", fmt_float(stu_cps / fp[1], 1),
+                     stu_rel, "chars_per_s_median / that of sat-3l-sm fp32",
+                     topic))
+
+    # -- is 44.7 useful? the released seed, per language and P/R
+    ref_rel = sat_rels["sat-3l-sm"][0]
+    pl = _read_json(root / ref_rel)["variants"][corr]["per_language"]
+    f1 = {lang: 100.0 * v["macro_a"] for lang, v in pl.items()}
+    q1, _q2, q3 = statistics.quantiles(sorted(f1.values()), n=4)
+    lo = min(f1, key=f1.get)
+    hi = max(f1, key=f1.get)
+    for code in (lo, hi):
+        if code not in PARETO_LANG_NAMES:
+            raise ValueError(f"PARETO_LANG_NAMES needs a name for {code!r}")
+    one_rel = sat_rels["sat-1l-sm int8"][0]
+    one = _read_json(root / one_rel)["variants"][corr]["per_language"]
+    beats_one = sum(one[l]["macro_a"] >= one[l]["macro_b"] for l in one)
+    src = str(ref_rel)
+    out += [
+        Macro("UseCorrLangMedian", fmt_fixed(statistics.median(f1.values()), 1),
+              src, f"median over languages of variants.{corr}.per_language"
+              ".macro_a x 100 (seed 0)", topic),
+        Macro("UseCorrLangQOne", fmt_fixed(q1, 1), src,
+              "lower quartile of the same (statistics.quantiles, n=4)", topic),
+        Macro("UseCorrLangQThree", fmt_fixed(q3, 1), src,
+              "upper quartile of the same", topic),
+        Macro("UseCorrLangMin", fmt_fixed(f1[lo], 1), src,
+              "min of the same", topic),
+        Macro("UseCorrLangMinName", PARETO_LANG_NAMES[lo], src,
+              f"its language ({lo})", topic),
+        Macro("UseCorrLangMax", fmt_fixed(f1[hi], 1), src,
+              "max of the same", topic),
+        Macro("UseCorrLangMaxName", PARETO_LANG_NAMES[hi], src,
+              f"its language ({hi})", topic),
+        Macro("UseCorrLangsCount", str(len(f1)), src,
+              "languages in per_language", topic),
+        Macro("UseBeatsOneLLangs", str(beats_one), str(one_rel),
+              f"languages with per_language.macro_a >= macro_b "
+              f"({corr}; student vs sat-1l-sm int8, seed 0)", topic),
+        Macro("UseOneLCorrLangMin",
+              fmt_fixed(100.0 * min(v["macro_b"] for v in one.values()), 1),
+              str(one_rel), f"min over languages of {corr} per_language."
+              "macro_b x 100 (sat-1l-sm int8)", topic),
+        Macro("OneLTestCorr",
+              fmt_fixed(100.0 * _read_json(root / one_rel)["variants"][corr]
+                        ["macro_b"], 2), str(one_rel),
+              f"variants.{corr}.macro_b x 100 (sat-1l-sm int8)", topic),
+    ]
+    # precision and recall of the released seed, aggregated like F1
+    inputs = make_tables.resolve_inputs(config, root)
+    seed0 = config["students"]["seeds"][0]["system"]
+    per_lang = {"precision": [], "recall": []}
+    for lang in sorted(f1):
+        cells = [inputs.cell(seed0, lang, ds, corr)
+                 for ds in config["datasets"]]
+        cells = [c for c in cells if c is not None]
+        if not cells:
+            raise ValueError(f"no {corr} cell of {seed0} for {lang}")
+        for k in per_lang:
+            per_lang[k].append(statistics.mean(c[k] for c in cells))
+    cells_rel = config["inputs"]["cells_root"]
+    for k, word in (("precision", "Precision"), ("recall", "Recall")):
+        out.append(Macro(f"UseCorr{word}",
+                         fmt_fixed(100 * statistics.mean(per_lang[k]), 2),
+                         cells_rel, f"{k} of the seed-0 {corr} cells: "
+                         "per-language mean over the datasets present, "
+                         "macro over the languages, x 100", topic))
+    return out
+
+
 # D29's stride check (dev, 20 Phase-1 languages): sat-3l-sm int8pc at
 # SaT's default stride 64 against stride 256, paired (stride_dev6.sh, then
 # compare.py); emits nothing until the compare file exists.
@@ -1479,6 +1738,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += deep_cost_macros(root)
     macros += onel_macros(root)
     macros += stride_macros(root)
+    macros += pareto_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

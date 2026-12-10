@@ -89,7 +89,15 @@ characters where a treebank exists.
 \label{app:ablations}
 Table~\ref{tab:ablations} lists every development comparison of
 \S\ref{sec:analysis}, each paired over the same sentences of the
-\DevNumLangs{} development languages at its model's threshold.
+\DevNumLangs{} development languages at its model's threshold. With
+\AblDeepBlocks{} blocks of width \AblDeepWidth{} instead of
+\WideBlocks{} of width \WideWidth{} (\AblDeepMacPct\% computation), F1
+changes by \AblDeepClean{} and \AblDeepNoisy{} points. Trained on all
+\FinalNumLangs{} languages, the table student changes F1 on the
+\DevNumLangs{} development languages by \CoverageDevClean{} points on
+clean text (\CoverageDevCleanLo{} to \CoverageDevCleanHi{}) and by
+\CoverageDevNoisy{} without punctuation: one model of the same size
+spread over more languages loses some accuracy on each.
 \input{tables/ablations}
 
 \section{Additional baselines}
@@ -99,6 +107,24 @@ the languages that segmenter supports, and Table~\ref{tab:speed} gives the
 throughput of every timed system.
 \input{tables/tools}
 \input{tables/speed}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pareto_clean}
+\caption{As Figure~\ref{fig:pareto}, on clean text. The four tools in
+the shaded region are faster and more accurate than the student on their
+languages.}
+\label{fig:pareto-clean}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/speed_accuracy}
+\caption{Absolute test macro F1 against speed on one thread for the
+systems that cover all \TestNumLangs{} languages: the SaT
+configurations, the student and the four language-independent tools.}
+\label{fig:absolute}
+\end{figure}
 
 \paragraph{Training data of the baselines.}
 Several tools were trained on data that overlaps with the test sets, so

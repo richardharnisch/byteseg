@@ -153,3 +153,140 @@ def test_committed_figure_matches_the_manifest():
     failures, ok = check_numbers.check_generated(REPO / "paper", REPO)
     assert failures == []
     assert any("speed_accuracy.pdf matches" in line for line in ok)
+    assert any("pareto_corrupted.pdf matches" in line for line in ok)
+    assert any("pareto_clean.pdf matches" in line for line in ok)
+
+
+# -- the Pareto figure (D43) -------------------------------------------------
+
+def _rec(label, cps, clean, corr, group="rules"):
+    def entry(d):
+        return {"diff": d, "ci_lo": d - 0.1, "ci_hi": d + 0.1, "n_langs": 3}
+    return {"group": group, "label": label, "system": label,
+            "chars_per_s": cps, "clean": entry(clean),
+            "corrupted": entry(corr)}
+
+
+def test_pareto_region_rule():
+    """The shaded region holds exactly the systems that are faster than
+    the student AND more accurate (difference > 0); the student is on a
+    panel's frontier exactly when that set is empty.  Worked by hand:
+    a faster, better tool dominates; a faster, worse one and a slower,
+    better one do not."""
+    student = _rec("Student", 100.0, 0.0, 0.0, group="student")
+    records = [_rec("fast-worse", 1000.0, -5.0, -40.0),
+               _rec("slow-better", 10.0, 9.0, 20.0, group="sat"),
+               _rec("fast-better-clean", 500.0, 1.0, -38.0)]
+    corr = make_figures.pareto_region(records, student, "corrupted")
+    assert corr["faster"] == ["fast-worse", "fast-better-clean"]
+    assert corr["more_accurate"] == ["slow-better"]
+    assert corr["faster_and_more_accurate"] == []
+    assert corr["student_on_frontier"] is True
+    clean = make_figures.pareto_region(records, student, "clean")
+    assert clean["faster_and_more_accurate"] == ["fast-better-clean"]
+    assert clean["student_on_frontier"] is False
+
+
+def test_pareto_variant_entry_flips_the_sign():
+    """compare.py and tools_gate.py store student MINUS system; the figure
+    plots system minus student, so the point and the CI bounds swap and
+    change sign."""
+    e = make_figures._pareto_variant_entry(
+        {"point": -0.2058, "ci_low": -0.2083, "ci_high": -0.2033},
+        "corrupted", "test")
+    assert e == {"diff": 20.58, "ci_lo": 20.33, "ci_hi": 20.83}
+
+
+@pytest.fixture(scope="module")
+def final_pareto(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("final_pareto")
+    config = build_final_fixture(tmp)
+    entries = make_figures.generate_pareto(config, tmp, tmp / "figures")
+    sidecars = {k: json.loads((tmp / "figures" / f"pareto_{k}.json")
+                              .read_text(encoding="utf-8"))
+                for k in ("corrupted", "clean")}
+    return tmp, config, entries, sidecars
+
+
+def test_pareto_entries_and_sidecar(final_pareto):
+    """Two PDFs with sidecars; every point carries its paired difference
+    (system minus student, from the compare/gate files) and CI; the SaT
+    rows come from the timed seed's compare files; configured systems
+    without a gate row or timing are listed in 'missing' with a reason."""
+    tmp, config, entries, sidecars = final_pareto
+    assert [e["path"] for e in entries] == [
+        "paper/figures/pareto_corrupted.pdf",
+        "paper/figures/pareto_clean.pdf"]
+    side = sidecars["corrupted"]
+    assert side["x_axis"]["threads"] == 1
+    assert side["y_axis"]["variant"] == config["corrupted_variant"]
+    sat = {p["label"]: p for p in side["points"] if p["group"] == "sat"}
+    assert set(sat) == {r["label"] for r in
+                        config["figures"]["pareto"]["sat"]}
+    ref = json.loads((tmp / "results/final/compare" /
+                      config["figures"]["pareto"]["sat"][0]["compare"])
+                     .read_text(encoding="utf-8"))
+    point = ref["variants"]["corrupted"]["point"]
+    first = sat[config["figures"]["pareto"]["sat"][0]["label"]]
+    assert first["diff"] == pytest.approx(-100.0 * point, abs=1e-3)
+    assert first["ci_lo"] <= first["diff"] <= first["ci_hi"]
+    for m in side["missing"]:
+        assert m["reason"]
+    assert set(side["region"]) == {"faster", "more_accurate",
+                                   "faster_and_more_accurate",
+                                   "student_on_frontier"}
+
+
+def test_pareto_pdf_is_byte_deterministic(final_pareto):
+    tmp, config, _entries, _sidecars = final_pareto
+    out1, out2 = tmp / "p1", tmp / "p2"
+    make_figures.generate_pareto(config, tmp, out1)
+    make_figures.generate_pareto(config, tmp, out2)
+    for name in ("pareto_corrupted", "pareto_clean"):
+        assert (out1 / f"{name}.pdf").read_bytes() == \
+            (out2 / f"{name}.pdf").read_bytes()
+        assert (out1 / f"{name}.json").read_bytes() == \
+            (out2 / f"{name}.json").read_bytes()
+
+
+def _text_boxes(fig):
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    out = []
+    for t in fig.findobj(matplotlib.text.Text):
+        if not t.get_text().strip() or not t.get_visible():
+            continue
+        box = t.get_window_extent(renderer)
+        if box.width > 1.5 and box.height > 1.5:
+            out.append((t.get_text(), box))
+    return out
+
+
+def test_real_pareto_layout():
+    """On the committed result files (the paper's own figure): no text
+    element overlaps another, every annotation stays inside the axes, and
+    without punctuation the shaded region is empty (the paper's claim)
+    while on clean text it is not (the paper says which tools)."""
+    config = mt.load_config(REPO / "paper" / "tables_config_final.json")[
+        "config"]
+    built = make_figures.build_pareto(config, REPO)
+    try:
+        for key, (fig, sidecar) in built.items():
+            boxes = _text_boxes(fig)
+            for i in range(len(boxes)):
+                for j in range(i + 1, len(boxes)):
+                    assert not boxes[i][1].overlaps(boxes[j][1]), (
+                        f"{key}: {boxes[i][0]!r} overlaps {boxes[j][0]!r}")
+            ax = fig.axes[0]
+            axbox = ax.get_window_extent()
+            for ann in ax.texts:
+                b = ann.get_window_extent()
+                assert axbox.x0 <= b.x0 and b.x1 <= axbox.x1 and \
+                    axbox.y0 <= b.y0 and b.y1 <= axbox.y1, (
+                        f"{key}: {ann.get_text()!r} leaves the axes")
+            assert sidecar["missing"] == []
+        assert built["corrupted"][1]["region"]["student_on_frontier"]
+        assert not built["clean"][1]["region"]["student_on_frontier"]
+    finally:
+        for fig, _s in built.values():
+            make_figures.plt.close(fig)

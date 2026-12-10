@@ -452,6 +452,227 @@
      "label": "SaT library default",
      "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"
     }
+   },
+   "pareto": {
+    "comment": "D43: the main figure. y = system macro F1 minus the timed student seed's, paired on the system's languages, with the 95% CI; x = chars/s at 1 thread. annotate: per panel, label -> [dx, dy, ha] offsets in points.",
+    "threads_for_x": 1,
+    "student_seed": 0,
+    "student_label": "Student",
+    "tools_gate": "p2-hash-t3l-s0__tools_gate.json",
+    "titles": {
+     "corrupted": "Without punctuation and casing",
+     "clean": "Clean text"
+    },
+    "y_label": "F1 minus the student's (points)",
+    "region_label": "faster and more accurate\nthan the student",
+    "group_labels": {
+     "student": "Student",
+     "sat": "SaT",
+     "rules": "Rule-based tools",
+     "statistical": "Statistical tools"
+    },
+    "sat": [
+     {
+      "system": "fastsat:sat-3l-sm:s256:fp32",
+      "label": "sat-3l-sm",
+      "compare": "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1"
+     },
+     {
+      "system": "fastsat:sat-3l-sm:s256:int8pc",
+      "label": "sat-3l-sm int8",
+      "compare": "p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json",
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1"
+     },
+     {
+      "system": "fastsat:sat-3l:s256:int8pc",
+      "label": "sat-3l int8",
+      "compare": "p2-hash-t3l-s0__vs__sat-3l_int8pc.json",
+      "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1"
+     },
+     {
+      "system": "fastsat:sat-1l-sm:s256:int8pc",
+      "label": "sat-1l-sm int8",
+      "compare": "p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json",
+      "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1"
+     }
+    ],
+    "tools": [
+     {
+      "system": "tool:anyseg:default:anyseg-0.5.0",
+      "label": "anySeg",
+      "timing_t1": "tool__anyseg__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:blingfire:default:blingfire-0.1.8",
+      "label": "Blingfire",
+      "timing_t1": "tool__blingfire__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:punkt:pretrained:nltk-3.10.4",
+      "label": "Punkt",
+      "timing_t1": "tool__punkt__pretrained__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:pysbd:default:pysbd-0.3.4",
+      "label": "PySBD",
+      "timing_t1": "tool__pysbd__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:razdel:default:razdel-0.5.0",
+      "label": "Razdel",
+      "timing_t1": "tool__razdel__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:segtok:default:segtok-1.5.11",
+      "label": "Segtok",
+      "timing_t1": "tool__segtok__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:syntok:default:syntok-1.4.4",
+      "label": "Syntok",
+      "timing_t1": "tool__syntok__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:spacy:sentencizer:spacy-3.8.18",
+      "label": "spaCy sentencizer",
+      "timing_t1": "tool__spacy__sentencizer__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:spacy:senter:spacy-3.8.18",
+      "label": "spaCy senter",
+      "timing_t1": "tool__spacy__senter__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+      "label": "spaCy xx_sent_ud",
+      "timing_t1": "tool__spacy__xx_sent_ud__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:stanza:tokenize:stanza-1.15.1",
+      "label": "Stanza",
+      "timing_t1": "tool__stanza__tokenize__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:udpipe:tokenize:ufal.udpipe-1.4.0.1",
+      "label": "UDPipe",
+      "timing_t1": "tool__udpipe__tokenize__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:nnsplit:default:nnsplit-0.5.9-post0",
+      "label": "NNSplit",
+      "timing_t1": "tool__nnsplit__default__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:ersatz:default:ersatz-1.0.0",
+      "label": "Ersatz",
+      "timing_t1": "tool__ersatz__default__t1",
+      "kind": "statistical"
+     }
+    ],
+    "annotate": {
+     "corrupted": {
+      "Student": [
+       5,
+       -6,
+       "left"
+      ],
+      "sat-3l-sm": [
+       2,
+       7,
+       "left"
+      ],
+      "sat-3l-sm int8": [
+       5,
+       -2,
+       "left"
+      ],
+      "sat-3l int8": [
+       5,
+       0,
+       "left"
+      ],
+      "sat-1l-sm int8": [
+       0,
+       -8,
+       "center"
+      ],
+      "NNSplit": [
+       5,
+       0,
+       "left"
+      ]
+     },
+     "clean": {
+      "Student": [
+       5,
+       -6,
+       "left"
+      ],
+      "sat-3l-sm": [
+       2,
+       7,
+       "left"
+      ],
+      "sat-3l-sm int8": [
+       5,
+       -2,
+       "left"
+      ],
+      "sat-3l int8": [
+       0,
+       7,
+       "center"
+      ],
+      "sat-1l-sm int8": [
+       0,
+       -7,
+       "center"
+      ],
+      "NNSplit": [
+       5,
+       -1,
+       "left"
+      ],
+      "Punkt": [
+       0,
+       6,
+       "center"
+      ],
+      "anySeg": [
+       0,
+       6,
+       "center"
+      ],
+      "Razdel": [
+       0,
+       6,
+       "center"
+      ],
+      "spaCy senter": [
+       0,
+       7,
+       "center"
+      ]
+     }
+    },
+    "height_in": {
+     "corrupted": 2.3,
+     "clean": 2.9
+    }
    }
   }
  }

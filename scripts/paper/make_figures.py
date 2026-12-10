@@ -18,8 +18,23 @@ SaT's library default is drawn as a vertical dashed line labelled with
 its throughput only (it has no accuracy cells); a missing timing record
 omits the point and is listed in the sidecar JSON's 'missing' field.
 
-The PDF is deterministic (fixed metadata, Type 42 fonts embedded, no
-Type 3), so check_numbers.py can regenerate it and compare byte for
+The second figure, ``pareto`` (D43, 10 Dec), is the paper's main figure:
+one PDF per variant (pareto_corrupted.pdf, pareto_clean.pdf), x = end-to-
+end throughput at 1 thread (log scale), y = each system's macro F1 MINUS
+the timed student seed's, paired on the languages that system supports,
+with its 95% CI (compare.py files for the SaT rows, the tools-gate file of
+the timed seed for the tools).  Paired differences rather than absolute
+macros, because the tools cover different subsets of the languages: an
+absolute macro over a tool's languages is not comparable with the
+student's macro over all of them.  The student sits at (its throughput,
+0); the region "faster and more accurate than the student" (x above the
+student's throughput, y above 0) is shaded, so the student is on the
+speed-accuracy Pareto frontier of a panel exactly when no point lies in
+that region.  The sidecar records every plotted value, the region's
+members and every configured system without a point.
+
+The PDFs are deterministic (fixed metadata, Type 42 fonts embedded, no
+Type 3), so check_numbers.py can regenerate them and compare byte for
 byte.  The page is exactly the ACL \\columnwidth wide (219.08 pt, the
 acl.sty of this repository: a4paper, 2.5 cm margins, 0.6 cm column
 separation) and capped in height.
@@ -302,8 +317,24 @@ def build_figure(config: dict, root: Path):
 
 
 def generate_figure(config: dict, root: Path, out_dir: Path) -> list[dict]:
-    """Build the figure, write PDF and sidecar into out_dir, return the
-    manifest entries (paths relative to the repo root)."""
+    """Build every figure the config names (speed_accuracy, pareto), write
+    the PDFs and sidecars into out_dir, return the manifest entries (paths
+    relative to the repo root)."""
+    figures = config.get("figures") or {}
+    if not figures:
+        raise ValueError("config figures: no figure configured")
+    entries: list[dict] = []
+    if FIGURE_NAME in figures:
+        entries += _generate_speed_accuracy(config, root, out_dir)
+    if PARETO_NAME in figures:
+        entries += generate_pareto(config, root, out_dir)
+    return entries
+
+
+def _generate_speed_accuracy(config: dict, root: Path,
+                             out_dir: Path) -> list[dict]:
+    """The speed_accuracy figure (absolute macro F1 of the systems that
+    cover all the config's languages)."""
     fig, sidecar = build_figure(config, root)
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = out_dir / f"{FIGURE_NAME}.pdf"
@@ -319,6 +350,295 @@ def generate_figure(config: dict, root: Path, out_dir: Path) -> list[dict]:
         "sha256": mt._sha(pdf_path.read_bytes()),
         "sidecar_sha256": mt._sha(sidecar_text.encode("utf-8")),
     }]
+
+
+# -- the Pareto figure (D43) -----------------------------------------------
+
+PARETO_NAME = "pareto"
+PARETO_FILES = {"corrupted": "pareto_corrupted", "clean": "pareto_clean"}
+PARETO_HEIGHT_IN = 2.3
+PARETO_SIZE_IN = (FIGURE_WIDTH_PT / PT_PER_IN, PARETO_HEIGHT_IN)
+# marker per group; tools are split by kind (rule-based or statistical)
+PARETO_STYLES = {
+    "student": {"marker": "*", "color": "tab:orange", "open": False,
+                "size": 8},
+    "sat": {"marker": "o", "color": "tab:blue", "open": True, "size": 4},
+    "rules": {"marker": "s", "color": "tab:green", "open": True, "size": 3.5},
+    "statistical": {"marker": "D", "color": "tab:purple", "open": False,
+                    "size": 3.2},
+}
+PARETO_ORDER = ("student", "sat", "rules", "statistical")
+PARETO_KINDS = ("rules", "statistical")
+
+
+def pareto_size_in(fig_cfg: dict, key: str) -> tuple[float, float]:
+    """The ACL column width and the panel's height (figures.pareto.
+    height_in.<variant>, default PARETO_HEIGHT_IN)."""
+    height = float((fig_cfg.get("height_in") or {}).get(key,
+                                                         PARETO_HEIGHT_IN))
+    return (FIGURE_WIDTH_PT / PT_PER_IN, height)
+
+
+def _pareto_variant_entry(doc: dict, key: str, where: str) -> dict:
+    """y and its CI (system minus student, points) from a variant block
+    whose point/ci are student minus system (fractions)."""
+    for field in ("point", "ci_low", "ci_high"):
+        if not isinstance(doc.get(field), (int, float)):
+            raise ValueError(f"{where}: variant {key!r} has no numeric "
+                             f"{field!r}")
+    return {"diff": round(-100.0 * doc["point"], 4),
+            "ci_lo": round(-100.0 * doc["ci_high"], 4),
+            "ci_hi": round(-100.0 * doc["ci_low"], 4)}
+
+
+def collect_pareto(fig_cfg: dict, config: dict, inputs: mt.Inputs
+                   ) -> tuple[list[dict], list[dict], dict]:
+    """The plotted systems (one record each: label, group, chars/s at 1
+    thread, and per variant the paired difference to the student with its
+    CI and the language count), the configured systems without a point
+    (with the reason), and the student record."""
+    corrupted = config["corrupted_variant"]
+    seeds = config["students"]["seeds"]
+    idx = int(fig_cfg.get("student_seed", 0))
+    if not 0 <= idx < len(seeds):
+        raise ValueError(f"figures.pareto.student_seed {idx} is not a seed "
+                         f"index (0..{len(seeds) - 1})")
+    seed = seeds[idx]
+    stu_id = seed["system"]
+    if not seed.get("timing_t1"):
+        raise ValueError(f"figures.pareto: the student seed {idx} names no "
+                         "timing_t1 record (the plotted seed must be timed)")
+    stu_cps = mt._cps(inputs.timing(seed["timing_t1"]),
+                      "the Pareto figure's student timing")
+    zero = {"diff": 0.0, "ci_lo": 0.0, "ci_hi": 0.0,
+            "n_langs": len(config["langs"])}
+    student = {"group": "student",
+               "label": fig_cfg.get("student_label", "Student"),
+               "system": stu_id, "chars_per_s": stu_cps,
+               "clean": dict(zero), "corrupted": dict(zero)}
+    records: list[dict] = []
+    missing: list[dict] = []
+
+    for row in fig_cfg.get("sat", []):
+        label = row.get("label") or row["system"]
+        try:
+            doc = inputs.compare(row["compare"])
+        except ValueError as e:
+            missing.append({"group": "sat", "label": label,
+                            "system": row["system"], "reason": str(e)})
+            continue
+        where = f"compare {row['compare']}"
+        if doc.get("a") != stu_id or doc.get("b") != row["system"]:
+            raise ValueError(f"{where}: compares {doc.get('a')!r} with "
+                             f"{doc.get('b')!r}, the figure needs "
+                             f"{stu_id!r} vs {row['system']!r}")
+        if doc.get("partial"):
+            raise ValueError(f"{where}: a partial comparison (not every "
+                             "language); the figure needs the full grid")
+        variants = doc.get("variants") or {}
+        timing = inputs.timing_optional(row.get("timing_t1"))
+        if timing is None:
+            missing.append({"group": "sat", "label": label,
+                            "system": row["system"],
+                            "reason": f"no timing record for id "
+                            f"{row.get('timing_t1')!r}"})
+            continue
+        rec = {"group": "sat", "label": label, "system": row["system"],
+               "chars_per_s": mt._cps(timing, f"the timing of {label}")}
+        for key, vname in (("clean", mt.CLEAN), ("corrupted", corrupted)):
+            if vname not in variants:
+                raise ValueError(f"{where}: no variant {vname!r} (its "
+                                 f"variants are {sorted(variants)})")
+            rec[key] = _pareto_variant_entry(variants[vname], vname, where)
+            rec[key]["n_langs"] = int(doc.get("n_compared_langs")
+                                      or len(doc.get("compared_langs", [])))
+        records.append(rec)
+
+    gate = inputs.tools_gate(fig_cfg["tools_gate"])
+    if gate.get("student") != stu_id:
+        raise ValueError(f"tools gate {fig_cfg['tools_gate']}: student "
+                         f"{gate.get('student')!r}, the figure plots "
+                         f"{stu_id!r}")
+    by_tool = {r["tool"]: r for r in gate.get("rows", [])}
+    for trow in fig_cfg.get("tools", []):
+        sid = trow["system"]
+        label = trow.get("label") or sid
+        kind = trow.get("kind")
+        if kind not in PARETO_KINDS:
+            raise ValueError(f"figures.pareto.tools: {label!r} needs kind "
+                             f"one of {PARETO_KINDS}, not {kind!r}")
+        row = by_tool.get(sid)
+        if row is None:
+            missing.append({"group": kind, "label": label, "system": sid,
+                            "reason": "not in the tools-gate file "
+                            f"{fig_cfg['tools_gate']}"})
+            continue
+        timing = inputs.timing_optional(trow.get("timing_t1"))
+        if timing is None:
+            missing.append({"group": kind, "label": label, "system": sid,
+                            "reason": f"no timing record for id "
+                            f"{trow.get('timing_t1')!r}"})
+            continue
+        rec = {"group": kind, "label": label, "system": sid,
+               "chars_per_s": mt._cps(timing, f"the timing of {label}")}
+        where = f"tools gate {fig_cfg['tools_gate']} ({label})"
+        for key in ("clean", "corrupted"):
+            block = row.get(key) if key in row else row.get(corrupted)
+            if not isinstance(block, dict):
+                raise ValueError(f"{where}: no {key!r} block")
+            rec[key] = _pareto_variant_entry(block, key, where)
+            rec[key]["n_langs"] = int(row.get("n_langs")
+                                      or len(row.get("langs", [])))
+        records.append(rec)
+    return records, missing, student
+
+
+def pareto_region(records: list[dict], student: dict, key: str) -> dict:
+    """The systems faster than the student, and which of them are also
+    more accurate (the shaded region; empty = the student is on this
+    panel's frontier), plus the more accurate ones (all slower when the
+    region is empty)."""
+    faster = [r for r in records if r["chars_per_s"] > student["chars_per_s"]]
+    better = [r for r in records if r[key]["diff"] > 0]
+    dominating = [r["label"] for r in faster if r[key]["diff"] > 0]
+    return {"faster": [r["label"] for r in faster],
+            "more_accurate": [r["label"] for r in better],
+            "faster_and_more_accurate": dominating,
+            "student_on_frontier": not dominating}
+
+
+def render_pareto(fig_cfg: dict, records: list[dict], student: dict,
+                  key: str) -> "matplotlib.figure.Figure":
+    """One panel at the ACL column width: the paired differences against
+    throughput, the shaded region, the labelled points the config names
+    (with their offsets), and the legend below the axes."""
+    plt.rcParams.update({
+        "pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 7,
+        "axes.titlesize": 8, "axes.labelsize": 7, "legend.fontsize": 6,
+        "xtick.labelsize": 6, "ytick.labelsize": 6, "axes.linewidth": 0.6,
+        "grid.linewidth": 0.4, "legend.frameon": False,
+    })
+    fig, ax = plt.subplots(figsize=pareto_size_in(fig_cfg, key),
+                           constrained_layout=True)
+    pts = records + [student]
+    xs = [p["chars_per_s"] for p in pts]
+    ys_lo = [p[key]["ci_lo"] for p in pts]
+    ys_hi = [p[key]["ci_hi"] for p in pts]
+    xlo, xhi = min(xs) / 2.0, max(xs) * 2.0
+    span = max(ys_hi) - min(ys_lo)
+    ylo, yhi = min(ys_lo) - 0.08 * span, max(ys_hi) + 0.12 * span
+    ax.set_xscale("log")
+    ax.set_xlim(xlo, xhi)
+    ax.set_ylim(ylo, yhi)
+    sx = student["chars_per_s"]
+    ax.fill_between([sx, xhi], [0, 0], [yhi, yhi], color="0.85",
+                    linewidth=0, zorder=0)
+    ax.axhline(0, color="0.55", linewidth=0.5, zorder=1)
+    ax.axvline(sx, color="0.55", linewidth=0.5, zorder=1)
+    region = fig_cfg.get("region_label")
+    if region:
+        ax.text(xhi / 1.15, yhi - 0.04 * span, region, ha="right", va="top",
+                fontsize=5.5, style="italic", color="0.3")
+    labels = fig_cfg.get("group_labels", {})
+    for gname in PARETO_ORDER:
+        group = [p for p in pts if p["group"] == gname]
+        if not group:
+            continue
+        st = PARETO_STYLES[gname]
+        x = [p["chars_per_s"] for p in group]
+        y = [p[key]["diff"] for p in group]
+        err = [[p[key]["diff"] - p[key]["ci_lo"] for p in group],
+               [p[key]["ci_hi"] - p[key]["diff"] for p in group]]
+        ax.errorbar(x, y, yerr=err, linestyle="none", marker=st["marker"],
+                    markersize=st["size"], markeredgewidth=0.7,
+                    markerfacecolor="none" if st["open"] else st["color"],
+                    markeredgecolor=st["color"], ecolor=st["color"],
+                    elinewidth=0.6, capsize=0, zorder=3,
+                    label=labels.get(gname, gname))
+    offsets = (fig_cfg.get("annotate") or {}).get(key, {})
+    for p in pts:
+        off = offsets.get(p["label"])
+        if off is None:
+            continue
+        dx, dy, ha = off
+        ax.annotate(p["label"], (p["chars_per_s"], p[key]["diff"]),
+                    xytext=(dx, dy), textcoords="offset points", ha=ha,
+                    va="center", fontsize=5.5, zorder=4)
+    ax.set_title(fig_cfg.get("titles", {}).get(key, key), fontsize=8)
+    ax.set_xlabel(f"chars/s ({int(fig_cfg.get('threads_for_x', 1))} thread)")
+    ax.set_ylabel(fig_cfg.get("y_label", "F1 minus the student's (points)"))
+    ax.grid(True, which="major", linewidth=0.3, alpha=0.4)
+    ax.set_axisbelow(True)
+    ax.set_xticks([10.0 ** k
+                   for k in range(math.floor(math.log10(xlo)),
+                                  math.ceil(math.log10(xhi)) + 1)
+                   if xlo <= 10.0 ** k <= xhi])
+    ax.set_yticks([t for t in ax.get_yticks() if ylo <= t <= yhi])
+    handles, hlabels = ax.get_legend_handles_labels()
+    fig.legend(handles, hlabels, loc="outside lower center", ncol=4,
+               handletextpad=0.2, columnspacing=0.8)
+    return fig
+
+
+def build_pareto(config: dict, root: Path) -> dict:
+    """Resolve the inputs and render both panels in memory; returns
+    {variant: (figure, sidecar)}."""
+    fig_cfg = config["figures"][PARETO_NAME]
+    inputs = mt.resolve_inputs(config, root)
+    records, missing, student = collect_pareto(fig_cfg, config, inputs)
+    out = {}
+    for key in ("corrupted", "clean"):
+        fig = render_pareto(fig_cfg, records, student, key)
+        sidecar = {
+            "figure": PARETO_FILES[key],
+            "generator": "scripts/paper/make_figures.py",
+            "x_axis": {"metric": "end-to-end characters per second",
+                       "threads": int(fig_cfg.get("threads_for_x", 1)),
+                       "scale": "log"},
+            "y_axis": {"metric": "system macro F1 minus the student's, "
+                                 "paired on the system's languages "
+                                 "(points), with the 95% CI",
+                       "split": config["split"],
+                       "variant": (mt.CLEAN if key == "clean"
+                                   else config["corrupted_variant"])},
+            "figure_size_in": list(pareto_size_in(fig_cfg, key)),
+            "student": {"label": student["label"],
+                        "system": student["system"],
+                        "chars_per_s": student["chars_per_s"]},
+            "region": pareto_region(records, student, key),
+            "points": [{"group": r["group"], "label": r["label"],
+                        "system": r["system"],
+                        "chars_per_s": r["chars_per_s"], **r[key]}
+                       for r in records],
+            "missing": missing,
+            "inputs": [{"name": name, "sha256": sha}
+                       for name, sha in inputs.log],
+        }
+        out[key] = (fig, sidecar)
+    return out
+
+
+def generate_pareto(config: dict, root: Path, out_dir: Path) -> list[dict]:
+    built = build_pareto(config, root)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for key in ("corrupted", "clean"):
+        fig, sidecar = built[key]
+        name = PARETO_FILES[key]
+        pdf_path = out_dir / f"{name}.pdf"
+        meta = dict(PDF_METADATA, Title=f"Pareto plot ({key})")
+        fig.savefig(pdf_path, format="pdf", metadata=meta)
+        plt.close(fig)
+        side_path = out_dir / f"{name}.json"
+        text = json.dumps(sidecar, indent=1, ensure_ascii=False) + "\n"
+        side_path.write_text(text, encoding="utf-8")
+        entries.append({
+            "path": f"paper/figures/{name}.pdf", "figure": name,
+            "sidecar": f"paper/figures/{name}.json",
+            "sha256": mt._sha(pdf_path.read_bytes()),
+            "sidecar_sha256": mt._sha(text.encode("utf-8")),
+        })
+    return entries
 
 
 def main(argv: list[str] | None = None) -> int:

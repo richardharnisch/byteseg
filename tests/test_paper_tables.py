@@ -474,6 +474,19 @@ def build_final_fixture(tmp_path: Path):
              "corrupted": _macro(STU_CORR, LANGS3, SEED_STEP, k)},
             {"clean": sat_clean, "corrupted": sat_corr})
 
+    # -- the Pareto figure's compare files of the timed seed against the
+    #    other SaT rows (D43; the same cells: every SaT row shares one
+    #    table, so the difference equals the seed's against SAT)
+    pareto = (config.get("figures") or {}).get("pareto") or {}
+    for row in pareto.get("sat", []):
+        if not (compare / row["compare"]).exists():
+            write_compare(
+                compare, row["compare"], stu[0], row["system"], LANGS3,
+                DATASETS,
+                {"clean": _macro(STU_CLEAN, LANGS3, SEED_STEP, 0),
+                 "corrupted": _macro(STU_CORR, LANGS3, SEED_STEP, 0)},
+                {"clean": sat_clean, "corrupted": sat_corr})
+
     # -- the tools-gate files, one per seed (tools_gate.py's shape)
     gate_dir = root / "results/final/compare/tools"
     for k, system in enumerate(stu):

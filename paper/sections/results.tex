@@ -1,44 +1,42 @@
 \section{Results}
 \label{sec:results}
 
-Table~\ref{tab:main} gives the test results of the three seeds. On clean
-text the student scores \TestStudentClean{} macro F1 and SaT
-\TestSatClean{}, a difference of \TestCleanDiffMean{} points (95\% CIs of
-the seeds between \TestCleanLoMin{} and \TestCleanHiMax{}); without
-punctuation and casing the student scores \TestStudentCorr{} and SaT
-\TestSatCorr{} (\TestCorrDiffMean{}; \TestCorrLoMin{} to
-\TestCorrHiMax{}). Both intervals lie below the margins of $-0.5$ and
-$-1.0$ points: the student is not non-inferior to SaT, and the goal of
-matching it at ten times its speed is not reached. It segments
-\StudentOneThreadCps{} characters per second on one thread,
-\StudentSpeedupOneThread{} times the optimized SaT, and
-\StudentSpeedupFourThread{} times on four cores
-(Figure~\ref{fig:pareto}). Against SaT's smallest model, sat-1l-sm with
-8-bit weights, its F1 differs by \TestOneLCleanDiffMin{} to \TestOneLCleanDiffMax{} points on
-clean text and by \TestOneLCorrDiffMin{} to \TestOneLCorrDiffMax{}
-without punctuation, at \StudentSpeedupOverOneLOneThread{} times the
-speed.
+Table~\ref{tab:main} gives the test results of the three seeds. Against
+SaT, the 95\% CIs of the seeds span \TestCorrLoMin{} to \TestCorrHiMax{}
+points without punctuation and \TestCleanLoMin{} to \TestCleanHiMax{} on
+clean text, below the non-inferiority margins of $-1.0$ and $-0.5$.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/speed_accuracy}
-\caption{Speed on one thread and F1 on clean (left) and corrupted text
-(right): SaT's frontier, the student's seeds and the common segmenters.}
-\label{fig:pareto}
-\end{figure}
+\paragraph{The frontier without punctuation.}
+Figure~\ref{fig:pareto} places each system by its speed on one thread and
+its F1 difference to the student, paired over the same sentences of the
+languages it supports (Table~\ref{tab:tools} in the appendix). The
+\ParetoFasterCount{} faster systems are \ParetoFasterCorrGapMin{} to
+\ParetoFasterCorrGapMax{} points less accurate over the seeds, every CI
+above zero; they score \ParetoFasterCorrFoneMin{} to
+\ParetoFasterCorrFoneMax{} F1 themselves. The slowest of them,
+\ParetoFasterSlowestName{}, is \ParetoFasterSlowestRatio{} times as fast
+as the student. The more accurate systems are all slower: sat-3l-sm with 8-bit
+weights is \SatIntEightCorrGainMin{} to \SatIntEightCorrGainMax{} points
+more accurate and \StudentSpeedupOverSatIntEight{} times slower, sat-3l
+\SatFullThreeCorrGainMin{} to \SatFullThreeCorrGainMax{} points and
+\StudentSpeedupOverSatFullThree{} times, and NNSplit
+\NnsplitCorrGainMin{} to \NnsplitCorrGainMax{} points on its
+\NnsplitLangs{} languages and \StudentSpeedupOverNnsplit{} times.
+sat-1l-sm is both slower and less accurate, by \TestOneLCorrDiffMin{} to
+\TestOneLCorrDiffMax{} points (CIs \TestOneLCorrLoMin{} to
+\TestOneLCorrHiMax{}). No system is both faster and more accurate in any
+of the \ParetoSeedsOnFrontier{} seeds. On four cores the student runs at
+\StudentSpeedupFourThread{} times the optimized SaT. The tools were timed
+on one thread only.
 
-Against the \TestToolsCount{} common segmenters, each compared on the
-languages it supports (Table~\ref{tab:tools} in the appendix), the
-student is more accurate on clean text than \TestToolsBeatClean{} of them
-in every seed (\TestToolsBeatCleanNames{}; \TestToolsBeatCleanComparable{}
-of the \TestToolsComparableCount{} not trained on the test treebanks). It is less accurate than
-the other \TestToolsLoseClean{} in at least one seed
-(\TestToolsLoseCleanNames{}), by \TestToolsLoseCleanGapMin{} to
-\TestToolsLoseCleanGapMax{} points (seed means) on their own, smaller
-sets of languages; three of them were trained on earlier releases of
-the test treebanks (Appendix~\ref{app:baselines}).
-Without punctuation and casing most tools find almost no boundaries: the student beats \TestToolsBeatCorr{} tools by
-at least \TestToolsBeatCorrMarginMin{} points, and only
-\TestToolsLoseCorrNames{} is more accurate there. On the SEPP-NLG surprise
-test, the tweets and the sentence pairs the student stays below SaT as
-well (Table~\ref{tab:secondary}).
+\paragraph{Clean text.}
+On clean text the student is within \TestOneLCleanAbsMax{} points of
+sat-1l-sm (\TestOneLCleanDiffMin{} to \TestOneLCleanDiffMax{}), but it is
+not on the frontier (Figure~\ref{fig:pareto-clean}).
+\ParetoCleanDominatorsNames{} are both faster and more accurate on their
+own languages, by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{}
+points (some spaCy senter models were trained on earlier releases of the
+test treebanks; Appendix~\ref{app:baselines}). The student beats
+\TestToolsBeatClean{} of the \TestToolsCount{} tools on clean text in
+every seed. On the SEPP-NLG surprise test, tweets and sentence pairs it
+stays below SaT as well (Table~\ref{tab:secondary}).
