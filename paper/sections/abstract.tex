@@ -3,11 +3,12 @@
 Most sentence segmenters fail on text without punctuation, and Segment
 any Text (SaT), which does not, is slow on CPUs. We distil SaT into a
 byte-level convolutional student whose extra capacity is a table of
-hashed byte $n$-gram embeddings, which costs memory, not computation. On SaT's
-benchmark with punctuation and casing removed, across all
-\TestNumLangs{} languages and in each of three seeds, the student lies on
+hashed byte $n$-gram embeddings, which costs memory more than
+computation. On SaT's
+\TestNumLangs{}-language benchmark with punctuation and casing removed,
+each system compared on the languages it supports, the student lies on
 the speed--accuracy Pareto frontier of the \ParetoSystemsCount{} systems
-we measured. Every system faster on one CPU thread is
+we measured, in each of three seeds. Every system faster on one CPU thread is
 \ParetoFasterCorrGapMin{} to \ParetoFasterCorrGapMax{} F1 points less
 accurate, and every more accurate one, SaT and NNSplit (on its
 \NnsplitLangs{} languages), is at least \StudentSpeedupOverNnsplit{}
@@ -16,7 +17,6 @@ times slower. The student does not reach SaT: its macro F1 is
 \TestStudentClean{} against \TestSatClean{} on clean text, where
 \ParetoCleanDominatorsNames{} are both faster and more accurate on their
 languages. We chose this framing after seeing the test results, from
-configurations fixed on development data. On development data, the
-hashed table raised F1 without punctuation by \DevHashGainNoisy{} points
-at \HashMacPct\% more computation.
+configurations fixed on development data. On development data the
+table adds \DevHashGainNoisy{} F1 points without punctuation.
 \end{abstract}

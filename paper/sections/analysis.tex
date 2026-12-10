@@ -1,4 +1,4 @@
-\section{Why the Student Reaches the Frontier}
+\section{What Moves the Student along the Frontier}
 \label{sec:analysis}
 
 \paragraph{Convolutions over bytes.}
@@ -9,7 +9,7 @@ tokenizer takes only \SubwordTokenizerSharePct\% of that time (we did not
 try smaller ones). The byte student replaces the transformer with dilated
 convolutions; \StudentModelSharePct\% of its time is spent in the network.
 
-\paragraph{Memory, not compute.}
+\paragraph{Lookup memory.}
 On the \DevNumLangs{} development languages of our first round, each
 student at its selected threshold, sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
 text without punctuation, and the byte student alone
@@ -18,19 +18,19 @@ same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
 points on clean text (95\% CI \DevHashGainCleanLo{} to
 \DevHashGainCleanHi{}) and by \DevHashGainNoisy{} without punctuation
 (\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{}), at \HashMacPct\% more
-computation. Targets from sat-12l-sm, a wider network (width
-\WideWidth{}, slower but within the speed target) and a table twice as
-large change clean F1 by \DevTeacherTwelveGainClean{},
+computation and \TableThroughputCostPct\% lower throughput
+(\NoTableOneThreadCps{} characters per second without it). Without the
+table, the student's \DevBaseNoisy{} is still far above the faster tools'
+development F1 (at most \DevFasterToolsCorrFoneMax); the table moves it
+along the frontier, by a gain several times the student's test margin
+over sat-1l-sm. A larger teacher (sat-12l-sm), a wider network (width \WideWidth{}) and
+a table twice as large change clean F1 by \DevTeacherTwelveGainClean{},
 \DevWideGainClean{} and \DevHashLargeGainClean{} points
-(Table~\ref{tab:ablations}).
-The clean gap to SaT shrinks from \DevBaseCleanDiff{} to
-\DevHashCleanDiff{} points but does not close. These intervals cover
-only the sampled sentences; with two more seeds of both students the
+(Table~\ref{tab:ablations}), less than a second seed of the plain student
+does (\RepBaseOneClean{}). Over two more seeds of both students the
 table's gain is \RepHashGainMinClean{} to \RepHashGainMaxClean{} on clean
 text and \RepHashGainMinNoisy{} to \RepHashGainMaxNoisy{} without
-punctuation, while a second seed alone moves the plain student's clean F1
-by \RepBaseOneClean{}, more than the larger teacher, the wider network or
-the larger table. Training
+punctuation. Training
 only on the clean view of each window changes F1 by \AblViewsClean{}
 points on clean text and by \AblViewsNoisy{} without punctuation
 (\AblViewsNoisyLo{} to \AblViewsNoisyHi{}): the corrupted views carry

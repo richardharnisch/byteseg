@@ -54,6 +54,5 @@ Throughput is measured end to end, from an input string to sentence end
 offsets, on an Intel Core \HwCpuModel{} laptop CPU with ONNX Runtime
 \HwOnnxRuntimeVersion{} \citep{onnxruntime}, on one thread and on all
 \HwCores{} cores. Each configuration runs alone in its own process,
-first for three minutes so that the processor's short power boost does
-not favour short runs, then in three timed repetitions of at least thirty
-seconds; we report the median (more measures in Appendix~\ref{app:speed}).
+after three minutes of warm-up, in three timed repetitions; we report the
+median (Appendix~\ref{app:speed}).

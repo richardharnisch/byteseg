@@ -16,13 +16,11 @@ during training, and fine-tunes its ``-sm'' variants on
 sentence-segmented corpora \citep{frohmann-etal-2024-segment}; we adopt its
 benchmark.
 
-Multilingual sequence taggers distilled
-\citep{hinton2015distillingknowledgeneuralnetwork} from twelve-layer BERT
-models run tens of times faster on CPU, largely by removing layers
+Distilled multilingual taggers
+\citep{hinton2015distillingknowledgeneuralnetwork} gain their CPU speed
+largely by removing layers
 \citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil};
-SaT's recommended model already has three layers, and our subword
-students stayed below a tenfold gain (\S\ref{sec:analysis}). Our
-student reads bytes with dilated convolutions
+SaT's recommended model already has three. Our student reads bytes with dilated convolutions
 \citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
 model reads characters, and learns the teacher's clean-text decisions
 from corrupted text, as SaT learns newlines.

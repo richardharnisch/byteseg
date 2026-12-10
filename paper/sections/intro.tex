@@ -1,7 +1,6 @@
 \section{Introduction}
 
-Machine translation, retrieval and corpus construction split their input
-into sentences first. Most segmenters split at punctuation, so they find
+Most sentence segmenters split at punctuation, so they find
 almost no boundaries where punctuation and casing are missing. SaT
 \citep{frohmann-etal-2024-segment}, an XLM-R-based subword model, finds
 them without punctuation in \SatNumLanguages{} languages, but slowly: its
@@ -21,7 +20,8 @@ embeddings that it looks up rather than multiplies. It segments
 \includegraphics[width=\columnwidth]{figures/pareto_corrupted}
 \caption{Speed on one CPU thread (log scale) and test F1 without
 punctuation and casing, relative to the student (released seed), paired
-on each system's languages, with 95\% CIs. No system lies in the shaded
+on each system's languages, with 95\% CIs (mostly smaller than the
+markers). No system lies in the shaded
 region, faster and more accurate than the student. The clean-text panel
 is Figure~\ref{fig:pareto-clean} in the appendix.}
 \label{fig:pareto}
@@ -29,9 +29,10 @@ is Figure~\ref{fig:pareto-clean} in the appendix.}
 
 Our claim concerns text without punctuation and casing, which SaT's
 benchmark builds from written text by removing both; it is not speech
-recognition output. On this text, across all \TestNumLangs{} languages
-and in each of three seeds, the student lies on the speed--accuracy
-Pareto frontier of the \ParetoSystemsCount{} systems we measured
+recognition output. On this text, over the \TestNumLangs{}-language
+benchmark, with each system compared on the languages it supports, the
+student lies on the speed--accuracy Pareto frontier of the
+\ParetoSystemsCount{} systems we measured, in each of three seeds
 (Figure~\ref{fig:pareto}): every faster system is
 \ParetoFasterCorrGapMin{} to \ParetoFasterCorrGapMax{} F1 points less
 accurate, every more accurate one is at least
@@ -48,14 +49,14 @@ seeing the test results; every configuration was fixed on development
 data beforehand, each ran on the test sets once, and nothing was selected
 on test (\S\ref{sec:setup}).
 
-Is a macro F1 of \TestStudentCorr{} useful? Fewer than half of the
-student's boundaries are correct, and it finds fewer than half of the
+Is a macro F1 of \TestStudentCorr{} (mean of the seeds) useful? For the
+released seed, fewer than half of the student's boundaries are correct, and it finds fewer than half of the
 true ones (precision \UseCorrPrecision{}, recall \UseCorrRecall{}), so it
 is no substitute for SaT where boundaries matter. It beats sat-1l-sm
 (\OneLTestCorr{} F1) in \UseBeatsOneLLangs{} of \UseCorrLangsCount{}
 languages, its worst language scores \UseCorrLangMin{}
-(\UseCorrLangMinName; sat-1l-sm's \UseOneLCorrLangMin), and half of its
-languages lie between \UseCorrLangQOne{} and \UseCorrLangQThree{}. At
+(\UseCorrLangMinName; sat-1l-sm's \UseOneLCorrLangMin), and its median
+language \UseCorrLangMedian. At
 its speed or higher, the alternatives score at most
 \ParetoFasterCorrFoneMax{} F1, leaving such text almost unsegmented. The
 student is useful where an approximate split beats none and SaT's

@@ -1063,6 +1063,11 @@ def pareto_macros(root: Path) -> list[Macro]:
               + also, topic),
         Macro("ParetoFasterCorrGapMax", fmt_fixed(max(faster_gaps), 2),
               gate_src, "max of the same" + also, topic),
+        Macro("ParetoFasterCorrCiLowMin",
+              fmt_fixed(min(100.0 * r["corrupted"]["ci_low"]
+                            for t in faster for r in t[3]), 2), gate_src,
+              "lowest rows[tool].corrupted.ci_low x 100 over the faster "
+              "tools and the seeds (student minus tool)" + also, topic),
         Macro("ParetoFasterCorrFoneMin",
               fmt_fixed(100 * min(t[3][0]["corrupted"]["macro_b"]
                                   for t in faster), 2), gate_src,
@@ -1127,6 +1132,42 @@ def pareto_macros(root: Path) -> list[Macro]:
     out.append(Macro("StudentSpeedupOverSatFp", fmt_float(stu_cps / fp[1], 1),
                      stu_rel, "chars_per_s_median / that of sat-3l-sm fp32",
                      topic))
+
+    # -- the table's cost in throughput: the first-round pair with and
+    #    without it (same architecture otherwise, D31 protocol, 1 thread)
+    base_cps, base_rel = _d31_cps(root, "bytestudent__byte-4x-t3l__fp32__t1")
+    hash_cps, _ = _d31_cps(root, "bytestudent__byte-4x-hash-t3l__fp32__t1")
+    out += [
+        Macro("NoTableOneThreadCps", fmt_int(int(round(base_cps))), base_rel,
+              "chars_per_s_median (first-round byte student, no table)",
+              topic),
+        Macro("TableThroughputCostPct",
+              fmt_float(100.0 * (1.0 - hash_cps / base_cps), 1), base_rel,
+              "1 - chars_per_s_median of bytestudent__byte-4x-hash-t3l__"
+              "fp32__t1 / this file's, x 100 (the table's throughput cost)",
+              topic),
+    ]
+
+    # -- the faster tools on DEVELOPMENT data (the first-round tools gate of
+    #    the final student's dev cells), for the no-table comparison of the
+    #    analysis section (a dev statement, never mixed with test cells)
+    dev_rel = Path("results/phase1/tools_gate/p2-hash-t3l-s0-dev20__"
+                   "tools_gate.json")
+    dev = _read_json(root / dev_rel)
+    faster_ids = {t[4] for t in faster}
+    dev_rows = [r for r in dev["rows"] if r["tool"] in faster_ids]
+    dev_var = [k for k in dev_rows[0] if k not in ("tool", "langs",
+                                                   "n_langs", "clean")]
+    if len(dev_var) != 1:
+        raise ValueError(f"{dev_rel}: expected one corrupted variant, got "
+                         f"{dev_var}")
+    out.append(Macro(
+        "DevFasterToolsCorrFoneMax",
+        fmt_fixed(100.0 * max(r[dev_var[0]]["macro_b"] for r in dev_rows),
+                  2), str(dev_rel),
+        f"max over the tools faster than the student (test speed) of "
+        f"rows[tool].{dev_var[0]}.macro_b x 100 ({len(dev_rows)} of them "
+        "have dev cells)", topic))
 
     # -- the same order on each tool's own text slices (matched slices)
     stu_doc = _read_json(root / stu_rel)

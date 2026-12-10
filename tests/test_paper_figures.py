@@ -181,6 +181,7 @@ def test_pareto_region_rule():
     assert corr["faster"] == ["fast-worse", "fast-better-clean"]
     assert corr["more_accurate"] == ["slow-better"]
     assert corr["faster_and_more_accurate"] == []
+    assert corr["faster_ci_reaches_above_zero"] == []
     assert corr["student_on_frontier"] is True
     clean = make_figures.pareto_region(records, student, "clean")
     assert clean["faster_and_more_accurate"] == ["fast-better-clean"]
@@ -234,6 +235,7 @@ def test_pareto_entries_and_sidecar(final_pareto):
         assert m["reason"]
     assert set(side["region"]) == {"faster", "more_accurate",
                                    "faster_and_more_accurate",
+                                   "faster_ci_reaches_above_zero",
                                    "student_on_frontier"}
 
 
@@ -286,6 +288,9 @@ def test_real_pareto_layout():
                         f"{key}: {ann.get_text()!r} leaves the axes")
             assert sidecar["missing"] == []
         assert built["corrupted"][1]["region"]["student_on_frontier"]
+        # without punctuation the frontier also holds on the 95% CIs
+        assert built["corrupted"][1]["region"][
+            "faster_ci_reaches_above_zero"] == []
         assert not built["clean"][1]["region"]["student_on_frontier"]
     finally:
         for fig, _s in built.values():

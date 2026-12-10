@@ -12,7 +12,7 @@ its F1 difference to the student, paired over the same sentences of the
 languages it supports (Table~\ref{tab:tools} in the appendix). The
 \ParetoFasterCount{} faster systems are \ParetoFasterCorrGapMin{} to
 \ParetoFasterCorrGapMax{} points less accurate over the seeds, every CI
-above zero; they score \ParetoFasterCorrFoneMin{} to
+above \ParetoFasterCorrCiLowMin{}; they score \ParetoFasterCorrFoneMin{} to
 \ParetoFasterCorrFoneMax{} F1 themselves. The slowest of them,
 \ParetoFasterSlowestName{}, is \ParetoFasterSlowestRatio{} times as fast
 as the student. The more accurate systems are all slower: sat-3l-sm with 8-bit
@@ -22,10 +22,11 @@ more accurate and \StudentSpeedupOverSatIntEight{} times slower, sat-3l
 \StudentSpeedupOverSatFullThree{} times, and NNSplit
 \NnsplitCorrGainMin{} to \NnsplitCorrGainMax{} points on its
 \NnsplitLangs{} languages and \StudentSpeedupOverNnsplit{} times.
-sat-1l-sm is both slower and less accurate, by \TestOneLCorrDiffMin{} to
-\TestOneLCorrDiffMax{} points (CIs \TestOneLCorrLoMin{} to
-\TestOneLCorrHiMax{}). No system is both faster and more accurate in any
-of the \ParetoSeedsOnFrontier{} seeds, also with the student timed on each
+sat-1l-sm is both slower and less accurate: the student leads it by
+\TestOneLCorrDiffMin{} to \TestOneLCorrDiffMax{} points (CIs
+\TestOneLCorrLoMin{} to \TestOneLCorrHiMax{}). No system is both faster and more accurate in any
+of the \ParetoSeedsOnFrontier{} seeds (only the released seed was timed;
+the others share its architecture and size), also with the student timed on each
 tool's own text (Appendix~\ref{app:speed}); the tools ran on one thread
 only, and on four cores the student runs at \StudentSpeedupFourThread{}
 times the optimized SaT.
@@ -39,5 +40,6 @@ own languages, by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{}
 points (some spaCy senter models were trained on earlier releases of the
 test treebanks; Appendix~\ref{app:baselines}). The student beats
 \TestToolsBeatClean{} of the \TestToolsCount{} tools on clean text in
-every seed. On the SEPP-NLG surprise test, tweets and sentence pairs it
-stays below SaT as well (Table~\ref{tab:secondary}).
+every seed (\TestToolsBeatCleanComparable{} of the
+\TestToolsComparableCount{} not trained on the test treebanks). It stays below SaT on the secondary test sets as well
+(Table~\ref{tab:secondary}).

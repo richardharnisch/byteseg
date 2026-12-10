@@ -7,8 +7,15 @@ results. The configurations, the comparison systems and the speed
 protocol were fixed beforehand, and nothing was selected on test, but the
 claim itself was chosen knowing the results. The frontier is over the
 \ParetoSystemsCount{} systems we measured, on one laptop CPU and one
-thread; another segmenter or hardware could move it, and so could running
-several single-threaded tool processes side by side.
+thread. We did not measure WtP \citep{minixhofer-etal-2023-wheres}, SaT's
+predecessor for text without punctuation, whose smaller character models
+might lie near the student. Another segmenter or hardware could move the
+frontier, and so could running several single-threaded tool processes
+side by side; no tool was timed on four threads. SaT's twelve-layer model and
+its library default (stride 64) are not in the comparison: both are
+slower than the SaT configurations shown, so neither could be faster than
+the student; we used them only for the reproduction, the timing of SaT's
+defaults and the stride check.
 
 \paragraph{Hardware.}
 All speed measurements come from one laptop CPU with four cores and AVX-512
@@ -36,7 +43,10 @@ sentences within each language and corpus of the benchmark. They describe
 the uncertainty due to the sampled sentences, not due to the choice of
 languages or corpora, and a different benchmark could give a different
 answer. We train the final student with three seeds and report each;
-three seeds do not describe the full variance of training.
+three seeds do not describe the full variance of training. The frontier
+claim needs the interval of every faster system to exclude zero in every
+seed. We do not correct these intervals for multiple comparisons, but the
+smallest lower bound is \ParetoFasterCorrCiLowMin{} points.
 
 \paragraph{Dependence on the teacher.}
 The student learns SaT's decisions, including its errors and its

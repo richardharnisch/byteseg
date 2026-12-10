@@ -977,8 +977,9 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "bootstrap; mean and sd over the seeds. Throughput: end-to-end "
         f"characters per second (median); $\\times$: speed-up over "
         f"{tex_escape(spd['label'])} at the same thread count, for the "
-        "timed seeds (the mean row's throughput is theirs); --: not "
-        "applicable or not timed." + partial_text + "}",
+        "timed seed (the other seeds share its architecture and size; the "
+        "mean row's throughput is the timed seed's); --: not applicable "
+        "or not timed." + partial_text + "}",
         "\\label{tab:main}",
         "\\end{table*}",
         "",

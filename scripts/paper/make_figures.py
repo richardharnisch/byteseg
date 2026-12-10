@@ -501,9 +501,14 @@ def pareto_region(records: list[dict], student: dict, key: str) -> dict:
     faster = [r for r in records if r["chars_per_s"] > student["chars_per_s"]]
     better = [r for r in records if r[key]["diff"] > 0]
     dominating = [r["label"] for r in faster if r[key]["diff"] > 0]
+    # the same rule on the 95% CIs: a faster system whose CI reaches above
+    # zero could be more accurate (empty = the frontier also holds on the
+    # CIs, not only on the point estimates)
+    possibly = [r["label"] for r in faster if r[key]["ci_hi"] > 0]
     return {"faster": [r["label"] for r in faster],
             "more_accurate": [r["label"] for r in better],
             "faster_and_more_accurate": dominating,
+            "faster_ci_reaches_above_zero": possibly,
             "student_on_frontier": not dominating}
 
 
