@@ -1,0 +1,112 @@
+{
+ "kind": "bytestudent",
+ "name": "abl-hard",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "hash_orders": [
+   3,
+   4,
+   6,
+   8
+  ],
+  "hash_buckets": 1048576,
+  "hash_dim": 16
+ },
+ "receptive_field": 269,
+ "variant": "hash",
+ "threshold": 0.25,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/sat-cascade-src/results/phase1/runs/abl-hard/best.pt",
+  "sha256": "c64c4099bab7006b853221bf1b46ebf5ebcbd75b1cbffe6ebdfe05c7571c3a1a"
+ },
+ "best": {
+  "criterion": 0.9556701292436263,
+  "step": 12000
+ },
+ "sha256": {
+  "model.onnx": "c50807985427866688ae8716d52f16eeb245130ec1e58d1be1fb69b64165669d"
+ },
+ "sizes": {
+  "model.onnx": 67945749
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 8.58306884765625e-06,
+  "max_abs_prob_diff": 5.111426495396643e-07,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 17
+ },
+ "export_wall_s": 1.2369144249969395,
+ "threshold_exported": 0.65,
+ "threshold_selection": {
+  "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
+  "sweep": "/home/richard/sat-cascade-src/results/phase1/diag/threshold_sweep_abl-hard.json",
+  "sweep_sha256": "9e19fef93d122166cbcbcdc2f8d5215362660b128cad285d4e0c5af45fdd2c44",
+  "grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr",
+   "hi",
+   "ko",
+   "zh",
+   "ja",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "el",
+   "vi",
+   "fi",
+   "ta"
+  ],
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "selected": 0.25,
+  "selected_macros": {
+   "mean": 0.6901522797107338,
+   "clean": 0.849991959620928,
+   "sacrene": 0.5303125998005396
+  }
+ }
+}

@@ -37,3 +37,21 @@ fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 ch
 fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase1/runs/rep-base-s1/export, sha256 checked
 fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 checked
 2026-12-10T10:56:45Z rep-base-s1 pulled: 84 cells; g1: abl_rep-base-s1.log rep-base-s1__vs__sat-3l-sm_fp32.json rep-base-s1__vs__sat-3l-sm_fp32.json.log rep-base-s1__vs__sat-3l-sm_fp32.md 
+2026-12-10T11:06:19Z compare rep-base-s1__vs__byte-4x-t3l-d35.json exit 0
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase1/runs/rep-hash-s1/export, sha256 checked
+fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 checked
+2026-12-10T11:31:35Z rep-hash-s1 pulled: 84 cells; g1: abl_rep-hash-s1.log rep-hash-s1__vs__sat-3l-sm_fp32.json rep-hash-s1__vs__sat-3l-sm_fp32.json.log rep-hash-s1__vs__sat-3l-sm_fp32.md 
+2026-12-10T11:31:45Z compare rep-hash-s1__vs__byte-4x-hash-t3l-d35.json exit 0
+2026-12-10T11:31:52Z compare rep-hash-s1__vs__rep-base-s1.json exit 0
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase1/runs/abl-data25/export, sha256 checked
+fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 checked
+2026-12-10T12:07:08Z abl-data25 pulled: 84 cells; g1: abl_abl-data25.log abl-data25__vs__sat-3l-sm_fp32.json abl-data25__vs__sat-3l-sm_fp32.json.log abl-data25__vs__sat-3l-sm_fp32.md 
+2026-12-10T12:58:12Z compare abl-data25__vs__byte-4x-hash-t3l-d35.json exit 0
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase1/runs/abl-hard/export, sha256 checked
+fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 checked
+2026-12-10T13:03:21Z abl-hard pulled: 84 cells; g1: abl_abl-hard.log abl-hard__vs__sat-3l-sm_fp32.json abl-hard__vs__sat-3l-sm_fp32.json.log abl-hard__vs__sat-3l-sm_fp32.md 
+2026-12-10T13:03:24Z compare abl-hard__vs__byte-4x-hash-t3l-d35.json exit 0
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase1/runs/rep-base-s2/export, sha256 checked
+fpull: 4 file(s) from /home/richard/sat-cascade-src/results/phase1/g1, sha256 checked
+2026-12-10T13:13:34Z rep-base-s2 pulled: 84 cells; g1: abl_rep-base-s2.log rep-base-s2__vs__sat-3l-sm_fp32.json rep-base-s2__vs__sat-3l-sm_fp32.json.log rep-base-s2__vs__sat-3l-sm_fp32.md 
+2026-12-10T13:13:37Z compare rep-base-s2__vs__byte-4x-t3l-d35.json exit 0
