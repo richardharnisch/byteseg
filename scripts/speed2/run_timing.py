@@ -526,13 +526,19 @@ TOOL_TIMING = [("blingfire", "default"), ("punkt", "pretrained"),
 
 
 def tool_bench_langs(name: str, variant: str) -> list[str]:
-    """bench12 languages the tool supports, from its dev coverage file
-    (results/final/dev/tool_<name>_<variant>_<version>.coverage.json);
-    no coverage file -> all twelve (language-agnostic tools)."""
+    """bench12 languages the tool supports, from its coverage file
+    (results/final/<split>/tool_<name>_<variant>_<version>.coverage.json,
+    dev first, else test: a tool evaluated on test only, such as spaCy's
+    senter, has no dev coverage file); no coverage file on either split
+    -> all twelve (language-agnostic tools)."""
     import glob
     bench = list(c2.LANGS.values())
-    files = sorted(glob.glob(str(c2.ROOT / "results" / "final" / "dev" /
-                                 f"tool_{name}_{variant}_*.coverage.json")))
+    files = []
+    for split in ("dev", "test"):
+        files = sorted(glob.glob(str(c2.ROOT / "results" / "final" / split /
+                                     f"tool_{name}_{variant}_*.coverage.json")))
+        if files:
+            break
     if not files:
         return bench
     sup = set(json.loads(Path(files[-1]).read_text(encoding="utf-8"))

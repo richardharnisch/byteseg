@@ -625,3 +625,24 @@ def test_frontier_t4_presets():
     assert all(c["texts"] == "bench12clean" and c["threads"] == 4
                for c in fin)
 
+
+def test_tool_bench_langs_uses_the_test_coverage_when_no_dev_file(
+        tmp_path, monkeypatch):
+    """A tool evaluated on test only (spaCy's senter has no dev coverage
+    file) is timed on the bench languages of its TEST coverage file, not
+    on all twelve (10 Dec: senter failed on 'tr', which it does not
+    support); a dev coverage file wins when both exist; no file on either
+    split -> all twelve."""
+    final = tmp_path / "results" / "final"
+    (final / "dev").mkdir(parents=True)
+    (final / "test").mkdir(parents=True)
+    monkeypatch.setattr(run_timing.c2, "ROOT", tmp_path)
+    bench = list(run_timing.c2.LANGS.values())
+    assert run_timing.tool_bench_langs("spacy", "senter") == bench
+    (final / "test" / "tool_spacy_senter_spacy-3.8.18.coverage.json"
+     ).write_text(json.dumps({"supported": ["en", "de", "xx"]}),
+                  encoding="utf-8")
+    assert run_timing.tool_bench_langs("spacy", "senter") == ["en", "de"]
+    (final / "dev" / "tool_spacy_senter_spacy-3.8.18.coverage.json"
+     ).write_text(json.dumps({"supported": ["fr"]}), encoding="utf-8")
+    assert run_timing.tool_bench_langs("spacy", "senter") == ["fr"]
