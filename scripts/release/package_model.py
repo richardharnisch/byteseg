@@ -44,9 +44,9 @@ FILE or by unsetting the variable).  Model directories are large and
 belong OUTSIDE the repository (e.g. under $TMPDIR).
 
 Byte mode (--byte-student-dir) packages model.onnx (fp32) or
-model.int8.onnx (--precision int8) as the package's model.onnx, copies
-the export's student.json for provenance, verifies both against the
-sha256 values student.json records, and writes the byte window plan
+model.int8.onnx (--precision int8) as the package's model.onnx, writes
+the release student.json, verifies both against the sha256 values
+student.json records, and writes the byte window plan
 (student.receptive_field -> safe = (rf-1)//2, overlap = 2*safe;
 student.params.inf_win = the window ByteSegmenter runs, default
 max(65536, 2*safe + 64) = microsplit.model.MicroSplit's default, the one
@@ -54,6 +54,19 @@ the evaluated OnnxByteStudent path uses).  config.json carries
 student.architecture "bytefc", student.variant, student.arch
 (dim/width/dilations), the threshold and the source student.json's
 sha256 under "files".
+
+The release student.json is the export's own record, carried verbatim
+so that `bytestudent:<release dir>` evaluates exactly like
+`bytestudent:<export dir>`: arch, receptive_field, threshold and
+threshold_source, and - when the export has them (apply_threshold.py,
+D35) - the threshold-selection record (threshold_selection /
+threshold_exported).  `--threshold` overrides threshold and
+threshold_source in the written copy (the evaluator reads student.json,
+the CLI reads config.json; the two must agree).  config.json carries
+the same threshold-selection record under its own keys plus a
+source_export block (the export directory, its sha256 map and its
+student.json's sha256) and the packaging time, so the release is
+self-describing for scripts/release/reproduce.sh.
 """
 from __future__ import annotations
 
@@ -165,6 +178,13 @@ def byte_model_card(cfg_doc: dict) -> str:
     hash_row = ("" if s["variant"] != "hash" else
                 f"\n| hashed byte n-grams (orders / buckets / dim) | "
                 f"{a['hash_orders']} / {a['hash_buckets']} / {a['hash_dim']} |")
+    rec = cfg_doc.get("threshold_selection") or {}
+    selection_rows = (
+        f"\n| threshold selection record | {rec.get('rule', 'recorded in student.json / config.json')} |"
+        f"\n| selection sweep / mean | `{rec.get('sweep', 'n/a')}` / "
+        f"{float(rec.get('mean', 0.0)):.4f} |"
+        if rec else
+        "\n| threshold selection record | none in the source export |")
     return f"""# microsplit byte student segmenter `{s['name']}`
 
 Sentence segmentation model of the `microsplit` inference package
@@ -185,8 +205,10 @@ the Python and CLI API are the same as the subword model's.
 | receptive field (bytes) | {s['receptive_field']} |
 | inference window / batch | {s['params']['inf_win']} bytes / {s['params']['batch']} windows |
 | precision | {cfg_doc['precision']} (ONNX, CPUExecutionProvider) |
-| threshold | {cfg_doc['threshold']} ({cfg_doc['threshold_source']}) |
+| threshold | {cfg_doc['threshold']} ({cfg_doc['threshold_source']}) |{selection_rows}
 | tokenizer | none (byte-level: raw UTF-8) |
+| source export | `{cfg_doc.get('source_export', {}).get('dir', 'n/a')}` |
+| packaged at | {cfg_doc.get('packaged_at', 'n/a')} (package_model.py {cfg_doc['microsplit_version']}) |
 
 ## Training data
 
@@ -304,8 +326,22 @@ def package_byte(args, out: Path) -> None:
     onnx_path = out / "model.onnx"
     shutil.copy2(src, onnx_path)
     check_onnx_inputs(onnx_path, ("bytes",))
+    # the release student.json: the export's own record, carried verbatim
+    # (arch, receptive_field, threshold, threshold_source and - when the
+    # export has them - the threshold-selection record), so that
+    # bytestudent:<release dir> evaluates exactly like the export it came
+    # from (final_eval reads student.json, not config.json).  --threshold
+    # rewrites threshold/threshold_source in the copy so the evaluator
+    # and the CLI package agree on the threshold.
     stu_path = out / "student.json"
-    shutil.copy2(d / "student.json", stu_path)
+    if args.threshold is not None:
+        release_doc = dict(doc, threshold=threshold,
+                           threshold_source="argument (package_model.py)")
+        stu_path.write_text(
+            json.dumps(release_doc, indent=1, ensure_ascii=False) + "\n",
+            encoding="utf-8")
+    else:
+        shutil.copy2(d / "student.json", stu_path)
     copy_s = time.perf_counter() - t0
 
     import microsplit
@@ -334,6 +370,22 @@ def package_byte(args, out: Path) -> None:
         "precision": precision,
         "microsplit_version": microsplit.__version__,
         "batch": BYTE_DEFAULT_BATCH,
+        # the threshold-selection record (D35) when the export carries it
+        # (apply_threshold.py); reproduced here so the release's own
+        # document names the threshold's provenance
+        **({"threshold_exported": doc["threshold_exported"]}
+           if "threshold_exported" in doc else {}),
+        **({"threshold_selection": doc["threshold_selection"]}
+           if "threshold_selection" in doc else {}),
+        "source_export": {
+            "dir": str(d),
+            "name": d.name,
+            "model_file": src_name,
+            "sha256": dict(doc.get("sha256") or {}),
+            "student_json": {"sha256": sha256_of_file(d / "student.json"),
+                            "bytes": (d / "student.json").stat().st_size},
+        },
+        "packaged_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "files": {
             "model.onnx": {"sha256": sha256_of_file(onnx_path),
                            "bytes": onnx_path.stat().st_size},
@@ -356,6 +408,13 @@ def package_byte(args, out: Path) -> None:
           f"(safe {safe}), inf_win {inf_win}, batch {BYTE_DEFAULT_BATCH}")
     print(f"  threshold {threshold} ({threshold_source}); "
           f"microsplit {microsplit.__version__}")
+    rec = "threshold_selection" in doc
+    print(f"  student.json: the export's record carried verbatim "
+          f"(sha256 {cfg_doc['files']['student.json']['sha256'][:16]}...); "
+          f"threshold-selection record "
+          f"{'present (D35)' if rec else 'NOT in the source export'}")
+    print(f"  source export {d} "
+          f"(model file {src_name}, packaged as model.onnx)")
 
 
 def main() -> None:

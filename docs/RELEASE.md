@@ -271,6 +271,100 @@ The two `assigned_secret` findings and the six corpus findings are
 allow-listable in `scripts/release/secrets_allowlist.json` once
 reviewed; check B has no allow-list by design.
 
+## One-command reproduction (Q38)
+
+`scripts/release/reproduce.sh` reproduces the paper's main table and
+the speed table from a RELEASED model directory (a `package_model.py
+--byte-student-dir` output), with no access to training data or
+checkpoints.  Five steps, each one a committed tool; the script only
+wires them together:
+
+```bash
+OMP_NUM_THREADS=1 nice -n 15 bash scripts/release/reproduce.sh MODEL_DIR \
+    --out "$TMPDIR/repro" \
+    [--langs all | en de ...] [--threads-list 1 4] \
+    [--evalsets-root PATH] [--split test|dev] [--skip-speed]
+```
+
+1. `run_eval.py` evaluates the model on the benchmark (all 81
+   main-table languages by default; ud, opus100, ersatz; clean and
+   corrupted) into `<out>/cells`, single-threaded.  On the test split
+   the evalsets are read through a per-file symlink alias
+   `<out>/evalsets` of `--evalsets-root` (same files, same sha256), so
+   the run keeps its OWN test-access log `<out>/TEST_LOG.jsonl` and
+   never appends to the repository's one real log
+   `results/final/TEST_LOG.jsonl`.  `--split dev` reads the devsets
+   tree instead (variants clean + sacrene, the name the committed dev
+   cells use for the adopted corrupted build), reads no test data and
+   writes no log.
+2. the reproduced cells are compared with the committed cells of the
+   same student, looked up by the packaged model.onnx's sha256 among
+   the committed exports (`results/phase2/exports/*` for the test
+   split; `results/phase1/runs/*/export`, the diag exports and
+   `results/speed2/bytestudents/*` for dev) and the committed cell
+   trees whose model sha and threshold match: per-cell F1 difference,
+   the number of cells identical to 4 decimals, macro difference.  No
+   matching export is reported honestly ("compared with NOTHING"),
+   it is not a failure.
+3. `compare.py` compares the reproduced cells with the committed
+   `fastsat:sat-3l-sm:s256:fp32` cells of
+   `results/final/<split>` (claim margins -0.5 clean / -1.0 corrupted)
+   and the report prints the clean and corrupted main-table rows
+   (student, SaT, difference with 95% CI).
+4. unless `--skip-speed`: `run_timing.py --preset paper --bytestudent`
+   times the model into `<out>/timing` (threads 1 and 4 by default) and
+   the report prints the speed-table rows - student chars/s at each
+   thread count and the speed-up over the committed optimized SaT
+   records of `results/speed2/timing_d31` at the same thread counts -
+   with a WARNING: the SaT records were measured on the paper's
+   machine; both records' `machine` fields are printed side by side.
+5. `<out>/REPRODUCTION.md` holds all of the above; the exit code is 0
+   only if every step ran.
+
+Guards (reproduce_report.py `preflight`, before anything runs): `--out`
+inside `results/final` or inside the real test tree is refused; a
+release directory whose student.json sha256 map disagrees with its
+model.onnx is refused; `--split dev` refuses an evalsets root inside
+`data/sateval/evalsets`.
+
+Run times (measured on the source machine, 2026-12-10, single-threaded
+evaluation): the dev smoke below took 87 s wall for 2 languages
+(8 cells, no ersatz on the dev tree) including the comparison; the
+81-language test split evaluates about 40 M characters, roughly
+50-60 min, plus 2-5 min of bootstrap in step 3.  The speed step adds
+roughly 15 min under run_timing's steady-state protocol (a 3-minute
+preheat per configuration) and must run on an idle machine (its own
+load gate waits, and no timing under the owner's quiet-hours cap is
+valid).  Plan for 1 to 1.5 hours without `--skip-speed`.
+
+Benchmark data: the reproduction does NOT rebuild the benchmark.  Pass
+`--evalsets-root` pointing at an existing build of the SaT evaluation
+suite (SETUP.md): a fresh clone already carries
+`data/sateval/evalsets` in git (per-file sha256 in
+`data/sateval/evalsets/MANIFEST.json`; the OPUS100/TED-2020 sources
+are re-acquired by `scripts/sateval/build_evalsets.py` if the tree must
+be rebuilt), and `data/sateval/devsets` for `--split dev`.  An external
+build works too - any tree with the benchmark layout
+`<root>/<lang>/<dataset>__...` files is accepted, and on the test split
+it is evaluated through the alias, so its provenance (the evalset
+sha256 recorded in every cell) is checked against the committed cells
+by steps 2 and 3.
+
+Dev smoke (verified 10 Dec 2026, HEAD `bae79fe0`, the Phase-1 hash
+student as a stand-in - the final students do not exist yet):
+
+```bash
+OMP_NUM_THREADS=1 nice -n 15 bash scripts/release/reproduce.sh \
+    "$TMPDIR/q38/model" --out "$TMPDIR/q38/out" --split dev \
+    --langs en de --evalsets-root data/sateval/devsets --skip-speed
+```
+
+Result: 8 cells evaluated (4 missing evalsets: no ersatz on the dev
+tree), all 8 reproduced cells equal to the committed Phase-1 dev cells
+to 4 decimals (in fact identical F1s, max |difference| 0.0000 points),
+the clean and sacrene main-table rows against the committed SaT dev
+cells, `REPRODUCTION.md` written, exit 0.
+
 ## Release checklist (BRIEF section 9 item 5, plus the items these
 checks gate)
 
@@ -294,8 +388,17 @@ the reproduction command tested in a fresh clone.
         13 sentences; numpy 2.5.5, onnxruntime 1.32.0, tokenizers
         0.23.3).
       - Repeat it with the final packaged model.
-- [ ] The one-command reproduction of the main table and the speed
-      table from the released checkpoints passes in that clone.
+- [ ] The one-command reproduction ("One-command reproduction (Q38)"
+      above) passes in that clone on the final packaged model: run
+      `scripts/release/reproduce.sh MODEL_DIR --out DIR` (test split,
+      `--evalsets-root` at the clone's benchmark build, see the section
+      for the run time) and require exit 0 with every reproduced cell
+      equal to its committed cell to 4 decimals, the clean and corrupted
+      main-table rows, and the speed-table rows with the machine
+      warning, all in `<out>/REPRODUCTION.md`.  Verified on DEV data
+      with the Phase-1 hash student as a stand-in (10 Dec 2026, 8 of 8
+      cells identical to 4 decimals, exit 0); repeat on the test split
+      with the final students.
 - [ ] Release checks green: `bash scripts/release/check_all.sh`
       (A secrets, B anonymity, C private, paper numbers).
 - [ ] BRIEF section 9 item 6: all tests pass; everything committed and
