@@ -2224,6 +2224,7 @@ total reaches USD 200; then ask the owner.
 | q37b-tables-finish | 2026-12-10 00:15 | Q37b finish q37: 5 failing tests, SYNTHETIC check (P1 M7), secondary and D41 ablation rows | finished, accepted with q37 (`2c4ce23`; 57 tests re-run by the lead; open: main table 114 pt too wide) | 3.95 |
 | q39-final-macros | 2026-12-10 01:45 | Q39 paper macros from the final test evaluation (`final_test_macros`) | finished, accepted (`8b66296`; 74 paper tests re-run by the lead) | 0.85 |
 | q40-pytorch-weights | 2026-12-10 02:12 | Q40 PyTorch weights in the released byte package (`--byte-checkpoint`, weights-only file, parity check, model card) | finished, accepted (`09202dc`; real checkpoint parity 3.4e-7, 6 tests re-run by the lead) | 1.77 |
+| p2-paper-review | 2026-12-10 13:18 | P2 paper review round 2 (GLM-5.3, thinking high) on `5854d13` | running | |
 | **December total** | | | | **132.78** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),

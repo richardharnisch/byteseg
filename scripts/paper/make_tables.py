@@ -43,6 +43,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -646,6 +647,9 @@ def _optional_number(doc: dict, field: str) -> float | None:
 # ------------------------------------------------------------------- tables
 
 
+_HOME_RE = re.compile(r"/(?:home|Users)/[A-Za-z0-9_.@-]+")
+
+
 def _header(table: str, inputs: Inputs, extra: list[str] | None = None) -> str:
     """The comment header every table file starts with: generator, table
     name, split and control file, and every input file with its sha256."""
@@ -661,7 +665,11 @@ def _header(table: str, inputs: Inputs, extra: list[str] | None = None) -> str:
         lines += [f"% {e}" for e in extra]
     if inputs.log:
         lines.append("% Inputs (name, sha256):")
-        lines += [f"%   {name}  sha256={sha}" for name, sha in inputs.log]
+        # system ids carry absolute export paths; the user's home directory
+        # is written as <home> so the LaTeX source stays anonymous
+        # (release check B, check_anonymity.py home_path)
+        lines += [f"%   {_HOME_RE.sub('<home>', str(name))}  sha256={sha}"
+                  for name, sha in inputs.log]
     lines.append("% " + "=" * 75)
     return "\n".join(lines)
 

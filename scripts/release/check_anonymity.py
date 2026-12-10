@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Release check B: the paper (paper/) must be anonymous for ARR review.
+r"""Release check B: the paper (paper/) must be anonymous for ARR review.
 
 Scans the submission's TeX sources (``paper/main.tex`` and every file it
 ``\input``s or ``\include``s), every ``.bib`` and ``.sty`` file under

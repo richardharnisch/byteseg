@@ -1616,3 +1616,14 @@ def test_preview_config_omits_secondary(tmp_path):
     # the committed (final-config) tables include it
     assert (REPO / "paper" / "tables" / "secondary.tex").exists()
 
+
+
+def test_header_redacts_home_paths():
+    """Input names with an absolute home path (bytestudent system ids)
+    are written as <home> in the table header (release check B)."""
+    class _Inputs:
+        config = {"split": "test"}
+        log = [("results/final/test/bytestudent:/home/someone/sat-cascade/x/en/ud__clean.json", "ab12")]
+    head = mt._header("main", _Inputs())
+    assert "/home/someone" not in head
+    assert "bytestudent:<home>/sat-cascade/x/en/ud__clean.json  sha256=ab12" in head
