@@ -409,6 +409,10 @@ the reproduction command tested in a fresh clone.
         Phase-1 hash student packaged by `package_model.py` (67.9 MB;
         13 sentences; numpy 2.5.5, onnxruntime 1.32.0, tokenizers
         0.23.3).
+      - PASS again on 10 Dec 2026, 06:35 UTC, clone `c9c78b8`, with the
+        same student packaged with `--byte-checkpoint` (PyTorch weights
+        included; 13 output lines). Log:
+        `~/sat-cascade-staging/drafts/fresh_clone_2026-12-10.out`.
       - Repeat it with the final packaged model.
 - [ ] The one-command reproduction ("One-command reproduction (Q38)"
       above) passes in that clone on the final packaged model: run
@@ -422,7 +426,9 @@ the reproduction command tested in a fresh clone.
       cells identical to 4 decimals, exit 0); repeat on the test split
       with the final students.
 - [ ] Release checks green: `bash scripts/release/check_all.sh`
-      (A secrets, B anonymity, C private, paper numbers).
+      (A secrets, B anonymity, C private, paper numbers). PASS on
+      10 Dec 2026, 02:04 UTC (0 secrets findings, 22 allow-listed;
+      anonymity 0; private; numbers match); repeat on the final tree.
 - [ ] BRIEF section 9 item 6: all tests pass; everything committed and
       pushed; repository still private (C); `docs/STATUS.md` and
       `HANDOFF.md` describe the final state; no secrets committed (A)
