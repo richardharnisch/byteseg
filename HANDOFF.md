@@ -92,7 +92,10 @@ desktop's `results/phase2/logs/`.
 3. Run `scripts/paper/check_numbers.py`, then `latexmk`. Check that there
    are at most 4 content pages, run `scripts/release/check_all.sh`, then
    run the second review round under `docs/reviews/paper/`.
-4. Package the final seed, `pip install .` in a fresh clone
+4. Package the final seed with `--byte-checkpoint` to include the
+   PyTorch weights. Its `best.pt` is on the desktop under
+   `results/phase2/runs/p2-hash-t3l-s<k>/`; `dpull` copies directories
+   only. Then `pip install .` in a fresh clone
    (`scripts/release/fresh_clone_check.sh`), and run the reproduction
    command (`scripts/release/reproduce.sh`; `docs/RELEASE.md`).
 5. Run the full test suite: `scripts/run_all_tests.sh`.
