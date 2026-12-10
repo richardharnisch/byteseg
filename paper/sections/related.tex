@@ -1,48 +1,31 @@
 \section{Related Work}
 
-\paragraph{Sentence segmentation.}
-Rule-based segmenters split at punctuation with language-specific
-exceptions. Punkt learns abbreviations and collocations from raw text
-without supervision \citep{kiss-strunk-2006-unsupervised}, PySBD encodes
-hand-written rules \citep{sadvilkar-neumann-2020-pysbd}, and spaCy ships a
-punctuation-based sentencizer next to trained components \citep{spacy}.
-UDPipe \citep{straka-strakova-2017-tokenizing}, Stanza
-\citep{qi-etal-2020-stanza} and Trankit \citep{nguyen-etal-2021-trankit}
-learn segmentation jointly with tokenization from Universal Dependencies
-treebanks \citep{nivre-etal-2020-universal}, with one model per language
-or treebank. Ersatz classifies candidate punctuation positions with a small
-transformer over a local context window \citep{wicks-post-2021-unified}, so
-it can only place a boundary where punctuation occurs. NNSplit runs a small
-byte-level recurrent model, with prebuilt models for nine languages
-\citep{nnsplit}. WtP trains a
-character-level model to predict newlines in web text from which
-punctuation is randomly removed, which makes it usable on unpunctuated text
-\citep{minixhofer-etal-2023-wheres}. SaT replaces the character model with a
-subword encoder initialized from XLM-R \citep{conneau-etal-2020-unsupervised},
-removes punctuation and casing during training, and adds supervised
-fine-tuning on sentence-segmented corpora in its ``-sm'' variants
-\citep{frohmann-etal-2024-segment}. It covers \SatNumLanguages{} languages and reports the
-highest scores among the systems it compares; we adopt its benchmark.
-Segmentation of unpunctuated transcripts was also the subject of the
-SEPP-NLG shared task \citep{tuggener-aghaebrahimian-2021-sepp}.
+Rule-based segmenters such as Punkt \citep{kiss-strunk-2006-unsupervised}
+and PySBD \citep{sadvilkar-neumann-2020-pysbd} split at punctuation with
+learned or hand-written exceptions. UDPipe
+\citep{straka-strakova-2017-tokenizing}, Stanza \citep{qi-etal-2020-stanza}
+and Trankit \citep{nguyen-etal-2021-trankit} learn segmentation from
+Universal Dependencies treebanks \citep{nivre-etal-2020-universal}, one
+model per language or treebank. Ersatz classifies candidate punctuation
+with a small transformer \citep{wicks-post-2021-unified}, and NNSplit runs
+a byte-level recurrent model \citep{nnsplit}. WtP predicts newlines in web
+text from which punctuation is randomly removed
+\citep{minixhofer-etal-2023-wheres}. SaT replaces its character model with
+a subword encoder initialized from XLM-R
+\citep{conneau-etal-2020-unsupervised}, removes punctuation and casing
+during training, and fine-tunes its ``-sm'' variants on
+sentence-segmented corpora \citep{frohmann-etal-2024-segment}; we adopt its
+benchmark. The SEPP-NLG shared task evaluated segmentation of
+unpunctuated transcripts \citep{tuggener-aghaebrahimian-2021-sepp}.
 
-\paragraph{Distillation for sequence labelling.}
-Knowledge distillation trains a small student on a teacher's soft
-predictions \citep{hinton2015distillingknowledgeneuralnetwork}; DistilBERT
-and TinyBERT compress BERT in this way
-\citep{sanh2020distilbertdistilledversionbert,jiao-etal-2020-tinybert}.
-For multilingual sequence labelling, \citet{tsai-etal-2019-small} distil
-multilingual BERT into a three-layer model that tags parts of speech 27
-times faster on CPU, and XtremeDistil reports 51 times lower
-batch-inference latency for named-entity recognition in 41 languages at
-95\% of the teacher's F1 \citep{mukherjee-hassan-awadallah-2020-xtremedistil}.
-Both teachers have twelve layers. SaT's recommended model already has
-three, so the depth reduction behind those speed-ups is largely spent, and
-the subword students we tried first stayed below a tenfold gain
-(\S\ref{sec:analysis}). Our
-student reads bytes with dilated convolutions
+Knowledge distillation trains a student on a teacher's soft predictions
+\citep{hinton2015distillingknowledgeneuralnetwork}. Multilingual sequence
+taggers distilled from twelve-layer BERT models run tens of times faster
+on CPU \citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil},
+largely by removing layers. SaT's recommended model already has three, and
+our subword students stayed below a tenfold gain (\S\ref{sec:analysis}).
+Our student reads bytes with dilated convolutions
 \citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
-model reads characters \citep{minixhofer-etal-2023-wheres}, and scores
-each position once. Its targets are the teacher's predictions on clean
-text while it reads corrupted text. SaT's own training rests on the same
-idea, with newlines as labels.
+model reads characters, and learns the teacher's clean-text decisions while
+reading corrupted text; SaT's own training rests on the same idea, with
+newlines as labels.

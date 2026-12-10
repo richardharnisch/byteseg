@@ -54,9 +54,8 @@ on, which favours them on UD (Appendix~\ref{app:baselines}).
 Throughput is measured end to end, from an input string to sentence end
 offsets, on an Intel Core \HwCpuModel{} laptop CPU with ONNX Runtime
 \HwOnnxRuntimeVersion{} \citep{onnxruntime}, on one thread and on all
-\HwCores{} cores. Each configuration runs alone in its own process, runs
-for three minutes before it is timed so that the processor's short power
-boost does not favour short runs, and is then timed in three repetitions
-of at least thirty seconds; we report the median
-(Appendix~\ref{app:speed}), with throughput per script, latency, peak
-memory, model size and load time.
+\HwCores{} cores. Each configuration runs alone in its own process,
+first for three minutes so that the processor's short power boost does
+not favour short runs, then in three timed repetitions of at least thirty
+seconds; we report the median. Appendix~\ref{app:speed} adds throughput
+per script, latency, peak memory, model size and load time.

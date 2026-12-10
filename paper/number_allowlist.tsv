@@ -6,10 +6,6 @@ literal	file	reason	source
 64	paper/sections/intro.tex	SaT default stride; stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid); src/microsplit/fastinfer.py
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
-27	paper/sections/related.tex	cited result of tsai-etal-2019-small: distilled model tags POS 27 times faster on CPU (external fact, not repo-measured)	external: the cited paper (references.bib key tsai-etal-2019-small)
-41	paper/sections/related.tex	cited result of XtremeDistil: NER in 41 languages (external fact, not repo-measured)	external: the cited paper (references.bib key mukherjee-hassan-awadallah-2020-xtremedistil)
-51	paper/sections/related.tex	cited result of XtremeDistil: 51 times lower batch-inference latency (external fact, not repo-measured)	external: the cited paper (references.bib key mukherjee-hassan-awadallah-2020-xtremedistil)
-95	paper/sections/related.tex	cited result of XtremeDistil: 95 percent of the teacher's F1 (external fact, not repo-measured)	external: the cited paper (references.bib key mukherjee-hassan-awadallah-2020-xtremedistil)
 512	paper/sections/method.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
 64	paper/sections/method.tex	SaT default stride (model constant)	src/microsplit/fastinfer.py; wtpsplit library default
 0.25	paper/sections/setup.tex	fixed decision threshold of the SaT -sm models (protocol constant)	src/microsplit/final_eval.py SAT_SM_THRESHOLD (line 77)

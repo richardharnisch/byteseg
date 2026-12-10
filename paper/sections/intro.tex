@@ -15,15 +15,12 @@ tokens, and its recommended three-layer model segments only
 Corpora of billions of characters either pay that cost or fall back to
 rules.
 
-Much of that cost can be removed without changing the model. With a
-stride of 256 tokens instead of 64, each token is scored about twice
-instead of eight times; with 8-bit weights and batched inference, the
-three-layer model segments \SatQuantOneThreadCps{} characters per second
-on one thread, \SatOptSpeedupOverDefault{} times its library default. A
-speed-up is only meaningful against this optimized SaT, so all our
-comparisons use it, together with SaT's one-layer model sat-1l-sm and
-its base three-layer model sat-3l in the same configuration, all run
-through the same pre- and post-processing as our model.
+Much of that cost can be removed without changing the model: with a
+stride of 256 tokens instead of 64, 8-bit weights and batched inference,
+the three-layer model segments \SatQuantOneThreadCps{} characters per
+second on one thread, \SatOptSpeedupOverDefault{} times its library
+default. A speed-up is only meaningful against this optimized SaT, so all
+our comparisons use it (\S\ref{sec:setup}).
 % TODO(results): stride-64 vs stride-256 F1 of sat-3l-sm on dev (the D29
 % stride check), as macros.
 
@@ -56,11 +53,10 @@ Targets from the twelve-layer sat-12l-sm, a wider network and a table
 twice as large each changed clean F1 by less than half a point
 (\S\ref{sec:analysis}).
 
-Our contributions are (1)~a byte-level student and a training recipe
-that carries the teacher's clean-text decisions over to corrupted views
-of the same text; (2)~a comparison with an optimized SaT and fourteen
-common segmenters under one speed protocol, with paired confidence
-intervals; (3)~evidence that within a tenfold speed target, memory
-reached by lookup moves a small student's accuracy far more than a
-stronger teacher or a wider network; and (4)~the model, a package and a reproduction command, to
-be released upon publication.
+Our contributions are (1)~a byte-level student whose training carries
+the teacher's clean-text decisions over to corrupted views of the text;
+(2)~a comparison with an optimized SaT and fourteen common segmenters
+under one speed protocol, with paired confidence intervals; (3)~evidence
+that within a tenfold speed target, memory reached by lookup moves
+accuracy far more than a stronger teacher or a wider network; and (4)~the
+model, a package and a reproduction command, released upon publication.
