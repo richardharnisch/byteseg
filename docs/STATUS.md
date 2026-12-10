@@ -19,8 +19,8 @@ Every unblocked workstream is done or running:
   `~/sat-cascade-staging/release/p2-hash-t3l-s0-fp32`. The fresh-clone
   install and reproduction pass (`results/release/`), and the release
   checks (secrets, anonymity, privacy, numbers) pass.
-- Still running: abl-data50v (D42 rerun) on the desktop. It enters the
-  ablations table at the next freeze, or is listed as not run.
+- Ablations: complete. abl-data50v, the last D42 rerun, entered the table
+  in freeze 3.
 - Blocked: the final student does not clearly beat Punkt, on which the
   owner's option-A condition rested (item 8). The owner chooses between
   submitting the reframed paper (recommended), a technical report, or
@@ -69,6 +69,23 @@ record does not meet the idle-machine rule, so
 `retime_blingfire.sh` moves it aside as `*.invalid-<time>` and times
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
+
+**Paper freeze 3: every ablation in (15:28 UTC, 10 Dec).** abl-data50v (D42
+rerun) against the table student: clean -0.52 [-0.69, -0.36], sacrene
+-3.12. The ablations table now has every planned D40/D41 row, and no row
+is "not run":
+- the no-table student, a larger teacher, a wider network and a larger
+  table;
+- clean views only;
+- 25% and 50% of the data (corrected);
+- hard targets and depth for width;
+- four seed replicates;
+- the final seed's 81-language and int8 rows.
+
+The paper is regenerated: latexmk 0, no undefined references,
+Conclusion ends on page 4, `check_numbers` 0, 88 paper tests. The
+desktop driver logged "all ablations finished" at 15:16, so nothing
+runs there.
 
 **Stride check (D29) and the first D42 rerun (14:51 UTC, 10 Dec).**
 - Stride check: `stride_dev6.sh` finished at 14:48; `stride_compare.sh`

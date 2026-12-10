@@ -1,0 +1,112 @@
+{
+ "kind": "bytestudent",
+ "name": "abl-data50v",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "hash_orders": [
+   3,
+   4,
+   6,
+   8
+  ],
+  "hash_buckets": 1048576,
+  "hash_dim": 16
+ },
+ "receptive_field": 269,
+ "variant": "hash",
+ "threshold": 0.25,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/sat-cascade-src/results/phase1/runs/abl-data50v/best.pt",
+  "sha256": "eac53820ed2e78c23ca5a19e1d0293965eca9749b6e9ecc569b40fb2fcf4b980"
+ },
+ "best": {
+  "criterion": 0.9524796285922599,
+  "step": 7000
+ },
+ "sha256": {
+  "model.onnx": "0a0a195d7d097b896631e62affdce15b4bdcf80efe71d1b6261094339ba6848c"
+ },
+ "sizes": {
+  "model.onnx": 67945749
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 9.5367431640625e-06,
+  "max_abs_prob_diff": 7.904522124624336e-07,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 16
+ },
+ "export_wall_s": 1.2263082620047498,
+ "threshold_exported": 0.65,
+ "threshold_selection": {
+  "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
+  "sweep": "/home/richard/sat-cascade-src/results/phase1/diag/threshold_sweep_abl-data50v.json",
+  "sweep_sha256": "5e1a71613f86c43a95aa0855ac76e58c4b064ff27263b779219d04ebd824afd3",
+  "grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr",
+   "hi",
+   "ko",
+   "zh",
+   "ja",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "el",
+   "vi",
+   "fi",
+   "ta"
+  ],
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "selected": 0.25,
+  "selected_macros": {
+   "mean": 0.6716643264201914,
+   "clean": 0.8452704594270692,
+   "sacrene": 0.49805819341331353
+  }
+ }
+}

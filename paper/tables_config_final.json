@@ -366,6 +366,11 @@
       "compare_reference": "abl-data25v__vs__byte-4x-hash-t3l-d35.json"
      },
      {
+      "label": "50% of the training data",
+      "compare": "abl-data50v__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-data50v__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
       "label": "0/1 teacher targets",
       "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
