@@ -214,7 +214,7 @@ three models (largest macro difference 0.05; 10 of 10 languages within
 **Meanwhile.** Nothing waits on this. The session proceeds as under
 option 1 and switches if you choose option 2.
 
-## 6. DECISION NEEDED: the first student fails G1 by a wide margin (added 9 December, 11:51 UTC; blocks the primary claim if leg 2 also fails, about 16:30 UTC)
+## 6. ANSWERED (owner, 9 December, 14:30 CET; decisive runs first, then item 7). Originally: the first student fails G1 by a wide margin (added 9 December, 11:51 UTC)
 
 **What happened.** The first Phase-1 byte student (byte-4x-t3l: 4x the
 pilot's cost, sat-3l-sm targets, 20 languages, 20M characters each,
@@ -369,7 +369,7 @@ better on clean):
   beyond 15 December.
 - Stop, with a technical report instead of a paper.
 
-**Please answer** by editing this section: A, C or another claim.
+*(Answered above: option A.)*
 
 **What I do meanwhile** (work that every option needs, all on dev or
 fixed in advance):
@@ -379,7 +379,7 @@ fixed in advance):
 - release checks and packaging;
 - the paper parts common to all options.
 
-I will run no test evaluation of a student before your answer.
+*(After the answer, the one logged test evaluation per final seed runs as soon as each seed exists.)*
 
 ## What happens meanwhile
 
