@@ -44,6 +44,48 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Seed 0 test result (10:50 UTC, 10 Dec; logged evaluation, nothing selected).**
+`final_chain.sh` finished seed 0's one test evaluation at 10:45. The
+comparison is on 81 languages, at the seed's D35 threshold of 0.20:
+
+| Text | Student | SaT | Difference [95% CI] |
+|---|---|---|---|
+| Clean | 82.30 | 91.47 | -9.17 [-9.32, -9.01] |
+| Corrupted | 44.75 | 65.33 | -20.58 [-20.83, -20.33] |
+
+Against the 14 tools (tools gate), each compared on the languages it
+supports:
+- Clean text, wins: the student beats blingfire, segtok, syntok,
+  spaCy's xx_sent_ud (each on 81 languages), spaCy's sentencizer (55),
+  PySBD (23) and nnsplit (9).
+- Clean text, losses: it loses to Stanza (-2.76), razdel (-3.42),
+  spaCy senter (-1.43), anySeg (-1.07), Punkt (-0.97), UDPipe (-0.96)
+  and Ersatz (-0.92). These cover 1 to 19 languages, and several were
+  trained on UD treebanks.
+- Corrupted text: it beats every tool by 39 to 48 points except nnsplit
+  (-5.67).
+
+What this means:
+- Dev to test: the 20-language dev picture (D41: hash student -4.51 on
+  clean text against SaT, +3.64 against Punkt) does not carry over to
+  81 languages. The final student is one model of the same size trained
+  on 81 languages. Its dev macro F1 over all 81 languages (81.9 clean)
+  was already below the 20-language student's 85.0 on its 20 languages.
+- How this will be measured: `int8_dev3.sh` writes
+  `p2-hash-t3l-s0-dev20__vs__sat-3l-sm_fp32.json`, the final student on
+  the 20 dev languages. That gives the cost of covering 81 languages on
+  dev, and the paper will report it.
+- Nothing changes the evaluation: the configuration, thresholds and
+  seeds were fixed on dev before this result. The paper reports the
+  test numbers as they are, under option A (owner, 9 Dec), which
+  expected the student to beat most fast tools but not SaT.
+- Paper changes: the results text names the tools the student loses to
+  on clean text. New macros `TestToolsBeatCleanNames`,
+  `TestToolsLoseCleanNames`, `TestToolsLoseCleanDiffMin`,
+  `TestToolsLoseCleanDiffMax` and `TestToolsBeatCorrDiffMin` replace
+  the dev-era wording ("Punkt the strongest; nine clear wins"). These
+  macros are computed over all three seeds once seeds 1 and 2 are done.
+
 **Correction: duplicated launchers and a timing deadlock (10:25 UTC, 10 Dec).**
 - Duplicated launchers: the 09:40 entry's `final_eval_go.sh` and the
   10:00 `final_speed.sh` duplicated launchers the lead had already
