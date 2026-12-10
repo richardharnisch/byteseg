@@ -38,14 +38,21 @@ of --seed; the checkpoint stores model/optimizer/scheduler/RNG states, so
 a resumed run continues the exact stream (resume-equals-uninterrupted is
 tested).
 
-D40 ablations (Vibe q36; defaults keep every existing run bit-identical):
-``--target-mode hard`` thresholds every WEB (teacher) per-byte target to
-0/1 at SAMPLING time (probability tbytes/255 >= --hard-threshold; gold
-targets are 0/1 already and stay unchanged); ``--data-fraction F`` keeps,
-per (language, source) pair, the first ceil(F*n) entries for SAMPLING
-only.  Both are recorded in config.json / train_summary.json and are part
-of the resume identity; neither touches the corpus cache (its identity is
-unchanged, an existing cache is reused).
+D40 ablations (Vibe q36/q36b; defaults keep every existing run
+bit-identical): ``--target-mode hard`` thresholds every WEB (teacher)
+per-byte target to 0/1 at SAMPLING time (probability tbytes/255 >=
+--hard-threshold; gold targets are 0/1 already and stay unchanged);
+``--data-fraction F`` keeps, per (language, source) pair, the first
+ceil(F*n) entries for SAMPLING only; ``--view-filter KIND[,KIND...]``
+restricts sampling to the entries of the given view kinds, applied
+BEFORE --data-fraction (the view mix --views still describes how the
+cache was built); ``--train-seed N`` replaces --seed for model init,
+torch/np RNG and window sampling only - the corpus build, the view draw
+and the corpus cache identity keep --seed, so seed replicates reuse the
+one cache that holds the right teacher targets.  All four are recorded
+in config.json / train_summary.json and are part of the resume
+identity; none touches the corpus cache (its identity is unchanged, an
+existing cache is reused).
 
 Corpus storage (Q29): by default the viewed training corpus is built to a
 DISK-BACKED cache (``--corpus-cache DIR``, default ``<run dir>/
@@ -392,6 +399,58 @@ def keep_data_fraction(docs, fraction: float):
     return kept, report
 
 
+def filter_views(docs, kinds):
+    """D40 ``--view-filter`` (Vibe q36b): keep, for SAMPLING only, the
+    entries whose view is in KINDS (None = no filter, every entry kept);
+    the corpus cache on disk, its identity and the corpus manifests are
+    untouched (``--views`` still describes how the cache was built), and
+    sampling weights are recomputed by ByteDistillCorpus over the kept
+    entries (by bytes), exactly as for ``--data-fraction`` - which is
+    applied AFTER this filter (view filter first, then data fraction).
+
+    Returns (kept_docs, report); report is per language, per view kind
+    present in the language, the kept/total entries and bytes."""
+    wanted = frozenset(kinds) if kinds is not None else None
+    kept = [d for d in docs if wanted is None or d.view in wanted]
+    report: dict = {}
+    for d in docs:
+        r = report.setdefault(d.lang, {}).setdefault(
+            d.view, {"kept_entries": 0, "total_entries": 0,
+                     "kept_bytes": 0, "total_bytes": 0})
+        r["total_entries"] += 1
+        r["total_bytes"] += int(d.n_bytes)
+    for d in kept:
+        r = report[d.lang][d.view]
+        r["kept_entries"] += 1
+        r["kept_bytes"] += int(d.n_bytes)
+    return kept, report
+
+
+def print_view_filter_report(report: dict, kinds) -> None:
+    """Print, per language, the kept/total entries and bytes per view
+    (the report of :func:`filter_views`), and a WARNING naming every
+    language the filter leaves with no entries (it is dropped from
+    sampling; gold-only languages may hold only some view kinds)."""
+    label = ",".join(kinds) if kinds else "none (all views)"
+    for lang in sorted(report):
+        per = report[lang]
+        kept_e = sum(r["kept_entries"] for r in per.values())
+        total_e = sum(r["total_entries"] for r in per.values())
+        kept_b = sum(r["kept_bytes"] for r in per.values())
+        total_b = sum(r["total_bytes"] for r in per.values())
+        print(f"  view filter {label}: {lang} entries {kept_e}/{total_e}, "
+              f"bytes {kept_b:,}/{total_b:,}"
+              + "".join(f"; {view} {r['kept_entries']}/"
+                        f"{r['total_entries']} entries "
+                        f"{r['kept_bytes']:,}/{r['total_bytes']:,} bytes"
+                        for view, r in sorted(per.items())))
+        if not kept_e:
+            print(f"WARNING: view filter {label} leaves {lang} with no "
+                  f"training entries (views present: "
+                  f"{', '.join(sorted(per))}); dropping {lang} from "
+                  f"sampling")
+
+
 def build_dev_packs(dev_langs, ud_root: Path, dev_views, filter_mode: str,
                     treebanks: dict | None = None):
     from microsplit import byte_student as bs
@@ -462,6 +521,16 @@ def run_training(args, cfg, out: Path) -> int:
         torch.backends.cudnn.benchmark = False
 
     seed = int(args.seed)
+    # ---- q36b --train-seed: replaces --seed for everything EXCEPT the
+    # corpus - model init, torch/np RNG and the window-sampling RNG.  The
+    # corpus build, the view draw and the corpus cache identity keep
+    # --seed, so a run with --seed 0 --train-seed 1 reuses the seed-0
+    # cache (seed replicates of the Phase-1 students share the one cache
+    # that holds the right teacher targets).  Default None = --seed.
+    train_seed = int(args.train_seed) if args.train_seed is not None else seed
+    if args.train_seed is not None:
+        print(f"train seed {train_seed} (model init, torch/np RNG, window "
+              f"sampling); the corpus keeps seed {seed}")
     views = parse_view_weights(args.views)
 
     # ---- data (pure functions of the seed; the disk-backed cache is
@@ -502,11 +571,20 @@ def run_training(args, cfg, out: Path) -> int:
         manifests = {rec["lang"]: rec["manifest"]
                      for rec in cache_manifest["langs"]}
 
-    # ---- D40 ablations: --data-fraction keeps the first ceil(F*n) entries
-    # per (language, source) pair for SAMPLING only (the cache on disk and
-    # its identity are untouched); --target-mode thresholds the teacher
-    # targets at sampling time (inside ByteDistillCorpus).  Both default
+    # ---- D40 ablations: --view-filter keeps, for SAMPLING only, the
+    # entries of the given view kinds (the cache on disk and its identity
+    # are untouched; --views still describes how the cache was built),
+    # then --data-fraction keeps the first ceil(F*n) entries per
+    # (language, source) pair of the VIEW-FILTERED list (view filter
+    # first, then data fraction); --target-mode thresholds the teacher
+    # targets at sampling time (inside ByteDistillCorpus).  All default
     # to today's behaviour (all entries, soft targets).
+    docs, view_filter_report = filter_views(docs, args.view_filter)
+    print_view_filter_report(view_filter_report, args.view_filter)
+    if args.view_filter and not docs:
+        sys.exit(f"error: --view-filter "
+                 f"{','.join(args.view_filter)} leaves the corpus with "
+                 f"no training entries")
     docs, data_fraction_report = keep_data_fraction(
         docs, float(args.data_fraction))
     for lang in sorted(data_fraction_report):
@@ -548,7 +626,7 @@ def run_training(args, cfg, out: Path) -> int:
                        if v.strip()]
 
     # ---- model / optimizer / schedule
-    model = build_model(cfg, seed=seed).to(device)
+    model = build_model(cfg, seed=train_seed).to(device)
     ms = MicroSplit(model, threshold=float(cfg.threshold))
     n_params = sum(p.numel() for p in model.parameters())
     print(f"model: {n_params:,} params, {bs.per_byte_macs(cfg):,} "
@@ -569,7 +647,7 @@ def run_training(args, cfg, out: Path) -> int:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     # ---- checkpoint state (resume: model/opt/sched/RNG + step cursor)
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(train_seed)
 
     # what a resumed run must share with the run that wrote last.pt (R3
     # issue 2): a reused run name with other hyperparameters or other data
@@ -591,6 +669,8 @@ def run_training(args, cfg, out: Path) -> int:
         "target_mode": str(args.target_mode),
         "hard_threshold": float(args.hard_threshold),
         "data_fraction": float(args.data_fraction),
+        "view_filter": args.view_filter,
+        "train_seed": train_seed,
     }
 
     def save_last(step: int) -> None:
@@ -640,8 +720,8 @@ def run_training(args, cfg, out: Path) -> int:
             print(f"  saved best.pt (criterion {best['criterion']:.5f})")
         return res
 
-    torch.manual_seed(seed)
-    np.random.seed(seed % (2 ** 32))
+    torch.manual_seed(train_seed)
+    np.random.seed(train_seed % (2 ** 32))
     model.train()
     start = 0
     if args.resume and (out / "last.pt").is_file():
@@ -729,6 +809,9 @@ def run_training(args, cfg, out: Path) -> int:
         "hard_threshold": float(args.hard_threshold),
         "data_fraction": float(args.data_fraction),
         "data_fraction_by_lang": data_fraction_report,
+        "view_filter": args.view_filter,
+        "view_filter_by_lang": view_filter_report,
+        "train_seed": train_seed,
     }
     (out / "train_summary.json").write_text(json.dumps(summary, indent=1),
                                             encoding="utf-8")
@@ -749,6 +832,27 @@ def _fraction_in_open0_closed1(s: str) -> float:
         raise argparse.ArgumentTypeError(
             f"must be in (0, 1], got {s!r}")
     return f
+
+
+def _view_filter_kinds(s: str):
+    """argparse type for --view-filter: comma-separated view kinds
+    (microsplit.views.VIEW_KINDS, the entries table's view field); an
+    unknown kind is an error, an empty value means no filter.  Returns a
+    tuple of kinds (duplicates dropped, order kept) or None."""
+    from microsplit.views import VIEW_KINDS
+
+    kinds: list[str] = []
+    for part in s.split(","):
+        k = part.strip()
+        if not k:
+            continue
+        if k not in VIEW_KINDS:
+            raise argparse.ArgumentTypeError(
+                f"unknown view kind {k!r}; expected one of "
+                + ", ".join(repr(v) for v in VIEW_KINDS))
+        if k not in kinds:
+            kinds.append(k)
+    return tuple(kinds) if kinds else None
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -810,6 +914,24 @@ def parse_args(argv=None) -> argparse.Namespace:
                          "corpus cache on disk and its identity are "
                          "untouched; weights recomputed over the kept "
                          "entries)")
+    ap.add_argument("--view-filter", type=_view_filter_kinds, default=None,
+                    metavar="KIND[,KIND...]",
+                    help="D40 ablation: restrict SAMPLING to the entries "
+                         "whose view kind is listed (comma-separated; "
+                         "microsplit.views.VIEW_KINDS; default: no filter "
+                         "= all views); applied BEFORE --data-fraction, "
+                         "which then cuts the view-filtered entries; the "
+                         "corpus cache on disk and its identity are "
+                         "untouched (--views still describes how the "
+                         "cache was built); weights recomputed over the "
+                         "kept entries; a language left with no entries "
+                         "is named in a WARNING and dropped from sampling")
+    ap.add_argument("--train-seed", type=int, default=None,
+                    help="D40 seed replicates: replaces --seed for model "
+                         "initialization, torch/np RNG and window "
+                         "sampling; the corpus build, the view draw and "
+                         "the corpus cache identity keep --seed (default: "
+                         "None = use --seed, bit-identical to today)")
     ap.add_argument("--piece-chars", type=int, default=3000)
     ap.add_argument("--gold-weight", type=float, default=0.1,
                     help="target gold:web char ratio per language")

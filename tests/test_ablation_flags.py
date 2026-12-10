@@ -1,8 +1,10 @@
-"""Tests for the D40 ablation flags (Vibe q36) in the byte-student trainer:
-``--target-mode soft|hard`` (+ ``--hard-threshold``) and ``--data-fraction``
-(scripts/student/train_byte_student.py, microsplit.byte_student).
+"""Tests for the D40 ablation flags in the byte-student trainer
+(scripts/student/train_byte_student.py, microsplit.byte_student):
+``--target-mode soft|hard`` (+ ``--hard-threshold``) and
+``--data-fraction`` (Vibe q36), then ``--view-filter KIND[,KIND...]``
+and ``--train-seed N`` (Vibe q36b).
 
-Coverage (task q36 acceptance):
+Coverage (q36 acceptance):
 - soft mode (the default) leaves the sampled stream bit-identical to the
   HEAD sampler for the same RNG seed, for BOTH corpus classes (in-memory
   ByteDoc entries and disk-backed MemmapByteDoc views) - compared against
@@ -29,6 +31,30 @@ Coverage (task q36 acceptance):
 - a CPU smoke of the real CLI (trainer.main) with each flag for 20 steps
   on a tiny synthetic data spec, checking config.json and
   train_summary.json record the flags.
+
+Coverage (q36b acceptance):
+- no --view-filter keeps every entry in order (both corpus classes) and
+  the composed pipeline (filter -> fraction -> corpus) samples
+  bit-identically to the trainer as committed at git HEAD;
+- --view-filter clean keeps EXACTLY the clean-view entries of a toy
+  corpus with three view kinds and two languages (ru holds no clean
+  entry: the report shows it and print_view_filter_report warns, naming
+  it); a filter that empties the whole corpus is refused;
+- view filter and data fraction compose in the stated order (view
+  filter first, then the fraction cuts the filtered entries) - an order
+  that differs from fraction-first on the toy corpus;
+- the cache identity/manifest is unchanged by the flags, an existing
+  cache is REUSED by a flagged run and a fresh cache built with
+  --view-filter clean --train-seed 1 is byte-identical to the default
+  one (manifest identity, enc/tbytes/entries files);
+- --train-seed: the default reproduces the HEAD trainer's stream
+  exactly (same losses, same cache reuse), --train-seed 0 equals the
+  default, --train-seed 1 changes init and sampling while the corpus
+  cache manifest and entries stay byte-identical; resume refuses a
+  changed --view-filter / --train-seed;
+- an unknown view kind is refused with an error naming it and the valid
+  kinds; --view-filter clean runs end to end in the CLI smoke and is
+  recorded in config.json / train_summary.json.
 
 CPU, synthetic data only; every run writes under tmp_path.
 """
@@ -82,6 +108,33 @@ def _load_head_byte_student(tmp_path: Path):
     p = tmp_path / "head_byte_student.py"
     p.write_bytes(r.stdout)
     name = "microsplit._head_byte_student"
+    spec = importlib.util.spec_from_file_location(name, p)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_head_trainer(tmp_path: Path):
+    """scripts/student/train_byte_student.py as COMMITTED at git HEAD,
+    imported under a private module name (the same pattern as
+    _load_head_byte_student; every path the module derives from __file__
+    is overridden by the explicit --ud-root/--out of the runs below).
+    Skipped when git or the file is unavailable; once q36b is committed
+    the comparison is new-vs-new and stays green."""
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(ROOT), "show",
+             "HEAD:scripts/student/train_byte_student.py"],
+            capture_output=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        pytest.skip("git is unavailable")
+    if r.returncode != 0:
+        pytest.skip("git show HEAD:scripts/student/train_byte_student.py "
+                    "failed")
+    p = tmp_path / "head_train_byte_student.py"
+    p.write_bytes(r.stdout)
+    name = "_head_train_byte_student"
     spec = importlib.util.spec_from_file_location(name, p)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
@@ -714,7 +767,9 @@ def test_resume_refuses_changed_flags(tmp_path, monkeypatch):
     assert trainer.main(leg1) == 0
     for extra, key in ((["--target-mode", "hard"], "target_mode"),
                        (["--data-fraction", "0.5"], "data_fraction"),
-                       (["--hard-threshold", "0.5"], "hard_threshold")):
+                       (["--hard-threshold", "0.5"], "hard_threshold"),
+                       (["--view-filter", "clean"], "view_filter"),
+                       (["--train-seed", "1"], "train_seed")):
         with pytest.raises(SystemExit, match=key) as ei:
             trainer.main(leg1 + extra)
         assert "REFUSING to resume" in str(ei.value)
@@ -761,3 +816,407 @@ def test_res_11block_config_builds_rf_and_macs():
     with torch.no_grad():
         out = model(torch.zeros(2, 400, dtype=torch.int64))
     assert out.shape == (2, 400)
+
+
+# ---------------------------------------------------------------------------
+# q36b: --view-filter (sampling-time view restriction, D40 abl-views-clean)
+# ---------------------------------------------------------------------------
+
+def _three_view_docs():
+    """A toy corpus with THREE view kinds (the pure-python ones) and TWO
+    languages, both sources, globally distinct byte lengths (a sampled
+    window identifies its entry by n_bytes), ru holding NO clean entry,
+    and a scrambled order that keeps each (lang, source) pair's internal
+    order - en's web pair starts with two 'lower' entries, so filtering
+    to clean BEFORE a data fraction keeps a different set than
+    fraction-first would."""
+    specs = [
+        ("en_w0", "en", "lower", sdata.SOURCE_WEB, 1),
+        ("en_w1", "en", "lower", sdata.SOURCE_WEB, 2),
+        ("en_w2", "en", "clean", sdata.SOURCE_WEB, 3),
+        ("en_w3", "en", "clean", sdata.SOURCE_WEB, 4),
+        ("en_g0", "en", "clean", sdata.SOURCE_GOLD, 5),
+        ("en_g1", "en", "nopunct_lower", sdata.SOURCE_GOLD, 6),
+        ("ru_w0", "ru", "lower", sdata.SOURCE_WEB, 7),
+        ("ru_w1", "ru", "nopunct_lower", sdata.SOURCE_WEB, 8),
+        ("ru_g0", "ru", "lower", sdata.SOURCE_GOLD, 9),
+        ("ru_g1", "ru", "nopunct_lower", sdata.SOURCE_GOLD, 10),
+    ]
+    docs = []
+    for name, lang, view, source, k in specs:
+        text = f"{name} " + "x " * k
+        docs.append(_doc(text, np.full(len(text), 5, np.uint8),
+                         source, lang=lang, name=name, view=view))
+    assert len({d.n_bytes for d in docs}) == len(docs)
+    order = [6, 0, 7, 1, 4, 8, 2, 9, 3, 5]
+    assert sorted(order) == list(range(len(docs)))
+    return [docs[i] for i in order]
+
+
+def test_view_filter_none_keeps_all_head_identical_stream(tmp_path):
+    """No --view-filter: every entry is kept in order (both corpus
+    classes) and the composed pipeline (filter -> fraction -> corpus)
+    samples bit-identically to the trainer as committed at HEAD (its
+    fraction -> corpus pipeline) for the same RNG seed."""
+    trainer = load_trainer()
+    head = _load_head_trainer(tmp_path)
+    entries = _three_view_docs()
+    for docs in (entries,
+                 _memmap_docs(tmp_path, bs, entries, "mm_vf_none")):
+        kept, report = trainer.filter_views(docs, None)
+        assert kept == docs                       # order + identity
+        for lang, per in report.items():
+            for view, r in per.items():
+                sub = [d for d in docs
+                       if d.lang == lang and d.view == view]
+                assert (r["kept_entries"], r["total_entries"]) \
+                    == (len(sub), len(sub))
+                assert (r["kept_bytes"], r["total_bytes"]) \
+                    == (sum(int(d.n_bytes) for d in sub),) * 2
+        docs_head, _ = head.keep_data_fraction(docs, 1.0)
+        corpus_head = bs.ByteDistillCorpus(docs_head, 255, window=1024,
+                                           edge_frac=0.3)
+        docs_new, _ = trainer.keep_data_fraction(kept, 1.0)
+        corpus_new = bs.ByteDistillCorpus(docs_new, 255, window=1024,
+                                          edge_frac=0.3)
+        ra, rb = np.random.default_rng(2024), np.random.default_rng(2024)
+        for _ in range(100):
+            xa, _, pa, va = corpus_head.batch(ra, 4)
+            xb, _, pb_, vb = corpus_new.batch(rb, 4)
+            assert np.array_equal(xa, xb) and np.array_equal(pa, pb_)
+            assert np.array_equal(va, vb)
+
+
+def test_view_filter_clean_keeps_exactly_clean_entries(tmp_path, capsys):
+    """--view-filter clean keeps EXACTLY the clean-view entries of the
+    three-view, two-language toy corpus (both corpus classes); ru has no
+    clean entry, the report shows it and print_view_filter_report warns,
+    naming ru (en, which keeps entries, gets no warning)."""
+    trainer = load_trainer()
+    docs = _three_view_docs()
+    expected = [d for d in docs if d.view == "clean"]
+    assert [d.name for d in expected] == ["en_g0", "en_w2", "en_w3"]
+    kept, report = trainer.filter_views(docs, ("clean",))
+    assert kept == expected
+    assert {d.name for d in kept} == {"en_g0", "en_w2", "en_w3"}
+    assert all(d.view == "clean" for d in kept)
+    assert set(report) == {"en", "ru"}
+    assert set(report["en"]) == {"clean", "lower", "nopunct_lower"}
+    assert set(report["ru"]) == {"lower", "nopunct_lower"}
+    assert report["en"]["clean"]["total_entries"] == 3
+    assert report["en"]["lower"] == {"kept_entries": 0, "total_entries": 2,
+                                     "kept_bytes": 0,
+                                     "total_bytes": sum(
+                                         d.n_bytes for d in docs
+                                         if d.name in ("en_w0", "en_w1"))}
+    # exact per-view accounting, derived independently from the docs
+    for lang, per in report.items():
+        for view, r in per.items():
+            sub = [d for d in docs if d.lang == lang and d.view == view]
+            assert r["total_entries"] == len(sub)
+            assert r["total_bytes"] == sum(int(d.n_bytes) for d in sub)
+            exp_kept = len(sub) if view == "clean" else 0
+            assert r["kept_entries"] == exp_kept
+            assert r["kept_bytes"] == (sum(int(d.n_bytes) for d in sub)
+                                       if view == "clean" else 0)
+    # the memmap class: the same entries, the same report
+    mm = _memmap_docs(tmp_path, bs, docs, "mm_vf_clean")
+    kept_mm, report_mm = trainer.filter_views(mm, ("clean",))
+    assert [d.name for d in kept_mm] == [d.name for d in kept]
+    assert all(d.view == "clean" for d in kept_mm)
+    assert report_mm == report
+    # weights are recomputed over the kept entries; sampling draws only
+    # clean docs (distinct lengths identify the entry)
+    corpus = bs.ByteDistillCorpus(kept, 63, window=512, edge_frac=0.1)
+    assert corpus.entries == kept
+    assert corpus.total_bytes == sum(int(d.n_bytes) for d in kept)
+    by_n = _by_n_bytes(kept)
+    rng = np.random.default_rng(31)
+    for _ in range(100):
+        s = corpus.sample(rng)
+        assert int(s.n) in by_n
+    # the warning names the language the filter empties (ru), not en
+    trainer.print_view_filter_report(report, ("clean",))
+    out = capsys.readouterr().out
+    assert out.count("WARNING") == 1
+    assert "WARNING" in out and "ru" in out
+    assert "dropping ru from sampling" in out
+    assert "view filter clean: en entries 3/6" in out
+
+
+def test_view_filter_then_data_fraction_compose():
+    """The stated order: view filter FIRST, then the data fraction cuts
+    the view-filtered entries (per (language, source) pair, first
+    ceil(F*n) in their existing order); on this corpus the two orders
+    genuinely differ."""
+    trainer = load_trainer()
+    docs = _three_view_docs()
+    for kinds in (None, ("clean",), ("clean", "lower")):
+        for frac in (1.0, 0.5, 0.25, 0.34):
+            kept_v, rep_v = trainer.filter_views(docs, kinds)
+            subset = docs if kinds is None \
+                else [d for d in docs if d.view in set(kinds)]
+            assert kept_v == subset
+            kept, rep_f = trainer.keep_data_fraction(kept_v, frac)
+            assert kept == _frac_oracle(subset, frac)
+            # the fraction's totals are over the VIEW-FILTERED entries
+            # (= the view report's kept counts, not its totals)
+            for lang, rep in rep_f.items():
+                assert rep["total_entries"] == sum(
+                    r["kept_entries"] for r in rep_v[lang].values())
+                assert rep["total_bytes"] == sum(
+                    r["kept_bytes"] for r in rep_v[lang].values())
+    # the order matters: en's web pair starts with two 'lower' entries,
+    # so filter-first keeps [.., en_w2] where fraction-first keeps none
+    kinds = ("clean",)
+    kept_v, _ = trainer.filter_views(docs, kinds)
+    filter_first, _ = trainer.keep_data_fraction(kept_v, 0.5)
+    frac_first, _ = trainer.keep_data_fraction(docs, 0.5)
+    frac_first, _ = trainer.filter_views(frac_first, kinds)
+    assert [d.name for d in filter_first] == ["en_g0", "en_w2"]
+    assert [d.name for d in frac_first] == ["en_g0"]
+    assert filter_first != frac_first
+
+
+def test_view_filter_parsing_and_unknown_kind_refused(capsys):
+    trainer = load_trainer()
+    args = trainer.parse_args(["--name", "x"])
+    assert args.view_filter is None
+    assert args.train_seed is None
+    assert trainer.parse_args(["--name", "x", "--view-filter",
+                               "clean"]).view_filter == ("clean",)
+    assert trainer.parse_args(["--name", "x", "--view-filter",
+                               "clean, lower"]).view_filter \
+        == ("clean", "lower")
+    assert trainer.parse_args(["--name", "x", "--view-filter",
+                               "clean,clean"]).view_filter == ("clean",)
+    assert trainer.parse_args(["--name", "x", "--view-filter",
+                               ""]).view_filter is None
+    assert trainer.parse_args(
+        ["--name", "x", "--view-filter",
+         "clean,nopunct_lower,moses_lower,lower,moses_nopunct"]
+    ).view_filter == ("clean", "nopunct_lower", "moses_lower", "lower",
+                      "moses_nopunct")
+    assert trainer.parse_args(["--name", "x", "--train-seed",
+                               "7"]).train_seed == 7
+    for bad in ("nope", "clean,nope", "CLEAN"):
+        with pytest.raises(SystemExit):
+            trainer.parse_args(["--name", "x", "--view-filter", bad])
+        err = capsys.readouterr().err
+        assert "unknown view kind" in err
+        assert f"'{bad.split(',')[-1].strip()}'" in err
+        assert "'clean'" in err               # the valid kinds are listed
+
+
+def test_view_filter_empty_corpus_refused(tmp_path, monkeypatch):
+    """A filter that matches no entry of the corpus refuses the run
+    (after warning per language)."""
+    trainer = load_trainer()
+    _spec, spec_path, ud, _gw, _pc = synth_world(
+        tmp_path, langs=("en",), n_docs=1, piece_chars=200)
+    _stub_dev_filter(monkeypatch)
+    with pytest.raises(SystemExit, match="no training entries"):
+        trainer.main(_trainer_args(tmp_path, "empty", spec_path, ud,
+                                   steps=4,
+                                   extra=["--view-filter", "moses_lower"]))
+
+
+def test_view_filter_train_seed_cache_identity_and_reuse(
+        tmp_path, monkeypatch):
+    """The corpus cache is untouched by --view-filter / --train-seed:
+    a flagged run REUSES an existing cache (no rebuild, nothing
+    rewritten), and a fresh cache built WITH the flags has the identical
+    identity and byte-identical arrays and entries table - the corpus
+    keeps --seed (--views still describes how the cache was built)."""
+    trainer = load_trainer()
+    _spec, spec_path, ud, _gw, _pc = synth_world(
+        tmp_path, langs=("en",), n_docs=2, piece_chars=200)
+    _stub_dev_filter(monkeypatch)
+    views = "clean:0.5,lower:0.5"
+    cache_a = tmp_path / "cache_a"
+    cache_c = tmp_path / "cache_c"
+    steps = ["--steps", "4"]
+
+    assert trainer.main(_trainer_args(
+        tmp_path, "ca", spec_path, ud, views=views,
+        extra=steps + ["--corpus-cache", str(cache_a)])) == 0
+    state = {p: p.stat().st_mtime_ns for p in cache_a.rglob("*")
+             if p.is_file()}
+    manifest_a_bytes = (cache_a / "manifest.json").read_bytes()
+    calls = []
+    real = bs.build_language_windows
+    monkeypatch.setattr(bs, "build_language_windows",
+                        lambda *a, **k: calls.append(1) or real(*a, **k))
+
+    flags = ["--view-filter", "clean", "--train-seed", "1"]
+    assert trainer.main(_trainer_args(
+        tmp_path, "cb", spec_path, ud, views=views,
+        extra=steps + flags + ["--corpus-cache", str(cache_a)])) == 0
+    assert not calls, "a flagged run must reuse the cache, not rebuild"
+    assert {p: p.stat().st_mtime_ns for p in cache_a.rglob("*")
+            if p.is_file()} == state
+    assert (cache_a / "manifest.json").read_bytes() == manifest_a_bytes
+    cfg_cb = json.loads((tmp_path / "runs" / "cb" / "config.json")
+                        .read_text(encoding="utf-8"))
+    assert cfg_cb["view_filter"] == ["clean"]
+    assert cfg_cb["train_seed"] == 1
+
+    assert trainer.main(_trainer_args(
+        tmp_path, "cc", spec_path, ud, views=views,
+        extra=steps + flags + ["--corpus-cache", str(cache_c)])) == 0
+    man_a = json.loads(manifest_a_bytes)
+    man_c = json.loads((cache_c / "manifest.json").read_text(
+        encoding="utf-8"))
+    assert man_c["identity"] == man_a["identity"]
+    raw = (cache_c / "manifest.json").read_text(encoding="utf-8")
+    # quoted keys: the raw text holds tmp paths that embed the TEST's
+    # name, which itself contains "view_filter"
+    for key in ("view_filter", "train_seed", "data_fraction",
+                "target_mode"):
+        assert f'"{key}"' not in raw
+    for rec in man_a["langs"]:
+        d_a = cache_a / rec["dir"]
+        d_c = cache_c / rec["dir"]
+        for f in ("enc.npy", "tbytes.npy", "entries.json"):
+            assert (d_a / f).read_bytes() == (d_c / f).read_bytes()
+
+    def strip(m):
+        m = dict(m)
+        m.pop("created_utc")
+        m["langs"] = [dict(r) for r in m["langs"]]
+        for r in m["langs"]:
+            r["manifest"] = dict(r["manifest"])
+            r["manifest"].pop("build_s")
+        return m
+
+    assert strip(man_a) == strip(man_c)
+
+
+# ---------------------------------------------------------------------------
+# q36b: --train-seed (D40 seed replicates)
+# ---------------------------------------------------------------------------
+
+def test_train_seed_default_head_identical_flag_changes_stream(
+        tmp_path, monkeypatch):
+    """--train-seed default: the run's stream (init + sampled windows,
+    i.e. the train_log losses) is identical to the trainer at HEAD and
+    the seed-0 cache is reused; --train-seed 0 is the same default;
+    --train-seed 1 changes init and sampling while the corpus cache
+    manifest and its files stay byte-identical (the corpus keeps --seed)."""
+    trainer = load_trainer()
+    head = _load_head_trainer(tmp_path)
+    _spec, spec_path, ud, _gw, _pc = synth_world(tmp_path)
+    _stub_dev_filter(monkeypatch)
+    cache = tmp_path / "cache"
+
+    def losses(name):
+        return [json.loads(x)["loss"] for x in
+                (tmp_path / "runs" / name / "train_log.jsonl")
+                .read_text().splitlines()]
+
+    def run(name, extra=()):
+        return trainer.main(_trainer_args(tmp_path, name, spec_path, ud,
+                                          steps=20)
+                            + ["--corpus-cache", str(cache)] + list(extra))
+
+    # the HEAD trainer builds the seed-0 cache; the new trainer's default
+    # run reuses it and reproduces the stream exactly
+    assert head.main(_trainer_args(tmp_path, "head", spec_path, ud,
+                                   steps=20)
+                     + ["--corpus-cache", str(cache)]) == 0
+    calls = []
+    real = bs.build_language_windows
+    monkeypatch.setattr(bs, "build_language_windows",
+                        lambda *a, **k: calls.append(1) or real(*a, **k))
+    assert run("base") == 0
+    assert not calls, "the default run must reuse the seed-0 cache"
+    assert losses("base") == losses("head")
+
+    # --train-seed 0 = the default, spelled out: identical stream
+    assert run("ts0", ["--train-seed", "0"]) == 0
+    assert losses("ts0") == losses("base")
+    s0 = json.loads((tmp_path / "runs" / "ts0" / "train_summary.json")
+                    .read_text(encoding="utf-8"))
+    assert s0["train_seed"] == 0
+
+    # --train-seed 1: init and sampling change; the cache does not
+    state = {p: p.stat().st_mtime_ns for p in cache.rglob("*")
+             if p.is_file()}
+    manifest_bytes = (cache / "manifest.json").read_bytes()
+    assert run("ts1", ["--train-seed", "1"]) == 0
+    assert not calls, "--train-seed must not rebuild the corpus cache"
+    assert {p: p.stat().st_mtime_ns for p in cache.rglob("*")
+            if p.is_file()} == state
+    assert (cache / "manifest.json").read_bytes() == manifest_bytes
+    assert losses("ts1") != losses("base")
+    cfg = json.loads((tmp_path / "runs" / "ts1" / "config.json")
+                     .read_text(encoding="utf-8"))
+    assert cfg["train_seed"] == 1
+    assert cfg["view_filter"] is None
+    s1 = json.loads((tmp_path / "runs" / "ts1" / "train_summary.json")
+                    .read_text(encoding="utf-8"))
+    assert s1["train_seed"] == 1
+    assert s1["steps_run"] == 20
+    # a different train seed resamples the windows, so the per-log
+    # supervised counts differ too (the corpus - and only the corpus -
+    # is shared through the seed-0 cache)
+    sup = lambda name: [json.loads(x)["supervised"] for x in
+                        (tmp_path / "runs" / name / "train_log.jsonl")
+                        .read_text().splitlines()]  # noqa: E731
+    assert sup("ts1") != sup("base")
+
+
+def test_cli_smoke_view_filter_clean_records_flag(tmp_path, monkeypatch):
+    """A 20-step CPU smoke of the real CLI with --view-filter clean on a
+    two-view corpus: the flag is recorded in config.json and
+    train_summary.json, the per-language per-view report matches the
+    cache's entries table (sampling keeps exactly the clean rows), and
+    the filter really dropped the lower-view entries."""
+    trainer = load_trainer()
+    _spec, spec_path, ud, _gw, _pc = synth_world(tmp_path)
+    _stub_dev_filter(monkeypatch)
+    assert trainer.main(_trainer_args(
+        tmp_path, "vf", spec_path, ud, steps=20,
+        views="clean:0.5,lower:0.5",
+        extra=["--view-filter", "clean"])) == 0
+    run = tmp_path / "runs" / "vf"
+    cfg = json.loads((run / "config.json").read_text(encoding="utf-8"))
+    assert cfg["view_filter"] == ["clean"]
+    assert cfg["train_seed"] is None
+    summary = json.loads((run / "train_summary.json").read_text(
+        encoding="utf-8"))
+    assert summary["view_filter"] == ["clean"]
+    assert summary["train_seed"] == 0
+    assert summary["steps_run"] == 20
+    assert set(summary["view_filter_by_lang"]) == {"en", "ru"}
+    # the report matches the cache's entries table per language and view
+    cache = run / "corpus_cache"
+    dropped = 0
+    for lang_dir in sorted((cache / "langs").iterdir()):
+        rows = json.loads((lang_dir / "entries.json").read_text(
+            encoding="utf-8"))["rows"]
+        lang = rows[0]["lang"]
+        per_view: dict = {}
+        for r in rows:
+            v = per_view.setdefault(r["view"], [0, 0])
+            v[0] += 1
+            v[1] += int(r["length"])
+        rec = summary["view_filter_by_lang"][lang]
+        assert set(rec) == set(per_view)
+        for view, (te, tb) in per_view.items():
+            exp_ke = te if view == "clean" else 0
+            exp_kb = tb if view == "clean" else 0
+            assert rec[view]["total_entries"] == te
+            assert rec[view]["total_bytes"] == tb
+            assert rec[view]["kept_entries"] == exp_ke
+            assert rec[view]["kept_bytes"] == exp_kb
+            dropped += te - exp_ke
+    assert dropped > 0, "the corpus holds lower-view entries; the " \
+                        "filter must drop them from sampling"
+    # the data-fraction report is computed over the VIEW-FILTERED corpus
+    for lang, rec in summary["data_fraction_by_lang"].items():
+        per = summary["view_filter_by_lang"][lang]
+        assert rec["kept_entries"] == rec["total_entries"] \
+            == sum(r["kept_entries"] for r in per.values())
+        assert rec["total_bytes"] \
+            == sum(r["kept_bytes"] for r in per.values())
