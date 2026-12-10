@@ -938,6 +938,7 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\centering",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{2.5pt}",
+        "\\begin{adjustbox}{max width=\\textwidth}",
         "\\begin{tabular}{llrrrrrrrrr}",
         "\\toprule",
         " & & & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
@@ -952,6 +953,7 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\n".join(stu_lines),
         "\\bottomrule",
         "\\end{tabular}",
+        "\\end{adjustbox}",
         "\\caption{Macro F1 (points; per-language mean over the corpora "
         f"present, macro over languages) on the {config['split']} split "
         f"{count_phrase}, on the {CLEAN} and the "
@@ -1255,6 +1257,9 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3pt}",
+        # adjustbox shrinks the table only when it is wider than the page
+        # (10 Dec: the speed table was 21pt too wide)
+        "\\begin{adjustbox}{max width=\\textwidth}",
         f"\\begin{{tabular}}{{l{'r' * len(systems)}}}",
         "\\toprule",
         f"Measure & {head} \\\\",
@@ -1262,6 +1267,7 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\n".join(f"{name} & {vals} \\\\" for name, vals in rows),
         "\\bottomrule",
         "\\end{tabular}",
+        "\\end{adjustbox}",
     ] + tool_block + [
         "\\caption{End-to-end throughput and cost per system on the speed "
         "benchmark's clean slices at 1 thread and at all cores ("
@@ -1556,6 +1562,8 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\begin{table}[t]",
         "\\centering",
         "\\small",
+        # shrinks only when wider than the column (10 Dec: 52pt too wide)
+        "\\begin{adjustbox}{max width=\\columnwidth}",
         "\\begin{tabular}{lrrrr}",
         "\\toprule",
         "Configuration & Clean & Corr. & $\\Delta$ clean & "
@@ -1583,6 +1591,7 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
     out += [
         "\\bottomrule",
         "\\end{tabular}",
+        "\\end{adjustbox}",
         "\\caption{Ablations on the " + config["split"] + " split over "
         + fmt_int(n_ref)
         + " languages: macro F1 (points) of each ablated configuration "

@@ -530,11 +530,11 @@ def build_final_fixture(tmp_path: Path):
                  0.0, latency={"prefix100": 5.5, "prefix1000": 46.3})
     write_timing(timing, "fastsat__sat-1l-sm__s256b4int8pc__t1",
                  SAT_CPS["1l_t1"], model="sat-1l-sm")
-    write_timing(timing, "fastsat__sat-1l-sm__s256b8int8pc__t4",
+    write_timing(timing, "fastsat__sat-1l-sm__s256b1int8pc__t4",
                  SAT_CPS["1l_t4"], model="sat-1l-sm", batch=8, threads=4)
     write_timing(timing, "fastsat__sat-3l__s256b16int8pc__t1",
                  SAT_CPS["3l_t1"], model="sat-3l", batch=16)
-    write_timing(timing, "fastsat__sat-3l__s256b2int8pc__t4",
+    write_timing(timing, "fastsat__sat-3l__s256b1int8pc__t4",
                  SAT_CPS["3l_t4"], model="sat-3l", batch=2, threads=4)
     write_timing(timing, "bytestudent__p2-hash-t3l-s0__fp32__t1",
                  SAT_CPS["stu_t1"], kind="bytestudent", batch=None,

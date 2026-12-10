@@ -407,10 +407,25 @@ def sat_default_speed_macros(root: Path) -> list[Macro]:
                   rel, "chars_per_s_median", "Speed")]
 
 
-# The student whose speed the prose quotes. Its architecture is the final
-# students' (D36/D38: hash); re-point to the final seed-0 export's timing
-# records once they exist (same ids with the export's name).
-STUDENT_TIMING = "bytestudent__byte-4x-hash-t3l__fp32"
+# The student whose speed the prose quotes: the released final seed-0
+# export (timing_final_student.sh, 10 Dec; STATUS "Released seed").
+STUDENT_TIMING = "bytestudent__p2-hash-t3l-s0__fp32"
+STUDENT_PROFILE = Path("results/speed2/profile/p2-hash-t3l-s0__t1.json")
+
+
+def student_profile_macros(root: Path) -> list[Macro]:
+    """The share of the released student's end-to-end time spent inside
+    the ONNX model at 1 thread (profile_bytestudent.py, bench12clean)."""
+    path = root / STUDENT_PROFILE
+    if not path.is_file():
+        print(f"{STUDENT_PROFILE}: missing; no profile macro", file=sys.stderr)
+        return []
+    d = _read_json(path)
+    share = float(_field(d, "model_share_median", path, "profile"))
+    if int(_field(d, "threads", path, "profile")) != 1:
+        raise ValueError(f"{path}: not a 1-thread profile")
+    return [Macro("StudentModelSharePct", fmt_float(100 * share, 0),
+                  str(STUDENT_PROFILE), "model_share_median x 100", "Speed")]
 SAT_REF_TIMING = {1: "fastsat__sat-3l-sm__s256b1int8pc__t1",
                   4: "fastsat__sat-3l-sm__s256b4int8pc__t4"}
 
@@ -1111,7 +1126,36 @@ def final_test_macros(root: Path) -> list[Macro]:
               if lose("corrupted") else "none",
               grel, "display names of the tools the student loses to on "
               "corrupted text in any seed" + galso, topic),
+        Macro("TestToolsBeatCleanNames",
+              _and_list([display(t) for t in beat("clean")])
+              if beat("clean") else "none",
+              grel, "display names of the tools whose clean ci_low is above "
+              "0 in every seed" + galso, topic),
+        Macro("TestToolsLoseCleanNames",
+              _and_list([display(t) for t in lose("clean")])
+              if lose("clean") else "none",
+              grel, "display names of the tools whose clean ci_high is "
+              "below 0 in any seed" + galso, topic),
     ]
+    # the range of the seed-mean clean differences to the tools the
+    # student loses to, and the smallest seed-mean corrupted margin over
+    # the tools it beats there in every seed (emitted only when non-empty)
+    lc = [mean(tv(t, "clean", "point")) for t in lose("clean")]
+    if lc:
+        out += [
+            Macro("TestToolsLoseCleanDiffMin", fmt_signed(100 * max(lc), 2),
+                  grel, "smallest deficit: max over the clean-losing tools "
+                  "of the seed-mean clean point x 100" + galso, topic),
+            Macro("TestToolsLoseCleanDiffMax", fmt_signed(100 * min(lc), 2),
+                  grel, "largest deficit: min over the clean-losing tools "
+                  "of the seed-mean clean point x 100" + galso, topic),
+        ]
+    bc = [mean(tv(t, "corrupted", "point")) for t in beat("corrupted")]
+    if bc:
+        out.append(Macro(
+            "TestToolsBeatCorrDiffMin", fmt_signed(100 * min(bc), 2), grel,
+            "min over the tools beaten on corrupted text in every seed of "
+            "the seed-mean corrupted point x 100" + galso, topic))
 
     # the best tool by clean macro F1 (its macro_b is the same value in
     # every seed: the tools' cells are shared across the seeds)
@@ -1239,6 +1283,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += phase1_ablation_macros(root)
     macros += ablation_macros(root)
     macros += gold_decontam_macros(root)
+    macros += student_profile_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

@@ -89,3 +89,18 @@ def test_compute_budget_macros(tmp_path):
     m = _by_name(make_numbers.compute_budget_macros(tmp_path))
     assert m["ComputeGpuHours"].value == "22"
     assert m["ComputeCpuCoreHours"].value == "70"
+
+
+def test_student_profile_macro(tmp_path):
+    assert make_numbers.student_profile_macros(tmp_path) == []
+    p = tmp_path / make_numbers.STUDENT_PROFILE
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"threads": 1, "model_share_median": 0.9792}),
+                 encoding="utf-8")
+    m = _by_name(make_numbers.student_profile_macros(tmp_path))
+    assert m["StudentModelSharePct"].value == "98"
+    p.write_text(json.dumps({"threads": 4, "model_share_median": 0.93}),
+                 encoding="utf-8")
+    import pytest
+    with pytest.raises(ValueError):
+        make_numbers.student_profile_macros(tmp_path)

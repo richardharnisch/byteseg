@@ -9,9 +9,8 @@ segments \SubwordStudentOneThreadCps{} characters per second on one thread,
 \SubwordTokenizerSharePct{}\% of that time and the transformer the rest.
 We did not try smaller subword students. The byte student spends
 \RecipeMacs{} multiply-accumulates per byte, and its table lookups add
-none.
-% TODO(results): the byte student's share of time in the model vs
-% pre/post-processing.
+none; on one thread \StudentModelSharePct\% of its time is spent in the
+network, the rest in reading bytes and writing boundaries.
 
 % (A "Text without punctuation" paragraph - G0c and the byte pilot as dev
 % evidence for why the noisy gap stays - was cut for the page limit on

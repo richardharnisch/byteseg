@@ -31,6 +31,10 @@
   {
    "name": "students",
    "label": "Byte student seeds"
+  },
+  {
+   "name": "tools",
+   "label": "Tools"
   }
  ],
  "library_default": {
@@ -68,34 +72,49 @@
    "f1_clean": 85.3794,
    "f1_corrupted": 40.6307,
    "n_langs": 20
-  }
- ],
- "missing": [
+  },
   {
    "group": "tools",
+   "group_label": "Tools",
    "label": "Blingfire",
    "system": "tool:blingfire:default:blingfire-0.1.8",
-   "reason": "no timing record for id 'tool__blingfire__default__t1'"
+   "chars_per_s": 6377942.886409249,
+   "f1_clean": 77.1818,
+   "f1_corrupted": 1.2678,
+   "n_langs": 20
   },
   {
    "group": "tools",
+   "group_label": "Tools",
    "label": "Segtok",
    "system": "tool:segtok:default:segtok-1.5.11",
-   "reason": "no timing record for id 'tool__segtok__default__t1'"
+   "chars_per_s": 1738612.5539370773,
+   "f1_clean": 67.715,
+   "f1_corrupted": 3.736,
+   "n_langs": 20
   },
   {
    "group": "tools",
+   "group_label": "Tools",
    "label": "Syntok",
    "system": "tool:syntok:default:syntok-1.4.4",
-   "reason": "no timing record for id 'tool__syntok__default__t1'"
+   "chars_per_s": 1566216.8664517186,
+   "f1_clean": 69.9309,
+   "f1_corrupted": 1.1486,
+   "n_langs": 20
   },
   {
    "group": "tools",
+   "group_label": "Tools",
    "label": "spaCy xx_sent_ud",
    "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
-   "reason": "no timing record for id 'tool__spacy__xx_sent_ud__t1'"
+   "chars_per_s": 2287404.7556325183,
+   "f1_clean": 69.9061,
+   "f1_corrupted": 1.6021,
+   "n_langs": 20
   }
  ],
+ "missing": [],
  "inputs": [
   {
    "name": "results/final/dev/fastsat:sat-3l-sm:s256:fp32/en/ud__clean.json",
@@ -1458,6 +1477,10 @@
    "sha256": "e5bf79af61f69c7e698ccf169b8e9da357a10cb635f4b15d14551d2175fd8b76"
   },
   {
+   "name": "results/speed2/timing_d31/tool__blingfire__default__t1.json",
+   "sha256": "bcc0479923f7fff197202525d05aa954d48099dbd00edd7ee6443d8beff90d29"
+  },
+  {
    "name": "results/final/dev/tool_segtok_default_segtok-1.5.11.coverage.json",
    "sha256": "f86eb0842672f2d1b060a6ff19582f9f9de905f69c0f05f00a83a018f382ea9a"
   },
@@ -1796,6 +1819,10 @@
   {
    "name": "results/final/dev/tool:segtok:default:segtok-1.5.11/ta/ersatz__sacrene.json",
    "sha256": "b00d4660a667a0f4842abbdb9cb48535e4438fe4f2bbc636df33c9caf896692e"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__segtok__default__t1.json",
+   "sha256": "a2ed963da65632efc61e1c0a428ae7fd83c1bdb51d5b8940b49becc70a49e149"
   },
   {
    "name": "results/final/dev/tool_syntok_default_syntok-1.4.4.coverage.json",
@@ -2138,6 +2165,10 @@
    "sha256": "21ccdaf1dde9789768c4ab6848f7f4d3474eabd533cf1337981bd0f8ffe08c14"
   },
   {
+   "name": "results/speed2/timing_d31/tool__syntok__default__t1.json",
+   "sha256": "4a9f777ce9c72f7ebd29597d06484ff2a0dec79516ba74f27aa8b1dbf4639af3"
+  },
+  {
    "name": "results/final/dev/tool_spacy_xx_sent_ud_spacy-3.8.18.coverage.json",
    "sha256": "9a806f7bc1de37473a99df8002ec096884eacd7d501e0c5bc982e0bbd0898ffa"
   },
@@ -2476,6 +2507,10 @@
   {
    "name": "results/final/dev/tool:spacy:xx_sent_ud:spacy-3.8.18/ta/ersatz__sacrene.json",
    "sha256": "da6801fcb7f7e45cce3981dc148df1eb2c293322872dff585035e0bc1111942c"
+  },
+  {
+   "name": "results/speed2/timing_d31/tool__spacy__xx_sent_ud__t1.json",
+   "sha256": "164c01bef464eb3e2739619de819d797dc21830e652e95b747df9917c0e7bb1e"
   },
   {
    "name": "results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1.json",

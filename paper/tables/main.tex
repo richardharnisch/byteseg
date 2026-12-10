@@ -189,6 +189,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
  & & & & & \multicolumn{2}{c}{$\Delta$ student $-$ SaT [95\% CI]} & \multicolumn{2}{c}{1\,thread} & \multicolumn{2}{c}{4\,threads} \\
@@ -203,6 +204,7 @@ System & Seed & Clean & Corr. & No-sp. & Clean & Corr. & chars/s & $\times$ & ch
  & \emph{sd} & 0.00 & 0.00 & 0.00 & & & & & & \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Macro F1 (points; per-language mean over the corpora present, macro over languages) on the dev split over 20 languages, on the clean and the sacrene (corrupted) variant. No-sp.\ is the clean macro over the no-space languages present (zh, ja, th). $\Delta$ is each student seed minus the SaT accuracy reference (sat-3l-sm fp32) with its 95\% confidence interval from a paired bootstrap over blocks of ten sentences, copied from the comparison files and never recomputed; the reference's Clean and Corr.\ cells come from the same comparison. The mean row averages the seeds and the sd row gives their standard deviation; its difference cells average the seeds' point differences and its throughput cells the timed seeds. Throughput is end-to-end characters per second (median) at 1 thread and at 4 threads; $\times$ is the speed-up over sat-3l-sm int8 at the same thread count; a missing timing record is printed as an em dash.}
 \label{tab:main}
 \end{table*}

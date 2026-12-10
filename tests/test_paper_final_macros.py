@@ -99,6 +99,9 @@ EXPECTED = {
     "TestToolsBeatCorr": "2", "TestToolsLoseClean": "0",
     "TestToolsLoseCorr": "1", "TestToolsTieCleanNames": "anySeg",
     "TestToolsLoseCorrNames": "Syntok",
+    "TestToolsBeatCleanNames": "Punkt and Syntok",
+    "TestToolsLoseCleanNames": "none",
+    "TestToolsBeatCorrDiffMin": "$+$2.00",
     "TestBestTool": "Punkt", "TestBestToolClean": "70",
     "TestBestToolDiffMean": "$+$16.00", "TestBestToolLoMin": "$+$10.00",
     "TestBestToolHiMax": "$+$22.00", "TestBestToolLangs": "81",
@@ -374,3 +377,22 @@ def test_display_name_falls_back_to_system_id(tmp_path):
     doc["config"]["tables"]["tools"]["labels"].pop(ANYSEG)
     _write_json(cfg, doc)
     assert macros_of(tmp_path)["TestToolsTieCleanNames"] == ANYSEG
+
+
+def test_clean_losing_tools_range(tmp_path):
+    """A tool the student loses to on clean text in some seed gets named,
+    and the deficit range covers the seed means of every such tool."""
+    build_tree(tmp_path)
+    for seed in (0, 1, 2):
+        path = _gate_path(tmp_path, seed)
+        doc = _load(path)
+        _row(doc, ANYSEG)["clean"].update(
+            point=-0.01 - 0.01 * seed, ci_low=-0.03, ci_high=-0.005)
+        _row(doc, SYNTOK)["clean"].update(
+            point=-0.04, ci_low=-0.06, ci_high=-0.02)
+        _write_json(path, doc)
+    m = macros_of(tmp_path)
+    assert m["TestToolsLoseCleanNames"] == "anySeg and Syntok"
+    assert m["TestToolsBeatCleanNames"] == "Punkt"
+    assert m["TestToolsLoseCleanDiffMin"] == "$-$2.00"   # anySeg mean
+    assert m["TestToolsLoseCleanDiffMax"] == "$-$4.00"   # Syntok

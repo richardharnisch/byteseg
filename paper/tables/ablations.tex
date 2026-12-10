@@ -12,6 +12,7 @@
 \begin{table}[t]
 \centering
 \small
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
 Configuration & Clean & Corr. & $\Delta$ clean & $\Delta$ corr. \\
@@ -24,6 +25,7 @@ byte-w120-t3l (wider network) & 82.86 & 18.06 & $-2.52$ & $-22.57$ \\
 byte-4x-hash2-t3l (larger table) & 85.33 & 38.43 & $-0.05$ & $-2.20$ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Ablations on the dev split over 20 languages: macro F1 (points) of each ablated configuration and its difference to the reference student (the first row), computed from the macro values of the same paired-bootstrap comparisons against the SaT accuracy reference; negative differences are worse. The corrupted variant is the sacrene build. The differences carry no confidence interval: they are macro differences, not bootstrap output.}
 \label{tab:ablations}
 \end{table}

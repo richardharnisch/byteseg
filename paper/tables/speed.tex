@@ -19,6 +19,7 @@
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrrr}
 \toprule
 Measure & Byte student (hash) & SaT-3L fp32 & SaT-3L int8 & SaT-1L int8 & SaT-3L (full) int8 & wtpsplit default \\
@@ -40,6 +41,7 @@ Load time (s) & 1.00 & 2.99 & 2.94 & 2.97 & 3.10 & 3.71 \\
 Batch & -- & 4 & 1 & 4 & 16 & 32 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{End-to-end throughput and cost per system on the speed benchmark's clean slices at 1 thread and at all cores (4 threads): characters per second (median and min--max over the repetitions); per-script rates, latency, peak RSS, model size and load time at 1 thread; the ONNX batch size. A dash marks a measure a timing record lacks (the byte student has no batch dimension; only the student and SaT-3L int8 were run on the latency protocol; tools were timed at 1 thread only). The lower block lists the tools' throughput (the adapter call inside the tool's worker, over the slices of the languages each tool supports).}
 \label{tab:speed}
 \end{table*}
