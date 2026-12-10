@@ -680,3 +680,17 @@ def test_check_final_tables_refuses_preview_tables(tmp_path):
         {"config_file": "paper/tables_config_final.json"}), encoding="utf-8")
     failures, ok = check_numbers.check_final_tables(paper, tmp_path)
     assert failures == [] and ok
+
+
+def test_matched_slice_cps():
+    """The student's throughput on another record's slices: chars over
+    seconds summed over exactly those slices (worked by hand: 300 chars in
+    2 s on slices a and b), and a slice the student did not time is an
+    error rather than a silent drop."""
+    import make_numbers as mn
+    student = {"per_slice_median_s": {"a": 1.0, "b": 1.0, "c": 10.0},
+               "per_slice_chars": {"a": 100, "b": 200, "c": 50}}
+    other = {"per_slice_chars": {"a": 100, "b": 200}}
+    assert mn.matched_slice_cps(student, other) == 150.0
+    with pytest.raises(ValueError):
+        mn.matched_slice_cps(student, {"per_slice_chars": {"d": 1}})

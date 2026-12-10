@@ -944,6 +944,23 @@ def _seed_name(name: str, seed: int) -> str:
     return name.replace("-s0__", f"-s{seed}__")
 
 
+def matched_slice_cps(student: dict, other: dict) -> float:
+    """The student's throughput on exactly the other record's text slices
+    (per_slice_chars / per_slice_median_s of the student's own record,
+    summed over the slices the other record timed): a tool timed on its
+    own languages' slices is compared with the student on the same text,
+    without a new measurement."""
+    s_sec = student.get("per_slice_median_s") or {}
+    s_chr = student.get("per_slice_chars") or {}
+    slices = list((other.get("per_slice_chars") or {}).keys())
+    if not slices:
+        raise ValueError("the other record has no per_slice_chars")
+    missing = [k for k in slices if k not in s_sec or k not in s_chr]
+    if missing:
+        raise ValueError(f"the student's record lacks slices {missing}")
+    return sum(s_chr[k] for k in slices) / sum(s_sec[k] for k in slices)
+
+
 def pareto_macros(root: Path) -> list[Macro]:
     import make_tables  # noqa: E402
     topic = "Pareto frontier (test, D43)"
@@ -1110,6 +1127,36 @@ def pareto_macros(root: Path) -> list[Macro]:
     out.append(Macro("StudentSpeedupOverSatFp", fmt_float(stu_cps / fp[1], 1),
                      stu_rel, "chars_per_s_median / that of sat-3l-sm fp32",
                      topic))
+
+    # -- the same order on each tool's own text slices (matched slices)
+    stu_doc = _read_json(root / stu_rel)
+    flips, matched = [], {}
+    for trow in fig["tools"]:
+        rel = TIMING_D31 / f"{trow['timing_t1']}.json"
+        doc = _read_json(root / rel)
+        m = matched_slice_cps(stu_doc, doc)
+        cps = float(doc["chars_per_s_median"])
+        matched[trow["label"]] = (m, cps)
+        if (m > cps) != (stu_cps > cps):
+            flips.append(trow["label"])
+    nn_m, nn_c = matched[nn[0]]
+    sl_m, sl_c = matched[slowest[0]]
+    out += [
+        Macro("ParetoMatchedFlips", str(len(flips)), stu_rel,
+              "tools whose faster/slower side relative to the student "
+              "changes when the student's throughput is taken on the "
+              "tool's own slices (per_slice_chars / per_slice_median_s)",
+              topic),
+        Macro("StudentSpeedupOverNnsplitMatched", fmt_float(nn_m / nn_c, 1),
+              stu_rel, "student throughput on NNSplit's slices / "
+              "NNSplit's chars_per_s_median", topic),
+        Macro("ParetoFasterSlowestRatioMatched", fmt_float(sl_c / sl_m, 1),
+              stu_rel, "the slowest faster tool's chars_per_s_median / the "
+              "student's throughput on its slices", topic),
+    ]
+    if flips:
+        raise ValueError(f"matched slices change the side of {flips}; the "
+                         "prose says no system changes side")
 
     # -- is 44.7 useful? the released seed, per language and P/R
     ref_rel = sat_rels["sat-3l-sm"][0]

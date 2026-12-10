@@ -63,7 +63,15 @@ punctuation but runs slower than the 32-bit model
 one intra-operator thread per requested thread, one inter-operator
 thread and all graph optimizations. The common tools are timed on one
 thread on the slices of the languages they support, counting only the
-tool's own segmentation call.
+tool's own segmentation call. The student's throughput differs between
+these subsets, so for the Pareto comparison we also took it on exactly
+each tool's slices, from the per-slice times of the same runs: no tool
+changes side (\ParetoMatchedFlips{} changes). NNSplit is then
+\StudentSpeedupOverNnsplitMatched{} times slower than the student instead
+of \StudentSpeedupOverNnsplit{}, and \ParetoFasterSlowestName{}
+\ParetoFasterSlowestRatioMatched{} times faster instead of
+\ParetoFasterSlowestRatio{}. All throughput is measured on clean text;
+the systems were not timed on text without punctuation.
 
 \section{Training details}
 \label{app:training}

@@ -1,14 +1,13 @@
 \section{Why the Student Reaches the Frontier}
 \label{sec:analysis}
 
-\paragraph{Why bytes.}
+\paragraph{Convolutions over bytes.}
 Our first students kept SaT's subword tokenizer under a smaller
-transformer: with four layers of width 256 and 8-bit weights, one
-segments \SubwordStudentOneThreadCps{} characters per second on one thread,
-\SubwordSpeedupOverSat{} times the optimized SaT, and the tokenizer alone
-takes \SubwordTokenizerSharePct{}\% of that time (we did not try smaller
-ones). The byte student needs no tokenizer; on one thread
-\StudentModelSharePct\% of its time is spent in the network.
+transformer: with four layers of width 256 and 8-bit weights, one runs at
+\SubwordSpeedupOverSat{} times the optimized SaT on one thread, and its
+tokenizer takes only \SubwordTokenizerSharePct\% of that time (we did not
+try smaller ones). The byte student replaces the transformer with dilated
+convolutions; \StudentModelSharePct\% of its time is spent in the network.
 
 \paragraph{Memory, not compute.}
 On the \DevNumLangs{} development languages of our first round, each
