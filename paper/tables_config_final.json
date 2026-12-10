@@ -15,7 +15,10 @@
   "timing id may contain a glob character (*): it is resolved against",
   "the timing directory and must match exactly one file (sat-1l-sm and",
   "sat-3l at 4 threads come from the frontier-t4 preset, whose batch is",
-  "chosen by the frontier-t4sweep, so the id is a glob)."
+  "chosen by the frontier-t4sweep).  Since 10 Dec both name batch 1",
+  "explicitly: the 2/4/8/16 sweep put both optima at batch 2, the",
+  "edge extension (frontier-t4sweep-edge, D39) at batch 1, the smallest",
+  "batch; the batch-2 records stay in the directory, superseded."
  ],
  "config": {
   "split": "test",
@@ -154,13 +157,13 @@
     "system": "fastsat:sat-1l-sm:s256:int8pc",
     "label": "sat-1l-sm int8",
     "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
-    "timing_t4": "fastsat__sat-1l-sm__s256b*int8pc__t4"
+    "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
    },
    {
     "system": "fastsat:sat-3l:s256:int8pc",
     "label": "sat-3l int8",
     "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
-    "timing_t4": "fastsat__sat-3l__s256b*int8pc__t4"
+    "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
    }
   ],
   "students": {
@@ -232,12 +235,12 @@
      {
       "label": "SaT-1L int8",
       "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
-      "timing_t4": "fastsat__sat-1l-sm__s256b*int8pc__t4"
+      "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
      },
      {
       "label": "SaT-3L (full) int8",
       "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
-      "timing_t4": "fastsat__sat-3l__s256b*int8pc__t4"
+      "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
      },
      {
       "label": "wtpsplit default",

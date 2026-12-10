@@ -44,6 +44,29 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Frontier at one thread: edge extension (10:15 UTC, 10 Dec, before any
+of its timing).**
+- 4-thread result: the 4-thread edge extension (D39) is done. At batch 1,
+  sat-1l-sm int8pc segments 40,570 chars/s and sat-3l 13,003, against
+  38,564 and 12,588 at batch 2 (bench12clean). Batch 1 is the smallest
+  batch there is, so the 4-thread sweep is complete. The final tables
+  config now names the batch-1 records explicitly instead of a glob. The
+  batch-2 records stay in `timing_d31`, superseded.
+- 1-thread problem: the same check at one thread finds the frontier
+  models' optima at the edge too. The pre-D31 1-thread sweeps
+  (`timing_final`) put sat-1l-sm at batch 4 (22,744 chars/s on
+  bench10clean) and sat-3l at batch 16 (6,624). Each is the smallest
+  batch of its grid.
+- Extension: `frontier_t1_edge.sh` reruns both sweeps in the D31
+  protocol, from batch 1 up to the old optimum (sat-1l-sm 1, 2, 4, 8;
+  sat-3l 1, 2, 4, 8, 16; preset `frontier-t1sweep`). Batch rankings are
+  compared within one directory only. It then times the best batch on
+  bench12clean (`frontier-t1`). It runs after the final test evaluation
+  and the final student's speed block, or at 17:30 UTC at the latest.
+- Claim reference: unaffected. sat-3l-sm at one thread was already swept
+  from batch 1 in this protocol (best batch 1), and at four threads from
+  batch 2 (best batch 4, inside its grid).
+
 **Released seed; stride check scope (09:55 UTC, 10 Dec).**
 - Released seed: the release package (ONNX and PyTorch weights, model
   card) is seed 0, `p2-hash-t3l-s0`. This is fixed now, before the dev
