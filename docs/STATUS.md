@@ -44,6 +44,39 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Ablations restarted; tool re-timing (08:20 UTC, 10 Dec).**
+- Ablation failures: `abl-views-clean`, `abl-deep` and `rep-base-s1`
+  failed at start (07:58 to 08:04 UTC). The ablation worktree
+  `/home/richard/sat-cascade-abl` lacked the untracked data directories
+  `data/sateval/wtpsplit_repo` and `external`, and the trainer reads
+  `language_info.csv` relative to its code. Both are now symlinks to
+  `sat-cascade-src`'s copies, and the loop was relaunched at 08:05 UTC.
+- Memory: beside seed 2, `abl-views-clean` reached about 4.2 GB
+  resident while building its dev packs. That left 600 MiB of 7.8 GB
+  free, with swap full. `abl_train.sh` (`f524c87e`) now requires these
+  before a run starts:
+  - 4,600 MiB available (was 3,000);
+  - the time is outside 21:30 to 07:00 UTC (BRIEF Section 3).
+
+  It also changes how runs behave:
+  - each ablation gets `oom_score_adj` 1000, so under memory pressure
+    the kernel kills an ablation, not a final seed;
+  - a run that an earlier loop is still handling is skipped.
+
+  In effect, ablations run one at a time.
+- Relaunch slips: while installing the new script, the lead twice
+  relaunched the OLD script for a few seconds, because `dpush` copies
+  directories, not files, and the copy failed. Both loops were stopped
+  within a minute, before starting anything. The new script was then
+  installed after a hash check and relaunched at 08:15 UTC.
+  `abl-views-clean` continues in its original subshell.
+- Tool re-timing: the tools block (D37) failed for spaCy senter, UDPipe,
+  Stanza and Ersatz. They have test coverage files only, so each was
+  timed on all twelve bench languages and failed on one it does not
+  support. `run_timing.tool_bench_langs` now falls back to the test
+  coverage file (`9a562a9`). `retime_tools.sh` times the four after
+  `frontier_t4`.
+
 **Codeserver jobs queued (08:05 UTC, 10 Dec; dev data only, before any
 of their results).**
 - `cpu_job.sh` (scratch) runs a command of the lead or a subagent only

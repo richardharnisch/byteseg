@@ -59,11 +59,19 @@ slot_free() {
   n=$(pgrep -fc 'scripts/student/train_byte_student.py' || true)
   free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1 | tr -d ' ')
   avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
-  [ "${n:-0}" -lt 2 ] && [ "${free:-0}" -ge 3000 ] && [ "${avail:-0}" -ge 3000 ]
+  # 10 Dec: an ablation trainer peaks at about 4.2 GB resident while it
+  # builds its dev packs (abl-views-clean beside seed 2 left 600 MiB of
+  # 7.8 GB), so a new run needs 4,600 MiB available; and nothing starts
+  # in the desktop's quiet window, 22:00-07:00 UTC (BRIEF Section 3)
+  local hm; hm=$(date -u +%H%M)
+  [ "$hm" -ge 700 ] && [ "$hm" -lt 2130 ] || return 1
+  [ "${n:-0}" -lt 2 ] && [ "${free:-0}" -ge 3000 ] && [ "${avail:-0}" -ge 4600 ]
 }
 
 one() {  # name ref flags...
   local N=$1 REF=$2; shift 2
+  # an ablation, not a final seed, is the OOM killer's first choice
+  echo 1000 > /proc/$BASHPID/oom_score_adj 2>/dev/null || true
   local TL=$W/logs/train_$N.log EXP=$W/runs/$N/export GL=$W/g1/abl_$N.log
   if [ ! -f $W/state/train/$N.done ]; then
     echo "=== $N train start $(date -u +%FT%TZ) worktree $WANT flags: $*" >> $TL
@@ -145,6 +153,8 @@ log "seed 2 started (or all seeds done); ablations may take free slots"
 for spec in "${RUNS[@]}"; do
   IFS='|' read -r N REF FLAGS <<< "$spec"
   if [ -f $W/g1/${N}__vs__sat-3l-sm_fp32.json ]; then log "$N complete already"; continue; fi
+  # a run still handled by an earlier loop (relaunch of 10 Dec) is skipped
+  if pgrep -f -- "--name $N " >/dev/null; then log "$N in progress under an earlier loop; skipped here"; continue; fi
   until slot_free; do sleep 60; done
   log "$N start (slot free)"
   # shellcheck disable=SC2086
