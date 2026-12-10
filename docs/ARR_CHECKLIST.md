@@ -54,10 +54,15 @@ appendix table from the data manifests).
 
 ## C. Computational experiments
 
-**C1. Parameters, compute budget, infrastructure?** Yes: parameters and
-MFLOPs per character of every model in the frontier table; all training
-and evaluation ran on one CPU (Intel Core i7-1195G7, 4 cores, 15 GB RAM,
-no GPU). TODO: total CPU hours from the run logs.
+**C1. Parameters, compute budget, infrastructure?** Yes: model sizes
+in the speed table, and the student's multiply-accumulates per byte in
+Method. Teacher labelling and student training ran on one consumer GPU
+(NVIDIA GTX 1660 SUPER, 6 GB). Every speed measurement ran on one laptop
+CPU (Intel Core i7-1195G7, 4 cores, 15 GB RAM, no GPU). Accuracy
+evaluations ran on the CPUs of both machines ("Ethical Considerations",
+Compute). TODO: total GPU and CPU hours from the run logs. (Corrected
+10 Dec: the 8 Dec draft said all training ran on a CPU, which was the
+plan before the desktop GPU became available.)
 
 **C2. Experimental setup and hyperparameters?** Yes: Method, Experimental
 Setup and appendix (optimizer, schedule, batch size, mixing ratios,
@@ -67,7 +72,8 @@ were searched and the values chosen.
 **C3. Descriptive statistics?** Yes: 95% confidence intervals from a
 paired bootstrap (10,000 resamples over blocks of ten sentences); three
 seeds for the main student with mean and standard deviation; speed as
-the median of five repetitions with minimum and maximum.
+the median of three timed repetitions after a three-minute warm-up
+(D31; minimum and maximum in the raw timing files).
 
 **C4. Existing packages?** Yes: ONNX Runtime 1.32.0, PyTorch 2.7.1 (CPU),
 transformers 4.51.3, wtpsplit 2.2.2, the Moses tokenizer (no HTML
