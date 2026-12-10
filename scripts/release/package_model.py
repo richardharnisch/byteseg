@@ -23,6 +23,10 @@ output directory; Q34):
         --out "$TMPDIR/models/byte" [--precision int8]
         [--inf-win N]   # inference window in bytes (default: the
                         # evaluated path's, max(65536, 2*safe + 64))
+        [--byte-checkpoint best.pt]
+                        # the trainer's best.pt the export was made
+                        # from: verified against the export and
+                        # shipped as pytorch_model.pt (see below)
 
 The output directory holds exactly what Segmenter.load reads:
 
@@ -37,6 +41,12 @@ The output directory holds exactly what Segmenter.load reads:
   byte models (they read raw UTF-8 bytes; no tokenizer exists);
 - README.md: model card template, TODO fields for training data,
   results and licence.
+- pytorch_model.pt (byte mode ONLY, and only with --byte-checkpoint):
+  the trainer's weights as a PyTorch state dict plus the config fields
+  and the threshold, for byte_student.load_release_weights (the
+  [research] extra, torch); the torch-free inference package ignores
+  it - Segmenter.load verifies only model.onnx (and student.json when
+  present), so a release without it loads unchanged.
 
 The tokenizer file comes from the Hugging Face cache at the pinned
 revision (HF_HUB_OFFLINE=1 by default; override with --tokenizer-json
@@ -67,6 +77,27 @@ the same threshold-selection record under its own keys plus a
 source_export block (the export directory, its sha256 map and its
 student.json's sha256) and the packaging time, so the release is
 self-describing for scripts/release/reproduce.sh.
+
+--byte-checkpoint best.pt adds the trainer's checkpoint to the byte
+mode.  It is verified against the export BEFORE anything is written:
+the export's student.json records the checkpoint's sha256
+(source_checkpoint, written by export_byte_student.py), so the check
+is digest equality; an export without that record is verified by
+parity instead - the checkpoint rebuilt with
+byte_student.load_checkpoint vs the model.onnx being packaged
+(onnxruntime), on a fixed multilingual text of 4208 bytes, at the
+export's own parity tolerance (max |sigmoid difference| < 1e-4; with
+--precision int8 the parity fallback compares against the int8 file
+and may honestly refuse - real exports always carry the sha256 record).
+A mismatch refuses with a message.  The verified weights are then
+shipped as pytorch_model.pt: the state dict, the ByteStudentConfig
+fields as a plain dict and the threshold that matches the release's
+student.json (--threshold included) - primitives and tensors only, so
+the file loads with torch.load(..., weights_only=True) through
+byte_student.load_release_weights(path) -> (model, threshold).
+config.json records its sha256 + size under "files" next to the other
+files, and the model card gains a "PyTorch weights" section; without
+the flag the package is byte-identical to today's.
 """
 from __future__ import annotations
 
@@ -93,6 +124,19 @@ BYTE_DEFAULT_BATCH = 8   # students.StudentS3 / OnnxByteStudent default
 # would pull in torch, which the byte packaging mode does not need)
 MIN_WINDOW_STRIDE = 64    # model.MIN_WINDOW_STRIDE
 INF_WIN = 65_536          # model.INF_WIN (MicroSplit's inf_win default)
+# --byte-checkpoint parity fallback: the export's own tolerance
+# (export_byte_student.py: max |sigmoid(ONNX) - sigmoid(torch)| < 1e-4)
+BYTE_PARITY_TOL = 1e-4
+# the fixed multilingual text the fallback parity runs on: Latin,
+# Cyrillic, Greek, CJK, Thai, Khmer, Myanmar, Arabic and Devanagari
+# scripts, sentence punctuation in each - 4208 UTF-8 bytes (>= 2000)
+BYTE_PARITY_TEXT = (
+    "The quick brown fox jumps over the lazy dog. Пел я мёд. "
+    "今天天气很好。明天会更冷。これはテストです。それもね。 "
+    "ทดสอบภาษาไทยไม่มีช่องว่าง។ កន្ត្តីសម្រាប់ពិភព។ "
+    "မြန်မာဘာသာစကား။ El viento sopló fuerte esta mañana. "
+    "Ήλιος λάμπει πάνω από την πόλη. مرحبا بالعالم. كيف حالك؟ "
+    "क्या आप ठीक हैं? Is this the end? ") * 8
 
 
 def sha256_of_file(path: Path, chunk: int = 1 << 20) -> str:
@@ -185,6 +229,29 @@ def byte_model_card(cfg_doc: dict) -> str:
         f"{float(rec.get('mean', 0.0)):.4f} |"
         if rec else
         "\n| threshold selection record | none in the source export |")
+    # the PyTorch weights section: only when --byte-checkpoint packaged
+    # pytorch_model.pt (a release without it is byte-identical to the
+    # card of the committed packager)
+    pt = (cfg_doc.get("files", {}) or {}).get("pytorch_model.pt")
+    pt_section = "" if pt is None else f"""## PyTorch weights
+
+This release also ships `pytorch_model.pt` ({pt['bytes'] / 1e6:.1f} MB):
+the trained weights as a PyTorch state dict with the architecture's
+config fields and this package's threshold, and nothing else (no
+optimizer or RNG state), so it loads with
+`torch.load(..., weights_only=True)`. Loading it needs the
+`[research]` extra (torch), NOT part of the torch-free inference
+package above; the ONNX model is the inference path:
+
+```python
+import torch
+from microsplit import byte_student
+model, threshold = byte_student.load_release_weights(
+    "MODEL_DIR/pytorch_model.pt")
+probs = torch.sigmoid(model(torch.from_numpy(rows)))  # rows: (B, L) int64 UTF-8 bytes
+```
+
+"""
     return f"""# microsplit byte student segmenter `{s['name']}`
 
 Sentence segmentation model of the `microsplit` inference package
@@ -210,7 +277,7 @@ the Python and CLI API are the same as the subword model's.
 | source export | `{cfg_doc.get('source_export', {}).get('dir', 'n/a')}` |
 | packaged at | {cfg_doc.get('packaged_at', 'n/a')} (package_model.py {cfg_doc['microsplit_version']}) |
 
-## Training data
+{pt_section}## Training data
 
 TODO(lead): dataset(s), size, teacher (SaT variant), decontamination.
 
@@ -290,6 +357,88 @@ def load_byte_student_doc(d: Path) -> dict:
     return doc
 
 
+def byte_release_weights(ckpt_arg, doc: dict, threshold: float,
+                         onnx_src: Path) -> tuple[dict, str]:
+    """--byte-checkpoint: verify the trainer's best.pt against the export
+    and build the pytorch_model.pt payload -> (payload, how-verified).
+
+    torch and microsplit.byte_student are imported ONLY on this path (a
+    package without --byte-checkpoint stays torch-free).  Verification,
+    BEFORE anything is written into --out:
+
+    - the export's student.json records the checkpoint's sha256
+      (source_checkpoint, written by export_byte_student.py): digest
+      equality decides;
+    - an export without that record is verified by parity instead: the
+      checkpoint rebuilt with byte_student.load_checkpoint vs the
+      model.onnx being packaged (onnxruntime), on the fixed
+      multilingual text BYTE_PARITY_TEXT, at the export's own tolerance
+      (max |sigmoid difference| < BYTE_PARITY_TOL).  Note --precision
+      int8: the fallback then compares against the int8 file and may
+      honestly refuse; real exports always carry the sha256 record.
+
+    The payload holds only what rebuilds the model: the state dict, the
+    ByteStudentConfig fields as a plain dict and the release threshold
+    (matching the release's student.json, --threshold included) -
+    primitives and tensors, so it loads with
+    torch.load(..., weights_only=True) (byte_student.load_release_weights
+    reads exactly that).
+    """
+    ckpt = Path(ckpt_arg)
+    if not ckpt.is_file():
+        raise SystemExit(f"--byte-checkpoint: {ckpt} not found")
+    from microsplit import byte_student as bs
+
+    model, cfg, _meta = bs.load_checkpoint(ckpt)
+    model.eval()
+    expect = (doc.get("source_checkpoint") or {}).get("sha256")
+    if expect is not None:
+        got = sha256_of_file(ckpt)
+        if got != expect:
+            raise SystemExit(
+                f"--byte-checkpoint {ckpt}: sha256 {got} does not match "
+                f"the export's source_checkpoint sha256 {expect} "
+                f"(student.json): not the checkpoint this export was "
+                "made from; refusing to package PyTorch weights")
+        how = f"sha256 {expect[:16]}..."
+    else:
+        import numpy as np
+        import torch
+
+        enc = np.frombuffer(BYTE_PARITY_TEXT.encode("utf-8"),
+                            dtype=np.uint8)
+        rows = np.stack([enc, np.roll(enc, 3)]).astype(np.int64)
+        with torch.inference_mode():
+            lt = model(torch.from_numpy(rows)).numpy()
+        from microsplit.students import _Onnx
+
+        lo = np.asarray(_Onnx(onnx_src, 2).run("bytes", rows))
+        if lo.shape != lt.shape:
+            raise SystemExit(
+                f"--byte-checkpoint {ckpt}: the packaged ONNX's logits "
+                f"{tuple(lo.shape)} do not match the checkpoint's "
+                f"{tuple(lt.shape)} on the parity text; refusing")
+        p_torch = 1.0 / (1.0 + np.exp(-lt.astype(np.float64)))
+        p_onnx = 1.0 / (1.0 + np.exp(-lo.astype(np.float64)))
+        pdiff = float(np.abs(p_torch - p_onnx).max())
+        if pdiff >= BYTE_PARITY_TOL:
+            raise SystemExit(
+                f"--byte-checkpoint {ckpt}: parity FAILED against "
+                f"{onnx_src}: max |P diff| {pdiff:.3e} >= "
+                f"{BYTE_PARITY_TOL:g} on {rows.shape[1]} bytes of the "
+                "fixed multilingual parity text: not the checkpoint "
+                "this export was made from; refusing")
+        how = f"parity, max |P diff| {pdiff:.2e} < {BYTE_PARITY_TOL:g}"
+    payload = {
+        "format": bs.RELEASE_WEIGHTS_FORMAT,
+        "config": dict(cfg.to_dict(), threshold=float(threshold)),
+        "threshold": float(threshold),
+        "state_dict": {k: v.detach().clone()
+                       for k, v in model.state_dict().items()},
+    }
+    return payload, how
+
+
 def package_byte(args, out: Path) -> None:
     """--byte-student-dir: package a byte student export (see the module
     docstring)."""
@@ -322,6 +471,15 @@ def package_byte(args, out: Path) -> None:
 
     safe, inf_win = byte_window_plan(doc["receptive_field"], args.inf_win)
 
+    # --byte-checkpoint: verify the trainer's best.pt against the export
+    # BEFORE anything is written (a mismatch refuses and leaves --out
+    # empty) and build the pytorch_model.pt payload, written below next
+    # to the ONNX copy; torch is imported only on this path
+    weights = weights_how = None
+    if args.byte_checkpoint is not None:
+        weights, weights_how = byte_release_weights(
+            args.byte_checkpoint, doc, threshold, src)
+
     t0 = time.perf_counter()
     onnx_path = out / "model.onnx"
     shutil.copy2(src, onnx_path)
@@ -343,6 +501,16 @@ def package_byte(args, out: Path) -> None:
     else:
         shutil.copy2(d / "student.json", stu_path)
     copy_s = time.perf_counter() - t0
+
+    # the PyTorch weights: the verified payload, atomically written
+    pt_path = None
+    if weights is not None:
+        import torch
+
+        pt_path = out / "pytorch_model.pt"
+        tmp = pt_path.with_name(pt_path.name + ".tmp")
+        torch.save(weights, tmp)
+        tmp.replace(pt_path)
 
     import microsplit
 
@@ -391,6 +559,13 @@ def package_byte(args, out: Path) -> None:
                            "bytes": onnx_path.stat().st_size},
             "student.json": {"sha256": sha256_of_file(stu_path),
                              "bytes": stu_path.stat().st_size},
+            # --byte-checkpoint: the PyTorch weights' sha256 + size,
+            # recorded next to the other files; the torch-free
+            # Segmenter.load ignores the entry (never needs the file)
+            **({} if pt_path is None else
+               {"pytorch_model.pt": {
+                   "sha256": sha256_of_file(pt_path),
+                   "bytes": pt_path.stat().st_size}}),
         },
     }
     (out / "config.json").write_text(
@@ -415,6 +590,10 @@ def package_byte(args, out: Path) -> None:
           f"{'present (D35)' if rec else 'NOT in the source export'}")
     print(f"  source export {d} "
           f"(model file {src_name}, packaged as model.onnx)")
+    if pt_path is not None:
+        print(f"  pytorch_model.pt  {pt_path.stat().st_size / 1e6:.1f} MB "
+              f"(checkpoint verified by {weights_how}; "
+              f"byte_student.load_release_weights)")
 
 
 def main() -> None:
@@ -454,12 +633,26 @@ def main() -> None:
                     help="byte mode only: inference window in bytes "
                          "(default: the evaluated path's "
                          "max(65536, 2*safe + 64))")
+    ap.add_argument("--byte-checkpoint", type=Path, default=None,
+                    help="byte mode only: the trainer's best.pt the "
+                         "export was made from; verified against the "
+                         "export (the checkpoint sha256 its "
+                         "student.json records, else logit parity on a "
+                         "fixed multilingual text at the export's "
+                         "tolerance) and shipped as pytorch_model.pt "
+                         "(state dict + config + threshold; load with "
+                         "byte_student.load_release_weights, needs "
+                         "torch - the [research] extra)")
     ap.add_argument("--tokenizer-name", default=XLMR_NAME)
     ap.add_argument("--tokenizer-revision", default=XLMR_REVISION)
     ap.add_argument("--tokenizer-json", type=Path, default=None,
                     help="explicit tokenizer.json (default: HF cache at "
                          "the pinned revision, offline)")
     args = ap.parse_args()
+
+    if args.byte_checkpoint is not None and args.byte_student_dir is None:
+        raise SystemExit("--byte-checkpoint requires --byte-student-dir "
+                         "(byte mode only)")
 
     out = args.out
     if out.exists() and any(out.iterdir()):

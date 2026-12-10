@@ -365,6 +365,28 @@ to 4 decimals (in fact identical F1s, max |difference| 0.0000 points),
 the clean and sacrene main-table rows against the committed SaT dev
 cells, `REPRODUCTION.md` written, exit 0.
 
+PyTorch weights (Q40): the brief ships the student "as ONNX and
+PyTorch weights with a model card", so the byte mode takes an optional
+`--byte-checkpoint best.pt` - the trainer's `best.pt` the export was
+made from.  The packager verifies it BEFORE writing anything (the
+sha256 the export's student.json records under `source_checkpoint`; an
+export without that record is verified by parity instead: the checkpoint
+rebuilt through `byte_student.load_checkpoint` vs the packaged
+`model.onnx` on a fixed multilingual text, at the export's own
+tolerance of max |sigmoid difference| < 1e-4 - a mismatch refuses) and
+ships it as `pytorch_model.pt`: the state dict, the `ByteStudentConfig`
+fields as a plain dict and the threshold matching the release's
+`student.json`, nothing else, so it loads with
+`torch.load(..., weights_only=True)` via
+`byte_student.load_release_weights(path) -> (model, threshold)` (needs
+torch, i.e. the `[research]` extra; the model card gains a "PyTorch
+weights" section with a loading example).  `config.json` records its
+sha256 + size under `"files"` like the other files, but the torch-free
+inference package never reads it: `Segmenter.load` verifies only
+`model.onnx` (and `student.json` when present), so a release without
+the file - a package built without the flag - is byte-identical to
+today's.  Tests: `tests/test_release_weights.py` (6 tests).
+
 ## Release checklist (BRIEF section 9 item 5, plus the items these
 checks gate)
 

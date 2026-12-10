@@ -394,6 +394,44 @@ def load_checkpoint(path, threshold: float | None = None):
 
 
 # ---------------------------------------------------------------------------
+# released PyTorch weights (package_model.py --byte-checkpoint)
+# ---------------------------------------------------------------------------
+#: the format tag of a release ``pytorch_model.pt`` (written by
+#: scripts/release/package_model.py --byte-checkpoint): the state dict,
+#: the ByteStudentConfig fields as a plain dict and the threshold that
+#: matches the release's student.json - primitives and tensors only, so
+#: the file loads with ``torch.load(..., weights_only=True)``.
+RELEASE_WEIGHTS_FORMAT = "microsplit-byte-weights/1"
+
+
+def load_release_weights(path):
+    """-> (model, threshold): rebuild the byte student from a release
+    directory's ``pytorch_model.pt`` (package_model.py --byte-checkpoint).
+
+    The file holds only what rebuilds the model - the state dict, the
+    :class:`ByteStudentConfig` fields as a plain dict and the release
+    threshold - so it loads with ``torch.load(..., weights_only=True)``
+    (no pickled classes, no optimizer or RNG state).  The model comes
+    back in eval mode with the state dict loaded; ``threshold`` is the
+    release's threshold (wrap as ``MicroSplit(model, threshold=...`` to
+    segment).  Loading needs torch, i.e. the ``[research]`` extra: the
+    torch-free inference package (Segmenter/ByteSegmenter) never reads
+    this file.
+    """
+    st = torch.load(path, map_location="cpu", weights_only=True)
+    if not isinstance(st, dict) \
+            or st.get("format") != RELEASE_WEIGHTS_FORMAT:
+        raise ValueError(
+            f"{path}: not a microsplit byte-weights release file "
+            f"(expected format {RELEASE_WEIGHTS_FORMAT!r})")
+    cfg = ByteStudentConfig.from_dict(st["config"])
+    model = build_model(cfg, seed=0)
+    model.load_state_dict(st["state_dict"])   # shapes/keys must match
+    model.eval()
+    return model, float(st["threshold"])
+
+
+# ---------------------------------------------------------------------------
 # byte windows: per-byte targets, per-byte last-byte mask
 # ---------------------------------------------------------------------------
 def byte_window_arrays(text: str, targets_u8: np.ndarray):
