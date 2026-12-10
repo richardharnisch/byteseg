@@ -1,0 +1,162 @@
+{
+ "kind": "tool",
+ "adapter": "spacy",
+ "variant": "sentencizer",
+ "langs": [
+  "en",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "pl",
+  "it",
+  "tr",
+  "hi",
+  "zh"
+ ],
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "id": "tool__spacy__sentencizer__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "tool (final_eval ToolSegmenter worker; adapter call timed inside the worker)",
+  "adapter": "spacy",
+  "variant": "sentencizer",
+  "versions": {
+   "spacy": "3.8.18"
+  },
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr",
+   "hi",
+   "zh"
+  ],
+  "worker_pids": {
+   "en": 578141,
+   "de": 578143,
+   "fr": 578145,
+   "es": 578147,
+   "ru": 578149,
+   "pl": 578155,
+   "it": 578158,
+   "tr": 578160,
+   "hi": 578162,
+   "zh": 578164
+  },
+  "load_s": 14.80858532700222,
+  "note": "peak_rss_kb is the timing process, not the tool workers"
+ },
+ "chars": 198686,
+ "warmup_perf_s": 0.3691901220008731,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.00867494600243,
+ "preheat_passes": 1585,
+ "passes_per_rep": [
+  258,
+  260,
+  257
+ ],
+ "reps_perf_s": [
+  0.1118047215455562,
+  0.11087395208260904,
+  0.11218149533403805
+ ],
+ "median_perf_s": 0.1118047215455562,
+ "min_perf_s": 0.11087395208260904,
+ "max_perf_s": 0.11218149533403805,
+ "chars_per_s_median": 1777080.5852688695,
+ "chars_per_s_min": 1771112.0662849178,
+ "chars_per_s_max": 1791998.8984605211,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.017936689536592738,
+  "German-GSD__clean": 0.015258757264760336,
+  "French-GSD__clean": 0.029619462143421326,
+  "Spanish-AnCora__clean": 0.0023321017967716145,
+  "Russian-SynTagRus__clean": 0.002263680469653526,
+  "Polish-PDB__clean": 0.0021752235922438785,
+  "Italian-ISDT__clean": 0.014089356441986603,
+  "Turkish-IMST__clean": 0.002154089697488906,
+  "Hindi-HDTB__clean": 0.00283191872765131,
+  "Chinese-GSDSimp__clean": 0.0230346016070791
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997,
+  "Hindi-HDTB__clean": 19999,
+  "Chinese-GSDSimp__clean": 19236
+ },
+ "per_script_chars_per_s": {
+  "Latin": 1668795.12271326,
+  "Cyrillic": 8833843.940465987,
+  "Devanagari": 7061996.44951903,
+  "CJK": 835091.4996545155
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796888419.163203
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796888719.3600256
+  }
+ ],
+ "gates": [
+  {
+   "label": "tool__spacy__sentencizer__t1 warmup",
+   "waited_s": 30.0,
+   "n_polls": 3,
+   "last_external": 1.4498487755725677
+  },
+  {
+   "label": "tool__spacy__sentencizer__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.20028424818189516
+  },
+  {
+   "label": "tool__spacy__sentencizer__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2001693149577739
+  },
+  {
+   "label": "tool__spacy__sentencizer__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.3883144400102283
+  }
+ ],
+ "peak_rss_kb": 61956
+}

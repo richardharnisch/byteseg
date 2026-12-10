@@ -1,0 +1,150 @@
+{
+ "kind": "tool",
+ "adapter": "stanza",
+ "variant": "tokenize",
+ "langs": [
+  "en",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "pl",
+  "it",
+  "tr"
+ ],
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "id": "tool__stanza__tokenize__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "tool (final_eval ToolSegmenter worker; adapter call timed inside the worker)",
+  "adapter": "stanza",
+  "variant": "tokenize",
+  "versions": {
+   "stanza": "1.15.1"
+  },
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr"
+  ],
+  "worker_pids": {
+   "en": 604123,
+   "de": 604127,
+   "fr": 604129,
+   "es": 604131,
+   "ru": 604133,
+   "pl": 604135,
+   "it": 604139,
+   "tr": 604148
+  },
+  "load_s": 13.794819653994637,
+  "note": "peak_rss_kb is the timing process, not the tool workers"
+ },
+ "chars": 159451,
+ "warmup_perf_s": 10.807774579996476,
+ "protocol": "D31 steady-state",
+ "preheat_s": 183.1614487110055,
+ "preheat_passes": 18,
+ "passes_per_rep": [
+  3,
+  3,
+  3
+ ],
+ "reps_perf_s": [
+  10.139453126010874,
+  10.20201430800565,
+  10.284483241994167
+ ],
+ "median_perf_s": 10.20201430800565,
+ "min_perf_s": 10.139453126010874,
+ "max_perf_s": 10.284483241994167,
+ "chars_per_s_median": 15629.36447509947,
+ "chars_per_s_min": 15504.03615311666,
+ "chars_per_s_max": 15725.798819559432,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.6276124236561978,
+  "German-GSD__clean": 1.41305639432782,
+  "French-GSD__clean": 1.4764575336691148,
+  "Spanish-AnCora__clean": 0.5146242636643971,
+  "Russian-SynTagRus__clean": 1.4377229903281357,
+  "Polish-PDB__clean": 1.408496124340066,
+  "Italian-ISDT__clean": 1.4535796233491662,
+  "Turkish-IMST__clean": 1.8622954340050153
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997
+ },
+ "per_script_chars_per_s": {
+  "Latin": 15926.457309855123,
+  "Cyrillic": 13908.798937294609
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796896575.2480915
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796896850.3360188
+  }
+ ],
+ "gates": [
+  {
+   "label": "tool__stanza__tokenize__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.29913467468093047
+  },
+  {
+   "label": "tool__stanza__tokenize__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.04296559545141132
+  },
+  {
+   "label": "tool__stanza__tokenize__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.029272196685631524
+  },
+  {
+   "label": "tool__stanza__tokenize__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.027103753519658658
+  }
+ ],
+ "peak_rss_kb": 61732
+}

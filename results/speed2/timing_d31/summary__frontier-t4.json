@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "id": "fastsat__sat-1l-sm__s256b1int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 40569.60108086273,
+   "chars_per_s_min": 40310.63926729609,
+   "chars_per_s_max": 40590.133354470294,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 54953.43873490289,
+    "Cyrillic": 59396.08007178764,
+    "Devanagari": 49639.77240866231,
+    "Hangul": 23835.208233096448,
+    "CJK": 22150.343481139724
+   },
+   "peak_rss_kb": 923680,
+   "model_size_mb": 199.983794,
+   "model_load_s": 2.9461212379974313
+  },
+  {
+   "id": "fastsat__sat-3l__s256b1int8pc__t4",
+   "kind": "fastsat",
+   "onnx": "perchannel",
+   "threads": 4,
+   "chars_per_s_median": 13002.914558051614,
+   "chars_per_s_min": 12875.565265204594,
+   "chars_per_s_max": 13166.067365310024,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 17942.431417945172,
+    "Cyrillic": 18492.432485311012,
+    "Devanagari": 16350.168926295386,
+    "Hangul": 7685.888281266632,
+    "CJK": 7055.944926279982
+   },
+   "peak_rss_kb": 954672,
+   "model_size_mb": 214.97241,
+   "model_load_s": 2.64916981101851
+  }
+ ],
+ "failures": [],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ }
+}

@@ -284,3 +284,202 @@ wrote results/speed2/timing_d31/summary__paper.json; failures: []
 === timing '--preset paper --reps 3 --timing-dir results/speed2/timing_d31 --bytestudent results/speed2/bytestudents/byte-w120-t3l --bytestudent results/speed2/bytestudents/byte-4x-hash2-t3l' exit 0 2026-12-09T21:48:32Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.18 3.79 2.43
 === paper_timing.sh done 2026-12-09T21:48:32Z; accuracy workers resume
 === timing_block5 done 2026-12-09T21:48:32Z
+=== frontier_t4 queued 2026-12-09T22:27:35Z (after PID 478192)
+=== tools_timing start 2026-12-10T07:04:11Z
+=== paper_timing.sh 2026-12-10T07:04:11Z (D29): stop file set; waiting for the accuracy workers to finish their languages
+=== timing '--preset tools --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T07:05:26Z commit e517561fac4f9f9e70135a1bb3a6dd3fa8fd5c1d power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.67 1.07 1.26
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796886326.299297}
+14 configurations, 14 to run
+[1/14] tool__blingfire__default__t1
+  ok (271s)
+[2/14] tool__punkt__pretrained__t1
+=== retime_blingfire queued 2026-12-10T07:11:47Z
+  ok (297s)
+[3/14] tool__syntok__default__t1
+  ok (272s)
+[4/14] tool__segtok__default__t1
+  ok (272s)
+[5/14] tool__razdel__default__t1
+  ok (270s)
+[6/14] tool__anyseg__default__t1
+  ok (270s)
+[7/14] tool__nnsplit__default__t1
+  ok (426s)
+[8/14] tool__spacy__sentencizer__t1
+  ok (318s)
+[9/14] tool__spacy__xx_sent_ud__t1
+  ok (300s)
+[10/14] tool__spacy__senter__t1
+  FAILED (17s): lang,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/scripts/baselines/adapter_spacy.py", line 112, in bench_load
+    seg = load(variant, lang, None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/scripts/baselines/adapter_spacy.py", line 58, in load
+    model = PIPE_MODELS[lang]
+            ~~~~~~~~~~~^^^^^^
+KeyError: 'tr'
+
+
+[11/14] tool__pysbd__default__t1
+  ok (279s)
+[12/14] tool__udpipe__tokenize__t1
+  FAILED (9s): pts/final_eval/tool_worker.py", line 140, in main
+    seg, model_files = mod.bench_load(args.variant, args.lang,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/scripts/baselines/adapter_udpipe.py", line 124, in bench_load
+    raise ValueError(f"no benchmark udpipe model mapping for {lang!r}")
+ValueError: no benchmark udpipe model mapping for 'hi'
+
+
+[13/14] tool__stanza__tokenize__t1
+  FAILED (19s): , in main
+    seg, model_files = mod.bench_load(args.variant, args.lang,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/richard/sat-cascade/scripts/baselines/adapter_stanza.py", line 150, in bench_load
+    raise FileNotFoundError(
+FileNotFoundError: no pinned stanza snapshot model for 'hi' (expected models--stanfordnlp--stanza-hi/snapshots/*/models/tokenize/None.pt)
+
+
+[14/14] tool__ersatz__default__t1
+  FAILED (3s): all last):
+  File "/home/richard/sat-cascade/scripts/final_eval/tool_worker.py", line 140, in main
+    seg, model_files = mod.bench_load(args.variant, args.lang,
+  File "/home/richard/sat-cascade/scripts/baselines/adapter_ersatz.py", line 119, in bench_load
+    raise FileNotFoundError(
+FileNotFoundError: no ersatz model on disk for 'hi' (and fetching is forbidden); see results/baselines/AUDIT.md
+
+
+wrote results/speed2/timing_d31/summary__tools.json; failures: ['tool__spacy__senter__t1', 'tool__udpipe__tokenize__t1', 'tool__stanza__tokenize__t1', 'tool__ersatz__default__t1']
+=== timing '--preset tools --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T07:55:50Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.22 1.25 1.40
+=== paper_timing.sh done 2026-12-10T07:55:50Z; accuracy workers resume
+=== tools_timing done 2026-12-10T07:55:50Z
+=== frontier_t4 sweep start 2026-12-10T07:56:38Z
+=== paper_timing.sh 2026-12-10T07:56:38Z (D29): stop file set; waiting for the accuracy workers and registered cpu jobs to finish
+=== timing '--preset frontier-t4sweep --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T08:00:23Z commit 67f0e48ba4dafae53b79266cb626ae5dbcaafceb power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.56 1.07 1.30
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796889623.7246614}
+8 configurations, 8 to run
+[1/8] sweep__sat-1l-sm__s256b2int8pc__t4
+=== retime_tools queued 2026-12-10T08:03:46Z
+  ok (279s)
+[2/8] sweep__sat-1l-sm__s256b4int8pc__t4
+  ok (281s)
+[3/8] sweep__sat-1l-sm__s256b8int8pc__t4
+  ok (285s)
+[4/8] sweep__sat-1l-sm__s256b16int8pc__t4
+  ok (287s)
+[5/8] sweep__sat-3l__s256b2int8pc__t4
+  ok (312s)
+[6/8] sweep__sat-3l__s256b4int8pc__t4
+  ok (319s)
+[7/8] sweep__sat-3l__s256b8int8pc__t4
+  ok (308s)
+[8/8] sweep__sat-3l__s256b16int8pc__t4
+  STOPPED: the CPU was capped during sweep__sat-3l__s256b16int8pc__t4 (nothing written for it; it stays pending). CPU CAPPED: CPU capped at sweep__sat-3l__s256b16int8pc__t4 end: no_turbo=0 max_perf_pct=100 epp=balance_performance PL1_uW=10500000/200000000; no timing is valid under the cap (quiet hours, BRIEF Section 3) - run again once quiet.sh status says NORMAL
+
+=== timing '--preset frontier-t4sweep --reps 3 --timing-dir results/speed2/timing_d31' exit 75 2026-12-10T08:40:21Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 3.90 4.23 4.09
+=== thermal PL1 dip: configuration discarded; cool-down 300s, retry 1
+=== timing '--preset frontier-t4sweep --reps 3 --timing-dir results/speed2/timing_d31' start (try 2) 2026-12-10T08:45:21Z commit b4fc52ea35cbc6396a77fa59c6e6ecf6a2f1fbb7 power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.38 1.72 3.03
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796892321.5302331}
+8 configurations, 1 to run
+[1/1] sweep__sat-3l__s256b16int8pc__t4
+  ok (326s)
+wrote results/speed2/timing_d31/summary__frontier-t4sweep.json; failures: []
+=== timing '--preset frontier-t4sweep --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T08:50:47Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.20 3.40 3.40
+=== paper_timing.sh done 2026-12-10T08:50:47Z; accuracy workers resume
+=== frontier_t4 best-batch start 2026-12-10T08:50:47Z
+=== paper_timing.sh 2026-12-10T08:50:47Z (D29): stop file set; waiting for the accuracy workers and registered cpu jobs to finish
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T08:51:17Z commit b4fc52ea35cbc6396a77fa59c6e6ecf6a2f1fbb7 power 0/100/balance_performance PL1 15000000/200000000 loadavg 2.54 3.07 3.29
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796892677.5895321}
+2 configurations, 2 to run
+[1/2] fastsat__sat-1l-sm__s256b2int8pc__t4
+=== frontier_edge queued 2026-12-10T08:53:12Z
+  ok (279s)
+[2/2] fastsat__sat-3l__s256b2int8pc__t4
+  STOPPED: the CPU was capped during fastsat__sat-3l__s256b2int8pc__t4 (nothing written for it; it stays pending). CPU CAPPED: CPU capped at fastsat__sat-3l__s256b2int8pc__t4 warmup: no_turbo=0 max_perf_pct=100 epp=balance_performance PL1_uW=10500000/200000000; no timing is valid under the cap (quiet hours, BRIEF Section 3) - run again once quiet.sh status says NORMAL
+
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' exit 75 2026-12-10T08:56:00Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.36 3.86 3.58
+=== thermal PL1 dip: configuration discarded; cool-down 300s, retry 1
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' start (try 2) 2026-12-10T09:01:00Z commit b4fc52ea35cbc6396a77fa59c6e6ecf6a2f1fbb7 power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.32 1.55 2.64
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796893260.835572}
+2 configurations, 1 to run
+[1/1] fastsat__sat-3l__s256b2int8pc__t4
+  ok (297s)
+wrote results/speed2/timing_d31/summary__frontier-t4.json; failures: []
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T09:05:58Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.23 3.25 3.08
+=== paper_timing.sh done 2026-12-10T09:05:58Z; accuracy workers resume
+sat-1l-sm: results/speed2/timing_d31/fastsat__sat-1l-sm__s256b2int8pc__t4.json
+EDGE: sat-1l-sm best batch at the sweep edge; extend (D31)
+sat-3l: results/speed2/timing_d31/fastsat__sat-3l__s256b2int8pc__t4.json
+EDGE: sat-3l best batch at the sweep edge; extend (D31)
+=== frontier_t4 done 2026-12-10T09:05:58Z
+=== paper_timing.sh 2026-12-10T09:06:13Z (D29): stop file set; waiting for the accuracy workers and registered cpu jobs to finish
+=== timing '--preset frontier-t4sweep-edge --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T09:09:13Z commit b4fc52ea35cbc6396a77fa59c6e6ecf6a2f1fbb7 power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.95 2.17 2.69
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796893753.2902732}
+2 configurations, 2 to run
+[1/2] sweep__sat-1l-sm__s256b1int8pc__t4
+  ok (281s)
+[2/2] sweep__sat-3l__s256b1int8pc__t4
+  STOPPED: the CPU was capped during sweep__sat-3l__s256b1int8pc__t4 (nothing written for it; it stays pending). CPU CAPPED: CPU capped at sweep__sat-3l__s256b1int8pc__t4 rep2: no_turbo=0 max_perf_pct=100 epp=balance_performance PL1_uW=10500000/200000000; no timing is valid under the cap (quiet hours, BRIEF Section 3) - run again once quiet.sh status says NORMAL
+
+=== timing '--preset frontier-t4sweep-edge --reps 3 --timing-dir results/speed2/timing_d31' exit 75 2026-12-10T09:17:39Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.22 4.03 3.46
+=== thermal PL1 dip: configuration discarded; cool-down 300s, retry 1
+=== timing '--preset frontier-t4sweep-edge --reps 3 --timing-dir results/speed2/timing_d31' start (try 2) 2026-12-10T09:22:39Z commit b05254ac797866c0096e861787843dd6a3bf9f7c power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.27 1.60 2.55
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796894559.4812186}
+2 configurations, 1 to run
+[1/1] sweep__sat-3l__s256b1int8pc__t4
+  ok (311s)
+wrote results/speed2/timing_d31/summary__frontier-t4sweep-edge.json; failures: []
+=== timing '--preset frontier-t4sweep-edge --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T09:27:50Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.30 3.36 3.06
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T09:27:50Z commit b05254ac797866c0096e861787843dd6a3bf9f7c power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.30 3.36 3.06
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796894870.1481261}
+2 configurations, 2 to run
+[1/2] fastsat__sat-1l-sm__s256b1int8pc__t4
+  ok (291s)
+[2/2] fastsat__sat-3l__s256b1int8pc__t4
+  STOPPED: the CPU was capped during fastsat__sat-3l__s256b1int8pc__t4 (nothing written for it; it stays pending). CPU CAPPED: CPU capped at fastsat__sat-3l__s256b1int8pc__t4 rep1: no_turbo=0 max_perf_pct=100 epp=balance_performance PL1_uW=10500000/200000000; no timing is valid under the cap (quiet hours, BRIEF Section 3) - run again once quiet.sh status says NORMAL
+
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' exit 75 2026-12-10T09:35:55Z power 0/100/balance_performance PL1 10500000/200000000 loadavg 4.19 4.08 3.56
+=== thermal PL1 dip: configuration discarded; cool-down 300s, retry 1
+=== final_speed queued 2026-12-10T09:38:12Z
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' start (try 2) 2026-12-10T09:40:55Z commit b9d4d7fbf8dee60f6f13cc24fcd67ea8b2259003 power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.21 1.66 2.65
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796895655.15342}
+2 configurations, 1 to run
+[1/1] fastsat__sat-3l__s256b1int8pc__t4
+  ok (306s)
+wrote results/speed2/timing_d31/summary__frontier-t4.json; failures: []
+=== timing '--preset frontier-t4 --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T09:46:01Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 4.34 3.42 3.15
+=== paper_timing.sh done 2026-12-10T09:46:01Z; accuracy workers resume
+frontier_edge: sat-1l-sm 4-thread records: fastsat__sat-1l-sm__s256b1int8pc__t4.json fastsat__sat-1l-sm__s256b2int8pc__t4.json 
+=== paper_timing.sh 2026-12-10T09:46:01Z (D29): stop file set; waiting for the accuracy workers and registered cpu jobs to finish
+frontier_edge: sat-3l 4-thread records: fastsat__sat-3l__s256b1int8pc__t4.json fastsat__sat-3l__s256b2int8pc__t4.json 
+=== frontier_edge done 2026-12-10T09:46:01Z
+=== timing '--preset tools --tool spacy:senter --tool udpipe:tokenize --tool stanza:tokenize --tool ersatz:default --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T09:46:31Z commit b9d4d7fbf8dee60f6f13cc24fcd67ea8b2259003 power 0/100/balance_performance PL1 15000000/200000000 loadavg 2.63 3.09 3.05
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796895991.1264422}
+4 configurations, 4 to run
+[1/4] tool__spacy__senter__t1
+  ok (286s)
+[2/4] tool__udpipe__tokenize__t1
+  ok (284s)
+[3/4] tool__stanza__tokenize__t1
+  ok (293s)
+[4/4] tool__ersatz__default__t1
+=== frontier_t1_edge queued 2026-12-10T10:04:57Z
+  ok (302s)
+wrote results/speed2/timing_d31/summary__tools.json; failures: []
+=== timing '--preset tools --tool spacy:senter --tool udpipe:tokenize --tool stanza:tokenize --tool ersatz:default --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T10:05:55Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.21 1.19 1.65
+=== paper_timing.sh done 2026-12-10T10:05:55Z; accuracy workers resume
+=== retime_tools done 2026-12-10T10:05:55Z
+=== results/speed2/timing_d31/tool__blingfire__default__t1.json moved aside as .invalid-20261210T100651Z: the lead's packaging commands overlapped its third repetition (07:09:48-07:09:51 UTC)
+=== paper_timing.sh 2026-12-10T10:06:51Z (D29): stop file set; waiting for the accuracy workers and registered cpu jobs to finish
+=== lead 2026-12-10T10:17:56Z: final_speed.sh (queued 09:5x) stopped: it duplicated timing_final_student.sh, which final_chain.sh queues after seed 0's test evaluation; frontier_t1_edge.sh stopped to wait on final_chain.log instead (relaunched)
+=== frontier_t1_edge queued 2026-12-10T10:19:04Z
+=== timing '--preset tools --tool blingfire:default --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T10:19:36Z commit f73b13f775797f23b1a4313912130491cea98789 power 0/100/balance_performance PL1 15000000/200000000 loadavg 0.23 0.44 0.98
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796897976.9822927}
+1 configurations, 1 to run
+[1/1] tool__blingfire__default__t1
+  ok (271s)
+wrote results/speed2/timing_d31/summary__tools.json; failures: []
+=== timing '--preset tools --tool blingfire:default --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T10:24:08Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.01 0.83 1.00
+=== paper_timing.sh done 2026-12-10T10:24:08Z; accuracy workers resume
+=== retime_blingfire done 2026-12-10T10:24:08Z

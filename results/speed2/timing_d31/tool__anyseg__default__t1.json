@@ -1,0 +1,120 @@
+{
+ "kind": "tool",
+ "adapter": "anyseg",
+ "variant": "default",
+ "langs": [
+  "es",
+  "ru"
+ ],
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "id": "tool__anyseg__default__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "tool (final_eval ToolSegmenter worker; adapter call timed inside the worker)",
+  "adapter": "anyseg",
+  "variant": "default",
+  "versions": {
+   "anyseg": "0.5.0"
+  },
+  "langs": [
+   "es",
+   "ru"
+  ],
+  "worker_pids": {
+   "es": 577839,
+   "ru": 577841
+  },
+  "load_s": 0.16838678499334492,
+  "note": "peak_rss_kb is the timing process, not the tool workers"
+ },
+ "chars": 39997,
+ "warmup_perf_s": 0.0032526830036658794,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.00054460999672,
+ "preheat_passes": 132632,
+ "passes_per_rep": [
+  21997,
+  21790,
+  22174
+ ],
+ "reps_perf_s": [
+  0.0007765542734665619,
+  0.0007783947658814625,
+  0.0007583033128646186
+ ],
+ "median_perf_s": 0.0007765542734665619,
+ "min_perf_s": 0.0007583033128646186,
+ "max_perf_s": 0.0007783947658814625,
+ "chars_per_s_median": 51505736.77413708,
+ "chars_per_s_min": 51383952.91585366,
+ "chars_per_s_max": 52745384.75759072,
+ "per_slice_median_s": {
+  "Spanish-AnCora__clean": 0.000327615048417577,
+  "Russian-SynTagRus__clean": 0.00044888683055080224
+ },
+ "per_slice_chars": {
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997
+ },
+ "per_script_chars_per_s": {
+  "Latin": 61047256.82352683,
+  "Cyrillic": 44547976.54781468
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796887708.5503163
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796887978.5592737
+  }
+ ],
+ "gates": [
+  {
+   "label": "tool__anyseg__default__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.10619147408847274
+  },
+  {
+   "label": "tool__anyseg__default__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.2484800298383505
+  },
+  {
+   "label": "tool__anyseg__default__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.08839317489787302
+  },
+  {
+   "label": "tool__anyseg__default__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.0583394842358651
+  }
+ ],
+ "peak_rss_kb": 61460
+}

@@ -1,0 +1,162 @@
+{
+ "kind": "tool",
+ "adapter": "pysbd",
+ "variant": "default",
+ "langs": [
+  "en",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "pl",
+  "it",
+  "hi",
+  "zh",
+  "ja"
+ ],
+ "threads": 1,
+ "reps": 3,
+ "texts": "bench12clean",
+ "id": "tool__pysbd__default__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "tool (final_eval ToolSegmenter worker; adapter call timed inside the worker)",
+  "adapter": "pysbd",
+  "variant": "default",
+  "versions": {
+   "pysbd": "0.3.4"
+  },
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "hi",
+   "zh",
+   "ja"
+  ],
+  "worker_pids": {
+   "en": 583137,
+   "de": 583139,
+   "fr": 583141,
+   "es": 583143,
+   "ru": 583145,
+   "pl": 583147,
+   "it": 583150,
+   "hi": 583152,
+   "zh": 583154,
+   "ja": 583156
+  },
+  "load_s": 0.810743246023776,
+  "note": "peak_rss_kb is the timing process, not the tool workers"
+ },
+ "chars": 198648,
+ "warmup_perf_s": 4.556026436010143,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.00093420801568,
+ "preheat_passes": 42,
+ "passes_per_rep": [
+  8,
+  8,
+  7
+ ],
+ "reps_perf_s": [
+  4.2106854452467815,
+  4.230809721622791,
+  4.37408925300198
+ ],
+ "median_perf_s": 4.230809721622791,
+ "min_perf_s": 4.2106854452467815,
+ "max_perf_s": 4.37408925300198,
+ "chars_per_s_median": 46952.714272341604,
+ "chars_per_s_min": 45414.71115699478,
+ "chars_per_s_max": 47177.11702360554,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.07691094999972847,
+  "German-GSD__clean": 0.11082055550286896,
+  "French-GSD__clean": 0.1375030282397347,
+  "Spanish-AnCora__clean": 0.1539828415006923,
+  "Russian-SynTagRus__clean": 1.856968538631918,
+  "Polish-PDB__clean": 0.10283124075067462,
+  "Italian-ISDT__clean": 1.6209170621259545,
+  "Hindi-HDTB__clean": 0.026110028993571177,
+  "Chinese-GSDSimp__clean": 0.06915454874615534,
+  "Japanese-GSD__clean": 0.07834101725165965
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Hindi-HDTB__clean": 19999,
+  "Chinese-GSDSimp__clean": 19236,
+  "Japanese-GSD__clean": 19959
+ },
+ "per_script_chars_per_s": {
+  "Latin": 54225.53841236546,
+  "Cyrillic": 10768.626168934647,
+  "Devanagari": 765950.8920853424,
+  "CJK": 265736.8018817639
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796889040.7555854
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796889319.031142
+  }
+ ],
+ "gates": [
+  {
+   "label": "tool__pysbd__default__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.6503901167761579
+  },
+  {
+   "label": "tool__pysbd__default__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.20813296391103853
+  },
+  {
+   "label": "tool__pysbd__default__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1307032748787782
+  },
+  {
+   "label": "tool__pysbd__default__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.0761595184379249
+  }
+ ],
+ "peak_rss_kb": 61508
+}
