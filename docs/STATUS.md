@@ -3,12 +3,30 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
-## Final state: BRIEF Section 9 checked (21:00 UTC, 10 Dec)
+## D44 (21:05 UTC, 10 Dec): owner accepts G0a (item 5); hand-off
 
-Under the owner's decision D43, the paper, the reviews, the release
-checks and the tests are done. BRIEF Section 9 holds except item 2, an
-owner decision (`OWNER_ACTION_NEEDED.md` item 5). For that reason the
-hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` is not set.
+The owner answered item 5 at 22:10 CET and wrote the answer into BRIEF
+Section 9 item 2, copied into the repository's `BRIEF.md`. The answer:
+accepted. The clean half meets item 2: it is within tolerance for all
+three models (largest macro difference 0.05; 10 of 10 languages within
+0.5). The corrupted half cannot be reproduced, because the authors'
+tokenizer version is not recorded. It is met by documenting the rebuild
+and the gap, with every system scored on the same rebuilt files. The
+paper already does exactly this:
+- Setup claims the clean-half reproduction only;
+- Appendix B and Limitations document the corrupted rebuild and its
+  gap.
+
+No paper change is needed. With this every item of BRIEF Section 9
+holds (the entry below, with item 2 now met). The final report has been
+given, and `~/sat-cascade-staging/HANDOFF_DONE` is set. Nothing new is
+started.
+
+## Final state: BRIEF Section 9 checked (21:00 UTC, 10 Dec; items 2 and 8 updated by D44)
+
+Under the owner's decisions D43 and D44, the paper, the reviews, the
+release checks and the tests are done, and every item of BRIEF Section 9
+holds.
 
 1. **Claim** (D43), met. The paper makes the frontier claim with the
    logged test numbers, CIs and the speed table (Figure 1, Table 1,
@@ -24,9 +42,9 @@ hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` is not set.
    What does not hold is stated: SaT's accuracy (-20.61 without
    punctuation, -9.44 clean, means of the seeds), and clean text, where
    anySeg, Punkt, razdel and spaCy senter are faster and more accurate.
-2. **Reproduction (G0a)**, not met as written. The clean half passes; the
-   corrupted half misses the tolerances (D16, D19). The answer is
-   waiting on the owner (item 5, option 1 recommended).
+2. **Reproduction (G0a)**, met by owner decision D44. The clean half
+   passes. The corrupted half misses the tolerances (D16, D19); it is
+   documented as not reproducible in Setup, Appendix B and Limitations.
 3. **Rigour**, met: three seeds with per-seed CIs, a per-language
    appendix, the Section 4 baselines (SaT frontier and 14 tools), the
    speed records with raw timing JSONs (`results/speed2/timing_d31/`),
@@ -63,7 +81,8 @@ hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` is not set.
    - pushed to origin main;
    - STATUS and HANDOFF describe this state.
 7. **Final report**: given in the session's final response.
-8. **Hand-off marker**: not set, because item 2 is open.
+8. **Hand-off marker**: set after D44
+   (`~/sat-cascade-staging/HANDOFF_DONE`).
 
 Vibe December total 136.75 USD, under the 200 cap.
 
@@ -2392,7 +2411,7 @@ uncapped.
 | G1 | Phase-1 byte student on dev (D17), due Fri 11 Dec | lower bound of the paired 95% CI of student minus fastsat sat-3l-sm s256 fp32 on clean dev above -0.5 points (20 Phase-1 languages, ud/opus100/ersatz, block bootstrap, `compare.py`), at a size whose 1-thread and 4-thread throughput clears 10x int8pc SaT; the sacrene difference and its CI reported, not gated (D13) | **PENDING** (Phase-1 leg 1 waits for the desktop). Reference known since 04:32 UTC 9 Dec (`9d3b7c9`): sat-3l-sm s256 fp32 clean 89.56, sacrene 64.59; int8pc 89.55 / 64.40 (int8pc minus fp32 clean [-0.07, +0.04]); sat-12l-sm 92.32 / 79.30. G1 runs on the desktop with `g1_run.sh` |
 | G0c | decisive experiment (sat-1l-sm, corrupted views, clean-view targets) | on UD 2.19 dev (D1): PASS if A1 noisy >= A0 + 10 points with A1 clean >= A0 - 0.3; FAIL if the noisy gain < 5; otherwise continue to P1a | **FAIL** (D13): noisy gain +1.00 (bench s256), +0.46 (bench s64), +2.88 / +2.86 (full); clean -0.23 (bench s256). Attempt 2, 13:05:10 to 15:17:19 UTC on the desktop, exit 0, scripts = `a9efbb2`; attempt 1 lost to an OOM kill (D11). Results `results/distill0_desktop/` |
 | G0b | timing of students against optimized SaT | at least one student >= 15x SaT at point A, same optimized pipeline, 1 thread and all cores (4 here, D2) | **PASS only through the byte-level family** (D13): ByteFC pilot 412,678 / 977,549 chars/s (1 / 4 threads) against int8 sat-3l-sm 7,303 / 14,946 (56x / 65x) and fp32 2,866 / 6,737; best subword student 19,002 / 38,097 (2.6x / 2.5x int8 SaT). 11:30 to 15:39:56 UTC, 64 configurations, no failures; `results/speed2/timing/summary.json` |
-| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half FAILS as measured (D16, 18:20 UTC):** base sat-3l with the closest build (mosesne) 62.20 vs 60.40 macro (+1.79), 4 of 10 languages within 0.5; hi +6.46, ko +7.24, ru +1.52, the other seven +0.09 to +0.58. Investigation Q26, Q26b. **Still FAILED with the adopted build (D19, 21:13 UTC):** sacrene 61.18 vs 60.40 (+0.78), 4 of 10 within 0.5 (en +0.50 and de +0.51 just over); residual hi ud -3.79 / opus100 +9.44, ko opus100 +3.22, ru opus100 +2.46. The paper claims clean reproduction only. |
+| G0a | SaT reproduction, 10-language subset | every claimed table within 0.3 macro F1 points, >= 90% of languages within 0.5, clean and corrupted | **Clean half PASS (11:29 UTC, `results/sateval/repro/subset10_main.json`, `compare_released.py`):** sat-1l-sm 90.18 vs 90.19 (-0.01), sat-3l-sm 94.64 vs 94.60 (+0.05), sat-12l-sm 96.16 vs 96.12 (+0.05); 10/10 languages within 0.5 for each; cells within 0.5: 28/28, 25/28, 27/28 (max 0.57, en/ru/tr UD). **Corrupted half FAILS as measured (D16, 18:20 UTC):** base sat-3l with the closest build (mosesne) 62.20 vs 60.40 macro (+1.79), 4 of 10 languages within 0.5; hi +6.46, ko +7.24, ru +1.52, the other seven +0.09 to +0.58. Investigation Q26, Q26b. **Still FAILED with the adopted build (D19, 21:13 UTC):** sacrene 61.18 vs 60.40 (+0.78), 4 of 10 within 0.5 (en +0.50 and de +0.51 just over); residual hi ud -3.79 / opus100 +9.44, ko opus100 +3.22, ru opus100 +2.46. The paper claims clean reproduction only. **Accepted by the owner (D44, 10 Dec, 22:10 CET): met by the clean half, the corrupted half documented as not reproducible.** |
 
 ## Blockers
 

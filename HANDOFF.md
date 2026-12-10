@@ -1,18 +1,20 @@
 # Handoff: state of the project
 
-Updated 10 December 2026, 21:00 UTC. The owner decided item 8 (option 1,
-the Pareto-frontier paper). The paper has been reframed and has had two
-review rounds on the new framing (rounds 3 and 4, two reviewers each).
-The release checks pass. One owner decision remains open: item 5, on
-G0a's corrupted half, which BRIEF Section 9 item 2 needs.
+Updated 10 December 2026, 21:05 UTC: final hand-off. The owner decided
+item 8 (option 1, the Pareto-frontier paper) and item 5 (G0a accepted:
+clean half reproduced, corrupted half documented). The paper has been
+reframed and has had two review rounds on the new framing (rounds 3
+and 4, two reviewers each). The release checks and the tests pass.
+Every item of BRIEF Section 9 holds, and
+`~/sat-cascade-staging/HANDOFF_DONE` is set.
 The previous hand-off, written 7 December 2026, is in
 [docs/archive/HANDOFF_2026-12-07.md](docs/archive/HANDOFF_2026-12-07.md).
 
 Read in this order:
 1. This file.
 2. [OWNER_ACTION_NEEDED.md](OWNER_ACTION_NEEDED.md): what only the owner
-   can do. Item 5 (G0a) is the open decision; item 8 is answered.
-3. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D43 and the
+   can do. No decision is open; items 5 and 8 are answered.
+3. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D44 and the
    dated entries of 10 December), the gates, and the Vibe spend.
 4. [SETUP.md](SETUP.md) and [docs/RELEASE.md](docs/RELEASE.md): a fresh
    clone, the package and the reproduction command.
@@ -154,11 +156,11 @@ with every major point resolved. The release checks pass (secrets,
 anonymity, privacy, numbers). The fresh-clone install and the
 reproduction command were rerun on the final tree (`results/release/`).
 
-BRIEF Section 9 holds except item 2. G0a's clean half passes, but its
-corrupted half misses the tolerances: the authors' corruption build
-cannot be rebuilt exactly (OWNER_ACTION_NEEDED item 5). For that reason
-the hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` has not been
-created; it waits for the owner's answer to item 5.
+Every item of BRIEF Section 9 holds. G0a (item 2) is met by the owner's
+decision D44: the clean half passes, and the corrupted half, whose build
+the authors did not record, is documented as not reproducible (Setup,
+Appendix B, Limitations). The hand-off marker
+`~/sat-cascade-staging/HANDOFF_DONE` is set.
 
 Optional before camera-ready: a CPU measurement of WtP, which round 3
 asked for and which the paper names as not measured.
@@ -166,9 +168,6 @@ asked for and which the paper names as not measured.
 ## 5. What the owner must still do
 
 See `OWNER_ACTION_NEEDED.md`:
-- item 5: accept G0a as met by the clean half plus the documented
-  corrupted discrepancy (recommended), or ask SaT's authors for their
-  corrupted files;
 - item 2: OpenReview profiles, the service contributor and the ARR
   submission itself;
 - item 3: confirm the licence (MIT) and the AI-assistance wording (two

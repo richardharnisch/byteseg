@@ -422,6 +422,12 @@ The goal is complete when all of these hold, with the evidence shown:
    this claim with the logged test numbers, CIs and the speed table.
 2. **Reproduction.** SaT's published numbers reproduced within gate G0a's
    tolerances.
+   **Owner decision, 10 December 2026 (answers `OWNER_ACTION_NEEDED.md`
+   item 5):** the clean half, which is within tolerance for all three
+   models, meets this item. The corrupted half cannot be reproduced,
+   because the authors' tokenizer version is not recorded. It is met by
+   documenting the rebuild and the gap in the paper (as Appendix B and the
+   Limitations do), with every system scored on the same rebuilt files.
 3. **Rigour.** Three seeds, CIs, per-language appendix, the baselines of
    Section 4, the speed measurements with raw logs, the ablations, and a log
    showing that no test data influenced any choice.
