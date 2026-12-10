@@ -407,6 +407,19 @@ The goal is complete when all of these hold, with the evidence shown:
    SaT's.
    If (b) shows that no student clearly beats the tools, option A is not a
    paper: report to the owner with the numbers.
+   **Owner decision, 10 December 2026 (answers `OWNER_ACTION_NEEDED.md`
+   item 8; replaces the option-A claim above):** option 1. The paper's
+   claim is that the final student lies on the speed-accuracy Pareto
+   frontier for text without punctuation, across all 81 benchmark
+   languages. Every faster system is far less accurate there, and every
+   more accurate system (SaT, and nnsplit on its 9 languages) is slower.
+   It also dominates SaT's smallest model, sat-1l-sm. The lookup-table
+   result is the analysis. The paper states plainly what does not hold:
+   SaT's accuracy, and clean text in the languages where Punkt and other
+   rule-based tools are faster and more accurate. It also says the
+   frontier framing was adopted after the test results, from
+   configurations fixed in advance. Item 1 is met when the paper makes
+   this claim with the logged test numbers, CIs and the speed table.
 2. **Reproduction.** SaT's published numbers reproduced within gate G0a's
    tolerances.
 3. **Rigour.** Three seeds, CIs, per-language appendix, the baselines of

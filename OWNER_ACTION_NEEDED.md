@@ -1,7 +1,10 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Item 7 (added 9 December,
-21:30 UTC) is answered: option A (owner, 23:20 CET).
+Written 8 December 2026 by the lead orchestrator. Item 8 (added 10 December,
+11:20 UTC) is answered: option 1, the paper's claim becomes the student's
+place on the speed-accuracy Pareto frontier for text without punctuation
+(owner, 10 December, 16:00 CET; BRIEF Section 9 item 1). Item 7 (added
+9 December, 21:30 UTC) is answered: option A (owner, 23:20 CET).
 Item 6 (added 9 December) is answered (decisive runs first). Item 0 is
 resolved.
 Item 1 is no longer needed (update below). Item 2 is needed before the
@@ -381,7 +384,44 @@ fixed in advance):
 
 *(After the answer, the one logged test evaluation per final seed runs as soon as each seed exists.)*
 
-## 8. OPEN (decision; added 10 December, 11:20 UTC): the final 81-language student no longer clearly beats Punkt
+## 8. ANSWERED (owner, 10 December, 16:00 CET; added 10 December, 11:20 UTC): the final 81-language student no longer clearly beats Punkt
+
+**Owner's answer (10 December, 16:00 CET; written into BRIEF Section 9
+item 1):** option 1, with the paper framed around one claim: the final
+student lies on the speed-accuracy Pareto frontier for text without
+punctuation, across all 81 benchmark languages. The owner's evidence,
+taken from the logged test cells and the speed table:
+- every faster system is 38 to 48 F1 points worse without punctuation
+  (all rule-based tools);
+- every more accurate system is slower: SaT-3L is 15 to 18 times slower,
+  and nnsplit is 5.7 points better on its 9 languages but 2.2 times
+  slower;
+- the student dominates sat-1l-sm int8: 2.5 to 2.9 points better without
+  punctuation, about equal on clean text, 5 times faster.
+
+The owner's instructions for the paper:
+- The claim goes into the title, the abstract, the introduction and the
+  main figure: corrupted-text F1 against chars/s on 1 thread, with the
+  clean-text plot beside it or in the appendix.
+- The lookup-table result is the analysis of why the student reaches the
+  frontier.
+- The paper states plainly what does not hold: SaT's accuracy (-20.6
+  without punctuation, -9.2 on clean text), and clean text, where Punkt,
+  anySeg and similar rule-based tools are both faster and more accurate.
+- It states that the frontier framing was adopted after the test
+  results, from configurations fixed in advance, with nothing selected
+  on test.
+- It states that "without punctuation" means the benchmark's corruption
+  of written text, not speech transcripts.
+- It answers up front whether 44.7 F1 is useful, with what the numbers
+  support.
+
+Then: a fresh review round on the reframed draft, the release checks,
+and BRIEF Section 9. The lead records how this is carried out in
+`docs/STATUS.md` (D43).
+
+The question as first written follows.
+
 
 **Short version.** Your option-A answer (item 7) relied on the
 20-language student, which beat Punkt, the best fast tool, by +3.64
@@ -496,7 +536,7 @@ model after seeing test results would break the one-test-run rule.
 **Meanwhile** I continue with option 1: the paper, the two review
 rounds and the release checks. That work also serves option 2, and
 nothing is submitted or published without you. Please add your choice
-below this item.
+below this item. (Answered above.)
 
 ## What happens meanwhile
 
