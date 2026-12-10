@@ -1,6 +1,18 @@
 # Owner action needed
 
-Written 8 December 2026 by the lead orchestrator. Item 8 (added 10 December,
+Written 8 December 2026 by the lead orchestrator.
+
+**Open now (10 December, after the Pareto-frontier paper): item 5.** The
+paper, review rounds 3 and 4 on the reframed draft (no open major
+issue), the release checks and the tests are done (`docs/STATUS.md`,
+"Final state"). BRIEF Section 9 holds except item 2: G0a's
+corrupted half misses its tolerances. Only your answer to item 5 can
+settle that, so the hand-off marker `HANDOFF_DONE` is not set. Also
+needed before submission: item 2 (OpenReview profiles, the service
+contributor, the submission) and the item 3 wording (licence,
+AI assistance).
+
+Item 8 (added 10 December,
 11:20 UTC) is answered: option 1, the paper's claim becomes the student's
 place on the speed-accuracy Pareto frontier for text without punctuation
 (owner, 10 December, 16:00 CET; BRIEF Section 9 item 1). Item 7 (added
@@ -181,7 +193,7 @@ family than the code's author: Mistral Large 4 reviews code written by
 GLM-5.3 (`docs/STATUS.md`, decision D8). If Codex comes back, the paper's
 second review round uses it as a third model family.
 
-## 5. Reproduction gate G0a: corrupted half cannot be met (decision; does not block the claim; added 9 December, 04:41 UTC)
+## 5. OPEN: Reproduction gate G0a: corrupted half cannot be met (decision; does not block the claim, but BRIEF Section 9 item 2 and the hand-off marker wait on it; added 9 December, 04:41 UTC)
 
 **What.** BRIEF Section 9 item 2 asks for SaT's published numbers within
 G0a's tolerances (every table within 0.3 macro F1 points, at least 90% of

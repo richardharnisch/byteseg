@@ -1,15 +1,18 @@
 # Handoff: state of the project
 
-Updated 10 December 2026, 14:52 UTC: final test evaluation, paper freeze,
-both review rounds and the release checks done; owner decision pending.
+Updated 10 December 2026, 21:00 UTC. The owner decided item 8 (option 1,
+the Pareto-frontier paper). The paper has been reframed and has had two
+review rounds on the new framing (rounds 3 and 4, two reviewers each).
+The release checks pass. One owner decision remains open: item 5, on
+G0a's corrupted half, which BRIEF Section 9 item 2 needs.
 The previous hand-off, written 7 December 2026, is in
 [docs/archive/HANDOFF_2026-12-07.md](docs/archive/HANDOFF_2026-12-07.md).
 
 Read in this order:
 1. This file.
 2. [OWNER_ACTION_NEEDED.md](OWNER_ACTION_NEEDED.md): what only the owner
-   can do. Item 8 is an open decision about the paper.
-3. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D42 and the
+   can do. Item 5 (G0a) is the open decision; item 8 is answered.
+3. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D43 and the
    dated entries of 10 December), the gates, and the Vibe spend.
 4. [SETUP.md](SETUP.md) and [docs/RELEASE.md](docs/RELEASE.md): a fresh
    clone, the package and the reproduction command.
@@ -22,12 +25,18 @@ written up as an ACL 2027 short paper (ARR deadline 4 January 2027) with
 release artefacts.
 
 That goal was not reached. On 9 December the owner chose option A
-(OWNER_ACTION_NEEDED items 6 and 7): a speed-accuracy paper against the
-optimized SaT frontier and the common segmenters. Option A rested on a
-20-language student that clearly beat Punkt on clean dev text. The final
-student covers all 81 languages and does not: it ties Punkt on dev and
-loses to it on test by 1.0 to 1.7 points. Item 8 asks the owner whether
-to submit the reframed paper, which the session recommends.
+(OWNER_ACTION_NEEDED items 6 and 7): a speed-accuracy paper. Option A
+rested on a 20-language student that clearly beat Punkt on clean dev
+text. The final 81-language student ties Punkt on dev and loses to it on
+test by 1.0 to 1.7 points.
+
+On 10 December the owner answered item 8 with option 1, recorded in BRIEF
+Section 9 item 1 and STATUS D43. The paper claims that the student lies
+on the speed-accuracy Pareto frontier for text without punctuation, on
+the 81-language benchmark, with each system compared on the languages it
+supports. The paper says that this framing was adopted after the test
+results. Title: "A Byte-Level Sentence Segmenter on the Speed-Accuracy
+Frontier for Text without Punctuation".
 
 ## 2. Final results
 
@@ -63,6 +72,21 @@ protocol, Intel Core i7-1195G7):
 - 4 threads: 225,340 characters per second, 17.9 times (SaT 12,575);
 - the int8 student is as accurate on dev (-0.04) but about three times
   slower, so fp32 is the headline.
+
+**The frontier** (`paper/figures/pareto_corrupted.json`,
+`paper/numbers.tex`, Pareto section). Without punctuation, on 1 thread,
+in every seed:
+- the 9 faster systems (7 rule-based tools, spaCy senter and
+  xx_sent_ud) are 36.89 to 45.97 points less accurate, with every CI
+  above 35.65;
+- the more accurate ones are all slower: sat-3l-sm with 8-bit weights
+  (+20.19 to +20.63 points, 15.5 times slower), sat-3l with 8-bit
+  weights (+12.26 to +12.70, 17.6 times) and NNSplit (+5.67 to +6.86 on its 9 languages, 2.2 times;
+  2.5 times when the student is timed on NNSplit's own slices);
+- sat-1l-sm is slower and less accurate.
+
+On clean text the claim does not hold: anySeg, Punkt, razdel and spaCy
+senter are both faster and more accurate on their languages.
 
 Against SaT's smallest model, sat-1l-sm with 8-bit weights (a post-hoc
 comparison of the logged cells), the student's clean F1 differs by -0.63
@@ -104,8 +128,11 @@ not cited; the corrected reruns are abl-data25v and abl-data50v.
   tables, figure and macros come from `paper/tables_config_final.json`
   (`scripts/paper/make_tables.py`, `make_figures.py`, `make_numbers.py`);
   `scripts/paper/check_numbers.py` checks every number.
-- Reviews: `docs/reviews/paper/` (round 1 and round 2, each with the
-  lead's response).
+- Reviews: `docs/reviews/paper/` (rounds 1 and 2 on the earlier
+  framing; rounds 3 and 4 on the reframed draft, with two reviewers each,
+  GLM-5.3 and Mistral Large 4; each review has the lead's response).
+  Round 4 found no new major issues and confirmed every round-3 major as
+  resolved.
 - Release package (prepared, not published):
   `~/sat-cascade-staging/release/p2-hash-t3l-s0-fp32/`, holding the ONNX
   model, the PyTorch weights (`pytorch_model.pt`), `config.json` and the
@@ -122,16 +149,30 @@ not cited; the corrected reruns are abl-data25v and abl-data50v.
 The paper builds with latexmk with no undefined references, in 4
 content pages (Limitations starts on page 5). `check_numbers.py` passes,
 also on a `git archive` export. The full suite `scripts/run_all_tests.sh`
-passes. Review rounds 1 and 2 are filed under `docs/reviews/paper/`,
-with every major point resolved.
+passes. Review rounds 1 to 4 are filed under `docs/reviews/paper/`,
+with every major point resolved. The release checks pass (secrets,
+anonymity, privacy, numbers). The fresh-clone install and the
+reproduction command were rerun on the final tree (`results/release/`).
+
+BRIEF Section 9 holds except item 2. G0a's clean half passes, but its
+corrupted half misses the tolerances: the authors' corruption build
+cannot be rebuilt exactly (OWNER_ACTION_NEEDED item 5). For that reason
+the hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` has not been
+created; it waits for the owner's answer to item 5.
+
+Optional before camera-ready: a CPU measurement of WtP, which round 3
+asked for and which the paper names as not measured.
 
 ## 5. What the owner must still do
 
 See `OWNER_ACTION_NEEDED.md`:
-- item 8: submit the reframed paper, or not;
+- item 5: accept G0a as met by the clean half plus the documented
+  corrupted discrepancy (recommended), or ask SaT's authors for their
+  corrupted files;
 - item 2: OpenReview profiles, the service contributor and the ARR
   submission itself;
-- confirm the licence (MIT) and the AI-assistance wording;
+- item 3: confirm the licence (MIT) and the AI-assistance wording (two
+  `% TODO(owner)` comments in `paper/sections/ethics.tex`, not typeset);
 - publish the repository and the model if and when the paper is
   accepted.
 

@@ -3,6 +3,70 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
+## Final state: BRIEF Section 9 checked (21:00 UTC, 10 Dec)
+
+Under the owner's decision D43, the paper, the reviews, the release
+checks and the tests are done. BRIEF Section 9 holds except item 2, an
+owner decision (`OWNER_ACTION_NEEDED.md` item 5). For that reason the
+hand-off marker `~/sat-cascade-staging/HANDOFF_DONE` is not set.
+
+1. **Claim** (D43), met. The paper makes the frontier claim with the
+   logged test numbers, CIs and the speed table (Figure 1, Table 1,
+   Table 5, Table 6; `paper/figures/pareto_corrupted.json`). Without
+   punctuation, in every seed:
+   - the 9 faster systems are 36.89 to 45.97 points less accurate, every
+     CI at or above 35.65;
+   - NNSplit is +5.67 to +6.86 on its 9 languages but 2.2 times slower;
+   - sat-3l-sm int8 is +20.19 to +20.63 and 15.5 times slower;
+   - sat-1l-sm int8 is dominated (student +2.47 to +2.91, CIs +2.16 to
+     +3.21).
+
+   What does not hold is stated: SaT's accuracy (-20.61 without
+   punctuation, -9.44 clean, means of the seeds), and clean text, where
+   anySeg, Punkt, razdel and spaCy senter are faster and more accurate.
+2. **Reproduction (G0a)**, not met as written. The clean half passes; the
+   corrupted half misses the tolerances (D16, D19). The answer is
+   waiting on the owner (item 5, option 1 recommended).
+3. **Rigour**, met: three seeds with per-seed CIs, a per-language
+   appendix, the Section 4 baselines (SaT frontier and 14 tools), the
+   speed records with raw timing JSONs (`results/speed2/timing_d31/`),
+   the ablations (`results/phase1/g1/`), and the test-access log
+   (`docs/TEST_ACCESS.md`, `results/final/TEST_LOG.jsonl`; last test run
+   11:44:53Z, before D43).
+4. **Paper**, met:
+   - `paper/main.pdf` is committed; latexmk exits 0 with 0 undefined
+     references;
+   - 13 pages, with the content ending on page 4 and Limitations on page
+     5;
+   - anonymous (`check_anonymity` PASS);
+   - `check_numbers.py` exits 0;
+   - review rounds 1 and 2 cover the earlier framing; rounds 3 and 4
+     cover the reframed draft, with two reviewers each (GLM-5.3 and
+     Mistral Large 4);
+   - every major issue is resolved, which round 4 confirmed with no new
+     major issue;
+   - all reviews are in `docs/reviews/paper/`.
+5. **Artefacts**, met:
+   - Section 8 artefacts are complete (ONNX and PyTorch weights, model
+     card, package with API and CLI, MIT licence);
+   - `pip install .` passes in a fresh clone of `2b06667`
+     (`results/release/fresh_clone_check_2026-12-10_2b06667.out`);
+   - the reproduction command in that clone passes: 8 of 8 dev cells
+     identical to 4 decimals, 16.2x at 1 thread and 17.9x at 4 threads
+     (`results/release/reproduce_fresh_clone_dev_2026-12-10_2b06667.md`).
+6. **Repository**, met:
+   - `scripts/run_all_tests.sh`: overall PASS (main venv 977 passed with
+     4 skipped, the same environment-conditional skips as before; the
+     five other stages pass);
+   - `check_all.sh` PASS (secrets 0 findings, anonymity 0, private,
+     numbers);
+   - pushed to origin main;
+   - STATUS and HANDOFF describe this state.
+7. **Final report**: given in the session's final response.
+8. **Hand-off marker**: not set, because item 2 is open.
+
+Vibe December total 136.75 USD, under the 200 cap.
+
 ## D43 carried out: reframed paper and review round 3 (16:54 UTC, 10 Dec)
 
 - **Paper** (`970f07d`, then `9058695`, `eda251b`, `9bd6ac5`):
