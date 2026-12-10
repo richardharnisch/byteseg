@@ -55,6 +55,14 @@ other CPU work of the lead runs during a timing block.
   s64 alone takes most of a day, and the paper needs only SaT's default.
   `stride_dev4.sh` replaces `stride_dev3.sh`; that script was stopped
   while both of its workers waited for timing, with no run in progress.
+- Final student's speed: `final_speed.sh` times the released export
+  (`results/phase2/exports/p2-hash-t3l-s0`) at 1 and 4 threads, plus its
+  latency (preset `paper --bytestudent`). It runs after the queued
+  blocks. The prose and the speed table then quote this export instead
+  of the Phase-1 student of the same architecture
+  (`make_numbers.STUDENT_TIMING`). Whatever the measurement shows, the
+  final export is the one the paper quotes; nothing is chosen between
+  the two.
 - Gold sentences: the three seeds' corpus manifests are committed under
   `results/phase2/runs/`. They give the gold-sentence decontamination
   counts that the appendix cites through macros.
