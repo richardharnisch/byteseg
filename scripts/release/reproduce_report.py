@@ -423,16 +423,23 @@ def speed_section(out: Path, threads_list: list[int], model_name: str,
                else "no committed SaT record in timing_d31")
         lines.append(f"| {t} | MISSING | {p.name} | {sat_cell} | {sat_id} "
                      f"| - | ({why})")
-    lines += ["", "Machines (the two records were timed on different "
-              "machines):", "",
+    lines += ["", "Machines (the student was timed in this run, SaT on "
+              "the paper's machine):", "",
               f"- student timing (this run): `{json.dumps(stu_machine)}`",
               f"- SaT reference (committed timing_d31): "
-              f"`{json.dumps(sat_machine)}`", "",
-              "WARNING: the SaT records come from the paper's machine "
-              f"({(sat_machine or {}).get('model_name', 'unknown')}); the "
-              "speed-up against them is only meaningful when this run's "
-              "machine matches it. The machine fields above are recorded "
-              "side by side for exactly that check."]
+              f"`{json.dumps(sat_machine)}`", ""]
+    if stu_machine and stu_machine == sat_machine:
+        lines.append("The two records report the same CPU model and core "
+                     "count, so the speed-up compares like with like (the "
+                     "same model of machine; not necessarily the same unit "
+                     "or the same thermal state).")
+    else:
+        lines.append(
+            "WARNING: the SaT records come from the paper's machine "
+            f"({(sat_machine or {}).get('model_name', 'unknown')}); the "
+            "speed-up against them is only meaningful when this run's "
+            "machine matches it, and the machine fields above differ (or "
+            "one is missing).")
     return lines, complete
 
 

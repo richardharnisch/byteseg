@@ -588,6 +588,15 @@ def test_speed_rows_with_stubbed_timer(tmp_path):
     assert "Fake Repro CPU" in text and "i7-1195G7" in text
     assert "WARNING" in text and "paper's machine" in text
 
+    # same machine fields: no warning, and the report says they match
+    for t, cps in ((1, 60000.0), (4, 120000.0)):
+        (out / "timing" / f"bytestudent__pkg__fp32__t{t}.json").write_text(
+            json.dumps(_timing_json(cps, sat_machine)), encoding="utf-8")
+    lines, complete = rr.speed_section(out, [1, 4], "pkg", d31)
+    text = "\n".join(lines)
+    assert complete and "WARNING" not in text
+    assert "same CPU model and core count" in text
+
     # a missing student record makes the section incomplete
     (out / "timing" / "bytestudent__pkg__fp32__t4.json").unlink()
     lines, complete = rr.speed_section(out, [1, 4], "pkg", d31)
