@@ -2428,7 +2428,9 @@ total reaches USD 200; then ask the owner.
 | p2-paper-review | 2026-12-10 13:18 | P2 paper review round 2 (GLM-5.3, thinking high) on `5854d13` | finished, filed (`docs/reviews/paper/2026-12-10_P2_round2.md`; M1-M3 confirmed and fixed in `44170a1`, `300c85e`) | 1.56 |
 | p3-paper-review-glm | 2026-12-10 16:38 | P3 paper review round 3, reviewer A (GLM-5.3, thinking high) on `970f07d` | finished, filed (`docs/reviews/paper/2026-12-10_P3_round3_glm.md`; M1-M5 confirmed and fixed in `eda251b`, `9bd6ac5`) | 0.92 |
 | p3-paper-review-mistral | 2026-12-10 16:38 | P3 paper review round 3, reviewer B (Mistral Large 4) on `970f07d` | finished, filed (`docs/reviews/paper/2026-12-10_P3_round3_mistral.md`; M1-M2 the same as A's M3/M5, fixed in `eda251b`) | 0.35 |
-| **December total** | | | | **135.61** |
+| p4-paper-review-glm | 2026-12-10 20:25 | P4 paper review round 4 (confirmation), reviewer A (GLM-5.3, thinking high) on `89b2052` | finished, filed (`docs/reviews/paper/2026-12-10_P4_round4_glm.md`; no new majors, all round-3 majors resolved; minors fixed in `dfc7dc9`) | 0.64 |
+| p4-paper-review-mistral | 2026-12-10 20:25 | P4 paper review round 4 (confirmation), reviewer B (Mistral Large 4) on `89b2052` | finished, filed (`docs/reviews/paper/2026-12-10_P4_round4_mistral.md`; no new majors; minors fixed in `dfc7dc9`) | 0.50 |
+| **December total** | | | | **136.75** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
