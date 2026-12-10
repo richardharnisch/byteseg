@@ -1,3 +1,31 @@
 === stride_dev queued 2026-12-09T19:37:10Z (after PID 478159)
 === stride_dev.sh (PID 479267) stopped by the lead 2026-12-09T21:50:12Z while waiting on secondary_refs3 (nothing started); relaunched as stride_dev2.sh after secondary_refs4
 === stride_dev queued 2026-12-09T21:50:16Z (after PID 497648)
+=== stride_dev2.sh (PID 497746) stopped by the lead 2026-12-10T07:48:01Z while waiting on secondary_refs4 (nothing started); relaunched as stride_dev3 to run beside it.
+=== stride_dev3 queued 2026-12-10T07:48:01Z: runs beside secondary_refs4 (accuracy jobs may share codeserver, BRIEF 6; pauses during timing blocks)
+=== stride_dev start 2026-12-10T07:48:01Z commit 799900b916c865037c65e4c7e10bc3460c57b036
+[done] fastsat:sat-3l-sm:s64:int8pc de/ud__clean: f1=0.9923 (36.2s, 72170 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc de/ud__sacrene: f1=0.7618 (30.5s, 70547 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc de/opus100__clean: f1=0.8729 (75.5s, 160557 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc de/opus100__sacrene: f1=0.6386 (69.5s, 155630 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+=== w1 fastsat:sat-3l-sm:s64:int8pc de exit 0 2026-12-10T07:59:38Z
+[done] fastsat:sat-3l-sm:s64:int8pc en/ud__clean: f1=0.9749 (44.5s, 95160 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc en/ud__sacrene: f1=0.6633 (39.5s, 92580 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc en/opus100__clean: f1=0.9405 (38.3s, 76470 chars)
+[done] fastsat:sat-3l-sm:s64:int8pc en/opus100__sacrene: f1=0.7254 (33.4s, 73797 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+=== w0 fastsat:sat-3l-sm:s64:int8pc en exit 0 2026-12-10T09:08:41Z
+=== stride_dev3 stopped by the lead 2026-12-10T09:34:09Z while both workers waited for timing (nothing running); relaunched as stride_dev4.sh: stride 64 only (s128 dropped)
+=== stride_dev4 (s64 only) queued 2026-12-10T09:34:10Z: runs beside secondary_refs4 (accuracy jobs may share codeserver, BRIEF 6; pauses during timing blocks)
+=== stride_dev start 2026-12-10T09:34:10Z commit 3d4a7e4582c7c89895ee1fe49a4a5ba8a4ac5f0a
+=== stride_dev4 stopped by the lead 2026-12-10T10:21:43Z while its workers waited for timing (nothing running); relaunched as stride_dev5.sh, which starts after the final test evaluation (final_chain.sh done)
+=== stride_dev5 (s64 only, after final_chain) queued 2026-12-10T10:21:43Z: runs beside secondary_refs4 (accuracy jobs may share codeserver, BRIEF 6; pauses during timing blocks)
+=== stride_dev start 2026-12-10T11:47:43Z commit 79e40975d55c87ab2f38d2b507ccf6668ff4142b
+=== stride_dev5 stopped by the lead 2026-12-10T13:23:16Z: both workers waited since 12:58 because each one's pgrep matched the other's pgrep command line (nothing ran); relaunched as stride_dev6.sh with bracketed patterns
+=== stride_dev6 (s64 only; bracketed pgrep patterns) queued 2026-12-10T13:23:17Z: runs beside secondary_refs4 (accuracy jobs may share codeserver, BRIEF 6; pauses during timing blocks)
+=== stride_dev start 2026-12-10T13:23:17Z commit 5854d1377dc7cdff08db8f4df87f9ce9ba253dda
+cells: 0 evaluated, 4 skipped, 2 missing
+cells: 0 evaluated, 4 skipped, 2 missing
+=== w1 fastsat:sat-3l-sm:s64:int8pc de exit 0 2026-12-10T13:23:17Z
+=== w0 fastsat:sat-3l-sm:s64:int8pc en exit 0 2026-12-10T13:23:17Z

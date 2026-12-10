@@ -30,7 +30,7 @@ mkdir -p results/phase2/exports results/final/compare
 # number of languages with a done line for this export (0 if none; set -e
 # safe: grep -c exits 1 on no match, sort exits 2 on a missing file)
 done_count() { { sort -u results/final/par_eval_final$1.log.done 2>/dev/null || true; } | grep -c "\"bytestudent:$2 " || true; }
-pause() { while [ -f $S/STOP_ACCURACY ] || pgrep -f 'cache/scratch/paper_timing.sh' >/dev/null; do sleep 60; done; }
+pause() { while [ -f $S/STOP_ACCURACY ] || pgrep -f '[c]ache/scratch/paper_timing.sh' >/dev/null; do sleep 60; done; }
 for s in "$@"; do
   N=p2-$V-t3l-s$s
   E=$PWD/results/phase2/exports/$N

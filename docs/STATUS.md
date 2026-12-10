@@ -44,6 +44,18 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Stride check stalled; fixed (13:24 UTC, 10 Dec).** `stride_dev5.sh`'s
+two workers waited from 12:58 to 13:23 with no timing running.
+- Cause: each worker polled `pgrep -f 'cache/scratch/paper_timing.sh'`
+  in lockstep, and each one's pgrep matched the other's pgrep command
+  line. Nothing ran in that window.
+- Fix: `stride_dev6.sh` uses bracketed patterns
+  (`'[c]ache/...'`), which still match the real process but not a
+  command line containing the pattern. `final_student_eval.sh`'s
+  `pause()` gets the same hardening.
+- Review round 2 (`p2-paper-review`, Vibe, zai-glm-5-3, thinking high)
+  started at 13:20 on an export of `5854d13`.
+
 **Paper freeze 1 and the SaT smallest-model comparison (13:17 UTC, 10 Dec).**
 - Frontier at one thread: the 1-thread edge extension
   (`frontier_t1_edge2.sh`, 12:01 to 12:58) found both models fastest at
