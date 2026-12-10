@@ -44,6 +44,36 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Final seeds trained; test-evaluation launch rule (09:40 UTC, 10 Dec,
+before any seed's dev threshold or dev cells are seen).** All three seeds
+of the final student are trained and exported (`p2_train2 exit 0`,
+09:27:06Z). `seq_p2.sh` now fixes each seed's threshold on dev (D35
+rule, all benchmark languages) and runs its dev cells.
+`final_eval_go.sh` (codeserver) then starts the one logged test
+evaluation, `final_student_eval.sh hash 0 1 2`, only when all of the
+following hold:
+1. `seq_p2.log` shows `dev eval exit 0` for s0, s1 and s2, and no FAILED
+   line;
+2. each seed's `student.json` has the D35 threshold record, its
+   threshold equals the selected one, and its selected dev macros pass a
+   sanity floor: clean at least 0.75 and sacrene at least 0.35. The floor
+   catches a broken export; it selects nothing, because all three seeds
+   are evaluated;
+3. `scripts/` and `src/` are committed.
+
+If any check fails, the script stops for the lead and retries nothing.
+Timing blocks keep precedence through the `STOP_ACCURACY` stop file.
+
+**First ablation (dev, D40).** `abl-views-clean` trains on the clean view
+of each window only. At its D35 threshold (0.10), its macro F1 against
+SaT over the 20 Phase-1 languages is 84.60 clean and 20.62 sacrene. The
+hash student it ablates scores 85.04 and 52.92, so the corrupted views
+carry almost all of the accuracy without punctuation. The paired
+comparison with `byte-4x-hash-t3l-d35` is queued (`compare.py` through
+`cpu_job.sh`). The desktop-to-codeserver copy of single files was broken
+because `dpull` copies directories only. `fpull.sh` now copies files as a
+base64 tar and checks their sha256; `abl_pull_compare2.sh` uses it.
+
 **Frontier edge (08:55 UTC, 10 Dec, before any batch-1 timing).** The
 4-thread batch sweep (D39, 08:00 to 08:50 UTC, bench10clean) put
 sat-1l-sm and sat-3l int8pc at their best with batch 2, the sweep's
