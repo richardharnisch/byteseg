@@ -44,6 +44,33 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Correction: duplicated launchers and a timing deadlock (10:25 UTC, 10 Dec).**
+- Duplicated launchers: the 09:40 entry's `final_eval_go.sh` and the
+  10:00 `final_speed.sh` duplicated launchers the lead had already
+  queued on 9 Dec, 23:16 UTC. `final_chain.sh` runs
+  `final_student_eval.sh hash <s>` per seed after the seed's `dev eval
+  exit` line. After seed 0 it queues `timing_final_student.sh`, which
+  times the seed-0 export at 1 and 4 threads plus its latency, then
+  profiles the model's share of the time.
+- What actually ran: `final_chain.sh` started seed 0's test evaluation
+  at 09:40:41. The cells began at 10:06 and paused at the timing stop
+  file. `final_eval_go.sh` started a second `final_student_eval.sh`
+  at 10:12:32; it was stopped at 10:17, still waiting in `pause()`,
+  before running any cell. `final_speed.sh` was stopped while it
+  waited. `TEST_LOG.jsonl` has one run per cell. Each seed still gets
+  exactly one test evaluation, through `final_chain.sh`.
+- Effect on the launch rule: the 09:40 sanity floor was checked anyway
+  by `final_eval_go.sh` before it stopped, and all three seeds pass it
+  (see `results/final/final_eval_go.log`). `frontier_t1_edge2.sh` now
+  waits for `final_chain.log`'s `done` line.
+- Deadlock: from 10:08:53 to about 10:21 the blingfire block
+  (`paper_timing.sh`) waited for any process whose command line names
+  `scripts/final_eval/run_eval.py`. `int8_dev2.sh`'s queued `cpu_job.sh`
+  named it while waiting for timing to end, so each waited for the
+  other. `int8_dev3.sh` runs `run_eval` through `run_eval_job.sh`, whose
+  waiting command line does not name the script. Nothing was measured
+  during the deadlock.
+
 **Frontier at one thread: edge extension (10:15 UTC, 10 Dec, before any
 of its timing).**
 - 4-thread result: the 4-thread edge extension (D39) is done. At batch 1,
