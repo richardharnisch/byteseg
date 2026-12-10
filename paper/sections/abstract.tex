@@ -1,21 +1,23 @@
 
 \begin{abstract}
 Segment any Text (SaT) finds sentence boundaries with and without
-punctuation in \SatNumLanguages{} languages, but at its default settings
-it segments only \SatDefaultOneThreadCps{} characters per second on one
-CPU thread. We distil it into a byte-level convolutional student whose
-compute is capped by a tenfold speed target and whose extra capacity is
-a table of hashed byte $n$-gram embeddings, which costs memory instead
-of computation. The student segments \StudentSpeedupOneThread{} times as
-many characters per second as SaT optimized for speed on one thread, and
-\StudentSpeedupFourThread{} times as many on four cores.
-% TODO(results): one sentence with the test F1 of the student (3 seeds)
-% vs sat-3l-sm, clean and corrupted, with CIs; and the comparison with
-% the fast common tools on test (nine clear wins, the anySeg tie), as
-% macros from the final evaluation.
-It does not reach SaT's accuracy. Of the changes we tried within the
-speed target, the table moved development F1 most, by
-\DevHashGainClean{} points on clean and \DevHashGainNoisy{} on
-unpunctuated text; a larger teacher, a wider network and a table twice
-as large each moved clean F1 by less than half a point.
+punctuation in \SatNumLanguages{} languages, but slowly. We distil it
+into a byte-level convolutional student whose compute is capped by a
+tenfold speed target and whose extra capacity is a table of hashed byte
+$n$-gram embeddings, which costs memory instead of computation. The
+student segments \StudentSpeedupOneThread{} times as many characters per
+second as SaT optimized for speed on one CPU thread, and
+\StudentSpeedupFourThread{} times as many on four cores, but does not
+reach its accuracy: on \TestNumLangs{} languages its test macro F1 is
+\TestStudentClean{} on clean text and \TestStudentCorr{} without
+punctuation and casing, against SaT's \TestSatClean{} and
+\TestSatCorr{}. Its clean F1 is within \TestOneLCleanAbsMax{} points of
+SaT's smallest model, and without punctuation it is more accurate, at
+\StudentSpeedupOverOneLOneThread{} times that model's speed. It is more
+accurate on clean text than
+\TestToolsBeatClean{} of \TestToolsCount{} common segmenters, and without
+punctuation only \TestToolsLoseCorrNames{} is more accurate. Of the
+changes we tried within the speed target, the table moved development F1
+most, by \DevHashGainClean{} points on clean and \DevHashGainNoisy{} on
+unpunctuated text.
 \end{abstract}

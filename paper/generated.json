@@ -13,38 +13,43 @@
   "name, per table and figure, the result files and systems (never a",
   "measured number)."
  ],
- "config_file": "paper/tables_config_preview.json",
+ "config_file": "paper/tables_config_final.json",
  "outputs": {
   "tables": [
    {
     "path": "paper/tables/main.tex",
     "table": "main",
-    "sha256": "9256fd00a9d2c74504543561c2b1876771103ec8109fb307e88c917d6e09aef2"
+    "sha256": "6f5eb4fc189d5dadcea491e376536bdbc15ac8bb0a0b7375ef7d7bbc725184fb"
    },
    {
     "path": "paper/tables/tools.tex",
     "table": "tools",
-    "sha256": "d9d0f7007cb2e4c73e91c0b99be7505dfb04215656a97d69c510d242a9d0d339"
+    "sha256": "de637b3e2744e8d9e9d3f431f8d87c719cd9fc8ae93ce8da2d4b25af7cbdb81f"
    },
    {
     "path": "paper/tables/speed.tex",
     "table": "speed",
-    "sha256": "dc2f4b828aa92347556ea81e164f8c9b40a6f56c4dda1b39e1ffec6c73452e74"
+    "sha256": "b70cc6643187faccc6ae0b583f042e430911b3e145df7f6775bebf0a721a4920"
    },
    {
     "path": "paper/tables/perlang.tex",
     "table": "perlang",
-    "sha256": "ab899c34ca997a9726bbb584bfeee49f8e9c2ad4e12526ce31c911edc0770412"
+    "sha256": "826555cb90b47aad33300061fc3e96c7937d671278977b0130ec783b12f3fb76"
+   },
+   {
+    "path": "paper/tables/secondary.tex",
+    "table": "secondary",
+    "sha256": "e7eebbf1696365ccf1bf5ce352727dad26e818bbf3d5c6001be2190921b7845b"
    },
    {
     "path": "paper/tables/ablations.tex",
     "table": "ablations",
-    "sha256": "fb82634219c3a1f0debb85b677f959a5bc1e44e7e06bbd01c8042a30af0c7b64"
+    "sha256": "0f3db3f82882a2c4c9d1f8aa30b26f2a4d9580c7d94e612fd051acd16839fe24"
    },
    {
     "path": "paper/tables/repro.tex",
     "table": "repro",
-    "sha256": "f0be768b3646c5e70c6b6bd6f9ce9be643f0df5c48d1069666e461944153a30b"
+    "sha256": "f248e081991800961fd7686888dde18684768b79e0ac7e8122704417b51fbbb3"
    }
   ],
   "figures": [
@@ -52,8 +57,8 @@
     "path": "paper/figures/speed_accuracy.pdf",
     "figure": "speed_accuracy",
     "sidecar": "paper/figures/speed_accuracy.json",
-    "sha256": "1231ab185db76419bd41360a276bdc93f1f830449f95bc9ca264b1dde78c4806",
-    "sidecar_sha256": "62080140f8a7d73fc2e54d081c0adc99570cfc0d3bbd09b1a77e8661a1003de9"
+    "sha256": "d99b1886ec6a39468816a8cb30c4c96770aa2d7499bbe285949445309fe70253",
+    "sidecar_sha256": "a7895265c2f7b77189b87f0f936ad7205e662f07350e56eefcd0d97aeb5790b7"
    }
   ]
  }

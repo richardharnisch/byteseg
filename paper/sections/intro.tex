@@ -34,23 +34,19 @@ multiplies. The student segments \StudentOneThreadCps{} characters per
 second on one thread, \StudentSpeedupOneThread{} times the optimized
 SaT, and \StudentSpeedupFourThread{} times on four cores.
 
-The student does not reach SaT's accuracy, and we report it as a
-speed--accuracy trade-off rather than as a replacement.
-% TODO(results): the test result with CIs (3 seeds): the gap to
-% sat-3l-sm on clean and corrupted text; the comparison with the fast
-% common tools (Punkt the strongest; nine clear wins on clean text; the
-% tie with the rule-based anySeg on its two languages; nnsplit on
-% corrupted text), as macros from the final evaluation.
-Which capacity helps is the clearest finding. On the development sets,
-the hashed table raised the student's F1 from \DevBaseClean{} to
-\DevHashClean{} on clean text and from \DevBaseNoisy{} to \DevHashNoisy{}
-without punctuation, while adding \HashMacPct{}\% to its computation.
-Targets from the twelve-layer sat-12l-sm, a wider network and a table
-twice as large each changed clean F1 by less than half a point
+The student does not reach SaT's accuracy: averaged over three seeds,
+its test F1 differs from SaT's by \TestCleanDiffMean{} points on clean
+text and by \TestCorrDiffMean{} without punctuation and casing, so we
+report a speed--accuracy trade-off. On clean text it is more accurate
+than \TestToolsBeatClean{} of \TestToolsCount{} common segmenters and
+less accurate than the others by up to \TestToolsLoseCleanGapMax{}
+points; without punctuation, where the rule-based tools find almost no
+boundaries, only \TestToolsLoseCorrNames{} is more accurate.
+On development data the hashed table raised F1 by \DevHashGainClean{}
+points on clean text and \DevHashGainNoisy{} without punctuation at
+\HashMacPct{}\% more computation; a larger teacher, a wider network and
+a larger table changed clean F1 less than two seeds of one model differ
 (\S\ref{sec:analysis}).
 
-We contribute the student and its recipe, a comparison with an
-optimized SaT and fourteen common segmenters under one speed protocol
-with paired confidence intervals, the evidence on lookup capacity, and
-the model, a package and a reproduction command, released upon
-publication.
+The model, an inference package and a reproduction command will be
+released upon publication.

@@ -384,14 +384,15 @@ SAT_CPS = {"sat_t1": 2000.0, "sat_t4": 4000.0,
            "3l_t1": 5000.0, "3l_t4": 8000.0,
            "stu_t1": 100000.0, "stu_t4": 200000.0, "wtp": 500.0}
 
-ABLATIONS = {  # label -> (clean macro_a, corrupted macro_a)
-    "byte-4x-t3l": (0.82, 0.18), "byte-4x-t12l": (0.82, 0.17),
-    "byte-w120-t3l": (0.83, 0.18), "byte-4x-hash2-t3l": (0.85, 0.38),
-    "abl-views-clean": (0.80, 0.20), "abl-data25": (0.78, 0.15),
-    "abl-data50": (0.83, 0.30), "abl-deep": (0.83, 0.19),
-    "abl-hard": (0.84, 0.35),
-}
 ABL_REF = (0.85, 0.40)               # the hash student's macro_a
+
+
+def ablation_values(name: str) -> tuple[float, float]:
+    """Synthetic (clean, corrupted) macro_a of an ablation row, derived from
+    its compare file name (stable, distinct per row)."""
+    import zlib
+    h = zlib.crc32(name.encode("utf-8"))
+    return 0.78 + (h % 7) / 100, 0.15 + (h // 7 % 25) / 100
 
 GATE_TOOLS = {   # tool -> (langs, clean macro_b, per-seed point/ci_low)
     "tool:blingfire:default:blingfire-0.1.8": (LANGS3, 0.60,
@@ -528,14 +529,16 @@ def build_final_fixture(tmp_path: Path):
                  SAT_CPS["int8_t4"], threads=4)
     write_timing(timing, "fastsat__sat-3l-sm__s256b32int8pc__latency__t1",
                  0.0, latency={"prefix100": 5.5, "prefix1000": 46.3})
-    write_timing(timing, "fastsat__sat-1l-sm__s256b4int8pc__t1",
-                 SAT_CPS["1l_t1"], model="sat-1l-sm")
-    write_timing(timing, "fastsat__sat-1l-sm__s256b1int8pc__t4",
-                 SAT_CPS["1l_t4"], model="sat-1l-sm", batch=8, threads=4)
-    write_timing(timing, "fastsat__sat-3l__s256b16int8pc__t1",
-                 SAT_CPS["3l_t1"], model="sat-3l", batch=16)
-    write_timing(timing, "fastsat__sat-3l__s256b1int8pc__t4",
-                 SAT_CPS["3l_t4"], model="sat-3l", batch=2, threads=4)
+    # sat-1l-sm and sat-3l: the ids the config names (their batch follows
+    # the frontier sweeps, so it is read from the config, not pinned)
+    for srow in config["sat_rows"]:
+        for model, key in (("sat-1l-sm", "1l"), ("sat-3l", "3l")):
+            if srow["system"] != f"fastsat:{model}:s256:int8pc":
+                continue
+            write_timing(timing, srow["timing_t1"], SAT_CPS[f"{key}_t1"],
+                         model=model)
+            write_timing(timing, srow["timing_t4"], SAT_CPS[f"{key}_t4"],
+                         model=model, threads=4)
     write_timing(timing, "bytestudent__p2-hash-t3l-s0__fp32__t1",
                  SAT_CPS["stu_t1"], kind="bytestudent", batch=None,
                  onnx_size_mb=67.9, load_s=1.0)
@@ -547,6 +550,19 @@ def build_final_fixture(tmp_path: Path):
                  latency={"prefix100": 1.5, "prefix1000": 6.0})
     write_timing(timing, "wtpsplit__sat-3l-sm__s64b32__t1",
                  SAT_CPS["wtp"], kind="wtpsplit", model="sat-3l-sm")
+    # any further student row of the speed table (the int8 student): a
+    # record for every id the config names that the fixture has not
+    # written yet
+    for srow in config["tables"]["speed"]["systems"]:
+        for key, th in (("timing_t1", 1), ("timing_t4", 4)):
+            tid = srow.get(key)
+            if tid and "*" not in tid and not (timing / f"{tid}.json").exists():
+                write_timing(timing, tid, 33333.0 * th, kind="bytestudent",
+                             batch=None, threads=th)
+        tid = srow.get("latency")
+        if tid and not (timing / f"{tid}.json").exists():
+            write_timing(timing, tid, 0.0, kind="bytestudent", batch=None,
+                         latency={"prefix100": 4.0, "prefix1000": 20.0})
     # every tool timing id the config names (the speed table's tools and
     # the figure's candidates share ids)
     tool_ids = {}
@@ -561,18 +577,31 @@ def build_final_fixture(tmp_path: Path):
 
     # -- the ablations compare files (the D18/D40 runs live in their own
     #    directory, results/phase1/g1)
+    #    the table's own split and corrupted build (dev, sacrene) when the
+    #    config names them; every row's values derive from its file name
     abl_dir = root / "results/phase1/g1"
-    ref_name = config["tables"]["ablations"]["reference"]["compare"]
+    abl_cfg = config["tables"]["ablations"]
+    av = abl_cfg.get("corrupted_variant", config["corrupted_variant"])
+    asplit = abl_cfg.get("split", config["split"])
+    ref_name = abl_cfg["reference"]["compare"]
     write_compare(abl_dir, ref_name, "bytestudent:abl/hash", SAT, LANGS3,
-                  DATASETS, {"clean": ABL_REF[0], "corrupted": ABL_REF[1]},
-                  {"clean": sat_clean, "corrupted": sat_corr})
-    for row in config["tables"]["ablations"]["rows"]:
-        tag = row["label"].split(" (")[0]
-        clean, corr = ABLATIONS[tag]
-        write_compare(abl_dir, row["compare"], f"bytestudent:abl/{tag}",
+                  DATASETS, {"clean": ABL_REF[0], av: ABL_REF[1]},
+                  {"clean": sat_clean, av: sat_corr},
+                  variants=("clean", av), split=asplit)
+    for row in abl_cfg["rows"]:
+        clean, corr = ablation_values(row["compare"])
+        write_compare(abl_dir, row["compare"], f"bytestudent:abl/{row['compare']}",
                       SAT, LANGS3, DATASETS,
-                      {"clean": clean, "corrupted": corr},
-                      {"clean": sat_clean, "corrupted": sat_corr})
+                      {"clean": clean, av: corr},
+                      {"clean": sat_clean, av: sat_corr},
+                      variants=("clean", av), split=asplit)
+        if row.get("compare_reference"):
+            write_compare(abl_dir, row["compare_reference"],
+                          f"bytestudent:abl/{row['compare']}",
+                          "bytestudent:abl/reference", LANGS3, DATASETS,
+                          {"clean": clean, av: corr},
+                          {"clean": ABL_REF[0], av: ABL_REF[1]},
+                          variants=("clean", av), split=asplit)
 
     # -- the secondary cells (run_secondary.py's shape): the sat reference
     #    and one cell per seed (the seed adds k * step to the metric)
@@ -717,19 +746,20 @@ def test_final_config_fixture_tree(tmp_path):
 
     # ---- the speed table --------------------------------------------------
     tex = (out / "speed.tex").read_text(encoding="utf-8")
-    assert "chars/s (1 thread) & 100{,}000 & 2{,}000 & 10{,}000 & " \
-        "30{,}000 & 5{,}000 & 500 \\\\" in tex
-    assert "chars/s (4 threads) & 200{,}000 & 4{,}000 & 20{,}000 & " \
-        "60{,}000 & 8{,}000 & -- \\\\" in tex
-    assert "Latency 100 chars (ms) & 1.5 & -- & 5.5 & -- & -- & -- \\\\" \
-        in tex
-    assert "Latency 1{,}000 chars (ms) & 6.0 & -- & 46.3 & -- & -- & -- \\\\" \
-        in tex
+    # the second column is the int8 student (a speed-table-only row)
+    assert "chars/s (1 thread) & 100{,}000 & 33{,}333 & 2{,}000 & " \
+        "10{,}000 & 30{,}000 & 5{,}000 & 500 \\\\" in tex
+    assert "chars/s (4 threads) & 200{,}000 & 133{,}332 & 4{,}000 & " \
+        "20{,}000 & 60{,}000 & 8{,}000 & -- \\\\" in tex
+    assert "Latency 100 chars (ms) & 1.5 & 4.0 & -- & 5.5 & -- & -- & -- " \
+        "\\\\" in tex
+    assert "Latency 1{,}000 chars (ms) & 6.0 & 20.0 & -- & 46.3 & -- & -- & " \
+        "-- \\\\" in tex
     # model size drops the trailing zero (fmt_float, as in the committed
     # preview table: 200, 215), the student's 67.9 keeps its decimal
-    assert "Model size (MB) & 67.9 & 100 & 100 & 100 & 100 & " \
+    assert "Model size (MB) & 67.9 & 100 & 100 & 100 & 100 & 100 & " \
         "100 \\\\" in tex
-    assert "Batch & -- & 32 & 32 & 32 & 16 & 32 \\\\" in tex
+    assert "Batch & -- & -- & 32 & 32 & 32 & 32 & 32 \\\\" in tex
     # the tools block: the first half of the list down the left column,
     # the second half down the right, two label/value pairs per row
     assert "anySeg & 500{,}000 & Segtok & 300{,}000 \\\\" in tex
@@ -761,14 +791,20 @@ def test_final_config_fixture_tree(tmp_path):
 
     # ---- the ablations table -----------------------------------------------
     tex = (out / "ablations.tex").read_text(encoding="utf-8")
-    assert "\\emph{byte-4x-hash-t3l (hash student)} & 85.00 & 40.00 & " \
-        "-- & -- \\\\" in tex
-    for label, (clean, corr) in ABLATIONS.items():
+    ref_label = mt.tex_escape(config["tables"]["ablations"]["reference"]["label"])
+    assert f"\\emph{{{ref_label}}} & 85.00 & 40.00 & -- & -- \\\\" in tex
+    for row in config["tables"]["ablations"]["rows"]:
+        clean, corr = ablation_values(row["compare"])
         dclean = clean - ABL_REF[0]
         dcorr = corr - ABL_REF[1]
-        expected = (f"& {100*clean:.2f} & {100*corr:.2f} & "
-                    f"${100*dclean:+.2f}$ & ${100*dcorr:+.2f}$ \\\\")
-        assert expected in tex, (label, expected)
+        if row.get("compare_reference"):
+            # the difference and its CI come from the pairwise file
+            expected = (f"& {100*clean:.2f} & {100*corr:.2f} & "
+                        f"${100*dclean:+.2f}\\,")
+        else:
+            expected = (f"& {100*clean:.2f} & {100*corr:.2f} & "
+                        f"${100*dclean:+.2f}$ & ${100*dcorr:+.2f}$ \\\\")
+        assert expected in tex, (row["label"], expected)
 
     # ---- the repro table ----------------------------------------------------
     tex = (out / "repro.tex").read_text(encoding="utf-8")
@@ -1499,7 +1535,8 @@ def test_real_repo_tables_and_figure_regenerate():
 
 def test_real_repo_manifest_names_every_generated_file():
     doc = mt.load_config(REPO / "paper" / "generated.json")
-    assert doc["config_file"] == "paper/tables_config_preview.json"
+    # frozen on 10 Dec: the committed tables come from the final config
+    assert doc["config_file"] == "paper/tables_config_final.json"
     named = set()
     for entry in mt.manifest_entries(doc):
         named.add(entry["path"])
@@ -1516,8 +1553,9 @@ def test_real_repo_manifest_names_every_generated_file():
 def test_real_repo_repro_table_matches_generator(tmp_path):
     """The committed config entry points at the two committed referee
     compare files, and the committed paper/tables/repro.tex is exactly
-    what the generator produces from them."""
-    doc = mt.load_config(PREVIEW_CONFIG)
+    what the generator produces from them (from the final config, which
+    the committed tables come from since the freeze)."""
+    doc = mt.load_config(FINAL_CONFIG)
     cfg = doc["config"]["tables"]["repro"]
     assert cfg == {
         "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
@@ -1536,22 +1574,24 @@ def test_real_repo_repro_table_matches_generator(tmp_path):
     assert len(rows) == 28
     # the two configs' repro entries are identical (the table is the same
     # from either control file)
-    final = mt.load_config(FINAL_CONFIG)
-    assert final["config"]["tables"]["repro"] == cfg
+    preview = mt.load_config(PREVIEW_CONFIG)
+    assert preview["config"]["tables"]["repro"] == cfg
 
 
-def test_real_repo_preview_numbers():
-    """The committed preview tables carry the dev numbers the record
-    states (STATUS.md D34/D36): SaT fp32 89.56/64.59, the student
-    85.38/40.63, the difference -4.18 [-4.48, -3.93], Punkt +3.64
-    [+3.19, +4.11] over 10 languages, the speed-up 15.8x over 6,860."""
+def test_real_repo_final_numbers():
+    """The committed (frozen) tables carry the test numbers the record
+    states (STATUS.md, 10 Dec): SaT fp32 91.47/65.33, seed 0 82.30/44.75
+    with -9.17 [-9.32, -9.01], the seed mean -9.44, the released seed's
+    15.5x / 17.9x over the optimized SaT, Punkt -0.97 [-1.20, -0.73] over
+    19 languages for seed 0."""
     main = (REPO / "paper" / "tables" / "main.tex").read_text("utf-8")
-    assert "89.56 & 64.59 &" in main
-    assert "85.38 & 40.63 &" in main
-    assert "$-4.18$\\,{\\scriptsize$[-4.48, -3.93]$}" in main
-    assert "108{,}164 & 15.8 & 220{,}821 & 17.6" in main
+    assert "{sat-3l-sm fp32} & 91.47 & 65.33 &" in main
+    assert "seed 0 & 82.30 & 44.75 &" in main
+    assert "$-9.17$\\,{\\scriptsize$[-9.32, -9.01]$}" in main
+    assert "\\emph{mean} & 82.03 & 44.72 & 67.28 & $-9.44$ & $-20.61$" in main
+    assert "106{,}628 & 15.5 & 225{,}340 & 17.9" in main
     tools = (REPO / "paper" / "tables" / "tools.tex").read_text("utf-8")
-    assert "Punkt & 10 & 87.53 & $+3.64\\, [+3.19, +4.11]$" in tools
+    assert "Punkt & 19 & 91.36 & $-0.97\\, [-1.20, -0.73]$" in tools
 
 
 def test_real_repo_inputs_no_synthetic():
@@ -1573,5 +1613,6 @@ def test_preview_config_omits_secondary(tmp_path):
     entries = mt.generate_tables(config, REPO, tmp_path / "tables")
     assert "secondary" not in [e["table"] for e in entries]
     assert not (tmp_path / "tables" / "secondary.tex").exists()
-    assert not (REPO / "paper" / "tables" / "secondary.tex").exists()
+    # the committed (final-config) tables include it
+    assert (REPO / "paper" / "tables" / "secondary.tex").exists()
 

@@ -156,13 +156,13 @@
    {
     "system": "fastsat:sat-1l-sm:s256:int8pc",
     "label": "sat-1l-sm int8",
-    "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
+    "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1",
     "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
    },
    {
     "system": "fastsat:sat-3l:s256:int8pc",
     "label": "sat-3l int8",
-    "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
+    "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1",
     "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
    }
   ],
@@ -240,12 +240,12 @@
      },
      {
       "label": "SaT-1L int8",
-      "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
+      "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1",
       "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
      },
      {
       "label": "SaT-3L (full) int8",
-      "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
+      "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1",
       "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
      },
      {
@@ -332,47 +332,77 @@
    },
    "ablations": {
     "reference": {
-     "label": "byte-4x-hash-t3l (hash student)",
-     "compare": "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
+     "label": "hash student (byte-4x-hash-t3l)",
+     "compare": "byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json"
     },
     "rows": [
      {
-      "label": "byte-4x-t3l (no hash table)",
-      "compare": "byte-4x-t3l__vs__sat-3l-sm_fp32.json"
+      "label": "no hash table (byte-4x-t3l)",
+      "compare": "byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json"
      },
      {
-      "label": "byte-4x-t12l (larger teacher)",
-      "compare": "byte-4x-t12l__vs__sat-3l-sm_fp32.json"
+      "label": "larger teacher, sat-12l-sm (vs. no table)",
+      "compare": "byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "byte-w120-t3l (wider network)",
-      "compare": "byte-w120-t3l__vs__sat-3l-sm_fp32.json"
+      "label": "wider network, width 120 (vs. no table)",
+      "compare": "byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "byte-4x-hash2-t3l (larger table)",
-      "compare": "byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json"
+      "label": "table twice as large",
+      "compare": "byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "abl-views-clean (clean-view targets only)",
-      "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json"
+      "label": "clean-view targets only",
+      "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "abl-data25 (25% of the training data)",
-      "compare": "abl-data25__vs__sat-3l-sm_fp32.json"
+      "label": "25% of the training data",
+      "compare": "abl-data25__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-data25__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "abl-data50 (50% of the training data)",
-      "compare": "abl-data50__vs__sat-3l-sm_fp32.json"
+      "label": "0/1 teacher targets",
+      "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "abl-deep (depth for width, 11 blocks)",
-      "compare": "abl-deep__vs__sat-3l-sm_fp32.json"
+      "label": "depth for width, 11 blocks (vs. width 120)",
+      "compare": "abl-deep__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-deep__vs__byte-w120-t3l-d35.json"
      },
      {
-      "label": "abl-hard (0/1 teacher targets)",
-      "compare": "abl-hard__vs__sat-3l-sm_fp32.json"
+      "label": "no table, seed 1 (vs. seed 0)",
+      "compare": "rep-base-s1__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "rep-base-s1__vs__byte-4x-t3l-d35.json"
+     },
+     {
+      "label": "no table, seed 2 (vs. seed 0)",
+      "compare": "rep-base-s2__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "rep-base-s2__vs__byte-4x-t3l-d35.json"
+     },
+     {
+      "label": "hash, seed 1 (vs. no table, seed 1)",
+      "compare": "rep-hash-s1__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "rep-hash-s1__vs__rep-base-s1.json"
+     },
+     {
+      "label": "final student, seed 0, trained on 81 languages",
+      "compare": "p2-hash-t3l-s0-dev20__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "p2-hash-t3l-s0-dev20__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "final student, seed 0, 8-bit (vs. 32-bit)",
+      "compare": "p2-hash-t3l-s0-int8__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json"
      }
-    ]
+    ],
+    "split": "dev",
+    "corrupted_variant": "sacrene"
    },
    "repro": {
     "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",

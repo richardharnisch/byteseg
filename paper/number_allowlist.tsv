@@ -48,3 +48,4 @@ literal	file	reason	source
 0.5	paper/sections/results.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	PLAN.md line 18 (non-inferiority definition)
 1.0	paper/sections/results.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	PLAN.md line 19
 95	paper/sections/results.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
+8	paper/sections/results.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)

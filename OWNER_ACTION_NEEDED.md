@@ -445,6 +445,15 @@ threads (17.9x). It is 2.2x as fast as nnsplit, the only tool that
 works without punctuation. The int8 model is as accurate (-0.04) at
 17 MB.
 
+**A comparison that helps option 1** (made after the test results,
+from the logged cells; nothing selected): against SaT's smallest model,
+sat-1l-sm with 8-bit weights, the student's clean F1 differs by -0.63
+to +0.03 points over the three seeds, and it is 2.5 to 2.9 points more
+accurate without punctuation. It runs 5.3 times as fast on 1 thread
+(5.6 times on 4). So the student is about as accurate as SaT's smallest
+model on clean text and better without punctuation, at five times its
+speed. The reframed paper now says this in its abstract.
+
 **What still holds:**
 - on text without punctuation, the student is the only fast segmenter
   that works: 38 to 48 points above every tool except nnsplit;

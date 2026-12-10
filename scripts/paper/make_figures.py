@@ -55,7 +55,7 @@ FIGURE_NAME = "speed_accuracy"
 # Height leaves room for the two side-by-side panels plus the legend below.
 FIGURE_WIDTH_PT = 219.08
 PT_PER_IN = 72.0
-FIGURE_HEIGHT_IN = 2.45
+FIGURE_HEIGHT_IN = 2.2   # 2.45 until 10 Dec (page budget)
 FIGURE_SIZE_IN = (FIGURE_WIDTH_PT / PT_PER_IN, FIGURE_HEIGHT_IN)
 PDF_METADATA = {                 # fixed: the PDF must be byte-deterministic
     "Title": "Speed-accuracy plot",

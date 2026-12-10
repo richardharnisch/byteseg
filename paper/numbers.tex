@@ -49,6 +49,9 @@
 \newcommand{\StudentSpeedupFourThread}{17.9} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t4.json: chars_per_s_median / that of results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4int8pc__t4.json (optimized SaT)
 \newcommand{\SatOptSpeedupOverDefault}{10.3} % results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json: chars_per_s_median / that of results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1.json (library default), 1 thread
 \newcommand{\StudentModelSharePct}{98} % results/speed2/profile/p2-hash-t3l-s0__t1.json: model_share_median x 100
+\newcommand{\StudentSpeedupOverOneLOneThread}{5.3} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t1.json (sat-1l-sm int8)
+\newcommand{\OneLOneThreadCps}{20{,}029} % results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t1.json: chars_per_s_median
+\newcommand{\StudentSpeedupOverOneLFourThread}{5.6} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t4.json: chars_per_s_median / that of results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t4.json (sat-1l-sm int8)
 
 % --- Hardware ------------------------------------------------------------
 \newcommand{\HwCpuModel}{i7-1195G7} % results/hardware/codeserver.json: cpu_model (lscpu 'Model name', marketing name extracted)
@@ -123,7 +126,7 @@
 \newcommand{\DevTeacherTwelveCleanHi}{$-$7.85} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
 \newcommand{\DevTeacherTwelveNoisyDiff}{$-$28.16} % results/phase1/g1/byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
 \newcommand{\DevTeacherTwelveThr}{0.15} % results/phase1/diag/exports/byte-4x-t12l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
-\newcommand{\DevHashClean}{85} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\DevHashClean}{85.0} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
 \newcommand{\DevHashNoisy}{52.9} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
 \newcommand{\DevHashCleanDiff}{$-$4.51} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
 \newcommand{\DevHashCleanLo}{$-$4.74} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
@@ -131,7 +134,7 @@
 \newcommand{\DevHashNoisyDiff}{$-$11.67} % results/phase1/g1/byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.point x 100
 \newcommand{\DevHashThr}{0.25} % results/phase1/diag/exports/byte-4x-hash-t3l-d35/student.json: threshold (D35 rule, rethreshold_copy.py)
 \newcommand{\DevWideClean}{80.9} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
-\newcommand{\DevWideNoisy}{39} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
+\newcommand{\DevWideNoisy}{39.0} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.sacrene.macro_a x 100
 \newcommand{\DevWideCleanDiff}{$-$8.69} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.point x 100
 \newcommand{\DevWideCleanLo}{$-$8.97} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
 \newcommand{\DevWideCleanHi}{$-$8.36} % results/phase1/g1/byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
@@ -177,6 +180,18 @@
 \newcommand{\AblViewsNoisy}{$-$32.30} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
 \newcommand{\AblViewsNoisyLo}{$-$33.06} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
 \newcommand{\AblViewsNoisyHi}{$-$31.84} % results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\AblDataQuarterClean}{$-$1.19} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.clean.point x 100
+\newcommand{\AblDataQuarterCleanLo}{$-$1.42} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\AblDataQuarterCleanHi}{$-$0.99} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\AblDataQuarterNoisy}{$-$32.89} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\AblDataQuarterNoisyLo}{$-$33.59} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\AblDataQuarterNoisyHi}{$-$32.42} % results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\AblHardClean}{$-$0.04} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.point x 100
+\newcommand{\AblHardCleanLo}{$-$0.12} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\AblHardCleanHi}{$+$0.03} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\AblHardNoisy}{$+$0.11} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\AblHardNoisyLo}{$-$0.02} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\AblHardNoisyHi}{$+$0.26} % results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json: variants.sacrene.ci_high x 100
 \newcommand{\AblDeepClean}{$+$2.03} % results/phase1/g1/abl-deep__vs__byte-w120-t3l-d35.json: variants.clean.point x 100
 \newcommand{\AblDeepCleanLo}{$+$1.82} % results/phase1/g1/abl-deep__vs__byte-w120-t3l-d35.json: variants.clean.ci_low x 100
 \newcommand{\AblDeepCleanHi}{$+$2.24} % results/phase1/g1/abl-deep__vs__byte-w120-t3l-d35.json: variants.clean.ci_high x 100
@@ -189,6 +204,12 @@
 \newcommand{\RepBaseOneNoisy}{$+$0.08} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
 \newcommand{\RepBaseOneNoisyLo}{$-$0.29} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
 \newcommand{\RepBaseOneNoisyHi}{$+$0.42} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\RepBaseTwoClean}{$+$0.18} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.clean.point x 100
+\newcommand{\RepBaseTwoCleanLo}{$-$0.05} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.clean.ci_low x 100
+\newcommand{\RepBaseTwoCleanHi}{$+$0.39} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.clean.ci_high x 100
+\newcommand{\RepBaseTwoNoisy}{$-$0.54} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
+\newcommand{\RepBaseTwoNoisyLo}{$-$0.95} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
+\newcommand{\RepBaseTwoNoisyHi}{$-$0.20} % results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
 \newcommand{\RepHashGainOneClean}{$+$4.53} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.point x 100
 \newcommand{\RepHashGainOneCleanLo}{$+$4.25} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.ci_low x 100
 \newcommand{\RepHashGainOneCleanHi}{$+$4.82} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.ci_high x 100
@@ -220,12 +241,23 @@
 \newcommand{\GoldDroppedMaxPct}{0.95} % results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json: langs.*.gold.decontam max over languages of dropped / read x 100
 \newcommand{\GoldDroppedMaxLang}{Chinese} % results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json: langs.*.gold.decontam argmax language
 
+% --- Final test vs sat-1l-sm ---------------------------------------------
+\newcommand{\TestOneLCleanDiffMin}{$-$0.63} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: min over the seeds of variants.clean.point x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCleanDiffMax}{$+$0.03} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: max over the seeds of variants.clean.point x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCleanLoMin}{$-$0.81} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: lowest variants.clean.ci_low over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCleanHiMax}{$+$0.22} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: highest variants.clean.ci_high over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCorrDiffMin}{$+$2.47} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: min over the seeds of variants.corrupted.point x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCorrDiffMax}{$+$2.91} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: max over the seeds of variants.corrupted.point x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCorrLoMin}{$+$2.16} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: lowest variants.corrupted.ci_low over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCorrHiMax}{$+$3.21} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: highest variants.corrupted.ci_high over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+\newcommand{\TestOneLCleanAbsMax}{0.63} % results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json: max over the seeds of |variants.clean.point| x 100 (unsigned) (also p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json, p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json)
+
 % --- Compute budget ------------------------------------------------------
 \newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded
 \newcommand{\ComputeCpuCoreHours}{76} % results/compute/budget.json: cpu_core_hours rounded
 
 % --- Final test ----------------------------------------------------------
-\newcommand{\TestSeedZeroClean}{82.3} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\TestSeedZeroClean}{82.30} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
 \newcommand{\TestSeedZeroCorr}{44.75} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_a x 100
 \newcommand{\TestSeedZeroCleanDiff}{$-$9.17} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.point x 100 (student minus SaT)
 \newcommand{\TestSeedZeroCleanLo}{$-$9.32} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
@@ -243,3 +275,47 @@
 \newcommand{\TestSeedOneCorrLo}{$-$20.64} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
 \newcommand{\TestSeedOneCorrHi}{$-$20.17} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
 \newcommand{\TestSeedOneThr}{0.15} % results/phase2/exports/p2-hash-t3l-s1/student.json: threshold (the D35 rule, fixed on dev)
+\newcommand{\TestSeedTwoClean}{82.14} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\TestSeedTwoCorr}{44.49} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_a x 100
+\newcommand{\TestSeedTwoCleanDiff}{$-$9.33} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.clean.point x 100 (student minus SaT)
+\newcommand{\TestSeedTwoCleanLo}{$-$9.48} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\TestSeedTwoCleanHi}{$-$9.18} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\TestSeedTwoCorrDiff}{$-$20.85} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.point x 100 (student minus SaT)
+\newcommand{\TestSeedTwoCorrLo}{$-$21.12} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
+\newcommand{\TestSeedTwoCorrHi}{$-$20.58} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
+\newcommand{\TestSeedTwoThr}{0.2} % results/phase2/exports/p2-hash-t3l-s2/student.json: threshold (the D35 rule, fixed on dev)
+\newcommand{\TestNumLangs}{81} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestSatClean}{91.47} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32) (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestSatCorr}{65.33} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_b x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestStudentClean}{82.03} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean of variants.clean.macro_a over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestStudentCorr}{44.72} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean of variants.corrupted.macro_a over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestStudentCleanSd}{0.28} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: population sd of variants.clean.macro_a over the seeds x 100 (make_tables._sd) (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestStudentCorrSd}{0.18} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: population sd of variants.corrupted.macro_a over the seeds x 100 (make_tables._sd) (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCleanDiffMean}{$-$9.44} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean of variants.clean.point over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCorrDiffMean}{$-$20.61} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean of variants.corrupted.point over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCleanLoMin}{$-$9.98} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: lowest variants.clean.ci_low over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCleanHiMax}{$-$9.01} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: highest variants.clean.ci_high over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCorrLoMin}{$-$21.12} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: lowest variants.corrupted.ci_low over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestCorrHiMax}{$-$20.17} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: highest variants.corrupted.ci_high over the seeds x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
+\newcommand{\TestToolsCount}{14} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: number of tools in the tools-gate files (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsBeatClean}{7} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools whose clean ci_low is above 0 in every seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsBeatCorr}{13} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools whose corrupted ci_low is above 0 in every seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseClean}{7} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools whose clean ci_high is below 0 in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCorr}{1} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools whose corrupted ci_high is below 0 in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsTieCleanNames}{anySeg} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools whose clean CI contains 0 in at least one seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCorrNames}{NNSplit} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools the student loses to on corrupted text in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsBeatCleanNames}{Blingfire, NNSplit, PySBD, Segtok, spaCy sentencizer, spaCy xx\_sent\_ud and Syntok} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools whose clean ci_low is above 0 in every seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCleanNames}{anySeg, Ersatz, Punkt, Razdel, spaCy senter, Stanza and UDPipe} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools whose clean ci_high is below 0 in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCleanGapMin}{1.24} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: smallest deficit: -(max over the clean-losing tools of the seed-mean clean point) x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCleanGapMax}{3.91} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: largest deficit: -(min over the clean-losing tools of the seed-mean clean point) x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsBeatCorrMarginMin}{37.48} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over the tools beaten on corrupted text in every seed of the seed-mean corrupted point x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestTool}{Stanza} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: the tool with the highest mean clean macro_b over the seeds (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestToolClean}{92.63} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: that tool's clean macro_b x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestToolDiffMean}{$-$3.10} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: mean of that tool's clean point over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestToolLoMin}{$-$3.97} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: lowest of that tool's clean ci_low over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestToolHiMax}{$-$2.45} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: highest of that tool's clean ci_high over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestBestToolLangs}{8} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: that tool's n_langs (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestAnysegDiffMean}{$-$1.24} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: mean of anySeg's clean point over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestAnysegLoMin}{$-$2.66} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: lowest of anySeg's clean ci_low over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestAnysegHiMax}{$+$0.03} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: highest of anySeg's clean ci_high over the seeds x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestAnysegLangs}{2} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: anySeg's n_langs (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)

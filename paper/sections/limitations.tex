@@ -12,7 +12,8 @@ All teacher labelling and student training ran on one consumer GPU with
 6\,GB of memory. This limited the amount of teacher-labelled text, the
 number of architectures we could train, and the number of seeds.
 The student saw \FinalLabelCharsPerLangM{} million characters of
-teacher-labelled web text per language, the same for every language;
+teacher-labelled web text per language (\FinalLabelCharsTotalB{} billion
+in total), the same for every language, a cap set by labelling time;
 gold sentences exist only for languages with a Universal Dependencies
 treebank. Per-language results are in the appendix. Scripts whose
 characters take

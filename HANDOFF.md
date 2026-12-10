@@ -1,112 +1,112 @@
 # Handoff: state of the project
 
-Updated 10 December 2026, 02:20 UTC. This file is rewritten when the final
-results exist; until then it describes the run in progress. The previous
-hand-off, written 7 December 2026, is in
+Updated 10 December 2026, 12:05 UTC, after the final test evaluation.
+The previous hand-off, written 7 December 2026, is in
 [docs/archive/HANDOFF_2026-12-07.md](docs/archive/HANDOFF_2026-12-07.md).
 
 Read in this order:
 1. This file.
-2. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D41), the
-   gates, and the Vibe spend.
-3. [OWNER_ACTION_NEEDED.md](OWNER_ACTION_NEEDED.md): what only the owner
-   can do.
-4. [SETUP.md](SETUP.md): how to set up a fresh clone.
+2. [OWNER_ACTION_NEEDED.md](OWNER_ACTION_NEEDED.md): what only the owner
+   can do. Item 8 is an open decision about the paper.
+3. [docs/STATUS.md](docs/STATUS.md): the decision log (D1 to D41 and the
+   dated entries of 10 December), the gates, and the Vibe spend.
+4. [SETUP.md](SETUP.md) and [docs/RELEASE.md](docs/RELEASE.md): a fresh
+   clone, the package and the reproduction command.
 
 ## 1. Goal and outcome
 
 The goal was a multilingual sentence segmenter at least ten times faster
-than SaT on CPU, end to end, at non-inferior accuracy on SaT's benchmark.
-It was to be written up as an ACL 2027 short paper (ARR deadline 4
-January 2027) with release artefacts.
+than SaT on CPU, end to end, at non-inferior accuracy on SaT's benchmark,
+written up as an ACL 2027 short paper (ARR deadline 4 January 2027) with
+release artefacts.
 
-That goal was not reached. No student is non-inferior to SaT. On 9
-December the owner chose option A (OWNER_ACTION_NEEDED items 6 and 7):
-the paper reports a speed-accuracy result against the optimized SaT
-frontier and the common segmenters, and states plainly why the tenfold
-claim failed.
+That goal was not reached. On 9 December the owner chose option A
+(OWNER_ACTION_NEEDED items 6 and 7): a speed-accuracy paper against the
+optimized SaT frontier and the common segmenters. Option A rested on a
+20-language student that clearly beat Punkt on clean dev text. The final
+student covers all 81 languages and does not: it ties Punkt on dev and
+loses to it on test by 1.0 to 1.7 points. Item 8 asks the owner whether
+to submit the reframed paper, which the session recommends.
+
+## 2. Final results
 
 The final model is a byte-level dilated CNN with a 67 MB table of hashed
-byte n-gram embeddings (`p2-hash-t3l`). It is distilled from sat-3l-sm
-targets on 81 languages and trained with three seeds.
+byte n-gram embeddings (`p2-hash-t3l`), distilled from sat-3l-sm targets
+on 81 languages and trained with three seeds. Each seed got one logged
+test evaluation (`docs/TEST_ACCESS.md` A13, `results/final/TEST_LOG.jsonl`).
 
-Development evidence, from 20 languages (D41; `results/phase1/g1/`):
-- The table student is 4.51 F1 points below SaT on clean text
-  [−4.74, −4.24], and 11.67 points below on text without punctuation
-  [−12.09, −11.21].
-- It is 15.8 times faster than the optimized SaT on 1 thread and 17.6
-  times faster on 4 threads.
-- On clean development text it beats the best fast tool, Punkt, by +3.64
-  [+3.19, +4.11]. That comparison used the student's exported threshold
-  (`results/phase1/tools_gate/byte-4x-hash-t3l__tools_gate.json`).
+Test, 81 languages, student minus SaT sat-3l-sm (fp32), macro F1 points
+with 95% CIs (`results/final/compare/p2-hash-t3l-s<k>__vs__sat-3l-sm_fp32.json`):
 
-The final test numbers replace these in the paper once the seeds have run
-(section 3).
+| Seed | Clean | Without punctuation and casing |
+|---|---|---|
+| 0 | -9.17 [-9.32, -9.01] | -20.58 [-20.83, -20.33] |
+| 1 | -9.83 [-9.98, -9.67] | -20.41 [-20.64, -20.17] |
+| 2 | -9.33 [-9.48, -9.18] | -20.85 [-21.12, -20.58] |
 
-## 2. Machines
+The seed means are 82.03 clean and 44.72 without punctuation, against
+SaT's 91.47 and 65.33.
+
+Against the 14 common segmenters, each compared on the languages it
+supports (`results/final/compare/tools/`):
+- Clean text: the student beats 7 in every seed (blingfire, nnsplit,
+  PySBD, segtok, spaCy sentencizer, spaCy xx_sent_ud, syntok). It loses
+  to 6 (Ersatz, Punkt, razdel, spaCy senter, Stanza, UDPipe). anySeg is
+  a loss in seeds 0 and 1 and a tie in seed 2.
+- Without punctuation: it beats every tool except nnsplit.
+
+Speed of the released seed 0 (`results/speed2/timing_d31/`, D31
+protocol, Intel Core i7-1195G7):
+- 1 thread: 106,628 characters per second, 15.5 times the optimized SaT
+  (sat-3l-sm, stride 256, int8, best batch; 6,860 chars/s);
+- 4 threads: 225,340 characters per second, 17.9 times (SaT 12,575);
+- the int8 student is as accurate on dev (-0.04) but about three times
+  slower, so fp32 is the headline.
+
+Development ablations are in `results/phase1/g1/` and the paper's
+appendix. The hashed table is the largest effect: +3.96 clean and
++16.34 without punctuation.
+
+## 3. Machines
 
 - **codeserver** (this machine): evaluation, speed timing, the paper and
   the repository. Timing runs only in the 07:00 to 20:30 UTC window, alone
   on the machine (D31).
-- **desktop** (`dsh`, `dpush`, `dpull`; owner's PC, WSL2, GTX 1660 SUPER
-  with 6 GB): teacher labelling and training. Its clone is
-  `/home/richard/sat-cascade-src`. The ablations run in the worktree
-  `/home/richard/sat-cascade-abl`. It may sleep or restart:
-  `scripts/desktop/drivers/` holds every driver, and each one resumes.
-  It stands in the owner's bedroom and sleeps from 23:00 to 08:00 CET
-  (22:00 to 07:00 UTC). Never start or relaunch anything on it in that
-  window, even if it answers (BRIEF Section 3); frozen jobs stay frozen
-  until 08:00 CET. Outside 08:00 to 22:55 CET it also sleeps after 30
-  minutes without user input. `desk_night_guard.sh` (scratch) stops the
-  launcher loops at 21:50 UTC.
+- **desktop** (`dsh`, `dpush`, `dpull`; the owner's PC, WSL2, GTX 1660
+  SUPER with 6 GB): teacher labelling and training. Its clone is
+  `/home/richard/sat-cascade-src`; the ablations run in the worktree
+  `/home/richard/sat-cascade-abl`. It sleeps from 22:00 to 07:00 UTC:
+  never start anything there in that window. `dpull` copies directories
+  only; single files go through `fpull.sh` (scratch), which checks
+  sha256.
 
-## 3. What is running (10 Dec)
+## 4. Where things are
 
-The chain to the final result has four steps:
-1. The desktop labels 81 languages with sat-3l-sm
-   (`p2_label_t.sh`).
-2. `seq_p2.sh` trains seeds 0, 1 and 2, sweeps each seed's threshold on
-   dev (D35) and runs its dev cells.
-3. On codeserver, `final_chain.sh` runs the one logged test evaluation
-   per seed (`scripts/final_eval/final_student_eval.sh`), then times
-   seed 0 (D39).
-4. The paper's final tables come from `paper/tables_config_final.json`
-   (`make_tables.py`, `make_figures.py`), and its macros from
-   `make_numbers.py` (`final_test_macros`).
+- Paper: `paper/main.pdf`, built from `paper/main.tex`. Generated
+  tables, figure and macros come from `paper/tables_config_final.json`
+  (`scripts/paper/make_tables.py`, `make_figures.py`, `make_numbers.py`);
+  `scripts/paper/check_numbers.py` checks every number.
+- Reviews: `docs/reviews/paper/` (round 1 and round 2, each with the
+  lead's response).
+- Release package (prepared, not published):
+  `~/sat-cascade-staging/release/p2-hash-t3l-s0-fp32/`, holding the ONNX
+  model, the PyTorch weights (`pytorch_model.pt`), `config.json` and the
+  model card `README.md`. Built by `scripts/release/package_model.py`
+  from `results/phase2/exports/p2-hash-t3l-s0` and the checkpoint in
+  `~/sat-cascade-staging/ckpt/`.
+- ARR checklist answers: `docs/ARR_CHECKLIST.md`.
 
-Also running or queued:
-- the SaT secondary references (SEPP, tweets, pairs) on test;
-- the stride check (D29);
-- the tools' timing and the 4-thread frontier timing (D39);
-- on the desktop after seed 2, the D40 ablations and the D41 seed
-  replicates (`abl_train.sh`).
+## 5. What the owner must still do
 
-Logs are in `results/final/*.log`, `results/speed2/*.log` and the
-desktop's `results/phase2/logs/`.
+See `OWNER_ACTION_NEEDED.md`:
+- item 8: submit the reframed paper, or not;
+- item 2: OpenReview profiles, the service contributor and the ARR
+  submission itself;
+- confirm the licence (MIT) and the AI-assistance wording;
+- publish the repository and the model if and when the paper is
+  accepted.
 
-## 4. How to finish
-
-1. When `results/final/compare/p2-hash-t3l-s{0,1,2}__vs__sat-3l-sm_fp32.json`
-   and the tools gate files exist, run `make_tables.py` and
-   `make_figures.py` with `paper/tables_config_final.json`, then
-   `make_numbers.py`.
-2. Write `paper/sections/results.tex`. A draft that uses the final
-   macros is in `~/sat-cascade-staging/drafts/results_draft.tex`. Put the
-   main table before the setup section; the measured page budget is in
-   commit `cc9ca19`. Then complete the `% TODO(results)` lines in the
-   intro, analysis and conclusion.
-3. Run `scripts/paper/check_numbers.py`, then `latexmk`. Check that there
-   are at most 4 content pages, run `scripts/release/check_all.sh`, then
-   run the second review round under `docs/reviews/paper/`.
-4. Package the final seed with `--byte-checkpoint` to include the
-   PyTorch weights. Its `best.pt` is on the desktop under
-   `results/phase2/runs/p2-hash-t3l-s<k>/`; `dpull` copies directories
-   only. Then `pip install .` in a fresh clone
-   (`scripts/release/fresh_clone_check.sh`), and run the reproduction
-   command (`scripts/release/reproduce.sh`; `docs/RELEASE.md`).
-5. Run the full test suite: `scripts/run_all_tests.sh`.
-
-## 5. Working rules
+## 6. Working rules
 
 - Select on dev only. Each final configuration gets one logged test
   evaluation: `results/final/TEST_LOG.jsonl`, `docs/TEST_ACCESS.md`.

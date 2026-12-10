@@ -121,3 +121,36 @@ def test_deep_cost_macros(tmp_path):
     assert m["AblDeepWidth"].value == "96"
     assert m["WideBlocks"].value == "7"
     assert m["AblDeepMacPct"].value == "$+$0.4"
+
+
+def test_onel_macros(tmp_path):
+    """Student vs sat-1l-sm: ranges over the three seeds' compare files and
+    the speed ratio of the released seed; nothing without all three."""
+    assert make_numbers.onel_macros(tmp_path) == []
+    pts = {"clean": [0.0003, -0.0063, -0.0013],
+           "corrupted": [0.0274, 0.0291, 0.0247]}
+    for s in range(3):
+        p = tmp_path / make_numbers._onel_compare_rel(s)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"variants": {
+            k: {"point": pts[k][s], "ci_low": pts[k][s] - 0.002,
+                "ci_high": pts[k][s] + 0.002} for k in pts}}),
+            encoding="utf-8")
+    t = tmp_path / make_numbers.TIMING_D31
+    t.mkdir(parents=True)
+    for cid, cps in ((make_numbers.ONEL_TIMING[1], 20000.0),
+                     (make_numbers.ONEL_TIMING[4], 40000.0),
+                     (f"{make_numbers.STUDENT_TIMING}__t1", 106000.0),
+                     (f"{make_numbers.STUDENT_TIMING}__t4", 224000.0)):
+        (t / f"{cid}.json").write_text(json.dumps(
+            {"chars_per_s_median": cps}), encoding="utf-8")
+    m = _by_name(make_numbers.onel_macros(tmp_path))
+    assert m["TestOneLCleanDiffMin"].value == "$-$0.63"
+    assert m["TestOneLCleanDiffMax"].value == "$+$0.03"
+    assert m["TestOneLCleanLoMin"].value == "$-$0.83"
+    assert m["TestOneLCorrDiffMin"].value == "$+$2.47"
+    assert m["TestOneLCorrLoMin"].value == "$+$2.27"
+    assert m["StudentSpeedupOverOneLOneThread"].value == "5.3"
+    assert m["StudentSpeedupOverOneLFourThread"].value == "5.6"
+    assert m["OneLOneThreadCps"].value == "20{,}000"
+    assert m["TestOneLCleanAbsMax"].value == "0.63"

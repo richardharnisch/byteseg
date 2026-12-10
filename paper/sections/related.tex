@@ -4,9 +4,8 @@ Rule-based segmenters such as Punkt \citep{kiss-strunk-2006-unsupervised}
 and PySBD \citep{sadvilkar-neumann-2020-pysbd} split at punctuation with
 learned or hand-written exceptions. UDPipe
 \citep{straka-strakova-2017-tokenizing}, Stanza \citep{qi-etal-2020-stanza}
-and Trankit \citep{nguyen-etal-2021-trankit} learn segmentation from
-Universal Dependencies treebanks \citep{nivre-etal-2020-universal}, one
-model per language or treebank. Ersatz classifies candidate punctuation
+and Trankit \citep{nguyen-etal-2021-trankit} learn segmentation from Universal
+Dependencies treebanks \citep{nivre-etal-2020-universal}. Ersatz classifies candidate punctuation
 with a small transformer \citep{wicks-post-2021-unified}, and NNSplit runs
 a byte-level recurrent model \citep{nnsplit}. WtP predicts newlines in web
 text from which punctuation is randomly removed

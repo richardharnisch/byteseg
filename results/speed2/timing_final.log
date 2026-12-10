@@ -537,3 +537,33 @@ cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 
 [1/9] sweep__sat-1l-sm__s256b1int8pc__t1
   ok (284s)
 [2/9] sweep__sat-1l-sm__s256b2int8pc__t1
+  ok (292s)
+[3/9] sweep__sat-1l-sm__s256b4int8pc__t1
+  ok (290s)
+[4/9] sweep__sat-1l-sm__s256b8int8pc__t1
+  ok (292s)
+[5/9] sweep__sat-3l__s256b1int8pc__t1
+  ok (359s)
+[6/9] sweep__sat-3l__s256b2int8pc__t1
+  ok (367s)
+[7/9] sweep__sat-3l__s256b4int8pc__t1
+  ok (376s)
+[8/9] sweep__sat-3l__s256b8int8pc__t1
+  ok (385s)
+[9/9] sweep__sat-3l__s256b16int8pc__t1
+  ok (362s)
+wrote results/speed2/timing_d31/summary__frontier-t1sweep.json; failures: []
+=== timing '--preset frontier-t1sweep --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T12:47:37Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.21 1.17 1.18
+=== timing '--preset frontier-t1 --reps 3 --timing-dir results/speed2/timing_d31' start (try 1) 2026-12-10T12:47:37Z commit 5d3c20ff290bb89d826b0a80bf83619ec72d0218 power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.21 1.17 1.18
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796906857.5902052}
+2 configurations, 2 to run
+[1/2] fastsat__sat-1l-sm__s256b1int8pc__t1
+  ok (301s)
+[2/2] fastsat__sat-3l__s256b1int8pc__t1
+  ok (319s)
+wrote results/speed2/timing_d31/summary__frontier-t1.json; failures: []
+=== timing '--preset frontier-t1 --reps 3 --timing-dir results/speed2/timing_d31' exit 0 2026-12-10T12:57:58Z power 0/100/balance_performance PL1 15000000/200000000 loadavg 1.04 1.07 1.10
+=== paper_timing.sh done 2026-12-10T12:57:58Z; accuracy workers resume
+frontier_t1_edge: sat-1l-sm 1-thread records: fastsat__sat-1l-sm__s256b1int8pc__t1.json fastsat__sat-1l-sm__s256b4int8pc__t1.json 
+frontier_t1_edge: sat-3l 1-thread records: fastsat__sat-3l__s256b16int8pc__t1.json fastsat__sat-3l__s256b1int8pc__t1.json 
+=== frontier_t1_edge done 2026-12-10T12:57:58Z

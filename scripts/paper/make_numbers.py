@@ -109,6 +109,12 @@ def fmt_float(x: float, decimals: int = 2) -> str:
     return s
 
 
+def fmt_fixed(x: float, decimals: int = 2) -> str:
+    """F1 scores in the prose: fixed decimals, trailing zeros KEPT (85.0,
+    82.30), so values quoted side by side share one precision."""
+    return f"{x:.{decimals}f}"
+
+
 def fmt_signed(x: float, decimals: int = 2) -> str:
     """-4.178 -> '$-$4.18', 0.26 -> '$+$0.26' (signed differences; fixed
     decimals so CI bounds line up)."""
@@ -665,19 +671,19 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
             out.append(Macro("DevNumLangs", str(len(langs)), str(rel),
                              "distinct languages in variants.clean.cells",
                              "Phase-1 dev"))
-            out += [Macro("DevSatClean", fmt_float(100 * r[0], 1), str(rel),
+            out += [Macro("DevSatClean", fmt_fixed(100 * r[0], 1), str(rel),
                           "variants.clean.macro_b x 100 (fastsat sat-3l-sm "
                           "s256 fp32)", "Phase-1 dev"),
-                    Macro("DevSatNoisy", fmt_float(100 * r[1], 1), str(rel),
+                    Macro("DevSatNoisy", fmt_fixed(100 * r[1], 1), str(rel),
                           "variants.sacrene.macro_b x 100", "Phase-1 dev")]
         elif r != ref:
             raise ValueError(f"{rel}: reference macros differ between files")
         srel = Path(f"results/phase1/diag/exports/{s}{D35}/student.json")
         thr = float(_field(_read_json(root / srel), "threshold", srel, s))
         out += [
-            Macro(f"Dev{stem}Clean", fmt_float(100 * c["macro_a"], 1),
+            Macro(f"Dev{stem}Clean", fmt_fixed(100 * c["macro_a"], 1),
                   str(rel), "variants.clean.macro_a x 100", "Phase-1 dev"),
-            Macro(f"Dev{stem}Noisy", fmt_float(100 * n["macro_a"], 1),
+            Macro(f"Dev{stem}Noisy", fmt_fixed(100 * n["macro_a"], 1),
                   str(rel), "variants.sacrene.macro_a x 100", "Phase-1 dev"),
             Macro(f"Dev{stem}CleanDiff", fmt_signed(100 * c["point"], 2),
                   str(rel), "variants.clean.point x 100", "Phase-1 dev"),
@@ -708,7 +714,7 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
     rel = PHASE1_G1 / "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
     doc = _read_json(root / rel)
     out.append(Macro("DevHashNoisyExported",
-                     fmt_float(100 * doc["variants"]["sacrene"]["macro_a"], 1),
+                     fmt_fixed(100 * doc["variants"]["sacrene"]["macro_a"], 1),
                      str(rel), "variants.sacrene.macro_a x 100 (exported "
                      "threshold)", "Phase-1 dev"))
     return out
@@ -845,6 +851,69 @@ def deep_cost_macros(root: Path) -> list[Macro]:
               f"(MACs of this arch - MACs of {WIDE_EXPORT}) / the latter x "
               "100 (byte_student.per_byte_macs, variant res)", topic),
     ]
+
+
+# The student against SaT's smallest model (sat-1l-sm, int8, the frontier
+# row of the main table): paired test comparisons from the logged cells
+# (compare_frontier.sh, 10 Dec, after the final evaluation; nothing
+# selected) and the speed ratio of the released seed.
+ONEL_TIMING = {1: "fastsat__sat-1l-sm__s256b1int8pc__t1",
+               4: "fastsat__sat-1l-sm__s256b1int8pc__t4"}
+
+
+def _onel_compare_rel(seed: int) -> Path:
+    return Path(f"results/final/compare/p2-hash-t3l-s{seed}__vs__sat-1l-sm_int8pc.json")
+
+
+def onel_macros(root: Path) -> list[Macro]:
+    topic = "Final test vs sat-1l-sm"
+    rels = [_onel_compare_rel(s) for s in range(3)]
+    if not all((root / r).is_file() for r in rels):
+        print("student vs sat-1l-sm: not all three compare files; no macros",
+              file=sys.stderr)
+        return []
+    v = {"clean": [], "corrupted": []}
+    for r in rels:
+        doc = _field(_read_json(root / r), "variants", root / r, "compare")
+        for k in v:
+            v[k].append(_field(doc, k, root / r, "compare"))
+    src = str(rels[0])
+    also = " (also " + ", ".join(r.name for r in rels[1:]) + ")"
+    out = []
+    for k, word in (("clean", "Clean"), ("corrupted", "Corr")):
+        pts = [x["point"] for x in v[k]]
+        out += [
+            Macro(f"TestOneL{word}DiffMin", fmt_signed(100 * min(pts), 2), src,
+                  f"min over the seeds of variants.{k}.point x 100" + also,
+                  topic),
+            Macro(f"TestOneL{word}DiffMax", fmt_signed(100 * max(pts), 2), src,
+                  f"max over the seeds of variants.{k}.point x 100" + also,
+                  topic),
+            Macro(f"TestOneL{word}LoMin",
+                  fmt_signed(100 * min(x["ci_low"] for x in v[k]), 2), src,
+                  f"lowest variants.{k}.ci_low over the seeds x 100" + also,
+                  topic),
+            Macro(f"TestOneL{word}HiMax",
+                  fmt_signed(100 * max(x["ci_high"] for x in v[k]), 2), src,
+                  f"highest variants.{k}.ci_high over the seeds x 100" + also,
+                  topic),
+        ]
+    out.append(Macro(
+        "TestOneLCleanAbsMax",
+        fmt_float(100 * max(abs(x["point"]) for x in v["clean"]), 2), src,
+        "max over the seeds of |variants.clean.point| x 100 (unsigned)"
+        + also, topic))
+    for th, word in ((1, "One"), (4, "Four")):
+        ocps, orel = _d31_cps(root, ONEL_TIMING[th])
+        scps, srel = _d31_cps(root, f"{STUDENT_TIMING}__t{th}")
+        out.append(Macro(f"StudentSpeedupOverOneL{word}Thread",
+                         fmt_float(scps / ocps, 1), srel,
+                         f"chars_per_s_median / that of {orel} (sat-1l-sm int8)",
+                         "Speed"))
+        if th == 1:
+            out.append(Macro("OneLOneThreadCps", fmt_int(int(round(ocps))),
+                             orel, "chars_per_s_median", "Speed"))
+    return out
 
 
 def ablation_macros(root: Path) -> list[Macro]:
@@ -984,9 +1053,9 @@ def final_test_macros(root: Path) -> list[Macro]:
         rel, erel = str(s["rel"]), str(s["erel"])
         c, x = s["clean"], s["corr"]
         out += [
-            Macro(f"TestSeed{w}Clean", fmt_float(100 * c["macro_a"], 2), rel,
+            Macro(f"TestSeed{w}Clean", fmt_fixed(100 * c["macro_a"], 2), rel,
                   "variants.clean.macro_a x 100", topic),
-            Macro(f"TestSeed{w}Corr", fmt_float(100 * x["macro_a"], 2), rel,
+            Macro(f"TestSeed{w}Corr", fmt_fixed(100 * x["macro_a"], 2), rel,
                   "variants.corrupted.macro_a x 100", topic),
             Macro(f"TestSeed{w}CleanDiff", fmt_signed(100 * c["point"], 2),
                   rel, "variants.clean.point x 100 (student minus SaT)",
@@ -1040,17 +1109,17 @@ def final_test_macros(root: Path) -> list[Macro]:
     out += [
         Macro("TestNumLangs", str(n_langs[0]), crel,
               "distinct languages in variants.clean.cells" + also, topic),
-        Macro("TestSatClean", fmt_float(100 * sat["clean"], 2), crel,
+        Macro("TestSatClean", fmt_fixed(100 * sat["clean"], 2), crel,
               "variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)"
               + also, topic),
-        Macro("TestSatCorr", fmt_float(100 * sat["corrupted"], 2), crel,
+        Macro("TestSatCorr", fmt_fixed(100 * sat["corrupted"], 2), crel,
               "variants.corrupted.macro_b x 100" + also, topic),
         Macro("TestStudentClean",
-              fmt_float(100 * mean([c["macro_a"] for c in c_list]), 2), crel,
+              fmt_fixed(100 * mean([c["macro_a"] for c in c_list]), 2), crel,
               "mean of variants.clean.macro_a over the seeds x 100" + also,
               topic),
         Macro("TestStudentCorr",
-              fmt_float(100 * mean([x["macro_a"] for x in x_list]), 2), crel,
+              fmt_fixed(100 * mean([x["macro_a"] for x in x_list]), 2), crel,
               "mean of variants.corrupted.macro_a over the seeds x 100"
               + also, topic),
         Macro("TestStudentCleanSd",
@@ -1122,7 +1191,10 @@ def final_test_macros(root: Path) -> list[Macro]:
     labels = _tool_display_labels(root)
 
     def display(sid: str) -> str:
-        return labels.get(sid, sid)      # the tables' own fallback
+        # the tables' own fallback; escaped for LaTeX prose (a label such
+        # as "spaCy xx_sent_ud" has underscores)
+        import make_tables  # noqa: E402
+        return make_tables.tex_escape(labels.get(sid, sid))
 
     def tv(sid: str, variant: str, key: str) -> list:
         """One field of one tool's variant, over the gate files."""
@@ -1182,20 +1254,24 @@ def final_test_macros(root: Path) -> list[Macro]:
     # the range of the seed-mean clean differences to the tools the
     # student loses to, and the smallest seed-mean corrupted margin over
     # the tools it beats there in every seed (emitted only when non-empty)
+    # unsigned magnitudes ("less accurate by 1.24 to 3.91 points", "beats
+    # them by at least 37.95 points"): a signed macro after "less accurate
+    # by" would read as a double negative
     lc = [mean(tv(t, "clean", "point")) for t in lose("clean")]
     if lc:
         out += [
-            Macro("TestToolsLoseCleanDiffMin", fmt_signed(100 * max(lc), 2),
-                  grel, "smallest deficit: max over the clean-losing tools "
-                  "of the seed-mean clean point x 100" + galso, topic),
-            Macro("TestToolsLoseCleanDiffMax", fmt_signed(100 * min(lc), 2),
-                  grel, "largest deficit: min over the clean-losing tools "
-                  "of the seed-mean clean point x 100" + galso, topic),
+            Macro("TestToolsLoseCleanGapMin", fmt_float(-100 * max(lc), 2),
+                  grel, "smallest deficit: -(max over the clean-losing "
+                  "tools of the seed-mean clean point) x 100" + galso,
+                  topic),
+            Macro("TestToolsLoseCleanGapMax", fmt_float(-100 * min(lc), 2),
+                  grel, "largest deficit: -(min over the clean-losing tools "
+                  "of the seed-mean clean point) x 100" + galso, topic),
         ]
     bc = [mean(tv(t, "corrupted", "point")) for t in beat("corrupted")]
     if bc:
         out.append(Macro(
-            "TestToolsBeatCorrDiffMin", fmt_signed(100 * min(bc), 2), grel,
+            "TestToolsBeatCorrMarginMin", fmt_float(100 * min(bc), 2), grel,
             "min over the tools beaten on corrupted text in every seed of "
             "the seed-mean corrupted point x 100" + galso, topic))
 
@@ -1214,7 +1290,7 @@ def final_test_macros(root: Path) -> list[Macro]:
         Macro("TestBestTool", display(best), grel,
               "the tool with the highest mean clean macro_b over the seeds"
               + galso, topic),
-        Macro("TestBestToolClean", fmt_float(100 * mean(b_macro), 2), grel,
+        Macro("TestBestToolClean", fmt_fixed(100 * mean(b_macro), 2), grel,
               "that tool's clean macro_b x 100" + galso, topic),
         Macro("TestBestToolDiffMean",
               fmt_signed(100 * mean(tv(best, "clean", "point")), 2), grel,
@@ -1327,6 +1403,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += gold_decontam_macros(root)
     macros += student_profile_macros(root)
     macros += deep_cost_macros(root)
+    macros += onel_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

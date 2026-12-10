@@ -364,6 +364,10 @@ def _validate_ablations(cfg: dict) -> None:
             raise ValueError(
                 f"config tables.ablations.rows[{i}].compare_reference must "
                 "be a non-empty compare file name or absent")
+    for key in ("split", "corrupted_variant"):
+        if key in cfg and (not isinstance(cfg[key], str) or not cfg[key]):
+            raise ValueError(f"config tables.ablations.{key} must be a "
+                             "non-empty string or absent")
 
 
 def _validate_repro(cfg: dict) -> None:
@@ -957,7 +961,9 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         # short caption (page budget, 10 Dec); the full definitions are in
         # the setup section and the appendix
         "\\caption{Macro F1 on the " + config["split"] + " split "
-        f"{count_phrase}, {CLEAN} and corrupted ({corrupted}); No-sp.: "
+        f"{count_phrase}, {CLEAN} and corrupted"
+        + (f" ({corrupted})" if corrupted != "corrupted" else "")
+        + "; No-sp.: "
         f"clean, languages without spaces ({ns_note}). $\\Delta$: seed "
         f"minus {tex_escape(ref['label'])}, 95\\% CI of a paired block "
         "bootstrap; mean and sd over the seeds. Throughput: end-to-end "
@@ -1442,6 +1448,8 @@ def build_secondary(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\begin{table}[t]",
         "\\centering",
         "\\small",
+        # shrinks only when wider than the column (10 Dec: 83pt too wide)
+        "\\begin{adjustbox}{max width=\\columnwidth}",
         "\\begin{tabular}{llrr}",
         "\\toprule",
         f"Protocol & Cell & {tex_escape(sat_label)} & "
@@ -1450,6 +1458,7 @@ def build_secondary(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\n".join(lines_rows),
         "\\bottomrule",
         "\\end{tabular}",
+        "\\end{adjustbox}",
         "\\caption{The secondary protocols on the test split: the SEPP-NLG "
         "2021 surprise test with its official scorer (the F1 of the "
         "sentence-ending class), the document-mode tweet files "
@@ -1481,8 +1490,11 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
     comparison needs allow_partial: true (a dagger on the row, explained
     in the caption); a partial row's difference cells are em dashes -- its
     grid is a subset of the reference's, so the macros are not
-    comparable."""
-    corrupted = config["corrupted_variant"]
+    comparable.  The ablations are dev comparisons: the table's own
+    "split" and "corrupted_variant" (dev, sacrene) override the config's
+    when the rest of the paper reports the test split."""
+    corrupted = cfg.get("corrupted_variant", config["corrupted_variant"])
+    split = cfg.get("split", config["split"])
     ref = cfg["reference"]
     ref_doc = inputs.compare_ablations(ref["compare"])
     ref_clean = _number(_variant_doc(ref_doc, CLEAN, ref["compare"]),
@@ -1585,7 +1597,7 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{adjustbox}",
-        "\\caption{Ablations on the " + config["split"] + " split over "
+        "\\caption{Ablations on the " + split + " split over "
         + fmt_int(n_ref)
         + " languages: macro F1 (points) of each ablated configuration "
         "and its difference to the reference student (the first row), "

@@ -44,6 +44,45 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Paper freeze 1 and the SaT smallest-model comparison (13:17 UTC, 10 Dec).**
+- Frontier at one thread: the 1-thread edge extension
+  (`frontier_t1_edge2.sh`, 12:01 to 12:58) found both models fastest at
+  batch 1, the smallest batch, so the sweep is complete:
+  - sat-1l-sm int8pc: 20,029 chars/s, against 18,918 at batch 4;
+  - sat-3l int8pc: 6,042 chars/s, against 5,574 at batch 16.
+
+  The final tables config names these records.
+- Comparison with SaT's smallest model (post hoc, after the test
+  results; it reads the logged cells only and selects nothing):
+  `compare_frontier.sh` compared each seed with sat-1l-sm int8pc and
+  sat-3l int8pc (`results/final/compare/p2-hash-t3l-s<k>__vs__sat-*_int8pc.json`).
+  Against sat-1l-sm:
+  - clean: +0.03 [-0.15, +0.22], -0.63 [-0.81, -0.44] and -0.13
+    [-0.31, +0.06];
+  - corrupted: +2.74, +2.91 and +2.47, every CI above zero.
+
+  The student runs at 5.3 times sat-1l-sm's speed on 1 thread and 5.6
+  times on 4 threads. sat-1l-sm's accuracy row was already in the
+  pre-registered main table; the paired intervals are new. The abstract
+  and results state this comparison through macros (`onel_macros`),
+  and the paper does not call it pre-registered.
+- Freeze 1: the paper is generated from `tables_config_final.json`
+  (`paper_freeze.sh`), with the main table in the body. The result:
+  - latexmk 0, no undefined references, 4 content pages (Limitations
+    starts on page 4);
+  - `check_numbers` exit 0 (check 8 included);
+  - the paper-generator tests pass (86).
+- Edits that came with the freeze:
+  - text cut for the page budget;
+  - F1 macros use fixed decimals (`fmt_fixed`);
+  - the tool-name macros are LaTeX-escaped;
+  - the clean losses are reported with unsigned gap macros;
+  - the ablations table reads its own split (dev, sacrene);
+  - the figure height is 2.2 in, down from 2.45.
+- Not run before this freeze: abl-data50 and the seed-2 replicates
+  (rep-base-s2, rep-hash-s2). They are still training on the desktop,
+  and the macros list them as "not run".
+
 **Int8 student speed (12:02 UTC, 10 Dec).** `int8_speed.sh` timed the
 dynamic int8 model of seed 0 (11:48 to 11:57; D31 protocol):
 - 1 thread: 34,308 chars/s, against 106,628 for fp32;

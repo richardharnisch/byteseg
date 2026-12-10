@@ -71,24 +71,24 @@ LABELS_CONFIG = {"config": {"tables": {"tools": {"labels": {
 # the hand-computed macro values of the complete three-seed tree
 EXPECTED = {
     # per seed
-    "TestSeedZeroClean": "86", "TestSeedZeroCorr": "72",
+    "TestSeedZeroClean": "86.00", "TestSeedZeroCorr": "72.00",
     "TestSeedZeroCleanDiff": "$-$4.00", "TestSeedZeroCleanLo": "$-$4.50",
     "TestSeedZeroCleanHi": "$-$3.50", "TestSeedZeroCorrDiff": "$-$6.00",
     "TestSeedZeroCorrLo": "$-$7.00", "TestSeedZeroCorrHi": "$-$5.00",
     "TestSeedZeroThr": "0.25",
-    "TestSeedOneClean": "88", "TestSeedOneCorr": "74",
+    "TestSeedOneClean": "88.00", "TestSeedOneCorr": "74.00",
     "TestSeedOneCleanDiff": "$-$2.00", "TestSeedOneCleanLo": "$-$2.50",
     "TestSeedOneCleanHi": "$-$1.50", "TestSeedOneCorrDiff": "$-$4.00",
     "TestSeedOneCorrLo": "$-$5.00", "TestSeedOneCorrHi": "$-$3.00",
     "TestSeedOneThr": "0.3",
-    "TestSeedTwoClean": "90", "TestSeedTwoCorr": "76",
+    "TestSeedTwoClean": "90.00", "TestSeedTwoCorr": "76.00",
     "TestSeedTwoCleanDiff": "$-$3.00", "TestSeedTwoCleanLo": "$-$3.50",
     "TestSeedTwoCleanHi": "$-$2.50", "TestSeedTwoCorrDiff": "$-$5.00",
     "TestSeedTwoCorrLo": "$-$6.00", "TestSeedTwoCorrHi": "$-$4.00",
     "TestSeedTwoThr": "0.35",
     # aggregates over the seeds
-    "TestNumLangs": "3", "TestSatClean": "90", "TestSatCorr": "80",
-    "TestStudentClean": "88", "TestStudentCorr": "74",
+    "TestNumLangs": "3", "TestSatClean": "90.00", "TestSatCorr": "80.00",
+    "TestStudentClean": "88.00", "TestStudentCorr": "74.00",
     # population sd of 86/88/90 (and 72/74/76) points: sqrt(8/3) = 1.63
     "TestStudentCleanSd": "1.63", "TestStudentCorrSd": "1.63",
     "TestCleanDiffMean": "$-$3.00", "TestCorrDiffMean": "$-$5.00",
@@ -101,8 +101,8 @@ EXPECTED = {
     "TestToolsLoseCorrNames": "Syntok",
     "TestToolsBeatCleanNames": "Punkt and Syntok",
     "TestToolsLoseCleanNames": "none",
-    "TestToolsBeatCorrDiffMin": "$+$2.00",
-    "TestBestTool": "Punkt", "TestBestToolClean": "70",
+    "TestToolsBeatCorrMarginMin": "2",
+    "TestBestTool": "Punkt", "TestBestToolClean": "70.00",
     "TestBestToolDiffMean": "$+$16.00", "TestBestToolLoMin": "$+$10.00",
     "TestBestToolHiMax": "$+$22.00", "TestBestToolLangs": "81",
     "TestAnysegDiffMean": "$+$2.00", "TestAnysegLoMin": "$-$1.00",
@@ -394,5 +394,17 @@ def test_clean_losing_tools_range(tmp_path):
     m = macros_of(tmp_path)
     assert m["TestToolsLoseCleanNames"] == "anySeg and Syntok"
     assert m["TestToolsBeatCleanNames"] == "Punkt"
-    assert m["TestToolsLoseCleanDiffMin"] == "$-$2.00"   # anySeg mean
-    assert m["TestToolsLoseCleanDiffMax"] == "$-$4.00"   # Syntok
+    assert m["TestToolsLoseCleanGapMin"] == "2"   # anySeg mean, unsigned
+    assert m["TestToolsLoseCleanGapMax"] == "4"   # Syntok, unsigned
+
+
+def test_tool_names_are_tex_escaped(tmp_path):
+    """A display label with an underscore reaches the prose escaped."""
+    build_tree(tmp_path)
+    cfg = tmp_path / "paper/tables_config_final.json"
+    doc = _load(cfg)
+    doc["config"]["tables"]["tools"]["labels"][PUNKT] = "spaCy xx_sent_ud"
+    _write_json(cfg, doc)
+    m = macros_of(tmp_path)
+    assert m["TestBestTool"] == "spaCy xx\\_sent\\_ud"
+    assert "spaCy xx\\_sent\\_ud" in m["TestToolsBeatCleanNames"]
