@@ -57,9 +57,9 @@ $10^{\TrainLrExp{}}$, weight decay $10^{\TrainWdExp{}}$), a linear
 warm-up over \TrainWarmup{} steps followed by cosine decay, and gradient
 clipping at norm \TrainClip{}. Every \TrainEvalEvery{} steps it is
 evaluated on the development text of the Universal Dependencies
-treebanks, and the checkpoint and decision threshold with the highest
-clean F1 are kept. Training ran on one consumer GPU with 6\,GB of
-memory. The final students repeat this recipe on all
+treebanks, and the checkpoint with the highest clean F1 is kept; its
+decision threshold is then chosen by the rule of \S\ref{sec:setup}.
+Training ran on one consumer GPU with 6\,GB of memory. The final students repeat this recipe on all
 \FinalNumLangs{} languages with three seeds.
 Training windows draw \ViewCleanPct\% of their text from the clean
 view, \ViewMosesLowerPct\% from the benchmark's corruption,
