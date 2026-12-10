@@ -141,19 +141,21 @@ def main(argv=None) -> int:
     (out_dir / f"{args.tag}__tools_gate.json").write_text(
         json.dumps(summary, indent=1), encoding="utf-8")
     pct = lambda x: f"{100 * x:.2f}"
+    # the second variant (dev: sacrene; test: corrupted) - its own column
+    second = next((v for v in args.variants if v != "clean"), "sacrene")
     lines = [f"# Tools gate: {args.tag} ({args.split}"
              + (", D34)" if args.split == "dev" else ")"), "",
              "Student minus tool, macro F1 x 100 over the languages the "
              "tool supports, paired block bootstrap 95% CI.", "",
              "| tool | langs | tool clean | student clean | diff [95% CI] "
-             "| tool sacrene | student sacrene | diff [95% CI] |",
+             f"| tool {second} | student {second} | diff [95% CI] |",
              "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if "error" in r:
             lines.append(f"| {r['tool']} | {len(r['langs'])} | ERROR: "
                          f"{r['error'][:80]} | | | | | |")
             continue
-        c, s = r["clean"], r.get("sacrene")
+        c, s = r["clean"], r.get(second)
         cells = [r["tool"], str(r["n_langs"]), pct(c["macro_b"]),
                  pct(c["macro_a"]),
                  f"{pct(c['point'])} [{pct(c['ci_low'])}, {pct(c['ci_high'])}]"]
