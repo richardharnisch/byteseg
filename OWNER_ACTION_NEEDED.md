@@ -381,6 +381,88 @@ fixed in advance):
 
 *(After the answer, the one logged test evaluation per final seed runs as soon as each seed exists.)*
 
+## 8. OPEN (decision; added 10 December, 11:20 UTC): the final 81-language student no longer clearly beats Punkt
+
+**Short version.** Your option-A answer (item 7) relied on the
+20-language student, which beat Punkt, the best fast tool, by +3.64
+[+3.19, +4.11] on clean dev text. The final student is the same
+architecture trained on all 81 languages, as planned. It does not beat
+Punkt:
+- on test (seed 0, Punkt's 19 languages): -0.97 [-1.20, -0.73];
+- on dev (Punkt's 10 of the 20 dev languages): +0.34 [-0.25, +0.97], a
+  tie.
+
+The dev comparison was run after the test result, as an explanation
+only.
+
+**My error.** I did not rerun your tools rule on the final student's
+dev cells before its test evaluation. The cells existed from 09:36 UTC,
+and the check would have shown the tie before any test access. The
+test evaluation itself followed the rules: a configuration fixed on
+dev, one logged run, and nothing selected on test. Seed 0 is done.
+Seeds 1 and 2 run now as pre-registered, with results by about 13:00
+UTC; I will add them here.
+
+**Why the gap.** One model of the same size spread over 81 languages
+loses about 1.6 points of clean F1 on the 20 dev languages (83.45
+against 85.04 for the 20-language student). The threshold rule costs
+another 0.3 (dev sweep).
+
+**Test results, seed 0** (81 languages; student minus the other system,
+95% CI):
+
+| Against | Languages | Clean | Without punctuation |
+|---|---|---|---|
+| SaT sat-3l-sm | 81 | -9.17 [-9.32, -9.01] | -20.58 [-20.83, -20.33] |
+| Punkt | 19 | -0.97 [-1.20, -0.73] | +43.90 |
+| anySeg (rules) | 2 | -1.07 [-1.81, -0.29] | +39.16 |
+| razdel (rules) | 1 | -3.42 [-4.80, -1.97] | +37.57 |
+| Stanza, UDPipe, spaCy senter, Ersatz | 7-8 | -0.9 to -2.8 | +39 to +43 |
+| nnsplit | 9 | +3.49 [+3.09, +3.89] | -5.67 [-6.26, -5.07] |
+| blingfire, segtok, syntok, spaCy xx_sent_ud | 81 | +13.9 to +17.6 | +41 to +44 |
+| spaCy sentencizer, PySBD | 55, 23 | +11.18, +19.80 | +46, +48 |
+
+Stanza, UDPipe and spaCy senter were trained on earlier releases of the
+UD test treebanks. Speed of the released model, timed today against the
+optimized SaT: 106,628 chars/s on 1 thread (15.5x) and 225,340 on 4
+threads (17.9x). It is 2.2x as fast as nnsplit, the only tool that
+works without punctuation. The int8 model is as accurate (-0.04) at
+17 MB.
+
+**What still holds:**
+- on text without punctuation, the student is the only fast segmenter
+  that works: 38 to 48 points above every tool except nnsplit;
+- on clean text it is close to the best rule-based tools: about 1 point
+  below Punkt and anySeg, and 3.4 below razdel on Russian;
+- it runs 15 to 18 times as fast as the optimized SaT, but 9 points
+  below SaT on clean text and 21 points below it without punctuation;
+- the lookup-table finding on dev.
+
+**What does not hold:** non-inferiority to SaT, and your option-A
+condition ("clearly more accurate than the best fast tool") for the
+final model.
+
+**Options:**
+1. **(Recommended) Submit a paper reframed around what holds:** a fast
+   byte-level segmenter for text with and without punctuation. It
+   comes close to the best rule-based tools on clean text (about 1
+   point below Punkt) and far exceeds them without punctuation, at 15x
+   the optimized SaT. The lookup-table result stays as the main analysis.
+   The paper states plainly that neither ten times SaT's speed at SaT's
+   accuracy nor a clear win over the best rule-based tool holds for the
+   final model.
+2. **A technical report only;** no ARR submission.
+3. **More compute** (Snellius, item 1) for a larger student, past this
+   deadline.
+
+Not offered: switching to the 20-language student, because choosing a
+model after seeing test results would break the one-test-run rule.
+
+**Meanwhile** I continue with option 1: the paper, the two review
+rounds and the release checks. That work also serves option 2, and
+nothing is submitted or published without you. Please add your choice
+below this item.
+
 ## What happens meanwhile
 
 Update 11:52 UTC: the desktop GPU (BRIEF Section 3) now takes the GPU work

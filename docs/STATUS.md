@@ -44,6 +44,36 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Option-A condition fails for the final student; owner asked (11:20 UTC, 10 Dec).**
+- The finding: the owner's option-A rule (item 7: clearly more accurate
+  on clean text than the best fast tool, Punkt) was met by the
+  20-language student (+3.64 [+3.19, +4.11], dev). It is not met by the
+  final 81-language student:
+  - dev, checked after the test result (`results/phase1/tools_gate/
+    p2-hash-t3l-s0-dev20__tools_gate.md`; 20 dev languages, Punkt's
+    10): +0.34 [-0.25, +0.97];
+  - test, seed 0: -0.97 [-1.20, -0.73] on Punkt's 19 languages.
+- Lead's error: the rule was not rerun on the final student's dev cells
+  before its test evaluation. The check would have shown the tie before
+  any test access.
+- Cost of 81 languages: on the 20 dev languages, the 81-language model
+  loses about 1.6 points of clean F1. The D35 threshold costs a further
+  0.34 against the clean-best threshold of the dev sweep (0.25: 82.27
+  against 81.93 on 81 languages).
+- Owner question: `OWNER_ACTION_NEEDED.md` item 8 asks for a decision.
+  The recommended option is a reframed paper. The alternatives are a
+  technical report, or more compute. Switching to the 20-language
+  student is not offered, because that would be selection after the
+  test result.
+- Meanwhile: the paper, reviews and release continue under the
+  recommended framing. Seeds 1 and 2 run their pre-registered test
+  evaluations.
+- Released seed-0 speed: 106,628 chars/s on 1 thread and 225,340 on 4
+  threads (15.5x and 17.9x the optimized SaT); latency 1.46 ms per 100
+  characters. On 1 thread the model takes 97.9% of the time
+  (`results/speed2/profile/`). The prose now quotes these
+  (`STUDENT_TIMING`).
+
 **Int8 check and the cost of 81 languages on dev (11:05 UTC, 10 Dec).**
 `int8_dev3.sh` finished at 10:35 (D40 ablation 4, dev, 20 Phase-1
 languages, at seed 0's threshold of 0.20).
@@ -93,8 +123,9 @@ supports:
   spaCy senter (-1.43), anySeg (-1.07), Punkt (-0.97), UDPipe (-0.96)
   and Ersatz (-0.92). These cover 1 to 19 languages, and several were
   trained on UD treebanks.
-- Corrupted text: it beats every tool by 39 to 48 points except nnsplit
-  (-5.67).
+- Corrupted text: it beats every tool by 38 to 48 points except nnsplit
+  (-5.67). Corrected 11:20: razdel is +37.57; the first version of this
+  entry said 39.
 
 What this means:
 - Dev to test: the 20-language dev picture (D41: hash student -4.51 on
