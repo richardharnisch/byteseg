@@ -3,7 +3,78 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
-## State now (14:52 UTC, Thu 10 Dec): blocked on owner decision (OWNER_ACTION_NEEDED item 8)
+## D43 (16:21 UTC, 10 Dec): owner decision on item 8, the Pareto-frontier paper
+
+The owner answered item 8 at 16:00 CET and wrote the answer into BRIEF
+Section 9 item 1 (committed as `fa68add`). The answer is option 1: the
+paper claims that the final student lies on the speed-accuracy Pareto
+frontier for text without punctuation, across all 81 languages. Nothing
+new is evaluated on test. The claim rests on the logged test cells
+(TEST_ACCESS A10, A11, A13) and the speed table (`timing_d31`). The
+framing was chosen after the test results, from configurations fixed in
+advance, and the paper says so.
+
+The owner's evidence, checked by the lead against the logged files
+(`results/final/compare/tools/p2-hash-t3l-s*__tools_gate.json`,
+`results/final/compare/p2-hash-t3l-s*__vs__*.json`,
+`results/speed2/timing_d31/*__t1.json`). Student minus system, without
+punctuation, over seeds 0, 1 and 2:
+- Faster than the student on 1 thread (106,628 chars/s): anySeg,
+  razdel, blingfire, Punkt, spaCy xx_sent_ud, the spaCy sentencizer,
+  segtok, syntok and spaCy senter. The student is better by 36.89 to
+  45.97 points, and every CI is above zero (seed 0: 37.57 to 45.97).
+  Corrections to the owner's summary, as the paper will state them:
+  - the range is 37 to 46 points, not 38 to 48; the 48 is PySBD, which
+    is slower than the student (0.44 times its speed);
+  - two of the faster systems are statistical models (spaCy senter at
+    2.2 times and xx_sent_ud at 21 times the student's speed), so the
+    faster systems are not all rule-based.
+- More accurate without punctuation: sat-3l-sm fp32 (+20.41 to +20.85;
+  39.9 times slower), sat-3l int8 (+12.26 to +12.70; 17.6 times slower)
+  and nnsplit on its 9 languages (+5.67 to +6.86; 2.23 times slower).
+  All are slower; the claim holds.
+- sat-3l-sm int8, the speed reference, has logged test cells but no
+  paired comparison with the student yet. It is added from the logged
+  cells by `compare_frontier2.sh` (compare.py; no model run, nothing
+  selected) and is expected to be more accurate and 15.5 times slower.
+- sat-1l-sm int8 (5.3 times slower): the student is better without
+  punctuation by +2.47 to +2.91, every CI above zero, so it dominates
+  sat-1l-sm on unpunctuated text. On clean text the differences are
+  -0.63 to +0.03, and seed 1's CI lies below zero, so the paper says
+  "within 0.7 points", not "dominates", for clean text.
+- On clean text, Punkt, anySeg, razdel and spaCy senter are both faster
+  and more accurate than the student on their languages (by 0.78 to
+  5.11 over the seeds). The paper says so; spaCy senter is a statistical
+  model, not rule-based.
+
+How the paper carries this out:
+- Title, abstract and introduction state the frontier claim. The lookup
+  table is the analysis of why the student reaches the frontier. The
+  paper states plainly what does not hold: SaT's accuracy, and clean
+  text.
+- The main figure is new: `make_figures.py` figure `pareto`, one panel
+  without punctuation in the body and the clean panel in the appendix.
+  - x: chars/s on 1 thread (log scale), the speed table's records.
+  - y: each system's macro F1 minus the released student's (seed 0), on
+    that system's languages, paired, with the 95% CI.
+  - Paired differences rather than absolute F1, because the tools cover
+    different subsets of the 81 languages, so their absolute macros are
+    not comparable with the student's 81-language macro.
+  - The region "faster and more accurate than the student" is shaded.
+    It is empty without punctuation and holds 4 tools on clean text.
+- Seeds 1 and 2 share the timed seed's architecture and size. Their
+  paired differences are given as ranges in the text.
+- "Without punctuation" is defined as the benchmark's corruption of
+  written text (punctuation and casing removed by the sacremoses build).
+  It is not speech-transcript output.
+- The question whether 44.7 F1 is useful is answered from the logged
+  numbers: SaT's smallest released model scores 42.0, and the faster
+  systems score 0.1 to 3.4. The per-language distribution comes from
+  the compare JSON's `per_language` field.
+- Then a third review round (fresh reviewer, ARR form) on the reframed
+  draft, the release checks, and BRIEF Section 9.
+
+## State before the decision (14:52 UTC, Thu 10 Dec): blocked on owner decision (OWNER_ACTION_NEEDED item 8)
 
 Every unblocked workstream is done or running:
 - Final students: all three seeds have their one logged test evaluation
