@@ -565,18 +565,46 @@ def _tool_configs(reps: int, only: list | None = None) -> list[dict]:
 # thread only): a batch mini-sweep, then the best batch on bench12clean.
 FRONTIER_T4_MODELS = ("sat-1l-sm", "sat-3l")
 FRONTIER_T4_BATCHES = [2, 4, 8, 16]
+FRONTIER_T4_EDGE_BATCHES = [1]
+# D39 extension at one thread (10 Dec): the pre-D31 1-thread sweeps put
+# sat-1l-sm's optimum at batch 4 and sat-3l's at batch 16, both the
+# smallest batch of their grids. This sweep reruns them in this protocol
+# from batch 1 up to and including the old optimum (batch rankings are
+# compared within one directory only).
+FRONTIER_T1_SWEEP = {"sat-1l-sm": [1, 2, 4, 8], "sat-3l": [1, 2, 4, 8, 16]}
 
 
 def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
-    if preset == "frontier-t4sweep":
+    if preset in ("frontier-t4sweep", "frontier-t4sweep-edge"):
+        # -edge (D39: "an edge optimum extends the sweep"): batch 1, after
+        # both models' 4-thread optimum fell on batch 2 (10 Dec)
+        batches = (FRONTIER_T4_EDGE_BATCHES if preset.endswith("-edge")
+                   else FRONTIER_T4_BATCHES)
         for model in FRONTIER_T4_MODELS:
-            for batch in FRONTIER_T4_BATCHES:
+            for batch in batches:
                 out.append(dict(kind="fastsat", model=model, stride=256,
                                 batch=batch, threads=4, reps=reps,
                                 texts="bench10clean", onnx="perchannel",
                                 id=f"sweep__{model}__s256b{batch}int8pc__t4"))
+        return out
+    if preset == "frontier-t1sweep":
+        for model, batches in FRONTIER_T1_SWEEP.items():
+            for batch in batches:
+                out.append(dict(kind="fastsat", model=model, stride=256,
+                                batch=batch, threads=1, reps=reps,
+                                texts="bench10clean", onnx="perchannel",
+                                id=f"sweep__{model}__s256b{batch}int8pc__t1"))
+        return out
+    if preset == "frontier-t1":
+        for model in FRONTIER_T1_SWEEP:
+            batch, src = best_batch_prec(model, 1, "int8pc")
+            out.append(dict(kind="fastsat", model=model, stride=256,
+                            batch=batch, threads=1, reps=reps,
+                            texts="bench12clean", onnx="perchannel",
+                            batch_source=src,
+                            id=f"fastsat__{model}__s256b{batch}int8pc__t1"))
         return out
     if preset == "frontier-t4":
         for model in FRONTIER_T4_MODELS:
@@ -641,7 +669,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
     ckpt = c2.ROOT / "results" / "runs" / "pilot-aug" / "best.pt"
     bytestudents = bytestudents or []
     if preset in ("paper", "paper-t4sweep", "frontier-t4sweep",
-                  "frontier-t4"):
+                  "frontier-t4sweep-edge", "frontier-t4",
+                  "frontier-t1sweep", "frontier-t1"):
         return _paper_configs(preset, reps, bytestudents)
     if preset == "tools":
         return _tool_configs(reps, TOOLS_ONLY)
@@ -1270,7 +1299,11 @@ def main() -> None:
                                          "final-batchsweep",
                                          "final-subword", "paper",
                                          "paper-t4sweep", "tools",
-                                         "frontier-t4sweep", "frontier-t4"],
+                                         "frontier-t4sweep",
+                                         "frontier-t4sweep-edge",
+                                         "frontier-t4",
+                                         "frontier-t1sweep",
+                                         "frontier-t1"],
                     default="headline")
     ap.add_argument("--threads", nargs="+", type=int, default=None,
                     help="thread counts (default: 1 4 8 for the final "

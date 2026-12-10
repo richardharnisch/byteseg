@@ -1,0 +1,91 @@
+"""make_numbers.ablation_macros (D40 ablations, D41 seed replicates),
+gold_decontam_macros and compute_budget_macros, from synthetic files (no
+real results)."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts" / "paper"))
+
+import make_numbers  # noqa: E402
+
+G1 = Path("results/phase1/g1")
+
+
+def _write(root: Path, a: str, b: str, clean: float, noisy: float) -> None:
+    doc = {"a": f"bytestudent:{a}", "b": f"bytestudent:{b}", "split": "dev",
+           "variants": {
+               "clean": {"point": clean, "ci_low": clean - 0.002,
+                         "ci_high": clean + 0.002},
+               "sacrene": {"point": noisy, "ci_low": noisy - 0.004,
+                           "ci_high": noisy + 0.004}}}
+    path = root / G1 / f"{a}__vs__{b}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+
+
+def _by_name(macros):
+    return {m.name: m for m in macros}
+
+
+def test_absent_runs_emit_nothing(tmp_path):
+    assert make_numbers.ablation_macros(tmp_path) == []
+
+
+def test_present_pairs_and_replicate_mean(tmp_path):
+    _write(tmp_path, "abl-views-clean", "byte-4x-hash-t3l-d35", -0.0021, -0.1234)
+    _write(tmp_path, "abl-deep", "byte-w120-t3l-d35", 0.0010, 0.0050)
+    _write(tmp_path, "byte-4x-hash-t3l-d35", "byte-4x-t3l-d35", 0.0400, 0.1600)
+    _write(tmp_path, "rep-hash-s1", "rep-base-s1", 0.0380, 0.1500)
+    m = _by_name(make_numbers.ablation_macros(tmp_path))
+    assert m["AblViewsClean"].value == "$-$0.21"
+    assert m["AblViewsNoisy"].value == "$-$12.34"
+    assert m["AblViewsNoisyLo"].value == "$-$12.74"
+    assert m["AblDeepCleanHi"].value == "$+$0.30"
+    assert m["AblViewsClean"].source == \
+        "results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
+    # one replicate only: no mean yet
+    assert "RepHashGainMeanClean" not in m
+    assert m["RepHashGainOneClean"].value == "$+$3.80"
+    _write(tmp_path, "rep-hash-s2", "rep-base-s2", 0.0420, 0.1700)
+    m = _by_name(make_numbers.ablation_macros(tmp_path))
+    assert m["RepHashGainMeanClean"].value == "$+$4.00"
+    assert m["RepHashGainMinNoisy"].value == "$+$15.00"
+    assert m["RepHashGainMaxNoisy"].value == "$+$17.00"
+    assert m["RepHashGainMeanNoisy"].source == \
+        "results/phase1/g1/byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json"
+    for macro in m.values():
+        assert make_numbers.MACRO_NAME_RE.match(macro.name), macro.name
+
+
+def test_gold_decontam_macros(tmp_path):
+    man = tmp_path / make_numbers.FINAL_MANIFEST
+    man.parent.mkdir(parents=True)
+    def lang(read, ex, ng):
+        return {"gold": {"files": ["x.conllu"], "decontam": {
+            "sentences_read": read, "dropped_exact": ex,
+            "dropped_ngram": ng, "kept": read - ex - ng}}}
+    man.write_text(json.dumps({"langs": {
+        "en": lang(1000, 1, 1), "zh": lang(100, 0, 3),
+        "am": {"gold": {"files": []}}}}), encoding="utf-8")
+    m = _by_name(make_numbers.gold_decontam_macros(tmp_path))
+    assert m["GoldLangs"].value == "2"
+    assert m["GoldSentencesRead"].value == "1{,}100"
+    assert m["GoldDropped"].value == "5"
+    assert m["GoldDroppedPct"].value == "0.45"
+    assert m["GoldDroppedMaxPct"].value == "3"
+    assert m["GoldDroppedMaxLang"].value == "Chinese"
+
+
+def test_compute_budget_macros(tmp_path):
+    assert make_numbers.compute_budget_macros(tmp_path) == []
+    b = tmp_path / make_numbers.COMPUTE_BUDGET
+    b.parent.mkdir(parents=True)
+    b.write_text(json.dumps({"gpu_hours": 21.6, "cpu_core_hours": 70.4}),
+                 encoding="utf-8")
+    m = _by_name(make_numbers.compute_budget_macros(tmp_path))
+    assert m["ComputeGpuHours"].value == "22"
+    assert m["ComputeCpuCoreHours"].value == "70"

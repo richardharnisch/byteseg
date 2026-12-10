@@ -699,6 +699,147 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
     return out
 
 
+# ------------------------------------------- gold sentences, compute budget
+FINAL_MANIFEST = Path("results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json")
+COMPUTE_BUDGET = Path("results/compute/budget.json")
+LANG_NAMES = {"zh": "Chinese", "ga": "Irish", "af": "Afrikaans",
+              "it": "Italian", "ja": "Japanese", "cs": "Czech"}
+
+
+def gold_decontam_macros(root: Path) -> list[Macro]:
+    """The UD gold sentences of the final training data and how many the
+    decontamination rule dropped (per language in the corpus manifest of
+    the final seed-0 run; the three seeds' manifests agree on them)."""
+    topic = "Gold sentences (final training data)"
+    path = root / FINAL_MANIFEST
+    if not path.is_file():
+        print(f"{FINAL_MANIFEST}: missing; no gold macros", file=sys.stderr)
+        return []
+    langs = _field(_read_json(path), "langs", path, "corpus manifest")
+    read = dropped = n = 0
+    worst = (0.0, "")
+    for lang, x in sorted(langs.items()):
+        g = x.get("gold") or {}
+        if not g.get("files"):
+            continue
+        dc = _field(g, "decontam", path, f"langs.{lang}.gold")
+        r = int(dc["sentences_read"])
+        d = int(dc["dropped_exact"]) + int(dc["dropped_ngram"])
+        read += r
+        dropped += d
+        n += 1
+        if r and 100 * d / r > worst[0]:
+            worst = (100 * d / r, lang)
+    if not read:
+        raise ValueError(f"{path}: no gold sentences")
+    src = str(FINAL_MANIFEST)
+    key = "langs.*.gold.decontam"
+    return [
+        Macro("GoldLangs", fmt_int(n), src, key + " (languages with gold)",
+              topic),
+        Macro("GoldSentencesRead", fmt_int(read), src,
+              key + ".sentences_read summed", topic),
+        Macro("GoldDropped", fmt_int(dropped), src,
+              key + ".dropped_exact + dropped_ngram summed", topic),
+        Macro("GoldDroppedPct", fmt_float(100 * dropped / read, 2), src,
+              key + " dropped / read x 100", topic),
+        Macro("GoldDroppedMaxPct", fmt_float(worst[0], 2), src,
+              key + " max over languages of dropped / read x 100", topic),
+        Macro("GoldDroppedMaxLang", LANG_NAMES.get(worst[1], worst[1]), src,
+              key + " argmax language", topic),
+    ]
+
+
+def compute_budget_macros(root: Path) -> list[Macro]:
+    """GPU hours and CPU core-hours (lower bounds) from
+    results/compute/budget.json (scripts/paper/compute_budget.py)."""
+    topic = "Compute budget"
+    path = root / COMPUTE_BUDGET
+    if not path.is_file():
+        print(f"{COMPUTE_BUDGET}: missing; no compute macros", file=sys.stderr)
+        return []
+    d = _read_json(path)
+    src = str(COMPUTE_BUDGET)
+    return [
+        Macro("ComputeGpuHours", fmt_int(round(d["gpu_hours"])), src,
+              "gpu_hours rounded", topic),
+        Macro("ComputeCpuCoreHours", fmt_int(round(d["cpu_core_hours"])), src,
+              "cpu_core_hours rounded", topic),
+    ]
+
+
+# ------------------------------------------- D40 ablations, D41 replicates
+# Each pairwise dev comparison (20 Phase-1 languages, clean and sacrene,
+# results/phase1/g1/) of an ablation or a seed replicate against its
+# reference student at the D35-rule threshold
+# (scripts/desktop/drivers/abl_train.sh on the desktop, then
+# abl_pull_compare.sh on codeserver).  A run that did not finish before
+# the paper freeze has no file and emits nothing (D41: "reported as not
+# run"); the prose cites only what exists.
+ABLATION_PAIRS = {
+    "AblViews": ("abl-views-clean", "byte-4x-hash-t3l-d35"),
+    "AblDataQuarter": ("abl-data25", "byte-4x-hash-t3l-d35"),
+    "AblDataHalf": ("abl-data50", "byte-4x-hash-t3l-d35"),
+    "AblHard": ("abl-hard", "byte-4x-hash-t3l-d35"),
+    "AblDeep": ("abl-deep", "byte-w120-t3l-d35"),
+    "RepBaseOne": ("rep-base-s1", "byte-4x-t3l-d35"),
+    "RepBaseTwo": ("rep-base-s2", "byte-4x-t3l-d35"),
+    "RepHashGainOne": ("rep-hash-s1", "rep-base-s1"),
+    "RepHashGainTwo": ("rep-hash-s2", "rep-base-s2"),
+    "IntEightDev": ("p2-hash-t3l-s0-int8", "p2-hash-t3l-s0"),
+}
+
+
+def ablation_macros(root: Path) -> list[Macro]:
+    """Paired dev differences (points, with the 95% CI) of every
+    ABLATION_PAIRS comparison whose compare file exists, as
+    <Stem>Clean/<Stem>Noisy and their Lo/Hi; with both seed replicates
+    of the table gain, the mean gain over the three seeds (seed 0 is the
+    D41 comparison byte-4x-hash-t3l-d35 vs byte-4x-t3l-d35)."""
+    topic = "Ablations (dev)"
+    out: list[Macro] = []
+    gains = {}
+    for stem, (a, b) in ABLATION_PAIRS.items():
+        rel = PHASE1_G1 / f"{a}__vs__{b}.json"
+        if not (root / rel).is_file():
+            print(f"ablation {a} vs {b}: no compare file (not run)",
+                  file=sys.stderr)
+            continue
+        doc = _read_json(root / rel)
+        variants = _field(doc, "variants", root / rel, "ablation compare")
+        for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
+            x = _field(variants, v, root / rel, "ablation compare")
+            out += [
+                Macro(f"{stem}{word}", fmt_signed(100 * x["point"], 2),
+                      str(rel), f"variants.{v}.point x 100", topic),
+                Macro(f"{stem}{word}Lo", fmt_signed(100 * x["ci_low"], 2),
+                      str(rel), f"variants.{v}.ci_low x 100", topic),
+                Macro(f"{stem}{word}Hi", fmt_signed(100 * x["ci_high"], 2),
+                      str(rel), f"variants.{v}.ci_high x 100", topic),
+            ]
+            if stem.startswith("RepHashGain"):
+                gains.setdefault(word, []).append((x["point"], str(rel)))
+    if all(len(gains.get(w, [])) == 2 for w in ("Clean", "Noisy")):
+        rel0 = PHASE1_G1 / "byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json"
+        doc0 = _read_json(root / rel0)
+        for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
+            pts = [doc0["variants"][v]["point"]] + [g for g, _ in gains[word]]
+            also = "; also " + ", ".join(r for _, r in gains[word])
+            out += [
+                Macro(f"RepHashGainMean{word}",
+                      fmt_signed(100 * sum(pts) / len(pts), 2), str(rel0),
+                      f"mean over seeds 0-2 of variants.{v}.point x 100"
+                      + also, topic),
+                Macro(f"RepHashGainMin{word}", fmt_signed(100 * min(pts), 2),
+                      str(rel0), f"min over seeds 0-2 of variants.{v}.point "
+                      "x 100" + also, topic),
+                Macro(f"RepHashGainMax{word}", fmt_signed(100 * max(pts), 2),
+                      str(rel0), f"max over seeds 0-2 of variants.{v}.point "
+                      "x 100" + also, topic),
+            ]
+    return out
+
+
 # ------------------------------------------- the final students' test split
 # The final students' one logged test evaluation
 # (scripts/final_eval/final_student_eval.sh): seed s runs as
@@ -1096,6 +1237,9 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += phase2_data_macros(root)
     macros += recipe_macros(root)
     macros += phase1_ablation_macros(root)
+    macros += ablation_macros(root)
+    macros += gold_decontam_macros(root)
+    macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 
     seen: set[str] = set()

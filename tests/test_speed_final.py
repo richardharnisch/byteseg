@@ -624,6 +624,25 @@ def test_frontier_t4_presets():
     assert [c["model"] for c in fin] == ["sat-1l-sm", "sat-3l"]
     assert all(c["texts"] == "bench12clean" and c["threads"] == 4
                for c in fin)
+    # the edge extension (D39): batch 1 for both models, sweep ids
+    edge = rt.configs("frontier-t4sweep-edge", [4], 3)
+    assert [(c["model"], c["batch"]) for c in edge] == [
+        ("sat-1l-sm", 1), ("sat-3l", 1)]
+    assert [c["id"] for c in edge] == [
+        "sweep__sat-1l-sm__s256b1int8pc__t4", "sweep__sat-3l__s256b1int8pc__t4"]
+    assert all(c["texts"] == "bench10clean" for c in edge)
+    # the 1-thread extension: sweeps from batch 1 to the old optimum
+    t1 = rt.configs("frontier-t1sweep", [1], 3)
+    assert [(c["model"], c["batch"]) for c in t1] == [
+        ("sat-1l-sm", 1), ("sat-1l-sm", 2), ("sat-1l-sm", 4),
+        ("sat-1l-sm", 8), ("sat-3l", 1), ("sat-3l", 2), ("sat-3l", 4),
+        ("sat-3l", 8), ("sat-3l", 16)]
+    assert all(c["threads"] == 1 and c["id"].startswith("sweep__")
+               and c["id"].endswith("int8pc__t1") for c in t1)
+    fin1 = rt.configs("frontier-t1", [1], 3)
+    assert [c["model"] for c in fin1] == ["sat-1l-sm", "sat-3l"]
+    assert all(c["texts"] == "bench12clean" and c["threads"] == 1
+               for c in fin1)
 
 
 def test_tool_bench_langs_uses_the_test_coverage_when_no_dev_file(
