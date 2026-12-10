@@ -44,6 +44,37 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Int8 check and the cost of 81 languages on dev (11:05 UTC, 10 Dec).**
+`int8_dev3.sh` finished at 10:35 (D40 ablation 4, dev, 20 Phase-1
+languages, at seed 0's threshold of 0.20).
+
+The 81-language cost on dev:
+
+| Model (20 dev languages) | Clean (vs SaT) | Sacrene (vs SaT) |
+|---|---|---|
+| Final seed-0 student | 83.45 (-6.11 [-6.37, -5.79]) | 48.71 (-15.88 [-16.31, -15.41]) |
+| 20-language hash student | 85.04 (-4.51) | 52.92 (-11.67) |
+
+On these 20 languages, training one model of the same size on 81
+languages costs about 1.6 points clean and 4.2 sacrene. The rest of the
+test gap (-9.17 clean over 81 languages) comes from the other 61
+languages and the change of split.
+
+Int8 against fp32, paired: clean -0.04 [-0.08, -0.01], sacrene -0.04
+[-0.10, +0.02]. The int8 model is 17.0 MB, against 68.0 MB for fp32.
+
+Int8 speed: the int8 model has never been timed, because the running
+seed-0 block times fp32 only. `int8_speed.sh` times it at 1 and 4
+threads plus latency, after the final test evaluation or at 17:30 UTC.
+The paper's headline stays the fp32 student, fixed now, before any
+int8 timing. Int8 is an extra row in the speed table, whichever is
+faster.
+
+Depth for width (`abl-deep`, dev): 11 blocks of width 96 against
+`byte-w120-t3l-d35` give clean +2.03 [1.82, 2.24] and sacrene +0.37
+[0.03, 0.72]. The hash table remains the largest change (+3.96 clean,
++16.34 sacrene), so the abstract's claim stands.
+
 **Seed 0 test result (10:50 UTC, 10 Dec; logged evaluation, nothing selected).**
 `final_chain.sh` finished seed 0's one test evaluation at 10:45. The
 comparison is on 81 languages, at the seed's D35 threshold of 0.20:

@@ -1,0 +1,108 @@
+{
+ "kind": "bytestudent",
+ "name": "abl-deep",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   1,
+   2,
+   4,
+   8
+  ]
+ },
+ "receptive_field": 285,
+ "variant": "res",
+ "threshold": 0.2,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/sat-cascade-src/results/phase1/runs/abl-deep/best.pt",
+  "sha256": "f469f35cc8a6c19714c31e5999954865797ca383ac89edf5ee97a2363b529ea6"
+ },
+ "best": {
+  "criterion": 0.9509935209529465,
+  "step": 9000
+ },
+ "sha256": {
+  "model.onnx": "aa6f141b77614cf1a540ac6a47d2dc88c64ea03b4700d20819bdf3dc966af34b"
+ },
+ "sizes": {
+  "model.onnx": 1260095
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 1.049041748046875e-05,
+  "max_abs_prob_diff": 8.398527140407452e-07,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 13
+ },
+ "export_wall_s": 0.44756523100295453,
+ "threshold_exported": 0.65,
+ "threshold_selection": {
+  "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
+  "sweep": "/home/richard/sat-cascade-src/results/phase1/diag/threshold_sweep_abl-deep.json",
+  "sweep_sha256": "76581e10989f9c70f4edd97ce6a35011e475d0394ede282ef7e8c3c02d7aba0e",
+  "grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr",
+   "hi",
+   "ko",
+   "zh",
+   "ja",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "el",
+   "vi",
+   "fi",
+   "ta"
+  ],
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "selected": 0.2,
+  "selected_macros": {
+   "mean": 0.6113202139315703,
+   "clean": 0.8289444447539334,
+   "sacrene": 0.3936959831092072
+  }
+ }
+}
