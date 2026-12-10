@@ -1080,10 +1080,11 @@ def build_tools(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\setlength{\\tabcolsep}{3.5pt}",
         "\\begin{tabular}{lrrrrrr}",
         "\\toprule",
-        " & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ tool [95\\% CI]} & "
-        " & \\\\",
-        "\\cmidrule(lr){4-5}",
-        "Tool & Langs & Clean & Clean & Corr. & Corr. & Seeds \\\\",
+        " & & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Corrupted} & "
+        " \\\\",
+        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}",
+        "Tool & Langs & F1 & $\\Delta$ student $-$ tool [95\\% CI] & F1 & "
+        "$\\Delta$ [95\\% CI] & Seeds \\\\",
         "\\midrule",
         "\n".join(body_rows),
         "\\bottomrule",
