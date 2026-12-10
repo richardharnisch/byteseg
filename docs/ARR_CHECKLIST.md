@@ -8,9 +8,10 @@ final.
 
 ## A. For every submission
 
-**A1. Limitations?** Yes: section "Limitations" (hardware, training
-compute and language coverage, dependence on the teacher, evaluation
-scope).
+**A1. Limitations?** Yes: section "Limitations" (a claim chosen after the
+test results and the scope of the measured frontier, hardware, training
+compute and language coverage, statistical scope, dependence on the
+teacher, evaluation scope).
 
 **A2. Potential risks?** Yes: "Ethical Considerations". A segmenter is a
 preprocessing tool; its main risk is silent error propagation into
