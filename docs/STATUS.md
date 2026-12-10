@@ -32,6 +32,18 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**Timing overlap (07:20 UTC, 10 Dec).** Between 07:09:48 and 07:09:51
+UTC the lead ran two short `package_model.py` commands (testing
+`--card-sections`). They overlapped the third timed repetition of
+`tool__blingfire__default__t1` in the tools timing block (D39, started
+07:05 UTC). An 11-second pytest run at about 07:10:30 UTC overlapped
+Punkt's untimed three-minute warm-up. The blingfire repetitions were
+0.03754, 0.03807 and 0.03803 s per pass, a spread of 1.4%. Even so, the
+record does not meet the idle-machine rule, so
+`retime_blingfire.sh` moves it aside as `*.invalid-<time>` and times
+blingfire again, alone, after the tools block and `frontier_t4`. No
+other CPU work of the lead runs during a timing block.
+
 **Final seeds (07:15 UTC, 10 Dec).** The desktop slept from about
 03:50 to 07:00 UTC. That was its nightly sleep, not a restart: uptime
 continued, and the WSL jobs were frozen and resumed. Progress:
