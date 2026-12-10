@@ -3,7 +3,33 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
-## Plan now (22:30 UTC, Wed 9 Dec): option A (owner decision, OWNER_ACTION_NEEDED item 7)
+## State now (14:52 UTC, Thu 10 Dec): blocked on owner decision (OWNER_ACTION_NEEDED item 8)
+
+Every unblocked workstream is done or running:
+- Final students: all three seeds have their one logged test evaluation
+  (TEST_ACCESS A13).
+- Speed: the released seed is timed at 1 and 4 threads (15.5x and 17.9x
+  the optimized SaT), and the frontier sweeps are complete (D39, at
+  batch 1).
+- Paper: frozen from `tables_config_final.json`, 4 content pages,
+  `check_numbers` 0 (also on a `git archive` export). Review rounds 1
+  and 2 are filed and every major point is resolved.
+- D29 stride check: done.
+- Release: the seed-0 package (ONNX, PyTorch weights, model card) is in
+  `~/sat-cascade-staging/release/p2-hash-t3l-s0-fp32`. The fresh-clone
+  install and reproduction pass (`results/release/`), and the release
+  checks (secrets, anonymity, privacy, numbers) pass.
+- Still running: abl-data50v (D42 rerun) on the desktop. It enters the
+  ablations table at the next freeze, or is listed as not run.
+- Blocked: the final student does not clearly beat Punkt, on which the
+  owner's option-A condition rested (item 8). The owner chooses between
+  submitting the reframed paper (recommended), a technical report, or
+  more compute.
+- Owner-only besides item 8: the ARR account and service contributor
+  (item 2), the licence and the AI-assistance wording (item 3), and
+  publication.
+
+## Plan of 22:30 UTC, Wed 9 Dec (carried out on 10 Dec): option A (owner decision, OWNER_ACTION_NEEDED item 7)
 
 **D38 (owner decision, 9 Dec 23:20 CET = 22:20 UTC): option A with the
 67 MB lookup-table student (hash, as D36 chose).** The claim is now the
