@@ -3,6 +3,47 @@
 Re-read `BRIEF.md` and this file after every reboot, resume or context
 compression. Newest entry first.
 
+## D43 carried out: reframed paper and review round 3 (16:54 UTC, 10 Dec)
+
+- **Paper** (`970f07d`, then `9058695`, `eda251b`, `9bd6ac5`):
+  - new title, abstract, introduction, results, analysis, conclusion and
+    a Limitations paragraph on the post-hoc claim;
+  - the main figure is `make_figures` figure `pareto`, with the clean
+    panel and the absolute-F1 figure in the appendix;
+  - `pareto_macros` reads the three seeds' gate and compare files and
+    `timing_d31`;
+  - the post-hoc compare against sat-3l-sm int8 comes from the logged
+    cells (`compare_frontier2.sh`; seeds -20.36, -20.19 and -20.63
+    without punctuation).
+- **Matched-slice check** (no new timing): the student's throughput was
+  taken on each tool's own slices, from the per-slice times of the same
+  runs. No tool changes side; NNSplit is 2.5 times slower and spaCy
+  senter 1.6 times faster.
+- **Review round 3.** Two reviewers ran in parallel on `970f07d`, both of
+  families other than the lead's:
+  - GLM-5.3: soundness 4, excitement 2, overall 2.5, five major issues;
+  - Mistral Large 4: soundness 4, excitement 3, overall 3.5, two major
+    issues, both also raised by GLM.
+
+  Both verified the frontier points and the test hygiene from the files.
+  Every major issue was confirmed and fixed, and none needed a new
+  experiment:
+  - "81 languages" reworded;
+  - the comparable-tools count restored (round-2 M3 had regressed);
+  - §6 retitled "What Moves the Student along the Frontier", with the
+    no-table dev comparison;
+  - the table's throughput cost reported (6.4%);
+  - WtP named in Limitations as not measured.
+
+  Filed under `docs/reviews/paper/2026-12-10_P3_round3_{glm,mistral}.md`
+  with the lead's responses.
+- **Optional, before camera-ready, not blocking:** a CPU measurement of
+  WtP (speed and test cells). This would be a new logged test evaluation
+  of a new baseline, with nothing selected.
+- **Release docs** (README, model-card sections, the staged release
+  README) restate the frontier claim, the clean-text caveat and the
+  definition of "without punctuation".
+
 ## D43 (16:21 UTC, 10 Dec): owner decision on item 8, the Pareto-frontier paper
 
 The owner answered item 8 at 16:00 CET and wrote the answer into BRIEF
@@ -2385,7 +2426,9 @@ total reaches USD 200; then ask the owner.
 | q39-final-macros | 2026-12-10 01:45 | Q39 paper macros from the final test evaluation (`final_test_macros`) | finished, accepted (`8b66296`; 74 paper tests re-run by the lead) | 0.85 |
 | q40-pytorch-weights | 2026-12-10 02:12 | Q40 PyTorch weights in the released byte package (`--byte-checkpoint`, weights-only file, parity check, model card) | finished, accepted (`09202dc`; real checkpoint parity 3.4e-7, 6 tests re-run by the lead) | 1.77 |
 | p2-paper-review | 2026-12-10 13:18 | P2 paper review round 2 (GLM-5.3, thinking high) on `5854d13` | finished, filed (`docs/reviews/paper/2026-12-10_P2_round2.md`; M1-M3 confirmed and fixed in `44170a1`, `300c85e`) | 1.56 |
-| **December total** | | | | **134.34** |
+| p3-paper-review-glm | 2026-12-10 16:38 | P3 paper review round 3, reviewer A (GLM-5.3, thinking high) on `970f07d` | finished, filed (`docs/reviews/paper/2026-12-10_P3_round3_glm.md`; M1-M5 confirmed and fixed in `eda251b`, `9bd6ac5`) | 0.92 |
+| p3-paper-review-mistral | 2026-12-10 16:38 | P3 paper review round 3, reviewer B (Mistral Large 4) on `970f07d` | finished, filed (`docs/reviews/paper/2026-12-10_P3_round3_mistral.md`; M1-M2 the same as A's M3/M5, fixed in `eda251b`) | 0.35 |
+| **December total** | | | | **135.61** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
