@@ -44,9 +44,27 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Correction and new desktop rule (07:55 UTC, 10 Dec; owner note of
+09:55 CET).** The 07:15 entry below was wrong about the night. Windows
+Update woke the desktop at 00:08 UTC (01:08 CET), inside its sleep
+window. At 00:43 to 00:45 UTC the lead relaunched the labeller,
+`seq_p2.sh` and `abl_train.sh` on it (the "Desktop restart" entry
+below), so its GPU ran loudly next to the sleeping owner until the
+owner's assistant put it back to sleep at 03:45 UTC (04:45 CET). It
+slept from then until about 07:00 UTC, when its wake timer resumed the
+frozen jobs. Lesson and rule, now in BRIEF Section 3 ("Availability"):
+nothing is started or relaunched on the desktop between 23:00 and 08:00
+CET (22:00 to 07:00 UTC), even if it answers; frozen jobs stay frozen
+until 08:00. Outside 08:00 to 22:55 CET it also sleeps after 30 minutes
+without user input. Applied now: the launchers that start desktop work
+(`seq_p2.sh`, `abl_train.sh`) are stopped by `desk_night_guard.sh` on
+codeserver at 21:50 UTC if they are still running, so that no new step
+starts in the window; the lead relaunches whatever remains after 07:00
+UTC. The codeserver watchers only read the desktop's logs.
+
 **Final seeds (07:15 UTC, 10 Dec).** The desktop slept from about
-03:50 to 07:00 UTC. That was its nightly sleep, not a restart: uptime
-continued, and the WSL jobs were frozen and resumed. Progress:
+03:45 to 07:00 UTC (see the correction above: it had been woken at
+00:08 UTC by Windows Update, not restarted by itself). Progress:
 - Seed 0 was trained and exported at 07:01 UTC; its best clean dev
   criterion was 0.9513, at step 11,000.
 - Seed 1 is training.
@@ -94,7 +112,10 @@ and conclusion were rewritten accordingly (macros from these files;
 desktop and copied here; the sha256 of all 86 files are identical. The
 t12l−base comparison ran on codeserver.
 
-**Desktop restart (00:45 UTC, 10 Dec).** The desktop's WSL restarted at
+**Desktop restart (00:45 UTC, 10 Dec).** (Corrected 07:55 UTC: this was
+a Windows Update wake at 00:08 UTC inside the desktop's sleep window; the
+relaunches below should not have been made before 07:00 UTC, see the
+correction entry above.) The desktop's WSL restarted at
 about 00:13 UTC. That was not sleep: the uptime reset. The labeller
 (`p2_label_t.sh`, 55 of 81 languages done) and `seq_p2.sh` were gone. The
 lead relaunched both at 00:43 UTC with the same arguments; labelling is

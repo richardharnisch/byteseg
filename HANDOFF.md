@@ -53,6 +53,12 @@ The final test numbers replace these in the paper once the seeds have run
   `/home/richard/sat-cascade-src`. The ablations run in the worktree
   `/home/richard/sat-cascade-abl`. It may sleep or restart:
   `scripts/desktop/drivers/` holds every driver, and each one resumes.
+  It stands in the owner's bedroom and sleeps from 23:00 to 08:00 CET
+  (22:00 to 07:00 UTC). Never start or relaunch anything on it in that
+  window, even if it answers (BRIEF Section 3); frozen jobs stay frozen
+  until 08:00 CET. Outside 08:00 to 22:55 CET it also sleeps after 30
+  minutes without user input. `desk_night_guard.sh` (scratch) stops the
+  launcher loops at 21:50 UTC.
 
 ## 3. What is running (10 Dec)
 

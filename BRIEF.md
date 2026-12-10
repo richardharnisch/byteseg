@@ -113,6 +113,12 @@ work, and expect it to be used or to reboot.
   Windows scheduled tasks under `\sat-cascade\` put it to sleep at 23:00 and
   a wake timer wakes it at 08:00. It is unreachable while asleep, and
   nothing can wake it remotely.
+- **Do not start or relaunch anything on it between 23:00 and 08:00, even
+  if it answers.** It can wake at night by accident (Windows Update did on
+  10 December at 01:08), and the owner sleeps next to it. A night wake is
+  not an opportunity: leave whatever is frozen frozen, and resume at 08:00.
+  It now also sleeps after 30 minutes without user input outside
+  08:00 to 22:55.
 - **Sleep freezes WSL; it does not kill it.** Tested 9 December: tmux, the
   Phase-1 driver, a GPU labeller (ONNX Runtime CUDA) and a CPU evaluation
   all continued after both a hibernation and a sleep, and the label units
