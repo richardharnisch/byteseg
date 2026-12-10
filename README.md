@@ -14,58 +14,59 @@ probabilities over web text in 81 languages. Those probabilities come from
 clean text and are carried over to corrupted views of the same text
 (lowercased, punctuation removed, Moses-tokenized).
 
-The student is meant for pipelines that would otherwise use a fast
-rule-based splitter. **It is not a replacement for SaT**: it is less
-accurate, especially on text without punctuation.
+The student is meant for text that may lack punctuation or casing, where
+SaT is too slow. **It is not a replacement for SaT**: it is far less
+accurate. On clean text in languages that Punkt, anySeg or razdel cover,
+those tools are faster and somewhat more accurate.
 
-The accompanying paper is "Memory, Not Compute: Distilling SaT into a Fast
-Byte-Level Sentence Segmenter" (`paper/`, ACL 2027 short-paper submission,
-anonymous). Every number in it is generated from a committed result file
+The accompanying paper is "A Byte-Level Sentence Segmenter on the
+Speed-Accuracy Frontier for Text without Punctuation" (`paper/`, ACL 2027
+short-paper submission, anonymous). Every number in it is generated from a committed result file
 (`scripts/paper/make_numbers.py`, `make_tables.py`); `check_numbers.py`
 verifies them.
 
-## Results so far
+## Results
 
-The final test results (three seeds, 81 languages, 95% CIs) are written to
-`results/final/` and `paper/tables/` by the final evaluation. Until then,
-the committed development evidence is the following.
+Test results of the final student: three seeds, 81 languages,
+one logged test evaluation per seed (`docs/TEST_ACCESS.md` A13). Macro F1
+in points, mean over the seeds; differences with the seeds' 95% CIs from a
+paired block bootstrap. Sources: `results/final/compare/`, `paper/numbers.tex`.
 
-**Accuracy.** Development data, 20 languages; each student at the
-threshold the D35 rule picks for it:
+| Text | Student | SaT `sat-3l-sm` (fp32) | Student − SaT, seed CIs |
+|---|---|---|---|
+| Clean | 82.03 | 91.47 | −9.44 (CIs −9.98 to −9.01) |
+| Without punctuation and casing | 44.72 | 65.33 | −20.61 (CIs −21.12 to −20.17) |
 
-| System | Clean F1 | F1 without punctuation |
-|---|---|---|
-| SaT `sat-3l-sm` (fp32) | 89.56 | 64.59 |
-| Byte student with hashed table | 85.04 | 52.92 |
-| Byte student without table | 81.08 | 36.58 |
+The goal of matching SaT at ten times its optimized speed was not reached.
 
-Paired differences of the table student, with 95% CIs from a block
-bootstrap:
+**Speed-accuracy frontier.** The paper's claim was adopted after the test
+results, from configurations fixed on development data. On text without
+punctuation, the student lies on the speed-accuracy Pareto frontier of
+the 18 systems measured, in every seed (`paper/figures/pareto_corrupted.json`):
+- the 9 systems faster on one thread are 36.89 to 45.97 F1 points less
+  accurate;
+- the more accurate ones are slower: SaT by 15.5 to 39.9 times and
+  nnsplit by 2.2 times (nnsplit leads by 5.7 to 6.9 points on its 9
+  languages);
+- SaT's smallest model, `sat-1l-sm` (int8), is 5.3 times slower and 2.5
+  to 2.9 points less accurate.
 
-| Difference | Clean | Without punctuation |
-|---|---|---|
-| Table student − SaT | −4.51 [−4.74, −4.24] | −11.67 [−12.09, −11.21] |
-| Table student − student without table | +3.96 [+3.70, +4.22] | +16.34 [+15.92, +16.87] |
+On clean text, anySeg, Punkt, razdel and spaCy senter are both faster and
+more accurate on their languages, by 0.8 to 5.1 points.
 
-Against the same student without the table:
-- a larger teacher (`sat-12l-sm`) changes F1 by at most 0.3 points;
-- a wider network changes it by −0.2 clean and +2.4 without punctuation;
-- a table twice as large adds at most 0.3.
-
-Sources: `results/phase1/g1/*-d35__vs__*.json`, `docs/STATUS.md` D41.
-
-**Speed.** End-to-end characters per second on the paper's laptop CPU,
-fp32 student, optimized SaT (`sat-3l-sm`, int8, best batch), D31 protocol;
-`results/speed2/timing_d31/`:
+**Speed.** End-to-end characters per second on the paper's laptop CPU
+(Intel Core i7-1195G7). The student is the fp32 seed 0; SaT is
+`sat-3l-sm`, int8, stride 256, at its best batch (`results/speed2/timing_d31/`):
 
 | Threads | SaT, optimized | Student | Speed-up |
 |---|---|---|---|
-| 1 | 6,860 | 108,164 | 15.8× |
-| 4 (all cores) | 12,575 | 220,821 | 17.6× |
+| 1 | 6,860 | 106,628 | 15.5× |
+| 4 (all cores) | 12,575 | 225,340 | 17.9× |
 
-These speeds are those of the first-round student, which has the same
-architecture and size as the final one. The final student's own timing
-replaces them in `paper/tables/speed.tex`.
+**Why it works** (development data, 20 languages,
+`results/phase1/g1/*-d35__vs__*.json`). The hashed n-gram table adds
++3.96 [+3.70, +4.22] F1 on clean text and +16.34 [+15.92, +16.87]
+without punctuation, at 0.8% more computation.
 
 ## Install and use
 
@@ -152,7 +153,9 @@ Training from scratch takes these steps; the drivers are in
 ## Limitations
 
 - The student does not reach SaT's accuracy. The gap is largest on text
-  without punctuation (about 12 F1 points on development data).
+  without punctuation: 20.6 F1 points on test, 9.4 on clean text.
+- The frontier claim was chosen after the test results. It holds for
+  the 18 systems measured on one laptop CPU at one thread.
 - Its accuracy comes from a 67 MB table. It is fast because each byte
   costs little computation, not because the model is small.
 - Speeds were measured on one laptop CPU. Other machines will give other
