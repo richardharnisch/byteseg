@@ -42,7 +42,8 @@ intended for sentence segmentation of text in the covered languages.
 text (FineWeb, FineWeb-2) that may contain names and offensive content;
 we do not release the training text, only model weights that predict
 boundary probabilities. We did not filter for offensive content beyond
-the dataset creators' own filtering. TODO: confirm in the paper.
+the dataset creators' own filtering. The paper says so in "Ethical
+Considerations", "Data and licences" (checked 10 Dec).
 
 **B5. Documentation of artifacts?** Yes: languages, domains and data
 sizes in Experimental Setup and the appendix; the model card documents
@@ -65,9 +66,32 @@ Compute). TODO: total GPU and CPU hours from the run logs. (Corrected
 plan before the desktop GPU became available.)
 
 **C2. Experimental setup and hyperparameters?** Yes: Method, Experimental
-Setup and appendix (optimizer, schedule, batch size, mixing ratios,
-selection on development data only). TODO: list the hyperparameters that
-were searched and the values chosen.
+Setup and the appendix "Training details" (optimizer, schedule, batch
+size, view mixture, gold weight, selection on development data only).
+Searched, on the development data of the 20 Phase-1 languages only
+(`docs/STATUS.md` D30 to D36, D41; `results/phase1/g1/`):
+- student compute: chosen by speed, not accuracy. Untrained pilot, 2x
+  and 4x students were timed and the 4x, the largest under the 10x
+  speed bar, was trained (D30, D32); a width-120 student at 1.56x the
+  4x's compute was then trained and compared on dev (D33), and the 4x
+  kept;
+- teacher: sat-3l-sm against sat-12l-sm targets (sat-3l-sm kept);
+- input: plain byte embeddings against added hashed byte n-gram tables
+  (2^20 x 16, orders 3/4/6/8) and a table twice as large (the first
+  table kept);
+- the decision threshold of each model, on a grid, by the rule fixed
+  in D35 before any 81-language student existed;
+- the checkpoint: the best clean development criterion, evaluated every
+  500 steps.
+Not searched: the optimizer settings (AdamW, learning rate 1e-3, the
+trainer's default since it was written), the warm-up and cosine
+schedule, batch and window size, the view mixture and the gold weight
+were set once and used for every student. The training length (12,000
+steps) was kept after the development curve of the first 4x student
+was flat from about step 6,000 (D32). The D40 ablations (clean-only
+views, 25% and 50% of the data, soft against hard targets, a deeper
+student at the same compute) and seed replicates are reported as
+analysis, not used for selection.
 
 **C3. Descriptive statistics?** Yes: 95% confidence intervals from a
 paired bootstrap (10,000 resamples over blocks of ten sentences); three
