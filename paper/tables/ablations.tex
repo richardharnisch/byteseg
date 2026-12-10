@@ -13,8 +13,6 @@
 %   results/phase1/g1/byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json  sha256=e836d3b46f8d557d0de14767b3b6b5f52904065e10fef909d668a964661f5a4d
 %   results/phase1/g1/abl-views-clean__vs__sat-3l-sm_fp32.json  sha256=c97a6f6fcac423b66286048489f77d308aa4268c157f5ae8e36e3c3cb82bdd56
 %   results/phase1/g1/abl-views-clean__vs__byte-4x-hash-t3l-d35.json  sha256=a2fa0ceb2ca41e9551d9e21e830512c19f2a21237d78413752b0d16c8c773067
-%   results/phase1/g1/abl-data25__vs__sat-3l-sm_fp32.json  sha256=c0d5dccbc923f4877448973ed68429e4ea32754e36ec72554d9209fd366a9788
-%   results/phase1/g1/abl-data25__vs__byte-4x-hash-t3l-d35.json  sha256=053c00c0045cfcd4999b685e8e6ec45c3c94532a90e2f27a434fbc7e538bbb35
 %   results/phase1/g1/abl-hard__vs__sat-3l-sm_fp32.json  sha256=23a339e5fa1acb3f21ca48bbb9888167c0d7da532a623c8a0603cf5bc4718c0c
 %   results/phase1/g1/abl-hard__vs__byte-4x-hash-t3l-d35.json  sha256=75c7c9383005c3ca9aaf0e69c05821e8b63d7aa0d59ad688817a7eec808e1ad9
 %   results/phase1/g1/abl-deep__vs__sat-3l-sm_fp32.json  sha256=6bbf4143f9a1580522f861a35ca8dab443ddf9b20f2b775a00b0688da82d28b2
@@ -25,6 +23,8 @@
 %   results/phase1/g1/rep-base-s2__vs__byte-4x-t3l-d35.json  sha256=0bc57e52c51c44e5fc069dc29116f3178e194f9ec926953381736421b817d34a
 %   results/phase1/g1/rep-hash-s1__vs__sat-3l-sm_fp32.json  sha256=c3121cc3aead6ce3151a41b77f4a68634b77ce3497c3e79e44a9e66a710c2536
 %   results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json  sha256=d589fc83beccb3ee347c2ee5228c282b8a28283fbfb5d3d83341edfac6654641
+%   results/phase1/g1/rep-hash-s2__vs__sat-3l-sm_fp32.json  sha256=04ef49f945056515b2868e07c6f739dde2482a2d34fc49cd3b127d1ca2290854
+%   results/phase1/g1/rep-hash-s2__vs__rep-base-s2.json  sha256=3788e03c949a44d349bef4772a9c2e28174f58303de692ec474da27c127c4445
 %   results/phase1/g1/p2-hash-t3l-s0-dev20__vs__sat-3l-sm_fp32.json  sha256=5e4be215d5e22f87a431c13b1253feecd0623533c0092979edadefa9b4173a90
 %   results/phase1/g1/p2-hash-t3l-s0-dev20__vs__byte-4x-hash-t3l-d35.json  sha256=c894660b76953683a7ac4115f78b17d4192c074965df7664705676051cece0ae
 %   results/phase1/g1/p2-hash-t3l-s0-int8__vs__sat-3l-sm_fp32.json  sha256=b0ade586682c13166109f8a397c06078adcdfff2eb34ae637fa74090bcfc0e34
@@ -45,12 +45,12 @@ larger teacher, sat-12l-sm (vs. no table) & 81.38 & 36.43 & $+0.30\, [+0.18, +0.
 wider network, width 120 (vs. no table) & 80.86 & 39.00 & $-0.22\, [-0.41, -0.03]$ & $+2.42\, [+2.10, +2.74]$ \\
 table twice as large & 85.25 & 53.22 & $+0.21\, [+0.04, +0.37]$ & $+0.29\, [-0.02, +0.59]$ \\
 clean-view targets only & 84.60 & 20.62 & $-0.44\, [-0.68, -0.25]$ & $-32.30\, [-33.06, -31.84]$ \\
-25\% of the training data & 83.85 & 20.03 & $-1.19\, [-1.42, -0.99]$ & $-32.89\, [-33.59, -32.42]$ \\
 0/1 teacher targets & 85.00 & 53.03 & $-0.04\, [-0.12, +0.03]$ & $+0.11\, [-0.02, +0.26]$ \\
 depth for width, 11 blocks (vs. width 120) & 82.89 & 39.37 & $+2.03\, [+1.82, +2.24]$ & $+0.37\, [+0.03, +0.72]$ \\
 no table, seed 1 (vs. seed 0) & 80.24 & 36.67 & $-0.84\, [-1.05, -0.62]$ & $+0.08\, [-0.29, +0.42]$ \\
 no table, seed 2 (vs. seed 0) & 81.26 & 36.04 & $+0.18\, [-0.05, +0.39]$ & $-0.54\, [-0.95, -0.20]$ \\
 hash, seed 1 (vs. no table, seed 1) & 84.77 & 51.79 & $+4.53\, [+4.25, +4.82]$ & $+15.13\, [+14.70, +15.67]$ \\
+hash, seed 2 (vs. no table, seed 2) & 84.97 & 52.76 & $+3.71\, [+3.45, +3.98]$ & $+16.72\, [+16.29, +17.33]$ \\
 final student, seed 0, trained on 81 languages & 83.45 & 48.71 & $-1.60\, [-1.78, -1.39]$ & $-4.21\, [-4.57, -3.86]$ \\
 final student, seed 0, 8-bit (vs. 32-bit) & 83.40 & 48.67 & $-0.04\, [-0.08, -0.01]$ & $-0.04\, [-0.10, +0.02]$ \\
 \bottomrule

@@ -361,11 +361,6 @@
       "compare_reference": "abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "25% of the training data",
-      "compare": "abl-data25__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "abl-data25__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
       "label": "0/1 teacher targets",
       "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
@@ -389,6 +384,11 @@
       "label": "hash, seed 1 (vs. no table, seed 1)",
       "compare": "rep-hash-s1__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-hash-s1__vs__rep-base-s1.json"
+     },
+     {
+      "label": "hash, seed 2 (vs. no table, seed 2)",
+      "compare": "rep-hash-s2__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "rep-hash-s2__vs__rep-base-s2.json"
      },
      {
       "label": "final student, seed 0, trained on 81 languages",
