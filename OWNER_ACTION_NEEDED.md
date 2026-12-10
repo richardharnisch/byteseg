@@ -150,13 +150,13 @@ work, the session continues with the defaults in brackets):
   model; the model card lists the data terms; the paper's ethics section
   keeps a `TODO(owner)` until you decide.]
 - **AI-assistance statement.** `paper/sections/ethics.tex` ("AI
-  assistance") and `paper/ARR_CHECKLIST.md` (item E1) say that AI
+  assistance") and `docs/ARR_CHECKLIST.md` (item E1) say that AI
   assistants wrote most of the code and drafted the text under the
   authors' direction. Confirm or edit against ACL's current policy.
 - **Public export of samples.** Whether `data/distill_pilot/` and
   `data/corpus/samples/` (short web-text excerpts) go into any public
   release. [Default: excluded.]
-- **ARR checklist.** `paper/ARR_CHECKLIST.md` holds draft answers with
+- **ARR checklist.** `docs/ARR_CHECKLIST.md` holds draft answers with
   section pointers; the session fills its `TODO(results)` items as results
   arrive.
 

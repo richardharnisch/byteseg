@@ -36,9 +36,13 @@ SaT (`results/speed2/timing_d31/`).
 
 ## Licence
 
-TODO(owner): the licence of these weights and of the package. It must be
-compatible with SaT's MIT licence and with the terms of the training
-data (`OWNER_ACTION_NEEDED.md`).
+The package code and these weights are released under the MIT licence
+(the repository's `LICENSE`, as SaT), pending the owner's confirmation
+before publication (`OWNER_ACTION_NEEDED.md` item 3). The training data
+carry their own terms: FineWeb and FineWeb-2 are ODC-By 1.0, and the
+Universal Dependencies treebanks used for the gold sentences have
+per-treebank licences, some of which exclude commercial use. The release
+includes no training text.
 
 ## Intended use and limitations
 
