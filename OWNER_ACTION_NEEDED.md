@@ -467,6 +467,16 @@ speed. The reframed paper now says this in its abstract.
 condition ("clearly more accurate than the best fast tool") for the
 final model.
 
+**What an independent reviewer thought of the reframed draft** (round 2,
+GLM-5.3, `docs/reviews/paper/2026-12-10_P2_round2.md`): soundness 3,
+excitement 2, overall 2.5 ("marginally below the acceptance threshold").
+The reviewer judged the evaluation rigorous and the reporting honest,
+with nothing spun. The weakness named was that the student is not
+clearly better than the fast tools on clean text. The three major issues
+were all in the artefact, not in the science, and they are fixed.
+Realistically, the paper is borderline: expect Findings at best rather
+than the main conference.
+
 **Options:**
 1. **(Recommended) Submit a paper reframed around what holds:** a fast
    byte-level segmenter for text with and without punctuation. It
