@@ -1,0 +1,27 @@
+{
+ "system": "fastsat:sat-3l-sm:s256:fp32",
+ "system_id": "fastsat:sat-3l-sm:s256:fp32",
+ "task": "pairs",
+ "lang": "sr",
+ "dataset": "opus100",
+ "variant": "corrupted",
+ "split": "test",
+ "threshold": 0.25,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "50093a6ad3b755331bfa3cae2e01d091f2d080f3b6e1fe97a2c84de09c5c05c4",
+ "model_files": {
+  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+   "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
+   "bytes": 427756189
+  }
+ },
+ "u": 0.7603748326639892,
+ "u_acc": 0.3152610441767068,
+ "n_pairs": 498,
+ "n_sentences": 1992,
+ "git_commit": "bab0c9afa048a62fdbb1f0e4ce49f750f93ebdf5",
+ "command_line": "scripts/final_eval/run_secondary.py --system fastsat:sat-3l-sm:s256:fp32 --task pairs --split test --threads 1 --langs sr",
+ "seconds": 7.81715085497126,
+ "segmenter_calls": 498,
+ "segmenter_chars": 36542
+}

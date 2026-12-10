@@ -1,0 +1,31 @@
+{
+ "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+ "system_id": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+ "task": "pairs",
+ "lang": "ur",
+ "dataset": "opus100",
+ "variant": "corrupted",
+ "split": "test",
+ "threshold": 0.15,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "b688da8ba654338a4d551fe43f7e11f0139638c73e61f611f2fbf3f58b4df5f9",
+ "model_files": {
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1/model.onnx": {
+   "sha256": "a7e73286a13b32f778024ab55d98ba3af4d9b355369cba9ecae3481cb12ea116",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1/student.json": {
+   "sha256": "5971b571af0350f39dc1d07c2760c982d41771a7e3c588667fc56141933740b1",
+   "bytes": 2519
+  }
+ },
+ "u": 0.6452772745145626,
+ "u_acc": 0.1843220338983051,
+ "n_pairs": 472,
+ "n_sentences": 1891,
+ "git_commit": "bab0c9afa048a62fdbb1f0e4ce49f750f93ebdf5",
+ "command_line": "scripts/final_eval/run_secondary.py --system bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 --task pairs --split test --langs ur --threads 1",
+ "seconds": 1.6824371243128553,
+ "segmenter_calls": 472,
+ "segmenter_chars": 91993
+}

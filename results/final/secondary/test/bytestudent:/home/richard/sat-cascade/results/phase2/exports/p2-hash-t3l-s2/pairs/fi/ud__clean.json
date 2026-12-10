@@ -1,0 +1,31 @@
+{
+ "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+ "system_id": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+ "task": "pairs",
+ "lang": "fi",
+ "dataset": "ud",
+ "variant": "clean",
+ "split": "test",
+ "threshold": 0.2,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl",
+ "evalset_sha256": "8e68d36f57956eca9961e2da5b0c26def94094e9bddbd07ab9554c6ab25bc5ee",
+ "model_files": {
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2/student.json": {
+   "sha256": "808ceb8fb2297787494a39b188e24afa6f5903f4f82166ee41b4417d8a2ac41a",
+   "bytes": 2517
+  }
+ },
+ "u": 0.9228613782282673,
+ "u_acc": 0.7139175257731959,
+ "n_pairs": 388,
+ "n_sentences": 1555,
+ "git_commit": "79e40975d55c87ab2f38d2b507ccf6668ff4142b",
+ "command_line": "scripts/final_eval/run_secondary.py --system bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2 --task pairs --split test --langs fi --threads 1",
+ "seconds": 0.7399353242362849,
+ "segmenter_calls": 388,
+ "segmenter_chars": 74375
+}

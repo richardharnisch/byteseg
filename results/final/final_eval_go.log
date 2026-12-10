@@ -1,0 +1,11 @@
+2026-12-10T09:32:18Z queued at 3d4a7e4
+2026-12-10T09:57:25Z seq_p2: all three seeds have their dev cells
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase2/runs/p2-hash-t3l-s0/export, sha256 checked
+p2-hash-t3l-s0 threshold 0.2 exported 0.6 dev macros {'mean': 0.6327, 'clean': 0.8193, 'sacrene': 0.446}
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase2/runs/p2-hash-t3l-s1/export, sha256 checked
+p2-hash-t3l-s1 threshold 0.15 exported 0.55 dev macros {'mean': 0.6322, 'clean': 0.8145, 'sacrene': 0.4499}
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/phase2/runs/p2-hash-t3l-s2/export, sha256 checked
+p2-hash-t3l-s2 threshold 0.2 exported 0.65 dev macros {'mean': 0.6323, 'clean': 0.8183, 'sacrene': 0.4463}
+2026-12-10T09:57:31Z waiting for scripts/ and src/ to be committed
+2026-12-10T10:12:31Z launching final_student_eval.sh hash 0 1 2 at 1f2d76277c12ef4a8e07f799506b5b45ca1888f0
+2026-12-10T10:17:34Z STOPPED by the lead (with its final_student_eval.sh, PID 607840, in pause(), before any cell): final_chain.sh (PID 508577, launched 9 Dec 23:16) had already started final_student_eval.sh hash 0 at 09:40:40; two runs on the same cells must not race

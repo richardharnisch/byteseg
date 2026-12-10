@@ -399,17 +399,33 @@ only.
 dev cells before its test evaluation. The cells existed from 09:36 UTC,
 and the check would have shown the tie before any test access. The
 test evaluation itself followed the rules: a configuration fixed on
-dev, one logged run, and nothing selected on test. Seed 0 is done.
-Seeds 1 and 2 run now as pre-registered, with results by about 13:00
-UTC; I will add them here.
+dev, one logged run, and nothing selected on test. All three seeds are
+done (11:46 UTC); the table below adds seeds 1 and 2.
+
+**All three seeds on test** (81 languages; student minus SaT or tool,
+95% CI):
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Clean, vs SaT | -9.17 [-9.32, -9.01] | -9.83 [-9.98, -9.67] | -9.33 [-9.48, -9.18] |
+| Corrupted, vs SaT | -20.58 [-20.83, -20.33] | -20.41 [-20.64, -20.17] | -20.85 [-21.12, -20.58] |
+| Clean, vs Punkt (19 languages) | -0.97 [-1.20, -0.73] | -1.74 [-1.98, -1.49] | -1.18 [-1.41, -0.94] |
+| Clean, vs anySeg (2 languages) | -1.07 [-1.81, -0.29] | -1.87 [-2.66, -1.04] | -0.78 [-1.54, +0.03] |
+
+The mean over the seeds is 82.03 F1 on clean text and 44.72 without
+punctuation, against SaT's 91.47 and 65.33. The pattern is the same in
+every seed:
+- clean text: the student beats 7 of the 14 tools and loses to the
+  other 7; against anySeg it is a tie in seed 2;
+- without punctuation: it beats every tool except nnsplit.
 
 **Why the gap.** One model of the same size spread over 81 languages
 loses about 1.6 points of clean F1 on the 20 dev languages (83.45
 against 85.04 for the 20-language student). The threshold rule costs
 another 0.3 (dev sweep).
 
-**Test results, seed 0** (81 languages; student minus the other system,
-95% CI):
+**Test results in detail, seed 0** (81 languages; student minus the
+other system, 95% CI):
 
 | Against | Languages | Clean | Without punctuation |
 |---|---|---|---|

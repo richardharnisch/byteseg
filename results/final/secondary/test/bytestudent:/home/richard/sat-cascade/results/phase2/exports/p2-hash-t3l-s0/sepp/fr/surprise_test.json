@@ -1,0 +1,51 @@
+{
+ "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+ "system_id": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+ "task": "sepp",
+ "lang": "fr",
+ "dataset": "sepp",
+ "variant": "surprise_test",
+ "split": "test",
+ "threshold": 0.2,
+ "evalset": "/home/richard/sat-cascade/data/sepp/fr/surprise_test/text.txt",
+ "evalset_sha256": "79cc572d821a541389223931ac80431a25e856ebb62db9d3a499db9eaa15eeda",
+ "model_files": {
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0/model.onnx": {
+   "sha256": "e8f3328021357541d27c85ae5736e2e7344b6ce245cfe6c9546dc237bc425241",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0/student.json": {
+   "sha256": "7621b6c28131268adf7a8ed21e8cd701eaea59ea2ad5bb4fe4f95d8dcf45a0bd",
+   "bytes": 2517
+  }
+ },
+ "official_f1": 0.43,
+ "official_precision": 0.39,
+ "official_recall": 0.47,
+ "official_support": 72156,
+ "official_report": "precision    recall  f1-score   support\n\n           0       0.96      0.95      0.96   1071755\n           1       0.39      0.47      0.43     72156\n\n    accuracy                           0.92   1143911\n   macro avg       0.68      0.71      0.69   1143911\nweighted avg       0.93      0.92      0.92   1143911",
+ "exact_f1": 0.42665130087309444,
+ "exact_precision": 0.38923045276895296,
+ "exact_recall": 0.4720328177836909,
+ "exact_tp": 34060,
+ "exact_fp": 53446,
+ "exact_fn": 38096,
+ "n_docs": 500,
+ "n_segments": 87507,
+ "n_pred_offsets": 87507,
+ "tsv_diag": {
+  "n_docs": 500,
+  "n_tokens": 1143911,
+  "n_matched_offsets": 87506,
+  "n_unmatched_offsets": 1
+ },
+ "official_scorer_seconds": 6.4579629540094174,
+ "git_commit": "98caeff7fc6d1cf467471ee3af4e3bf7786ff705",
+ "command_line": "scripts/final_eval/run_secondary.py --system bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0 --task sepp --split test --threads 1",
+ "seconds": 49.065535902191186,
+ "segmenter_calls": 500,
+ "segmenter_chars": 6251584,
+ "sepp_split_dir": "/home/richard/sat-cascade/data/sepp/fr/surprise_test",
+ "official_zip": "/home/richard/sat-cascade/data/sepp/raw/sepp_nlg_2021_data_v5.zip",
+ "official_zip_sha256": "88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c"
+}

@@ -1,0 +1,478 @@
+=== par_eval final1 queued 2026-12-10T11:06:45Z commit 0e715b07bdbbb73fe6d09c339d509f21d2d9cbd8 split test variants 'clean corrupted' workers 2 systems: bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 af/ud__clean: f1=0.9795 (0.5s, 58939 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 af/ud__corrupted: f1=0.5932 (0.4s, 57894 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 af/opus100__clean: f1=0.7545 (0.5s, 63325 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 af/opus100__corrupted: f1=0.4473 (0.5s, 61077 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 am/opus100__clean: f1=0.5016 (3.2s, 145293 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 am/opus100__corrupted: f1=0.4812 (2.5s, 124384 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/ud__clean: f1=0.6859 (2.1s, 131900 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/ud__corrupted: f1=0.4636 (2.1s, 129775 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 az/opus100__clean: f1=0.6778 (2.3s, 183776 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/opus100__clean: f1=0.6143 (1.7s, 106103 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 az/opus100__corrupted: f1=0.6029 (1.9s, 167785 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/opus100__corrupted: f1=0.3949 (1.9s, 102983 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/ersatz__clean: f1=0.8839 (2.3s, 109375 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ar/ersatz__corrupted: f1=0.3944 (1.8s, 105713 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bg/ud__clean: f1=0.9582 (1.9s, 86136 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bg/ud__corrupted: f1=0.4723 (1.7s, 83799 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bg/opus100__clean: f1=0.9310 (1.6s, 80441 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 be/ud__clean: f1=0.8165 (1.7s, 104486 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bg/opus100__corrupted: f1=0.4877 (1.5s, 77063 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 be/ud__corrupted: f1=0.3678 (1.5s, 101022 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 be/opus100__clean: f1=0.6959 (1.0s, 58628 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 be/opus100__corrupted: f1=0.4154 (1.0s, 56311 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ca/ud__clean: f1=0.9538 (2.6s, 298632 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bn/ud__clean: f1=0.9901 (0.0s, 1316 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bn/ud__corrupted: f1=0.6154 (0.0s, 1209 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ca/ud__corrupted: f1=0.3929 (2.7s, 292000 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bn/opus100__clean: f1=0.7812 (3.3s, 138846 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ca/opus100__clean: f1=0.9000 (1.0s, 96310 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ca/opus100__corrupted: f1=0.3423 (1.0s, 92900 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 bn/opus100__corrupted: f1=0.4829 (3.0s, 134803 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cy/ud__clean: f1=0.9833 (1.0s, 81475 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cy/ud__corrupted: f1=0.5859 (1.0s, 79789 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cy/opus100__clean: f1=0.6505 (0.4s, 56286 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cy/opus100__corrupted: f1=0.3549 (0.4s, 54369 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/ud__clean: f1=0.9114 (1.1s, 98016 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/ud__corrupted: f1=0.4457 (1.1s, 95789 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/opus100__clean: f1=0.7334 (1.6s, 158131 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/opus100__corrupted: f1=0.3979 (1.5s, 152850 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/ud__clean: f1=0.8522 (8.9s, 982420 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/ersatz__clean: f1=0.8948 (2.0s, 222802 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 de/ersatz__corrupted: f1=0.3964 (2.1s, 218238 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/ud__clean: f1=0.9012 (1.1s, 100727 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/ud__corrupted: f1=0.4135 (1.1s, 98143 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/opus100__clean: f1=0.9131 (1.0s, 76371 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/ud__corrupted: f1=0.3665 (8.3s, 957324 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/opus100__corrupted: f1=0.5551 (1.0s, 73745 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/opus100__clean: f1=0.8809 (1.0s, 85227 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/opus100__corrupted: f1=0.4613 (1.0s, 81616 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/ersatz__clean: f1=0.9253 (1.5s, 169081 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 cs/ersatz__corrupted: f1=0.3690 (1.5s, 164863 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 da/ud__clean: f1=0.9045 (0.5s, 53181 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 da/ud__corrupted: f1=0.4842 (0.4s, 51691 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/ersatz__clean: f1=0.9052 (8.6s, 995998 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 da/opus100__clean: f1=0.8936 (1.6s, 136537 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 da/opus100__corrupted: f1=0.4637 (1.6s, 132350 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 el/ud__clean: f1=0.9210 (1.1s, 62182 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 el/ud__corrupted: f1=0.5111 (1.1s, 61036 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 el/opus100__clean: f1=0.9147 (1.6s, 104090 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 en/ersatz__corrupted: f1=0.3402 (7.7s, 971993 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 el/opus100__corrupted: f1=0.4399 (1.5s, 100897 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eo/opus100__clean: f1=0.9101 (1.1s, 76696 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/ud__clean: f1=0.9358 (2.6s, 278482 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eo/opus100__corrupted: f1=0.4737 (1.1s, 73809 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/ud__corrupted: f1=0.3706 (2.7s, 271955 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/opus100__clean: f1=0.9019 (1.6s, 159761 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/ud__clean: f1=0.8973 (2.9s, 310551 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/opus100__corrupted: f1=0.4126 (1.5s, 155457 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/ud__corrupted: f1=0.3343 (2.8s, 302268 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/ersatz__clean: f1=0.9617 (3.1s, 372189 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/opus100__clean: f1=0.8344 (1.0s, 121649 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/opus100__corrupted: f1=0.3476 (1.0s, 117578 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 es/ersatz__corrupted: f1=0.4091 (3.1s, 363768 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/ersatz__clean: f1=0.8951 (2.0s, 231371 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 et/ersatz__corrupted: f1=0.3257 (2.0s, 225823 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eu/ud__clean: f1=0.9568 (1.6s, 158160 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eu/ud__corrupted: f1=0.3602 (1.5s, 154279 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fa/ud__clean: f1=0.9682 (2.1s, 112568 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eu/opus100__clean: f1=0.8721 (1.6s, 134148 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 eu/opus100__corrupted: f1=0.3441 (1.2s, 130152 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fa/ud__corrupted: f1=0.8170 (2.3s, 114156 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fa/opus100__clean: f1=0.5712 (1.5s, 100934 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fa/opus100__corrupted: f1=0.4254 (1.5s, 98166 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/ud__clean: f1=0.9099 (1.6s, 151304 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/ud__corrupted: f1=0.3965 (1.5s, 148144 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/ud__clean: f1=0.9437 (0.4s, 49635 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/opus100__clean: f1=0.9103 (1.0s, 106697 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/ud__corrupted: f1=0.4045 (0.4s, 48309 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/opus100__corrupted: f1=0.4190 (1.0s, 103214 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/opus100__clean: f1=0.8655 (1.6s, 175451 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/ersatz__clean: f1=0.8999 (1.6s, 186490 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/opus100__corrupted: f1=0.4071 (1.6s, 170694 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fi/ersatz__corrupted: f1=0.3744 (1.6s, 183156 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/ersatz__clean: f1=0.9449 (2.0s, 209619 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fy/opus100__clean: f1=0.7040 (0.4s, 47657 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fy/opus100__corrupted: f1=0.3810 (0.4s, 46180 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 fr/ersatz__corrupted: f1=0.4144 (2.2s, 204900 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gd/ud__clean: f1=0.7234 (0.4s, 51536 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ga/ud__clean: f1=0.8568 (0.5s, 50799 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gd/ud__corrupted: f1=0.5146 (0.4s, 49922 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ga/ud__corrupted: f1=0.4192 (0.4s, 49570 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gd/opus100__clean: f1=0.7763 (0.5s, 54028 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gd/opus100__corrupted: f1=0.4580 (0.5s, 52585 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ga/opus100__clean: f1=0.7786 (2.2s, 246887 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gu/opus100__clean: f1=0.5887 (1.6s, 55452 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ga/opus100__corrupted: f1=0.3795 (2.1s, 242448 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gu/opus100__corrupted: f1=0.5093 (1.5s, 53310 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gl/ud__clean: f1=0.9555 (0.4s, 50682 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gl/ud__corrupted: f1=0.3830 (0.4s, 49604 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gu/ersatz__clean: f1=0.8539 (2.0s, 83482 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gl/opus100__clean: f1=0.8912 (1.1s, 85734 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gl/opus100__corrupted: f1=0.3915 (1.1s, 82574 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 gu/ersatz__corrupted: f1=0.7472 (2.2s, 82103 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 he/ud__clean: f1=0.9051 (1.0s, 39334 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ha/opus100__clean: f1=0.8424 (2.1s, 192051 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 he/ud__corrupted: f1=0.3251 (1.1s, 38186 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 he/opus100__clean: f1=0.9090 (1.0s, 64246 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ha/opus100__corrupted: f1=0.2028 (1.5s, 184486 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 he/opus100__corrupted: f1=0.4689 (1.0s, 61011 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hu/ud__clean: f1=0.9171 (1.1s, 67018 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hu/ud__corrupted: f1=0.2784 (1.1s, 65394 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/ud__clean: f1=0.9277 (3.7s, 169649 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hu/opus100__clean: f1=0.9248 (1.0s, 90041 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hu/opus100__corrupted: f1=0.3591 (1.0s, 86176 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/ud__corrupted: f1=0.8779 (3.7s, 165312 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 id/ud__clean: f1=0.9472 (1.2s, 119866 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 id/ud__corrupted: f1=0.3449 (1.2s, 117432 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/opus100__clean: f1=0.5953 (3.3s, 140685 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 id/opus100__clean: f1=0.9099 (1.0s, 85593 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 id/opus100__corrupted: f1=0.3878 (1.0s, 82437 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/opus100__corrupted: f1=0.5025 (3.0s, 136421 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/ersatz__clean: f1=0.8939 (6.0s, 296553 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 is/ud__clean: f1=0.8682 (6.4s, 679862 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hi/ersatz__corrupted: f1=0.7380 (6.2s, 291137 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 is/ud__corrupted: f1=0.3141 (6.4s, 663039 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 is/opus100__clean: f1=0.9446 (1.0s, 70120 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hy/ud__clean: f1=0.9346 (1.1s, 61155 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 is/opus100__corrupted: f1=0.4755 (1.0s, 67569 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hy/ud__corrupted: f1=0.4272 (1.1s, 59406 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/ud__clean: f1=0.9411 (0.5s, 21328 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/ud__corrupted: f1=0.6748 (0.5s, 19967 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/opus100__clean: f1=0.6058 (1.0s, 31684 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hy/opus100__clean: f1=0.7902 (3.7s, 234731 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/opus100__corrupted: f1=0.5320 (1.1s, 30161 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/ersatz__clean: f1=0.8176 (1.7s, 50628 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 hy/opus100__corrupted: f1=0.5065 (3.2s, 225877 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ja/ersatz__corrupted: f1=0.5061 (1.5s, 46157 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ig/opus100__clean: f1=0.7416 (1.0s, 54571 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/ud__clean: f1=0.9746 (1.0s, 59595 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ig/opus100__corrupted: f1=0.3014 (1.0s, 53498 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/ud__corrupted: f1=0.7317 (1.0s, 57507 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/opus100__clean: f1=0.7331 (0.9s, 47803 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 it/ud__clean: f1=0.9503 (0.4s, 53360 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 it/ud__corrupted: f1=0.3884 (0.4s, 52164 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/opus100__corrupted: f1=0.5093 (1.0s, 46082 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/ersatz__clean: f1=0.9098 (1.6s, 106284 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 it/opus100__clean: f1=0.8431 (1.7s, 146292 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kk/ersatz__corrupted: f1=0.5735 (1.6s, 104184 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 it/opus100__corrupted: f1=0.3395 (1.6s, 141468 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kn/opus100__clean: f1=0.4465 (0.5s, 24300 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 kn/opus100__corrupted: f1=0.4596 (0.5s, 23546 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ka/opus100__clean: f1=0.8004 (1.8s, 65510 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ka/opus100__corrupted: f1=0.2810 (1.5s, 62590 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ku/opus100__clean: f1=0.6264 (1.6s, 97947 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ku/opus100__corrupted: f1=0.3729 (1.6s, 108097 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 km/opus100__clean: f1=0.2687 (2.3s, 88066 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 km/opus100__corrupted: f1=0.0663 (2.2s, 82406 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 la/ud__clean: f1=0.9100 (1.7s, 173489 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 la/ud__corrupted: f1=0.5850 (1.7s, 169219 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 km/ersatz__clean: f1=0.8784 (6.0s, 230286 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/ud__clean: f1=0.9383 (2.6s, 215012 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/ud__corrupted: f1=0.3261 (2.2s, 207957 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 km/ersatz__corrupted: f1=0.2230 (6.1s, 226825 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/opus100__clean: f1=0.7931 (2.7s, 241633 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/opus100__corrupted: f1=0.3208 (1.9s, 234534 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ko/ud__clean: f1=0.9911 (2.1s, 108098 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/ersatz__clean: f1=0.9048 (2.5s, 242440 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ko/ud__corrupted: f1=0.9677 (2.0s, 104791 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lv/ersatz__corrupted: f1=0.3508 (2.0s, 235920 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ko/opus100__clean: f1=0.7378 (1.0s, 41160 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ko/opus100__corrupted: f1=0.6519 (0.9s, 39742 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mk/opus100__clean: f1=0.9087 (1.7s, 103752 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ky/opus100__clean: f1=0.7130 (1.3s, 47350 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mk/opus100__corrupted: f1=0.4181 (1.9s, 100084 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ky/opus100__corrupted: f1=0.4538 (1.3s, 45987 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mr/ud__clean: f1=0.9438 (0.0s, 1748 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mr/ud__corrupted: f1=0.6522 (0.0s, 1644 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/ud__clean: f1=0.8941 (1.2s, 66379 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mr/opus100__clean: f1=0.8710 (1.8s, 64514 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/ud__corrupted: f1=0.3467 (1.2s, 64168 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mr/opus100__corrupted: f1=0.7812 (1.9s, 62318 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/opus100__clean: f1=0.7799 (2.5s, 224393 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mt/ud__clean: f1=0.8893 (0.5s, 58060 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mt/ud__corrupted: f1=0.3631 (0.5s, 56417 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/opus100__corrupted: f1=0.3249 (2.2s, 217606 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/ersatz__clean: f1=0.8246 (1.6s, 128657 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mt/opus100__clean: f1=0.7159 (2.7s, 280516 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 lt/ersatz__corrupted: f1=0.3036 (1.7s, 124992 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mt/opus100__corrupted: f1=0.3137 (2.8s, 271327 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mg/opus100__clean: f1=0.8231 (2.8s, 278917 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ne/opus100__clean: f1=0.5830 (1.1s, 51995 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ne/opus100__corrupted: f1=0.5443 (1.1s, 50419 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 mg/opus100__corrupted: f1=0.3142 (2.7s, 273497 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 no/ud__clean: f1=0.9543 (1.6s, 160615 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 no/ud__corrupted: f1=0.4997 (1.7s, 157246 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ml/opus100__clean: f1=0.8066 (2.4s, 92208 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 no/opus100__clean: f1=0.9468 (1.1s, 70759 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 no/opus100__corrupted: f1=0.5587 (1.1s, 68035 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ml/opus100__corrupted: f1=0.5736 (2.4s, 91818 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ms/opus100__clean: f1=0.8933 (1.2s, 86596 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/ud__clean: f1=0.9224 (2.4s, 195806 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ms/opus100__corrupted: f1=0.4173 (1.2s, 83577 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/ud__corrupted: f1=0.3588 (2.6s, 190275 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/opus100__clean: f1=0.9169 (1.1s, 92006 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/opus100__corrupted: f1=0.4511 (1.2s, 88550 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 my/opus100__clean: f1=0.4971 (2.6s, 86198 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/ersatz__clean: f1=0.8716 (1.2s, 112340 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pl/ersatz__corrupted: f1=0.3063 (1.0s, 109434 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 my/opus100__corrupted: f1=0.4774 (2.2s, 84109 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 nl/ud__clean: f1=0.9034 (1.0s, 65725 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pt/ud__clean: f1=0.9216 (1.5s, 135651 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 nl/ud__corrupted: f1=0.4221 (0.5s, 64388 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 nl/opus100__clean: f1=0.9204 (1.1s, 88891 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pt/ud__corrupted: f1=0.3636 (1.5s, 132056 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 nl/opus100__corrupted: f1=0.5417 (1.1s, 85812 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pt/opus100__clean: f1=0.9012 (1.7s, 139641 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pt/opus100__corrupted: f1=0.3993 (1.6s, 135538 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pa/opus100__clean: f1=0.5318 (1.1s, 38506 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 pa/opus100__corrupted: f1=0.5153 (1.2s, 37010 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/ud__clean: f1=0.8185 (1.2s, 53154 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/ud__corrupted: f1=0.4076 (1.1s, 50782 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ps/opus100__clean: f1=0.5363 (0.4s, 28755 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ps/opus100__corrupted: f1=0.4925 (0.4s, 27843 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ps/ersatz__clean: f1=0.8820 (4.1s, 249642 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/opus100__clean: f1=0.7042 (5.4s, 348341 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ps/ersatz__corrupted: f1=0.6377 (4.0s, 243543 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/opus100__corrupted: f1=0.3431 (5.4s, 341127 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/ersatz__clean: f1=0.8808 (1.4s, 107670 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/ud__clean: f1=0.8268 (1.0s, 98194 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/ud__corrupted: f1=0.3139 (1.0s, 95117 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ru/ersatz__corrupted: f1=0.3642 (1.5s, 104736 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/opus100__clean: f1=0.8966 (0.9s, 88626 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/opus100__corrupted: f1=0.3631 (0.9s, 85141 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sk/ud__clean: f1=0.9118 (1.0s, 76436 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sk/ud__corrupted: f1=0.4176 (1.1s, 74761 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/ersatz__clean: f1=0.9025 (2.6s, 266375 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sk/opus100__clean: f1=0.9064 (1.0s, 112747 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sk/opus100__corrupted: f1=0.4379 (1.2s, 108693 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ro/ersatz__corrupted: f1=0.2778 (2.9s, 260419 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sq/ud__clean: f1=1.0000 (0.1s, 5331 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sq/ud__corrupted: f1=0.5688 (0.0s, 5246 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sq/opus100__clean: f1=0.8985 (1.7s, 125648 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 si/opus100__clean: f1=0.7976 (1.7s, 70849 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sq/opus100__corrupted: f1=0.3497 (1.6s, 121840 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 si/opus100__corrupted: f1=0.5409 (1.5s, 69306 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sv/ud__clean: f1=0.9212 (1.4s, 90503 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sv/ud__corrupted: f1=0.4920 (1.2s, 88561 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sl/ud__clean: f1=0.9292 (2.0s, 140352 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sv/opus100__clean: f1=0.9150 (1.1s, 119597 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sl/ud__corrupted: f1=0.3691 (1.7s, 136710 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sv/opus100__corrupted: f1=0.5013 (1.2s, 116381 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sl/opus100__clean: f1=0.9168 (1.1s, 86528 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sl/opus100__corrupted: f1=0.4079 (1.0s, 82758 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 te/opus100__clean: f1=0.7354 (1.1s, 53616 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 te/opus100__corrupted: f1=0.5854 (1.0s, 51495 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sr/ud__clean: f1=0.8960 (1.0s, 66994 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sr/ud__corrupted: f1=0.2973 (1.0s, 65594 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sr/opus100__clean: f1=0.9364 (0.9s, 76187 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 sr/opus100__corrupted: f1=0.4122 (1.0s, 73078 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 th/ud__clean: f1=0.6274 (2.6s, 99964 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/ud__clean: f1=0.9114 (0.3s, 14152 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/ud__corrupted: f1=0.7836 (0.3s, 13952 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 th/ud__corrupted: f1=0.5934 (2.8s, 117690 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/opus100__clean: f1=0.5470 (2.2s, 100407 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 th/opus100__clean: f1=0.6645 (1.6s, 69117 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/opus100__corrupted: f1=0.4415 (2.3s, 96713 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 th/opus100__corrupted: f1=0.6263 (2.2s, 82694 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/ersatz__clean: f1=0.8599 (3.0s, 119808 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uk/ud__clean: f1=0.8759 (1.7s, 100090 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uk/ud__corrupted: f1=0.3614 (1.8s, 96947 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ta/ersatz__corrupted: f1=0.7528 (2.8s, 117803 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uk/opus100__clean: f1=0.8921 (1.7s, 84177 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uk/opus100__corrupted: f1=0.4518 (1.8s, 80352 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tg/opus100__clean: f1=0.8049 (2.4s, 126791 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tg/opus100__corrupted: f1=0.4604 (2.0s, 122060 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uz/opus100__clean: f1=0.6904 (2.6s, 159781 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/ud__clean: f1=0.9477 (1.1s, 59677 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/ud__corrupted: f1=0.6390 (0.5s, 57915 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 uz/opus100__corrupted: f1=0.3025 (2.6s, 153715 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/opus100__clean: f1=0.9325 (1.0s, 79046 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/opus100__corrupted: f1=0.6052 (1.0s, 76320 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 xh/opus100__clean: f1=0.8372 (1.6s, 159269 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 xh/opus100__corrupted: f1=0.3240 (1.5s, 156190 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/ersatz__clean: f1=0.8657 (3.2s, 355548 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/ud__clean: f1=0.9758 (0.4s, 19235 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/ud__corrupted: f1=0.2746 (0.4s, 17503 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 tr/ersatz__corrupted: f1=0.6314 (3.2s, 348574 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/opus100__clean: f1=0.6527 (2.2s, 80416 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ur/ud__clean: f1=0.9514 (1.1s, 67776 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/opus100__corrupted: f1=0.2596 (2.1s, 73518 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ur/ud__corrupted: f1=0.8381 (1.1s, 67074 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/ersatz__clean: f1=0.8751 (2.5s, 103569 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ur/opus100__clean: f1=0.5107 (3.2s, 187649 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zh/ersatz__corrupted: f1=0.2775 (2.6s, 92686 chars)
+cells: 6 evaluated, 0 skipped, 0 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== w1 bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 shard done 2026-12-10T11:12:58Z
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 ur/opus100__corrupted: f1=0.4586 (2.7s, 183809 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 vi/ud__clean: f1=0.8964 (0.9s, 55985 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 vi/ud__corrupted: f1=0.3713 (0.9s, 52624 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 vi/opus100__clean: f1=0.9206 (0.9s, 74924 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 vi/opus100__corrupted: f1=0.3878 (0.9s, 72322 chars)
+cells: 4 evaluated, 0 skipped, 2 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 yi/opus100__clean: f1=0.5553 (0.3s, 26549 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 yi/opus100__corrupted: f1=0.5721 (0.3s, 25947 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zu/opus100__clean: f1=0.7601 (0.4s, 55502 chars)
+[done] bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 zu/opus100__corrupted: f1=0.3393 (0.4s, 54044 chars)
+cells: 2 evaluated, 0 skipped, 4 missing
+test-set access log: /home/richard/sat-cascade/results/final/TEST_LOG.jsonl
+=== w0 bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 shard done 2026-12-10T11:13:11Z
+=== par_eval final1 all workers ended 2026-12-10T11:13:11Z

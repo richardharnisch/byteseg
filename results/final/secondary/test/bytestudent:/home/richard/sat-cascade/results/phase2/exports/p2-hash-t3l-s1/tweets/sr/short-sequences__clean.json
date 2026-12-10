@@ -1,0 +1,34 @@
+{
+ "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+ "system_id": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+ "task": "tweets",
+ "lang": "sr",
+ "dataset": "short-sequences",
+ "variant": "clean",
+ "split": "test",
+ "threshold": 0.15,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sr/short-sequences.jsonl",
+ "evalset_sha256": "cf2f4e144503aa4541518df47b91a34f1d641c18b9d7a5a614e95bc1681b98cb",
+ "model_files": {
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1/model.onnx": {
+   "sha256": "a7e73286a13b32f778024ab55d98ba3af4d9b355369cba9ecae3481cb12ea116",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1/student.json": {
+   "sha256": "5971b571af0350f39dc1d07c2760c982d41771a7e3c588667fc56141933740b1",
+   "bytes": 2519
+  }
+ },
+ "f1": 0.8852291516354018,
+ "recall": 0.9746527777777777,
+ "precision": 0.838733878968254,
+ "length": 122.52604166666667,
+ "acc": 0.5989583333333334,
+ "n_documents": 192,
+ "n_sentences": 486,
+ "git_commit": "169183166207e5b9d7aaf96b44b980e95265b739",
+ "command_line": "scripts/final_eval/run_secondary.py --system bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1 --task tweets --split test --threads 1",
+ "seconds": 0.35909090284258127,
+ "segmenter_calls": 192,
+ "segmenter_chars": 23333
+}

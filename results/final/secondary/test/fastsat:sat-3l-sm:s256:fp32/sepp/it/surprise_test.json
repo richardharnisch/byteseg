@@ -1,0 +1,47 @@
+{
+ "system": "fastsat:sat-3l-sm:s256:fp32",
+ "system_id": "fastsat:sat-3l-sm:s256:fp32",
+ "task": "sepp",
+ "lang": "it",
+ "dataset": "sepp",
+ "variant": "surprise_test",
+ "split": "test",
+ "threshold": 0.25,
+ "evalset": "/home/richard/sat-cascade/data/sepp/it/surprise_test/text.txt",
+ "evalset_sha256": "ceb6725f49fd023a2f098f6dd2ee81f0821674996aa206382b16c88f1cfda3b1",
+ "model_files": {
+  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+   "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
+   "bytes": 427756189
+  }
+ },
+ "official_f1": 0.59,
+ "official_precision": 0.48,
+ "official_recall": 0.78,
+ "official_support": 70459,
+ "official_report": "precision    recall  f1-score   support\n\n           0       0.98      0.93      0.96    914989\n           1       0.48      0.78      0.59     70459\n\n    accuracy                           0.92    985448\n   macro avg       0.73      0.86      0.78    985448\nweighted avg       0.95      0.92      0.93    985448",
+ "exact_f1": 0.5931174524044867,
+ "exact_precision": 0.4771680222658242,
+ "exact_recall": 0.7835053009551655,
+ "exact_tp": 55205,
+ "exact_fp": 60488,
+ "exact_fn": 15254,
+ "n_docs": 500,
+ "n_segments": 115701,
+ "n_pred_offsets": 115701,
+ "tsv_diag": {
+  "n_docs": 500,
+  "n_tokens": 985448,
+  "n_matched_offsets": 115693,
+  "n_unmatched_offsets": 8
+ },
+ "official_scorer_seconds": 15.104392035980709,
+ "git_commit": "16df1d1e4231b1f3a1de4ebe2e0aa985b9f55fc7",
+ "command_line": "scripts/final_eval/run_secondary.py --system fastsat:sat-3l-sm:s256:fp32 --task sepp --split test --threads 1",
+ "seconds": 7821.657510950783,
+ "segmenter_calls": 500,
+ "segmenter_chars": 5751076,
+ "sepp_split_dir": "/home/richard/sat-cascade/data/sepp/it/surprise_test",
+ "official_zip": "/home/richard/sat-cascade/data/sepp/raw/sepp_nlg_2021_data_v5.zip",
+ "official_zip_sha256": "88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c"
+}
