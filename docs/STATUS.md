@@ -44,6 +44,18 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Frontier edge (08:55 UTC, 10 Dec, before any batch-1 timing).** The
+4-thread batch sweep (D39, 08:00 to 08:50 UTC, bench10clean) put
+sat-1l-sm and sat-3l int8pc at their best with batch 2, the sweep's
+smallest batch: 45,176 and 15,064 chars/s, against 44,799 and 14,532 at
+batch 4. D39 says an edge optimum extends the sweep, so
+`frontier_edge.sh` sweeps batch 1 at 4 threads (preset
+`frontier-t4sweep-edge`). `frontier-t4` then times the best batch on
+bench12clean if the best batch changes. The ablation macros
+(`make_numbers.ablation_macros`) are added now, before any ablation
+result. They emit only the comparisons whose files exist, so a run that
+does not finish is "not run" (D41).
+
 **Ablations restarted; tool re-timing (08:20 UTC, 10 Dec).**
 - Ablation failures: `abl-views-clean`, `abl-deep` and `rep-base-s1`
   failed at start (07:58 to 08:04 UTC). The ablation worktree
