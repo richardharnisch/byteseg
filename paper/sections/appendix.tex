@@ -48,7 +48,11 @@ SaT runs at the batch size with the smallest median time in a sweep over
 batch sizes for its precision and thread count; the sweep brackets the
 chosen batch size from both sides or, where batch 1 was fastest, starts
 there. The sweeps time the ten slices without Chinese and Japanese; the
-reported throughput comes from separate runs on all twelve. Both systems use ONNX Runtime with
+reported throughput comes from separate runs on all twelve. The 8-bit
+version of the student (dynamic quantization) changes its development F1
+by \IntEightDevClean{} on clean text and \IntEightDevNoisy{} without
+punctuation but runs slower than the 32-bit model
+(Table~\ref{tab:speed}). Both systems use ONNX Runtime with
 one intra-operator thread per requested thread, one inter-operator
 thread and all graph optimizations. The common tools are timed on one
 thread on the slices of the languages they support, counting only the

@@ -35,11 +35,8 @@ of the \TestToolsComparableCount{} not trained on the test treebanks). It is les
 the other \TestToolsLoseClean{} in at least one seed
 (\TestToolsLoseCleanNames{}), by \TestToolsLoseCleanGapMin{} to
 \TestToolsLoseCleanGapMax{} points (seed means) on their own, smaller
-sets of languages; Stanza, UDPipe and spaCy's
-statistical model were trained on earlier releases of the test treebanks
-(Appendix~\ref{app:baselines}).
-% CHECK at freeze: the names above must be a subset of
-% \TestToolsLoseCleanNames (results/final/compare/tools/*__tools_gate.json).
+sets of languages; three of them were trained on earlier releases of
+the test treebanks (Appendix~\ref{app:baselines}).
 Without punctuation and casing most tools find almost no boundaries: the student beats \TestToolsBeatCorr{} tools by
 at least \TestToolsBeatCorrMarginMin{} points, and only
 \TestToolsLoseCorrNames{} is more accurate there. On the SEPP-NLG surprise

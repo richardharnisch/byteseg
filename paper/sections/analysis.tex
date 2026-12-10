@@ -30,19 +30,20 @@ large change clean F1 by \DevTeacherTwelveGainClean{},
 (Table~\ref{tab:ablations}).
 The clean gap to SaT shrinks from \DevBaseCleanDiff{} to
 \DevHashCleanDiff{} points but does not close. These intervals cover
-only the sampled sentences: a second run of the plain byte student with
-another seed differs from the first by \RepBaseOneClean{} points on
-clean text (\RepBaseOneCleanLo{} to \RepBaseOneCleanHi{}), more than the
-larger teacher, the wider network or the larger table change it. Training
+only the sampled sentences; with two more seeds of both students the
+table's gain is \RepHashGainMinClean{} to \RepHashGainMaxClean{} on clean
+text and \RepHashGainMinNoisy{} to \RepHashGainMaxNoisy{} without
+punctuation, while a second seed alone moves the plain student's clean F1
+by \RepBaseOneClean{}, more than the larger teacher, the wider network or
+the larger table. Training
 only on the clean view of each window changes F1 by \AblViewsClean{}
 points on clean text and by \AblViewsNoisy{} without punctuation
 (\AblViewsNoisyLo{} to \AblViewsNoisyHi{}): the corrupted views carry
-the student's accuracy there. Trading width for depth, with
-\AblDeepBlocks{} blocks of width \AblDeepWidth{} instead of the wider
-network's \WideBlocks{} at \AblDeepMacPct\% computation, changes F1 by
-\AblDeepClean{} and \AblDeepNoisy{} points (Table~\ref{tab:ablations}).
+the student's accuracy there. With \AblDeepBlocks{} blocks of width
+\AblDeepWidth{} instead of \WideBlocks{} of width \WideWidth{}
+(\AblDeepMacPct\% computation), F1 changes by \AblDeepClean{} and
+\AblDeepNoisy{} points (Table~\ref{tab:ablations}).
 Trained on all \FinalNumLangs{} languages, the table student changes F1
 on the \DevNumLangs{} development languages by \CoverageDevClean{}
 points on clean text (\CoverageDevCleanLo{} to \CoverageDevCleanHi{})
-and by \CoverageDevNoisy{} without punctuation; its 8-bit version
-differs from it by \IntEightDevClean{} and \IntEightDevNoisy{}.
+and by \CoverageDevNoisy{} without punctuation.
