@@ -48,7 +48,41 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 prlimit --as=8589934592 \
   only - numerics are identical - and the suite passes the cap with it.
 - `-rf -rs` lists every failure and skip; `-q` keeps the output compact.
 
-## Run time (codeserver, 8 Dec 2026, with another evaluation job running)
+## Process layout (since 10 Dec 2026)
+
+The `.venv` part runs as one pytest process for all files except four
+model-heavy files, which run in a pytest process each:
+`tests/test_fastinfer.py`, `tests/test_distill0.py`,
+`tests/test_segmenter.py` and `tests/test_sat_windows.py`
+(`HEAVY_FILES` in the script). Within one long process, wtpsplit and
+torch keep the address space that earlier modules used. After
+`tests/test_fastinfer.py` this was about 2.6 GB resident and 3.9 GB of
+address space. `test_segmenter.py`'s s1 parity test adds a peak of about
+4.2 GB, so on 10 Dec the single process crossed the 8 GiB cap: ONNX
+Runtime aborted in `Segmenter.__init__`. The numbers come from a pytest
+plugin that recorded VmSize, VmPeak and VmRSS after every test, kept in
+`~/sat-cascade-staging/drafts/vmtrack_2026-12-10.tsv`. Each heavy file
+passes alone under the same cap.
+
+`tests/test_build_p1_corpus.py::test_resume_after_kill_continues_unfinished_languages`
+kills its driver at a fixed delay after two samplers start. It failed
+once under heavy machine load (10 Dec, nice 19, with an evaluation job
+running), and it passes alone and in the run below.
+
+## Run time (codeserver, 10 Dec 2026, an evaluation job running)
+
+| process | tests | time |
+|---|---|---|
+| `.venv`, all other files | 955 passed, 4 skipped | 2,076 s |
+| `.venv` `test_distill0.py` | 34 passed | 42 s |
+| `.venv` `test_fastinfer.py` | 62 passed | 915 s |
+| `.venv` `test_sat_windows.py` | 8 passed | 45 s |
+| `.venv` `test_segmenter.py` | 12 passed | 1,259 s |
+| `envs/corpus` (3 corpus files) | 39 passed | 100 s |
+
+The whole suite took about 75 minutes (`scripts/run_all_tests.sh`, exit 0).
+
+## Earlier run time (codeserver, 8 Dec 2026, with another evaluation job running)
 
 | environment | tests | time |
 |---|---|---|

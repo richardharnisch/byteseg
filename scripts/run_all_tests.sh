@@ -56,7 +56,15 @@ done
 # the test files of each environment, in the run order for this invocation
 sort_cmd="sort"        # default: ascending file order (pytest's own)
 [ "$REVERSE" = 1 ] && sort_cmd="sort -r"
-venv_files="$(ls tests/test_*.py | $sort_cmd)"
+# model-heavy files that load several SaT / subword-student models run in
+# their own pytest process each: within one long process the address
+# space they and earlier modules retain (wtpsplit/torch, ~2.6 GB RSS and
+# ~3.9 GB VmSize after test_fastinfer.py) plus test_segmenter.py's s1
+# parity peak (+4.2 GB) crossed the 8 GiB cap on 10 Dec (abort in
+# Segmenter.__init__; measured per test with a VmSize/VmPeak/VmRSS
+# plugin). Each passes alone under the same cap.
+HEAVY_FILES="tests/test_fastinfer.py tests/test_distill0.py tests/test_segmenter.py tests/test_sat_windows.py"
+venv_files="$(ls tests/test_*.py | $sort_cmd | grep -v -x -F -f <(printf '%s\n' $HEAVY_FILES))"
 corpus_files="$(printf '%s\n' \
   tests/test_build_p1_corpus.py tests/test_corpus.py tests/test_devsets.py \
   | $sort_cmd)"
@@ -103,6 +111,9 @@ run_env() {  # run_env <name> <python> <logbase> <files...>
 if [ -z "$ONLY" ] || [ "$ONLY" = "venv" ]; then
   # shellcheck disable=SC2086  # venv_files is a plain word list
   run_env "main .venv (tests/)" "$VENV_PY" "venv" $venv_files
+  for f in $(printf '%s\n' $HEAVY_FILES | $sort_cmd); do
+    run_env ".venv $(basename "$f")" "$VENV_PY" "venv_$(basename "$f" .py)" "$f"
+  done
 fi
 if [ -z "$ONLY" ] || [ "$ONLY" = "corpus" ]; then
   # shellcheck disable=SC2086
