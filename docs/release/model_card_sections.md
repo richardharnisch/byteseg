@@ -28,11 +28,34 @@ data. The full list is in `results/phase2/label_plan.json`.
 
 ## Accuracy
 
-TODO(lead, final results): the test macro F1 of this seed and its
-difference to SaT `sat-3l-sm` (fp32), with 95% CIs, on clean and
-corrupted text (`results/final/compare/p2-hash-t3l-s<k>__vs__sat-3l-sm_fp32.json`);
-the best common tool; the speed on 1 and 4 threads against the optimized
-SaT (`results/speed2/timing_d31/`).
+This is seed 0 (`p2-hash-t3l-s0`) of the paper's final student. The
+numbers below are its one logged test evaluation on SaT's benchmark: 81
+languages; Universal Dependencies, OPUS-100 and Ersatz; macro F1 in
+points. The decision threshold is 0.20, chosen on development data.
+
+| Text | This model | SaT `sat-3l-sm` (fp32) | Difference [95% CI] |
+|---|---|---|---|
+| Clean | 82.30 | 91.47 | -9.17 [-9.32, -9.01] |
+| Without punctuation and casing | 44.75 | 65.33 | -20.58 [-20.83, -20.33] |
+
+Source: `results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json`
+(paired block bootstrap, 10,000 resamples).
+
+Against 14 common segmenters, each compared on the languages it
+supports (`results/final/compare/tools/p2-hash-t3l-s0__tools_gate.md`):
+- Clean text: this model is more accurate than 7 of them and less
+  accurate than 7, by 0.9 to 3.4 points.
+- Without punctuation: it is more accurate than every tool except
+  nnsplit, which leads by 5.7 points on nnsplit's 9 languages.
+
+Speed, end to end, measured on an Intel Core i7-1195G7
+(`results/speed2/timing_d31/`):
+- 1 thread: 106,628 characters per second, 15.5 times SaT `sat-3l-sm`
+  optimized for speed (stride 256, 8-bit, best batch size).
+- 4 threads: 225,340 characters per second, 17.9 times.
+
+On development data, the 8-bit version of this model differs from it by
+-0.04 F1 points, and its file is 17 MB instead of 68 MB.
 
 ## Licence
 

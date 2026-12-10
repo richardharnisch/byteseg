@@ -225,8 +225,11 @@ def byte_model_card(cfg_doc: dict) -> str:
     rec = cfg_doc.get("threshold_selection") or {}
     selection_rows = (
         f"\n| threshold selection record | {rec.get('rule', 'recorded in student.json / config.json')} |"
-        f"\n| selection sweep / mean | `{rec.get('sweep', 'n/a')}` / "
-        f"{float(rec.get('mean', 0.0)):.4f} |"
+        # the sweep's file name only (an absolute path would name the
+        # training machine's user), and the selected mean of the record
+        f"\n| selection sweep / selected dev macro F1 (mean of clean and "
+        f"corrupted) | `{Path(str(rec.get('sweep', 'n/a'))).name}` / "
+        f"{100 * float((rec.get('selected_macros') or {}).get('mean', rec.get('mean', 0.0))):.2f} |"
         if rec else
         "\n| threshold selection record | none in the source export |")
     # the PyTorch weights section: only when --byte-checkpoint packaged
@@ -473,6 +476,11 @@ def package_byte(args, out: Path) -> None:
 
     threshold = float(doc["threshold"])
     threshold_source = str(doc.get("threshold_source", "student.json"))
+    sel = doc.get("threshold_selection") or {}
+    if sel and "selected" in sel and abs(float(sel["selected"]) - threshold) < 1e-12:
+        # apply_threshold.py rewrites threshold but leaves the exporter's
+        # threshold_source; the selection record is the real source
+        threshold_source = "selected on development data (threshold_selection)"
     if args.threshold is not None:
         threshold, threshold_source = float(args.threshold), "argument"
 
