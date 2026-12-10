@@ -44,6 +44,37 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Codeserver jobs queued (08:05 UTC, 10 Dec; dev data only, before any
+of their results).**
+- `cpu_job.sh` (scratch) runs a command of the lead or a subagent only
+  outside timing blocks and registers its PID. `paper_timing.sh` (swapped
+  atomically; the running tools block keeps its old copy) sets its stop
+  file under the same lock, waits for registered commands before
+  measuring, and runs one block at a time (`timing.lock`), because
+  several queued launchers start blocks today.
+- `stride_dev3.sh`: D29's stride check (sat-3l-sm int8pc at strides 64
+  and 128, 20 Phase-1 dev languages) now runs beside the SaT secondary
+  test references instead of after them (accuracy jobs may share the
+  machine, BRIEF Section 6). It pauses during timing.
+- `abl_pull_compare.sh`: as each D40/D41 desktop run finishes, it copies
+  the run's dev cells and runs the paired comparison with its reference
+  at the D35 threshold. The references:
+  - `abl-views-clean`, `abl-data25`, `abl-data50` and `abl-hard`
+    against byte-4x-hash-t3l-d35;
+  - `abl-deep` against byte-w120-t3l-d35;
+  - `rep-hash-s<k>` against `rep-base-s<k>`;
+  - each replicate against its seed-0 student.
+- `int8_dev.sh` (D40 item 4, D39): the seed-0 checkpoint is re-exported
+  with `--int8`, and int8 and fp32 dev cells are compared on the 20
+  Phase-1 languages at the final export's threshold. Per D39, the int8
+  student is timed only if its dev F1 stays within 0.1 of fp32.
+  Otherwise fp32 is the reported student. The checkpoint is kept in
+  `~/sat-cascade-staging/ckpt/` for the release's PyTorch weights.
+- The ablation table's final config will name the D35-rule compare
+  files (`*-d35__vs__*`, D41) instead of the exported-threshold ones. It
+  will be edited when those files exist, because `--check-inputs` needs
+  them.
+
 **Correction and new desktop rule (07:55 UTC, 10 Dec; owner note of
 09:55 CET).** The 07:15 entry below was wrong about the night. Windows
 Update woke the desktop at 00:08 UTC (01:08 CET), inside its sleep
