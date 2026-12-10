@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# abl_train.sh (D40, D41): the D18 ablations and the seed replicates on the 20 Phase-1 languages, seed 0,
+# abl_train.sh, version 2 (D42, 10 Dec): the two data-size ablations again,
+# with --data-fraction taken per (language, source, view) (the first runs,
+# abl-data25/abl-data50, kept a view-ordered prefix: clean views only).
+# Version 1 (D40, D41; the D18 ablations and seed replicates) is kept as
+# abl_train_v1.sh. On the 20 Phase-1 languages, seed 0,
 # the byte-4x-hash-t3l recipe and its corpus cache (byte-4x-t3l's cache: the
 # only copy of the sat-3l-sm Phase-1 targets, D34), code from the worktree
 # /home/richard/sat-cascade-abl (reviewed commit, given as $1, full hash).
@@ -39,15 +43,8 @@ HASH=(--dim 16 --width 96 --variant hash --hash-orders 3,4,6,8 --hash-buckets 10
 BASE=(--size 4x --variant res)   # as byte-4x-t3l was trained
 # D41 order; seed replicates vary init + sampling only (--train-seed)
 RUNS=(
-  "abl-views-clean|byte-4x-hash-t3l|${HASH[*]} --view-filter clean"
-  "abl-deep|byte-w120-t3l|--dim 16 --width 96 --variant res --dilations 1,2,4,8,16,32,64,1,2,4,8"
-  "rep-base-s1|byte-4x-t3l|${BASE[*]} --train-seed 1"
-  "rep-hash-s1|byte-4x-hash-t3l|${HASH[*]} --train-seed 1"
-  "abl-data25|byte-4x-hash-t3l|${HASH[*]} --data-fraction 0.25"
-  "abl-hard|byte-4x-hash-t3l|${HASH[*]} --target-mode hard --hard-threshold 0.25"
-  "rep-base-s2|byte-4x-t3l|${BASE[*]} --train-seed 2"
-  "rep-hash-s2|byte-4x-hash-t3l|${HASH[*]} --train-seed 2"
-  "abl-data50|byte-4x-hash-t3l|${HASH[*]} --data-fraction 0.5"
+  "abl-data25v|byte-4x-hash-t3l|${HASH[*]} --data-fraction 0.25"
+  "abl-data50v|byte-4x-hash-t3l|${HASH[*]} --data-fraction 0.5"
 )
 
 seeds_cleared() {  # seed 2 started, or all seeds done

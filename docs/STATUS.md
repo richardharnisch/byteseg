@@ -44,6 +44,32 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**D42 (14:04 UTC, 10 Dec): the data-size ablations were invalid; rerun
+with a fixed `--data-fraction`.**
+- Finding: the D40 data-size ablations dropped views, not data.
+  `keep_data_fraction` kept the first ceil(F*n) entries per (language,
+  source), but the corpus cache lists a language's entries grouped by
+  view, all clean pieces first.
+- Evidence:
+  - abl-data25 kept 2,672 of en's 10,683 entries, against 3,633 clean
+    entries, so it trained on clean pieces only (corpus manifest and
+    training log, `results/compute/desktop_logs/phase1/train_abl-data25.log`);
+  - its result, -1.19 clean and -32.89 sacrene, matches the clean-view
+    ablation (-0.44 / -32.30).
+- The spec of Vibe run q36 fixed the per-(language, source) rule, and
+  the run's test pinned it; nobody checked it against the cache's order.
+- Decision:
+  - abl-data25 is not a data-size result; it is listed under its real
+    meaning (clean views, a quarter of them) or dropped from the table;
+  - abl-data50 (running) was stopped at 14:01;
+  - `keep_data_fraction` now keys on (language, source, view). The
+    tests pin it: a view-grouped corpus keeps every view's share, and
+    the view filter and the fraction commute. 40 tests pass;
+  - `abl_train.sh` version 2 (version 1 kept as `abl_train_v1.sh`) runs
+    abl-data25v and abl-data50v on the desktop from this commit. They
+    enter the ablation table if they finish before the evening freeze,
+    and are listed as not run otherwise.
+
 **Stride check stalled; fixed (13:24 UTC, 10 Dec).** `stride_dev5.sh`'s
 two workers waited from 12:58 to 13:23 with no timing running.
 - Cause: each worker polled `pgrep -f 'cache/scratch/paper_timing.sh'`

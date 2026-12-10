@@ -529,15 +529,16 @@ def _frac_world_docs():
 
 
 def _frac_oracle(docs, fraction):
-    """The spec, reimplemented in the test: per (lang, source) pair keep
-    the first ceil(F*n) entries in their existing order."""
+    """The spec, reimplemented in the test: per (lang, source, view) keep
+    the first ceil(F*n) entries in their existing order (D42)."""
     n = {}
     for d in docs:
-        n[(d.lang, int(d.source))] = n.get((d.lang, int(d.source)), 0) + 1
+        k = (d.lang, int(d.source), d.view)
+        n[k] = n.get(k, 0) + 1
     limits = {k: math.ceil(fraction * v) for k, v in n.items()}
     seen, kept = {}, []
     for d in docs:
-        k = (d.lang, int(d.source))
+        k = (d.lang, int(d.source), d.view)
         seen[k] = seen.get(k, 0) + 1
         if seen[k] <= limits[k]:
             kept.append(d)
@@ -574,6 +575,21 @@ def test_data_fraction_keeps_first_ceil_per_pair():
                                         "en_w1", "ru_g0"]
     # 1.0 keeps everything: the sampling corpus is bit-identical
     kept_all, report_all = trainer.keep_data_fraction(docs, 1.0)
+    # D42: a corpus listed grouped by view (as the cache lists it) keeps
+    # the fraction of EVERY view, not a prefix of the first view
+    grouped = []
+    for view in ("clean", "lower", "moses_lower", "nopunct_lower"):
+        for i in range(8):
+            text = f"en {view} piece {i} of the toy corpus. "
+            grouped.append(_doc(text, np.full(len(text), 7, np.uint8),
+                                sdata.SOURCE_WEB, lang="en",
+                                name=f"{view}{i}", view=view))
+    kept_g, _ = trainer.keep_data_fraction(grouped, 0.25)
+    assert [d.view for d in kept_g].count("clean") == 2
+    assert sorted({d.view for d in kept_g}) == ["clean", "lower",
+                                                "moses_lower",
+                                                "nopunct_lower"]
+    assert len(kept_g) == 8
     assert kept_all == docs
     for r in report_all.values():
         assert r["kept_entries"] == r["total_entries"]
@@ -946,9 +962,8 @@ def test_view_filter_clean_keeps_exactly_clean_entries(tmp_path, capsys):
 
 def test_view_filter_then_data_fraction_compose():
     """The stated order: view filter FIRST, then the data fraction cuts
-    the view-filtered entries (per (language, source) pair, first
-    ceil(F*n) in their existing order); on this corpus the two orders
-    genuinely differ."""
+    the view-filtered entries (per (language, source, view), first
+    ceil(F*n) in their existing order, D42)."""
     trainer = load_trainer()
     docs = _three_view_docs()
     for kinds in (None, ("clean",), ("clean", "lower")):
@@ -966,16 +981,16 @@ def test_view_filter_then_data_fraction_compose():
                     r["kept_entries"] for r in rep_v[lang].values())
                 assert rep["total_bytes"] == sum(
                     r["kept_bytes"] for r in rep_v[lang].values())
-    # the order matters: en's web pair starts with two 'lower' entries,
-    # so filter-first keeps [.., en_w2] where fraction-first keeps none
+    # D42: with the fraction taken per (language, source, view), the view
+    # filter and the fraction commute (before the fix, en's web pair began
+    # with two 'lower' entries and fraction-first kept no clean web entry)
     kinds = ("clean",)
     kept_v, _ = trainer.filter_views(docs, kinds)
     filter_first, _ = trainer.keep_data_fraction(kept_v, 0.5)
     frac_first, _ = trainer.keep_data_fraction(docs, 0.5)
     frac_first, _ = trainer.filter_views(frac_first, kinds)
     assert [d.name for d in filter_first] == ["en_g0", "en_w2"]
-    assert [d.name for d in frac_first] == ["en_g0"]
-    assert filter_first != frac_first
+    assert filter_first == frac_first
 
 
 def test_view_filter_parsing_and_unknown_kind_refused(capsys):

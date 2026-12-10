@@ -42,8 +42,9 @@ D40 ablations (Vibe q36/q36b; defaults keep every existing run
 bit-identical): ``--target-mode hard`` thresholds every WEB (teacher)
 per-byte target to 0/1 at SAMPLING time (probability tbytes/255 >=
 --hard-threshold; gold targets are 0/1 already and stay unchanged);
-``--data-fraction F`` keeps, per (language, source) pair, the first
-ceil(F*n) entries for SAMPLING only; ``--view-filter KIND[,KIND...]``
+``--data-fraction F`` keeps, per (language, source, view), the first
+ceil(F*n) entries for SAMPLING only (D42: per view, so every view keeps
+its share); ``--view-filter KIND[,KIND...]``
 restricts sampling to the entries of the given view kinds, applied
 BEFORE --data-fraction (the view mix --views still describes how the
 cache was built); ``--train-seed N`` replaces --seed for model init,
@@ -365,23 +366,28 @@ def build_corpus(data_spec: dict, views: dict, piece_chars: int,
 
 
 def keep_data_fraction(docs, fraction: float):
-    """D40 ``--data-fraction``: keep, for every (language, source) pair,
-    the FIRST ceil(fraction * n) entries in their existing order (n = the
-    pair's entry count), for SAMPLING only - the corpus cache on disk, its
-    identity and the corpus manifests are untouched, and a fraction of 1.0
-    keeps every entry (bit-identical sampling).  Sampling weights are
-    recomputed by ByteDistillCorpus over the kept entries (by bytes).
+    """D40 ``--data-fraction`` (fixed by D42, 10 Dec): keep, for every
+    (language, source, view) triple, the FIRST ceil(fraction * n) entries
+    in their existing order (n = the triple's entry count), for SAMPLING
+    only - the corpus cache on disk, its identity and the corpus manifests
+    are untouched, and a fraction of 1.0 keeps every entry (bit-identical
+    sampling).  Sampling weights are recomputed by ByteDistillCorpus over
+    the kept entries (by bytes).  The view is part of the key because the
+    cache lists a language's entries grouped by view (all clean pieces
+    first): the earlier per-(language, source) prefix kept the clean and
+    lowercased views only, which removed the corrupted views instead of
+    reducing the data (abl-data25, D42).
 
     Returns (kept_docs, report); report is per language the kept/total
     entries and bytes."""
     docs = list(docs)
-    n_pair = Counter((d.lang, int(d.source)) for d in docs)
+    n_pair = Counter((d.lang, int(d.source), d.view) for d in docs)
     limits = {k: math.ceil(float(fraction) * n)
               for k, n in n_pair.items()}
     seen: Counter = Counter()
     kept = []
     for d in docs:
-        key = (d.lang, int(d.source))
+        key = (d.lang, int(d.source), d.view)
         seen[key] += 1
         if seen[key] <= limits[key]:
             kept.append(d)
@@ -575,7 +581,7 @@ def run_training(args, cfg, out: Path) -> int:
     # entries of the given view kinds (the cache on disk and its identity
     # are untouched; --views still describes how the cache was built),
     # then --data-fraction keeps the first ceil(F*n) entries per
-    # (language, source) pair of the VIEW-FILTERED list (view filter
+    # (language, source, view) of the VIEW-FILTERED list (view filter
     # first, then data fraction); --target-mode thresholds the teacher
     # targets at sampling time (inside ByteDistillCorpus).  All default
     # to today's behaviour (all entries, soft targets).
