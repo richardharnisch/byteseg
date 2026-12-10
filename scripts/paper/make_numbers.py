@@ -916,6 +916,37 @@ def onel_macros(root: Path) -> list[Macro]:
     return out
 
 
+# D29's stride check (dev, 20 Phase-1 languages): sat-3l-sm int8pc at
+# SaT's default stride 64 against stride 256, paired (stride_dev6.sh, then
+# compare.py); emits nothing until the compare file exists.
+STRIDE_COMPARE = Path("results/final/compare/dev/"
+                      "sat-3l-sm_s64_int8pc__vs__s256_int8pc.json")
+
+
+def stride_macros(root: Path) -> list[Macro]:
+    topic = "Stride check (dev)"
+    path = root / STRIDE_COMPARE
+    if not path.is_file():
+        print(f"{STRIDE_COMPARE}: missing (stride check not run)",
+              file=sys.stderr)
+        return []
+    variants = _field(_read_json(path), "variants", path, "compare")
+    src = str(STRIDE_COMPARE)
+    out = []
+    for v, word in (("clean", "Clean"), ("sacrene", "Noisy")):
+        x = _field(variants, v, path, "compare")
+        out += [
+            Macro(f"StrideSixtyFour{word}", fmt_signed(100 * x["point"], 2),
+                  src, f"variants.{v}.point x 100 (stride 64 minus 256)",
+                  topic),
+            Macro(f"StrideSixtyFour{word}Lo", fmt_signed(100 * x["ci_low"], 2),
+                  src, f"variants.{v}.ci_low x 100", topic),
+            Macro(f"StrideSixtyFour{word}Hi", fmt_signed(100 * x["ci_high"], 2),
+                  src, f"variants.{v}.ci_high x 100", topic),
+        ]
+    return out
+
+
 def ablation_macros(root: Path) -> list[Macro]:
     """Paired dev differences (points, with the 95% CI) of every
     ABLATION_PAIRS comparison whose compare file exists, as
@@ -1445,6 +1476,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += student_profile_macros(root)
     macros += deep_cost_macros(root)
     macros += onel_macros(root)
+    macros += stride_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

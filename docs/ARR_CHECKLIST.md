@@ -102,11 +102,14 @@ analysis, not used for selection.
 
 **C3. Descriptive statistics?** Yes: 95% confidence intervals from a
 paired bootstrap (10,000 resamples over blocks of ten sentences); three
-seeds for the main student with mean and standard deviation; speed as
+seeds for the main student, each with its own interval, and their mean
+and standard deviation; seed replicates of two development students to
+show training variance; speed as
 the median of three timed repetitions after a three-minute warm-up
 (D31; minimum and maximum in the raw timing files).
 
-**C4. Existing packages?** Yes: ONNX Runtime 1.32.0, PyTorch 2.7.1 (CPU),
+**C4. Existing packages?** Yes: ONNX Runtime 1.32.0, PyTorch 2.7.1 (CUDA 12.6
+build for labelling and training on the GPU, CPU build for evaluation),
 transformers 4.51.3, wtpsplit 2.2.2, the Moses tokenizer (no HTML
 escaping) for the corruption, and the official SEPP-NLG scorer; versions
 of every baseline tool in the appendix.

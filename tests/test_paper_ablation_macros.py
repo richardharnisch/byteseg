@@ -154,3 +154,16 @@ def test_onel_macros(tmp_path):
     assert m["StudentSpeedupOverOneLFourThread"].value == "5.6"
     assert m["OneLOneThreadCps"].value == "20{,}000"
     assert m["TestOneLCleanAbsMax"].value == "0.63"
+
+
+def test_stride_macros(tmp_path):
+    assert make_numbers.stride_macros(tmp_path) == []
+    p = tmp_path / make_numbers.STRIDE_COMPARE
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"variants": {
+        "clean": {"point": 0.0021, "ci_low": 0.0005, "ci_high": 0.0040},
+        "sacrene": {"point": -0.0010, "ci_low": -0.0030, "ci_high": 0.0011}}}),
+        encoding="utf-8")
+    m = _by_name(make_numbers.stride_macros(tmp_path))
+    assert m["StrideSixtyFourClean"].value == "$+$0.21"
+    assert m["StrideSixtyFourNoisyLo"].value == "$-$0.30"
