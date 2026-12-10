@@ -420,6 +420,43 @@ def check_no_synthetic(paper_dir: Path, root: Path) -> tuple[list[str],
     return failures, ok
 
 
+# Tables that report the test split: the paper may input them only when
+# paper/generated.json records the final control file (the preview config
+# builds them from dev files; skill rule "never \\input a preview table").
+FINAL_ONLY_TABLES = ("main", "tools", "perlang", "secondary")
+FINAL_CONFIG = "paper/tables_config_final.json"
+
+
+def check_final_tables(paper_dir: Path, root: Path) -> tuple[list[str],
+                                                             list[str]]:
+    """Check 8: a test-split table the paper inputs must come from the
+    final control file."""
+    failures: list[str] = []
+    ok: list[str] = []
+    used = [path for kind, path in referenced_generated_files(paper_dir)
+            if path.parent.name == "tables" and path.stem in FINAL_ONLY_TABLES]
+    if not used:
+        return failures, ok
+    manifest = paper_dir / "generated.json"
+    cfg = None
+    if manifest.is_file():
+        try:
+            cfg = json.loads(manifest.read_text(encoding="utf-8")).get(
+                "config_file")
+        except ValueError:
+            cfg = None
+    if cfg != FINAL_CONFIG:
+        names = ", ".join(sorted(p.stem for p in used))
+        failures.append(
+            f"paper/generated.json: the paper inputs the test-split tables "
+            f"({names}) but they were generated from {cfg!r}, not "
+            f"{FINAL_CONFIG} (a preview table must never reach the paper)")
+    else:
+        ok.append(f"the test-split tables the paper inputs come from "
+                  f"{FINAL_CONFIG}")
+    return failures, ok
+
+
 def run_check(
     sources: Sources,
     paper_dir: Path,
@@ -559,6 +596,11 @@ def run_check(
     syn_failures, syn_ok = check_no_synthetic(paper_dir, root)
     failures += syn_failures
     ok += syn_ok
+
+    # --- 8. test-split tables only from the final control file -----------
+    fin_failures, fin_ok = check_final_tables(paper_dir, root)
+    failures += fin_failures
+    ok += fin_ok
     return failures, ok
 
 

@@ -119,8 +119,8 @@ def build_repo(tmp_path: Path, *, commit_numbers: bool = True) -> make_numbers.S
     for cid, cps in (("wtpsplit__sat-3l-sm__s64b32__t1", 797.4),
                      ("fastsat__sat-3l-sm__s256b1int8pc__t1", 6000.0),
                      ("fastsat__sat-3l-sm__s256b4int8pc__t4", 12000.0),
-                     ("bytestudent__byte-4x-hash-t3l__fp32__t1", 90000.0),
-                     ("bytestudent__byte-4x-hash-t3l__fp32__t4", 180000.0),
+                     (f"{make_numbers.STUDENT_TIMING}__t1", 90000.0),
+                     (f"{make_numbers.STUDENT_TIMING}__t4", 180000.0),
                      ("student__s1_4L_d256_w128__int8__t1", 15000.0),
                      ("tokenizer__xlmr-offsets__t1", 1500000.0)):
         (td / f"{cid}.json").write_text(json.dumps(
@@ -653,3 +653,30 @@ def test_recipe_macs_match_byte_student():
     macros = {m.name: m.value
               for m in make_numbers.recipe_macros(make_numbers.REPO_ROOT)}
     assert macros["RecipeMacs"] == make_numbers.fmt_int(per_byte_macs(cfg))
+
+
+def test_check_final_tables_refuses_preview_tables(tmp_path):
+    """Check 8: a test-split table (main/tools/perlang/secondary) the
+    paper inputs must come from the final control file; dev-only tables
+    (ablations, repro, speed) may come from the preview config."""
+    paper = tmp_path / "paper"
+    (paper / "tables").mkdir(parents=True)
+    (paper / "sections").mkdir()
+    for name in ("main", "repro"):
+        (paper / "tables" / f"{name}.tex").write_text("x\n", encoding="utf-8")
+    (paper / "main.tex").write_text(
+        "% \\input{tables/main} commented out\n\\input{tables/repro}\n",
+        encoding="utf-8")
+    manifest = paper / "generated.json"
+    manifest.write_text(json.dumps(
+        {"config_file": "paper/tables_config_preview.json"}), encoding="utf-8")
+    failures, _ = check_numbers.check_final_tables(paper, tmp_path)
+    assert failures == []                 # repro only; main is commented
+    (paper / "main.tex").write_text("\\input{tables/main}\n",
+                                    encoding="utf-8")
+    failures, _ = check_numbers.check_final_tables(paper, tmp_path)
+    assert len(failures) == 1 and "main" in failures[0]
+    manifest.write_text(json.dumps(
+        {"config_file": "paper/tables_config_final.json"}), encoding="utf-8")
+    failures, ok = check_numbers.check_final_tables(paper, tmp_path)
+    assert failures == [] and ok

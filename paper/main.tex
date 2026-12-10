@@ -49,9 +49,11 @@
 \input{sections/intro}
 \input{sections/related}
 \input{sections/method}
-% The main table (table*) is input here so that it floats to the top of
-% the page where the setup and results are read.
-\input{tables/main}
+% FREEZE: the main table (table*) goes here, so that it floats to the top
+% of the page where the setup and results are read:
+%   \input{tables/main}
+% once paper/generated.json records tables_config_final.json
+% (check_numbers check 8 refuses a preview table).
 \input{sections/setup}
 \input{sections/results}
 \input{sections/analysis}
