@@ -332,3 +332,32 @@ def test_without_the_flag_no_pytorch_weights(tiny, tmp_path):
     stripped = (card_w[:card_w.index("## PyTorch weights")]
                + card_w[card_w.index("## Training data"):])
     assert _no_ts(stripped) == _no_ts(card)
+
+
+def test_card_sections_replace_the_template_and_refuse_todo(tiny, tmp_path):
+    """--card-sections replaces the template from "## Training data" on
+    (the generated model facts stay) and is refused while the file still
+    holds a TODO, before anything is written."""
+    sections = tmp_path / "sections.md"
+    sections.write_text("## Training data\n\nSome web text.\n\n"
+                        "## Licence\n\nMIT.\n", encoding="utf-8")
+    pkg = tmp_path / "pkg-card"
+    _run([sys.executable, PACKAGER, "--byte-student-dir", tiny["export"],
+          "--out", pkg, "--card-sections", sections])
+    card = (pkg / "README.md").read_text(encoding="utf-8")
+    assert "## Model facts" in card
+    assert card[card.index("## Training data"):] == \
+        sections.read_text(encoding="utf-8")
+    assert "TODO" not in card
+
+    todo = tmp_path / "todo.md"
+    todo.write_text("## Training data\n\nTODO(lead): fill in.\n",
+                    encoding="utf-8")
+    bad = tmp_path / "pkg-todo"
+    r = subprocess.run([sys.executable, str(PACKAGER), "--byte-student-dir",
+                        str(tiny["export"]), "--out", str(bad),
+                        "--card-sections", str(todo)],
+                       capture_output=True, text=True)
+    assert r.returncode != 0
+    assert "still contains TODO" in (r.stdout + r.stderr)
+    assert not bad.exists() or not any(bad.iterdir())

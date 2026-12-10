@@ -445,6 +445,13 @@ def package_byte(args, out: Path) -> None:
     d = Path(args.byte_student_dir)
     if not d.is_dir():
         raise SystemExit(f"--byte-student-dir: {d} not found")
+    card_extra = None
+    if getattr(args, "card_sections", None) is not None:
+        # checked before anything is written
+        card_extra = Path(args.card_sections).read_text(encoding="utf-8")
+        if "TODO" in card_extra:
+            raise SystemExit(f"--card-sections {args.card_sections} still "
+                             "contains TODO")
     doc = load_byte_student_doc(d)
 
     precision = args.precision or "fp32"
@@ -571,7 +578,13 @@ def package_byte(args, out: Path) -> None:
     (out / "config.json").write_text(
         json.dumps(cfg_doc, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8")
-    (out / "README.md").write_text(byte_model_card(cfg_doc),
+    card = byte_model_card(cfg_doc)
+    if card_extra is not None:
+        # the release's own text replaces the template's TODO sections
+        # (everything from "## Training data" on); the generated model
+        # facts above it stay
+        card = card[:card.index("## Training data")] + card_extra.lstrip("\n")
+    (out / "README.md").write_text(card,
                                   encoding="utf-8")
 
     sha16 = cfg_doc["files"]["model.onnx"]["sha256"][:16]
@@ -633,6 +646,12 @@ def main() -> None:
                     help="byte mode only: inference window in bytes "
                          "(default: the evaluated path's "
                          "max(65536, 2*safe + 64))")
+    ap.add_argument("--card-sections", type=Path, default=None,
+                    help="byte mode only: a Markdown file whose text "
+                         "replaces the model card's template sections "
+                         "(from '## Training data' on: training data, "
+                         "languages, accuracy, licence, intended use); "
+                         "refused if it still contains TODO")
     ap.add_argument("--byte-checkpoint", type=Path, default=None,
                     help="byte mode only: the trainer's best.pt the "
                          "export was made from; verified against the "
