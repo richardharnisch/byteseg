@@ -17,9 +17,15 @@ failure otherwise:
 5. Every allowlist entry still occurs in its file (no stale entries).
 6. Every generated table and figure sidecar named in the manifest
    paper/generated.json is regenerated into a temporary directory from the
-   same config and inputs and matches the committed file byte for byte,
-   and no file sits in paper/tables/ or paper/figures/ that the config and
-   the manifest do not produce.
+   control file the manifest records (paper/tables_config_preview.json or
+   paper/tables_config_final.json) and matches the committed file byte for
+   byte, and no file sits in paper/tables/ or paper/figures/ that the
+   config does not produce.
+7. No file under paper/tables/ or paper/figures/ that the paper \\input or
+   \\includegraphics (paper/main.tex, paper/sections/*.tex) contains the
+   placeholder marker SYNTHETIC (case-insensitive), and a referenced
+   figure's JSON sidecar does not declare "synthetic": true (review P1,
+   issue M7): a synthetic placeholder must never reach the paper.
 
 If the prose needs a number that has NO committed result file behind it, do
 not invent one: the checker must stay red until a result file exists (the
@@ -30,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 import tempfile
@@ -162,12 +169,14 @@ def parse_numbers_tex(text: str, path: Path) -> dict[str, tuple[str, str, str]]:
 def check_generated(paper_dir: Path, root: Path) -> tuple[list[str], list[str]]:
     """Check 6: the generated tables and figures vs paper/generated.json.
 
-    The manifest (written by make_tables.py / make_figures.py) names every
-    generated file; this regenerates all of them into a temporary directory
-    from the same config and inputs and fails if any committed file differs,
-    if a named file is missing, if the manifest's recorded sha256 disagrees
-    with the committed file, or if a file sits in paper/tables/ or
-    paper/figures/ that the config does not produce.
+    The manifest (written by make_tables.py / make_figures.py) records the
+    control file its outputs were generated from (one of
+    paper/tables_config_{preview,final}.json) and names every generated
+    file; this regenerates all of them into a temporary directory from
+    that control file and its inputs and fails if any committed file
+    differs, if a named file is missing, if the manifest's recorded
+    sha256 disagrees with the committed file, or if a file sits in
+    paper/tables/ or paper/figures/ that the config does not produce.
 
     A paper without a manifest and without generated files passes silently
     (nothing to check); generated files without a manifest fail.
@@ -194,12 +203,24 @@ def check_generated(paper_dir: Path, root: Path) -> tuple[list[str], list[str]]:
 
     try:
         doc = make_tables.load_config(manifest)
-        config = doc.get("config")
+        config_file = doc.get("config_file")
+        if not config_file:
+            raise ValueError("misses the 'config_file' key (which control "
+                             "file the outputs were generated from)")
+        control_path = root / config_file
+        if not control_path.is_file():
+            raise ValueError(
+                f"names the control file {config_file!r}, which does not "
+                "exist under the repository (the manifest is stale, or "
+                "the control file was renamed); regenerate with "
+                "scripts/paper/make_tables.py and make_figures.py")
+        control = make_tables.load_config(control_path)
+        config = control.get("config")
         if config is None:
-            raise ValueError("misses the 'config' section")
+            raise ValueError(f"{config_file}: misses the 'config' section")
         make_tables.validate_config(config)
         recorded = make_tables.manifest_entries(doc)
-    except ValueError as e:
+    except (ValueError, OSError) as e:
         failures.append(f"paper/generated.json: {e}")
         return failures, ok
     if not recorded:
@@ -226,7 +247,7 @@ def check_generated(paper_dir: Path, root: Path) -> tuple[list[str], list[str]]:
                         tmp / "figures" / Path(entry["sidecar"]).name)
         except (ValueError, KeyError, TypeError, OSError) as e:
             failures.append(
-                f"regenerating the tables/figures from paper/generated.json "
+                f"regenerating the tables/figures from {config_file} "
                 f"failed: {e}")
             return failures, ok
 
@@ -277,6 +298,125 @@ def check_generated(paper_dir: Path, root: Path) -> tuple[list[str], list[str]]:
         return failures, ok
     ok.append(f"all {len(named)} generated tables and figures match the "
               "manifest and a fresh regeneration")
+    return failures, ok
+
+
+# What the generated-input scan reads ---------------------------------------
+# \input{...}/\include{...} and \includegraphics[...]{...} targets that
+# point under paper/tables or paper/figures (check 7)
+LATEX_INPUT_RE = re.compile(r"\\(?:input|include)\*?\{([^{}]+)\}")
+GRAPHICS_RE = re.compile(
+    r"\\includegraphics\*?(?:\[[^\]]*\])?\{([^{}]+)\}")
+SYNTHETIC_MARKER = "synthetic"        # case-insensitive; the placeholder
+#                                      tree's marker (M7): a file that
+#                                      carries it is not a result
+
+
+def referenced_generated_files(paper_dir: Path) -> list[tuple[str, Path]]:
+    """Every file under paper/tables or paper/figures that the paper
+    \\inputs or \\includegraphics (paper/main.tex and paper/sections/*.tex),
+    as (kind, path) with kind 'input' or 'graphics' and the path relative
+    to paper_dir; an omitted extension is resolved (\\input{tables/main}
+    is main.tex, \\includegraphics{figures/speed_accuracy} is the
+    .pdf/.png/... that exists)."""
+    texts: list[Path] = []
+    main = paper_dir / "main.tex"
+    if main.is_file():
+        texts.append(main)
+    sections = paper_dir / "sections"
+    if sections.is_dir():
+        texts += sorted(p for p in sections.glob("*.tex") if p.is_file())
+    found: list[tuple[str, Path]] = []
+    for tex in texts:
+        text = COMMENT_RE.sub(" ", tex.read_text(encoding="utf-8"))
+        for kind, regex in (("input", LATEX_INPUT_RE),
+                            ("graphics", GRAPHICS_RE)):
+            for m in regex.finditer(text):
+                found.append((kind, Path(m.group(1).strip())))
+    out: list[tuple[str, Path]] = []
+    for kind, target in found:
+        path = (paper_dir / target).resolve()
+        try:
+            rel = path.relative_to(paper_dir.resolve())
+        except ValueError:
+            continue          # outside paper/ (acl.sty, the logo, ...)
+        if rel.parts and rel.parts[0] not in ("tables", "figures"):
+            continue
+        if not path.suffix:
+            # \input{tables/main} means main.tex; an extensionless
+            # \includegraphics target is tried against the graphic types
+            if kind == "input":
+                candidates = [path.with_suffix(".tex")]
+            else:
+                candidates = [path.with_suffix(ext)
+                              for ext in (".pdf", ".png", ".jpg", ".jpeg",
+                                          ".eps")]
+            path = next((c for c in candidates if c.is_file()), path)
+        out.append((kind, path))
+    # deduplicate on the resolved path, stable order
+    seen = set()
+    unique = []
+    for kind, path in out:
+        if path in seen:
+            continue
+        seen.add(path)
+        unique.append((kind, path))
+    return unique
+
+
+def check_no_synthetic(paper_dir: Path, root: Path) -> tuple[list[str],
+                                                             list[str]]:
+    """Check 7 (review P1, issue M7): no file under paper/tables or
+    paper/figures that the paper \\inputs or \\includegraphics may be a
+    synthetic placeholder.  A placeholder table/figure carries the marker
+    string SYNTHETIC (case-insensitive, comment header or watermark) and
+    a placeholder figure's JSON sidecar declares \"synthetic\": true --
+    either fails the check, as does a referenced file that does not exist
+    (the paper cannot build from it).  Unreferenced files are check 6's
+    business (they must be produced by the config)."""
+    failures: list[str] = []
+    ok: list[str] = []
+    checked = 0
+    for _kind, path in referenced_generated_files(paper_dir):
+        try:
+            rel = path.relative_to(root)
+        except ValueError:
+            rel = path
+        if not path.is_file():
+            failures.append(
+                f"{rel}: the paper \\inputs or \\includegraphics this "
+                "file, but it does not exist (regenerate it, or remove "
+                "the reference)")
+            continue
+        checked += 1
+        if SYNTHETIC_MARKER in path.read_text(encoding="utf-8",
+                                              errors="replace").lower():
+            failures.append(
+                f"{rel}: contains the placeholder marker "
+                f"{SYNTHETIC_MARKER.upper()} (case-insensitive): a "
+                "synthetic file must never reach the paper (review P1 "
+                "issue M7); regenerate it from real result files")
+            continue
+        if path.parent.name == "figures":
+            sidecar = path.with_suffix(".json")
+            if sidecar.is_file():
+                try:
+                    doc = json.loads(sidecar.read_text(encoding="utf-8"))
+                except ValueError:
+                    doc = None
+                if isinstance(doc, dict) and doc.get("synthetic"):
+                    try:
+                        sidecar_rel = sidecar.relative_to(root)
+                    except ValueError:
+                        sidecar_rel = sidecar
+                    failures.append(
+                        f"{sidecar_rel}: the figure's sidecar declares "
+                        '"synthetic": true; a synthetic figure must never '
+                        "reach the paper (review P1 issue M7)")
+                    continue
+    if checked and not failures:
+        ok.append(f"none of the {checked} generated tables/figures the "
+                  "paper inputs carries the SYNTHETIC placeholder marker")
     return failures, ok
 
 
@@ -414,6 +554,11 @@ def run_check(
     gen_failures, gen_ok = check_generated(paper_dir, root)
     failures += gen_failures
     ok += gen_ok
+
+    # --- 7. no synthetic placeholder reaches the paper (P1 M7) ----------
+    syn_failures, syn_ok = check_no_synthetic(paper_dir, root)
+    failures += syn_failures
+    ok += syn_ok
     return failures, ok
 
 

@@ -3,30 +3,39 @@
 
 Contract (scripts/paper/README.md): every table in the paper is regenerated
 by a committed script from committed result files; paper/tables/ is never
-edited by hand.  This script and make_figures.py read ONE control file,
-paper/generated.json, which holds
+edited by hand.  The inputs are named by ONE control file per input state:
 
-  config    the per-table inputs: which result files and systems each table
-            is built from (hand-maintained like paper/number_allowlist.tsv;
-            it names files and systems, never a measured number);
-  outputs   the manifest: every generated file with its sha256 (rewritten by
-            the generators on every run; check_numbers.py regenerates every
-            named file into a temporary directory and fails if the
-            committed file differs).
+  paper/tables_config_preview.json   the DEV preview (the 20 Phase-1
+                                     languages; the committed state)
+  paper/tables_config_final.json     the test split over the 81 main-table
+                                     languages (the students' cells exist
+                                     only after their one logged test run)
 
-Until the real result files exist, inputs.kind is "synthetic": the inputs are
-a SYNTHETIC placeholder tree written by this script (seeded, fully
-deterministic) in the exact formats of the real result files -- per-cell
-JSONs as scripts/final_eval/run_eval.py writes them, coverage JSONs for tool
-systems, compare JSONs as scripts/final_eval/compare.py writes them, and
-per-config timing JSONs as scripts/speed2/run_timing.py writes them.  Every
-file built from them carries a SYNTHETIC marker.  Switching inputs.kind to
-"results" and pointing inputs.results at the real files regenerates the same
-tables from the real numbers with no other change.
+Each control file holds a 'config' section that names, per table and
+figure, the result files and systems it is built from (files and systems,
+never a measured number), plus the split, the language list, the datasets,
+the corrupted variant's name on that split (sacrene on dev, corrupted on
+test) and the timing ids.  A timing id may contain a glob character (*);
+it is resolved against the timing directory and must match exactly one
+file.  paper/generated.json records which control file the committed
+tables and figures were generated from, plus the manifest (every generated
+file with its sha256); check_numbers.py check 6 regenerates everything
+from the recorded control file and fails on any byte difference.
+
+Every measured number in a table comes from a committed result file, never
+from a constant here: accuracy and CIs from the per-cell JSONs
+(scripts/final_eval/run_eval.py) and the paired-bootstrap compare JSONs
+(scripts/final_eval/compare.py), tool comparisons from the tools-gate
+summaries (scripts/final_eval/tools_gate.py), secondary cells from
+run_secondary.py, throughput/latency/RSS/size/load from the per-config
+timing JSONs (scripts/speed2/run_timing.py).  A missing timing record is
+printed as an em dash, never as a number.
 
 Usage:
-    python scripts/paper/make_tables.py                  # write paper/tables/
-    python scripts/paper/make_tables.py --check          # compare, write nothing
+    python scripts/paper/make_tables.py --config paper/tables_config_preview.json
+    python scripts/paper/make_tables.py --config <cfg> --check   # compare only
+    python scripts/paper/make_tables.py --config <cfg> --check-inputs
+        # list every input file present/missing; exit 1 if any is missing
 """
 from __future__ import annotations
 
@@ -35,7 +44,6 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,22 +51,24 @@ import make_numbers  # noqa: E402  (fmt_int: LaTeX-safe thousands separators)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAPER_DIR = REPO_ROOT / "paper"
-GENERATED_JSON = PAPER_DIR / "generated.json"
+DEFAULT_CONFIG = PAPER_DIR / "tables_config_preview.json"
+MANIFEST_JSON = PAPER_DIR / "generated.json"
 TABLES_DIR = PAPER_DIR / "tables"
 
-TABLE_NAMES = ("main", "speed", "baselines", "perlang", "ablations", "repro")
-# repro is the one table that never reads the shared input tree: it always
-# reads the committed compare files named in its own config entry,
-# whatever inputs.kind is, so it is never built from the synthetic
-# placeholder tree and never marked SYNTHETIC (see build_repro)
+TABLE_NAMES = ("main", "tools", "speed", "perlang", "secondary", "ablations",
+               "repro")
+# repro is the one table that never reads the config's split-dependent
+# roots: it always reads the two committed compare files named in its own
+# config entry (results/sateval/compare, the corrupted-benchmark
+# reproduction), so it is identical from either control file (build_repro)
 REAL_INPUT_TABLES = frozenset({"repro"})
-VARIANTS = ("clean", "corrupted")          # cell variants (corrupted = "noisy")
-VARIANT_LABELS = {"clean": "clean", "corrupted": "noisy"}
-# compare.py's --seed default; per-variant bootstrap seed = --seed + the
-# variant's index in its VARIANT_ORDER ("clean", "corrupted") == VARIANTS
-SYNTH_COMPARE_SEED = 0
+CLEAN = "clean"                     # the clean variant's name on every split
 CONTAMINATION_MARKER = "test treebank overlap"   # substring of the cell JSON's
 # contamination field that marks a tool as trained on the eval treebanks
+MISSING = "--"                      # LaTeX em dash for a value a file lacks
+# the control file of a split (the generated header's regenerate command)
+CONFIG_OF_SPLIT = {"dev": "paper/tables_config_preview.json",
+                   "test": "paper/tables_config_final.json"}
 
 # ---------------------------------------------------------------- formatting
 # EVERY cell value of every table is formatted by one of these functions;
@@ -75,55 +85,15 @@ def fmt_diff(frac: float) -> str:
     return f"${100.0 * frac:+.2f}$"
 
 
-def fmt_ci(lo: float, hi: float) -> str:
-    """A 95% CI of a difference (fractions) as '[lo, hi]' points, math mode."""
-    return f"$[{100.0 * lo:+.2f}, {100.0 * hi:+.2f}]$"
-
-
 def fmt_diff_ci(diff: float, lo: float, hi: float) -> str:
     """A difference with its 95% CI as one math group (main table cell)."""
     return (f"${100.0 * diff:+.2f}\\, [{100.0 * lo:+.2f}, "
             f"{100.0 * hi:+.2f}]$")
 
 
-def fmt_verdict(verdict: str) -> str:
-    """The compare JSON's verdict as the table's compact yes/no cell (a
-    total 1:1 mapping, never recomputed; an unknown verdict string is an
-    error, not a guess -- the caption states the criterion and the
-    margins)."""
-    try:
-        return {
-            "NON-INFERIOR": "yes",
-            "NOT NON-INFERIOR": "no",
-        }[verdict]
-    except KeyError:
-        raise ValueError(
-            f"unknown non-inferiority verdict {verdict!r} in the compare JSON "
-            "(expected NON-INFERIOR or NOT NON-INFERIOR as written by "
-            "scripts/final_eval/compare.py)"
-        ) from None
-
-
-def fmt_claim(claim: str) -> str:
-    """The compare JSON's overall claim as the main table's Overall cell
-    (a total 1:1 mapping, never recomputed; an unknown claim string is an
-    error, not a guess -- the caption states the criterion)."""
-    try:
-        return {
-            "NON-INFERIOR": "yes",
-            "NOT SHOWN": "no",
-        }[claim]
-    except KeyError:
-        raise ValueError(
-            f"unknown overall claim {claim!r} in the compare JSON (expected "
-            "NON-INFERIOR or NOT SHOWN as written by "
-            "scripts/final_eval/compare.py when both variants were compared)"
-        ) from None
-
-
-def fmt_margin(points: float) -> str:
-    """A non-inferiority margin in F1 points, signed, math mode."""
-    return f"${points:+.1f}$"
+def fmt_mean_sd(mean: float, sd: float) -> str:
+    """A mean over seeds with its standard deviation, F1 points."""
+    return f"{100.0 * mean:.2f}\\,({100.0 * sd:.2f})"
 
 
 def fmt_speedup(x: float) -> str:
@@ -156,6 +126,11 @@ def fmt_seconds(x: float) -> str:
     return f"{x:.2f}"
 
 
+def fmt_int(x: int) -> str:
+    """A plain count, {,}-separated."""
+    return make_numbers.fmt_int(int(x))
+
+
 def tex_escape(s: str) -> str:
     """Escape the LaTeX specials that occur in labels (system names)."""
     for ch, rep in (("\\", r"\textbackslash{}"), ("_", r"\_"), ("&", r"\&"),
@@ -164,11 +139,22 @@ def tex_escape(s: str) -> str:
     return s
 
 
+def _mean(values) -> float:
+    return sum(values) / len(values)
+
+
+def _sd(values) -> float:
+    """Population standard deviation over the seeds (exactly 0.0 for one
+    value or a set of equal values)."""
+    m = _mean(values)
+    return (sum((v - m) ** 2 for v in values) / len(values)) ** 0.5
+
+
 # ------------------------------------------------------------------ config
 
 
 def load_config(path: Path) -> dict:
-    """Load the JSON or YAML control file (paper/generated.json)."""
+    """Load the JSON or YAML control file."""
     text = path.read_text(encoding="utf-8")
     if path.suffix in (".yaml", ".yml"):
         import yaml
@@ -184,45 +170,125 @@ def load_config(path: Path) -> dict:
     return doc
 
 
+def _require(mapping: dict, keys: tuple, where: str) -> None:
+    """Fail with a precise message if a config entry misses required keys."""
+    if not isinstance(mapping, dict):
+        raise ValueError(f"{where}: expected a mapping, got "
+                         f"{type(mapping).__name__}")
+    for key in keys:
+        if key not in mapping:
+            raise ValueError(f"{where}: misses required key {key!r}")
+
+
+def _is_str_list(value, where: str) -> list:
+    if not isinstance(value, list) or not value or \
+            not all(isinstance(v, str) for v in value):
+        raise ValueError(f"{where} must be a non-empty list of names")
+    return value
+
+
+def _timing_id(row: dict, key: str, where: str) -> str | None:
+    """An optional timing id (timing_t1/timing_t4/latency): absent or a
+    non-empty string (a file-name pattern in the timing directory)."""
+    tid = row.get(key)
+    if tid is None:
+        return None
+    if not isinstance(tid, str) or not tid:
+        raise ValueError(f"{where}.{key} must be a non-empty timing id")
+    return tid
+
+
 def validate_config(config: dict) -> None:
     """Fail with a precise message on any malformed config entry."""
-    for key, types in (("threads", dict), ("inputs", dict), ("tables", dict),
-                       ("datasets", list)):
+    for key, types in (("split", str), ("langs", list), ("datasets", list),
+                       ("no_space_langs", list), ("corrupted_variant", str),
+                       ("threads", dict), ("inputs", dict),
+                       ("sat_rows", list), ("students", dict),
+                       ("tables", dict)):
         if key not in config:
             raise ValueError(f"config misses required key {key!r}")
         if not isinstance(config[key], types):
             raise ValueError(f"config key {key!r} must be a "
-                             f"{'mapping' if types is dict else 'list'}")
+                             f"{types.__name__}")
+    if config["split"] not in ("dev", "test"):
+        raise ValueError("config 'split' must be 'dev' or 'test'")
+    _is_str_list(config["langs"], "config 'langs'")
+    _is_str_list(config["datasets"], "config 'datasets'")
+    _is_str_list(config["no_space_langs"], "config 'no_space_langs'")
+    cv = config["corrupted_variant"]
+    if cv == CLEAN or not cv:
+        raise ValueError("config 'corrupted_variant' must name the corrupted"
+                         " build of the split (sacrene on dev, corrupted on "
+                         "test), never 'clean'")
+    if len(set(config["langs"])) != len(config["langs"]):
+        raise ValueError("config 'langs' has duplicates")
     threads = config["threads"]
     for key in ("one", "all_cores"):
         if not isinstance(threads.get(key), int) or threads[key] < 1:
-            raise ValueError(f"config threads.{key} must be a positive integer")
-    if not config["datasets"] or not all(isinstance(d, str) for d in config["datasets"]):
-        raise ValueError("config 'datasets' must be a non-empty list of names")
+            raise ValueError(f"config threads.{key} must be a positive "
+                             "integer")
+    inp = config["inputs"]
+    for key in ("cells_root", "compare_dir", "tools_gate_dir",
+                "timing_dir", "ablations_compare_dir"):
+        if not isinstance(inp.get(key), str) or not inp[key]:
+            raise ValueError(f"config inputs.{key} must name a directory "
+                             "of the repository")
+    if not isinstance(inp.get("system_cells", {}), dict):
+        raise ValueError("config inputs.system_cells must map a system id "
+                         "to its cells directory")
+    if inp.get("secondary_root") is not None and \
+            (not isinstance(inp["secondary_root"], str) or
+             not inp["secondary_root"]):
+        raise ValueError("config inputs.secondary_root must name "
+                         "run_secondary.py's output directory")
+    # -- the SaT rows: exactly one accuracy reference (first) and exactly
+    #    one speed reference (the throughput the speed-ups divide by)
+    sat_rows = config["sat_rows"]
+    if not sat_rows:
+        raise ValueError("config 'sat_rows' is empty")
+    for i, row in enumerate(sat_rows):
+        _require(row, ("system", "label"), f"config sat_rows[{i}]")
+        _timing_id(row, "timing_t1", f"config sat_rows[{i}]")
+        _timing_id(row, "timing_t4", f"config sat_rows[{i}]")
+        if row.get("role") not in (None, "reference", "speed_reference"):
+            raise ValueError(f"config sat_rows[{i}]: unknown role "
+                             f"{row.get('role')!r}")
+    roles = [row.get("role") for row in sat_rows]
+    if roles.count("reference") != 1 or roles[0] != "reference":
+        raise ValueError('config sat_rows needs exactly one row with "role": '
+                         '"reference" (the accuracy reference, first)')
+    if roles.count("speed_reference") != 1:
+        raise ValueError('config sat_rows needs exactly one row with '
+                         '"role": "speed_reference" (the throughput the '
+                         "speed-ups divide by)")
+    # -- the student family: one entry per seed with its compare file
+    students = config["students"]
+    _require(students, ("label", "seeds"), "config 'students'")
+    if not students["seeds"]:
+        raise ValueError("config students.seeds is empty")
+    for i, seed in enumerate(students["seeds"]):
+        _require(seed, ("label", "system", "compare"),
+                 f"config students.seeds[{i}]")
+        _timing_id(seed, "timing_t1", f"config students.seeds[{i}]")
+        _timing_id(seed, "timing_t4", f"config students.seeds[{i}]")
+    # -- the per-table entries
     unknown = set(config["tables"]) - set(TABLE_NAMES)
     if unknown:
-        raise ValueError(f"unknown table name(s) {sorted(unknown)} in config; "
-                        f"known: {list(TABLE_NAMES)}")
-    inp = config["inputs"]
-    kind = inp.get("kind")
-    if kind not in ("synthetic", "results"):
-        raise ValueError("inputs.kind must be 'synthetic' or 'results'")
-    if kind == "synthetic":
-        syn = inp.get("synthetic")
-        if not isinstance(syn, dict) or not isinstance(syn.get("seed"), int):
-            raise ValueError("inputs.synthetic needs an integer 'seed'")
-        if not syn.get("langs"):
-            raise ValueError("inputs.synthetic needs a non-empty 'langs' list")
-    else:
-        res = inp.get("results")
-        if not isinstance(res, dict):
-            raise ValueError("inputs.results must name cells_root, compare_dir "
-                             "and timing_dir")
-        for key in ("cells_root", "compare_dir", "timing_dir"):
-            if not res.get(key):
-                raise ValueError(f"inputs.results misses {key!r}")
-    if "figures" in config and not isinstance(config["figures"], dict):
+        raise ValueError(f"unknown table name(s) {sorted(unknown)} in "
+                         f"config; known: {list(TABLE_NAMES)}")
+    for name, validator in TABLE_VALIDATORS.items():
+        if name in config["tables"]:
+            validator(config["tables"][name])
+    figures = config.get("figures", {})
+    if figures is None:
+        figures = {}
+        config["figures"] = figures
+    if not isinstance(figures, dict):
         raise ValueError("config 'figures' must be a mapping")
+    for name in figures:
+        if name not in FIGURE_NAMES:
+            raise ValueError(f"unknown figure name {name!r} in config; "
+                             f"known: {list(FIGURE_NAMES)}")
 
 
 def table_config(config: dict, name: str) -> dict:
@@ -234,722 +300,279 @@ def table_config(config: dict, name: str) -> dict:
     return cfg
 
 
-# ------------------------------------------------------- deterministic hashes
+def _validate_tools(cfg: dict) -> None:
+    _require(cfg, ("gate_files",), "config tables.tools")
+    _is_str_list(cfg["gate_files"], "config tables.tools.gate_files")
+    if not isinstance(cfg.get("labels", {}), dict):
+        raise ValueError("config tables.tools.labels must map tool system "
+                         "ids to labels")
 
 
-def _frac(*parts: str) -> float:
-    """Deterministic uniform [0, 1) fraction from the given key parts."""
-    h = hashlib.sha256("|".join(parts).encode("utf-8")).digest()
-    return int.from_bytes(h[:8], "big") / 2**64
+def _validate_speed(cfg: dict) -> None:
+    _require(cfg, ("systems",), "config tables.speed")
+    if not cfg["systems"]:
+        raise ValueError("config tables.speed.systems is empty")
+    for i, row in enumerate(cfg["systems"]):
+        _require(row, ("label",), f"config tables.speed.systems[{i}]")
+        if not _timing_id(row, "timing_t1",
+                          f"config tables.speed.systems[{i}]"):
+            raise ValueError(f"config tables.speed.systems[{i}] needs a "
+                             "timing_t1 id")
+        _timing_id(row, "timing_t4", f"config tables.speed.systems[{i}]")
+        _timing_id(row, "latency", f"config tables.speed.systems[{i}]")
+    for i, row in enumerate(cfg.get("tools") or []):
+        _require(row, ("label",), f"config tables.speed.tools[{i}]")
+        if not _timing_id(row, "timing_t1",
+                          f"config tables.speed.tools[{i}]"):
+            raise ValueError(f"config tables.speed.tools[{i}] needs a "
+                             "timing_t1 id")
+
+
+def _validate_secondary(cfg: dict) -> None:
+    for task in ("sepp", "tweets", "pairs"):
+        if cfg.get(task) is None:
+            continue
+        if task == "pairs":
+            continue          # langs default to the config's language list
+        _require(cfg[task], ("langs",),
+                 f"config tables.secondary.{task}")
+        _is_str_list(cfg[task]["langs"],
+                     f"config tables.secondary.{task}.langs")
+
+
+def _validate_ablations(cfg: dict) -> None:
+    _require(cfg, ("reference", "rows"), "config tables.ablations")
+    _require(cfg["reference"], ("label", "compare"),
+             "config tables.ablations.reference")
+    if not cfg["rows"]:
+        raise ValueError("config tables.ablations.rows is empty")
+    for i, row in enumerate(cfg["rows"]):
+        _require(row, ("label", "compare"),
+                 f"config tables.ablations.rows[{i}]")
+        # compare_reference: an optional pairwise comparison of the same
+        # ablated student against a reference student (the D41 rows); its
+        # difference with CI replaces the row's macro difference
+        cr = row.get("compare_reference")
+        if cr is not None and (not isinstance(cr, str) or not cr):
+            raise ValueError(
+                f"config tables.ablations.rows[{i}].compare_reference must "
+                "be a non-empty compare file name or absent")
+
+
+def _validate_repro(cfg: dict) -> None:
+    _require(cfg, ("mosesne", "sacrene", "model"), "config tables.repro")
+    for key in ("mosesne", "sacrene"):
+        if not isinstance(cfg[key], str) or not cfg[key]:
+            raise ValueError(f"config tables.repro.{key} must be a "
+                             "non-empty path of a committed compare file")
+    if not isinstance(cfg["model"], str) or not cfg["model"]:
+        raise ValueError("config tables.repro.model must be a non-empty "
+                         "model name")
+
+
+TABLE_VALIDATORS = {
+    "main": lambda cfg: None,        # its systems come from the shared
+    "tools": _validate_tools,        # sat_rows / students blocks
+    "speed": _validate_speed,
+    "perlang": lambda cfg: None,     # sat_rows / students blocks
+    "secondary": _validate_secondary,
+    "ablations": _validate_ablations,
+    "repro": _validate_repro,
+}
+
+FIGURE_NAMES = ("speed_accuracy",)
 
 
 def _sha(obj) -> str:
     return hashlib.sha256(obj).hexdigest()
 
 
-# --------------------------------------------- synthetic placeholder inputs
-# The values below imitate the shapes of the real numbers (SaT's released
-# macro F1, the measured point-A throughput anchors of BRIEF.md Section 1)
-# so the placeholder tables read like the real ones will; they are SYNTHETIC
-# and every output built from them says so.
-
-_SYNTH_F1 = {  # (system id, variant) -> target macro F1 (0-1)
-    ("fastsat:sat-1l-sm:s64:fp32", "clean"): 0.9018,
-    ("fastsat:sat-1l-sm:s64:fp32", "corrupted"): 0.5340,
-    ("fastsat:sat-1l-sm:s256:fp32", "clean"): 0.9015,
-    ("fastsat:sat-1l-sm:s256:fp32", "corrupted"): 0.5320,
-    ("fastsat:sat-3l-sm:s64:fp32", "clean"): 0.9462,
-    ("fastsat:sat-3l-sm:s64:fp32", "corrupted"): 0.7100,
-    ("fastsat:sat-3l-sm:s256:fp32", "clean"): 0.9464,
-    ("fastsat:sat-3l-sm:s256:fp32", "corrupted"): 0.7102,
-    ("fastsat:sat-3l-sm:s256:int8pc", "clean"): 0.9455,
-    ("fastsat:sat-3l-sm:s256:int8pc", "corrupted"): 0.7106,
-    ("fastsat:sat-3l-sm:s512:fp32", "clean"): 0.9461,
-    ("fastsat:sat-3l-sm:s512:fp32", "corrupted"): 0.7090,
-    ("fastsat:sat-12l-sm:s256:fp32", "clean"): 0.9616,
-    ("fastsat:sat-12l-sm:s256:fp32", "corrupted"): 0.7552,
-    ("wtpsplit:sat-3l-sm", "clean"): 0.9460,
-    ("wtpsplit:sat-3l-sm", "corrupted"): 0.7098,
-    ("student:syn/student_a", "clean"): 0.9458,
-    ("student:syn/student_a", "corrupted"): 0.6600,   # noisy gap -> NOT NON-INFERIOR
-    ("student:syn/student_b", "clean"): 0.9610,
-    ("student:syn/student_b", "corrupted"): 0.7510,
-    ("student:syn/student_a_clean", "clean"): 0.9455,
-    ("student:syn/student_a_clean", "corrupted"): 0.6050,
-    ("tool:pysbd:default:pysbd-0.3.4", "clean"): 0.8000,
-    ("tool:pysbd:default:pysbd-0.3.4", "corrupted"): 0.2900,
-    ("tool:spacy:senter:spacy-3.8.4", "clean"): 0.8800,
-    ("tool:spacy:senter:spacy-3.8.4", "corrupted"): 0.5500,
-    ("tool:udpipe:tokenize:udpipe-1.2.0", "clean"): 0.9300,
-    ("tool:udpipe:tokenize:udpipe-1.2.0", "corrupted"): 0.6100,
-}
-
-_SYNTH_RATE = {  # timing id -> chars/s at 1 thread
-    "fastsat__sat-1l-sm__s64b32fp32": 733,
-    "fastsat__sat-1l-sm__s256b32fp32": 2870,
-    "fastsat__sat-3l-sm__s64b32fp32": 286,
-    "fastsat__sat-3l-sm__s256b32fp32": 2210,
-    "fastsat__sat-3l-sm__s256b32int8pc": 2380,
-    "fastsat__sat-3l-sm__s512b32fp32": 2740,
-    "fastsat__sat-12l-sm__s256b32fp32": 790,
-    "wtpsplit__sat-3l-sm__s64b32": 570,
-    "student__student_a__fp32": 24800,
-    "student__student_b__fp32": 8100,
-    "student__student_a_clean__fp32": 24600,
-    "tool__pysbd__default": 9500,
-    "tool__spacy__senter": 4800,
-    "tool__udpipe__tokenize": 3200,
-}
-
-# synthetic supported-language sets of the tool systems (coverage JSONs)
-_SYNTH_TOOL_SUPPORT = {
-    "tool:pysbd:default:pysbd-0.3.4": ["de", "en", "hi", "ko", "ru"],
-    "tool:spacy:senter:spacy-3.8.4": ["de", "en", "hi", "ko", "ru", "zh"],
-    "tool:udpipe:tokenize:udpipe-1.2.0": ["de", "en", "hi", "ja", "ko", "ru",
-                                         "th", "zh"],
-}
-
-# synthetic per-language contamination notes of the tool systems; entries
-# containing CONTAMINATION_MARKER get the table's dagger
-_SYNTH_CONTAM = {
-    "tool:pysbd:default:pysbd-0.3.4":
-        "none - rule-based (Pragmatic Segmenter port, AUDIT.md)",
-    "tool:spacy:senter:spacy-3.8.4": {
-        "_default": "spaCy per-language *_sm model; no UD overlap "
-                    "(AUDIT.md sources)",
-        "ru": "trained on UD-Taiga 2.8 (AUDIT.md) == eval treebank Taiga - "
-              "UD-trained model, test treebank overlap",
-    },
-    "tool:udpipe:tokenize:udpipe-1.2.0":
-        "UD 2.5 model trained solely on the evalset treebank's train split "
-        "(AUDIT.md): UD-trained model, test treebank overlap",
-}
-
-_SYNTH_SLICES = [  # (lang, chars) of the synthetic 10-slice benchmark text
-    ("en", 21400), ("de", 19800), ("ru", 22100), ("hi", 18900),
-    ("ko", 17600), ("zh", 23400), ("ja", 21900), ("th", 16800),
-    ("km", 15300), ("my", 17200),
-]
-_SYNTH_SCRIPT_OF = {"en": "Latin", "de": "Latin", "ru": "Cyrillic",
-                    "hi": "Devanagari", "ko": "Hangul", "zh": "CJK",
-                    "ja": "CJK", "th": "CJK", "km": "CJK", "my": "CJK"}
-_SYNTH_SCRIPT_FACTOR = {"Latin": 1.03, "Cyrillic": 0.97, "Devanagari": 0.92,
-                        "Hangul": 0.88, "CJK": 0.83}
-
-
-def _synth_base_f1(system_id: str, variant: str) -> float:
-    if (system_id, variant) in _SYNTH_F1:
-        return _SYNTH_F1[(system_id, variant)]
-    return 0.45 + 0.50 * _frac(system_id, variant, "f1")
-
-
-def _synth_rate(timing_id: str) -> float:
-    if timing_id in _SYNTH_RATE:
-        return float(_SYNTH_RATE[timing_id])
-    return 500.0 + (_frac(timing_id, "rate") ** 1.5) * 20000.0
-
-
-def _synth_system_factor(timing_id: str) -> float:
-    return 0.95 + 0.10 * _frac(timing_id, "system-factor")
-
-
-def _synth_write_json(path: Path, obj) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=1, ensure_ascii=False)
-        f.write("\n")
-
-
-def _synth_cell_doc(system_id: str, lang: str, dataset: str,
-                    variant: str) -> dict:
-    """One per-cell JSON in the format of final_eval.write_cell_json."""
-    parts = (system_id, lang, dataset, variant)
-    target = _synth_base_f1(system_id, variant)
-    target += (_frac(*parts, "cell") - 0.5) * 0.03       # +-0.015 cell noise
-    # a per-language difficulty offset SHARED by every system (keyed by the
-    # language alone), so per-language rows differ but the paired
-    # student-minus-SaT differences keep their intended size
-    target += (_frac("langbias", lang) - 0.5) * 0.06
-    n_sentences = 600
-    n_blocks = (n_sentences + 9) // 10
-    tp = 400 + int(_frac(*parts, "tp") * 100)            # 400..499 true pos
-    # distribute the total error (fp + fn) so the block sums reproduce the
-    # target F1 (f1 = 2 tp / (2 tp + fp + fn)) within integer quantization
-    err = max(2, round(2 * tp * (1.0 / max(target, 0.02) - 1.0)))
-    fn = max(1, round(err * (0.35 + 0.30 * _frac(*parts, "split"))))
-    fp = max(0, err - fn)
-    blocks = []
-    for b in range(n_blocks):
-        blocks.append({
-            "block": b,
-            "first_sentence": b * 10,
-            "n_sentences": min(10, n_sentences - b * 10),
-            "tp": tp // n_blocks + (b < tp % n_blocks),
-            "fp": fp // n_blocks + (b < fp % n_blocks),
-            "fn": fn // n_blocks + (b < fn % n_blocks),
-        })
-    stp, sfp, sfn = (sum(bl[k] for bl in blocks) for k in ("tp", "fp", "fn"))
-    f1 = 2 * stp / (2 * stp + sfp + sfn)
-    precision = stp / (stp + sfp)
-    recall = stp / (stp + sfn)
-    n_chars = 9000 + int(_frac(*parts, "chars") * 9000)
-    kind = system_id.split(":", 1)[0]
-    doc = {
-        "system": (f"tool:{system_id.split(':')[1]}:{system_id.split(':')[2]}"
-                   if kind == "tool" else system_id),
-        "system_id": system_id,
-        "lang": lang,
-        "dataset": dataset,
-        "variant": variant,
-        "threshold": 0.25 if kind in ("fastsat", "wtpsplit", "student") else None,
-        "evalset": f"synthetic/evalsets/{lang}/{dataset}__{variant}.jsonl",
-        "evalset_sha256": _sha(f"synthetic-evalset:{lang}:{dataset}:{variant}"
-                               .encode()),
-        "n_sentences": n_sentences,
-        "n_chars": n_chars,
-        "f1": f1,
-        "precision": precision,
-        "recall": recall,
-        "seconds": round(n_chars / 4000.0, 3),
-        "exclude_every_k": 10,
-        "block_size": 10,
-        "model_files": {"synthetic/model.onnx": {
-            "sha256": _sha(f"synthetic-model:{system_id}".encode()),
-            "bytes": 123_456_789}},
-        "predicted_offsets": [n_chars],
-        "blocks": blocks,
-        "split": "test",
-        "git_commit": "synthetic",
-        "command_line": "synthetic placeholder input",
-    }
-    if kind == "fastsat":
-        precision_tok = system_id.rsplit(":", 1)[1]
-        doc["model_precision"] = precision_tok
-        doc["int8_variant"] = ("perchannel" if precision_tok == "int8pc"
-                               else "pertensor" if precision_tok == "int8pt"
-                               else None)
-        doc["onnx_file"] = f"synthetic/{system_id.replace(':', '_')}.onnx"
-    if kind == "tool":
-        table = _SYNTH_CONTAM.get(system_id)
-        if isinstance(table, dict):
-            contamination = table.get(lang, table["_default"])
-        else:
-            contamination = table or "no contamination note recorded"
-        doc.update({
-            "tool": system_id.split(":")[1],
-            "tool_variant": system_id.split(":")[2],
-            "tool_version": system_id.split(":")[3],
-            "tool_versions": {system_id.split(":")[1]: system_id.split(":")[3]},
-            "tool_env": "synthetic",
-            "tool_interpreter": "synthetic",
-            "tool_model_files": {},
-            "contamination": contamination,
-        })
-    return doc
-
-
-def _synth_timing_doc(timing_id: str, threads: int, kind: str,
-                      model: str, *, latency: bool) -> dict:
-    """One per-config timing JSON in the format of run_timing.py's worker."""
-    rate = _synth_rate(timing_id) * (
-        1.0 if threads == 1 else 2.0 + _frac(timing_id, "t4f") * 0.7)
-    sysf = _synth_system_factor(timing_id)
-    onnx_size = 20 + _frac(timing_id, "size") * 420
-    load_s = 0.3 + _frac(timing_id, "load") * 2.8
-    peak_rss_kb = int((300 + _frac(timing_id, "rss") * 2200) * 1024)
-    machine = {"nproc": 8, "model_name": "Synthetic CPU (placeholder)"}
-    model_info = {
-        "type": {"fastsat": "fastsat", "wtpsplit": "wtpsplit SaT.split",
-                 "student": "student", "tool": "tool"}[kind],
-        "model": model,
-        "onnx": f"synthetic/{timing_id}.onnx",
-        "onnx_size_mb": onnx_size,
-        "load_s": load_s,
-    }
-    if latency:
-        t100 = 1000.0 * (0.004 + _frac(timing_id, "lat100") * 0.025)
-        t1000 = 1000.0 * (0.012 + _frac(timing_id, "lat1000") * 0.090)
-        keys = ["prefix100", "prefix1000"]
-        per_slice_s = {"prefix100": t100 / 1000.0,
-                       "prefix1000": t1000 / 1000.0}
-        doc = {
-            "id": f"{timing_id}__latency__t{threads}", "kind": kind,
-            "model": model, "threads": threads, "reps": 30, "texts": "latency",
-            "onnx": "fp32", "machine": machine, "model_info": model_info,
-            "chars": 1100, "warmup_perf_s": per_slice_s["prefix100"] * 1.2,
-            "reps_perf_s": [per_slice_s[k] for k in keys],
-            "median_perf_s": per_slice_s["prefix100"],
-            "min_perf_s": per_slice_s["prefix100"] * 0.98,
-            "max_perf_s": per_slice_s["prefix100"] * 1.04,
-            "chars_per_s_median": None, "chars_per_s_min": None,
-            "chars_per_s_max": None,
-            "per_slice_median_s": per_slice_s,
-            "per_slice_chars": {"prefix100": 100, "prefix1000": 1000},
-            "per_script_chars_per_s": {},
-            "latency_ms": {k: 1000.0 * per_slice_s[k] for k in keys},
-            "suspends": [],
-            "gates": [{"label": f"{timing_id} warmup", "waited_s": 0.0,
-                       "n_polls": 1, "last_external": 0.1}],
-            "peak_rss_kb": peak_rss_kb,
-        }
-        return doc
-    total_chars = sum(c for _l, c in _SYNTH_SLICES)
-    slice_s = {}
-    slice_chars = {}
-    for lang, chars in _SYNTH_SLICES:
-        slice_rate = rate * _SYNTH_SCRIPT_FACTOR[_SYNTH_SCRIPT_OF[lang]] * sysf
-        key = f"syn-{lang}__clean"
-        slice_chars[key] = chars
-        slice_s[key] = chars / slice_rate
-    per_script: dict[str, float] = {}
-    for script in sorted(set(_SYNTH_SCRIPT_OF.values())):
-        s_chars = sum(c for l, c in _SYNTH_SLICES
-                      if _SYNTH_SCRIPT_OF[l] == script)
-        s_time = sum(slice_s[f"syn-{l}__clean"] for l, c in _SYNTH_SLICES
-                     if _SYNTH_SCRIPT_OF[l] == script)
-        per_script[script] = s_chars / s_time
-    median = total_chars / rate
-    reps = sorted([median * 1.04, median * 0.97, median * 1.0,
-                   median * 1.02, median * 0.99])
-    return {
-        "id": f"{timing_id}__t{threads}", "kind": kind, "model": model,
-        "stride": 256, "batch": 32, "threads": threads, "reps": 5,
-        "texts": "bench10clean", "onnx": "fp32", "machine": machine,
-        "model_info": model_info, "chars": total_chars,
-        "warmup_perf_s": median * 1.1,
-        "reps_perf_s": reps,
-        "median_perf_s": reps[2],
-        "min_perf_s": total_chars / max(reps),
-        "max_perf_s": total_chars / min(reps),
-        "chars_per_s_median": total_chars / reps[2],
-        "chars_per_s_min": total_chars / max(reps),
-        "chars_per_s_max": total_chars / min(reps),
-        "per_slice_median_s": slice_s,
-        "per_slice_chars": slice_chars,
-        "per_script_chars_per_s": per_script,
-        "latency_ms": None,
-        "suspends": [],
-        "gates": [{"label": f"{timing_id}__t{threads} warmup", "waited_s": 0.0,
-                   "n_polls": 1, "last_external": 0.1}],
-        "peak_rss_kb": peak_rss_kb,
-    }
-
-
-def collect_system_specs(config: dict) -> dict:
-    """Every system named anywhere in the config, with the timing/latency ids
-    and compare files the synthetic tree must provide for it.
-
-    Returns {system_id: {"kind": ..., "timing": id|None, "latency": id|None,
-    "model": str}} keyed by system id; tools additionally get "supported".
-    """
-    systems: dict[str, dict] = {}
-
-    def add(system_id: str, timing: str | None = None,
-            latency: str | None = None):
-        entry = systems.setdefault(system_id, {"kind": system_id.split(":", 1)[0],
-                                               "timing": None, "latency": None})
-        if timing:
-            entry["timing"] = timing
-        if latency:
-            entry["latency"] = latency
-
-    for point in config["tables"].get("main", {}).get("points", {}).values():
-        for side in ("sat", "student"):
-            add(point[side]["system"], timing=point[side]["timing"])
-    for row in config["tables"].get("baselines", {}).get("tools", []):
-        add(row["system"])
-    for row in config["tables"].get("baselines", {}).get("reference", []):
-        add(row["system"])
-    perlang = config["tables"].get("perlang", {})
-    if perlang:
-        add(perlang["sat"]["system"])
-        add(perlang["student"]["system"])
-    for row in config["tables"].get("ablations", {}).get("rows", []):
-        for key in ("a", "b"):
-            if row.get(key):
-                add(row[key])
-    for group in config.get("figures", {}).values():
-        for row in group.get("groups", {}).values():
-            for sysrow in row.get("systems", []):
-                add(sysrow["system"], timing=sysrow.get("timing"))
-    return systems
-
-
-def collect_timing_specs(config: dict) -> list[tuple[str, str, str, bool]]:
-    """(timing_id, kind, model, has_latency) of every timing config named."""
-    timing: dict[str, dict] = {}
-
-    def add(timing_id: str, latency: bool,
-            system_id: str | None = None):
-        entry = timing.setdefault(timing_id, {"latency": False,
-                                              "system": None})
-        if latency:
-            entry["latency"] = True
-        if system_id:
-            entry["system"] = system_id
-
-    for point in config["tables"].get("main", {}).get("points", {}).values():
-        add(point["sat"]["timing"], False, point["sat"]["system"])
-        add(point["student"]["timing"], False, point["student"]["system"])
-    for row in config["tables"].get("speed", {}).get("systems", []):
-        add(row["timing"], False)
-        if row.get("latency"):
-            add(row["latency"], True)
-    for group in config.get("figures", {}).values():
-        for grow in group.get("groups", {}).values():
-            for sysrow in grow.get("systems", []):
-                if sysrow.get("timing"):
-                    add(sysrow["timing"], False, sysrow["system"])
-    out = []
-    for timing_id, entry in timing.items():
-        system_id = entry["system"] or ""
-        if system_id and ":" in system_id:
-            kind = system_id.split(":", 1)[0]
-            model = system_id.split(":", 1)[1]
-        else:
-            parts = timing_id.split("__")
-            kind = parts[0]
-            model = parts[1] if len(parts) > 1 else timing_id
-        out.append((timing_id, kind, model, entry["latency"]))
-    return out
-
-
-def collect_compares(config: dict) -> list[tuple[str, str, str]]:
-    """(compare file name, system id of a, system id of b) named in the config."""
-    out = []
-    for point in config["tables"].get("main", {}).get("points", {}).values():
-        out.append((point["compare"], point["student"]["system"],
-                    point["sat"]["system"]))
-    for row in config["tables"].get("ablations", {}).get("rows", []):
-        out.append((row["compare"], row["a"], row["b"]))
-    seen = set()
-    unique = []
-    for item in out:
-        if item[0] not in seen:
-            seen.add(item[0])
-            unique.append(item)
-    return unique
-
-
-def write_synthetic_inputs(dest: Path, config: dict) -> Path:
-    """Write the synthetic placeholder results tree under dest.
-
-    Layout (mirrors the real result layout so the readers are identical):
-      cells/<system_id>/<lang>/<dataset>__<variant>.json
-      cells/<system_id with ':'->'_'>.coverage.json     (tool systems)
-      compare/<name>.json
-      timing/<timing_id>__t<threads>.json (throughput; __latency__ for latency)
-    """
-    syn = config["inputs"]["synthetic"]
-    langs = list(syn["langs"])
-    datasets = list(syn.get("datasets") or config["datasets"])
-    variants = list(syn.get("variants") or VARIANTS)
-    threads = (config["threads"]["one"], config["threads"]["all_cores"])
-
-    for system_id in sorted(collect_system_specs(config)):
-        kind = system_id.split(":", 1)[0]
-        supported = langs
-        if kind == "tool":
-            support_set = set(_SYNTH_TOOL_SUPPORT.get(system_id, langs[:5]))
-            # supported languages of the benchmark only, as run_eval.py
-            # computes them (fe.tool_supported_langs intersects LANGS_85)
-            supported = [l for l in langs if l in support_set]
-            coverage = {
-                "system_id": system_id,
-                "spec": system_id,
-                "tool": system_id.split(":")[1],
-                "variant": system_id.split(":")[2],
-                "tool_version": system_id.split(":")[3],
-                "tool_versions": {system_id.split(":")[1]:
-                                  system_id.split(":")[3]},
-                "venv": "synthetic",
-                "interpreter": "synthetic",
-                "benchmark_langs": langs,
-                "supported": supported,
-                "not_supported": [l for l in langs if l not in supported],
-                "requested": langs,
-            }
-            _synth_write_json(
-                dest / "cells" / f"{system_id.replace(':', '_')}.coverage.json",
-                coverage)
-        for lang in supported:
-            for dataset in datasets:
-                for variant in variants:
-                    _synth_write_json(
-                        dest / "cells" / system_id / lang
-                        / f"{dataset}__{variant}.json",
-                        _synth_cell_doc(system_id, lang, dataset, variant))
-
-    for timing_id, kind, model, has_latency in collect_timing_specs(config):
-        if timing_id.endswith("__latency"):
-            # a latency configuration id (run_timing.py: <timing>__latency__t1)
-            _synth_write_json(
-                dest / "timing" / f"{timing_id}__t1.json",
-                _synth_timing_doc(timing_id, 1, kind, model, latency=True))
-            continue
-        for t in threads:
-            _synth_write_json(
-                dest / "timing" / f"{timing_id}__t{t}.json",
-                _synth_timing_doc(timing_id, t, kind, model, latency=False))
-        if has_latency:
-            _synth_write_json(
-                dest / "timing" / f"{timing_id}__latency__t1.json",
-                _synth_timing_doc(timing_id, 1, kind, model, latency=True))
-
-    for name, a, b in collect_compares(config):
-        _synth_write_json(dest / "compare" / name,
-                          _synth_compare_doc(dest / "cells", name, a, b,
-                                             config))
-    return dest
-
-
-def _synth_compare_doc(cells_root: Path, name: str, a: str, b: str,
-                       config: dict) -> dict:
-    """One compare JSON in the exact output format of
-    scripts/final_eval/compare.py (key for key, in the order its main()
-    writes them, so the placeholder tables exercise the real shape):
-    compared_langs/n_compared_langs/partial from the grids actually
-    present for both systems (never the requested list), provenance (the
-    sorted git commits and the one threshold per system), per-variant
-    cells/compared_grid/missing_cells, a per-variant seed of --seed plus
-    the variant's index in (clean, corrupted), and the overall claim,
-    emitted exactly as compare.py emits it.  Macros and CIs are computed
-    from the synthetic cells (so cells and compare agree)."""
-    if not a or not b:
-        raise ValueError(
-            f"the synthetic tree cannot provide compare file {name!r}: the "
-            "config must name the two systems it compares (a and b)")
-    syn = config["inputs"]["synthetic"]
-    langs = list(syn["langs"])
-    datasets = list(syn.get("datasets") or config["datasets"])
-    variants = list(syn.get("variants") or VARIANTS)
-    cells_a = _load_cells_unlogged(cells_root, a, langs, datasets, variants)
-    cells_b = _load_cells_unlogged(cells_root, b, langs, datasets, variants)
-    # the (lang, dataset) grids actually present for both systems, per
-    # variant, and the cells missing on either side (compare.py computes
-    # the same grid intersection before it bootstraps)
-    grids = {}
-    missing = {}
-    for variant in variants:
-        ga = {(l, d) for (l, d, v) in cells_a if v == variant}
-        gb = {(l, d) for (l, d, v) in cells_b if v == variant}
-        grids[variant] = sorted(ga & gb)
-        missing[variant] = {
-            "present_only_for_a": [list(k) for k in sorted(ga - gb)],
-            "present_only_for_b": [list(k) for k in sorted(gb - ga)],
-        }
-    # the compared languages come from the grids, not from the config
-    compared_langs = sorted({l for v in variants for (l, d) in grids[v]})
-    partial = set(compared_langs) != set(langs)
-    if partial:
-        absent = [l for l in langs if l not in set(compared_langs)]
-        raise ValueError(
-            f"cannot build the synthetic compare {name!r}: only "
-            f"{len(compared_langs)} of the {len(langs)} configured "
-            "languages have cells for both systems ("
-            + ", ".join(absent) + "); compare.py refuses such a grid "
-            "without --allow-partial, and the synthetic tree refuses it "
-            "too (give both systems a complete cell grid)")
-    # provenance per system: the sorted git commits and the ONE threshold
-    # across all its cells (compare.py refuses mixed thresholds)
-    provenance = {}
-    for sid, cells in ((a, cells_a), (b, cells_b)):
-        commits = sorted({c.get("git_commit") for c in cells.values()},
-                         key=lambda v: (v is None, str(v)))
-        thresholds = {c.get("threshold") for c in cells.values()}
-        if len(thresholds) > 1:
-            raise ValueError(
-                f"cannot build the synthetic compare {name!r}: system "
-                f"{sid!r} has {len(thresholds)} different thresholds "
-                "across its cells (compare.py requires one threshold per "
-                "system)")
-        provenance[sid] = {
-            "git_commits": commits,
-            "threshold": next(iter(thresholds)) if len(thresholds) == 1
-            else None,
-        }
-    variants_out = {}
-    for variant in variants:
-        macro_a = _aggregate(cells_a, langs, datasets, variant)
-        macro_b = _aggregate(cells_b, langs, datasets, variant)
-        if macro_a is None or macro_b is None:
-            missing_sys = a if macro_a is None else b
-            raise ValueError(
-                f"cannot build the synthetic compare {name!r}: system "
-                f"{missing_sys!r} has no cells for variant {variant!r}")
-        point = macro_a - macro_b
-        w = 0.0004 + 0.06 * abs(point)
-        margin = -0.5 if variant == "clean" else -1.0
-        common = sorted(k for k in cells_a
-                        if k in cells_b and k[2] == variant)
-        per_language = {}
-        for lang in langs:
-            pl_a = _aggregate(cells_a, [lang], datasets, variant)
-            pl_b = _aggregate(cells_b, [lang], datasets, variant)
-            if pl_a is None or pl_b is None:
-                continue
-            d = pl_a - pl_b
-            pw = 0.0002 + 0.05 * abs(d)
-            per_language[lang] = {
-                "macro_a": pl_a, "macro_b": pl_b, "point": d,
-                "ci_low": d - pw, "ci_high": d + pw,
-                "datasets": [d for (l, d) in grids[variant] if l == lang],
-            }
-        variants_out[variant] = {
-            "macro_a": macro_a, "macro_b": macro_b, "point": point,
-            "ci_low": point - w, "ci_high": point + w,
-            "n_resamples": 10000,
-            "seed": SYNTH_COMPARE_SEED + VARIANTS.index(variant),
-            "cells": [list(k) for k in common],
-            "compared_grid": [list(k) for k in grids[variant]],
-            "missing_cells": missing[variant],
-            "margin_points": margin,
-            "verdict": ("NON-INFERIOR" if (point - w) * 100 > margin
-                        else "NOT NON-INFERIOR"),
-            "per_language": per_language,
-        }
-    # the overall claim needs BOTH variants, exactly as compare.py emits it
-    claim = None
-    if {"clean", "corrupted"} <= set(variants_out):
-        claim = ("NON-INFERIOR"
-                 if all(v["verdict"] == "NON-INFERIOR"
-                        for v in variants_out.values())
-                 else "NOT SHOWN")
-    return {
-        "a": a, "b": b, "split": "test", "n_resamples": 10000,
-        "seed": SYNTH_COMPARE_SEED,
-        "margins": {"clean": -0.5, "corrupted": -1.0},
-        "results_root": "synthetic/cells",
-        "langs": langs,
-        "langs_source": "explicit --langs list",
-        "datasets": datasets,
-        "allow_partial": False,
-        "compared_langs": compared_langs,
-        "n_compared_langs": len(compared_langs),
-        "partial": partial,
-        "provenance": provenance,
-        "variants": variants_out,
-        "seconds": 12.3,
-        "claim": claim,
-    }
-
-
 # ----------------------------------------------------------------- input tree
 
 
-class Inputs:
-    """The resolved result files the tables read, plus the log of every file
-    read (for the generated tables' input comments)."""
+def timing_path(timing_dir: Path, timing_id: str) -> Path | None:
+    """The timing record of a timing id (the full file stem, e.g.
+    bytestudent__p2-hash-t3l-s0__fp32__t1), or None when it does not exist.
 
-    def __init__(self, cells_root: Path, compare_dir: Path, timing_dir: Path,
-                 synthetic: bool, seed: int | None, root: Path,
-                 tree: Path | None = None):
-        self.cells_root = cells_root
-        self.compare_dir = compare_dir
-        self.timing_dir = timing_dir
-        self.synthetic = synthetic
-        self.seed = seed
+    A timing id with a glob character is resolved against the directory
+    and must match exactly one file (a sweep writes many batches under one
+    id family; the tables must never silently pick one of several)."""
+    name = f"{timing_id}.json"
+    if any(ch in timing_id for ch in "*?["):
+        matches = sorted(timing_dir.glob(name))
+        if not matches:
+            return None
+        if len(matches) > 1:
+            raise ValueError(
+                f"timing id {timing_id!r} matches {len(matches)} files in "
+                f"{timing_dir} ({', '.join(m.name for m in matches[:4])}...)"
+                "; the config must name exactly one")
+        return matches[0]
+    path = timing_dir / name
+    return path if path.is_file() else None
+
+
+class Inputs:
+    """The resolved result files the tables read, plus the log of every
+    file read (for the generated tables' input comments).
+
+    repro_table=True hands the builder an Inputs whose compare_dir is the
+    repository root itself (its config entry names repo-relative compare
+    files), with the split's config kept for the header."""
+
+    def __init__(self, config: dict, root: Path, *, repro_table: bool = False):
+        self.config = config
         self.root = root
-        self.tree = tree
+        inp = config["inputs"]
+        self.cells_default = root / inp["cells_root"]
+        self.system_cells = {sid: root / rel
+                            for sid, rel in (inp.get("system_cells")
+                                             or {}).items()}
+        self.compare_dir = root if repro_table else root / inp["compare_dir"]
+        self.ablations_compare_dir = root / inp["ablations_compare_dir"]
+        self.tools_gate_dir = root / inp["tools_gate_dir"]
+        self.timing_dir = root / inp["timing_dir"]
+        self.secondary_root = (root / inp["secondary_root"]
+                                if inp.get("secondary_root") else None)
         self.log: list[tuple[str, str]] = []   # (name, sha256), deduplicated
 
     # -- naming and logging ----------------------------------------------
-    def _name(self, tag: str, path: Path) -> str:
+    def _name(self, path: Path) -> str:
         """How an input file is named in the generated tables' header:
-        tree-relative ('cells/<system>/<lang>/<cell>.json') for the synthetic
-        placeholder tree, repo-relative for the real result files."""
-        if self.synthetic and self.tree is not None:
-            return path.resolve().relative_to(self.tree.resolve()).as_posix()
+        repo-relative (the real result files)."""
         try:
             return path.resolve().relative_to(self.root.resolve()).as_posix()
         except ValueError:
             return str(path)
 
-    def _read_json(self, path: Path, name: str):
-        try:
-            raw = path.read_bytes()
-        except FileNotFoundError:
-            raise ValueError(f"result file not found: {name}") from None
+    def _read_json(self, path: Path):
+        raw = path.read_bytes()
+        name = self._name(path)
         entry = (name, _sha(raw))
         if entry not in self.log:
             self.log.append(entry)
         return json.loads(raw)
 
     # -- readers ---------------------------------------------------------
+    def cells_root_for(self, system_id: str) -> Path:
+        return self.system_cells.get(system_id, self.cells_default)
+
+    def cell_path(self, system_id: str, lang: str, dataset: str,
+                  variant: str) -> Path:
+        return (self.cells_root_for(system_id) / system_id / lang
+                / f"{dataset}__{variant}.json")
+
     def cell(self, system_id: str, lang: str, dataset: str,
              variant: str) -> dict | None:
-        path = self.cells_root / system_id / lang / f"{dataset}__{variant}.json"
+        """One per-cell JSON as run_eval.py writes it; None when the system
+        was not evaluated on the cell (a tool's unsupported language)."""
+        path = self.cell_path(system_id, lang, dataset, variant)
         if not path.is_file():
             return None
-        name = self._name("cells", path)
-        doc = self._read_json(path, name)
-        self._check(doc, "system_id", system_id, name)
+        doc = self._read_json(path)
+        self._check(doc, "system_id", system_id, path)
         return doc
 
     def coverage(self, system_id: str) -> dict:
-        path = self.cells_root / f"{system_id.replace(':', '_')}.coverage.json"
-        name = self._name("cells", path)
-        doc = self._read_json(path, name)
-        self._check(doc, "system_id", system_id, name)
+        """A tool's coverage JSON (run_eval.py's tool record)."""
+        path = (self.cells_root_for(system_id)
+                / f"{system_id.replace(':', '_')}.coverage.json")
+        if not path.is_file():
+            raise ValueError(f"coverage file not found: {self._name(path)} "
+                            f"(the config names tool {system_id!r}; every "
+                            "tool needs its run_eval.py coverage record)")
+        doc = self._read_json(path)
+        self._check(doc, "system_id", system_id, path)
         return doc
 
     def compare(self, name: str) -> dict:
         path = self.compare_dir / name
-        return self._read_json(path, self._name("compare", path))
+        if not path.is_file():
+            raise ValueError(f"compare file not found: {self._name(path)} "
+                             f"(config names {name!r})")
+        return self._read_json(path)
 
-    def timing(self, timing_id: str, threads: int) -> dict:
-        path = self.timing_dir / f"{timing_id}__t{threads}.json"
-        return self._read_json(path, self._name("timing", path))
+    def compare_ablations(self, name: str) -> dict:
+        """An ablations compare file (the D18/D40 runs live in their own
+        directory, results/phase1/g1, not the seed compares' directory)."""
+        path = self.ablations_compare_dir / name
+        if not path.is_file():
+            raise ValueError(f"ablations compare file not found: "
+                             f"{self._name(path)} (config names {name!r})")
+        return self._read_json(path)
 
-    def timing_latency(self, latency_id: str, threads: int) -> dict:
-        path = self.timing_dir / f"{latency_id}__t{threads}.json"
-        return self._read_json(path, self._name("timing", path))
+    def tools_gate(self, name: str) -> dict:
+        path = self.tools_gate_dir / name
+        if not path.is_file():
+            raise ValueError(f"tools-gate file not found: "
+                             f"{self._name(path)} (config names {name!r})")
+        return self._read_json(path)
+
+    def timing(self, timing_id: str) -> dict:
+        path = timing_path(self.timing_dir, timing_id)
+        if path is None:
+            raise ValueError(f"timing record not found for id {timing_id!r} "
+                              f"in {self.timing_dir} (the config names a "
+                              "timing id whose file does not exist)")
+        return self._read_json(path)
+
+    def timing_optional(self, timing_id: str | None) -> dict | None:
+        """A timing record whose absence is printed as an em dash, never an
+        error (a thread count the speed protocol has not measured yet)."""
+        if not timing_id:
+            return None
+        path = timing_path(self.timing_dir, timing_id)
+        return self._read_json(path) if path is not None else None
+
+    def secondary_path(self, system_id: str, task: str, lang: str,
+                       dataset: str, variant: str) -> Path:
+        """A secondary cell as run_secondary.py writes it: task-prefixed
+        (sepp: <root>/<sys>/sepp/<lang>/<split>.json)."""
+        if self.secondary_root is None:
+            raise ValueError("config inputs.secondary_root is not set; the "
+                             "secondary table needs run_secondary.py's "
+                             "output root")
+        base = self.secondary_root / system_id / task / lang
+        if task == "sepp":
+            return base / f"{variant}.json"
+        return base / f"{dataset}__{variant}.json"
+
+    def secondary_cell(self, system_id: str, task: str, lang: str,
+                       dataset: str, variant: str) -> dict | None:
+        path = self.secondary_path(system_id, task, lang, dataset, variant)
+        if not path.is_file():
+            return None
+        doc = self._read_json(path)
+        self._check(doc, "system_id", system_id, path)
+        if doc.get("task") != task:
+            raise ValueError(f"{self._name(path)}: task is "
+                             f"{doc.get('task')!r}, expected {task!r}")
+        return doc
+
+    def contamination_cell(self, tool: str, lang: str) -> dict | None:
+        """The tool's cell record of a language that carries its
+        contamination note (the note is per (tool, language); the first
+        existing cell of the language is read -- a tool may have been
+        evaluated on opus100 only, like Thai)."""
+        for dataset in self.config["datasets"]:
+            for variant in (CLEAN, self.config["corrupted_variant"]):
+                doc = self.cell(tool, lang, dataset, variant)
+                if doc is not None:
+                    return doc
+        return None
 
     @staticmethod
-    def _check(doc: dict, key: str, expected: str, name: str) -> None:
+    def _check(doc: dict, key: str, expected: str, path: Path) -> None:
         if doc.get(key) != expected:
             raise ValueError(
-                f"{name}: {key} is {doc.get(key)!r}, expected {expected!r} "
+                f"{path}: {key} is {doc.get(key)!r}, expected {expected!r} "
                 "(the config names a different system than the tree holds)")
 
 
-def resolve_inputs(config: dict, root: Path, workdir: Path) -> Inputs:
-    """Materialize the input tree: synthetic (written under workdir, seeded)
-    or the committed result files named by the config."""
+def resolve_inputs(config: dict, root: Path) -> Inputs:
+    """Validate the config and resolve its input roots against root."""
     validate_config(config)
-    kind = config["inputs"]["kind"]
-    if kind == "synthetic":
-        dest = workdir / "synthetic"
-        if not (dest / "cells").is_dir():
-            write_synthetic_inputs(dest, config)
-        return Inputs(dest / "cells", dest / "compare", dest / "timing",
-                      synthetic=True,
-                      seed=config["inputs"]["synthetic"]["seed"],
-                      root=root, tree=dest)
-    res = config["inputs"]["results"]
-    cells_root = root / res["cells_root"]
-    compare_dir = root / res["compare_dir"]
-    timing_dir = root / res["timing_dir"]
-    for label, p in (("cells_root", cells_root), ("compare_dir", compare_dir),
-                     ("timing_dir", timing_dir)):
-        if not p.is_dir():
-            raise ValueError(f"inputs.results.{label} is not a directory: {p}")
-    return Inputs(cells_root, compare_dir, timing_dir, synthetic=False,
-                  seed=None, root=root)
-
-
-def _load_cells_unlogged(cells_root: Path, system_id: str, langs, datasets,
-                         variants) -> dict:
-    """Cells without logging (used by the synthetic compare generator)."""
-    cells = {}
-    for lang in langs:
-        for ds in datasets:
-            for v in variants:
-                p = (cells_root / system_id / lang / f"{ds}__{v}.json")
-                if p.is_file():
-                    cells[(lang, ds, v)] = json.loads(
-                        p.read_text(encoding="utf-8"))
-    return cells
+    return Inputs(config, root)
 
 
 def read_cells(inputs: Inputs, system_id: str, langs, datasets,
@@ -989,24 +612,40 @@ def macro_f1(inputs: Inputs, system_id: str, langs, datasets,
     return {v: _aggregate(cells, langs, datasets, v) for v in variants}
 
 
+def _number(doc: dict, field: str, where: str) -> float:
+    """A required numeric field, with a precise error message."""
+    value = doc.get(field)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{where}: field {field!r} is {value!r}, expected a "
+                         "number")
+    return float(value)
+
+
+def _optional_number(doc: dict, field: str) -> float | None:
+    """A numeric field a record may lack (None -> an em dash)."""
+    value = doc.get(field)
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"timing record: field {field!r} is {value!r}, "
+                         "expected a number")
+    return float(value)
+
+
 # ------------------------------------------------------------------- tables
 
 
 def _header(table: str, inputs: Inputs, extra: list[str] | None = None) -> str:
     """The comment header every table file starts with: generator, table
-    name, SYNTHETIC marker (if any), and every input file with its sha256."""
+    name, split and control file, and every input file with its sha256."""
+    split = inputs.config["split"]
     lines = ["% " + "=" * 75,
              "% GENERATED FILE -- DO NOT EDIT BY HAND.",
              f"% Table {table!r} generated by scripts/paper/make_tables.py "
-             "from the inputs named in paper/generated.json.",
-             "% Regenerate with: python scripts/paper/make_tables.py"]
-    if inputs.synthetic:
-        lines += [
-            "% SYNTHETIC PLACEHOLDER -- built from the synthetic placeholder "
-            f"tree (seed {inputs.seed}); these are NOT results.",
-            "% Switch inputs.kind to \"results\" in paper/generated.json when "
-            "the real result files exist.",
-        ]
+             f"on the {split} split from the inputs named in "
+             f"{CONFIG_OF_SPLIT[split]}.",
+             f"% Regenerate with: python scripts/paper/make_tables.py "
+             f"--config {CONFIG_OF_SPLIT[split]}"]
     if extra:
         lines += [f"% {e}" for e in extra]
     if inputs.log:
@@ -1016,84 +655,11 @@ def _header(table: str, inputs: Inputs, extra: list[str] | None = None) -> str:
     return "\n".join(lines)
 
 
-# -- main table ------------------------------------------------------------
-
-
-def _require(mapping: dict, keys: tuple, where: str) -> None:
-    """Fail with a precise message if a config entry misses required keys."""
-    if not isinstance(mapping, dict):
-        raise ValueError(f"{where}: expected a mapping, got {type(mapping).__name__}")
-    for key in keys:
-        if key not in mapping:
-            raise ValueError(f"{where}: misses required key {key!r}")
-
-
-def _validate_main(cfg: dict) -> None:
-    _require(cfg, ("points",), "config tables.main")
-    if not cfg["points"]:
-        raise ValueError("config tables.main.points is empty")
-    for name, point in cfg["points"].items():
-        for side in ("sat", "student"):
-            _require(point, (side,), f"config tables.main.points.{name}")
-            _require(point[side], ("system", "timing"),
-                     f"config tables.main.points.{name}.{side}")
-        _require(point, ("compare",), f"config tables.main.points.{name}")
-
-
-def _validate_speed(cfg: dict) -> None:
-    _require(cfg, ("systems",), "config tables.speed")
-    if not cfg["systems"]:
-        raise ValueError("config tables.speed.systems is empty")
-    for i, row in enumerate(cfg["systems"]):
-        _require(row, ("timing",), f"config tables.speed.systems[{i}]")
-
-
-def _validate_baselines(cfg: dict) -> None:
-    _require(cfg, ("tools",), "config tables.baselines")
-    if not cfg["tools"]:
-        raise ValueError("config tables.baselines.tools is empty")
-    for i, row in enumerate(cfg["tools"]):
-        _require(row, ("system",), f"config tables.baselines.tools[{i}]")
-    for i, row in enumerate(cfg.get("reference", [])):
-        _require(row, ("system",), f"config tables.baselines.reference[{i}]")
-
-
-def _validate_perlang(cfg: dict) -> None:
-    for side in ("sat", "student"):
-        _require(cfg, (side,), "config tables.perlang")
-        _require(cfg[side], ("system",), f"config tables.perlang.{side}")
-    _require(cfg, ("langs",), "config tables.perlang")
-    if not cfg["langs"]:
-        raise ValueError("config tables.perlang.langs is empty")
-
-
-def _validate_ablations(cfg: dict) -> None:
-    _require(cfg, ("rows",), "config tables.ablations")
-    if not cfg["rows"]:
-        raise ValueError("config tables.ablations.rows is empty")
-    for i, row in enumerate(cfg["rows"]):
-        _require(row, ("compare",), f"config tables.ablations.rows[{i}]")
-
-
-def _validate_repro(cfg: dict) -> None:
-    _require(cfg, ("mosesne", "sacrene", "model"), "config tables.repro")
-    for key in ("mosesne", "sacrene"):
-        if not isinstance(cfg[key], str) or not cfg[key]:
-            raise ValueError(f"config tables.repro.{key} must be a "
-                             "non-empty path of a committed compare file")
-    if not isinstance(cfg["model"], str) or not cfg["model"]:
-        raise ValueError("config tables.repro.model must be a non-empty "
-                         "model name")
-
-
-TABLE_VALIDATORS = {
-    "main": _validate_main,
-    "speed": _validate_speed,
-    "baselines": _validate_baselines,
-    "perlang": _validate_perlang,
-    "ablations": _validate_ablations,
-    "repro": _validate_repro,
-}
+def _no_space_langs(config: dict) -> list:
+    """The no-space languages of the config that are in its language list
+    (zh ja th km my; the preview's 20 languages hold three of them)."""
+    langs = set(config["langs"])
+    return [l for l in config["no_space_langs"] if l in langs]
 
 
 def compare_lang_count(cmp_doc: dict, name: str, *, allow_partial: bool) -> int:
@@ -1120,137 +686,277 @@ def compare_lang_count(cmp_doc: dict, name: str, *, allow_partial: bool) -> int:
     return n
 
 
-def compare_claim(cmp_doc: dict, name: str) -> str:
-    """The overall claim of a compare JSON, copied verbatim; null (compare.py
-    writes it only when BOTH the clean and the corrupted variant were
-    compared) is an error for the main table, which states the overall
-    verdict -- it must not be recomputed from the per-variant verdicts."""
-    claim = cmp_doc.get("claim")
-    if claim not in ("NON-INFERIOR", "NOT SHOWN"):
+def _variant_doc(cmp_doc: dict, variant: str, name: str) -> dict:
+    variants = cmp_doc.get("variants") or {}
+    if variant not in variants:
         raise ValueError(
-            f"{name}: the overall claim is {claim!r}; the main table needs "
-            "the compare JSON's overall claim (NON-INFERIOR or NOT SHOWN), "
-            "which scripts/final_eval/compare.py writes only when BOTH the "
-            "clean and the corrupted variant were compared -- re-run it "
-            "with both variants")
-    return claim
+            f"{name}: the compare JSON holds no variant {variant!r} (its "
+            f"variants are {sorted(variants)}); the config names "
+            f"{variant!r} as the corrupted build of this split")
+    return variants[variant]
+
+
+def _cps(doc: dict, where: str) -> float:
+    """chars_per_s_median of a throughput record; latency records carry
+    None and are refused."""
+    value = doc.get("chars_per_s_median")
+    if value is None:
+        raise ValueError(f"{where}: no chars_per_s_median (is this a "
+                         "latency record? throughput ids only)")
+    return _number(doc, "chars_per_s_median", where)
+
+
+# -- main table ------------------------------------------------------------
+
+
+def _sat_reference(config: dict) -> dict:
+    return config["sat_rows"][0]
+
+
+def _speed_reference(config: dict) -> dict:
+    for row in config["sat_rows"]:
+        if row.get("role") == "speed_reference":
+            return row
+    raise ValueError("config sat_rows: no speed_reference row")
+
+
+def _seed_compare(inputs: Inputs, config: dict, seed: dict) -> dict:
+    """The seed's paired-bootstrap compare against the SaT reference, with
+    its identity, split and language count checked against the config."""
+    cmp_doc = inputs.compare(seed["compare"])
+    where = seed["compare"]
+    if cmp_doc.get("a") != seed["system"]:
+        raise ValueError(f"{where}: compares {cmp_doc.get('a')!r}, config "
+                         f"names the student {seed['system']!r}")
+    if cmp_doc.get("b") != _sat_reference(config)["system"]:
+        raise ValueError(f"{where}: compares {cmp_doc.get('b')!r} as the "
+                         "reference, config names "
+                         f"{_sat_reference(config)['system']!r}")
+    if cmp_doc.get("split") != config["split"]:
+        raise ValueError(f"{where}: split is {cmp_doc.get('split')!r}, the "
+                         f"config builds the {config['split']!r} tables")
+    compare_lang_count(cmp_doc, where,
+                       allow_partial=bool(seed.get("allow_partial")))
+    return cmp_doc
+
+
+def _throughput(inputs: Inputs, entry: dict, timing_key: str,
+                cps_ref: float | None) -> tuple[float | None, float | None]:
+    """(chars_per_s, speed-up over the reference) of one row from the
+    timing record its timing_key names; a missing record is (None, None),
+    never a number."""
+    doc = inputs.timing_optional(entry.get(timing_key))
+    if doc is None:
+        return None, None
+    where = f"the timing of {entry.get('label') or entry.get('system')!r}"
+    cps = _cps(doc, where)
+    if cps_ref is None:
+        return cps, None
+    return cps, cps / cps_ref
+
+
+def _cell(value: float | None, fmt) -> str:
+    return fmt(value) if value is not None else MISSING
 
 
 def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Main table (full width): per operating point, the SaT reference and
-    the student; macro F1 clean/noisy over the compared languages
-    (n_compared_langs of the compare JSON, never the requested list); the
-    student-minus-SaT difference with its 95% CI, the per-variant
-    non-inferiority verdicts and the overall claim, all copied from the
-    compare JSON; the throughput speed-up at 1 thread and all cores from the
-    timing JSONs."""
+    """Main table (full width): the SaT frontier rows, then one row per
+    student seed and a mean (sd) row.  Clean and corrupted macro F1 of the
+    SaT reference come from the compare JSON (the paired basis of the
+    difference), the other SaT rows' from their cells; the no-space column
+    is the clean macro over the no-space languages present; the
+    difference columns are copied from the compare JSONs (never
+    recomputed); the throughput columns and the speed-up over the
+    speed_reference come from the timing JSONs, an em dash when missing."""
+    langs = config["langs"]
+    datasets = config["datasets"]
+    corrupted = config["corrupted_variant"]
+    no_space = _no_space_langs(config)
     threads_one = config["threads"]["one"]
     threads_all = config["threads"]["all_cores"]
-    blocks = []
-    margins_used = {}
+    seeds = config["students"]["seeds"]
+    stu_label = config["students"]["label"]
+
+    # -- the speed reference's throughput (the speed-up denominator)
+    spd = _speed_reference(config)
+    spd1 = inputs.timing_optional(spd.get("timing_t1"))
+    spd4 = inputs.timing_optional(spd.get("timing_t4"))
+    cps_ref = {threads_one: _cps(spd1, "the speed reference") if spd1
+               else None,
+               threads_all: _cps(spd4, "the speed reference") if spd4
+               else None}
+
+    # -- the student seeds: compare JSON, no-space macro, timing
+    seed_rows = []
     n_langs = None
-    any_partial = False
-    for point_name, point in cfg["points"].items():
-        cmp_doc = inputs.compare(point["compare"])
-        for side, key in (("student", "a"), ("sat", "b")):
-            if cmp_doc.get(key) != point[side]["system"]:
-                raise ValueError(
-                    f"{point['compare']}: compares {cmp_doc.get(key)!r}, "
-                    f"config says the {side} is {point[side]['system']!r}")
-        n_cmp = compare_lang_count(
-            cmp_doc, point["compare"],
-            allow_partial=bool(point.get("allow_partial")))
-        claim = compare_claim(cmp_doc, point["compare"])
+    ref_macro: dict[str, float] = {}
+    partial_note = None            # (compared, requested) of the first
+    #                                 partial (allowed) seed comparison
+    for seed in seeds:
+        cmp_doc = _seed_compare(inputs, config, seed)
+        n = cmp_doc["n_compared_langs"]
+        if cmp_doc.get("partial") and partial_note is None:
+            partial_note = (n, len(cmp_doc.get("langs") or []))
         if n_langs is None:
-            n_langs = n_cmp
-        elif n_cmp != n_langs:
+            n_langs = n
+        elif n != n_langs:
             raise ValueError(
-                f"{point['compare']}: compares {n_cmp} languages, but an "
-                f"earlier point of this table compares {n_langs}; the "
-                "caption states one compared-language count for the whole "
-                "table")
-        any_partial = any_partial or bool(cmp_doc.get("partial"))
-        sat_label = point["sat"].get("label") or point["sat"]["system"]
-        stu_label = point["student"].get("label") or point["student"]["system"]
-        sat1 = inputs.timing(point["sat"]["timing"], threads_one)
-        sat4 = inputs.timing(point["sat"]["timing"], threads_all)
-        stu1 = inputs.timing(point["student"]["timing"], threads_one)
-        stu4 = inputs.timing(point["student"]["timing"], threads_all)
+                f"{seed['compare']}: compares {n} languages, but an earlier "
+                f"seed compares {n_langs}; the caption states one "
+                "compared-language count for the whole table")
+        clean = _variant_doc(cmp_doc, CLEAN, seed["compare"])
+        corr = _variant_doc(cmp_doc, corrupted, seed["compare"])
+        # every seed's compare must see the SAME SaT reference macro (the
+        # reference cells are shared; a differing basis would make the
+        # table's reference row inconsistent with the differences)
+        for variant, res in ((CLEAN, clean), (corrupted, corr)):
+            if variant in ref_macro and \
+                    ref_macro[variant] != res["macro_b"]:
+                raise ValueError(
+                    f"{seed['compare']}: the SaT reference's {variant} "
+                    f"macro is {res['macro_b']!r}, an earlier seed's "
+                    f"compare says {ref_macro[variant]!r}; the seeds were "
+                    "not compared against the same reference cells")
+            ref_macro[variant] = _number(res, "macro_b", seed["compare"])
+        cells = read_cells(inputs, seed["system"], no_space, datasets,
+                           (CLEAN,))
+        seed_rows.append({
+            "label": seed["label"],
+            "partial": bool(cmp_doc.get("partial")),
+            "clean": _number(clean, "macro_a", seed["compare"]),
+            "corrupted": _number(corr, "macro_a", seed["compare"]),
+            "no_space": _aggregate(cells, no_space, datasets, CLEAN),
+            "d_clean": tuple(_number(clean, k, seed["compare"])
+                             for k in ("point", "ci_low", "ci_high")),
+            "d_corrupted": tuple(_number(corr, k, seed["compare"])
+                                 for k in ("point", "ci_low", "ci_high")),
+            "cps1": _throughput(inputs, seed, "timing_t1",
+                                cps_ref[threads_one]),
+            "cps4": _throughput(inputs, seed, "timing_t4",
+                                cps_ref[threads_all]),
+        })
+    ref = _sat_reference(config)
 
-        def cps(doc):
-            return float(doc["chars_per_s_median"])
+    # -- the SaT rows
+    sat_lines = []
+    for row in config["sat_rows"]:
+        system = row["system"]
+        cells = read_cells(inputs, system, langs, datasets,
+                           (CLEAN, corrupted))
+        f1c = _aggregate(cells, langs, datasets, CLEAN)
+        f1x = _aggregate(cells, langs, datasets, corrupted)
+        if row.get("role") == "reference":
+            f1c, f1x = ref_macro[CLEAN], ref_macro[corrupted]
+        if f1c is None or f1x is None:
+            raise ValueError(
+                f"system {system!r} has no {CLEAN}/{corrupted} cells under "
+                f"{inputs._name(inputs.cells_root_for(system))}; the "
+                "config names it as a main-table row on this split (remove "
+                "the row or point its cells root at the split's results)")
+        ns = _aggregate(cells, no_space, datasets, CLEAN)
+        cps1, sp1 = _throughput(inputs, row, "timing_t1",
+                                cps_ref[threads_one])
+        cps4, sp4 = _throughput(inputs, row, "timing_t4",
+                                 cps_ref[threads_all])
+        sat_lines.append(
+            "\\multicolumn{2}{l}{" + tex_escape(row["label"]) + "} & "
+            f"{fmt_f1(f1c)} & {fmt_f1(f1x)} & {_cell(ns, fmt_f1)} & "
+            f"{MISSING} & {MISSING} & {_cell(cps1, fmt_chars)} & "
+            f"{_cell(sp1, fmt_speedup)} & {_cell(cps4, fmt_chars)} & "
+            f"{_cell(sp4, fmt_speedup)} \\\\")
 
-        clean = cmp_doc["variants"]["clean"]
-        noisy = cmp_doc["variants"]["corrupted"]
-        margins_used = {"clean": clean["margin_points"],
-                        "corrupted": noisy["margin_points"]}
-        sat_row = (
-            f"\\multirow{{2}}{{*}}{{{tex_escape(point_name)}}} & "
-            f"{tex_escape(sat_label)} & {fmt_f1(clean['macro_b'])} & "
-            f"{fmt_f1(noisy['macro_b'])} & -- & -- & -- & -- & -- & -- "
-            "& -- \\\\")
-        stu_row = (
-            f" & {tex_escape(stu_label)} & {fmt_f1(clean['macro_a'])} & "
-            f"{fmt_f1(noisy['macro_a'])} & "
-            f"{fmt_diff_ci(clean['point'], clean['ci_low'], clean['ci_high'])} & "
-            f"{fmt_diff_ci(noisy['point'], noisy['ci_low'], noisy['ci_high'])} & "
-            f"{fmt_verdict(clean['verdict'])} & {fmt_verdict(noisy['verdict'])} & "
-            f"{fmt_claim(claim)} & "
-            f"{fmt_speedup(cps(stu1) / cps(sat1))} & "
-            f"{fmt_speedup(cps(stu4) / cps(sat4))} \\\\")
-        blocks.append("\n".join([sat_row, stu_row]))
-    margin_clean = margins_used["clean"]
-    margin_noisy = margins_used["corrupted"]
-    synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
-                      if inputs.synthetic else "")
-    if any_partial:
-        langs_note = f"{n_langs}$^{{\\dagger}}$-language"
-        partial_note = (" A dagger marks a partial comparison: only the "
-                        f"{n_langs} languages with cells for both systems "
-                        "were compared (compare.py --allow-partial), not "
-                        "all requested languages.")
+    # -- the student rows and the mean (sd) row
+    stu_lines = []
+    n_seeds = len(seed_rows)
+    for i, r in enumerate(seed_rows):
+        lead = (f"\\multirow{{{n_seeds + 1}}}{{*}}"
+                f"{{{tex_escape(stu_label)}}}" if i == 0 else "")
+        # a partial (allowed) comparison marks its seed row with a dagger
+        marker = "$^{\\dagger}$" if r["partial"] else ""
+        stu_lines.append(
+            f"{lead} & {tex_escape(r['label'])}{marker} & "
+            f"{fmt_f1(r['clean'])} & "
+            f"{fmt_f1(r['corrupted'])} & {_cell(r['no_space'], fmt_f1)} & "
+            f"{fmt_diff_ci(*r['d_clean'])} & "
+            f"{fmt_diff_ci(*r['d_corrupted'])} & "
+            f"{_cell(r['cps1'][0], fmt_chars)} & "
+            f"{_cell(r['cps1'][1], fmt_speedup)} & "
+            f"{_cell(r['cps4'][0], fmt_chars)} & "
+            f"{_cell(r['cps4'][1], fmt_speedup)} \\\\")
+    # the mean row: accuracy columns as mean (sd) over the seeds, the
+    # difference columns as the mean of the seeds' point differences (no
+    # CI: the per-seed CIs are in the seed rows), the throughput columns
+    # as the mean over the timed seeds
+    mean_acc = []
+    for field in ("clean", "corrupted", "no_space"):
+        vals = [r[field] for r in seed_rows if r[field] is not None]
+        mean_acc.append(fmt_mean_sd(_mean(vals), _sd(vals)) if vals
+                        else MISSING)
+    mean_d = [fmt_diff(_mean([r[field][0] for r in seed_rows]))
+              for field in ("d_clean", "d_corrupted")]
+    mean_thr = []
+    for field in ("cps1", "cps4"):
+        cps_vals = [r[field][0] for r in seed_rows
+                    if r[field][0] is not None]
+        sp_vals = [r[field][1] for r in seed_rows
+                   if r[field][1] is not None]
+        mean_thr.append(fmt_chars(_mean(cps_vals)) if cps_vals else MISSING)
+        mean_thr.append(fmt_speedup(_mean(sp_vals)) if sp_vals else MISSING)
+    stu_lines.append(
+        f" & \\emph{{mean (sd)}} & {mean_acc[0]} & {mean_acc[1]} & "
+        f"{mean_acc[2]} & {mean_d[0]} & {mean_d[1]} & {mean_thr[0]} & "
+        f"{mean_thr[1]} & {mean_thr[2]} & {mean_thr[3]} \\\\")
+
+    ns_note = ", ".join(no_space) if no_space else "none"
+    if partial_note is not None:
+        # an allowed partial comparison: the compared subset is stated in
+        # the caption and the seed rows carry a dagger (compare_lang_count)
+        n_cmp, n_req = partial_note
+        count_phrase = f"over a {fmt_int(n_cmp)}-language subset"
+        partial_text = (" $\\dagger$: a partial comparison (compare.py "
+                        f"--allow-partial): only {fmt_int(n_cmp)} of the "
+                        f"{fmt_int(n_req)} requested languages have cells "
+                        "for both systems.")
     else:
-        langs_note = (f"{n_langs}-language" if n_langs else "main-table")
-        partial_note = ""
+        count_phrase = f"over {fmt_int(n_langs)} languages"
+        partial_text = ""
     body = "\n".join([
         _header("main", inputs),
         "\\begin{table*}[t]",
         "\\centering",
-        "\\footnotesize",
-        "\\setlength{\\tabcolsep}{2.5pt}",
+        "\\small",
+        "\\setlength{\\tabcolsep}{3pt}",
         "\\begin{tabular}{llrrrrrrrrr}",
         "\\toprule",
-        " & & \\multicolumn{2}{c}{Macro F1} & "
-        "\\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
-        "\\multicolumn{2}{c}{Non-inf.} & Overall & "
-        "\\multicolumn{2}{c}{Speed-up ($\\times$)} \\\\",
-        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6} "
-        "\\cmidrule(lr){7-8} \\cmidrule(lr){10-11}",
-        "Point & System & Clean & Noisy & Clean & Noisy & Clean & Noisy & "
-        f"Overall & 1\\,thread & {threads_all}\\,threads \\\\",
+        " & & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
+        "\\multicolumn{2}{c}{1\\,thread} & "
+        f"\\multicolumn{{2}}{{c}}{{{threads_all}\\,threads}} \\\\",
+        "\\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11}",
+        "System & Seed & Clean & Corr. & No-sp. & Clean & Corr. & chars/s & "
+        "$\\times$ & chars/s & $\\times$ \\\\",
         "\\midrule",
-        "\n\\midrule\n".join(blocks),
+        "\n".join(sat_lines),
+        "\\midrule",
+        "\n".join(stu_lines),
         "\\bottomrule",
         "\\end{tabular}",
-        "\\caption{" + synthetic_note +
-        f"Macro F1 ({langs_note} main-table macro; per-language mean over "
-        "the datasets, macro over languages) on the clean and noisy "
-        "(corrupted) variants of SaT's benchmark. $\\Delta$ is the student "
-        "minus the SaT reference with its 95\\% confidence interval from a "
-        "paired bootstrap over blocks of ten sentences. "
-        "The Non-inf.\\ columns give that bootstrap's verdict per variant: "
-        "yes iff the lower bound of the confidence interval exceeds the "
-        "margin of "
-        f"{fmt_margin(margin_clean)} points on clean and "
-        f"{fmt_margin(margin_noisy)} points on noisy text. Overall gives "
-        "the comparison's overall claim (yes: NON-INFERIOR; no: NOT "
-        "SHOWN), which is emitted only when both variants were compared. "
-        "Speed-up is end-to-end throughput (characters per second) "
-        "relative to the SaT reference at 1 thread and at all cores "
-        f"({threads_all} threads). Differences, confidence intervals, "
-        "verdicts, the overall claim and margins are copied from the "
-        "paired-bootstrap output, never recomputed."
-        + partial_note + "}",
+        "\\caption{Macro F1 (points; per-language mean over the corpora "
+        f"present, macro over languages) on the {config['split']} split "
+        f"{count_phrase}, on the {CLEAN} and the "
+        f"{corrupted} (corrupted) variant. No-sp.\\ is the clean macro "
+        f"over the no-space languages present ({ns_note}). $\\Delta$ is "
+        "each student seed minus the SaT accuracy reference ("
+        f"{tex_escape(ref['label'])}) with its 95\\% confidence interval "
+        "from a paired bootstrap over blocks of ten sentences, copied "
+        "from the comparison files and never recomputed; the reference's "
+        "Clean and Corr.\\ cells come from the same comparison. The mean "
+        "row averages the seeds (standard deviation in parentheses); its "
+        "difference cells average the seeds' point differences and its "
+        "throughput cells the timed seeds. Throughput is end-to-end "
+        f"characters per second (median) at 1 thread and at "
+        f"{threads_all} threads; $\\times$ is the speed-up over "
+        f"{tex_escape(spd['label'])} at the same thread count; a missing "
+        "timing record is printed as an em dash." + partial_text + "}",
         "\\label{tab:main}",
         "\\end{table*}",
         "",
@@ -1258,81 +964,283 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
     return body
 
 
+# -- tools table ------------------------------------------------------------
+
+
+def _gate_rows(inputs: Inputs, config: dict) -> list[dict]:
+    """The tools-gate rows per gate file, keyed by tool; every gate file
+    (one per student seed) must cover the same tools without error rows."""
+    cfg = table_config(config, "tools")
+    per_file = []
+    for name in cfg["gate_files"]:
+        doc = inputs.tools_gate(name)
+        rows = doc.get("rows")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError(f"{name}: no rows in the tools-gate file "
+                             "(expected the output of "
+                             "scripts/final_eval/tools_gate.py)")
+        for row in rows:
+            if "error" in row:
+                raise ValueError(
+                    f"{name}: the tools gate holds an error row for "
+                    f"{row.get('tool')!r}: {str(row.get('error'))[:200]}")
+        per_file.append({row["tool"]: row for row in rows})
+    base = per_file[0]
+    for name, rows in zip(cfg["gate_files"][1:], per_file[1:]):
+        if set(rows) != set(base):
+            raise ValueError(
+                f"{name}: covers the tools "
+                f"{sorted(set(rows) ^ set(base))} differently than "
+                f"{cfg['gate_files'][0]}; every gate file must compare "
+                "the same tools")
+    return per_file
+
+
+def build_tools(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """Tools table (main text, full width): one row per tool of the
+    tools-gate files, sorted by the tool's clean macro F1; the tool's F1s
+    and the student-minus-tool differences with their CIs from the first
+    gate file (the first seed), the Seeds column counting the seeds whose
+    clean CI lower bound exceeds zero, and a dagger for tools whose models
+    were trained on the eval treebanks (the cell JSONs' contamination
+    field)."""
+    corrupted = config["corrupted_variant"]
+    gate_rows = _gate_rows(inputs, config)
+    base = gate_rows[0]
+    n_seeds = len(gate_rows)
+    labels = cfg.get("labels", {})
+    rows = []
+    for tool, row in base.items():
+        if CLEAN not in row or corrupted not in row:
+            raise ValueError(
+                f"the tools-gate row of {tool!r} has no {CLEAN} or "
+                f"{corrupted} entry (gate run with different variants "
+                "than the config names?)")
+        langs = row.get("langs") or []
+        if not langs:
+            raise ValueError(f"the tools-gate row of {tool!r} lists no "
+                             "compared languages")
+        where = f"the gate row of {tool}"
+        # the contamination marker: the tool's cell records (the note is
+        # per (tool, language); the first existing cell of the language
+        # carries it)
+        contaminated = False
+        for lang in langs:
+            doc = inputs.contamination_cell(tool, lang)
+            if doc is not None and CONTAMINATION_MARKER in \
+                    doc.get("contamination", ""):
+                contaminated = True
+                break
+        seeds_clear = sum(
+            1 for rows_ in gate_rows
+            if _number(rows_[tool][CLEAN], "ci_low", where) > 0.0)
+        c, x = row[CLEAN], row[corrupted]
+        rows.append({
+            "tool": tool,
+            "label": labels.get(tool, tool),
+            "n_langs": row.get("n_langs", len(langs)),
+            "clean": _number(c, "macro_b", where),
+            "corrupted": _number(x, "macro_b", where),
+            "d_clean": tuple(_number(c, k, where)
+                             for k in ("point", "ci_low", "ci_high")),
+            "d_corrupted": tuple(_number(x, k, where)
+                                 for k in ("point", "ci_low", "ci_high")),
+            "seeds_clear": seeds_clear, "contaminated": contaminated,
+        })
+    rows.sort(key=lambda r: r["clean"], reverse=True)
+    n_langs_cfg = len(config["langs"])
+    first_seed = config["students"]["seeds"][0]["label"]
+    body_rows = []
+    any_contaminated = False
+    for r in rows:
+        marker = "$^\\dagger$" if r["contaminated"] else ""
+        any_contaminated = any_contaminated or r["contaminated"]
+        body_rows.append(
+            f"{tex_escape(r['label'])}{marker} & {fmt_int(r['n_langs'])} & "
+            f"{fmt_f1(r['clean'])} & {fmt_diff_ci(*r['d_clean'])} & "
+            f"{fmt_f1(r['corrupted'])} & {fmt_diff_ci(*r['d_corrupted'])} & "
+            f"{r['seeds_clear']}/{n_seeds} \\\\")
+    lines = [
+        _header("tools", inputs),
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\small",
+        "\\setlength{\\tabcolsep}{3.5pt}",
+        "\\begin{tabular}{lrrrrrr}",
+        "\\toprule",
+        " & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ tool [95\\% CI]} & "
+        " & \\\\",
+        "\\cmidrule(lr){4-5}",
+        "Tool & Langs & Clean & Clean & Corr. & Corr. & Seeds \\\\",
+        "\\midrule",
+        "\n".join(body_rows),
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{Macro F1 (points; per-language mean over the corpora "
+        f"present, macro over languages) of every common tool on the "
+        f"{config['split']} split, over the languages of the "
+        f"{fmt_int(n_langs_cfg)}-language benchmark each tool supports "
+        "(Langs; a tool is never scored as zero on a language it does not "
+        f"support), on the {CLEAN} and the {corrupted} (corrupted) "
+        "variant. $\\Delta$ is the student minus the tool ("
+        f"{tex_escape(first_seed)}) with its 95\\% confidence interval "
+        "from a paired bootstrap over blocks of ten sentences, copied "
+        "from the tools-gate comparison files. Seeds counts the seeds "
+        f"whose clean confidence lower bound exceeds zero (of "
+        f"{fmt_int(n_seeds)}). Rows are sorted by the tool's clean macro "
+        "F1."
+        + (" $\\dagger$: the tool's models were trained on the eval "
+           "treebanks (the contamination field of its cell records, "
+           "results/baselines/AUDIT.md); its scores are not comparable."
+           if any_contaminated else "")
+        + "}",
+        "\\label{tab:tools}",
+        "\\end{table*}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 # -- speed table ------------------------------------------------------------
 
 
 def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Speed table (column): per system, end-to-end chars/s at 1 and all
-    cores, per-script rates, 100- and 1,000-character latency, peak RSS,
-    model size and load time -- all from the per-config timing JSONs."""
+    """Speed table (appendix, full width): per system the 1- and 4-thread
+    throughput with the min--max range, the per-script rates, latency on a
+    100- and a 1,000-character prefix, peak RSS, model size, load time and
+    the batch size -- all from the timing JSONs; a dash for a field a
+    record lacks.  The tools (1 thread) form a second, compact block when
+    the config names them."""
     threads_one = config["threads"]["one"]
     threads_all = config["threads"]["all_cores"]
     script_order = config.get("script_order", ["Latin", "Cyrillic",
-                                              "Devanagari", "Hangul", "CJK"])
+                                               "Devanagari", "Hangul",
+                                               "CJK"])
     systems = []
     for row in cfg["systems"]:
-        t1 = inputs.timing(row["timing"], threads_one)
-        tall = inputs.timing(row["timing"], threads_all)
-        lat = (inputs.timing_latency(row["latency"], threads_one)
-               if row.get("latency") else None)
-        systems.append((row.get("label") or row["timing"], t1, tall, lat))
-    head = " & ".join(tex_escape(label) for label, *_ in systems)
+        label = row["label"]
+        t1 = inputs.timing_optional(row.get("timing_t1"))
+        t4 = inputs.timing_optional(row.get("timing_t4"))
+        lat = inputs.timing_optional(row.get("latency"))
+        if t1 is None and t4 is None:
+            raise ValueError(
+                f"config tables.speed.systems: {label!r} names no timing "
+                "record at either thread count (the column would be all "
+                "dashes); remove it or fix its timing ids")
+        systems.append((label, t1, t4, lat))
 
-    def per_system(getter, default="--"):
-        return " & ".join(getter(s) if getter(s) is not None else default
-                          for s in systems)
+    def cells(getter) -> str:
+        out = []
+        for label, t1, t4, lat in systems:
+            value = getter(t1, t4, lat)
+            out.append(value if value is not None else MISSING)
+        return " & ".join(out)
 
-    def chars_at(s):
-        return fmt_chars(s[1]["chars_per_s_median"])
+    def med1(t1, t4, lat):
+        return fmt_chars(_cps(t1, "the speed table")) if t1 is not None \
+            else None
 
-    def chars_all_at(s):
-        return fmt_chars(s[2]["chars_per_s_median"])
+    def med4(t1, t4, lat):
+        return fmt_chars(_cps(t4, "the speed table")) if t4 is not None \
+            else None
 
-    script_names = [sc for sc in script_order
-                    if any(sc in s[1].get("per_script_chars_per_s", {})
-                           for s in systems)]
+    def _range(doc):
+        lo = _optional_number(doc, "chars_per_s_min")
+        hi = _optional_number(doc, "chars_per_s_max")
+        if lo is None or hi is None:
+            return None
+        return f"{fmt_chars(lo)}--{fmt_chars(hi)}"
+
+    def rng1(t1, t4, lat):
+        return _range(t1) if t1 is not None else None
+
+    def rng4(t1, t4, lat):
+        return _range(t4) if t4 is not None else None
 
     def script_rate(script):
-        def get(s):
-            v = s[1].get("per_script_chars_per_s", {}).get(script)
-            return fmt_chars(v) if v is not None else None
+        def get(t1, t4, lat):
+            if t1 is None:
+                return None
+            value = (t1.get("per_script_chars_per_s") or {}).get(script)
+            return fmt_chars(value) if value is not None else None
         return get
 
-    def lat100(s):
-        return fmt_ms(s[3]["latency_ms"]["prefix100"]) if s[3] else None
+    def lat_ms(key):
+        def get(t1, t4, lat):
+            value = ((lat or {}).get("latency_ms") or {}).get(key)
+            return fmt_ms(value) if value is not None else None
+        return get
 
-    def lat1000(s):
-        return fmt_ms(s[3]["latency_ms"]["prefix1000"]) if s[3] else None
+    def rss(t1, t4, lat):
+        value = _optional_number(t1, "peak_rss_kb") if t1 else None
+        return fmt_rss_mb(value) if value is not None else None
 
-    def rss(s):
-        return fmt_rss_mb(s[1]["peak_rss_kb"])
+    def size(t1, t4, lat):
+        if t1 is None:
+            return None
+        value = (t1.get("model_info") or {}).get("onnx_size_mb")
+        return fmt_mb(value) if value is not None else None
 
-    def size(s):
-        return fmt_mb(s[1]["model_info"]["onnx_size_mb"])
+    def load(t1, t4, lat):
+        if t1 is None:
+            return None
+        value = (t1.get("model_info") or {}).get("load_s")
+        return fmt_seconds(value) if value is not None else None
 
-    def load(s):
-        return fmt_seconds(s[1]["model_info"]["load_s"])
+    def batch(t1, t4, lat):
+        doc = t1 if t1 is not None else t4
+        if doc is None:
+            return None
+        value = doc.get("batch")
+        return fmt_int(value) if value is not None else None
 
+    script_names = [sc for sc in script_order
+                    if any(sc in (t1 or {}).get("per_script_chars_per_s", {})
+                           for _l, t1, _t4, _lat in systems)]
     rows = [
-        (f"chars/s ({threads_one} thread)", per_system(chars_at)),
-        (f"chars/s ({threads_all} threads)", per_system(chars_all_at)),
+        (f"chars/s ({threads_one} thread)", cells(med1)),
+        (f"min--max ({threads_one} thread)", cells(rng1)),
+        (f"chars/s ({threads_all} threads)", cells(med4)),
+        (f"min--max ({threads_all} threads)", cells(rng4)),
     ]
-    rows += [(f"{sc} (chars/s)", per_system(script_rate(sc)))
+    rows += [(f"{sc} (chars/s)", cells(script_rate(sc)))
              for sc in script_names]
     rows += [
-        ("Latency 100 chars (ms)", per_system(lat100)),
-        ("Latency 1{,}000 chars (ms)", per_system(lat1000)),
-        ("Peak RSS (MB)", per_system(rss)),
-        ("Model size (MB)", per_system(size)),
-        ("Load time (s)", per_system(load)),
+        ("Latency 100 chars (ms)", cells(lat_ms("prefix100"))),
+        ("Latency 1{,}000 chars (ms)", cells(lat_ms("prefix1000"))),
+        ("Peak RSS (MB)", cells(rss)),
+        ("Model size (MB)", cells(size)),
+        ("Load time (s)", cells(load)),
+        ("Batch", cells(batch)),
     ]
-    synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
-                      if inputs.synthetic else "")
+    head = " & ".join(tex_escape(label) for label, *_ in systems)
+
+    tool_block = []
+    tool_cells = []
+    for row in cfg.get("tools") or []:
+        doc = inputs.timing_optional(row.get("timing_t1"))
+        value = fmt_chars(_cps(doc, f"the timing of tool {row['label']!r}")) \
+            if doc else MISSING
+        tool_cells.append((row["label"], value))
+    if tool_cells:
+        # two label/value pairs per row (reading order), keeping the block
+        # compact (14 tools -> 7 rows)
+        half = (len(tool_cells) + 1) // 2
+        lefts = tool_cells[:half]
+        rights = tool_cells[half:] + [None] * (len(lefts) - len(tool_cells[half:]))
+        tool_block = ["\\smallskip", "\\begin{tabular}{lrlr}"]
+        for left, right in zip(lefts, rights):
+            right_s = (f"{tex_escape(right[0])} & {right[1]}"
+                       if right else "")
+            tool_block.append(f"{tex_escape(left[0])} & {left[1]}"
+                              f"{'' if not right else ' & ' + right_s} \\\\")
+        tool_block += ["\\end{tabular}"]
+
     body = "\n".join([
         _header("speed", inputs),
-        "\\begin{table}[t]",
+        "\\begin{table*}[t]",
         "\\centering",
-        "\\footnotesize",
+        "\\small",
         "\\setlength{\\tabcolsep}{3pt}",
         f"\\begin{{tabular}}{{l{'r' * len(systems)}}}",
         "\\toprule",
@@ -1341,239 +1249,295 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\n".join(f"{name} & {vals} \\\\" for name, vals in rows),
         "\\bottomrule",
         "\\end{tabular}",
-        "\\caption{" + synthetic_note +
-        "End-to-end throughput and cost per system: characters per second "
-        "(median of five repetitions after warm-up) at 1 thread and at all "
-        f"cores ({threads_all} threads); per-script rates and all remaining "
-        "measures at 1 thread; single-string latency (median of 30 calls "
-        "on a 100- and a 1{,}000-character prefix); peak resident set "
-        "size of the worker process; ONNX model size; and model load time "
-        "in a fresh process. From the per-configuration timing JSONs of "
-        "the speed protocol (idle machine, one process per "
-        "configuration).}",
+    ] + tool_block + [
+        "\\caption{End-to-end throughput and cost per system on the speed "
+        "benchmark's clean slices at 1 thread and at all cores ("
+        f"{threads_all} threads): characters per second (median and "
+        "min--max over the repetitions); per-script rates, latency, peak "
+        "RSS, model size and load time at 1 thread; the ONNX batch size. "
+        "A dash marks a measure a timing record lacks (the byte student "
+        "has no batch dimension; only the student and SaT-3L int8 were run "
+        "on the latency protocol; tools were timed at 1 thread only). "
+        "The lower block lists the tools' throughput (the adapter call "
+        "inside the tool's worker, over the slices of the languages each "
+        "tool supports).}",
         "\\label{tab:speed}",
-        "\\end{table}",
+        "\\end{table*}",
         "",
     ])
     return body
-
-
-# -- baselines table ---------------------------------------------------------
-
-
-def build_baselines(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Baselines table (column): per common tool, the macro F1 on clean and
-    noisy over the languages the tool supports, the number of supported
-    languages (coverage JSON) and a marker for tools whose models were
-    trained on the test treebanks (the cell JSON's contamination field)."""
-    datasets = config["datasets"]
-    rows = []
-    ref_rows = []
-    n_bench = None
-    for row in cfg["tools"]:
-        system_id = row["system"]
-        cov = inputs.coverage(system_id)
-        supported = [l for l in cov["supported"]]
-        n_bench = len(cov.get("benchmark_langs", [])) or n_bench
-        cells = read_cells(inputs, system_id, supported, datasets, VARIANTS)
-        f1s = {v: _aggregate(cells, supported, datasets, v) for v in VARIANTS}
-        contaminated = any(
-            CONTAMINATION_MARKER in doc.get("contamination", "")
-            for doc in cells.values())
-        rows.append((row.get("label") or system_id, len(supported),
-                     f1s["clean"], f1s["corrupted"],
-                     "$\\dagger$" if contaminated else ""))
-    for row in cfg.get("reference", []):
-        system_id = row["system"]
-        cells = read_cells(inputs, system_id,
-                           sorted({k[0] for k in
-                                   _iter_langs(inputs, system_id)}),
-                           datasets, VARIANTS)
-        langs_used = sorted({k[0] for k in cells})
-        f1s = {v: _aggregate(cells, langs_used, datasets, v) for v in VARIANTS}
-        ref_rows.append((row.get("label") or system_id, len(langs_used),
-                         f1s["clean"], f1s["corrupted"], ""))
-
-    def render(rows_, italic=False):
-        out = []
-        for label, nlangs, clean, noisy, marker in rows_:
-            clean_s = fmt_f1(clean) if clean is not None else "--"
-            noisy_s = fmt_f1(noisy) if noisy is not None else "--"
-            name = (f"\\emph{{{tex_escape(label)}}}" if italic
-                    else tex_escape(label))
-            out.append(f"{name} & {make_numbers.fmt_int(nlangs)} & "
-                       f"{clean_s} & {noisy_s} & {marker} \\\\")
-        return out
-
-    synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
-                      if inputs.synthetic else "")
-    bench_note = (f"{n_bench}-language" if n_bench else "")
-    lines = [
-        _header("baselines", inputs),
-        "\\begin{table}[t]",
-        "\\centering",
-        "\\small",
-        "\\begin{tabular}{lrrrc}",
-        "\\toprule",
-        "Tool & Langs & Clean & Noisy & UD \\\\",
-        "\\midrule",
-    ]
-    lines += render(rows)
-    if ref_rows:
-        lines += ["\\midrule",
-                  "\\multicolumn{5}{l}{\\emph{Reference systems}} \\\\"]
-        lines += render(ref_rows, italic=True)
-    lines += [
-        "\\bottomrule",
-        "\\end{tabular}",
-        "\\caption{" + synthetic_note +
-        "Macro F1 of the common tools on the clean and noisy (corrupted) "
-        "variants, computed over the languages each tool supports (Langs: "
-        f"supported languages of the {bench_note} benchmark; a tool is never "
-        "scored as zero on a language it does not support). "
-        "$\\dagger$ marks tools whose models were trained on the test "
-        "treebanks, from the contamination field recorded in each cell "
-        "(see Appendix~\\ref{app:baselines}); their scores are not "
-        "comparable. Reference systems in italics.}",
-        "\\label{tab:baselines}",
-        "\\end{table}",
-        "",
-    ]
-    return "\n".join(lines)
-
-
-def _iter_langs(inputs: Inputs, system_id: str):
-    """Yield the (lang, dataset, variant) keys present for the system
-    (directory listing; a language set is not always known in advance)."""
-    base = inputs.cells_root / system_id
-    if not base.is_dir():
-        return
-    for langdir in sorted(base.iterdir()):
-        if not langdir.is_dir():
-            continue
-        for cell in sorted(langdir.glob("*.json")):
-            name = cell.stem  # <dataset>__<variant>
-            dataset, _, variant = name.partition("__")
-            yield (langdir.name, dataset, variant)
 
 
 # -- per-language table (appendix, longtable) -------------------------------
 
 
 def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Per-language table (appendix, longtable): per language and dataset,
-    SaT vs student F1 on the clean and noisy variants; the five languages
-    without spaces in a separate block at the end."""
+    """Per-language table (appendix, longtable): per language the clean and
+    corrupted F1 of the SaT reference and the student (per-language mean
+    over the corpora, averaged over the seeds); the no-space languages in
+    a separate block at the end."""
+    langs = config["langs"]
     datasets = config["datasets"]
-    no_space = list(config.get("no_space_langs", ["zh", "ja", "th", "km", "my"]))
-    langs = list(cfg["langs"])
-    sat_id = cfg["sat"]["system"]
-    stu_id = cfg["student"]["system"]
-    sat_label = cfg["sat"].get("label") or "SaT"
-    stu_label = cfg["student"].get("label") or "Student"
+    corrupted = config["corrupted_variant"]
+    no_space = _no_space_langs(config)
+    sat = _sat_reference(config)
+    seeds = config["students"]["seeds"]
+    sat_label = "SaT"
+    stu_label = config["students"]["label"]
 
-    def cell_or(inputs_, system_id, lang, ds, v):
-        doc = inputs_.cell(system_id, lang, ds, v)
-        return fmt_f1(doc["f1"]) if doc is not None else "--"
+    # read every cell BEFORE the header is rendered, so the header's input
+    # log is complete
+    def value(system_id, lang, variant):
+        cells = read_cells(inputs, system_id, [lang], datasets, [variant])
+        return _aggregate(cells, [lang], datasets, variant)
+
+    def stu_value(lang, variant):
+        vals = [value(seed["system"], lang, variant) for seed in seeds]
+        vals = [v for v in vals if v is not None]
+        return _mean(vals) if vals else None
 
     def lang_rows(lang_list):
         out = []
         for lang in lang_list:
-            for ds in datasets:
-                out.append(
-                    f"{tex_escape(lang)} & {tex_escape(ds)} & "
-                    f"{cell_or(inputs, sat_id, lang, ds, 'clean')} & "
-                    f"{cell_or(inputs, stu_id, lang, ds, 'clean')} & "
-                    f"{cell_or(inputs, sat_id, lang, ds, 'corrupted')} & "
-                    f"{cell_or(inputs, stu_id, lang, ds, 'corrupted')} \\\\")
+            sc = value(sat["system"], lang, CLEAN)
+            sx = value(sat["system"], lang, corrupted)
+            uc = stu_value(lang, CLEAN)
+            ux = stu_value(lang, corrupted)
+            out.append(
+                f"{tex_escape(lang)} & {_cell(sc, fmt_f1)} & "
+                f"{_cell(uc, fmt_f1)} & {_cell(sx, fmt_f1)} & "
+                f"{_cell(ux, fmt_f1)} \\\\")
         return out
 
     spaced = [l for l in langs if l not in no_space]
     unspaced = [l for l in langs if l in no_space]
-    header_cells = (f"Lang & Dataset & {tex_escape(sat_label)} & "
-                   f"{tex_escape(stu_label)} & {tex_escape(sat_label)} & "
-                   f"{tex_escape(stu_label)}")
-    header = (f"{header_cells} \\\\")
-    synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
-                      if inputs.synthetic else "")
-    # read every cell BEFORE the header is rendered, so the input log the
-    # header lists is complete
     spaced_rows = lang_rows(spaced)
     unspaced_rows = lang_rows(unspaced) if unspaced else []
+    header = (f"Lang & {tex_escape(sat_label)} & {tex_escape(stu_label)} & "
+              f"{tex_escape(sat_label)} & {tex_escape(stu_label)}")
+    n_seeds = len(seeds)
     lines = [
         _header("perlang", inputs),
-        "\\begin{longtable}{llrrrr}",
-        "\\caption{" + synthetic_note +
-        "Per-language, per-dataset boundary F1 of the SaT reference and the "
-        "student, on the clean and the noisy (corrupted) variant. The five "
-        "languages without spaces are reported in a separate block at the "
-        "end. A missing cell is shown as --.\\label{tab:perlang}}"
+        "\\begin{longtable}{lrrrr}",
+        "\\caption{Per-language boundary F1 (points) on the "
+        f"{config['split']} split: the per-language mean over the corpora "
+        "present of the SaT accuracy reference ("
+        f"{tex_escape(sat['label'])}) and of the student (mean over "
+        f"{fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}), on the "
+        f"{CLEAN} and the {corrupted} (corrupted) variant. The languages "
+        "without spaces are reported in a separate block at the end; a "
+        "missing cell is shown as an em dash.\\label{tab:perlang}}",
         "\\\\",
         "\\toprule",
-        " & & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Noisy} \\\\",
-        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}",
-        f"{header}",
+        " & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Corrupted} \\\\",
+        "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
+        f"{header} \\\\",
         "\\midrule",
         "\\endfirsthead",
-        "\\multicolumn{6}{l}{\\emph{(continued)}} \\\\",
+        "\\multicolumn{5}{l}{\\emph{(continued)}} \\\\",
         "\\toprule",
-        " & & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Noisy} \\\\",
-        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}",
-        f"{header}",
+        " & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Corrupted} \\\\",
+        "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
+        f"{header} \\\\",
         "\\midrule",
         "\\endhead",
         "\\bottomrule",
         "\\endlastfoot",
     ]
     lines += spaced_rows
-    if unspaced:
+    if unspaced_rows:
         lines += ["\\midrule",
-                  "\\multicolumn{6}{l}{\\emph{Languages without spaces}} \\\\"]
+                  "\\multicolumn{5}{l}{\\emph{Languages without spaces}} \\\\"]
         lines += unspaced_rows
     lines += ["\\end{longtable}", ""]
     return "\n".join(lines)
+
+
+# -- secondary table (appendix) ---------------------------------------------
+
+
+def build_secondary(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """Secondary protocols (appendix, test split): the SEPP-NLG surprise
+    test (the official scorer's F1 of the sentence-ending class), the
+    document-mode tweet files (per-document mean F1) and SaT's
+    short-sequence protocol on sentence pairs (the mean pair score u,
+    macro-averaged over the config's languages) -- the SaT accuracy
+    reference against the student (seed mean), from run_secondary.py's
+    cells."""
+    corrupted = config["corrupted_variant"]
+    datasets = config["datasets"]
+    sat = _sat_reference(config)["system"]
+    seeds = [seed["system"] for seed in config["students"]["seeds"]]
+    sat_label = "SaT"
+    stu_label = "Student"
+    if inputs.secondary_root is None:
+        raise ValueError("the secondary table needs config "
+                         "inputs.secondary_root (run_secondary.py's "
+                         "output root)")
+
+    def sat_doc(task, lang, dataset, variant):
+        return inputs.secondary_cell(sat, task, lang, dataset, variant)
+
+    def stu_mean(task, lang, dataset, variant, field):
+        docs = [inputs.secondary_cell(s, task, lang, dataset, variant)
+                for s in seeds]
+        docs = [d for d in docs if d is not None]
+        if not docs:
+            return None
+        return _mean([_number(d, field, f"the {task} cell of {lang}")
+                      for d in docs])
+
+    lines_rows = []
+    for lang in (cfg.get("sepp") or {}).get("langs", []):
+        doc = sat_doc("sepp", lang, "sepp", "surprise_test")
+        stu = stu_mean("sepp", lang, "sepp", "surprise_test", "official_f1")
+        lines_rows.append(
+            "SEPP surprise test & " + tex_escape(lang) + " & "
+            + _cell(_number(doc, "official_f1", f"the sepp cell of {lang}")
+                    if doc else None, fmt_f1)
+            + " & " + _cell(stu, fmt_f1) + " \\\\")
+    for lang in (cfg.get("tweets") or {}).get("langs", []):
+        doc = sat_doc("tweets", lang, "short-sequences", corrupted)
+        stu = stu_mean("tweets", lang, "short-sequences", corrupted, "f1")
+        lines_rows.append(
+            "Tweets & " + tex_escape(lang) + " & "
+            + _cell(_number(doc, "f1", f"the tweets cell of {lang}")
+                    if doc else None, fmt_f1)
+            + " & " + _cell(stu, fmt_f1) + " \\\\")
+    if cfg.get("pairs") is not None:
+        for dataset in datasets:
+            for variant in (CLEAN, corrupted):
+                sat_vals, stu_vals = [], []
+                for lang in config["langs"]:
+                    doc = sat_doc("pairs", lang, dataset, variant)
+                    if doc is not None:
+                        sat_vals.append(_number(doc, "u",
+                                                f"the pairs cell of {lang}"))
+                    stu = stu_mean("pairs", lang, dataset, variant, "u")
+                    if stu is not None:
+                        stu_vals.append(stu)
+                lines_rows.append(
+                    "Sentence pairs (macro over languages) & "
+                    f"{tex_escape(dataset)}/{tex_escape(variant)} & "
+                    + (_cell(_mean(sat_vals), fmt_f1) if sat_vals
+                       else MISSING)
+                    + " & "
+                    + (_cell(_mean(stu_vals), fmt_f1) if stu_vals
+                       else MISSING) + " \\\\")
+    n_seeds = len(seeds)
+    body = "\n".join([
+        _header("secondary", inputs),
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\small",
+        "\\begin{tabular}{llrr}",
+        "\\toprule",
+        f"Protocol & Cell & {tex_escape(sat_label)} & "
+        f"{tex_escape(stu_label)} \\\\",
+        "\\midrule",
+        "\n".join(lines_rows),
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{The secondary protocols on the test split: the SEPP-NLG "
+        "2021 surprise test with its official scorer (the F1 of the "
+        "sentence-ending class), the document-mode tweet files "
+        "(per-document mean F1) and SaT's short-sequence protocol on "
+        "sentence pairs (the mean pair score $u$, macro-averaged over the "
+        f"{fmt_int(len(config['langs']))} languages), with the macro over "
+        "the languages per corpus and variant. The student column "
+        "averages the "
+        f"{fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}; a missing "
+        "cell is shown as an em dash.}",
+        "\\label{tab:secondary}",
+        "\\end{table}",
+        "",
+    ])
+    return body
 
 
 # -- ablations table ---------------------------------------------------------
 
 
 def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Ablations table: one row per compare JSON (an ablation against the
-    main student), columns the ablation's clean/noisy macro F1 and the
-    difference to the main student, all copied from the compare JSONs. A
-    partial compare JSON needs allow_partial: true on its row and is then
-    marked with a dagger the caption explains."""
-    rows = cfg["rows"]
-    if not rows:
-        raise ValueError("config tables.ablations.rows is empty")
-    ref_label = cfg.get("main_student", {}).get("label", "Main student")
-    ref_row = None
-    lines_rows = []
+    """Ablations table (appendix, dev): one row per compare file in the
+    config -- the ablated configuration's clean and corrupted macro F1
+    (macro_a of its compare against the SaT accuracy reference) and its
+    difference to the reference student: computed from the same files'
+    macro_a values when the row names no pairwise file, or copied with its
+    95% CI from the row's optional pairwise compare file against a
+    reference student when it names one (the D41 rows).  A partial
+    comparison needs allow_partial: true (a dagger on the row, explained
+    in the caption); a partial row's difference cells are em dashes -- its
+    grid is a subset of the reference's, so the macros are not
+    comparable."""
+    corrupted = config["corrupted_variant"]
+    ref = cfg["reference"]
+    ref_doc = inputs.compare_ablations(ref["compare"])
+    ref_clean = _number(_variant_doc(ref_doc, CLEAN, ref["compare"]),
+                        "macro_a", ref["compare"])
+    ref_corr = _number(_variant_doc(ref_doc, corrupted, ref["compare"]),
+                       "macro_a", ref["compare"])
+    n_ref = compare_lang_count(ref_doc, ref["compare"], allow_partial=False)
+    rows = []
     any_partial = False
-    for row in rows:
-        cmp_doc = inputs.compare(row["compare"])
-        for side, key in (("a", "a"), ("b", "b")):
-            if row.get(side) and cmp_doc.get(key) != row[side]:
-                raise ValueError(
-                    f"{row['compare']}: compares {cmp_doc.get(key)!r}, "
-                    f"config says {side} is {row[side]!r}")
-        compare_lang_count(
-            cmp_doc, row["compare"],
-            allow_partial=bool(row.get("allow_partial")))
-        if cmp_doc.get("partial"):
+    any_pairwise = False
+    for row in cfg["rows"]:
+        doc = inputs.compare_ablations(row["compare"])
+        n = compare_lang_count(doc, row["compare"],
+                               allow_partial=bool(row.get("allow_partial")))
+        partial = bool(doc.get("partial"))
+        if partial:
             any_partial = True
-        clean = cmp_doc["variants"]["clean"]
-        noisy = cmp_doc["variants"]["corrupted"]
-        if ref_row is None:
-            ref_row = (ref_label, clean["macro_b"], noisy["macro_b"])
-        label = row.get("label") or row["compare"]
-        lines_rows.append(
-            (label,
-             clean["macro_a"], noisy["macro_a"],
-             clean["point"], noisy["point"],
-             bool(cmp_doc.get("partial"))))
-    synthetic_note = ("\\textbf{Synthetic placeholder} --- not results. "
-                      if inputs.synthetic else "")
+        elif n != n_ref:
+            raise ValueError(
+                f"{row['compare']}: compares {n} languages, the reference "
+                f"{ref['compare']} compares {n_ref}; the ablation rows "
+                "must share the reference's compared grid")
+        clean = _number(_variant_doc(doc, CLEAN, row["compare"]),
+                        "macro_a", row["compare"])
+        corr = _number(_variant_doc(doc, corrupted, row["compare"]),
+                       "macro_a", row["compare"])
+        # -- the difference cells: from the row's pairwise compare file
+        #    (a reference student, with its CI) when the row names one,
+        #    else the macro difference to the reference student -- but
+        #    never across a partial row's smaller grid
+        pair_name = row.get("compare_reference")
+        if pair_name:
+            any_pairwise = True
+            pair = inputs.compare_ablations(pair_name)
+            if pair.get("a") != doc.get("a"):
+                raise ValueError(
+                    f"{pair_name}: compares {pair.get('a')!r} as the "
+                    f"ablated student, but {row['compare']} compares "
+                    f"{doc.get('a')!r}; a row's pairwise file must compare "
+                    "the same student as its comparison against SaT")
+            n_pair = compare_lang_count(
+                pair, pair_name, allow_partial=bool(row.get("allow_partial")))
+            if n_pair != n:
+                raise ValueError(
+                    f"{pair_name}: compares {n_pair} languages, "
+                    f"{row['compare']} compares {n}; the row's two files "
+                    "must share the compared grid")
+            for variant, ours in ((CLEAN, clean), (corrupted, corr)):
+                pv = _variant_doc(pair, variant, pair_name)
+                pair_a = _number(pv, "macro_a", pair_name)
+                if pair_a != ours:
+                    raise ValueError(
+                        f"{pair_name}: the {variant} macro of the ablated "
+                        f"student is {pair_a!r}, but {row['compare']} says "
+                        f"{ours!r}; the row's two files must score the "
+                        "same cells")
+            d_cells = [
+                fmt_diff_ci(*(_number(_variant_doc(pair, variant, pair_name),
+                                      k, pair_name)
+                              for k in ("point", "ci_low", "ci_high")))
+                for variant in (CLEAN, corrupted)]
+        elif partial:
+            d_cells = [MISSING, MISSING]
+        else:
+            d_cells = [fmt_diff(clean - ref_clean), fmt_diff(corr - ref_corr)]
+        rows.append((row["label"], clean, corr, d_cells[0], d_cells[1],
+                     partial))
     out = [
         _header("ablations", inputs),
         "\\begin{table}[t]",
@@ -1581,29 +1545,41 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\small",
         "\\begin{tabular}{lrrrr}",
         "\\toprule",
-        "Configuration & Clean F1 & Noisy F1 & $\\Delta$ clean & "
-        "$\\Delta$ noisy \\\\",
+        "Configuration & Clean & Corr. & $\\Delta$ clean & "
+        "$\\Delta$ corr. \\\\",
         "\\midrule",
-        f"\\emph{{{tex_escape(ref_row[0])}}} & {fmt_f1(ref_row[1])} & "
-        f"{fmt_f1(ref_row[2])} & -- & -- \\\\",
+        f"\\emph{{{tex_escape(ref['label'])}}} & {fmt_f1(ref_clean)} & "
+        f"{fmt_f1(ref_corr)} & {MISSING} & {MISSING} \\\\",
         "\\midrule",
     ]
-    for label, clean, noisy, dclean, dnoisy, dagger in lines_rows:
-        marker = "$^{\\dagger}$" if dagger else ""
+    for label, clean, corr, dclean, dcorr, partial in rows:
+        marker = "$^{\\dagger}$" if partial else ""
         out.append(
-            f"{tex_escape(label)}{marker} & {fmt_f1(clean)} & {fmt_f1(noisy)} & "
-            f"{fmt_diff(dclean)} & {fmt_diff(dnoisy)} \\\\")
+            f"{tex_escape(label)}{marker} & {fmt_f1(clean)} & "
+            f"{fmt_f1(corr)} & {dclean} & {dcorr} \\\\")
+    if any_pairwise:
+        ci_sentence = (
+            "Rows that name a pairwise comparison against a reference "
+            "student print that comparison's difference with its 95\\% "
+            "confidence interval (copied, never recomputed); every other "
+            "difference is a macro difference without a confidence "
+            "interval.")
+    else:
+        ci_sentence = ("The differences carry no confidence interval: "
+                       "they are macro differences, not bootstrap output.")
     out += [
         "\\bottomrule",
         "\\end{tabular}",
-        "\\caption{" + synthetic_note +
-        "Ablations: macro F1 of each ablated configuration and its "
-        "difference to the main student (row 1), copied from the "
-        "paired-bootstrap comparison of the ablation against the main "
-        "student; negative differences are worse."
-        + (" A dagger marks a partial comparison: only the languages "
-           "with cells for both systems were compared "
-           "(compare.py --allow-partial)." if any_partial else "")
+        "\\caption{Ablations on the " + config["split"] + " split over "
+        + fmt_int(n_ref)
+        + " languages: macro F1 (points) of each ablated configuration "
+        "and its difference to the reference student (the first row), "
+        "computed from the macro values of the same paired-bootstrap "
+        "comparisons against the SaT accuracy reference; negative "
+        "differences are worse. The corrupted variant is the "
+        f"{corrupted} build. " + ci_sentence
+        + (" A dagger marks a partial comparison (compare.py "
+           "--allow-partial)." if any_partial else "")
         + "}",
         "\\label{tab:ablations}",
         "\\end{table}",
@@ -1658,14 +1634,13 @@ def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
     of the corrupted-benchmark reproduction with SaT's sat-3l at threshold
     0.025 -- the released F1, the F1 on our two rebuilds of the corrupted
     sets without HTML escaping (the Perl Moses build and the sacremoses
-    build) and the sacremoses minus released difference -- plus
-    the final language-macro row.  UNLIKE EVERY OTHER TABLE this one never
-    reads the shared input tree: it always reads the two committed compare
-    files named in config.tables.repro, whatever inputs.kind is
-    (generate_tables hands it an Inputs rooted at the repository root), so
-    it is never built from the synthetic placeholder tree and never
-    marked SYNTHETIC.  The released F1 of every cell must be identical in
-    the two files; the builder asserts it."""
+    build) and the sacremoses minus released difference -- plus the final
+    language-macro row.  UNLIKE EVERY OTHER TABLE this one never reads the
+    config's split-dependent roots: it always reads the two committed
+    compare files named in config.tables.repro (generate_tables hands it
+    an Inputs rooted at the repository root), so it is identical from
+    either control file.  The released F1 of every cell must be identical
+    in the two files; the builder asserts it."""
     model = cfg["model"]
     mos = _repro_corrupted(inputs.compare(cfg["mosesne"]), model,
                            cfg["mosesne"])
@@ -1673,7 +1648,7 @@ def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
                            cfg["sacrene"])
     for where, var in ((cfg["mosesne"], mos), (cfg["sacrene"], sac)):
         _require(var, ("cells", "macro_ours", "macro_released",
-                       "macro_delta"), where)
+                      "macro_delta"), where)
     cells_mos = {(c["lang"], c["dataset"]): c for c in mos["cells"]}
     cells_sac = {(c["lang"], c["dataset"]): c for c in sac["cells"]}
     if set(cells_mos) != set(cells_sac):
@@ -1706,11 +1681,9 @@ def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
             f"{fmt_f1(s['ours'])} & {fmt_diff(s['delta'])} \\\\")
     body = "\n".join([
         _header("repro", inputs, extra=[
-            "Unlike every other table this one does not depend on "
-            "inputs.kind: it",
-            "always reads the two committed compare files named in",
-            "config.tables.repro, so it is never built from the synthetic",
-            "placeholder tree.",
+            "Unlike every other table this one does not depend on the",
+            "config's split: it always reads the two committed compare",
+            "files named in config.tables.repro.",
         ]),
         "\\begin{table}[t]",
         "\\centering",
@@ -1753,12 +1726,211 @@ def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
 
 BUILDERS = {
     "main": build_main,
+    "tools": build_tools,
     "speed": build_speed,
-    "baselines": build_baselines,
     "perlang": build_perlang,
+    "secondary": build_secondary,
     "ablations": build_ablations,
     "repro": build_repro,
 }
+
+
+# ---------------------------------------------------- input enumeration
+# --check-inputs: every input file the chosen config's tables and figure
+# read, WITHOUT opening the cells or timing records (existence only), so
+# it also lists what is missing.  The tools-gate files, the coverage
+# JSONs and the seed compare files are read to know which files the
+# tables need:
+#   required  the paired cells behind the compared numbers (the compare
+#             files' compared grids), the compare, tools-gate and
+#             coverage files, the secondary cells, and the figure's
+#             library-default timing record; a missing required file
+#             fails the check,
+#   optional  every other timing record the config names (a missing
+#             record is printed as an em dash, or the figure omits the
+#             point and lists it in its sidecar's 'missing' field).
+
+
+def _cells_entries(config: dict, root: Path, system_id: str,
+                   pairs) -> list[Path]:
+    """The cell files of (system, (lang, dataset)) over both variants."""
+    inp = config["inputs"]
+    base = root / (inp.get("system_cells", {}).get(system_id)
+                   or inp["cells_root"])
+    return [base / system_id / lang / f"{dataset}__{variant}.json"
+            for lang, dataset in pairs
+            for variant in (CLEAN, config["corrupted_variant"])]
+
+
+def _full_pairs(config: dict) -> list[tuple[str, str]]:
+    return [(lang, dataset) for lang in config["langs"]
+            for dataset in config["datasets"]]
+
+
+def _paired_pairs(root: Path, config: dict) -> list[tuple[str, str]] | None:
+    """The union of every seed's compare-file compared grid (the (lang,
+    dataset) cells the paired numbers rest on); None when a compare file
+    is unreadable (the caller then requires the full language/dataset
+    grid)."""
+    inp = config["inputs"]
+    pairs: set[tuple[str, str]] = set()
+    for seed in config["students"]["seeds"]:
+        try:
+            doc = json.loads(
+                (root / inp["compare_dir"] / seed["compare"])
+                .read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        for variant in (CLEAN, config["corrupted_variant"]):
+            for pair in ((doc.get("variants") or {}).get(variant) or
+                         {}).get("compared_grid") or []:
+                pairs.add((pair[0], pair[1]))
+    return sorted(pairs) if pairs else None
+
+
+def collect_input_paths(config: dict,
+                        root: Path) -> list[tuple[str, Path, bool]]:
+    """Every input file the config names, as (kind, path, required) in a
+    stable order; a glob timing id with no match is listed by its
+    pattern."""
+    validate_config(config)
+    langs = config["langs"]
+    inp = config["inputs"]
+    out: list[tuple[str, Path, bool]] = []
+
+    def add(kind: str, path: Path, required: bool = True):
+        out.append((kind, path, required))
+
+    # -- the paired cells of every accuracy system (the compare files'
+    #    compared grids; the full grid while a compare file is unreadable)
+    pairs = _paired_pairs(root, config) or _full_pairs(config)
+    for row in config["sat_rows"]:
+        for p in _cells_entries(config, root, row["system"], pairs):
+            add("cell", p)
+    for seed in config["students"]["seeds"]:
+        for p in _cells_entries(config, root, seed["system"], pairs):
+            add("cell", p)
+    # -- compare files of the seeds and the ablations
+    for seed in config["students"]["seeds"]:
+        add("compare", root / inp["compare_dir"] / seed["compare"])
+    abl = config["tables"].get("ablations") or {}
+    entries = ([abl["reference"]] if abl.get("reference") else []) + \
+        list(abl.get("rows") or [])
+    for entry in entries:
+        add("compare", root / inp["ablations_compare_dir"]
+            / entry["compare"])
+        if entry.get("compare_reference"):
+            add("compare", root / inp["ablations_compare_dir"]
+                / entry["compare_reference"])
+    # -- repro's two committed compare files
+    repro = config["tables"].get("repro") or {}
+    for key in ("mosesne", "sacrene"):
+        if repro.get(key):
+            add("compare", root / repro[key])
+    # -- tools: gate files, coverage JSONs and one ud__clean cell per
+    #    compared language (the contamination marker)
+    tools_cfg = config["tables"].get("tools") or {}
+    gate_langs: dict[str, list] = {}
+    for name in tools_cfg.get("gate_files", []):
+        gate = root / inp["tools_gate_dir"] / name
+        add("tools_gate", gate)
+        try:
+            doc = json.loads(gate.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for row in doc.get("rows") or []:
+            gate_langs[row.get("tool")] = row.get("langs") or []
+    # -- secondary cells (run_secondary.py's output root)
+    secondary = config["tables"].get("secondary") or {}
+    if inp.get("secondary_root") and secondary:
+        systems = [_sat_reference(config)["system"]] + \
+            [seed["system"] for seed in config["students"]["seeds"]]
+        for system in systems:
+            for lang in (secondary.get("sepp") or {}).get("langs", []):
+                add("secondary_cell", root / inp["secondary_root"] / system
+                    / "sepp" / lang / "surprise_test.json")
+            for lang in (secondary.get("tweets") or {}).get("langs", []):
+                add("secondary_cell", root / inp["secondary_root"] / system
+                    / "tweets" / lang
+                    / f"short-sequences__{config['corrupted_variant']}.json")
+            if secondary.get("pairs") is not None:
+                for lang in langs:
+                    for dataset in config["datasets"]:
+                        for variant in (CLEAN,
+                                        config["corrupted_variant"]):
+                            add("secondary_cell",
+                                root / inp["secondary_root"] / system
+                                / "pairs" / lang
+                                / f"{dataset}__{variant}.json")
+    # -- timing records of every table and the figure: optional (an em
+    #    dash, or an omitted figure point) except the figure's library
+    #    default, without which the figure has no vertical line
+    timing_dir = root / inp["timing_dir"]
+
+    def add_timing(kind: str, timing_id: str | None, required: bool = False):
+        if not timing_id:
+            return
+        add(kind, timing_path(timing_dir, timing_id)
+            or timing_dir / f"{timing_id}.json", required)
+
+    for row in config["sat_rows"]:
+        add_timing("timing", row.get("timing_t1"))
+        add_timing("timing", row.get("timing_t4"))
+    for seed in config["students"]["seeds"]:
+        add_timing("timing", seed.get("timing_t1"))
+        add_timing("timing", seed.get("timing_t4"))
+    speed_cfg = config["tables"].get("speed") or {}
+    for row in speed_cfg.get("systems", []):
+        add_timing("timing", row.get("timing_t1"))
+        add_timing("timing", row.get("timing_t4"))
+        add_timing("timing_latency", row.get("latency"))
+    for row in speed_cfg.get("tools") or []:
+        add_timing("timing", row.get("timing_t1"))
+    fig = (config.get("figures") or {}).get("speed_accuracy") or {}
+    for row in fig.get("tools", []):
+        add_timing("timing", row.get("timing_t1"))
+    if fig.get("library_default"):
+        add_timing("timing", fig["library_default"].get("timing_t1"),
+                   required=True)
+    # -- the figure's tool coverage JSONs and cells (its points; the same
+    #    paired grid as the other points, so the macros are comparable)
+    for row in fig.get("tools", []):
+        tool = row.get("system")
+        if not tool:
+            continue
+        add("coverage",
+            root / (inp.get("system_cells", {}).get(tool) or
+                    inp["cells_root"])
+            / f"{tool.replace(':', '_')}.coverage.json")
+        for p in _cells_entries(config, root, tool, pairs):
+            add("cell", p)
+    # -- the tools' coverage JSONs and one contamination cell per language
+    #    (the first existing cell of the language, as build_tools reads)
+    for tool, tlangs in sorted(gate_langs.items()):
+        add("coverage",
+            root / (inp.get("system_cells", {}).get(tool) or
+                    inp["cells_root"])
+            / f"{tool.replace(':', '_')}.coverage.json")
+        for lang in tlangs:
+            base = root / (inp.get("system_cells", {}).get(tool) or
+                           inp["cells_root"]) / tool / lang
+            cell = next((base / f"{dataset}__{variant}.json"
+                         for dataset in config["datasets"]
+                         for variant in (CLEAN,
+                                         config["corrupted_variant"])
+                         if (base / f"{dataset}__{variant}.json").is_file()),
+                        base / f"{config['datasets'][0]}__{CLEAN}.json")
+            add("cell", cell)
+    # deduplicate, stable order
+    seen = set()
+    unique = []
+    for kind, path, required in out:
+        key = (kind, str(path))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append((kind, path, required))
+    return unique
 
 
 # ------------------------------------------------------------ generation API
@@ -1767,31 +1939,25 @@ BUILDERS = {
 def generate_tables(config: dict, root: Path, out_dir: Path) -> list[dict]:
     """Build every configured table, write it to out_dir/<name>.tex and
     return the manifest entries (paths relative to the repo root)."""
+    validate_config(config)
     entries = []
     for name in TABLE_NAMES:
         if name not in config["tables"]:
             continue
-        TABLE_VALIDATORS[name](config["tables"][name])
         if name in REAL_INPUT_TABLES:
             # a table that always reads committed files named by its own
-            # config entry, independent of inputs.kind: no shared input
-            # tree to materialize, and never synthetic (see build_repro)
-            inputs = Inputs(cells_root=root, compare_dir=root,
-                            timing_dir=root, synthetic=False, seed=None,
-                            root=root)
-            content = BUILDERS[name](config["tables"][name], inputs, config)
+            # config entry, independent of the config's split roots (see
+            # build_repro): an Inputs rooted at the repository root
+            inputs = Inputs(config, root, repro_table=True)
         else:
-            with tempfile.TemporaryDirectory(prefix="tables_inputs_") as td:
-                inputs = resolve_inputs(config, root, Path(td))
-                content = BUILDERS[name](config["tables"][name], inputs,
-                                         config)
+            inputs = resolve_inputs(config, root)
+        content = BUILDERS[name](config["tables"][name], inputs, config)
         rel = f"paper/tables/{name}.tex"
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{name}.tex").write_text(content, encoding="utf-8")
         entries.append({
             "path": rel,
             "table": name,
-            "synthetic": inputs.synthetic,
             "sha256": _sha(content.encode("utf-8")),
         })
     if not entries:
@@ -1808,35 +1974,81 @@ def manifest_entries(doc: dict) -> list[dict]:
     return out
 
 
-def update_manifest(doc: dict, path: Path, section: str,
-                    entries: list[dict]) -> None:
-    """Write the generated entries into the manifest's outputs.<section>,
-    preserving the rest of the control file."""
+def update_manifest(manifest_path: Path, config_path: Path, root: Path,
+                    section: str, entries: list[dict]) -> None:
+    """Write the generated entries into the manifest's outputs.<section>
+    and record which config file they were generated from."""
+    doc = load_config(manifest_path) if manifest_path.is_file() else {}
+    doc["version"] = 2
+    try:
+        doc["config_file"] = config_path.resolve().relative_to(
+            root.resolve()).as_posix()
+    except ValueError:
+        doc["config_file"] = str(config_path)
     doc.setdefault("outputs", {})[section] = entries
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = manifest_path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
                    encoding="utf-8")
-    os.replace(tmp, path)
+    os.replace(tmp, manifest_path)
+
+
+def check_inputs(config: dict, root: Path) -> int:
+    """--check-inputs: list every input file present or missing (the
+    optional ones -- every timing record but the figure's library default
+    -- are printed as an em dash or an omitted figure point when missing);
+    exit 1 if any REQUIRED file is missing."""
+    entries = collect_input_paths(config, root)
+    n_missing = 0
+    n_missing_required = 0
+    for kind, path, required in entries:
+        present = path.is_file()
+        if not present:
+            n_missing += 1
+            if required:
+                n_missing_required += 1
+        note = "" if required else ("  (optional: an em dash / an omitted "
+                                   "point when missing)")
+        print(f"{'present' if present else 'MISSING'}  {kind:14s}  "
+              f"{path}{note if not present else ''}")
+    print(f"\n{len(entries) - n_missing} of {len(entries)} input files "
+          f"present, {n_missing} missing "
+          f"({n_missing_required} required).")
+    if n_missing_required:
+        print("The tables need every required missing file (or a config "
+              "that does not name it).")
+        return 1
+    if n_missing:
+        print("Every required input is present; the optional missing "
+              "timing records are printed as em dashes (tables) or listed "
+              "in the figure sidecar's 'missing' field.")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--config", type=Path, default=GENERATED_JSON,
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
                         help="control file (JSON or YAML) that names, per "
                              "table, the result files and systems")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST_JSON,
+                        help="the manifest that records the config file "
+                             "and the generated files' sha256")
     parser.add_argument("--out-dir", type=Path, default=TABLES_DIR)
     parser.add_argument("--root", type=Path, default=REPO_ROOT)
     parser.add_argument("--check", action="store_true",
                         help="compare the committed tables with a fresh "
                              "regeneration; write nothing")
+    parser.add_argument("--check-inputs", action="store_true",
+                        help="list every input file present/missing for "
+                             "the chosen config; exit 1 if any is missing")
     args = parser.parse_args(argv)
 
     doc = load_config(args.config)
     config = doc.get("config")
     if config is None:
         raise SystemExit(f"{args.config}: misses the 'config' section")
-    validate_config(config)
+    if args.check_inputs:
+        return check_inputs(config, args.root)
     entries = generate_tables(config, args.root, args.out_dir)
 
     if args.check:
@@ -1847,11 +2059,12 @@ def main(argv: list[str] | None = None) -> int:
             if not committed.is_file():
                 print(f"FAIL {entry['path']} is missing")
                 bad += 1
-            elif committed.read_text(encoding="utf-8") != regen.read_text(
-                    encoding="utf-8"):
+            elif committed.read_text(encoding="utf-8") != \
+                    regen.read_text(encoding="utf-8"):
                 print(f"FAIL {entry['path']} does not match a fresh "
-                      "regeneration (hand-edited, or an input changed; run "
-                      "scripts/paper/make_tables.py and review the diff)")
+                      "regeneration (hand-edited, or an input changed; "
+                      "run scripts/paper/make_tables.py and review the "
+                      "diff)")
                 bad += 1
             else:
                 print(f"OK   {entry['path']} matches a fresh regeneration")
@@ -1861,11 +2074,11 @@ def main(argv: list[str] | None = None) -> int:
               "regeneration.")
         return 0
 
-    update_manifest(doc, args.config, "tables", entries)
+    update_manifest(args.manifest, args.config, args.root, "tables",
+                    entries)
     for entry in entries:
-        print(f"wrote {entry['path']} (sha256 {entry['sha256'][:12]}..., "
-              f"synthetic={entry['synthetic']})")
-    print(f"updated manifest {args.config}")
+        print(f"wrote {entry['path']} (sha256 {entry['sha256'][:12]}...)")
+    print(f"updated manifest {args.manifest} (config {args.config.name})")
     return 0
 
 

@@ -1,21 +1,26 @@
-"""Tests for the paper's generated tables and figures (scripts/paper/).
+"""Tests for the paper's generated tables (scripts/paper/make_tables.py).
 
-make_tables.py and make_figures.py are exercised on synthetic result files
-in tmp_path, in the exact formats of the real result files (per-cell JSONs,
-coverage JSONs, compare JSONs, per-config timing JSONs): the committed
-placeholder mode (inputs.kind == "synthetic", the seeded tree written by
-make_tables itself) and the real-results mode (inputs.kind == "results", a
-hand-built minimal tree).  scripts/final_eval/compare.py is itself run on a
-tiny synthetic cell tree and its real output is fed to make_tables.py (no
-hand-written compare JSON there), pinning the compare shape the synthetic
-writer must emit exactly.  The figure tests assert the ACL column width
-(219.08 pt), the height budget and that no text bounding box (titles, tick
-labels, axis labels, legend, watermark) overlaps another.  The last tests
-pin the real repository state: every committed placeholder must regenerate
-byte for byte.
+make_tables.py reads the REAL result files (per-cell JSONs as run_eval.py
+writes them, compare JSONs as compare.py writes them, tools-gate summaries
+as tools_gate.py writes them, secondary cells as run_secondary.py writes
+them, per-config timing JSONs as run_timing.py writes them); the tests
+build fixture trees in exactly those formats inside tmp_path and pin the
+builders' arithmetic.  scripts/final_eval/compare.py is itself run on a
+tiny synthetic cell tree and its real output feeds make_tables.py (no
+hand-written compare JSON there).  The core test re-roots the committed
+paper/tables_config_final.json at a fixture tree in the FINAL layout
+(three seed exports' cells for 3 languages, compare and tools-gate files,
+timing records, SEPP/tweets/pairs cells) and checks that every table and
+the figure build from it, with the seed-mean, sd, seeds-clear and
+speed-up values computed by hand in the test.  The last tests pin the real
+repository state: every committed table and figure must regenerate byte
+for byte from the config file paper/generated.json records.
+
+The figure's own tests (sidecar, ACL column width, no overlapping text,
+the missing-timing points) live in tests/test_paper_figures.py.
 """
-import itertools
 import json
+import math
 import os
 import re
 import subprocess
@@ -32,246 +37,47 @@ import make_figures  # noqa: E402
 import make_numbers  # noqa: E402
 import make_tables as mt  # noqa: E402
 
-import matplotlib.pyplot as plt  # noqa: E402
+FINAL_CONFIG = REPO / "paper" / "tables_config_final.json"
+PREVIEW_CONFIG = REPO / "paper" / "tables_config_preview.json"
 
 
-# ------------------------------------------------------------- test configs
-LANGS = ["en", "de", "ru", "zh", "ja"]           # zh/ja = no-space languages
+# --------------------------------------------------------- fixture writers
+# Every writer emits EXACTLY the format of the real result file it mimics
+# (the fields the builders read, plus the identity fields they check).
+
+LANGS3 = ["en", "ru", "zh"]                 # zh = the no-space language
 DATASETS = ["ud", "opus100", "ersatz"]
-SAT = "fastsat:sat-3l-sm:s256:fp32"
-SAT_TIMING = "fastsat__sat-3l-sm__s256b32fp32"
-STU = "student:syn/student_a"
-STU_TIMING = "student__student_a__fp32"
 
 
-def build_doc(*, seed=20261208, langs=None, kind="synthetic") -> dict:
-    """A small control file in the committed paper/generated.json format."""
-    langs = list(langs or LANGS)
-    return {
-        "version": 1,
-        "comment": ["test control file"],
-        "config": {
-            "threads": {"one": 1, "all_cores": 4},
-            "datasets": list(DATASETS),
-            "no_space_langs": ["zh", "ja", "th", "km", "my"],
-            "script_order": ["Latin", "Cyrillic", "Devanagari", "Hangul",
-                             "CJK"],
-            "inputs": {
-                "kind": kind,
-                "synthetic": {"seed": seed, "langs": langs,
-                              "variants": ["clean", "corrupted"]},
-                "results": {"cells_root": "results/final/test",
-                            "compare_dir": "results/final/compare",
-                            "timing_dir": "results/speed2/timing"},
-            },
-            "tables": {
-                "main": {
-                    "points": {
-                        "A": {
-                            "sat": {"system": SAT, "timing": SAT_TIMING,
-                                    "label": "SaT-3L"},
-                            "student": {"system": STU, "timing": STU_TIMING,
-                                        "label": "Student A"},
-                            "compare": "student_a_vs_sat_a.json",
-                        }
-                    }
-                },
-                "speed": {
-                    "systems": [
-                        {"label": "wtpsplit default",
-                         "timing": "wtpsplit__sat-3l-sm__s64b32"},
-                        {"label": "SaT-3L", "timing": SAT_TIMING,
-                         "latency": f"{SAT_TIMING}__latency"},
-                        {"label": "Student A", "timing": STU_TIMING,
-                         "latency": f"{STU_TIMING}__latency"},
-                    ]
-                },
-                "baselines": {
-                    "tools": [
-                        {"label": "PySBD",
-                         "system": "tool:pysbd:default:pysbd-0.3.4"},
-                        {"label": "UDPipe 1",
-                         "system": "tool:udpipe:tokenize:udpipe-1.2.0"},
-                    ],
-                    "reference": [
-                        {"label": "SaT-3L", "system": SAT},
-                        {"label": "Student A", "system": STU},
-                    ],
-                },
-                "perlang": {
-                    "sat": {"system": SAT, "label": "SaT"},
-                    "student": {"system": STU, "label": "Student"},
-                    "langs": langs,
-                },
-                "ablations": {
-                    "main_student": {"label": "Student A (main)"},
-                    "rows": [
-                        {"label": "clean-view targets only",
-                         "compare": "student_a_clean_vs_student_a.json",
-                         "a": "student:syn/student_a_clean",
-                         "b": STU},
-                    ],
-                },
-            },
-            "figures": {
-                "speed_accuracy": {
-                    "threads_for_x": 1,
-                    "pareto_group": "sat_frontier",
-                    "groups": {
-                        "sat_frontier": {
-                            "label": "SaT frontier",
-                            "systems": [
-                                {"label": "sat-3l s64", "system": "fastsat:sat-3l-sm:s64:fp32",
-                                 "timing": "fastsat__sat-3l-sm__s64b32fp32"},
-                                {"label": "sat-3l s256", "system": SAT,
-                                 "timing": SAT_TIMING},
-                                {"label": "sat-3l s512", "system": "fastsat:sat-3l-sm:s512:fp32",
-                                 "timing": "fastsat__sat-3l-sm__s512b32fp32"},
-                            ],
-                        },
-                        "tools": {
-                            "label": "Tools",
-                            "systems": [
-                                {"label": "PySBD",
-                                 "system": "tool:pysbd:default:pysbd-0.3.4",
-                                 "timing": "tool__pysbd__default"},
-                                {"label": "UDPipe 1",
-                                 "system": "tool:udpipe:tokenize:udpipe-1.2.0",
-                                 "timing": "tool__udpipe__tokenize"},
-                            ],
-                        },
-                        "students": {
-                            "label": "Students",
-                            "systems": [
-                                {"label": "Student A", "system": STU,
-                                 "timing": STU_TIMING},
-                            ],
-                        },
-                    },
-                }
-            },
-        },
-        "outputs": {},
-    }
-
-
-def write_doc(doc: dict, path: Path) -> Path:
+def write_json(path: Path, doc) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     return path
 
 
-def materialize(doc: dict, dest: Path) -> Path:
-    """Write the synthetic input tree of the doc's config (so the tests can
-    read the very files the tables were built from)."""
-    return mt.write_synthetic_inputs(dest, doc["config"])
-
-
-def generate_tables(doc: dict, root: Path, out: Path) -> list[dict]:
-    return mt.generate_tables(doc["config"], root, out)
-
-
-# ------------------------------------------------------------ table content
-def test_tables_generate_deterministically(tmp_path):
-    doc = build_doc()
-    out1, out2 = tmp_path / "t1", tmp_path / "t2"
-    entries1 = generate_tables(doc, tmp_path, out1)
-    entries2 = generate_tables(doc, tmp_path, out2)
-    assert [e["path"] for e in entries1] == [
-        f"paper/tables/{n}.tex"
-        for n in ("main", "speed", "baselines", "perlang", "ablations")]
-    for e in entries1:
-        assert e["synthetic"] is True
-        a = (out1 / Path(e["path"]).name).read_bytes()
-        b = (out2 / Path(e["path"]).name).read_bytes()
-        assert a == b, f"{e['path']} is not deterministic"
-    # every table starts with the SYNTHETIC marker and its inputs + sha256
-    main_tex = (out1 / "main.tex").read_text(encoding="utf-8")
-    assert "% SYNTHETIC PLACEHOLDER" in main_tex
-    assert "GENERATED FILE -- DO NOT EDIT BY HAND." in main_tex
-    assert "% Inputs (name, sha256):" in main_tex
-    assert "compare/student_a_vs_sat_a.json  sha256=" in main_tex
-    assert "timing/student__student_a__fp32__t1.json  sha256=" in main_tex
-
-
-def test_config_accepts_yaml(tmp_path):
-    doc = build_doc()
-    yaml_path = tmp_path / "generated.yaml"
-    import yaml
-    yaml_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
-    loaded = mt.load_config(yaml_path)
-    out = tmp_path / "yaml_tables"
-    entries = mt.generate_tables(loaded["config"], tmp_path, out)
-    assert len(entries) == 5
-    json_out = tmp_path / "json_tables"
-    generate_tables(doc, tmp_path, json_out)
-    assert (out / "main.tex").read_text(encoding="utf-8") == \
-        (json_out / "main.tex").read_text(encoding="utf-8")
-
-
-def test_main_table_copies_compare_json_exactly(tmp_path):
-    doc = build_doc()
-    tree = materialize(doc, tmp_path / "syn")
-    cmp_doc = json.loads(
-        (tree / "compare" / "student_a_vs_sat_a.json").read_text("utf-8"))
-    clean, noisy = cmp_doc["variants"]["clean"], cmp_doc["variants"]["corrupted"]
-    # the synthetic compare file is format-faithful
-    assert cmp_doc["a"] == STU and cmp_doc["b"] == SAT
-    assert clean["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
-    assert cmp_doc["partial"] is False
-    assert cmp_doc["n_compared_langs"] == len(LANGS)
-    assert cmp_doc["compared_langs"] == sorted(LANGS)
-    assert cmp_doc["claim"] in ("NON-INFERIOR", "NOT SHOWN")
-    assert cmp_doc["variants"]["clean"]["seed"] == 0
-    assert cmp_doc["variants"]["corrupted"]["seed"] == 1
-    sat1 = json.loads((tree / "timing" / f"{SAT_TIMING}__t1.json")
-                      .read_text("utf-8"))
-    stu1 = json.loads((tree / "timing" / f"{STU_TIMING}__t1.json")
-                      .read_text("utf-8"))
-    sat4 = json.loads((tree / "timing" / f"{SAT_TIMING}__t4.json")
-                      .read_text("utf-8"))
-    stu4 = json.loads((tree / "timing" / f"{STU_TIMING}__t4.json")
-                      .read_text("utf-8"))
-
-    out = tmp_path / "tables"
-    generate_tables(doc, tmp_path, out)
-    tex = (out / "main.tex").read_text(encoding="utf-8")
-    # macros, difference, CI and verdict copied from the compare JSON exactly
-    assert f"{mt.fmt_f1(clean['macro_b'])} & {mt.fmt_f1(noisy['macro_b'])}" in tex
-    assert f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(noisy['macro_a'])}" in tex
-    assert mt.fmt_diff_ci(clean["point"], clean["ci_low"],
-                          clean["ci_high"]) in tex
-    assert mt.fmt_diff_ci(noisy["point"], noisy["ci_low"],
-                          noisy["ci_high"]) in tex
-    assert mt.fmt_verdict(clean["verdict"]) in tex
-    assert mt.fmt_verdict(noisy["verdict"]) in tex
-    # the overall claim column is copied verbatim from the compare JSON's
-    # claim field, never recomputed from the per-variant verdicts
-    assert "Overall" in tex
-    assert f"& {mt.fmt_claim(cmp_doc['claim'])} &" in tex
-    # the caption's language count is the COMPARED count (never the
-    # requested list 'langs')
-    assert f"{cmp_doc['n_compared_langs']}-language" in tex
-    # margins in the caption come from the compare JSON, never recomputed
-    assert mt.fmt_margin(clean["margin_points"]) in tex
-    assert mt.fmt_margin(noisy["margin_points"]) in tex
-    # speed-ups from the timing JSONs, at 1 thread and at all cores
-    assert (f"{mt.fmt_speedup(stu1['chars_per_s_median'] / sat1['chars_per_s_median'])} & "
-            f"{mt.fmt_speedup(stu4['chars_per_s_median'] / sat4['chars_per_s_median'])}") in tex
-    # the point-A row names the configured systems
-    assert "SaT-3L" in tex and "Student A" in tex
-    # a complete comparison carries no dagger note
-    assert "dagger" not in tex
-
-
-# --------------------------------------- the real compare.py as the input
 def write_eval_cell(cells_root: Path, system_id: str, lang: str,
-                    dataset: str, variant: str, *, tp: int = 80,
-                    fp: int = 4, fn: int = 4, n_blocks: int = 3,
-                    threshold: float = 0.25, git_commit: str = "testcommit"):
+                    dataset: str, variant: str, f1: float, *,
+                    tp: int | None = None, fp: int | None = None,
+                    fn: int | None = None, n_blocks: int = 3,
+                    threshold: float = 0.25, git_commit: str = "testcommit",
+                    contamination: str | None = None,
+                    split: str = "test"):
     """One per-cell JSON in the format of final_eval.write_cell_json that
     compare.py accepts: the identity fields must match the path, the
     bootstrap protocol constants must be 10/10, and the block sums must
-    reproduce the official f1."""
+    reproduce the official f1.  By default the integer block counts are
+    DERIVED from the requested f1 (every f1 in these tests has two
+    decimals n/100, so tp = n and fp = fn = 100 - n give exactly
+    2*tp/(2*tp + fp + fn) = f1): the builders, which read the doc's f1,
+    and compare.py, which re-counts the blocks, then see the same score.
+    A test that passes tp explicitly (compare.py's own run below) gets
+    f1 from the counts, and the f1 argument is ignored."""
+    if tp is None:
+        n = int(round(f1 * 100))
+        tp, fp, fn = n, 100 - n, 100 - n
+    else:
+        fp = 4 if fp is None else fp
+        fn = 4 if fn is None else fn
     blocks = [{"block": b, "first_sentence": b * 10, "n_sentences": 10,
                "tp": tp, "fp": fp, "fn": fn} for b in range(n_blocks)]
     stp, sfp, sfn = (sum(bl[k] for bl in blocks) for k in ("tp", "fp", "fn"))
@@ -285,296 +91,1246 @@ def write_eval_cell(cells_root: Path, system_id: str, lang: str,
         "precision": stp / (stp + sfp), "recall": stp / (stp + sfn),
         "seconds": 0.1, "exclude_every_k": 10, "block_size": 10,
         "model_files": {}, "predicted_offsets": [], "blocks": blocks,
-        "split": "test", "git_commit": git_commit,
-        "command_line": "test cell tree for compare.py",
+        "split": split, "git_commit": git_commit,
+        "command_line": "test cell tree",
     }
-    p = cells_root / system_id / lang / f"{dataset}__{variant}.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    if contamination is not None:
+        doc["contamination"] = contamination
+    return write_json(cells_root / system_id / lang
+                      / f"{dataset}__{variant}.json", doc)
 
 
+def write_coverage(cells_root: Path, system_id: str, supported: list[str],
+                   benchmark: list[str]):
+    return write_json(
+        cells_root / f"{system_id.replace(':', '_')}.coverage.json",
+        {"system_id": system_id, "spec": system_id,
+         "benchmark_langs": benchmark, "supported": supported,
+         "not_supported": [l for l in benchmark if l not in supported],
+         "requested": benchmark})
+
+
+def write_compare(compare_dir: Path, name: str, a: str, b: str,
+                  langs: list[str], datasets: list[str],
+                  macro_a: dict, macro_b: dict,
+                  variants: tuple = ("clean", "corrupted"),
+                  *, ci: float = 0.01, partial: bool = False,
+                  split: str = "test"):
+    """A compare JSON in the shape scripts/final_eval/compare.py writes
+    (test_compare_py_output_feeds_make_tables runs compare.py itself and
+    pins that shape): compared languages/grid from the cells both systems
+    have, per-variant macro_a/macro_b/point/CI, the per-variant bootstrap
+    seeds, provenance and the overall claim.  macro_a/macro_b map the
+    variant name to its macro F1 fraction."""
+    compared = langs[:-1] if partial else list(langs)
+    variants_out = {}
+    for variant in variants:
+        point = macro_a[variant] - macro_b[variant]
+        variants_out[variant] = {
+            "macro_a": macro_a[variant], "macro_b": macro_b[variant],
+            "point": point, "ci_low": point - ci, "ci_high": point + ci,
+            "n_resamples": 10000,
+            "seed": ("clean", "corrupted", "sacrene").index(variant)
+            if variant != "clean" else 0,
+            "cells": [[l, d, variant] for l in compared for d in datasets],
+            "compared_grid": [[l, d] for l in compared for d in datasets],
+            "missing_cells": {"present_only_for_a": [],
+                              "present_only_for_b": []},
+            "margin_points": -0.5 if variant == "clean" else -1.0,
+            "verdict": ("NON-INFERIOR" if (point - ci) * 100 >
+                        (-0.5 if variant == "clean" else -1.0)
+                        else "NOT NON-INFERIOR"),
+            "per_language": {l: {"macro_a": macro_a[variant],
+                                 "macro_b": macro_b[variant],
+                                 "point": point, "ci_low": point - ci,
+                                 "ci_high": point + ci,
+                                 "datasets": list(datasets)}
+                             for l in compared},
+        }
+    claim = None
+    if {"clean", "corrupted"} <= set(variants_out):
+        claim = ("NON-INFERIOR" if all(v["verdict"] == "NON-INFERIOR"
+                                       for v in variants_out.values())
+                 else "NOT SHOWN")
+    doc = {
+        "a": a, "b": b, "split": split, "n_resamples": 10000, "seed": 0,
+        "margins": {v: (-0.5 if v == "clean" else -1.0)
+                    for v in variants},
+        "results_root": "results/final/test", "langs": langs,
+        "langs_source": "explicit --langs list", "datasets": datasets,
+        "allow_partial": partial,
+        "compared_langs": sorted(compared),
+        "n_compared_langs": len(compared),
+        "partial": partial,
+        "provenance": {a: {"git_commits": ["test"], "threshold": 0.25},
+                       b: {"git_commits": ["test"], "threshold": 0.25}},
+        "variants": variants_out, "seconds": 1.0, "claim": claim,
+    }
+    return write_json(compare_dir / name, doc)
+
+
+def write_timing(timing_dir: Path, timing_id: str, cps: float, *,
+                 batch: int | None = 32, kind: str = "fastsat",
+                 model: str = "sat-3l-sm", onnx_size_mb: float = 100.0,
+                 load_s: float = 1.5, peak_rss_kb: float = 1024 * 1024,
+                 per_script: dict | None = None, latency: dict | None = None,
+                 spread: float = 0.01, threads: int = 1):
+    """One per-config timing JSON in the format of run_timing.py's worker
+    (throughput or latency; the fields the speed table reads)."""
+    per_script = per_script if per_script is not None else {
+        "Latin": cps, "Cyrillic": cps * 0.9, "Devanagari": cps * 0.85,
+        "Hangul": cps * 0.8, "CJK": cps * 0.75}
+    doc = {
+        "id": timing_id, "kind": kind, "model": model,
+        "stride": 256, "batch": batch, "threads": threads, "reps": 3,
+        "texts": "latency" if latency else "bench12clean",
+        "onnx": "fp32", "machine": {"nproc": 8, "model_name": "test CPU"},
+        "model_info": {"type": kind, "model": model, "onnx": "syn.onnx",
+                       "onnx_size_mb": onnx_size_mb, "load_s": load_s},
+        "chars": 238643, "warmup_perf_s": 1.0, "protocol": "test",
+        "reps_perf_s": [1.0, 1.0, 1.0],
+        "median_perf_s": 1.0, "min_perf_s": 1.0, "max_perf_s": 1.0,
+        "chars_per_s_median": None if latency else cps,
+        "chars_per_s_min": None if latency else cps * (1 - spread),
+        "chars_per_s_max": None if latency else cps * (1 + spread),
+        "per_slice_median_s": {}, "per_slice_chars": {},
+        "per_script_chars_per_s": {} if latency else per_script,
+        "latency_ms": latency, "suspends": [], "gates": [],
+        "peak_rss_kb": peak_rss_kb,
+    }
+    return write_json(timing_dir / f"{timing_id}.json", doc)
+
+
+def write_tools_gate(out_dir: Path, name: str, *, student: str, tag: str,
+                     rows: list[dict], langs_requested: list[str]):
+    """One tools-gate summary in the shape of scripts/final_eval/
+    tools_gate.py: per tool the compared languages and the per-variant
+    student-minus-tool comparison (macro_a/macro_b/point/ci_low/ci_high),
+    plus the summary's keys."""
+    out_rows = []
+    for row in rows:
+        variants = {v: {k: row[v][k]
+                        for k in ("macro_a", "macro_b", "point", "ci_low",
+                                  "ci_high")}
+                   for v in ("clean", "corrupted")}
+        out_rows.append({"tool": row["tool"], "langs": row["langs"],
+                         "n_langs": len(row["langs"]), **variants})
+    ok = out_rows
+    best = max(ok, key=lambda r: r["clean"]["macro_b"]) if ok else None
+    doc = {
+        "student": student, "tag": tag, "langs_requested": langs_requested,
+        "rows": out_rows,
+        "best_tool_by_clean_macro": best["tool"] if best else None,
+        "beats_best_tool_clean": (best["clean"]["ci_low"] > 0
+                                  if best else None),
+        "beats_every_tool_clean": bool(ok) and all(
+            r["clean"]["ci_low"] > 0 for r in ok),
+    }
+    return write_json(out_dir / name, doc)
+
+
+def write_secondary_cell(root: Path, system_id: str, task: str, lang: str,
+                         dataset: str, variant: str, metrics: dict):
+    """One secondary cell JSON in the format of secondary_eval.
+    write_cell_json: task-prefixed, with the metrics the protocol
+    defines merged into the document."""
+    doc = {
+        "system": system_id, "system_id": system_id, "task": task,
+        "lang": lang, "dataset": dataset, "variant": variant,
+        "split": "test", "threshold": 0.25,
+        "evalset": f"synthetic/{task}/{lang}/{dataset}__{variant}",
+        "evalset_sha256": f"sha256:{task}:{lang}", "model_files": {},
+    }
+    doc.update(metrics)
+    return write_json(root / system_id / task / lang
+                      / (f"{variant}.json" if task == "sepp"
+                         else f"{dataset}__{variant}.json"), doc)
+
+
+# ------------------------------------------------------------- test configs
+SAT = "fastsat:sat-3l-sm:s256:fp32"
+SAT_INT8 = "fastsat:sat-3l-sm:s256:int8pc"
+SAT_1L = "fastsat:sat-1l-sm:s256:int8pc"
+SAT_3L = "fastsat:sat-3l:s256:int8pc"
+
+
+def minimal_config(*, split="test", langs=None, corrupted="corrupted",
+                   sat_timing=("fastsat__sat-3l-sm__s256b4fp32__t1",
+                               "fastsat__sat-3l-sm__s256b4fp32__t4"),
+                   sat_int8_timing=("fastsat__sat-3l-sm__s256b1int8pc__t1",
+                                    "fastsat__sat-3l-sm__s256b4int8pc__t4")):
+    """A small control file in the committed tables_config_*.json format:
+    one SaT reference, one int8 speed reference, one student seed, the
+    tables and the figure, on 3 languages (zh is the no-space one)."""
+    langs = list(langs or LANGS3)
+    return {
+        "split": split,
+        "langs": langs,
+        "datasets": list(DATASETS),
+        "no_space_langs": ["zh", "ja", "th", "km", "my"],
+        "corrupted_variant": corrupted,
+        "threads": {"one": 1, "all_cores": 4},
+        "script_order": ["Latin", "Cyrillic", "Devanagari", "Hangul",
+                         "CJK"],
+        "inputs": {
+            "cells_root": "results/final/test",
+            "compare_dir": "results/final/compare",
+            "ablations_compare_dir": "results/phase1/g1",
+            "tools_gate_dir": "results/final/compare/tools",
+            "timing_dir": "results/speed2/timing_d31",
+            "secondary_root": "results/final/secondary/test",
+            "system_cells": {},
+        },
+        "sat_rows": [
+            {"system": SAT, "label": "SaT-3L (s256, fp32)",
+             "role": "reference",
+             "timing_t1": sat_timing[0], "timing_t4": sat_timing[1]},
+            {"system": SAT_INT8, "label": "SaT-3L (s256, int8)",
+             "role": "speed_reference",
+             "timing_t1": sat_int8_timing[0],
+             "timing_t4": sat_int8_timing[1]},
+        ],
+        "students": {
+            "label": "Byte student (hash)",
+            "seeds": [{
+                "label": "seed 0", "system": "bytestudent:test/export",
+                "compare": "s0__vs__sat-3l-sm_fp32.json",
+                "timing_t1": "bytestudent__s0__fp32__t1",
+                "timing_t4": "bytestudent__s0__fp32__t4"}],
+        },
+        "tables": {"main": {}, "perlang": {}},
+        "figures": {"speed_accuracy": {
+            "threads_for_x": 1,
+            "sat_group_label": "SaT frontier",
+            "students_group_label": "Student seeds",
+            "tools_group_label": "Tools",
+            "tools": [],
+            "library_default": {
+                "label": "SaT library default",
+                "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"}}},
+    }
+
+
+def write_minimal_cells(tmp_path: Path, *, variants=("clean",
+                                                       "corrupted")):
+    """The cells of every system minimal_config() names: the SaT
+    reference, the int8 speed reference and the one student seed."""
+    cells = tmp_path / "results" / "final" / "test"
+    for lang in LANGS3:
+        for ds in DATASETS:
+            for variant in variants:
+                write_eval_cell(cells, "bytestudent:test/export", lang, ds,
+                                variant, 0.8)
+                write_eval_cell(cells, SAT, lang, ds, variant, 0.9)
+                write_eval_cell(cells, SAT_INT8, lang, ds, variant, 0.9)
+    return cells
+
+
+def write_punkt_gate(tmp_path: Path):
+    """The one tool of minimal_config's tools table (when a test adds it):
+    its gate file, coverage JSON and contamination cell."""
+    cells = tmp_path / "results" / "final" / "test"
+    gate = [{"tool": "tool:punkt:pretrained:nltk-3.10.4",
+             "langs": LANGS3,
+             "clean": {"macro_a": 0.8, "macro_b": 0.7, "point": 0.1,
+                       "ci_low": 0.05, "ci_high": 0.15},
+             "corrupted": {"macro_a": 0.4, "macro_b": 0.1, "point": 0.3,
+                           "ci_low": 0.25, "ci_high": 0.35}}]
+    write_tools_gate(tmp_path / "results/final/compare/tools",
+                     "s0__tools_gate.json",
+                     student="bytestudent:test/export", tag="s0",
+                     rows=gate, langs_requested=LANGS3)
+    write_coverage(cells, "tool:punkt:pretrained:nltk-3.10.4", LANGS3,
+                   LANGS3)
+    for lang in LANGS3:
+        write_eval_cell(cells, "tool:punkt:pretrained:nltk-3.10.4", lang,
+                        "ud", "clean", 0.7)
+
+
+def reroot(obj, old: str, new: str):
+    """Recursively replace a path prefix in every string of a config (the
+    committed final config names absolute student ids under the repo
+    root; the fixture tree lives under tmp_path)."""
+    if isinstance(obj, str):
+        return obj.replace(old, new)
+    if isinstance(obj, list):
+        return [reroot(v, old, new) for v in obj]
+    if isinstance(obj, dict):
+        return {k: reroot(v, old, new) for k, v in obj.items()}
+    return obj
+
+
+# ------------------------------------------------- the FINAL-layout fixture
+# Hand-chosen cell F1 values; every aggregate the test asserts is computed
+# from them by hand (plain arithmetic in the test), never by calling the
+# builder's helpers.
+SAT_CLEAN = {"en": {"ud": 0.91, "opus100": 0.81, "ersatz": 0.71},
+             "ru": {"ud": 0.61, "opus100": 0.51, "ersatz": 0.41},
+             "zh": {"ud": 0.90, "opus100": 0.80, "ersatz": 0.70}}
+SAT_CORR = {"en": {"ud": 0.61, "opus100": 0.51, "ersatz": 0.41},
+           "ru": {"ud": 0.31, "opus100": 0.21, "ersatz": 0.11},
+           "zh": {"ud": 0.50, "opus100": 0.40, "ersatz": 0.30}}
+STU_CLEAN = {"en": {"ud": 0.86, "opus100": 0.76, "ersatz": 0.66},
+             "ru": {"ud": 0.56, "opus100": 0.46, "ersatz": 0.36},
+             "zh": {"ud": 0.50, "opus100": 0.40, "ersatz": 0.30}}
+STU_CORR = {"en": {"ud": 0.41, "opus100": 0.31, "ersatz": 0.21},
+           "ru": {"ud": 0.21, "opus100": 0.11, "ersatz": 0.01},
+           "zh": {"ud": 0.40, "opus100": 0.30, "ersatz": 0.20}}
+SEED_STEP = 0.02                     # seed k's cells are the base + k * step
+
+SAT_CPS = {"sat_t1": 2000.0, "sat_t4": 4000.0,
+           "int8_t1": 10000.0, "int8_t4": 20000.0,
+           "1l_t1": 30000.0, "1l_t4": 60000.0,
+           "3l_t1": 5000.0, "3l_t4": 8000.0,
+           "stu_t1": 100000.0, "stu_t4": 200000.0, "wtp": 500.0}
+
+ABLATIONS = {  # label -> (clean macro_a, corrupted macro_a)
+    "byte-4x-t3l": (0.82, 0.18), "byte-4x-t12l": (0.82, 0.17),
+    "byte-w120-t3l": (0.83, 0.18), "byte-4x-hash2-t3l": (0.85, 0.38),
+    "abl-views-clean": (0.80, 0.20), "abl-data25": (0.78, 0.15),
+    "abl-data50": (0.83, 0.30), "abl-deep": (0.83, 0.19),
+    "abl-hard": (0.84, 0.35),
+}
+ABL_REF = (0.85, 0.40)               # the hash student's macro_a
+
+GATE_TOOLS = {   # tool -> (langs, clean macro_b, per-seed point/ci_low)
+    "tool:blingfire:default:blingfire-0.1.8": (LANGS3, 0.60,
+        [(0.05, 0.02), (0.06, 0.03), (0.04, -0.01)]),
+    "tool:punkt:pretrained:nltk-3.10.4": (["en", "ru"], 0.70,
+        [(0.10, 0.05), (0.11, 0.06), (0.12, 0.07)]),
+    "tool:udpipe:tokenize:ufal.udpipe-1.4.0.1": (LANGS3, 0.50,
+        [(-0.02, -0.05), (-0.03, -0.06), (-0.04, -0.07)]),
+}
+FIGURE_TOOLS = {  # the figure's full-coverage candidates -> 1-thread cps
+    "tool:blingfire:default:blingfire-0.1.8": 1000000.0,
+    "tool:segtok:default:segtok-1.5.11": 300000.0,
+    "tool:syntok:default:syntok-1.4.4": 250000.0,
+    "tool:spacy:xx_sent_ud:spacy-3.8.18": 200000.0,
+}
+SPEED_TOOL_CPS = {"anySeg": 500000.0, "Ersatz": 400000.0,
+                  "NNSplit": 100000.0, "Punkt": 900000.0,
+                  "PySBD": 700000.0, "Razdel": 600000.0,
+                  "spaCy sentencizer": 300000.0, "spaCy senter": 250000.0,
+                  "Stanza": 80000.0, "UDPipe": 60000.0}
+SEPP_SAT = {"en": 0.60, "de": 0.55, "fr": 0.50, "it": 0.45}
+TWEETS_SAT = {"sr": 0.70, "sl": 0.65}
+PAIRS_SAT_U = 0.90
+
+
+def _macro(table, langs, step=0.0, seed_k: int = 0):
+    """The SaT aggregation by hand: per-language mean over the corpora,
+    macro over the languages (seed k adds k * step to every cell)."""
+    per_lang = [sum(table[l][d] for d in DATASETS) / len(DATASETS)
+                + step * seed_k for l in langs]
+    return sum(per_lang) / len(per_lang)
+
+
+def build_final_fixture(tmp_path: Path):
+    """The FINAL layout under tmp_path, from the committed
+    paper/tables_config_final.json re-rooted there (the absolute student
+    ids point into tmp_path) and trimmed to the fixture's 3 languages;
+    returns the config.  Cells, compare files (compare.py's shape),
+    tools-gate summaries, coverage JSONs, timing records (run_timing.py's
+    shape), secondary cells and the two repro compare files."""
+    doc = json.loads(FINAL_CONFIG.read_text(encoding="utf-8"))
+    config = reroot(doc["config"], "/home/richard/sat-cascade/",
+                   str(tmp_path) + "/")
+    config["langs"] = list(LANGS3)
+    root = tmp_path
+
+    # -- the student system ids the re-rooted config names
+    stu = [seed["system"] for seed in config["students"]["seeds"]]
+    assert all(s.startswith(f"bytestudent:{tmp_path}/") for s in stu)
+
+    # -- the cells of every system (sat rows share one table; the seeds
+    #    are the student table + k * step)
+    cells = root / "results/final/test"
+    for system in (SAT, SAT_INT8, SAT_1L, SAT_3L):
+        for lang in LANGS3:
+            for ds in DATASETS:
+                write_eval_cell(cells, system, lang, ds, "clean",
+                                SAT_CLEAN[lang][ds])
+                write_eval_cell(cells, system, lang, ds, "corrupted",
+                                SAT_CORR[lang][ds])
+    for k, system in enumerate(stu):
+        for lang in LANGS3:
+            for ds in DATASETS:
+                write_eval_cell(cells, system, lang, ds, "clean",
+                                STU_CLEAN[lang][ds] + SEED_STEP * k)
+                write_eval_cell(cells, system, lang, ds, "corrupted",
+                                STU_CORR[lang][ds] + SEED_STEP * k)
+
+    # -- the seed compare files (compare.py's shape), macro_a/macro_b
+    #    consistent with the cells above
+    sat_clean = _macro(SAT_CLEAN, LANGS3)
+    sat_corr = _macro(SAT_CORR, LANGS3)
+    compare = root / "results/final/compare"
+    for k, system in enumerate(stu):
+        write_compare(
+            compare, config["students"]["seeds"][k]["compare"],
+            system, SAT, LANGS3, DATASETS,
+            {"clean": _macro(STU_CLEAN, LANGS3, SEED_STEP, k),
+             "corrupted": _macro(STU_CORR, LANGS3, SEED_STEP, k)},
+            {"clean": sat_clean, "corrupted": sat_corr})
+
+    # -- the tools-gate files, one per seed (tools_gate.py's shape)
+    gate_dir = root / "results/final/compare/tools"
+    for k, system in enumerate(stu):
+        rows = []
+        for tool, (langs, macro_b, points) in GATE_TOOLS.items():
+            rows.append({
+                "tool": tool, "langs": langs,
+                "clean": {"macro_a": 0.80, "macro_b": macro_b,
+                          "point": points[k][0],
+                          "ci_low": points[k][1],
+                          "ci_high": points[k][0] + 0.03},
+                "corrupted": {"macro_a": 0.30,
+                              "macro_b": round(macro_b - 0.5, 2),
+                              "point": 0.30 - (macro_b - 0.5),
+                              "ci_low": 0.29 - (macro_b - 0.5),
+                              "ci_high": 0.31 - (macro_b - 0.5)}})
+        write_tools_gate(gate_dir,
+                         config["tables"]["tools"]["gate_files"][k],
+                         student=system, tag=f"p2-hash-t3l-s{k}",
+                         rows=rows, langs_requested=LANGS3)
+
+    # -- the tools' coverage JSONs and cells (contamination: udpipe was
+    #    trained on the eval treebanks; the figure's candidates cover all
+    #    three languages)
+    for tool, (langs, _mb, _p) in GATE_TOOLS.items():
+        write_coverage(cells, tool, langs, LANGS3)
+        for lang in langs:
+            write_eval_cell(
+                cells, tool, lang, "ud", "clean", 0.70,
+                contamination=("UD-trained model, test treebank overlap"
+                               if tool.startswith("tool:udpipe")
+                               else "rule-based, no trained model"))
+    for tool in FIGURE_TOOLS:
+        write_coverage(cells, tool, LANGS3, LANGS3)
+        for lang in LANGS3:
+            for ds in DATASETS:
+                write_eval_cell(cells, tool, lang, ds, "clean",
+                                SAT_CLEAN[lang][ds])
+                write_eval_cell(cells, tool, lang, ds, "corrupted",
+                                SAT_CORR[lang][ds])
+
+    # -- the timing records (run_timing.py's shape); sat-1l-sm and
+    #    sat-3l at 4 threads come from the frontier-t4 preset, so the
+    #    config names them as globs -- the fixture writes one match each
+    timing = root / "results/speed2/timing_d31"
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4fp32__t1",
+                 SAT_CPS["sat_t1"])
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4fp32__t4",
+                 SAT_CPS["sat_t4"], threads=4)
+    write_timing(timing, "fastsat__sat-3l-sm__s256b1int8pc__t1",
+                 SAT_CPS["int8_t1"])
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4int8pc__t4",
+                 SAT_CPS["int8_t4"], threads=4)
+    write_timing(timing, "fastsat__sat-3l-sm__s256b32int8pc__latency__t1",
+                 0.0, latency={"prefix100": 5.5, "prefix1000": 46.3})
+    write_timing(timing, "fastsat__sat-1l-sm__s256b4int8pc__t1",
+                 SAT_CPS["1l_t1"], model="sat-1l-sm")
+    write_timing(timing, "fastsat__sat-1l-sm__s256b8int8pc__t4",
+                 SAT_CPS["1l_t4"], model="sat-1l-sm", batch=8, threads=4)
+    write_timing(timing, "fastsat__sat-3l__s256b16int8pc__t1",
+                 SAT_CPS["3l_t1"], model="sat-3l", batch=16)
+    write_timing(timing, "fastsat__sat-3l__s256b2int8pc__t4",
+                 SAT_CPS["3l_t4"], model="sat-3l", batch=2, threads=4)
+    write_timing(timing, "bytestudent__p2-hash-t3l-s0__fp32__t1",
+                 SAT_CPS["stu_t1"], kind="bytestudent", batch=None,
+                 onnx_size_mb=67.9, load_s=1.0)
+    write_timing(timing, "bytestudent__p2-hash-t3l-s0__fp32__t4",
+                 SAT_CPS["stu_t4"], kind="bytestudent", batch=None,
+                 threads=4)
+    write_timing(timing, "bytestudent__p2-hash-t3l-s0__fp32__latency__t1",
+                 0.0, kind="bytestudent", batch=None,
+                 latency={"prefix100": 1.5, "prefix1000": 6.0})
+    write_timing(timing, "wtpsplit__sat-3l-sm__s64b32__t1",
+                 SAT_CPS["wtp"], kind="wtpsplit", model="sat-3l-sm")
+    # every tool timing id the config names (the speed table's tools and
+    # the figure's candidates share ids)
+    tool_ids = {}
+    for row in config["figures"]["speed_accuracy"]["tools"]:
+        tool_ids[row["timing_t1"]] = FIGURE_TOOLS[row["system"]]
+    for row in config["tables"]["speed"]["tools"]:
+        tool_ids.setdefault(row["timing_t1"],
+                            SPEED_TOOL_CPS.get(row["label"], 123456.0))
+    for tid, cps in tool_ids.items():
+        write_timing(timing, tid, cps, kind="tool", model="tool",
+                     batch=None)
+
+    # -- the ablations compare files (the D18/D40 runs live in their own
+    #    directory, results/phase1/g1)
+    abl_dir = root / "results/phase1/g1"
+    ref_name = config["tables"]["ablations"]["reference"]["compare"]
+    write_compare(abl_dir, ref_name, "bytestudent:abl/hash", SAT, LANGS3,
+                  DATASETS, {"clean": ABL_REF[0], "corrupted": ABL_REF[1]},
+                  {"clean": sat_clean, "corrupted": sat_corr})
+    for row in config["tables"]["ablations"]["rows"]:
+        tag = row["label"].split(" (")[0]
+        clean, corr = ABLATIONS[tag]
+        write_compare(abl_dir, row["compare"], f"bytestudent:abl/{tag}",
+                      SAT, LANGS3, DATASETS,
+                      {"clean": clean, "corrupted": corr},
+                      {"clean": sat_clean, "corrupted": sat_corr})
+
+    # -- the secondary cells (run_secondary.py's shape): the sat reference
+    #    and one cell per seed (the seed adds k * step to the metric)
+    secondary = root / "results/final/secondary/test"
+    systems = [(SAT, None)] + [(s, k) for k, s in enumerate(stu)]
+    for system, k in systems:
+        step = 0.0 if k is None else SEED_STEP * k
+        for lang, f1 in SEPP_SAT.items():
+            write_secondary_cell(
+                secondary, system, "sepp", lang, "sepp", "surprise_test",
+                {"official_f1": f1 - 0.02 + step,
+                 "official_precision": 0.5, "official_recall": 0.6})
+        for lang, f1 in TWEETS_SAT.items():
+            write_secondary_cell(
+                secondary, system, "tweets", lang, "short-sequences",
+                "corrupted", {"f1": f1 - 0.02 + step, "acc": 0.9})
+        for lang in LANGS3:
+            for ds in DATASETS:
+                for variant in ("clean", "corrupted"):
+                    write_secondary_cell(
+                        secondary, system, "pairs", lang, ds, variant,
+                        {"u": PAIRS_SAT_U - 0.10 + step, "u_acc": 0.9,
+                         "n_pairs": 100})
+
+    # -- the two repro compare files
+    write_repro_compare(root / "results/sateval/compare",
+                        "referee_sat3l_mosesne.json",
+                        ours={("de", "ud"): 0.6438}, macro_ours=0.6438,
+                        released={("de", "ud"): 0.6267},
+                        macro_released=0.6267, macro_delta=0.0171)
+    write_repro_compare(root / "results/sateval/compare",
+                        "referee_sat3l_sacrene.json",
+                        ours={("de", "ud"): 0.6438}, macro_ours=0.6438,
+                        released={("de", "ud"): 0.6267},
+                        macro_released=0.6267, macro_delta=0.0171)
+    return config
+
+
+# ---------------------------------------------------------------- the tests
+
+def test_final_config_fixture_tree(tmp_path):
+    """Every table and the figure build from the committed
+    paper/tables_config_final.json re-rooted at a fixture tree in the
+    FINAL layout (three seed exports' cells for 3 languages, compare and
+    tools-gate files, timing records, SEPP/tweets/pairs cells, in the real
+    writers' formats), and the seed-mean, sd, seeds-clear and speed-up
+    values are the ones the test computes by hand."""
+    config = build_final_fixture(tmp_path)
+    out = tmp_path / "tables"
+    entries = mt.generate_tables(config, tmp_path, out)
+    # every configured table, in TABLE_NAMES order
+    assert [e["table"] for e in entries] == [
+        "main", "tools", "speed", "perlang", "secondary", "ablations",
+        "repro"]
+    # --check-inputs on the complete fixture exits 0
+    assert mt.check_inputs(config, tmp_path) == 0
+
+    # ---- hand-computed values (plain arithmetic, no builder helpers) ----
+    # per-language means over the three corpora, macro over the languages:
+    #   sat clean:  en (0.91+0.81+0.71)/3 = 0.81, ru 0.51, zh 0.80
+    #   sat corrupted: en 0.51, ru 0.21, zh 0.40
+    sat_clean_macro = (0.81 + 0.51 + 0.80) / 3          # 0.706666... -> 70.67
+    sat_corr_macro = (0.51 + 0.21 + 0.40) / 3           # 0.373333... -> 37.33
+    seed_clean = [0.54 + 0.02 * k for k in range(3)]    # 0.54 0.56 0.58
+    seed_corr = [0.24 + 0.02 * k for k in range(3)]     # 0.24 0.26 0.28
+    seed_nospace = [0.40 + 0.02 * k for k in range(3)]  # 0.40 0.42 0.44
+    clean_mean = sum(seed_clean) / 3                    # 0.56
+    clean_sd = math.sqrt(sum((v - clean_mean) ** 2
+                             for v in seed_clean) / 3)  # 0.016329... -> 1.63
+    corr_mean = sum(seed_corr) / 3                       # 0.26
+    corr_sd = math.sqrt(sum((v - corr_mean) ** 2
+                            for v in seed_corr) / 3)    # 0.016329...
+    nospace_mean = sum(seed_nospace) / 3                # 0.42
+    nospace_sd = math.sqrt(sum((v - nospace_mean) ** 2
+                               for v in seed_nospace) / 3)
+    d_clean = [v - sat_clean_macro for v in seed_clean]  # -16.67 -14.67 -12.67
+    d_corr = [v - sat_corr_macro for v in seed_corr]     # -13.33 -11.33 -9.33
+    d_clean_mean = sum(d_clean) / 3                      # -14.67
+    d_corr_mean = sum(d_corr) / 3                         # -11.33
+    # speed-ups over the int8 speed reference (10,000 / 20,000 chars/s)
+    stu_t1_speedup = 100000.0 / 10000.0                  # 10.0
+    stu_t4_speedup = 200000.0 / 20000.0                  # 10.0
+
+    # ---- the main table --------------------------------------------------
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    assert f"\\multicolumn{{2}}{{l}}{{SaT-3L (s256, fp32)}} & " \
+        f"{100*sat_clean_macro:.2f} & {100*sat_corr_macro:.2f} & 80.00 & " \
+        "-- & -- & 2{,}000 & 0.2 & 4{,}000 & 0.2 \\\\" in tex
+    assert "SaT-3L (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+        "10{,}000 & 1.0 & 20{,}000 & 1.0 \\\\" in tex
+    # sat-1l-sm's 4-thread record comes from the frontier-t4 glob
+    assert "SaT-1L (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+        "30{,}000 & 3.0 & 60{,}000 & 3.0 \\\\" in tex
+    assert "SaT-3L full (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+        "5{,}000 & 0.5 & 8{,}000 & 0.4 \\\\" in tex
+    # the seed rows: macro from the compare file, delta with its CI
+    for k in range(3):
+        row = (f" & seed {k} & {100*seed_clean[k]:.2f} & "
+               f"{100*seed_corr[k]:.2f} & {100*seed_nospace[k]:.2f} & "
+               f"${100*d_clean[k]:+.2f}\\, [{100*(d_clean[k]-0.01):+.2f}, "
+               f"{100*(d_clean[k]+0.01):+.2f}]$ & "
+               f"${100*d_corr[k]:+.2f}\\, [{100*(d_corr[k]-0.01):+.2f}, "
+               f"{100*(d_corr[k]+0.01):+.2f}]$")
+        if k == 0:                       # only seed 0 was timed
+            row += (f" & 100{{,}}000 & {stu_t1_speedup:.1f} & "
+                    f"200{{,}}000 & {stu_t4_speedup:.1f} \\\\")
+        else:
+            row += " & -- & -- & -- & -- \\\\"
+        assert row in tex, row
+    # the mean (sd) row: accuracy columns mean (sd), difference columns
+    # the mean of the seeds' point differences, throughput the timed seed
+    mean_row = (f" & \\emph{{mean (sd)}} & "
+                f"{100*clean_mean:.2f}\\,({100*clean_sd:.2f}) & "
+                f"{100*corr_mean:.2f}\\,({100*corr_sd:.2f}) & "
+                f"{100*nospace_mean:.2f}\\,({100*nospace_sd:.2f}) & "
+                f"${100*d_clean_mean:+.2f}$ & ${100*d_corr_mean:+.2f}$ & "
+                f"100{{,}}000 & {stu_t1_speedup:.1f} & "
+                f"200{{,}}000 & {stu_t4_speedup:.1f} \\\\")
+    assert mean_row in tex, mean_row
+    # the builder's own sd must equal the hand-computed population sd
+    assert mt._sd(seed_clean) == pytest.approx(clean_sd)
+    assert mt.fmt_mean_sd(clean_mean, clean_sd) == "56.00\\,(1.63)"
+
+    # ---- the tools table -------------------------------------------------
+    tex = (out / "tools.tex").read_text(encoding="utf-8")
+    # sorted by the tool's clean macro; the delta columns come from the
+    # FIRST gate file (seed 0); Seeds counts the gate files whose clean
+    # CI lower bound exceeds zero (hand-counted: 3/3, 2/3, 0/3)
+    assert "Punkt & 2 & 70.00 & $+10.00\\, [+5.00, +13.00]$ & 20.00 & " \
+        "$+10.00\\, [+9.00, +11.00]$ & 3/3 \\\\" in tex
+    assert "Blingfire & 3 & 60.00 & $+5.00\\, [+2.00, +8.00]$ & 10.00 & " \
+        "$+20.00\\, [+19.00, +21.00]$ & 2/3 \\\\" in tex
+    assert "UDPipe$^\\dagger$ & 3 & 50.00 & $-2.00\\, [-5.00, +1.00]$ & " \
+        "0.00 & $+30.00\\, [+29.00, +31.00]$ & 0/3 \\\\" in tex
+    # sorted by clean macro descending: Punkt, Blingfire, UDPipe
+    assert tex.index("Punkt &") < tex.index("Blingfire &") < \
+        tex.index("UDPipe")
+    assert "dagger" in tex            # the contamination footnote
+
+    # ---- the speed table --------------------------------------------------
+    tex = (out / "speed.tex").read_text(encoding="utf-8")
+    assert "chars/s (1 thread) & 100{,}000 & 2{,}000 & 10{,}000 & " \
+        "30{,}000 & 5{,}000 & 500 \\\\" in tex
+    assert "chars/s (4 threads) & 200{,}000 & 4{,}000 & 20{,}000 & " \
+        "60{,}000 & 8{,}000 & -- \\\\" in tex
+    assert "Latency 100 chars (ms) & 1.5 & -- & 5.5 & -- & -- & -- \\\\" \
+        in tex
+    assert "Latency 1{,}000 chars (ms) & 6.0 & -- & 46.3 & -- & -- & -- \\\\" \
+        in tex
+    # model size drops the trailing zero (fmt_float, as in the committed
+    # preview table: 200, 215), the student's 67.9 keeps its decimal
+    assert "Model size (MB) & 67.9 & 100 & 100 & 100 & 100 & " \
+        "100 \\\\" in tex
+    assert "Batch & -- & 32 & 32 & 32 & 16 & 32 \\\\" in tex
+    # the tools block: the first half of the list down the left column,
+    # the second half down the right, two label/value pairs per row
+    assert "anySeg & 500{,}000 & Segtok & 300{,}000 \\\\" in tex
+    assert "Blingfire & 1{,}000{,}000 & spaCy sentencizer & 300{,}000 \\\\" \
+        in tex
+
+    # ---- the per-language table -------------------------------------------
+    tex = (out / "perlang.tex").read_text(encoding="utf-8")
+    block = tex.index("Languages without spaces")
+    assert "en & 81.00 & 78.00 & 51.00 & 33.00 \\\\" in tex
+    assert "ru & 51.00 & 48.00 & 21.00 & 13.00 \\\\" in tex
+    assert "zh & 80.00 & 42.00 & 40.00 & 32.00 \\\\" in tex[block:]
+    assert "zh &" not in tex[:block]           # the no-space block only
+
+    # ---- the secondary table ----------------------------------------------
+    # the fixture writes the SaT cell at SEPP_SAT/TWEETS_SAT/PAIRS_SAT_U
+    # minus the student offset (0.02/0.10) and each seed k at that value
+    # + k * SEED_STEP, so the student column (the seed mean) shows the
+    # offset value and the SaT column the offset value minus the offset
+    tex = (out / "secondary.tex").read_text(encoding="utf-8")
+    assert "SEPP surprise test & en & 58.00 & 60.00 \\\\" in tex
+    assert "SEPP surprise test & it & 43.00 & 45.00 \\\\" in tex
+    assert "Tweets & sr & 68.00 & 70.00 \\\\" in tex
+    assert "Tweets & sl & 63.00 & 65.00 \\\\" in tex
+    for ds in DATASETS:
+        for variant in ("clean", "corrupted"):
+            assert (f"Sentence pairs (macro over languages) & {ds}/{variant}"
+                    f" & 80.00 & 82.00 \\\\") in tex
+
+    # ---- the ablations table -----------------------------------------------
+    tex = (out / "ablations.tex").read_text(encoding="utf-8")
+    assert "\\emph{byte-4x-hash-t3l (hash student)} & 85.00 & 40.00 & " \
+        "-- & -- \\\\" in tex
+    for label, (clean, corr) in ABLATIONS.items():
+        dclean = clean - ABL_REF[0]
+        dcorr = corr - ABL_REF[1]
+        expected = (f"& {100*clean:.2f} & {100*corr:.2f} & "
+                    f"${100*dclean:+.2f}$ & ${100*dcorr:+.2f}$ \\\\")
+        assert expected in tex, (label, expected)
+
+    # ---- the repro table ----------------------------------------------------
+    tex = (out / "repro.tex").read_text(encoding="utf-8")
+    assert "de & UD & 62.67 & 64.38 & 64.38 & $+1.71$ \\\\" in tex
+    assert "\\multicolumn{2}{l}{Macro} & 62.67 & 64.38 & 64.38 & " \
+        "$+1.71$ \\\\" in tex
+
+    # ---- the figure ---------------------------------------------------------
+    fig_entries = make_figures.generate_figure(config, tmp_path,
+                                               tmp_path / "figures")
+    sidecar = json.loads((tmp_path / "figures" / "speed_accuracy.json")
+                         .read_text(encoding="utf-8"))
+    assert fig_entries[0]["path"] == "paper/figures/speed_accuracy.pdf"
+    by_label = {p["label"]: p for p in sidecar["points"]}
+    # the frontier points, the one timed seed and the four tools
+    assert {p["label"] for p in sidecar["points"]} == {
+        "SaT-3L (s256, fp32)", "SaT-3L (s256, int8)", "SaT-1L (s256, int8)",
+        "SaT-3L full (s256, int8)", "Byte student (hash) seed 0",
+        "Blingfire", "Segtok", "Syntok", "spaCy xx_sent_ud"}
+    assert by_label["Byte student (hash) seed 0"]["chars_per_s"] == 100000.0
+    # one marker per seed: the point is seed 0's own macro over the cells
+    # (0.54, the seed-mean 0.56 belongs to no single seed)
+    assert by_label["Byte student (hash) seed 0"]["f1_clean"] == \
+        pytest.approx(100 * 0.54, abs=1e-3)
+    assert by_label["Blingfire"]["chars_per_s"] == 1000000.0
+    # seeds 1 and 2 name no timing record: omitted and listed as missing
+    missing = {m["label"]: m for m in sidecar["missing"]}
+    assert set(missing) == {"Byte student (hash) seed 1",
+                            "Byte student (hash) seed 2"}
+    assert "not timed" in missing["Byte student (hash) seed 1"]["reason"]
+    # the vertical line's throughput
+    assert sidecar["library_default"]["chars_per_s"] == 500.0
+
+
+# --------------------------------------- the real compare.py as the input
 def test_compare_py_output_feeds_make_tables(tmp_path):
     """scripts/final_eval/compare.py itself runs on a tiny synthetic cell
     tree (inside tmp_path; nothing under results/ is touched) and its real
     output feeds make_tables.py -- no hand-written compare JSON anywhere
-    in this test.  Pins both that the main table copies compare.py's
-    numbers verbatim (count, verdicts, overall claim) and that the
-    synthetic placeholder compare file carries exactly the same shape as
-    the real output."""
+    in this test.  Pins that the main table copies compare.py's numbers
+    verbatim (macros, difference, CI) and that the compare file's shape is
+    the one the builder reads."""
     cells_root = tmp_path / "results" / "final" / "test"
-    for lang in LANGS:
+    for lang in LANGS3:
         for ds in DATASETS:
             for variant in ("clean", "corrupted"):
-                # the student is slightly worse than SaT, more so on
-                # noisy text (the verdict is compare.py's, not the test's)
                 tp = 80 if variant == "clean" else 60
-                fp = 4 if variant == "clean" else 6
-                fn = 4 if variant == "clean" else 5
-                write_eval_cell(cells_root, STU, lang, ds, variant,
-                                tp=tp, fp=fp, fn=fn)
-                write_eval_cell(cells_root, SAT, lang, ds, variant,
-                                tp=tp + 2, fp=fp, fn=fn)
-    compare_dir = tmp_path / "compare"
-    compare_json = compare_dir / "student_vs_sat.json"
+                write_eval_cell(cells_root, "bytestudent:test/export",
+                                lang, ds, variant, 0.0, tp=tp, fp=4, fn=4)
+                write_eval_cell(cells_root, SAT, lang, ds, variant, 0.0,
+                                tp=tp + 2, fp=4, fn=4)
+                write_eval_cell(cells_root, SAT_INT8, lang, ds, variant,
+                                0.0, tp=tp + 2, fp=4, fn=4)
+    # compare.py's --out goes where the config's inputs.compare_dir points
+    # (the builder reads the file the config names, like the real tree)
+    compare_dir = tmp_path / "results" / "final" / "compare"
+    compare_json = compare_dir / "s0__vs__sat-3l-sm_fp32.json"
     env = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
     proc = subprocess.run(
         [sys.executable, str(REPO / "scripts" / "final_eval" / "compare.py"),
-         "--a", STU, "--b", SAT, "--split", "test",
+         "--a", "bytestudent:test/export", "--b", SAT, "--split", "test",
          "--results-root", str(cells_root),
-         "--langs", *LANGS, "--datasets", *DATASETS,
+         "--langs", *LANGS3, "--datasets", *DATASETS,
          "--n", "200", "--out", str(compare_json)],
         capture_output=True, text=True, env=env, timeout=300)
     assert proc.returncode == 0, proc.stdout + proc.stderr
-    real = json.loads(compare_json.read_text("utf-8"))
-    # compare.py's own output: the compared languages, never the request
+    real = json.loads(compare_json.read_text(encoding="utf-8"))
     assert real["partial"] is False
-    assert real["n_compared_langs"] == len(LANGS)
-    assert real["compared_langs"] == sorted(LANGS)
-    assert real["claim"] in ("NON-INFERIOR", "NOT SHOWN")
-    for i, variant in enumerate(("clean", "corrupted")):
+    assert real["n_compared_langs"] == len(LANGS3)
+    for variant in ("clean", "corrupted"):
         v = real["variants"][variant]
-        assert v["seed"] == i          # --seed 0 + the variant's index
         assert v["cells"] == sorted([[l, d, variant]
-                                      for l in LANGS for d in DATASETS])
-        assert v["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
+                                      for l in LANGS3 for d in DATASETS])
         assert v["margin_points"] == (-0.5 if variant == "clean" else -1.0)
-    assert real["provenance"][STU]["threshold"] == 0.25
-    assert real["provenance"][SAT]["git_commits"] == ["testcommit"]
+        assert v["verdict"] in ("NON-INFERIOR", "NOT NON-INFERIOR")
+    assert real["provenance"]["bytestudent:test/export"]["threshold"] == 0.25
+    assert real["claim"] in ("NON-INFERIOR", "NOT SHOWN")
 
-    # a results-mode config built around that real output only
-    timing_dir = tmp_path / "timing"
-    for t in (1, 4):
-        write_timing(timing_dir, SAT_TIMING, t, 2200 * t / 2)
-        write_timing(timing_dir, STU_TIMING, t, 24800 * t / 2)
-    doc = build_doc(kind="results")
-    doc["config"]["inputs"]["results"] = {
-        "cells_root": str(cells_root), "compare_dir": str(compare_dir),
-        "timing_dir": str(timing_dir)}
-    doc["config"]["tables"] = {"main": {"points": {"A": {
-        "sat": {"system": SAT, "timing": SAT_TIMING},
-        "student": {"system": STU, "timing": STU_TIMING},
-        "compare": "student_vs_sat.json"}}}}
+    # the timing records go to the config's inputs.timing_dir
+    timing_dir = tmp_path / "results" / "speed2" / "timing_d31"
+    write_timing(timing_dir, "fastsat__sat-3l-sm__s256b4fp32__t1", 2200.0)
+    write_timing(timing_dir, "fastsat__sat-3l-sm__s256b4fp32__t4", 4400.0,
+                 threads=4)
+    write_timing(timing_dir, "fastsat__sat-3l-sm__s256b1int8pc__t1", 5000.0)
+    write_timing(timing_dir, "fastsat__sat-3l-sm__s256b4int8pc__t4", 10000.0,
+                 threads=4)
+    write_timing(timing_dir, "bytestudent__s0__fp32__t1", 24800.0,
+                 kind="bytestudent", batch=None)
+    write_timing(timing_dir, "bytestudent__s0__fp32__t4", 49600.0,
+                 kind="bytestudent", batch=None, threads=4)
+    write_timing(timing_dir, "wtpsplit__sat-3l-sm__s64b32__t1", 570.0,
+                 kind="wtpsplit")
+    config = minimal_config()
+    config["tables"]["tools"] = {"gate_files": ["s0__tools_gate.json"]}
+    write_punkt_gate(tmp_path)
     out = tmp_path / "tables"
-    mt.generate_tables(doc["config"], tmp_path, out)
+    entries = mt.generate_tables(config, tmp_path, out)
+    assert [e["table"] for e in entries] == ["main", "tools", "perlang"]
     tex = (out / "main.tex").read_text(encoding="utf-8")
-    clean, noisy = real["variants"]["clean"], real["variants"]["corrupted"]
+    clean, corr = real["variants"]["clean"], real["variants"]["corrupted"]
     # every compare-derived cell is copied from the real output verbatim
-    assert (f"{mt.fmt_f1(clean['macro_b'])} & "
-            f"{mt.fmt_f1(noisy['macro_b'])}") in tex
-    assert (f"{mt.fmt_f1(clean['macro_a'])} & "
-            f"{mt.fmt_f1(noisy['macro_a'])}") in tex
+    assert (f"{mt.fmt_f1(clean['macro_b'])} & {mt.fmt_f1(corr['macro_b'])}"
+            in tex)
+    assert (f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(corr['macro_a'])}"
+            in tex)
     assert mt.fmt_diff_ci(clean["point"], clean["ci_low"],
                           clean["ci_high"]) in tex
-    assert mt.fmt_diff_ci(noisy["point"], noisy["ci_low"],
-                           noisy["ci_high"]) in tex
-    assert mt.fmt_verdict(clean["verdict"]) in tex
-    assert mt.fmt_verdict(noisy["verdict"]) in tex
-    assert f"& {mt.fmt_claim(real['claim'])} &" in tex
+    assert mt.fmt_diff_ci(corr["point"], corr["ci_low"],
+                          corr["ci_high"]) in tex
+    # the speed-up over the int8 speed reference at both thread counts
+    assert "24{,}800 & 5.0 & 49{,}600 & 5.0 \\\\" in tex
+    # a complete comparison carries no dagger note
+    assert "dagger" not in tex
+
+
+# ------------------------------------------------------------- error paths
+def test_partial_compare_needs_allow_partial(tmp_path):
+    """A compare JSON with partial: true fails the generation with an
+    error naming the file, unless the config entry sets allow_partial: true
+    (the main table and the ablations alike)."""
+    config = minimal_config()
+    write_minimal_cells(tmp_path)
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6}, partial=True)
+    with pytest.raises(ValueError,
+                       match=r"s0__vs__sat-3l-sm_fp32.json.*partial"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out")
+    config["students"]["seeds"][0]["allow_partial"] = True
+    out = tmp_path / "out"
+    mt.generate_tables(config, tmp_path, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    real = json.loads((tmp_path / "results/final/compare"
+                       / "s0__vs__sat-3l-sm_fp32.json")
+                      .read_text(encoding="utf-8"))
     assert f"{real['n_compared_langs']}-language" in tex
 
-    # the synthetic placeholder compare file has EXACTLY the shape of the
-    # real compare.py output: the same keys in the same order, the same
-    # types, the same nested structure
-    syn_doc = build_doc()
-    tree = materialize(syn_doc, tmp_path / "syn")
-    synth = json.loads((tree / "compare" / "student_a_vs_sat_a.json")
-                       .read_text("utf-8"))
-    assert list(synth) == list(real), "top-level keys differ"
-    for key in real:
-        assert type(synth[key]) is type(real[key]), key
-    assert list(synth["provenance"][STU]) == list(real["provenance"][STU])
-    for variant in ("clean", "corrupted"):
-        assert list(synth["variants"][variant]) == \
-            list(real["variants"][variant])
-        pl_synth = synth["variants"][variant]["per_language"]
-        pl_real = real["variants"][variant]["per_language"]
-        assert pl_synth and pl_real
-        assert list(next(iter(pl_synth.values()))) == \
-            list(next(iter(pl_real.values())))
-    # and the same semantics for the fields the tables read
-    assert synth["partial"] is False
-    assert synth["claim"] in ("NON-INFERIOR", "NOT SHOWN")
-    assert synth["n_compared_langs"] == len(syn_doc["config"]["inputs"]
-                                            ["synthetic"]["langs"])
-
-
-def test_partial_compare_needs_allow_partial(tmp_path, results_repo):
-    """A compare JSON with partial: true fails the generation with an error
-    naming the file, unless the config entry sets allow_partial: true, in
-    which case the table shows the compared count with a dagger and the
-    caption says so (main table and ablations alike)."""
-    doc, root = results_repo
-    compare_dir = root / "results" / "final" / "compare"
-    write_compare(compare_dir, "student_a_vs_sat_a.json", STU, SAT, LANGS,
-                  partial=True)
-    with pytest.raises(ValueError,
-                       match=r"student_a_vs_sat_a.json.*partial comparison"):
-        mt.generate_tables(doc["config"], root, tmp_path / "out")
-
-    doc["config"]["tables"]["main"]["points"]["A"]["allow_partial"] = True
-    out = tmp_path / "out"
-    mt.generate_tables(doc["config"], root, out)
-    tex = (out / "main.tex").read_text(encoding="utf-8")
-    real = json.loads((compare_dir / "student_a_vs_sat_a.json")
-                      .read_text("utf-8"))
-    # the compared count with a dagger, the caption saying so
-    assert f"{real['n_compared_langs']}$^{{\\dagger}}$-language" in tex
-    assert "dagger marks a partial comparison" in tex
-    assert f"{len(LANGS)}-language" not in tex
-
     # the ablations table applies the same gate
-    write_compare(compare_dir, "student_a_clean_vs_student_a.json",
-                  "student:syn/student_a_clean", STU, LANGS, partial=True)
-    with pytest.raises(
-            ValueError,
-            match=r"student_a_clean_vs_student_a.json.*partial comparison"):
-        mt.generate_tables(doc["config"], root, tmp_path / "out2")
-    doc["config"]["tables"]["ablations"]["rows"][0]["allow_partial"] = True
-    mt.generate_tables(doc["config"], root, tmp_path / "out3")
+    config["tables"]["ablations"] = {
+        "reference": {"label": "hash student",
+                      "compare": "ref__vs__sat.json"},
+        "rows": [{"label": "ablation", "compare": "abl__vs__sat.json"}]}
+    abl_dir = tmp_path / "results/phase1/g1"
+    write_compare(abl_dir, "ref__vs__sat.json", "bytestudent:ref", SAT,
+                  LANGS3, DATASETS, {"clean": 0.85, "corrupted": 0.40},
+                  {"clean": 0.9, "corrupted": 0.6})
+    write_compare(abl_dir, "abl__vs__sat.json", "bytestudent:abl", SAT,
+                  LANGS3, DATASETS, {"clean": 0.80, "corrupted": 0.20},
+                  {"clean": 0.9, "corrupted": 0.6}, partial=True)
+    with pytest.raises(ValueError,
+                       match=r"abl__vs__sat.json.*partial"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out2")
+    config["tables"]["ablations"]["rows"][0]["allow_partial"] = True
+    mt.generate_tables(config, tmp_path, tmp_path / "out3")
     abl = (tmp_path / "out3" / "ablations.tex").read_text(encoding="utf-8")
-    assert "clean-view targets only$^{\\dagger}$" in abl
-    assert "dagger marks a partial comparison" in abl
+    assert "ablation$^{\\dagger}$" in abl
+    assert "partial comparison" in abl
+    # a partial row's grid is a subset of the reference's: its difference
+    # to the reference is not defined and prints as em dashes
+    assert "ablation$^{\\dagger}$ & 80.00 & 20.00 & -- & -- \\\\" in abl
 
 
-def test_claim_null_is_an_error_for_the_main_table(tmp_path, results_repo):
-    """compare.py writes claim: null when fewer than both variants were
-    compared; the main table must not show an overall verdict then."""
-    doc, root = results_repo
-    write_compare(root / "results" / "final" / "compare",
-                  "student_a_vs_sat_a.json", STU, SAT, LANGS,
-                  variants_compared=("clean",))
-    with pytest.raises(ValueError, match=r"student_a_vs_sat_a.json.*"
-                       r"overall claim is None"):
-        mt.generate_tables(doc["config"], root, tmp_path / "out")
-
-
-def test_speed_table_from_timing_jsons(tmp_path):
-    doc = build_doc()
-    tree = materialize(doc, tmp_path / "syn")
-    out = tmp_path / "tables"
-    generate_tables(doc, tmp_path, out)
-    tex = (out / "speed.tex").read_text(encoding="utf-8")
-    for label, timing in (("wtpsplit default", "wtpsplit__sat-3l-sm__s64b32"),
-                          ("SaT-3L", SAT_TIMING),
-                          ("Student A", STU_TIMING)):
-        t1 = json.loads((tree / "timing" / f"{timing}__t1.json")
-                        .read_text("utf-8"))
-        t4 = json.loads((tree / "timing" / f"{timing}__t4.json")
-                        .read_text("utf-8"))
-        assert label in tex
-        assert mt.fmt_chars(t1["chars_per_s_median"]) in tex
-        assert mt.fmt_chars(t4["chars_per_s_median"]) in tex
-        for script, rate in t1["per_script_chars_per_s"].items():
-            assert mt.fmt_chars(rate) in tex, f"{script} rate missing"
-        assert mt.fmt_rss_mb(t1["peak_rss_kb"]) in tex
-        assert mt.fmt_mb(t1["model_info"]["onnx_size_mb"]) in tex
-        assert mt.fmt_seconds(t1["model_info"]["load_s"]) in tex
-    # latency: the two systems with a latency config, at 1 thread
-    for timing in (SAT_TIMING, STU_TIMING):
-        lat = json.loads((tree / "timing" / f"{timing}__latency__t1.json")
-                         .read_text("utf-8"))
-        assert mt.fmt_ms(lat["latency_ms"]["prefix100"]) in tex
-        assert mt.fmt_ms(lat["latency_ms"]["prefix1000"]) in tex
-
-
-def test_baselines_unsupported_langs_and_contamination(tmp_path):
-    doc = build_doc()
-    tree = materialize(doc, tmp_path / "syn")
-    out = tmp_path / "tables"
-    generate_tables(doc, tmp_path, out)
-    tex = (out / "baselines.tex").read_text(encoding="utf-8")
-
-    # PySBD supports only de/en/hi/ko/ru -> 3 of the test's 5 languages;
-    # its macro covers exactly those languages' cells, never a zero for an
-    # unsupported language
-    cov = json.loads(
-        (tree / "cells" / "tool_pysbd_default_pysbd-0.3.4.coverage.json")
-        .read_text("utf-8"))
-    supported = [l for l in cov["supported"] if l in LANGS]
-    assert supported == ["en", "de", "ru"]   # in the config's language order
-    cells_root = tree / "cells" / "tool:pysbd:default:pysbd-0.3.4"
-    macros = {}
-    for variant in ("clean", "corrupted"):
-        per_lang = []
-        for lang in supported:
-            vals = [json.loads(
-                (cells_root / lang / f"{ds}__{variant}.json")
-                .read_text("utf-8"))["f1"] for ds in DATASETS]
-            per_lang.append(sum(vals) / len(vals))
-        macros[variant] = sum(per_lang) / len(per_lang)
-    row = [ln for ln in tex.splitlines() if ln.startswith("PySBD &")][0]
-    assert row == (f"PySBD & {make_numbers.fmt_int(len(supported))} & "
-                   f"{mt.fmt_f1(macros['clean'])} & "
-                   f"{mt.fmt_f1(macros['corrupted'])} &  \\\\")
-
-    # UDPipe's models were trained on the eval treebanks (contamination
-    # field) -> dagger; PySBD is rule-based -> no dagger
-    udp_row = [ln for ln in tex.splitlines() if ln.startswith("UDPipe 1 &")][0]
-    assert udp_row.rstrip("\\ ").endswith("$\\dagger$")
-    assert "$\\dagger$" not in row
-
-    # reference systems in italics, with their macro over all their languages
-    stu_macros = {}
-    for variant in ("clean", "corrupted"):
-        per_lang = []
-        for lang in LANGS:
-            vals = [json.loads(
-                (tree / "cells" / STU / lang / f"{ds}__{variant}.json")
-                .read_text("utf-8"))["f1"] for ds in DATASETS]
-            per_lang.append(sum(vals) / len(vals))
-        stu_macros[variant] = sum(per_lang) / len(per_lang)
-    ref_row = [ln for ln in tex.splitlines()
-               if ln.startswith("\\emph{Student A}")][0]
-    assert ref_row == (f"\\emph{{Student A}} & "
-                       f"{make_numbers.fmt_int(len(LANGS))} & "
-                       f"{mt.fmt_f1(stu_macros['clean'])} & "
-                       f"{mt.fmt_f1(stu_macros['corrupted'])} &  \\\\")
-
-
-def test_perlang_no_space_block(tmp_path):
-    doc = build_doc()
-    out = tmp_path / "tables"
-    generate_tables(doc, tmp_path, out)
-    tex = (out / "perlang.tex").read_text(encoding="utf-8")
-    assert tex.startswith("%") and "longtable" in tex
-    block = tex.index("Languages without spaces")
-    spaced = [ln for ln in tex[:block].splitlines()
-              if ln.startswith("en &") or ln.startswith("de &")]
-    nospace = [ln for ln in tex[block:].splitlines()
-               if ln.startswith("zh &") or ln.startswith("ja &")]
-    # every language/dataset row is present exactly once, the no-space
-    # languages only in the separate block
-    assert len(spaced) == 2 * len(DATASETS)
-    assert len(nospace) == 2 * len(DATASETS)
-    assert "zh &" not in tex[:block]
-    assert "ja &" not in tex[:block]
-    assert "en &" not in tex[block:]
-    # both variants per row: 4 F1 columns
-    assert "en & ud &" in tex and "ru & ersatz &" in tex
-
-
-def test_ablations_from_compare_files(tmp_path):
-    doc = build_doc()
-    tree = materialize(doc, tmp_path / "syn")
-    out = tmp_path / "tables"
-    generate_tables(doc, tmp_path, out)
+def test_ablations_row_pairwise_compare_file(tmp_path):
+    """A row that names a pairwise compare file against a reference
+    student (the D41 rows) prints the difference with its 95% CI copied
+    from that file, and its clean/corrupted macro from its comparison
+    against SaT; the two files must agree on the ablated student, its
+    macros and the compared grid, and --check-inputs lists the pairwise
+    file as a required input."""
+    config = minimal_config()
+    config.pop("figures")          # this test checks the ablations inputs
+    write_minimal_cells(tmp_path)
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6})
+    config["tables"] = {"ablations": {
+        "reference": {"label": "hash student",
+                      "compare": "ref__vs__sat.json"},
+        "rows": [
+            {"label": "abl (ablation)", "compare": "abl__vs__sat.json",
+             "compare_reference": "abl__vs__ref.json"},
+            {"label": "plain (no pairwise file)",
+             "compare": "abl2__vs__sat.json"}]}}
+    abl_dir = tmp_path / "results/phase1/g1"
+    write_compare(abl_dir, "ref__vs__sat.json", "bytestudent:ref", SAT,
+                  LANGS3, DATASETS, {"clean": 0.85, "corrupted": 0.40},
+                  {"clean": 0.9, "corrupted": 0.6})
+    write_compare(abl_dir, "abl__vs__sat.json", "bytestudent:abl", SAT,
+                  LANGS3, DATASETS, {"clean": 0.80, "corrupted": 0.20},
+                  {"clean": 0.9, "corrupted": 0.6})
+    # the pairwise file: the ablated student against the reference student,
+    # macro_a identical to its comparison against SaT
+    write_compare(abl_dir, "abl__vs__ref.json", "bytestudent:abl",
+                  "bytestudent:ref", LANGS3, DATASETS,
+                  {"clean": 0.80, "corrupted": 0.20},
+                  {"clean": 0.85, "corrupted": 0.40})
+    write_compare(abl_dir, "abl2__vs__sat.json", "bytestudent:abl2", SAT,
+                  LANGS3, DATASETS, {"clean": 0.83, "corrupted": 0.30},
+                  {"clean": 0.9, "corrupted": 0.6})
+    out = tmp_path / "out"
+    mt.generate_tables(config, tmp_path, out)
     tex = (out / "ablations.tex").read_text(encoding="utf-8")
-    cmp_doc = json.loads(
-        (tree / "compare" / "student_a_clean_vs_student_a.json")
-        .read_text("utf-8"))
-    clean, noisy = cmp_doc["variants"]["clean"], cmp_doc["variants"]["corrupted"]
-    ref = [ln for ln in tex.splitlines()
-           if ln.startswith("\\emph{Student A (main)}")][0]
-    assert mt.fmt_f1(clean["macro_b"]) in ref and \
-        mt.fmt_f1(noisy["macro_b"]) in ref
-    row = [ln for ln in tex.splitlines()
-           if ln.startswith("clean-view targets only")][0]
-    assert (f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(noisy['macro_a'])} & "
-            f"{mt.fmt_diff(clean['point'])} & {mt.fmt_diff(noisy['point'])} \\\\"
-            ) in row
+    assert "\\emph{hash student} & 85.00 & 40.00 & -- & -- \\\\" in tex
+    # the D41 row: macros from the SaT comparison, the difference with its
+    # CI copied verbatim from the pairwise file (write_compare's ci=0.01
+    # fraction is one F1 point)
+    assert ("abl (ablation) & 80.00 & 20.00 & $-5.00\\, [-6.00, -4.00]$ & "
+            "$-20.00\\, [-21.00, -19.00]$ \\\\") in tex
+    # a row without a pairwise file keeps the macro difference (no CI)
+    assert ("plain (no pairwise file) & 83.00 & 30.00 & $-2.00$ & "
+            "$-10.00$ \\\\") in tex
+    # the caption explains which rows carry a confidence interval
+    assert "pairwise comparison against a reference student" in tex
+    assert "without a confidence interval" in tex
+    # --check-inputs lists the pairwise file as a required input
+    assert mt.check_inputs(config, tmp_path) == 0
+    (abl_dir / "abl__vs__ref.json").unlink()
+    assert mt.check_inputs(config, tmp_path) == 1
+
+    # the two files must agree on the ablated student
+    write_compare(abl_dir, "abl__vs__ref.json", "bytestudent:OTHER", SAT,
+                  LANGS3, DATASETS, {"clean": 0.80, "corrupted": 0.20},
+                  {"clean": 0.9, "corrupted": 0.6})
+    with pytest.raises(ValueError,
+                       match=r"abl__vs__ref.json.*same student"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out2")
+    # ... and on the ablated student's macros (the same cells)
+    write_compare(abl_dir, "abl__vs__ref.json", "bytestudent:abl",
+                  "bytestudent:ref", LANGS3, DATASETS,
+                  {"clean": 0.81, "corrupted": 0.20},
+                  {"clean": 0.85, "corrupted": 0.40})
+    with pytest.raises(ValueError, match=r"abl__vs__ref.json.*same cells"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out3")
+    # ... and on the compared grid
+    write_compare(abl_dir, "abl__vs__ref.json", "bytestudent:abl",
+                  "bytestudent:ref", LANGS3, DATASETS,
+                  {"clean": 0.80, "corrupted": 0.20},
+                  {"clean": 0.85, "corrupted": 0.40},
+                  variants=("clean", "corrupted"), partial=True)
+    config["tables"]["ablations"]["rows"][0]["allow_partial"] = True
+    with pytest.raises(ValueError, match=r"abl__vs__ref.json.*grid"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out4")
 
 
-# ------------------------------------------------------------- repro table
+def test_seed_compare_mismatch_is_an_error(tmp_path):
+    """The compare file's systems and split must match the config; a
+    mismatch names the file and the offending side."""
+    config = minimal_config()
+    write_minimal_cells(tmp_path)
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:OTHER/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6})
+    with pytest.raises(ValueError,
+                       match=r"compares 'bytestudent:OTHER/export'"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out")
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6}, split="dev")
+    with pytest.raises(ValueError, match=r"split is 'dev'"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out")
+
+
+def test_corrupted_variant_named_per_split(tmp_path):
+    """On dev the corrupted build is sacrene: the builder reads the
+    compare file's sacrene variant and refuses a compare file that lacks
+    it."""
+    config = minimal_config(split="dev", corrupted="sacrene")
+    write_minimal_cells(tmp_path, variants=("clean", "sacrene"))
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS,
+                  {"clean": 0.8, "sacrene": 0.4},
+                  {"clean": 0.9, "sacrene": 0.6},
+                  variants=("clean", "sacrene"), split="dev")
+    out = tmp_path / "out"
+    mt.generate_tables(config, tmp_path, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    assert "sacrene (corrupted) variant" in tex
+    # a compare file without the split's corrupted build is an error
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6}, split="dev")
+    with pytest.raises(ValueError, match=r"no variant 'sacrene'"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out2")
+
+
+def test_timing_glob_must_match_exactly_one(tmp_path):
+    """A glob timing id resolves to exactly one file; several matches are
+    an error naming them, none is a missing record (an em dash)."""
+    timing = tmp_path / "results/speed2/timing_d31"
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4fp32__t1", 2200.0)
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4fp32__t4", 4400.0,
+                 threads=4)
+    write_timing(timing, "fastsat__sat-3l-sm__s256b1int8pc__t1", 5000.0)
+    write_timing(timing, "fastsat__sat-3l-sm__s256b4int8pc__t4", 10000.0,
+                 threads=4)
+    write_timing(timing, "bytestudent__s0__fp32__t1", 24800.0,
+                 kind="bytestudent", batch=None)
+    write_timing(timing, "wtpsplit__sat-3l-sm__s64b32__t1", 570.0,
+                 kind="wtpsplit")
+    config = minimal_config()
+    write_minimal_cells(tmp_path)
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6})
+    # the seed names no t4 record: the throughput cells are em dashes
+    del config["students"]["seeds"][0]["timing_t4"]
+    out = tmp_path / "out"
+    mt.generate_tables(config, tmp_path, out)
+    tex = (out / "main.tex").read_text(encoding="utf-8")
+    assert "24{,}800 & 5.0 & -- & -- \\\\" in tex
+    # two matches under one glob id: an error
+    write_timing(timing, "fastsat__sat-3l-sm__s256b8int8pc__t4", 9000.0,
+                 threads=4)
+    config["sat_rows"][1]["timing_t4"] = \
+        "fastsat__sat-3l-sm__s256b*int8pc__t4"
+    with pytest.raises(ValueError, match=r"matches 2 files"):
+        mt.generate_tables(config, tmp_path, tmp_path / "out2")
+
+
+def test_validate_config_rejects_malformed():
+    config = minimal_config()
+    mt.validate_config(config)
+    doc = minimal_config()
+    doc["sat_rows"][0].pop("role")
+    with pytest.raises(ValueError, match="exactly one row"):
+        mt.validate_config(doc)
+    doc = minimal_config()
+    doc["corrupted_variant"] = "clean"
+    with pytest.raises(ValueError, match="corrupted_variant"):
+        mt.validate_config(doc)
+    doc = minimal_config()
+    doc["tables"]["nope"] = {}
+    with pytest.raises(ValueError, match="unknown table name"):
+        mt.validate_config(doc)
+    doc = minimal_config()
+    doc["students"]["seeds"][0].pop("compare")
+    with pytest.raises(ValueError, match="misses required key 'compare'"):
+        mt.validate_config(doc)
+    doc = minimal_config()
+    doc["inputs"].pop("ablations_compare_dir")
+    with pytest.raises(ValueError,
+                       match="inputs.ablations_compare_dir"):
+        mt.validate_config(doc)
+    doc = minimal_config()
+    doc["figures"]["nope"] = {}
+    with pytest.raises(ValueError, match="unknown figure name"):
+        mt.validate_config(doc)
+
+
+# ------------------------------------------------------------------ checker
+def commit_generated(config: dict, root: Path) -> Path:
+    """Generate every table and figure into root/paper (the committed
+    location) and write the manifest -- what make_tables.py/make_figures.py
+    main() do to a repo."""
+    paper = root / "paper"
+    doc = {"version": 2, "comment": ["test control file"], "outputs": {}}
+    entries = mt.generate_tables(config, root, paper / "tables")
+    doc.setdefault("outputs", {})["tables"] = entries
+    if config.get("figures"):
+        fig_entries = make_figures.generate_figure(config, root,
+                                                   paper / "figures")
+        doc["outputs"]["figures"] = fig_entries
+    manifest = paper / "generated.json"
+    manifest.write_text(json.dumps({
+        "version": 2, "comment": ["test manifest"],
+        "config_file": "paper/test_config.json", "outputs": doc["outputs"],
+    }, indent=1) + "\n", encoding="utf-8")
+    (root / "paper" / "test_config.json").write_text(
+        json.dumps({"config": config}, indent=1) + "\n", encoding="utf-8")
+    return paper
+
+
+def checker_config(tmp_path, *, figure=False):
+    """A small config whose every input exists under tmp_path (the
+    checker regenerates from it)."""
+    config = minimal_config()
+    config["tables"]["tools"] = {"gate_files": ["s0__tools_gate.json"]}
+    if not figure:
+        config.pop("figures")
+    write_minimal_cells(tmp_path)
+    write_compare(tmp_path / "results/final/compare",
+                  "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",
+                  SAT, LANGS3, DATASETS, {"clean": 0.8, "corrupted": 0.4},
+                  {"clean": 0.9, "corrupted": 0.6})
+    write_punkt_gate(tmp_path)
+    timing = tmp_path / "results/speed2/timing_d31"
+    for tid, cps, th in (("fastsat__sat-3l-sm__s256b4fp32__t1", 2200.0, 1),
+                         ("fastsat__sat-3l-sm__s256b4fp32__t4", 4400.0, 4),
+                         ("fastsat__sat-3l-sm__s256b1int8pc__t1", 5000.0, 1),
+                         ("fastsat__sat-3l-sm__s256b4int8pc__t4", 10000.0, 4),
+                         ("bytestudent__s0__fp32__t1", 24800.0, 1),
+                         ("bytestudent__s0__fp32__t4", 49600.0, 4)):
+        write_timing(timing, tid, cps, threads=th,
+                     kind="bytestudent" if tid.startswith("bytestudent")
+                     else "fastsat",
+                     batch=None if tid.startswith("bytestudent") else 32)
+    write_timing(timing, "wtpsplit__sat-3l-sm__s64b32__t1", 570.0,
+                 kind="wtpsplit")
+    return config
+
+
+def test_checker_passes_and_catches(tmp_path):
+    paper = commit_generated(checker_config(tmp_path, figure=True),
+                             tmp_path)
+    failures, ok = check_numbers.check_generated(paper, tmp_path)
+    assert failures == []
+    assert any("match the manifest" in line for line in ok)
+
+    # a changed result file -> the tables no longer regenerate
+    cell = tmp_path / "results/final/test" / SAT / "en" / "ud__clean.json"
+    doc = json.loads(cell.read_text(encoding="utf-8"))
+    doc["f1"] = 0.999
+    cell.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("does not match a fresh regeneration" in f
+               for f in failures)
+
+    # a missing timing record -> the regeneration fails
+    cell.unlink()
+    (tmp_path / "results/final/test" / SAT / "en" / "ud__clean.json") \
+        .write_text(json.dumps({"f1": 0.9}), encoding="utf-8")
+    (tmp_path / "results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1"
+     ".json").unlink()
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("regenerating the tables/figures" in f for f in failures)
+
+
+def test_checker_fails_on_hand_edited_table(tmp_path):
+    paper = commit_generated(checker_config(tmp_path), tmp_path)
+    table = paper / "tables" / "main.tex"
+    table.write_text(table.read_text(encoding="utf-8").replace(
+        "seed 0", "seed 0 (edited)"), encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("main.tex" in f and "does not match" in f for f in failures)
+
+
+def test_checker_fails_on_unnamed_generated_file(tmp_path):
+    paper = commit_generated(checker_config(tmp_path), tmp_path)
+    (paper / "tables" / "hand.tex").write_text(
+        "\\begin{table}99.99\\end{table}\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("hand.tex" in f and "not produced by the config" in f
+               for f in failures)
+
+
+def test_checker_fails_on_files_without_manifest(tmp_path):
+    paper = commit_generated(checker_config(tmp_path), tmp_path)
+    (paper / "generated.json").unlink()
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("generated.json is missing" in f for f in failures)
+
+
+def test_checker_fails_on_stale_manifest_sha(tmp_path):
+    paper = commit_generated(checker_config(tmp_path), tmp_path)
+    manifest = json.loads((paper / "generated.json")
+                          .read_text(encoding="utf-8"))
+    manifest["outputs"]["tables"][0]["sha256"] = "0" * 64
+    (paper / "generated.json").write_text(
+        json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("sha256 recorded in" in f for f in failures)
+
+
+def test_checker_fails_on_stale_config_pointer(tmp_path):
+    paper = commit_generated(checker_config(tmp_path), tmp_path)
+    manifest = json.loads((paper / "generated.json")
+                         .read_text(encoding="utf-8"))
+    manifest["config_file"] = "paper/gone.json"
+    (paper / "generated.json").write_text(
+        json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    failures, _ = check_numbers.check_generated(paper, tmp_path)
+    assert any("gone.json" in f for f in failures)
+
+
+# ------------------------------------------- check 7: no synthetic in the PDF
+def _synthetic_paper(tmp_path: Path) -> Path:
+    """A minimal paper that \\inputs one table and \\includegraphics one
+    figure, both under paper/tables and paper/figures."""
+    paper = tmp_path / "paper"
+    (paper / "sections").mkdir(parents=True)
+    (paper / "tables").mkdir()
+    (paper / "figures").mkdir()
+    (paper / "main.tex").write_text("", encoding="utf-8")
+    (paper / "sections" / "appendix.tex").write_text(
+        "\\input{tables/main}\n\\includegraphics{figures/speed_accuracy}\n",
+        encoding="utf-8")
+    return paper
+
+
+def test_checker_fails_on_synthetic_placeholder(tmp_path):
+    """Check 7 (review P1, issue M7): a table the paper \\inputs that
+    contains SYNTHETIC (case-insensitive, the placeholder tree's comment
+    header) fails the check naming the file, and so does a figure whose
+    JSON sidecar declares \"synthetic\": true; a referenced file that does
+    not exists fails too."""
+    paper = _synthetic_paper(tmp_path)
+    (paper / "tables" / "main.tex").write_text(
+        "% SYNTHETIC PLACEHOLDER -- NOT results\n\\begin{table}\\end{table}\n",
+        encoding="utf-8")
+    (paper / "figures" / "speed_accuracy.pdf").write_text(
+        "%PDF-1.4 fake\n", encoding="utf-8")
+    (paper / "figures" / "speed_accuracy.json").write_text(
+        json.dumps({"synthetic": True, "points": []}) + "\n",
+        encoding="utf-8")
+    failures, _ok = check_numbers.check_no_synthetic(paper, tmp_path)
+    assert any("tables/main.tex" in f and "SYNTHETIC" in f
+               for f in failures), failures
+    assert any("speed_accuracy.json" in f and "synthetic" in f
+               for f in failures), failures
+    # a marker in lower case fails too (the check is case-insensitive)
+    (paper / "tables" / "main.tex").write_text(
+        "% synthetic placeholder\n", encoding="utf-8")
+    failures, _ok = check_numbers.check_no_synthetic(paper, tmp_path)
+    assert any("tables/main.tex" in f for f in failures), failures
+    # a referenced file that does not exist
+    (paper / "sections" / "appendix.tex").write_text(
+        "\\input{tables/gone}\n", encoding="utf-8")
+    failures, _ok = check_numbers.check_no_synthetic(paper, tmp_path)
+    assert any("tables/gone" in f and "does not exist" in f
+               for f in failures), failures
+
+
+def test_checker_synthetic_check_only_referenced_files(tmp_path):
+    """The check 7 scope is what the paper \\inputs or \\includegraphics:
+    a real referenced table passes, an UNREFERENCED synthetic file under
+    paper/tables is not this check's business (check 6 flags it), and a
+    sidecar without the synthetic flag passes."""
+    paper = _synthetic_paper(tmp_path)
+    (paper / "tables" / "main.tex").write_text(
+        "% GENERATED FILE -- DO NOT EDIT BY HAND.\n", encoding="utf-8")
+    (paper / "figures" / "speed_accuracy.pdf").write_text(
+        "%PDF-1.4 real\n", encoding="utf-8")
+    (paper / "figures" / "speed_accuracy.json").write_text(
+        json.dumps({"figure": "speed_accuracy", "synthetic": False,
+                   "points": []}) + "\n", encoding="utf-8")
+    # never referenced by the paper: not check 7's business
+    (paper / "tables" / "orphan.tex").write_text(
+        "% SYNTHETIC PLACEHOLDER\n", encoding="utf-8")
+    failures, ok = check_numbers.check_no_synthetic(paper, tmp_path)
+    assert failures == []
+    assert any("SYNTHETIC" in line for line in ok), ok
+    # inputs outside paper/tables and paper/figures are ignored
+    (paper / "numbers.tex").write_text("% synthetic mention\n",
+                                       encoding="utf-8")
+    (paper / "sections" / "appendix.tex").write_text(
+        "\\input{numbers}\n\\input{tables/main}\n", encoding="utf-8")
+    failures, _ = check_numbers.check_no_synthetic(paper, tmp_path)
+    assert failures == []
+
+
+def test_nothing_to_check_is_silent(tmp_path):
+    paper = tmp_path / "paper"
+    paper.mkdir()
+    failures, ok = check_numbers.check_generated(paper, tmp_path)
+    assert failures == [] and ok == []
+
+
+# ------------------------------------------------------------------ repro
 REPRO_RELEASED = {                    # (lang, corpus) -> released F1
     ("de", "ud"): 0.6267, ("de", "opus100"): 0.5334,
     ("de", "ersatz"): 0.6134, ("en", "ud"): 0.5666,
@@ -613,35 +1369,23 @@ def write_repro_compare(compare_dir: Path, name: str, *,
             }},
         }},
     }
-    p = compare_dir / name
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-    return p
+    return write_json(compare_dir / name, doc)
 
 
 def repro_config(mosesne: str, sacrene: str) -> dict:
-    """A config whose only table is repro, with inputs.kind 'results' and
-    results roots that do not exist: the repro table never reads the
-    shared input tree, whatever inputs.kind is."""
-    return {
-        "threads": {"one": 1, "all_cores": 4},
-        "datasets": list(DATASETS),
-        "inputs": {"kind": "results",
-                   "results": {"cells_root": "results/final/test",
-                               "compare_dir": "results/final/compare",
-                               "timing_dir": "results/speed2/timing"}},
-        "tables": {"repro": {"mosesne": mosesne, "sacrene": sacrene,
-                              "model": "sat-3l"}},
-    }
+    """A config whose only table is repro: it always reads the two
+    committed compare files, independent of the config's split roots."""
+    config = minimal_config()
+    config["tables"] = {"repro": {"mosesne": mosesne, "sacrene": sacrene,
+                                  "model": "sat-3l"}}
+    return config
 
 
 def test_repro_table_from_two_compare_files(tmp_path):
     """The repro table builds from two tiny compare files in the
-    compare_released.py shape -- although inputs.kind is 'results' and
-    those roots do not exist, because it always reads committed files --
-    with one row per cell sorted by language then ud, opus100, ersatz,
-    one known cell's formatted values, the macro row and no SYNTHETIC
-    marker."""
+    compare_released.py shape -- with one row per cell sorted by language
+    then ud, opus100, ersatz, one known cell's formatted values, the macro
+    row and no input-split dependence."""
     compare_dir = tmp_path / "results" / "sateval" / "compare"
     moses_ours = {("de", "ud"): 0.6438, ("de", "opus100"): 0.5318,
                   ("de", "ersatz"): 0.6139, ("en", "ud"): 0.5780,
@@ -663,48 +1407,28 @@ def test_repro_table_from_two_compare_files(tmp_path):
                      "results/sateval/compare/referee_sacrene.json"),
         tmp_path, out)
     assert [e["table"] for e in entries] == ["repro"]
-    assert entries[0]["path"] == "paper/tables/repro.tex"
-    assert entries[0]["synthetic"] is False
     tex = (out / "repro.tex").read_text(encoding="utf-8")
-    # never synthetic; the header says it always reads committed files
-    assert "SYNTHETIC" not in tex
     assert "GENERATED FILE -- DO NOT EDIT BY HAND." in tex
-    assert "does not depend on inputs.kind" in tex
-    assert "always reads the two committed compare files" in tex
     for name in ("referee_mosesne.json", "referee_sacrene.json"):
-        assert f"results/sateval/compare/{name}  sha256=" in tex
-    # a single-column float, not a table*
-    assert "\\begin{table}[t]" in tex
-    assert "\\begin{table*}" not in tex
-    assert "\\label{tab:repro}" in tex
-    # one row per cell (5 cells), sorted by language then ud, opus100,
-    # ersatz -- NOT the alphabetical ersatz, opus100, ud
+        assert f"results/sateval/compare/{name}" in tex
     rows = [ln for ln in tex.splitlines()
             if re.match(r"^[a-z]+ & (UD|OPUS-100|Ersatz) & ", ln)]
     assert len(rows) == 5
     assert [tuple(r.split(" & ")[:2]) for r in rows] == [
         ("de", "UD"), ("de", "OPUS-100"), ("de", "Ersatz"),
         ("en", "UD"), ("en", "OPUS-100")]
-    # one known cell, formatted by fmt_f1 / fmt_diff, never inline
     key = ("en", "opus100")
     assert rows[-1] == (
         f"en & OPUS-100 & {mt.fmt_f1(REPRO_RELEASED[key])} & "
         f"{mt.fmt_f1(moses_ours[key])} & {mt.fmt_f1(sacre_ours[key])} & "
         f"{mt.fmt_diff(sacre_ours[key] - REPRO_RELEASED[key])} \\\\")
-    # the macro row: released, Perl Moses, sacremoses and the sacremoses
-    # minus released difference, copied from the two files (the label
-    # spans the Lang and Corpus columns to keep the table one column wide)
     macro = [ln for ln in tex.splitlines()
              if ln.startswith("\\multicolumn{2}{l}{Macro}")][0]
     assert macro == (f"\\multicolumn{{2}}{{l}}{{Macro}} & "
                      f"{mt.fmt_f1(0.6040)} & "
                      f"{mt.fmt_f1(0.6220)} & {mt.fmt_f1(0.6118)} & "
                      f"{mt.fmt_diff(0.0078)} \\\\")
-    # the caption: sat-3l at threshold 0.025, corrupted variants, the
-    # paper uses the sacremoses build
     assert "sat-3l model at threshold 0.025" in tex
-    assert "corrupted variants" in tex
-    assert "with sacremoses, which the paper uses" in tex
 
 
 def test_repro_released_mismatch_raises(tmp_path):
@@ -730,506 +1454,40 @@ def test_repro_released_mismatch_raises(tmp_path):
             tmp_path, tmp_path / "out")
 
 
-# ------------------------------------------------------------------- figures
-def test_pareto_front_and_vertices():
-    # both coordinates are maximised: faster AND more accurate is better
-    points = [(100, 90), (300, 85), (150, 80), (300, 70), (50, 95),
-              (200, 85), (400, 60)]
-    front = make_figures.pareto_front(points)
-    # (150, 80) is beaten by (300, 85); (300, 70) by (300, 85); (200, 85)
-    # by (300, 85) (faster, equal F1)
-    assert front == [(50, 95), (100, 90), (300, 85), (400, 60)]
-    assert make_figures.front_vertices(front) == [
-        [50, 95], [50, 90], [100, 90], [100, 85], [300, 85], [300, 60],
-        [400, 60]]
-    # a point that is faster and more accurate than all others is the
-    # whole front
-    assert make_figures.pareto_front([(10, 99), (1, 50), (5, 98)]) == [(10, 99)]
-    # a slower, more accurate point and a faster, less accurate one both
-    # stay (neither beats the other)
-    assert make_figures.pareto_front([(1, 99), (10, 50)]) == [(1, 99), (10, 50)]
-    # a front built from the figure's own SaT frontier never contains a
-    # point that another point beats on both axes
-    import itertools
-    pts = [(286, 94.97), (733, 90.62), (2210, 94.97), (2380, 94.95),
-           (2870, 90.29), (800, 96.5)]
-    fr = make_figures.pareto_front(pts)
-    for p, q in itertools.product(fr, pts):
-        assert not (q[0] >= p[0] and q[1] >= p[1] and q != p)
-
-
-def test_figure_sidecar_and_deterministic_pdf(tmp_path):
-    doc = build_doc()
-    tree = materialize(doc, tmp_path / "syn")
-    out1, out2 = tmp_path / "f1", tmp_path / "f2"
-    entries1 = make_figures.generate_figure(doc["config"], tmp_path, out1)
-    make_figures.generate_figure(doc["config"], tmp_path, out2)
-    pdf1 = (out1 / "speed_accuracy.pdf").read_bytes()
-    pdf2 = (out2 / "speed_accuracy.pdf").read_bytes()
-    assert pdf1 == pdf2, "the PDF is not byte-deterministic"
-    side1 = json.loads((out1 / "speed_accuracy.json").read_text("utf-8"))
-    side2 = json.loads((out2 / "speed_accuracy.json").read_text("utf-8"))
-    assert side1 == side2
-    assert side1["synthetic"] is True
-    assert side1["x_axis"]["threads"] == 1
-    assert entries1[0]["path"] == "paper/figures/speed_accuracy.pdf"
-    assert entries1[0]["sidecar"] == "paper/figures/speed_accuracy.json"
-
-    # every point's x is the timing JSON's chars_per_s at the chosen threads
-    by_label = {p["label"]: p for p in side1["points"]}
-    stu = by_label["Student A"]
-    stu_t = json.loads((tree / "timing" / f"{STU_TIMING}__t1.json")
-                       .read_text("utf-8"))
-    assert stu["chars_per_s"] == stu_t["chars_per_s_median"]
-    # the students' macro covers all languages, a tool's only its supported
-    assert stu["n_langs"] == len(LANGS)
-    assert by_label["PySBD"]["n_langs"] == 3
-    assert by_label["UDPipe 1"]["n_langs"] == 5
-    # the Pareto front of the SaT frontier, recomputed from the sidecar's
-    # own points, equals the recorded front (a staircase)
-    frontier = [p for p in side1["points"]
-                if p["group"] == "sat_frontier"]
-    for key in ("clean", "noisy"):
-        fkey = f"f1_{key}"
-        front = make_figures.pareto_front(
-            [(p["chars_per_s"], p[fkey]) for p in frontier])
-        assert make_figures.front_vertices(front) == side1["pareto_front"][key]
-    # students are not on the SaT frontier but are plotted
-    assert stu["f1_clean"] > 50 and stu["f1_noisy"] > 50
-
-
-def test_figure_pdf_is_acl_columnwidth(tmp_path):
-    """The PDF page is exactly the ACL \\columnwidth wide (219.08 pt) and
-    at most 3.6 in tall."""
-    doc = build_doc()
-    out = tmp_path / "fig"
-    make_figures.generate_figure(doc["config"], tmp_path, out)
-    pdf = (out / "speed_accuracy.pdf").read_bytes()
-    m = re.search(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]", pdf)
-    assert m, "the PDF carries no MediaBox"
-    assert float(m.group(1)) == pytest.approx(219.08)
-    assert float(m.group(2)) <= 3.6 * 72.0
-    side = json.loads((out / "speed_accuracy.json").read_text("utf-8"))
-    assert side["figure_size_pt"][0] == pytest.approx(219.08)
-    assert side["figure_size_pt"][1] == pytest.approx(float(m.group(2)))
-
-
-@pytest.mark.parametrize("mode", ["small-config", "real-config"])
-def test_figure_layout_no_overlapping_text(tmp_path, mode):
-    """No text bounding box overlaps another: panel titles, tick labels,
-    axis labels, the legend and the SYNTHETIC watermark are all pairwise
-    disjoint (get_window_extent), the lower panel's title is clear of the
-    upper panel's x-axis, the legend sits outside the data, and the
-    watermark is fully inside the axes area of EACH panel without covering
-    a point.  Checked on the small test config and on the committed
-    paper/generated.json (the figure the paper actually ships)."""
-    if mode == "real-config":
-        doc = mt.load_config(REPO / "paper" / "generated.json")
-        root = REPO
-    else:
-        doc = build_doc()
-        root = tmp_path
-    fig, sidecar, synthetic = make_figures.build_figure(doc["config"], root)
-    assert synthetic is True
-    try:
-        assert fig.get_size_inches()[0] == pytest.approx(219.08 / 72.0)
-        assert fig.get_size_inches()[1] <= 3.6
-        fig.canvas.draw()
-        renderer = fig.canvas.get_renderer()
-        panels = fig.axes
-        assert len(panels) == 2
-        texts = []                     # (name, bbox) of every text element
-        for i, (ax, key) in enumerate(zip(panels, ("f1_clean", "f1_noisy"))):
-            texts.append((f"panel {i} title",
-                          ax.title.get_window_extent(renderer)))
-            if ax.get_xlabel():
-                texts.append((f"panel {i} xlabel",
-                              ax.xaxis.label.get_window_extent(renderer)))
-            if ax.get_ylabel():
-                texts.append((f"panel {i} ylabel",
-                              ax.yaxis.label.get_window_extent(renderer)))
-            # only the tick labels actually drawn (inside the view limits)
-            for axis, lo, hi in ((ax.xaxis, *ax.get_xlim()),
-                                 (ax.yaxis, *ax.get_ylim())):
-                for loc, lab in zip(axis.get_ticklocs(),
-                                    axis.get_ticklabels()):
-                    if lab.get_text() and lo <= loc <= hi:
-                        texts.append((f"panel {i} tick {lab.get_text()}",
-                                      lab.get_window_extent(renderer)))
-            # the SYNTHETIC watermark: one per panel, fully inside that
-            # panel's axes area, covering no plotted point
-            wms = [t for t in ax.texts
-                   if t.get_text() == make_figures.WATERMARK_TEXT]
-            assert len(wms) == 1
-            wb = wms[0].get_window_extent(renderer)
-            texts.append((f"panel {i} watermark", wb))
-            ab = ax.get_window_extent(renderer)
-            assert ab.x0 <= wb.x0 and ab.y0 <= wb.y0, \
-                f"panel {i}: the watermark sticks out of the axes"
-            assert wb.x1 <= ab.x1 and wb.y1 <= ab.y1, \
-                f"panel {i}: the watermark sticks out of the axes"
-            for p in sidecar["points"]:
-                if p[key] is None:
-                    continue
-                px, py = ax.transData.transform((p["chars_per_s"], p[key]))
-                assert not (wb.x0 <= px <= wb.x1 and wb.y0 <= py <= wb.y1), \
-                    f"panel {i}: the watermark covers {p['label']}"
-        # one legend, outside both panels' data areas
-        assert len(fig.legends) == 1
-        lb = fig.legends[0].get_window_extent(renderer)
-        texts.append(("legend", lb))
-        for i, ax in enumerate(panels):
-            ab = ax.get_window_extent(renderer)
-            assert lb.y1 <= ab.y0, f"the legend overlaps panel {i}"
-            for p in sidecar["points"]:
-                for key in ("f1_clean", "f1_noisy"):
-                    if p[key] is None:
-                        continue
-                    px, py = ax.transData.transform(
-                        (p["chars_per_s"], p[key]))
-                    assert not (lb.x0 <= px <= lb.x1 and lb.y0 <= py <= lb.y1), \
-                        f"the legend covers {p['label']}"
-        # the lower panel's title is clear of the upper panel's x-axis
-        upper = panels[0].get_window_extent(renderer)
-        lower_title = panels[1].title.get_window_extent(renderer)
-        assert lower_title.y1 <= upper.y0
-        # and no two text bounding boxes overlap each other
-        for (na, ba), (nb, bb) in itertools.combinations(texts, 2):
-            assert not (ba.x0 < bb.x1 and bb.x0 < ba.x1
-                        and ba.y0 < bb.y1 and bb.y0 < ba.y1), \
-                f"{na} overlaps {nb}"
-    finally:
-        plt.close(fig)
-
-
-# ------------------------------------------------------------------ checker
-def commit_generated(doc: dict, root: Path) -> Path:
-    """Generate every table and figure into root/paper (the committed
-    location) and write the manifest -- what make_tables.py/make_figures.py
-    main() do to the real repo."""
-    paper = root / "paper"
-    entries = mt.generate_tables(doc["config"], root, paper / "tables")
-    doc.setdefault("outputs", {})["tables"] = entries
-    if doc["config"].get("figures"):
-        fig_entries = make_figures.generate_figure(doc["config"], root,
-                                                   paper / "figures")
-        doc["outputs"]["figures"] = fig_entries
-    write_doc(doc, paper / "generated.json")
-    return paper
-
-
-def test_checker_passes_on_synthetic_repo(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    failures, ok = check_numbers.check_generated(paper, tmp_path)
-    assert failures == []
-    assert any("match the manifest" in line for line in ok)
-
-
-def test_checker_fails_when_nothing_to_check_is_silent(tmp_path):
-    paper = tmp_path / "paper"
-    paper.mkdir()
-    failures, ok = check_numbers.check_generated(paper, tmp_path)
-    assert failures == [] and ok == []
-
-
-def test_checker_fails_on_changed_seed(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    # a different seed changes the synthetic inputs -> the committed tables
-    # no longer regenerate
-    doc["config"]["inputs"]["synthetic"]["seed"] += 1
-    write_doc(doc, paper / "generated.json")
-    failures, _ = check_numbers.check_generated(paper, tmp_path)
-    assert any("does not match a fresh regeneration" in f for f in failures)
-
-
-def test_checker_fails_on_hand_edited_table(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    table = paper / "tables" / "main.tex"
-    table.write_text(table.read_text(encoding="utf-8").replace(
-        "Student A", "Student A (edited)"), encoding="utf-8")
-    failures, _ = check_numbers.check_generated(paper, tmp_path)
-    assert any("main.tex" in f and "does not match a fresh regeneration" in f
-               for f in failures)
-
-
-def test_checker_fails_on_unnamed_generated_file(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    (paper / "tables" / "hand.tex").write_text(
-        "\\begin{table}99.99\\end{table}\n", encoding="utf-8")
-    failures, _ = check_numbers.check_generated(paper, tmp_path)
-    assert any("hand.tex" in f and "not produced by the config" in f
-               for f in failures)
-
-
-def test_checker_fails_on_files_without_manifest(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    (paper / "generated.json").unlink()
-    failures, _ = check_numbers.check_generated(paper, tmp_path)
-    assert any("generated.json is missing" in f for f in failures)
-
-
-def test_checker_fails_on_stale_manifest_sha(tmp_path):
-    doc = build_doc()
-    paper = commit_generated(doc, tmp_path)
-    doc["outputs"]["tables"][0]["sha256"] = "0" * 64
-    write_doc(doc, paper / "generated.json")
-    failures, _ = check_numbers.check_generated(paper, tmp_path)
-    assert any("sha256 recorded in paper/generated.json" in f
-               for f in failures)
-
-
-# ------------------------------------------------ real-results-mode checker
-def write_cell(cells: Path, system_id: str, lang: str, dataset: str,
-              variant: str, f1: float, *, contamination: str | None = None):
-    p = cells / system_id / lang / f"{dataset}__{variant}.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"system": system_id, "system_id": system_id, "lang": lang,
-           "dataset": dataset, "variant": variant, "f1": f1,
-           "precision": f1, "recall": f1, "n_sentences": 10, "n_chars": 1000,
-           "blocks": [{"block": 0, "first_sentence": 0, "n_sentences": 10,
-                       "tp": 8, "fp": 1, "fn": 1}]}
-    if contamination is not None:
-        doc["contamination"] = contamination
-    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-
-
-def write_coverage(cells: Path, system_id: str, supported: list[str],
-                   benchmark: list[str]):
-    p = cells / f"{system_id.replace(':', '_')}.coverage.json"
-    p.write_text(json.dumps({
-        "system_id": system_id, "spec": system_id, "benchmark_langs": benchmark,
-        "supported": supported,
-        "not_supported": [l for l in benchmark if l not in supported],
-    }, indent=1) + "\n", encoding="utf-8")
-
-
-def write_compare(compare_dir: Path, name: str, a: str, b: str,
-                  langs: list[str], verdicts=("NON-INFERIOR",
-                                               "NOT NON-INFERIOR"),
-                  *, partial: bool = False,
-                  variants_compared=("clean", "corrupted")):
-    """A compare JSON in the shape scripts/final_eval/compare.py writes
-    (test_compare_py_output_feeds_make_tables runs compare.py itself and
-    pins that shape against the synthetic writer).  partial drops the last
-    requested language from the compared grid, as compare.py does with
-    --allow-partial; variants_compared limits the variants, in which case
-    no overall claim is written (claim: null)."""
-    compared = langs[:-1] if partial else list(langs)
-    variants = {}
-    for variant, verdict in zip(variants_compared, verdicts):
-        margin = -0.5 if variant == "clean" else -1.0
-        point = -0.001 if verdict == "NON-INFERIOR" else -0.05
-        variants[variant] = {
-            "macro_a": 0.940, "macro_b": 0.941, "point": point,
-            "ci_low": point - 0.002, "ci_high": point + 0.002,
-            "n_resamples": 10000,
-            "seed": ("clean", "corrupted").index(variant),
-            "cells": [[l, d, variant] for l in compared for d in DATASETS],
-            "compared_grid": [[l, d] for l in compared for d in DATASETS],
-            "missing_cells": {"present_only_for_a": [],
-                              "present_only_for_b": []},
-            "margin_points": margin, "verdict": verdict,
-            "per_language": {},
-        }
-    claim = None
-    if {"clean", "corrupted"} <= set(variants):
-        claim = ("NON-INFERIOR" if all(v["verdict"] == "NON-INFERIOR"
-                                       for v in variants.values())
-                 else "NOT SHOWN")
-    doc = {"a": a, "b": b, "split": "test", "n_resamples": 10000, "seed": 0,
-           "margins": {"clean": -0.5, "corrupted": -1.0},
-           "results_root": "results/final/test", "langs": langs,
-           "langs_source": "explicit --langs list", "datasets": DATASETS,
-           "allow_partial": partial,
-           "compared_langs": sorted(compared),
-           "n_compared_langs": len(compared),
-           "partial": partial,
-           "provenance": {a: {"git_commits": ["test"], "threshold": 0.25},
-                          b: {"git_commits": ["test"], "threshold": 0.25}},
-           "variants": variants, "seconds": 1.0, "claim": claim}
-    p = compare_dir / name
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-    return doc
-
-
-def write_timing(timing_dir: Path, timing_id: str, threads: int,
-                 chars_per_s: float, *, latency: bool = False):
-    doc = {"id": f"{timing_id}__t{threads}", "threads": threads,
-           "chars_per_s_median": chars_per_s,
-           "per_script_chars_per_s": {"Latin": chars_per_s,
-                                      "Cyrillic": chars_per_s * 0.9,
-                                      "Devanagari": chars_per_s * 0.85,
-                                      "Hangul": chars_per_s * 0.8,
-                                      "CJK": chars_per_s * 0.75},
-           "latency_ms": ({"prefix100": 5.0, "prefix1000": 20.0}
-                          if latency else None),
-           "peak_rss_kb": 1024 * 1024,
-           "model_info": {"onnx_size_mb": 100.0, "load_s": 1.5}}
-    p = timing_dir / f"{timing_id}__t{threads}.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-
-
-@pytest.fixture
-def results_repo(tmp_path):
-    """A minimal repo in real-results mode: hand-built cell, coverage,
-    compare and timing JSONs under the real result layout."""
-    for lang in LANGS:
-        for ds in DATASETS:
-            for variant in ("clean", "corrupted"):
-                f1 = 0.94 if variant == "clean" else 0.71
-                write_cell(tmp_path / "results/final/test", SAT, lang, ds,
-                           variant, f1 + 0.001 * len(lang))
-                write_cell(tmp_path / "results/final/test", STU, lang, ds,
-                           variant, f1 - 0.002)
-                # the figure's extra SaT frontier configurations also have
-                # cells (every frontier configuration is evaluated)
-                for stride, f1_off in ((64, -0.02), (512, 0.0005)):
-                    write_cell(tmp_path / "results/final/test",
-                               f"fastsat:sat-3l-sm:s{stride}:fp32",
-                               lang, ds, variant, f1 + f1_off)
-                if lang in ("en", "de", "ru"):
-                    for tool, contam in (
-                            ("tool:udpipe:tokenize:udpipe-1.2.0",
-                             "UD 2.5 model trained solely on the evalset "
-                             "treebank's train split: UD-trained model, "
-                             "test treebank overlap"),
-                            ("tool:pysbd:default:pysbd-0.3.4", "none")):
-                        write_cell(tmp_path / "results/final/test", tool,
-                                   lang, ds, variant, f1 - 0.05,
-                                   contamination=contam)
-    # one missing student cell: shown as -- and skipped by the macro
-    (tmp_path / "results/final/test" / STU / "ru" / "ud__clean.json").unlink()
-    write_coverage(tmp_path / "results/final/test",
-                   "tool:udpipe:tokenize:udpipe-1.2.0", ["en", "de", "ru"],
-                   LANGS)
-    write_coverage(tmp_path / "results/final/test",
-                   "tool:pysbd:default:pysbd-0.3.4", ["en", "de", "ru"],
-                   LANGS)
-    write_compare(tmp_path / "results/final/compare", "student_a_vs_sat_a.json",
-                  STU, SAT, LANGS)
-    write_compare(tmp_path / "results/final/compare",
-                  "student_a_clean_vs_student_a.json",
-                  "student:syn/student_a_clean", STU, LANGS,
-                  verdicts=("NON-INFERIOR", "NOT NON-INFERIOR"))
-    for t in (1, 4):
-        write_timing(tmp_path / "results/speed2/timing", SAT_TIMING, t,
-                     2200 * t / 2)
-        write_timing(tmp_path / "results/speed2/timing", STU_TIMING, t,
-                     24800 * t / 2)
-        write_timing(tmp_path / "results/speed2/timing",
-                     "fastsat__sat-3l-sm__s64b32fp32", t, 570 * t / 2)
-        write_timing(tmp_path / "results/speed2/timing",
-                     "wtpsplit__sat-3l-sm__s64b32", t, 570 * t / 4)
-        write_timing(tmp_path / "results/speed2/timing",
-                     "tool__pysbd__default", t, 9000 * t / 2)
-        write_timing(tmp_path / "results/speed2/timing",
-                     "tool__udpipe__tokenize", t, 3200 * t / 2)
-    # the figure reads throughput at 1 thread only for the extra frontier row
-    write_timing(tmp_path / "results/speed2/timing",
-                 "fastsat__sat-3l-sm__s512b32fp32", 1, 2700)
-    write_timing(tmp_path / "results/speed2/timing",
-                 f"{SAT_TIMING}__latency", 1, 0.0, latency=True)
-    write_timing(tmp_path / "results/speed2/timing",
-                 f"{STU_TIMING}__latency", 1, 0.0, latency=True)
-    doc = build_doc(kind="results")
-    return doc, tmp_path
-
-
-def test_results_mode_tables_and_names(tmp_path, results_repo):
-    doc, root = results_repo
-    out = root / "tables"
-    entries = mt.generate_tables(doc["config"], root, out)
-    assert [e["synthetic"] for e in entries] == [False] * 5
-    main_tex = (out / "main.tex").read_text(encoding="utf-8")
-    # no SYNTHETIC marker; the inputs are named by their real repo paths
-    assert "SYNTHETIC" not in main_tex
-    assert "results/final/compare/student_a_vs_sat_a.json  sha256=" in main_tex
-    assert "results/speed2/timing/fastsat__sat-3l-sm__s256b32fp32__t1.json" \
-        "  sha256=" in main_tex
-    # the speed-up is the timing ratio: 24800/2200
-    assert mt.fmt_speedup(24800 / 2200) in main_tex
-    # perlang: the missing student cell renders as --
-    perlang = (out / "perlang.tex").read_text(encoding="utf-8")
-    assert "ru & ud & " in perlang
-    ru_row = [ln for ln in perlang.splitlines() if ln.startswith("ru & ud")][0]
-    assert " & -- & " in ru_row
-    # baselines: the tool's macro covers exactly its 3 supported languages
-    base = (out / "baselines.tex").read_text(encoding="utf-8")
-    udp = [ln for ln in base.splitlines() if ln.startswith("UDPipe 1 &")][0]
-    assert udp.rstrip("\\ ").endswith("$\\dagger$")
-
-
-def test_checker_fails_on_changed_result_file(tmp_path, results_repo):
-    doc, root = results_repo
-    paper = commit_generated(doc, root)
-    failures, _ = check_numbers.check_generated(paper, root)
-    assert failures == []
-    # mutate one committed result file -> the tables no longer regenerate
-    cell = root / "results/final/test" / SAT / "en" / "ud__clean.json"
-    doc_cell = json.loads(cell.read_text("utf-8"))
-    doc_cell["f1"] = 0.999
-    cell.write_text(json.dumps(doc_cell, indent=1) + "\n", encoding="utf-8")
-    failures, _ = check_numbers.check_generated(paper, root)
-    assert any("does not match a fresh regeneration" in f for f in failures)
-    # the tables that read that cell are the ones that fail to regenerate
-    assert any("perlang.tex" in f for f in failures)
-    assert any("baselines.tex" in f for f in failures)
-
-
-def test_checker_fails_on_missing_result_file(tmp_path, results_repo):
-    doc, root = results_repo
-    paper = commit_generated(doc, root)
-    (root / "results/speed2/timing" / f"{STU_TIMING}__t4.json").unlink()
-    failures, _ = check_numbers.check_generated(paper, root)
-    assert any("regenerating the tables/figures" in f or
-               "does not match" in f for f in failures)
-
-
-# ------------------------------------------------------------- error paths
-def test_validate_config_and_builders_reject_malformed(tmp_path):
-    doc = build_doc()
-    config = doc["config"]
-    config["inputs"]["kind"] = "bogus"
-    with pytest.raises(ValueError, match="inputs.kind"):
-        mt.validate_config(config)
-    doc = build_doc()
-    doc["config"]["tables"]["main"]["points"]["A"].pop("compare")
-    with pytest.raises(ValueError, match="misses required key 'compare'"):
-        mt.generate_tables(doc["config"], tmp_path, tmp_path / "out")
-    doc = build_doc()
-    doc["config"]["tables"]["nope"] = {}
-    with pytest.raises(ValueError, match="unknown table name"):
-        mt.validate_config(doc["config"])
-
-
-def test_verdict_must_be_known():
-    with pytest.raises(ValueError, match="unknown non-inferiority verdict"):
-        mt.fmt_verdict("MAYBE")
-    assert mt.fmt_verdict("NON-INFERIOR") == "yes"
-    assert mt.fmt_verdict("NOT NON-INFERIOR") == "no"
-
-
-def test_claim_must_be_known():
-    # the Overall cell is a 1:1 mapping of the compare JSON's claim field
-    with pytest.raises(ValueError, match="unknown overall claim"):
-        mt.fmt_claim("MAYBE")
-    with pytest.raises(ValueError, match="unknown overall claim"):
-        mt.fmt_claim(None)
-    assert mt.fmt_claim("NON-INFERIOR") == "yes"
-    assert mt.fmt_claim("NOT SHOWN") == "no"
+# ------------------------------------------------------------- check-inputs
+def test_check_inputs_reports_missing(tmp_path, capsys):
+    """--check-inputs lists every input file present/missing; a missing
+    REQUIRED file (cells, compares, gates, coverage, secondary cells, the
+    figure's library default) exits 1, a missing optional timing record
+    does not."""
+    config = checker_config(tmp_path)
+    assert mt.check_inputs(config, tmp_path) == 0
+    out = capsys.readouterr().out
+    assert "0 required" in out
+    # a missing required cell file
+    (tmp_path / "results/final/test" / SAT / "en" / "ud__clean.json").unlink()
+    assert mt.check_inputs(config, tmp_path) == 1
+    out = capsys.readouterr().out
+    assert "MISSING  cell" in out
+    # a missing optional timing record (the student's t4) does not fail
+    config2 = checker_config(tmp_path)
+    (tmp_path / "results/speed2/timing_d31/bytestudent__s0__fp32__t4"
+     ".json").unlink()
+    assert mt.check_inputs(config2, tmp_path) == 0
+    out = capsys.readouterr().out
+    assert "optional" in out
+    # the figure's library default is required
+    config3 = checker_config(tmp_path, figure=True)
+    (tmp_path / "results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1"
+     ".json").unlink()
+    assert mt.check_inputs(config3, tmp_path) == 1
 
 
 # ------------------------------------------------------------- real repo
-def test_real_repo_placeholders_regenerate():
-    """The committed placeholder tables, figure and sidecar must match a
-    fresh regeneration from the committed paper/generated.json."""
+def test_real_repo_tables_and_figure_regenerate():
+    """The committed tables, figure and sidecar must match a fresh
+    regeneration from the control file paper/generated.json records (the
+    committed state is the dev preview)."""
     failures, ok = check_numbers.check_generated(REPO / "paper", REPO)
     assert failures == []
     assert any("match the manifest" in line for line in ok)
@@ -1237,6 +1495,7 @@ def test_real_repo_placeholders_regenerate():
 
 def test_real_repo_manifest_names_every_generated_file():
     doc = mt.load_config(REPO / "paper" / "generated.json")
+    assert doc["config_file"] == "paper/tables_config_preview.json"
     named = set()
     for entry in mt.manifest_entries(doc):
         named.add(entry["path"])
@@ -1247,18 +1506,14 @@ def test_real_repo_manifest_names_every_generated_file():
                  for p in (REPO / "paper" / d).iterdir()
                  if p.is_file() and p.name != "README.md"}
     assert committed == named
-    # every generated output is a synthetic placeholder except the repro
-    # table, which always reads the two committed compare files
-    for entry in mt.manifest_entries(doc):
-        assert entry["synthetic"] == (entry.get("table") != "repro")
+    assert (REPO / doc["config_file"]).is_file()
 
 
 def test_real_repo_repro_table_matches_generator(tmp_path):
     """The committed config entry points at the two committed referee
     compare files, and the committed paper/tables/repro.tex is exactly
-    what the generator produces from them: 28 cell rows and the macro row
-    of the two builds against the released results."""
-    doc = mt.load_config(REPO / "paper" / "generated.json")
+    what the generator produces from them."""
+    doc = mt.load_config(PREVIEW_CONFIG)
     cfg = doc["config"]["tables"]["repro"]
     assert cfg == {
         "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
@@ -1268,29 +1523,51 @@ def test_real_repo_repro_table_matches_generator(tmp_path):
         assert (REPO / cfg[key]).is_file()
     entries = mt.generate_tables(doc["config"], REPO, tmp_path / "tables")
     repro = [e for e in entries if e["table"] == "repro"][0]
-    assert repro["synthetic"] is False
     regen = (tmp_path / "tables" / "repro.tex").read_text(encoding="utf-8")
     committed = (REPO / "paper" / "tables" / "repro.tex").read_text(
         encoding="utf-8")
     assert regen == committed
-    # 28 cell rows, sorted by language then ud, opus100, ersatz
     rows = [ln for ln in committed.splitlines()
             if re.match(r"^[a-z]+ & (UD|OPUS-100|Ersatz) & ", ln)]
     assert len(rows) == 28
-    assert [tuple(r.split(" & ")[:2]) for r in rows][:6] == [
-        ("de", "UD"), ("de", "OPUS-100"), ("de", "Ersatz"),
-        ("en", "UD"), ("en", "OPUS-100"), ("en", "Ersatz")]
-    # the macro row pins the two builds against the released results
-    mos = json.loads((REPO / cfg["mosesne"]).read_text("utf-8"))
-    sac = json.loads((REPO / cfg["sacrene"]).read_text("utf-8"))
-    mcor = mos["models"]["sat-3l"]["variants"]["corrupted"]
-    scor = sac["models"]["sat-3l"]["variants"]["corrupted"]
-    assert len(scor["cells"]) == 28
-    macro = [ln for ln in committed.splitlines()
-             if ln.startswith("\\multicolumn{2}{l}{Macro}")][0]
-    assert macro == (
-        f"\\multicolumn{{2}}{{l}}{{Macro}} & "
-        f"{mt.fmt_f1(scor['macro_released'])} & "
-        f"{mt.fmt_f1(mcor['macro_ours'])} & "
-        f"{mt.fmt_f1(scor['macro_ours'])} & "
-        f"{mt.fmt_diff(scor['macro_delta'])} \\\\")
+    # the two configs' repro entries are identical (the table is the same
+    # from either control file)
+    final = mt.load_config(FINAL_CONFIG)
+    assert final["config"]["tables"]["repro"] == cfg
+
+
+def test_real_repo_preview_numbers():
+    """The committed preview tables carry the dev numbers the record
+    states (STATUS.md D34/D36): SaT fp32 89.56/64.59, the student
+    85.38/40.63, the difference -4.18 [-4.48, -3.93], Punkt +3.64
+    [+3.19, +4.11] over 10 languages, the speed-up 15.8x over 6,860."""
+    main = (REPO / "paper" / "tables" / "main.tex").read_text("utf-8")
+    assert "89.56 & 64.59 &" in main
+    assert "85.38 & 40.63 &" in main
+    assert "$-4.18\\, [-4.48, -3.93]$" in main
+    assert "108{,}164 & 15.8 & 220{,}821 & 17.6" in main
+    tools = (REPO / "paper" / "tables" / "tools.tex").read_text("utf-8")
+    assert "Punkt & 10 & 87.53 & $+3.64\\, [+3.19, +4.11]$" in tools
+
+
+def test_real_repo_inputs_no_synthetic():
+    """Check 7 on the committed paper: every table the paper \\inputs is a
+    real generated file (no SYNTHETIC marker, no synthetic sidecar)."""
+    failures, ok = check_numbers.check_no_synthetic(REPO / "paper", REPO)
+    assert failures == []
+    assert any("SYNTHETIC" in line for line in ok), ok
+
+
+def test_preview_config_omits_secondary(tmp_path):
+    """The secondary table is final-config only: the preview config has no
+    tables.secondary entry (and no secondary_root input), so generating
+    from it skips the table cleanly and no secondary.tex is committed."""
+    doc = mt.load_config(PREVIEW_CONFIG)
+    config = doc["config"]
+    assert "secondary" not in config["tables"]
+    assert config["inputs"].get("secondary_root") is None
+    entries = mt.generate_tables(config, REPO, tmp_path / "tables")
+    assert "secondary" not in [e["table"] for e in entries]
+    assert not (tmp_path / "tables" / "secondary.tex").exists()
+    assert not (REPO / "paper" / "tables" / "secondary.tex").exists()
+

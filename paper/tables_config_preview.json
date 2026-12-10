@@ -1,0 +1,220 @@
+{
+ "version": 2,
+ "comment": [
+  "Control file for the paper's generated tables and figures: DEV PREVIEW.",
+  "The 'config' section names, per table and figure, the result files and",
+  "systems each output is built from (like paper/number_allowlist.tsv it",
+  "names files and systems, never a measured number).  All accuracy cells",
+  "are the 20 Phase-1 development languages; the corrupted variant on dev",
+  "is the sacremoses build, named sacrene (on test it is named corrupted:",
+  "tables_config_final.json names it per split).  A timing id may contain",
+  "a glob character (*): it is resolved against the timing directory and",
+  "must match exactly one file.  Switching the paper to the final test",
+  "inputs is a config change only: generate from",
+  "paper/tables_config_final.json (see scripts/paper/README.md)."
+ ],
+ "config": {
+  "split": "dev",
+  "langs": [
+   "en",
+   "de",
+   "fr",
+   "es",
+   "ru",
+   "pl",
+   "it",
+   "tr",
+   "hi",
+   "ko",
+   "zh",
+   "ja",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "el",
+   "vi",
+   "fi",
+   "ta"
+  ],
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "no_space_langs": [
+   "zh",
+   "ja",
+   "th",
+   "km",
+   "my"
+  ],
+  "corrupted_variant": "sacrene",
+  "threads": {
+   "one": 1,
+   "all_cores": 4
+  },
+  "script_order": [
+   "Latin",
+   "Cyrillic",
+   "Devanagari",
+   "Hangul",
+   "CJK"
+  ],
+  "inputs": {
+   "cells_root": "results/final/dev",
+   "compare_dir": "results/phase1/g1",
+   "tools_gate_dir": "results/phase1/tools_gate",
+   "timing_dir": "results/speed2/timing_d31",
+   "system_cells": {
+    "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export": "results/phase1/dev/cells"
+   },
+   "ablations_compare_dir": "results/phase1/g1"
+  },
+  "sat_rows": [
+   {
+    "system": "fastsat:sat-3l-sm:s256:fp32",
+    "label": "SaT-3L (s256, fp32)",
+    "role": "reference",
+    "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
+    "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
+   },
+   {
+    "system": "fastsat:sat-3l-sm:s256:int8pc",
+    "label": "SaT-3L (s256, int8)",
+    "role": "speed_reference",
+    "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
+    "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4"
+   }
+  ],
+  "students": {
+   "label": "Byte student (hash)",
+   "seeds": [
+    {
+     "label": "seed 0",
+     "system": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export",
+     "compare": "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json",
+     "timing_t1": "bytestudent__byte-4x-hash-t3l__fp32__t1",
+     "timing_t4": "bytestudent__byte-4x-hash-t3l__fp32__t4"
+    }
+   ]
+  },
+  "tables": {
+   "main": {},
+   "tools": {
+    "gate_files": [
+     "byte-4x-hash-t3l__tools_gate.json"
+    ],
+    "labels": {
+     "tool:anyseg:default:anyseg-0.5.0": "anySeg",
+     "tool:blingfire:default:blingfire-0.1.8": "Blingfire",
+     "tool:nnsplit:default:nnsplit-0.5.9-post0": "NNSplit",
+     "tool:punkt:pretrained:nltk-3.10.4": "Punkt",
+     "tool:pysbd:default:pysbd-0.3.4": "PySBD",
+     "tool:razdel:default:razdel-0.5.0": "Razdel",
+     "tool:segtok:default:segtok-1.5.11": "Segtok",
+     "tool:spacy:sentencizer:spacy-3.8.18": "spaCy sentencizer",
+     "tool:spacy:xx_sent_ud:spacy-3.8.18": "spaCy xx_sent_ud",
+     "tool:syntok:default:syntok-1.4.4": "Syntok"
+    }
+   },
+   "speed": {
+    "systems": [
+     {
+      "label": "Byte student (hash)",
+      "timing_t1": "bytestudent__byte-4x-hash-t3l__fp32__t1",
+      "timing_t4": "bytestudent__byte-4x-hash-t3l__fp32__t4",
+      "latency": "bytestudent__byte-4x-hash-t3l__fp32__latency__t1"
+     },
+     {
+      "label": "SaT-3L fp32",
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
+      "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
+     },
+     {
+      "label": "SaT-3L int8",
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
+      "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4",
+      "latency": "fastsat__sat-3l-sm__s256b32int8pc__latency__t1"
+     },
+     {
+      "label": "SaT-1L int8",
+      "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1"
+     },
+     {
+      "label": "SaT-3L (full) int8",
+      "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1"
+     },
+     {
+      "label": "wtpsplit default",
+      "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"
+     }
+    ]
+   },
+   "perlang": {},
+   "ablations": {
+    "reference": {
+     "label": "byte-4x-hash-t3l (hash student)",
+     "compare": "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
+    },
+    "rows": [
+     {
+      "label": "byte-4x-t3l (no hash table)",
+      "compare": "byte-4x-t3l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-4x-t12l (larger teacher)",
+      "compare": "byte-4x-t12l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-w120-t3l (wider network)",
+      "compare": "byte-w120-t3l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-4x-hash2-t3l (larger table)",
+      "compare": "byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json"
+     }
+    ]
+   },
+   "repro": {
+    "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
+    "sacrene": "results/sateval/compare/referee_sat3l_sacrene.json",
+    "model": "sat-3l"
+   }
+  },
+  "figures": {
+   "speed_accuracy": {
+    "threads_for_x": 1,
+    "sat_group_label": "SaT frontier",
+    "students_group_label": "Byte student seeds",
+    "tools_group_label": "Tools",
+    "tools": [
+     {
+      "label": "Blingfire",
+      "system": "tool:blingfire:default:blingfire-0.1.8",
+      "timing_t1": "tool__blingfire__default__t1"
+     },
+     {
+      "label": "Segtok",
+      "system": "tool:segtok:default:segtok-1.5.11",
+      "timing_t1": "tool__segtok__default__t1"
+     },
+     {
+      "label": "Syntok",
+      "system": "tool:syntok:default:syntok-1.4.4",
+      "timing_t1": "tool__syntok__default__t1"
+     },
+     {
+      "label": "spaCy xx_sent_ud",
+      "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+      "timing_t1": "tool__spacy__xx_sent_ud__t1"
+     }
+    ],
+    "library_default": {
+     "label": "SaT library default",
+     "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"
+    }
+   }
+  }
+ }
+}

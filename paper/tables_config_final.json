@@ -1,0 +1,409 @@
+{
+ "version": 2,
+ "comment": [
+  "Control file for the paper's generated tables and figures: FINAL, the",
+  "test split over the 81 main-table languages.  The students' cells, the",
+  "seed compare files, the tools-gate files, the secondary cells and the",
+  "seed-0 timing records do not exist yet (they are written by the one",
+  "logged test evaluation, scripts/final_eval/final_student_eval.sh, and",
+  "the timing windows); make_tables.py --check-inputs lists every input",
+  "file present or missing.  The ablations table stays on the 20 Phase-1",
+  "dev languages: its rows are the D18 ablations (files that exist) and",
+  "the D40 runs (abl-*, written by desk_abl/abl_train.sh into",
+  "results/phase1/g1/ of this repository once copied from the desktop);",
+  "the corrupted variant on dev is named sacrene, on test corrupted.  A",
+  "timing id may contain a glob character (*): it is resolved against",
+  "the timing directory and must match exactly one file (sat-1l-sm and",
+  "sat-3l at 4 threads come from the frontier-t4 preset, whose batch is",
+  "chosen by the frontier-t4sweep, so the id is a glob)."
+ ],
+ "config": {
+  "split": "test",
+  "langs": [
+   "af",
+   "am",
+   "ar",
+   "az",
+   "be",
+   "bg",
+   "bn",
+   "ca",
+   "cs",
+   "cy",
+   "da",
+   "de",
+   "el",
+   "en",
+   "eo",
+   "es",
+   "et",
+   "eu",
+   "fa",
+   "fi",
+   "fr",
+   "fy",
+   "ga",
+   "gd",
+   "gl",
+   "gu",
+   "ha",
+   "he",
+   "hi",
+   "hu",
+   "hy",
+   "id",
+   "ig",
+   "is",
+   "it",
+   "ja",
+   "ka",
+   "kk",
+   "km",
+   "kn",
+   "ko",
+   "ku",
+   "ky",
+   "la",
+   "lt",
+   "lv",
+   "mg",
+   "mk",
+   "ml",
+   "mr",
+   "ms",
+   "mt",
+   "my",
+   "ne",
+   "nl",
+   "no",
+   "pa",
+   "pl",
+   "ps",
+   "pt",
+   "ro",
+   "ru",
+   "si",
+   "sk",
+   "sl",
+   "sq",
+   "sr",
+   "sv",
+   "ta",
+   "te",
+   "tg",
+   "th",
+   "tr",
+   "uk",
+   "ur",
+   "uz",
+   "vi",
+   "xh",
+   "yi",
+   "zh",
+   "zu"
+  ],
+  "datasets": [
+   "ud",
+   "opus100",
+   "ersatz"
+  ],
+  "no_space_langs": [
+   "zh",
+   "ja",
+   "th",
+   "km",
+   "my"
+  ],
+  "corrupted_variant": "corrupted",
+  "threads": {
+   "one": 1,
+   "all_cores": 4
+  },
+  "script_order": [
+   "Latin",
+   "Cyrillic",
+   "Devanagari",
+   "Hangul",
+   "CJK"
+  ],
+  "inputs": {
+   "cells_root": "results/final/test",
+   "compare_dir": "results/final/compare",
+   "tools_gate_dir": "results/final/compare/tools",
+   "timing_dir": "results/speed2/timing_d31",
+   "secondary_root": "results/final/secondary/test",
+   "system_cells": {},
+   "ablations_compare_dir": "results/phase1/g1"
+  },
+  "sat_rows": [
+   {
+    "system": "fastsat:sat-3l-sm:s256:fp32",
+    "label": "SaT-3L (s256, fp32)",
+    "role": "reference",
+    "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
+    "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
+   },
+   {
+    "system": "fastsat:sat-3l-sm:s256:int8pc",
+    "label": "SaT-3L (s256, int8)",
+    "role": "speed_reference",
+    "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
+    "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4"
+   },
+   {
+    "system": "fastsat:sat-1l-sm:s256:int8pc",
+    "label": "SaT-1L (s256, int8)",
+    "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
+    "timing_t4": "fastsat__sat-1l-sm__s256b*int8pc__t4"
+   },
+   {
+    "system": "fastsat:sat-3l:s256:int8pc",
+    "label": "SaT-3L full (s256, int8)",
+    "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
+    "timing_t4": "fastsat__sat-3l__s256b*int8pc__t4"
+   }
+  ],
+  "students": {
+   "label": "Byte student (hash)",
+   "seeds": [
+    {
+     "label": "seed 0",
+     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+     "compare": "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+     "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
+     "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4"
+    },
+    {
+     "label": "seed 1",
+     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+     "compare": "p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json"
+    },
+    {
+     "label": "seed 2",
+     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+     "compare": "p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json"
+    }
+   ]
+  },
+  "tables": {
+   "main": {},
+   "tools": {
+    "gate_files": [
+     "p2-hash-t3l-s0__tools_gate.json",
+     "p2-hash-t3l-s1__tools_gate.json",
+     "p2-hash-t3l-s2__tools_gate.json"
+    ],
+    "labels": {
+     "tool:anyseg:default:anyseg-0.5.0": "anySeg",
+     "tool:blingfire:default:blingfire-0.1.8": "Blingfire",
+     "tool:ersatz:default:ersatz-1.0.0": "Ersatz",
+     "tool:nnsplit:default:nnsplit-0.5.9-post0": "NNSplit",
+     "tool:punkt:pretrained:nltk-3.10.4": "Punkt",
+     "tool:pysbd:default:pysbd-0.3.4": "PySBD",
+     "tool:razdel:default:razdel-0.5.0": "Razdel",
+     "tool:segtok:default:segtok-1.5.11": "Segtok",
+     "tool:spacy:sentencizer:spacy-3.8.18": "spaCy sentencizer",
+     "tool:spacy:senter:spacy-3.8.18": "spaCy senter",
+     "tool:spacy:xx_sent_ud:spacy-3.8.18": "spaCy xx_sent_ud",
+     "tool:stanza:tokenize:stanza-1.15.1": "Stanza",
+     "tool:syntok:default:syntok-1.4.4": "Syntok",
+     "tool:udpipe:tokenize:ufal.udpipe-1.4.0.1": "UDPipe"
+    }
+   },
+   "speed": {
+    "systems": [
+     {
+      "label": "Byte student (hash, s0)",
+      "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
+      "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4",
+      "latency": "bytestudent__p2-hash-t3l-s0__fp32__latency__t1"
+     },
+     {
+      "label": "SaT-3L fp32",
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
+      "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
+     },
+     {
+      "label": "SaT-3L int8",
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
+      "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4",
+      "latency": "fastsat__sat-3l-sm__s256b32int8pc__latency__t1"
+     },
+     {
+      "label": "SaT-1L int8",
+      "timing_t1": "fastsat__sat-1l-sm__s256b4int8pc__t1",
+      "timing_t4": "fastsat__sat-1l-sm__s256b*int8pc__t4"
+     },
+     {
+      "label": "SaT-3L (full) int8",
+      "timing_t1": "fastsat__sat-3l__s256b16int8pc__t1",
+      "timing_t4": "fastsat__sat-3l__s256b*int8pc__t4"
+     },
+     {
+      "label": "wtpsplit default",
+      "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"
+     }
+    ],
+    "tools": [
+     {
+      "label": "anySeg",
+      "timing_t1": "tool__anyseg__default__t1"
+     },
+     {
+      "label": "Blingfire",
+      "timing_t1": "tool__blingfire__default__t1"
+     },
+     {
+      "label": "Ersatz",
+      "timing_t1": "tool__ersatz__default__t1"
+     },
+     {
+      "label": "NNSplit",
+      "timing_t1": "tool__nnsplit__default__t1"
+     },
+     {
+      "label": "Punkt",
+      "timing_t1": "tool__punkt__pretrained__t1"
+     },
+     {
+      "label": "PySBD",
+      "timing_t1": "tool__pysbd__default__t1"
+     },
+     {
+      "label": "Razdel",
+      "timing_t1": "tool__razdel__default__t1"
+     },
+     {
+      "label": "Segtok",
+      "timing_t1": "tool__segtok__default__t1"
+     },
+     {
+      "label": "spaCy sentencizer",
+      "timing_t1": "tool__spacy__sentencizer__t1"
+     },
+     {
+      "label": "spaCy senter",
+      "timing_t1": "tool__spacy__senter__t1"
+     },
+     {
+      "label": "spaCy xx_sent_ud",
+      "timing_t1": "tool__spacy__xx_sent_ud__t1"
+     },
+     {
+      "label": "Stanza",
+      "timing_t1": "tool__stanza__tokenize__t1"
+     },
+     {
+      "label": "Syntok",
+      "timing_t1": "tool__syntok__default__t1"
+     },
+     {
+      "label": "UDPipe",
+      "timing_t1": "tool__udpipe__tokenize__t1"
+     }
+    ]
+   },
+   "perlang": {},
+   "secondary": {
+    "sepp": {
+     "langs": [
+      "en",
+      "de",
+      "fr",
+      "it"
+     ]
+    },
+    "tweets": {
+     "langs": [
+      "sr",
+      "sl"
+     ]
+    },
+    "pairs": {}
+   },
+   "ablations": {
+    "reference": {
+     "label": "byte-4x-hash-t3l (hash student)",
+     "compare": "byte-4x-hash-t3l__vs__sat-3l-sm_fp32.json"
+    },
+    "rows": [
+     {
+      "label": "byte-4x-t3l (no hash table)",
+      "compare": "byte-4x-t3l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-4x-t12l (larger teacher)",
+      "compare": "byte-4x-t12l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-w120-t3l (wider network)",
+      "compare": "byte-w120-t3l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "byte-4x-hash2-t3l (larger table)",
+      "compare": "byte-4x-hash2-t3l__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "abl-views-clean (clean-view targets only)",
+      "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "abl-data25 (25% of the training data)",
+      "compare": "abl-data25__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "abl-data50 (50% of the training data)",
+      "compare": "abl-data50__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "abl-deep (depth for width, 11 blocks)",
+      "compare": "abl-deep__vs__sat-3l-sm_fp32.json"
+     },
+     {
+      "label": "abl-hard (0/1 teacher targets)",
+      "compare": "abl-hard__vs__sat-3l-sm_fp32.json"
+     }
+    ]
+   },
+   "repro": {
+    "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
+    "sacrene": "results/sateval/compare/referee_sat3l_sacrene.json",
+    "model": "sat-3l"
+   }
+  },
+  "figures": {
+   "speed_accuracy": {
+    "threads_for_x": 1,
+    "sat_group_label": "SaT frontier",
+    "students_group_label": "Byte student seeds",
+    "tools_group_label": "Tools",
+    "tools": [
+     {
+      "label": "Blingfire",
+      "system": "tool:blingfire:default:blingfire-0.1.8",
+      "timing_t1": "tool__blingfire__default__t1"
+     },
+     {
+      "label": "Segtok",
+      "system": "tool:segtok:default:segtok-1.5.11",
+      "timing_t1": "tool__segtok__default__t1"
+     },
+     {
+      "label": "Syntok",
+      "system": "tool:syntok:default:syntok-1.4.4",
+      "timing_t1": "tool__syntok__default__t1"
+     },
+     {
+      "label": "spaCy xx_sent_ud",
+      "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+      "timing_t1": "tool__spacy__xx_sent_ud__t1"
+     }
+    ],
+    "library_default": {
+     "label": "SaT library default",
+     "timing_t1": "wtpsplit__sat-3l-sm__s64b32__t1"
+    }
+   }
+  }
+ }
+}
