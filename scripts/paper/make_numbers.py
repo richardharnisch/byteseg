@@ -1136,10 +1136,15 @@ def pareto_macros(root: Path) -> list[Macro]:
     # -- the table's cost in throughput: the first-round pair with and
     #    without it (same architecture otherwise, D31 protocol, 1 thread)
     base_cps, base_rel = _d31_cps(root, "bytestudent__byte-4x-t3l__fp32__t1")
-    hash_cps, _ = _d31_cps(root, "bytestudent__byte-4x-hash-t3l__fp32__t1")
+    hash_cps, hash_rel = _d31_cps(root,
+                                  "bytestudent__byte-4x-hash-t3l__fp32__t1")
     out += [
         Macro("NoTableOneThreadCps", fmt_int(int(round(base_cps))), base_rel,
               "chars_per_s_median (first-round byte student, no table)",
+              topic),
+        Macro("TableFirstRoundCps", fmt_int(int(round(hash_cps))),
+              hash_rel,
+              "chars_per_s_median (first-round byte student with the table)",
               topic),
         Macro("TableThroughputCostPct",
               fmt_float(100.0 * (1.0 - hash_cps / base_cps), 1), base_rel,
@@ -1161,6 +1166,10 @@ def pareto_macros(root: Path) -> list[Macro]:
     if len(dev_var) != 1:
         raise ValueError(f"{dev_rel}: expected one corrupted variant, got "
                          f"{dev_var}")
+    out.append(Macro(
+        "DevFasterToolsDevCount", str(len(dev_rows)), str(dev_rel),
+        "number of rows of the tools faster than the student (test speed) "
+        "in this dev gate (the faster tools with dev cells)", topic))
     out.append(Macro(
         "DevFasterToolsCorrFoneMax",
         fmt_fixed(100.0 * max(r[dev_var[0]]["macro_b"] for r in dev_rows),

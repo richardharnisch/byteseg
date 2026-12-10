@@ -18,10 +18,12 @@ same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
 points on clean text (95\% CI \DevHashGainCleanLo{} to
 \DevHashGainCleanHi{}) and by \DevHashGainNoisy{} without punctuation
 (\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{}), at \HashMacPct\% more
-computation and \TableThroughputCostPct\% lower throughput
-(\NoTableOneThreadCps{} characters per second without it). Without the
-table, the student's \DevBaseNoisy{} is still far above the faster tools'
-development F1 (at most \DevFasterToolsCorrFoneMax); the table moves it
+computation and \TableThroughputCostPct\% lower throughput (first-round
+pair: \TableFirstRoundCps{} against \NoTableOneThreadCps{} characters per
+second). Without the table, the student's \DevBaseNoisy{} (development,
+first-round languages) is still far above the \DevFasterToolsDevCount{}
+faster tools with development cells (at most \DevFasterToolsCorrFoneMax{},
+each on its own languages); the table moves it
 along the frontier, by a gain several times the student's test margin
 over sat-1l-sm. A larger teacher (sat-12l-sm), a wider network (width \WideWidth{}) and
 a table twice as large change clean F1 by \DevTeacherTwelveGainClean{},

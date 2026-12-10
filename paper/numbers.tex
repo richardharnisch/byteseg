@@ -309,7 +309,9 @@
 \newcommand{\StudentSpeedupOverSatFullThree}{17.6} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of sat-3l int8
 \newcommand{\StudentSpeedupOverSatFp}{39.9} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median / that of sat-3l-sm fp32
 \newcommand{\NoTableOneThreadCps}{115{,}553} % results/speed2/timing_d31/bytestudent__byte-4x-t3l__fp32__t1.json: chars_per_s_median (first-round byte student, no table)
+\newcommand{\TableFirstRoundCps}{108{,}164} % results/speed2/timing_d31/bytestudent__byte-4x-hash-t3l__fp32__t1.json: chars_per_s_median (first-round byte student with the table)
 \newcommand{\TableThroughputCostPct}{6.4} % results/speed2/timing_d31/bytestudent__byte-4x-t3l__fp32__t1.json: 1 - chars_per_s_median of bytestudent__byte-4x-hash-t3l__fp32__t1 / this file's, x 100 (the table's throughput cost)
+\newcommand{\DevFasterToolsDevCount}{8} % results/phase1/tools_gate/p2-hash-t3l-s0-dev20__tools_gate.json: number of rows of the tools faster than the student (test speed) in this dev gate (the faster tools with dev cells)
 \newcommand{\DevFasterToolsCorrFoneMax}{3.74} % results/phase1/tools_gate/p2-hash-t3l-s0-dev20__tools_gate.json: max over the tools faster than the student (test speed) of rows[tool].sacrene.macro_b x 100 (8 of them have dev cells)
 \newcommand{\ParetoMatchedFlips}{0} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: tools whose faster/slower side relative to the student changes when the student's throughput is taken on the tool's own slices (per_slice_chars / per_slice_median_s)
 \newcommand{\StudentSpeedupOverNnsplitMatched}{2.5} % results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json: student throughput on NNSplit's slices / NNSplit's chars_per_s_median
