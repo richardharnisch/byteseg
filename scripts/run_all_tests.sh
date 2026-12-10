@@ -31,9 +31,9 @@
 # The per-environment summary is printed at the end; each environment's
 # full log is kept and its path printed.
 #
-# tests/test_q26_corruption.py is EXCLUDED while the q26 corruption job
-# owns it (it may appear or disappear mid-run and is not part of this
-# suite); remove the exclusion below once q26 is accepted.
+# tests/test_q26_corruption.py was excluded while the q26 corruption job
+# owned it; q26/q26b were accepted on 8 Dec (D19, D22), so it is part of
+# the suite again.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -56,13 +56,10 @@ done
 # the test files of each environment, in the run order for this invocation
 sort_cmd="sort"        # default: ascending file order (pytest's own)
 [ "$REVERSE" = 1 ] && sort_cmd="sort -r"
-venv_files="$(ls tests/test_*.py | $sort_cmd | grep -v 'test_q26_corruption.py')"
+venv_files="$(ls tests/test_*.py | $sort_cmd)"
 corpus_files="$(printf '%s\n' \
   tests/test_build_p1_corpus.py tests/test_corpus.py tests/test_devsets.py \
   | $sort_cmd)"
-if [ -f tests/test_q26_corruption.py ]; then
-  echo "note: excluding tests/test_q26_corruption.py (owned by the q26 job)" >&2
-fi
 
 # the mandated resource prefix; env assignments BEFORE prlimit (via
 # `env`, because words from an array expansion are not parsed as

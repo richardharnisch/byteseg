@@ -699,6 +699,333 @@ def phase1_ablation_macros(root: Path) -> list[Macro]:
     return out
 
 
+# ------------------------------------------- the final students' test split
+# The final students' one logged test evaluation
+# (scripts/final_eval/final_student_eval.sh): seed s runs as
+# p2-hash-t3l-s{s} and writes its compare.py output against SaT, its
+# tools_gate.py summary over every tool, and its export (with the D35
+# threshold) into the tree.
+FINAL_COMPARE_DIR = Path("results/final/compare")
+FINAL_TOOLS_DIR = FINAL_COMPARE_DIR / "tools"
+FINAL_EXPORTS_DIR = Path("results/phase2/exports")
+FINAL_SEED_WORDS = ("Zero", "One", "Two")
+# anySeg's system id starts with these fields (the version may move)
+ANYSEG_ID = ("tool", "anyseg")
+
+
+def _final_compare_rel(seed: int) -> Path:
+    """compare.py's output of one final seed against SaT (fp32)."""
+    return FINAL_COMPARE_DIR / f"p2-hash-t3l-s{seed}__vs__sat-3l-sm_fp32.json"
+
+
+def _final_gate_rel(seed: int) -> Path:
+    """tools_gate.py's summary of one final seed over every tool."""
+    return FINAL_TOOLS_DIR / f"p2-hash-t3l-s{seed}__tools_gate.json"
+
+
+def _final_export_rel(seed: int) -> Path:
+    """The seed's exported student.json (carries the D35 threshold)."""
+    return FINAL_EXPORTS_DIR / f"p2-hash-t3l-s{seed}" / "student.json"
+
+
+def _tool_display_labels(root: Path) -> dict[str, str]:
+    """The tools' display names: the very map the tools table renders,
+    read through make_tables from the test split's control file
+    (tables.tools.labels; imported, never copied)."""
+    import make_tables  # noqa: E402  (lazy: it imports this module)
+
+    rel = make_tables.CONFIG_OF_SPLIT["test"]
+    try:
+        doc = make_tables.load_config(root / rel)
+    except FileNotFoundError:
+        raise ValueError(f"final tables control file not found: "
+                         f"{root / rel}") from None
+    config = doc.get("config")
+    if not isinstance(config, dict):
+        raise ValueError(f"{rel}: misses the 'config' section")
+    if not isinstance(config.get("tables"), dict):
+        raise ValueError(f"{rel}: misses the 'tables' section")
+    return make_tables.table_config(config, "tools").get("labels", {})
+
+
+def final_test_macros(root: Path) -> list[Macro]:
+    """The final students' test evaluation (one logged run per seed,
+    scripts/final_eval/final_student_eval.sh): per seed the clean and
+    corrupted macro F1 against SaT (fastsat sat-3l-sm s256 fp32) with the
+    difference and its CI, and the seed's threshold; once all three seeds
+    and all three tools gates exist, the aggregates over the seeds and the
+    comparison against every common tool.  While the final evaluation has
+    not run (its files are absent) the section emits nothing, so the paper
+    can cite the final test only when the results exist."""
+    topic = "Final test"
+    seeds: dict[int, dict] = {}
+    gates: dict[int, dict] = {}
+    for seed in range(3):
+        crel = _final_compare_rel(seed)
+        if not (root / crel).is_file():
+            continue
+        variants = _field(_read_json(root / crel), "variants", root / crel,
+                          "final compare")
+        clean = _field(variants, "clean", root / crel, "final compare")
+        corr = _field(variants, "corrupted", root / crel, "final compare")
+        erel = _final_export_rel(seed)
+        ethr = _field(_read_json(root / erel), "threshold", root / erel,
+                      "final student export")
+        seeds[seed] = {"clean": clean, "corr": corr, "thr": float(ethr),
+                       "rel": crel, "erel": erel}
+        grel = _final_gate_rel(seed)
+        if (root / grel).is_file():
+            gates[seed] = {"doc": _read_json(root / grel), "rel": grel}
+    if not seeds:
+        print("final test results absent (0 of 3 seeds)", file=sys.stderr)
+        return []
+
+    out: list[Macro] = []
+    for seed, s in sorted(seeds.items()):
+        w = FINAL_SEED_WORDS[seed]
+        rel, erel = str(s["rel"]), str(s["erel"])
+        c, x = s["clean"], s["corr"]
+        out += [
+            Macro(f"TestSeed{w}Clean", fmt_float(100 * c["macro_a"], 2), rel,
+                  "variants.clean.macro_a x 100", topic),
+            Macro(f"TestSeed{w}Corr", fmt_float(100 * x["macro_a"], 2), rel,
+                  "variants.corrupted.macro_a x 100", topic),
+            Macro(f"TestSeed{w}CleanDiff", fmt_signed(100 * c["point"], 2),
+                  rel, "variants.clean.point x 100 (student minus SaT)",
+                  topic),
+            Macro(f"TestSeed{w}CleanLo", fmt_signed(100 * c["ci_low"], 2),
+                  rel, "variants.clean.ci_low x 100", topic),
+            Macro(f"TestSeed{w}CleanHi", fmt_signed(100 * c["ci_high"], 2),
+                  rel, "variants.clean.ci_high x 100", topic),
+            Macro(f"TestSeed{w}CorrDiff", fmt_signed(100 * x["point"], 2),
+                  rel, "variants.corrupted.point x 100 (student minus SaT)",
+                  topic),
+            Macro(f"TestSeed{w}CorrLo", fmt_signed(100 * x["ci_low"], 2),
+                  rel, "variants.corrupted.ci_low x 100", topic),
+            Macro(f"TestSeed{w}CorrHi", fmt_signed(100 * x["ci_high"], 2),
+                  rel, "variants.corrupted.ci_high x 100", topic),
+            Macro(f"TestSeed{w}Thr", fmt_float(s["thr"], 2), erel,
+                  "threshold (the D35 rule, fixed on dev)", topic),
+        ]
+    if len(seeds) < 3:
+        print(f"final test results incomplete ({len(seeds)} of 3 seeds)",
+              file=sys.stderr)
+        return out
+    if len(gates) < 3:
+        print(f"final test tools gate incomplete ({len(gates)} of 3 seeds)",
+              file=sys.stderr)
+        return out
+
+    # ---- all three seeds: aggregates over the seeds ----------------------
+    import make_tables  # noqa: E402  (lazy: it imports this module)
+
+    def mean(values: list[float]) -> float:
+        return sum(values) / len(values)
+
+    ks = sorted(seeds)
+    c_list = [seeds[k]["clean"] for k in ks]
+    x_list = [seeds[k]["corr"] for k in ks]
+    crel = str(seeds[ks[0]]["rel"])
+    also = " (also " + ", ".join(_final_compare_rel(k).name
+                                 for k in ks[1:]) + ")"
+    n_langs = [len({cell[0] for cell in c["cells"]}) for c in c_list]
+    if len(set(n_langs)) != 1:
+        raise ValueError("final test: the seeds' compare files cover "
+                         f"different language counts {n_langs}")
+    sat = {}
+    for vname, values in (("clean", [c["macro_b"] for c in c_list]),
+                          ("corrupted", [x["macro_b"] for x in x_list])):
+        if max(values) - min(values) > 1e-12:
+            raise ValueError(f"final test: SaT's {vname} macro F1 differs "
+                             f"between the seeds' compare files: {values}")
+        sat[vname] = values[0]
+    out += [
+        Macro("TestNumLangs", str(n_langs[0]), crel,
+              "distinct languages in variants.clean.cells" + also, topic),
+        Macro("TestSatClean", fmt_float(100 * sat["clean"], 2), crel,
+              "variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32)"
+              + also, topic),
+        Macro("TestSatCorr", fmt_float(100 * sat["corrupted"], 2), crel,
+              "variants.corrupted.macro_b x 100" + also, topic),
+        Macro("TestStudentClean",
+              fmt_float(100 * mean([c["macro_a"] for c in c_list]), 2), crel,
+              "mean of variants.clean.macro_a over the seeds x 100" + also,
+              topic),
+        Macro("TestStudentCorr",
+              fmt_float(100 * mean([x["macro_a"] for x in x_list]), 2), crel,
+              "mean of variants.corrupted.macro_a over the seeds x 100"
+              + also, topic),
+        Macro("TestStudentCleanSd",
+              fmt_float(100 * make_tables._sd(
+                  [c["macro_a"] for c in c_list]), 2), crel,
+              "population sd of variants.clean.macro_a over the seeds x 100 "
+              "(make_tables._sd)" + also, topic),
+        Macro("TestStudentCorrSd",
+              fmt_float(100 * make_tables._sd(
+                  [x["macro_a"] for x in x_list]), 2), crel,
+              "population sd of variants.corrupted.macro_a over the seeds "
+              "x 100 (make_tables._sd)" + also, topic),
+        Macro("TestCleanDiffMean",
+              fmt_signed(100 * mean([c["point"] for c in c_list]), 2), crel,
+              "mean of variants.clean.point over the seeds x 100" + also,
+              topic),
+        Macro("TestCorrDiffMean",
+              fmt_signed(100 * mean([x["point"] for x in x_list]), 2), crel,
+              "mean of variants.corrupted.point over the seeds x 100"
+              + also, topic),
+        Macro("TestCleanLoMin",
+              fmt_signed(100 * min(c["ci_low"] for c in c_list), 2), crel,
+              "lowest variants.clean.ci_low over the seeds x 100" + also,
+              topic),
+        Macro("TestCleanHiMax",
+              fmt_signed(100 * max(c["ci_high"] for c in c_list), 2), crel,
+              "highest variants.clean.ci_high over the seeds x 100" + also,
+              topic),
+        Macro("TestCorrLoMin",
+              fmt_signed(100 * min(x["ci_low"] for x in x_list), 2), crel,
+              "lowest variants.corrupted.ci_low over the seeds x 100"
+              + also, topic),
+        Macro("TestCorrHiMax",
+              fmt_signed(100 * max(x["ci_high"] for x in x_list), 2), crel,
+              "highest variants.corrupted.ci_high over the seeds x 100"
+              + also, topic),
+    ]
+
+    # ---- the tools, over the three tools-gate files ----------------------
+    per_file = []            # per seed: {system id: row}
+    for k in ks:
+        g = gates[k]
+        gpath = root / g["rel"]
+        rows = g["doc"].get("rows")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError(f"{g['rel']}: no rows in the tools-gate file "
+                             "(expected the output of "
+                             "scripts/final_eval/tools_gate.py)")
+        per = {}
+        for row in rows:
+            if "error" in row:
+                raise ValueError(f"{g['rel']}: the tools gate holds an "
+                                  f"error row for {row.get('tool')!r}: "
+                                  + str(row.get("error"))[:200])
+            sid = _field(row, "tool", gpath, "tools-gate row")
+            for v in ("clean", "corrupted"):
+                _field(row, v, gpath, f"the tools-gate row of {sid}")
+            per[sid] = row
+        per_file.append(per)
+    base = per_file[0]
+    for k, per in zip(ks[1:], per_file[1:]):
+        if set(per) != set(base):
+            raise ValueError(
+                f"{gates[k]['rel']}: covers the tools "
+                f"{sorted(set(per) ^ set(base))} differently than "
+                f"{gates[ks[0]]['rel']}; every gate file must compare the "
+                "same tools")
+    tools = list(base)       # the first gate file's row order
+    labels = _tool_display_labels(root)
+
+    def display(sid: str) -> str:
+        return labels.get(sid, sid)      # the tables' own fallback
+
+    def tv(sid: str, variant: str, key: str) -> list:
+        """One field of one tool's variant, over the gate files."""
+        return [per_file[i][sid][variant][key] for i in range(len(ks))]
+
+    def beat(variant: str) -> list[str]:
+        """The tools the student beats on that variant in every seed."""
+        return [t for t in tools
+                if all(v > 0.0 for v in tv(t, variant, "ci_low"))]
+
+    def lose(variant: str) -> list[str]:
+        """The tools the student loses to on that variant in any seed."""
+        return [t for t in tools
+                if any(v < 0.0 for v in tv(t, variant, "ci_high"))]
+
+    ties = [t for t in tools
+            if any(lo <= 0.0 <= hi for lo, hi in zip(tv(t, "clean", "ci_low"),
+                                                    tv(t, "clean", "ci_high")))]
+    grel = str(gates[ks[0]]["rel"])
+    galso = " (also " + ", ".join(_final_gate_rel(k).name
+                                  for k in ks[1:]) + ")"
+    out += [
+        Macro("TestToolsCount", str(len(tools)), grel,
+              "number of tools in the tools-gate files" + galso, topic),
+        Macro("TestToolsBeatClean", str(len(beat("clean"))), grel,
+              "tools whose clean ci_low is above 0 in every seed" + galso,
+              topic),
+        Macro("TestToolsBeatCorr", str(len(beat("corrupted"))), grel,
+              "tools whose corrupted ci_low is above 0 in every seed"
+              + galso, topic),
+        Macro("TestToolsLoseClean", str(len(lose("clean"))), grel,
+              "tools whose clean ci_high is below 0 in any seed" + galso,
+              topic),
+        Macro("TestToolsLoseCorr", str(len(lose("corrupted"))), grel,
+              "tools whose corrupted ci_high is below 0 in any seed"
+              + galso, topic),
+        Macro("TestToolsTieCleanNames",
+              _and_list([display(t) for t in ties]) if ties else "none",
+              grel, "display names of the tools whose clean CI contains 0 "
+              "in at least one seed" + galso, topic),
+        Macro("TestToolsLoseCorrNames",
+              _and_list([display(t) for t in lose("corrupted")])
+              if lose("corrupted") else "none",
+              grel, "display names of the tools the student loses to on "
+              "corrupted text in any seed" + galso, topic),
+    ]
+
+    # the best tool by clean macro F1 (its macro_b is the same value in
+    # every seed: the tools' cells are shared across the seeds)
+    best = max(tools, key=lambda t: mean(tv(t, "clean", "macro_b")))
+    b_macro = tv(best, "clean", "macro_b")
+    if max(b_macro) - min(b_macro) > 1e-12:
+        raise ValueError(f"final test: the best tool {best!r} has different "
+                         f"clean macro F1 across the gate files: {b_macro}")
+
+    def n_langs_of(row: dict) -> int:
+        return int(row.get("n_langs", len(row.get("langs") or [])))
+
+    out += [
+        Macro("TestBestTool", display(best), grel,
+              "the tool with the highest mean clean macro_b over the seeds"
+              + galso, topic),
+        Macro("TestBestToolClean", fmt_float(100 * mean(b_macro), 2), grel,
+              "that tool's clean macro_b x 100" + galso, topic),
+        Macro("TestBestToolDiffMean",
+              fmt_signed(100 * mean(tv(best, "clean", "point")), 2), grel,
+              "mean of that tool's clean point over the seeds x 100"
+              + galso, topic),
+        Macro("TestBestToolLoMin",
+              fmt_signed(100 * min(tv(best, "clean", "ci_low")), 2), grel,
+              "lowest of that tool's clean ci_low over the seeds x 100"
+              + galso, topic),
+        Macro("TestBestToolHiMax",
+              fmt_signed(100 * max(tv(best, "clean", "ci_high")), 2), grel,
+              "highest of that tool's clean ci_high over the seeds x 100"
+              + galso, topic),
+        Macro("TestBestToolLangs", str(n_langs_of(base[best])), grel,
+              "that tool's n_langs" + galso, topic),
+    ]
+    anyseg = next((t for t in tools
+                   if tuple(t.split(":")[:2]) == ANYSEG_ID), None)
+    if anyseg is not None:
+        out += [
+            Macro("TestAnysegDiffMean",
+                  fmt_signed(100 * mean(tv(anyseg, "clean", "point")), 2),
+                  grel, "mean of anySeg's clean point over the seeds x 100"
+                  + galso, topic),
+            Macro("TestAnysegLoMin",
+                  fmt_signed(100 * min(tv(anyseg, "clean", "ci_low")), 2),
+                  grel, "lowest of anySeg's clean ci_low over the seeds "
+                  "x 100" + galso, topic),
+            Macro("TestAnysegHiMax",
+                  fmt_signed(100 * max(tv(anyseg, "clean", "ci_high")), 2),
+                  grel, "highest of anySeg's clean ci_high over the seeds "
+                  "x 100" + galso, topic),
+            Macro("TestAnysegLangs", str(n_langs_of(base[anyseg])), grel,
+                  "anySeg's n_langs" + galso, topic),
+        ]
+    return out
+
+
 def collect_macros(sources: Sources) -> list[Macro]:
     macros: list[Macro] = []
     root = sources.root
@@ -769,6 +1096,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += phase2_data_macros(root)
     macros += recipe_macros(root)
     macros += phase1_ablation_macros(root)
+    macros += final_test_macros(root)
 
     seen: set[str] = set()
     for macro in macros:
