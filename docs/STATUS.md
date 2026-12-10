@@ -44,6 +44,32 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Final test evaluation complete (11:49 UTC, 10 Dec).** `final_chain.sh`
+finished all three seeds by 11:46 (TEST_ACCESS A13, 632 logged cells per
+seed, each run once). Against SaT, 81 languages:
+
+| Seed | Clean | Corrupted |
+|---|---|---|
+| s0 | -9.17 [-9.32, -9.01] | -20.58 [-20.83, -20.33] |
+| s1 | -9.83 [-9.98, -9.67] | -20.41 [-20.64, -20.17] |
+| s2 | -9.33 [-9.48, -9.18] | -20.85 [-21.12, -20.58] |
+
+Seed means: 82.03 clean and 44.72 corrupted, against SaT's 91.47 and
+65.33. In every seed, on clean text, the student beats 7 of the 14
+tools (blingfire, nnsplit, PySBD, segtok, spaCy sentencizer, spaCy
+xx_sent_ud, syntok) and loses to 6 (Ersatz, Punkt, razdel, spaCy senter,
+Stanza, UDPipe). anySeg is a loss in s0 and s1 and a tie in s2
+([-1.54, +0.03]). On corrupted text it beats all 14 tools except
+nnsplit. Owner item 8 is updated.
+
+Next:
+- timing: `int8_speed.sh`, then `frontier_t1_edge2.sh`;
+- the paper freeze: final tables, figure and macros (final config), the
+  three-seed text, a compile, the number check and the tests;
+- then review round 2 (Vibe, GLM: a model family different from round
+  1's Mistral and from the lead);
+- the stride check and the remaining D40/D41 ablations run meanwhile.
+
 **Option-A condition fails for the final student; owner asked (11:20 UTC, 10 Dec).**
 - The finding: the owner's option-A rule (item 7: clearly more accurate
   on clean text than the best fast tool, Punkt) was met by the
