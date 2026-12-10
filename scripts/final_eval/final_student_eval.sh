@@ -27,6 +27,9 @@ LANGS=$(PYTHONPATH=src .venv/bin/python -c "from microsplit import final_eval as
 SLANGS=$(.venv/bin/python scripts/student/benchmark_langs.py --what all --devsets-root data/sateval/devsets)
 L=results/final/final_student_eval.log
 mkdir -p results/phase2/exports results/final/compare
+# number of languages with a done line for this export (0 if none; set -e
+# safe: grep -c exits 1 on no match, sort exits 2 on a missing file)
+done_count() { { sort -u results/final/par_eval_final$1.log.done 2>/dev/null || true; } | grep -c "\"bytestudent:$2 " || true; }
 pause() { while [ -f $S/STOP_ACCURACY ] || pgrep -f 'cache/scratch/paper_timing.sh' >/dev/null; do sleep 60; done; }
 for s in "$@"; do
   N=p2-$V-t3l-s$s
@@ -49,12 +52,12 @@ EOF
   # done line (a timing block's stop file makes par_eval return early)
   NL=$(echo $LANGS | wc -w)
   for attempt in 1 2 3 4 5 6; do
-    have=$(sort -u results/final/par_eval_final$s.log.done 2>/dev/null | grep -c "\"bytestudent:$E ")
+    have=$(done_count "$s" "$E")
     [ "$have" -ge "$NL" ] && break
     pause
     bash scripts/final_eval/par_eval.sh test "clean corrupted" 2 final$s "bytestudent:$E" >> $L 2>&1
   done
-  have=$(sort -u results/final/par_eval_final$s.log.done 2>/dev/null | grep -c "\"bytestudent:$E ")
+  have=$(done_count "$s" "$E")
   [ "$have" -ge "$NL" ] || { echo "=== $N main cells incomplete ($have/$NL); stop" >> $L; exit 1; }
   for task in sepp tweets; do
     pause
