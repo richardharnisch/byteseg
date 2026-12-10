@@ -1,19 +1,15 @@
 \section{Introduction}
 
-Sentence segmentation comes first in most text pipelines: machine
-translation, retrieval, summarization and corpus construction all split
-their input into sentences before doing anything else. Rule-based
-segmenters are fast but rely on punctuation and casing, so they miss
-boundaries in speech transcripts, user-generated text and other input
-that lacks them. SaT
-\citep{frohmann-etal-2024-segment} removes that dependence: an XLM-R-based
-subword model trained to find sentence boundaries with and without
-punctuation, in \SatNumLanguages{} languages. It is accurate and slow. At its default
-settings SaT scores every token in up to eight overlapping windows of 512
-tokens, and its recommended three-layer model segments only
+Machine translation, retrieval and corpus construction split their
+input into sentences first. Rule-based segmenters are fast but rely on
+punctuation and casing, so they miss boundaries in transcripts and
+user-generated text. SaT \citep{frohmann-etal-2024-segment}, an
+XLM-R-based subword model trained to find boundaries with and without
+punctuation in \SatNumLanguages{} languages, is accurate without them,
+but slow.
+At its default settings it scores every token in up to eight overlapping
+windows, and its recommended three-layer model segments
 \SatDefaultOneThreadCps{} characters per second on one CPU thread.
-Corpora of billions of characters either pay that cost or fall back to
-rules.
 
 Much of that cost can be removed without changing the model: with a
 stride of 256 tokens instead of 64, 8-bit weights and batched inference,
@@ -53,10 +49,8 @@ Targets from the twelve-layer sat-12l-sm, a wider network and a table
 twice as large each changed clean F1 by less than half a point
 (\S\ref{sec:analysis}).
 
-Our contributions are (1)~a byte-level student whose training carries
-the teacher's clean-text decisions over to corrupted views of the text;
-(2)~a comparison with an optimized SaT and fourteen common segmenters
-under one speed protocol, with paired confidence intervals; (3)~evidence
-that within a tenfold speed target, memory reached by lookup moves
-accuracy far more than a stronger teacher or a wider network; and (4)~the
-model, a package and a reproduction command, released upon publication.
+We contribute the student and its recipe, a comparison with an
+optimized SaT and fourteen common segmenters under one speed protocol
+with paired confidence intervals, the evidence on lookup capacity, and
+the model, a package and a reproduction command, released upon
+publication.

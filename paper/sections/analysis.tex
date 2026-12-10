@@ -2,17 +2,14 @@
 \label{sec:analysis}
 
 \paragraph{Why bytes.}
-Our first students kept SaT's subword tokenizer and put a smaller
-transformer on top of it. A student of four layers and width 256 with
-8-bit weights segments \SubwordStudentOneThreadCps{} characters per second
-on one thread, \SubwordSpeedupOverSat{} times the optimized SaT
-(\SatQuantOneThreadCps{}). The tokenizer with its offset mapping runs at
-\SubwordTokenizerOneThreadCps{} characters per second on its own, so it
-takes \SubwordTokenizerSharePct{}\% of the student's time; the rest is the
-transformer over the tokens, which is what makes this student slow; we
-did not try smaller subword students. The byte student instead spends
-\RecipeMacs{} multiply-accumulates per byte in its convolutions, and its
-table lookups add none.
+Our first students kept SaT's subword tokenizer under a smaller
+transformer. With four layers of width 256 and 8-bit weights, one
+segments \SubwordStudentOneThreadCps{} characters per second on one thread,
+\SubwordSpeedupOverSat{} times the optimized SaT; the tokenizer takes
+\SubwordTokenizerSharePct{}\% of that time and the transformer the rest.
+We did not try smaller subword students. The byte student spends
+\RecipeMacs{} multiply-accumulates per byte, and its table lookups add
+none.
 % TODO(results): the byte student's share of time in the model vs
 % pre/post-processing.
 
@@ -22,9 +19,9 @@ table lookups add none.
 
 \paragraph{What closes the gap.}
 On the \DevNumLangs{} development languages of our first training round,
-with each student at the threshold our selection rule picks for it
-(\S\ref{sec:setup}) and SaT at its library threshold, sat-3l-sm scores \DevSatClean{} F1 on clean text and
-\DevSatNoisy{} on text without punctuation, and the byte student alone
+each student at the threshold of our selection rule (\S\ref{sec:setup}),
+sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
+text without punctuation, and the byte student alone
 \DevBaseClean{} and \DevBaseNoisy{}. Against this student, paired over the
 same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
 points on clean text (95\% CI \DevHashGainCleanLo{} to

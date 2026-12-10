@@ -1,11 +1,10 @@
 \section{Conclusion}
 We distilled SaT into a byte-level student that segments text
 \StudentSpeedupOneThread{} times as fast as an optimized SaT on one CPU
-thread. Within the computation a tenfold speed target allows, a table of
-hashed byte $n$-gram embeddings moved accuracy far more than a stronger
-teacher, a wider network or a larger table. The
-student does not reach SaT's accuracy, especially on text without
-punctuation, so it suits pipelines that would otherwise use a fast
-rule-based tool, not those that need SaT's quality.
+thread. Within that speed target, a table of hashed byte $n$-gram
+embeddings moved accuracy far more than a stronger teacher, a wider
+network or a larger table. The student does not reach SaT's accuracy,
+least of all without punctuation, so it suits pipelines that would
+otherwise use a fast rule-based tool.
 % TODO(results): one sentence with the test numbers (gap to SaT; the
 % fast tools), as macros.

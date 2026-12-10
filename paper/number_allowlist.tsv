@@ -2,7 +2,6 @@ literal	file	reason	source
 0.5	paper/sections/intro.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	PLAN.md line 18 (non-inferiority definition)
 1.0	paper/sections/intro.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	PLAN.md line 19
 256	paper/sections/intro.tex	SaT stride value discussed in the frontier comparison (protocol constant)	scripts/speed2/run_timing.py (stride grid, line 167)
-512	paper/sections/intro.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
 64	paper/sections/intro.tex	SaT default stride; stride-grid value (protocol constant)	scripts/speed2/run_timing.py (stride grid); src/microsplit/fastinfer.py
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
@@ -47,7 +46,3 @@ literal	file	reason	source
 95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 6	paper/sections/appendix.tex	GPU memory of the training GPU, "6\,GB" (hardware fact, not a measurement)	docs/STATUS.md D5 (desktop GTX 1660 SUPER, 6 GB; nvidia-smi 6144 MiB)
 2	paper/sections/method.tex	base of the power-of-two table size $B=2^{k}$ (notation; the exponent is the macro HashBucketsLog)	scripts/paper/make_numbers.py recipe_macros
-1	paper/sections/intro.tex	enumeration label (1) of the contribution list (not a number)	paper/sections/intro.tex
-2	paper/sections/intro.tex	enumeration label (2) of the contribution list (not a number)	paper/sections/intro.tex
-3	paper/sections/intro.tex	enumeration label (3) of the contribution list (not a number)	paper/sections/intro.tex
-4	paper/sections/intro.tex	enumeration label (4) of the contribution list (not a number)	paper/sections/intro.tex
