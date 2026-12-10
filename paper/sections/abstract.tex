@@ -14,9 +14,10 @@ punctuation and casing, against SaT's \TestSatClean{} and
 \TestSatCorr{}. Its clean F1 is within \TestOneLCleanAbsMax{} points of
 SaT's smallest model, and without punctuation it is more accurate, at
 \StudentSpeedupOverOneLOneThread{} times that model's speed. It is more
-accurate on clean text than
-\TestToolsBeatClean{} of \TestToolsCount{} common segmenters, and without
-punctuation only \TestToolsLoseCorrNames{} is more accurate. Of the
+accurate on clean text than \TestToolsBeatClean{} of \TestToolsCount{}
+common segmenters (\TestToolsBeatCleanComparable{} of the
+\TestToolsComparableCount{} not trained on the test treebanks), and
+without punctuation only \TestToolsLoseCorrNames{} is more accurate. Of the
 changes we tried within the speed target, the table moved development F1
 most, by \DevHashGainClean{} points on clean and \DevHashGainNoisy{} on
 unpunctuated text.

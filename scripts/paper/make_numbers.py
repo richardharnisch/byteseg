@@ -1015,6 +1015,28 @@ def _tool_display_labels(root: Path) -> dict[str, str]:
     return make_tables.table_config(config, "tools").get("labels", {})
 
 
+def _contaminated_tools(root: Path, tools: list, base: dict) -> set:
+    """The tools whose cell records carry make_tables' contamination note
+    (trained on the test treebanks) on any of their gate languages; the
+    same rule as the tools table's dagger. Tools without cell records
+    (synthetic trees) count as not contaminated."""
+    import make_tables  # noqa: E402
+    rel = make_tables.CONFIG_OF_SPLIT["test"]
+    config = make_tables.load_config(root / rel)["config"]
+    if "inputs" not in config:        # a minimal (synthetic) control file
+        return set()
+    inputs = make_tables.resolve_inputs(config, root)
+    out = set()
+    for tool in tools:
+        for lang in base[tool].get("langs") or []:
+            doc = inputs.contamination_cell(tool, lang)
+            if doc is not None and make_tables.CONTAMINATION_MARKER in \
+                    doc.get("contamination", ""):
+                out.add(tool)
+                break
+    return out
+
+
 def final_test_macros(root: Path) -> list[Macro]:
     """The final students' test evaluation (one logged run per seed,
     scripts/final_eval/final_student_eval.sh): per seed the clean and
@@ -1071,7 +1093,7 @@ def final_test_macros(root: Path) -> list[Macro]:
                   rel, "variants.corrupted.ci_low x 100", topic),
             Macro(f"TestSeed{w}CorrHi", fmt_signed(100 * x["ci_high"], 2),
                   rel, "variants.corrupted.ci_high x 100", topic),
-            Macro(f"TestSeed{w}Thr", fmt_float(s["thr"], 2), erel,
+            Macro(f"TestSeed{w}Thr", fmt_fixed(s["thr"], 2), erel,
                   "threshold (the D35 rule, fixed on dev)", topic),
         ]
     if len(seeds) < 3:
@@ -1254,6 +1276,25 @@ def final_test_macros(root: Path) -> list[Macro]:
     # the range of the seed-mean clean differences to the tools the
     # student loses to, and the smallest seed-mean corrupted margin over
     # the tools it beats there in every seed (emitted only when non-empty)
+    # the tools trained on the test treebanks (the tools table's dagger:
+    # make_tables' contamination note in the tools' cell records); the
+    # clean-text wins and losses among the other tools (review round 2, M3)
+    contaminated = _contaminated_tools(root, tools, base)
+    comparable = [t for t in tools if t not in contaminated]
+    out += [
+        Macro("TestToolsComparableCount", str(len(comparable)), grel,
+              "tools without the test-treebank contamination note in their "
+              "cell records (make_tables.CONTAMINATION_MARKER)" + galso,
+              topic),
+        Macro("TestToolsBeatCleanComparable",
+              str(len([t for t in beat("clean") if t in comparable])), grel,
+              "of those, the tools whose clean ci_low is above 0 in every "
+              "seed" + galso, topic),
+        Macro("TestToolsLoseCleanComparable",
+              str(len([t for t in lose("clean") if t in comparable])), grel,
+              "of those, the tools whose clean ci_high is below 0 in any "
+              "seed" + galso, topic),
+    ]
     # unsigned magnitudes ("less accurate by 1.24 to 3.91 points", "beats
     # them by at least 37.95 points"): a signed macro after "less accurate
     # by" would read as a double negative

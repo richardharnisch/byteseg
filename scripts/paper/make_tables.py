@@ -976,7 +976,8 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         f"minus {tex_escape(ref['label'])}, 95\\% CI of a paired block "
         "bootstrap; mean and sd over the seeds. Throughput: end-to-end "
         f"characters per second (median); $\\times$: speed-up over "
-        f"{tex_escape(spd['label'])} at the same thread count; --: not "
+        f"{tex_escape(spd['label'])} at the same thread count, for the "
+        "timed seeds (the mean row's throughput is theirs); --: not "
         "applicable or not timed." + partial_text + "}",
         "\\label{tab:main}",
         "\\end{table*}",
@@ -1612,7 +1613,9 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "computed from the macro values of the same paired-bootstrap "
         "comparisons against the SaT accuracy reference; negative "
         "differences are worse. The corrupted variant is the "
-        f"{corrupted} build. " + ci_sentence
+        + ("development build of the corrupted benchmark (sacremoses "
+           "without HTML escaping, named sacrene). " if corrupted == "sacrene"
+           else f"{corrupted} build. ") + ci_sentence
         + (" A dagger marks a partial comparison (compare.py "
            "--allow-partial)." if any_partial else "")
         + "}",

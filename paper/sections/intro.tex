@@ -17,8 +17,6 @@ the three-layer model segments \SatQuantOneThreadCps{} characters per
 second on one thread, \SatOptSpeedupOverDefault{} times its library
 default. A speed-up is only meaningful against this optimized SaT, so all
 our comparisons use it (\S\ref{sec:setup}).
-% TODO(results): stride-64 vs stride-256 F1 of sat-3l-sm on dev (the D29
-% stride check), as macros.
 
 We set out to match sat-3l-sm at ten times its optimized speed, with
 equal accuracy defined as non-inferiority: the lower bound of the 95\%

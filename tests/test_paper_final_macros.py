@@ -80,7 +80,7 @@ EXPECTED = {
     "TestSeedOneCleanDiff": "$-$2.00", "TestSeedOneCleanLo": "$-$2.50",
     "TestSeedOneCleanHi": "$-$1.50", "TestSeedOneCorrDiff": "$-$4.00",
     "TestSeedOneCorrLo": "$-$5.00", "TestSeedOneCorrHi": "$-$3.00",
-    "TestSeedOneThr": "0.3",
+    "TestSeedOneThr": "0.30",
     "TestSeedTwoClean": "90.00", "TestSeedTwoCorr": "76.00",
     "TestSeedTwoCleanDiff": "$-$3.00", "TestSeedTwoCleanLo": "$-$3.50",
     "TestSeedTwoCleanHi": "$-$2.50", "TestSeedTwoCorrDiff": "$-$5.00",
@@ -102,6 +102,9 @@ EXPECTED = {
     "TestToolsBeatCleanNames": "Punkt and Syntok",
     "TestToolsLoseCleanNames": "none",
     "TestToolsBeatCorrMarginMin": "2",
+    # no cell records in the synthetic tree: no tool is marked contaminated
+    "TestToolsComparableCount": "3", "TestToolsBeatCleanComparable": "2",
+    "TestToolsLoseCleanComparable": "0",
     "TestBestTool": "Punkt", "TestBestToolClean": "70.00",
     "TestBestToolDiffMean": "$+$16.00", "TestBestToolLoMin": "$+$10.00",
     "TestBestToolHiMax": "$+$22.00", "TestBestToolLangs": "81",

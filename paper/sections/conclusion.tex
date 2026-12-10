@@ -1,6 +1,7 @@
 \section{Conclusion}
 We distilled SaT into a byte-level student that segments text
 \StudentSpeedupOneThread{} times as fast as an optimized SaT on one CPU
-thread; lookup memory moved its accuracy most. It stays far below SaT,
-but beats every common segmenter except \TestToolsLoseCorrNames{} on
+thread; lookup memory moved its accuracy most. It stays far below SaT and
+loses to \TestToolsLoseClean{} of the \TestToolsCount{} common segmenters on
+clean text, but beats all except \TestToolsLoseCorrNames{} on
 unpunctuated text.

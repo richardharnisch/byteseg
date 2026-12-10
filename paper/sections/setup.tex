@@ -23,7 +23,8 @@ data.
 Every model uses one decision threshold for all corpora: 0.25 for SaT,
 as in its library, and for the student the value on a grid of steps of
 0.05 that maximizes the mean of its clean and corrupted macro F1 on
-development data, chosen for each seed before its test run. All
+development data, chosen for each seed before its test run
+(\TestSeedZeroThr, \TestSeedOneThr{} and \TestSeedTwoThr). All
 selection uses development data only: a mirror of the benchmark built by
 the same scripts from the development splits, from which every sentence
 that also occurs in a test set is removed. Each final configuration was

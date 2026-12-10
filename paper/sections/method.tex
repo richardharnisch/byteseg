@@ -3,8 +3,8 @@
 
 \paragraph{Teacher and targets.}
 The teacher, sat-3l-sm at a stride of 256 tokens, runs through our
-batched ONNX pipeline, which returns the same boundaries as the
-reference library, and gives a boundary probability for every character
+batched ONNX pipeline, which in our equivalence tests returns the
+reference library's boundaries at the same stride, and gives a boundary probability for every character
 of the \emph{clean} training text. The student is trained on the clean
 text and on corrupted views of it that remove punctuation, casing or
 both, including the corruption of SaT's benchmark: Moses tokenization

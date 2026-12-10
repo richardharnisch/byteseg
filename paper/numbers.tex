@@ -265,7 +265,7 @@
 \newcommand{\TestSeedZeroCorrDiff}{$-$20.58} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.point x 100 (student minus SaT)
 \newcommand{\TestSeedZeroCorrLo}{$-$20.83} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
 \newcommand{\TestSeedZeroCorrHi}{$-$20.33} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
-\newcommand{\TestSeedZeroThr}{0.2} % results/phase2/exports/p2-hash-t3l-s0/student.json: threshold (the D35 rule, fixed on dev)
+\newcommand{\TestSeedZeroThr}{0.20} % results/phase2/exports/p2-hash-t3l-s0/student.json: threshold (the D35 rule, fixed on dev)
 \newcommand{\TestSeedOneClean}{81.64} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
 \newcommand{\TestSeedOneCorr}{44.93} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_a x 100
 \newcommand{\TestSeedOneCleanDiff}{$-$9.83} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.point x 100 (student minus SaT)
@@ -283,7 +283,7 @@
 \newcommand{\TestSeedTwoCorrDiff}{$-$20.85} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.point x 100 (student minus SaT)
 \newcommand{\TestSeedTwoCorrLo}{$-$21.12} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
 \newcommand{\TestSeedTwoCorrHi}{$-$20.58} % results/final/compare/p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
-\newcommand{\TestSeedTwoThr}{0.2} % results/phase2/exports/p2-hash-t3l-s2/student.json: threshold (the D35 rule, fixed on dev)
+\newcommand{\TestSeedTwoThr}{0.20} % results/phase2/exports/p2-hash-t3l-s2/student.json: threshold (the D35 rule, fixed on dev)
 \newcommand{\TestNumLangs}{81} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: distinct languages in variants.clean.cells (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
 \newcommand{\TestSatClean}{91.47} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.macro_b x 100 (fastsat sat-3l-sm s256 fp32) (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
 \newcommand{\TestSatCorr}{65.33} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_b x 100 (also p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json, p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json)
@@ -306,6 +306,9 @@
 \newcommand{\TestToolsLoseCorrNames}{NNSplit} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools the student loses to on corrupted text in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
 \newcommand{\TestToolsBeatCleanNames}{Blingfire, NNSplit, PySBD, Segtok, spaCy sentencizer, spaCy xx\_sent\_ud and Syntok} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools whose clean ci_low is above 0 in every seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
 \newcommand{\TestToolsLoseCleanNames}{anySeg, Ersatz, Punkt, Razdel, spaCy senter, Stanza and UDPipe} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: display names of the tools whose clean ci_high is below 0 in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsComparableCount}{10} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: tools without the test-treebank contamination note in their cell records (make_tables.CONTAMINATION_MARKER) (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsBeatCleanComparable}{6} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: of those, the tools whose clean ci_low is above 0 in every seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
+\newcommand{\TestToolsLoseCleanComparable}{4} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: of those, the tools whose clean ci_high is below 0 in any seed (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
 \newcommand{\TestToolsLoseCleanGapMin}{1.24} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: smallest deficit: -(max over the clean-losing tools of the seed-mean clean point) x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
 \newcommand{\TestToolsLoseCleanGapMax}{3.91} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: largest deficit: -(min over the clean-losing tools of the seed-mean clean point) x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
 \newcommand{\TestToolsBeatCorrMarginMin}{37.48} % results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json: min over the tools beaten on corrupted text in every seed of the seed-mean corrupted point x 100 (also p2-hash-t3l-s1__tools_gate.json, p2-hash-t3l-s2__tools_gate.json)
