@@ -8,8 +8,9 @@ protocol were fixed beforehand, and nothing was selected on test, but the
 claim itself was chosen knowing the results. The frontier is over the
 \ParetoSystemsCount{} systems we measured, on one laptop CPU and one
 thread. We did not measure WtP \citep{minixhofer-etal-2023-wheres}, SaT's
-predecessor for text without punctuation, whose smaller character models
-might lie near the student. Another segmenter or hardware could move the
+character-level predecessor; SaT's authors report SaT as about three
+times faster on a GPU \citep{frohmann-etal-2024-segment}, but we have no
+CPU measurement of it. Another segmenter or hardware could move the
 frontier, and so could running several single-threaded tool processes
 side by side; no tool was timed on four threads. SaT's twelve-layer model and
 its library default (stride 64) are not in the comparison: both are
