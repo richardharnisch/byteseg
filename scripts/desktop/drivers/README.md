@@ -19,3 +19,4 @@ result.
 | `hash_train*.sh`, `hash2_train.sh`, `w120_train.sh` | Phase-1 variant students (D34 (c), D36) |
 | `g1_fast.sh`, `diag_thr.sh`, `par_eval_desk.sh` | dev G1 compare, threshold diagnostic, desktop dev evaluation |
 | `mem_watchdog.sh`, `p1_markers_invalidate.sh` | desktop memory guard; marker reset after the Czech glob fix |
+| `abl_train.sh`, `deploy_abl.sh` | D40/D41 ablations and seed replicates on the 20 Phase-1 languages (worktree `/home/richard/sat-cascade-abl`; deployed from codeserver by `deploy_abl.sh`), plus byte-4x-t12l at its D35-rule threshold |

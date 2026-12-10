@@ -32,6 +32,21 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**Desktop restart (00:45 UTC, 10 Dec).** The desktop's WSL restarted at
+about 00:13 UTC. That was not sleep: the uptime reset. The labeller
+(`p2_label_t.sh`, 55 of 81 languages done) and `seq_p2.sh` were gone. The
+lead relaunched both at 00:43 UTC with the same arguments; labelling is
+resumable per unit. The relaunch lines are logged in
+`results/phase1/logs/seq_after_leg2.log` and
+`results/phase2/logs/seq_p2.log`. The D40/D41 driver `abl_train.sh` was
+deployed at 00:38 UTC to the worktree `/home/richard/sat-cascade-abl`
+(`64e58d5`; committed as `scripts/desktop/drivers/abl_train.sh`). Its first
+byte-4x-t12l part scored the D35 copy at the exported threshold 0.6:
+apply_threshold.py refused the copy, but the script went on. Those cells
+and that compare were moved aside as `*.invalid-<time>` on the desktop.
+The script was fixed to use rethreshold_copy.py (threshold 0.15) and
+relaunched at 00:45 UTC.
+
 **D41 (23:25 UTC, 9 Dec, after paper review P1 and before any of the
 results it names): how the Phase-1 evidence is reported.** Review P1
 (`docs/reviews/paper/2026-12-09_P1_round1.md`) found that the Phase-1
