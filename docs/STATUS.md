@@ -1749,10 +1749,11 @@ total reaches USD 200; then ask the owner.
 | q29-memmap-corpus | 2026-12-08 21:20 | Q29 the byte trainer's corpus on disk (memmapped flat arrays, `lmask` derived from `enc`, cache manifest incl. the Moses backend, atomic writes), bitwise-equal batches to the in-memory corpus, RSS and steps/s measurements; for Phase 2 (81 languages x 20M chars about 8.7 GB of arrays in RAM, desktop 7.6 GB) (max-price 7) | finished; accepted `cf06d83` | 1.94 |
 | q36-ablation-flags | 2026-12-09 23:04 | Q36 trainer flags `--target-mode`, `--data-fraction` (D40) | finished, accepted (`9caa0d9`; 85 tests re-run by the lead) | 1.44 |
 | p1-paper-review | 2026-12-09 23:07 | P1 paper review round 1 (Mistral Large 4, thinking high) on `8354858` | finished, filed (`bbabd67`, `docs/reviews/paper/2026-12-09_P1_round1.md`) | 0.39 |
-| q37-tables-real | 2026-12-09 23:09 | Q37 tables and figure from real result files (preview/final configs) | running | |
+| q37-tables-real | 2026-12-09 23:09 | Q37 tables and figure from real result files (preview/final configs) | price limit (155 steps): generator, configs and preview tables done (checked by the lead), 5 new tests failing; continued as q37b | 6.04 |
 | q36b-view-filter | 2026-12-09 23:52 | Q36b trainer flags `--view-filter`, `--train-seed` (D40, D41) | running | |
 | q38-reproduce | 2026-12-09 23:52 | Q38 one-command reproduction from a released model (`reproduce.sh`), dev-tested | running | |
-| **December total** | | | | **115.94** |
+| q37b-tables-finish | 2026-12-10 00:15 | Q37b finish q37: 5 failing tests, SYNTHETIC check (P1 M7), secondary and D41 ablation rows | running | |
+| **December total** | | | | **121.98** |
 
 Not listed: Vibe smoke probes `smoke-1` to `smoke-3` (07:25 to 07:40 UTC),
 USD 0.006 together. Cross-check 17:21 UTC: the sum of `cost_usd` over all
