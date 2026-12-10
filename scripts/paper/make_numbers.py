@@ -802,7 +802,49 @@ ABLATION_PAIRS = {
     "RepHashGainOne": ("rep-hash-s1", "rep-base-s1"),
     "RepHashGainTwo": ("rep-hash-s2", "rep-base-s2"),
     "IntEightDev": ("p2-hash-t3l-s0-int8", "p2-hash-t3l-s0"),
+    # the final 81-language seed-0 student against the 20-language hash
+    # student on the 20 dev languages: what covering 81 languages costs
+    "CoverageDev": ("p2-hash-t3l-s0-dev20", "byte-4x-hash-t3l-d35"),
 }
+
+
+DEEP_EXPORT = Path("results/phase1/diag/abl_exports/abl-deep/student.json")
+WIDE_EXPORT = Path("results/phase1/diag/exports/byte-w120-t3l-d35/student.json")
+
+
+def _res_macs(arch: dict) -> int:
+    """byte_student.per_byte_macs for variant res: d*w + n_blocks*3*w^2 + w."""
+    w, d = int(arch["width"]), int(arch["dim"])
+    return d * w + len(arch["dilations"]) * 3 * w * w + w
+
+
+def deep_cost_macros(root: Path) -> list[Macro]:
+    """The deeper, narrower ablation (abl-deep) against the width-120
+    network it is compared with: blocks, width and the MAC difference."""
+    topic = "Ablations (dev)"
+    if not (root / DEEP_EXPORT).is_file():
+        print(f"{DEEP_EXPORT}: missing; no abl-deep cost macros",
+              file=sys.stderr)
+        return []
+    deep = _field(_read_json(root / DEEP_EXPORT), "arch", root / DEEP_EXPORT,
+                  "student.json")
+    wide = _field(_read_json(root / WIDE_EXPORT), "arch", root / WIDE_EXPORT,
+                  "student.json")
+    if deep.get("hash_orders") or wide.get("hash_orders"):
+        raise ValueError("abl-deep cost: both networks must be without table")
+    md, mw = _res_macs(deep), _res_macs(wide)
+    src = str(DEEP_EXPORT)
+    return [
+        Macro("AblDeepBlocks", str(len(deep["dilations"])), src,
+              "len(arch.dilations)", topic),
+        Macro("AblDeepWidth", str(int(deep["width"])), src, "arch.width",
+              topic),
+        Macro("WideBlocks", str(len(wide["dilations"])), str(WIDE_EXPORT),
+              "len(arch.dilations)", topic),
+        Macro("AblDeepMacPct", fmt_signed(100 * (md - mw) / mw, 1), src,
+              f"(MACs of this arch - MACs of {WIDE_EXPORT}) / the latter x "
+              "100 (byte_student.per_byte_macs, variant res)", topic),
+    ]
 
 
 def ablation_macros(root: Path) -> list[Macro]:
@@ -1284,6 +1326,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += ablation_macros(root)
     macros += gold_decontam_macros(root)
     macros += student_profile_macros(root)
+    macros += deep_cost_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

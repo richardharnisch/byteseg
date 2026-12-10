@@ -954,23 +954,16 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{adjustbox}",
-        "\\caption{Macro F1 (points; per-language mean over the corpora "
-        f"present, macro over languages) on the {config['split']} split "
-        f"{count_phrase}, on the {CLEAN} and the "
-        f"{corrupted} (corrupted) variant. No-sp.\\ is the clean macro "
-        f"over the no-space languages present ({ns_note}). $\\Delta$ is "
-        "each student seed minus the SaT accuracy reference ("
-        f"{tex_escape(ref['label'])}) with its 95\\% confidence interval "
-        "from a paired bootstrap over blocks of ten sentences, copied "
-        "from the comparison files and never recomputed; the reference's "
-        "Clean and Corr.\\ cells come from the same comparison. The mean "
-        "row averages the seeds and the sd row gives their standard deviation; its "
-        "difference cells average the seeds' point differences and its "
-        "throughput cells the timed seeds. Throughput is end-to-end "
-        f"characters per second (median) at 1 thread and at "
-        f"{threads_all} threads; $\\times$ is the speed-up over "
-        f"{tex_escape(spd['label'])} at the same thread count; a missing "
-        "timing record is printed as an em dash." + partial_text + "}",
+        # short caption (page budget, 10 Dec); the full definitions are in
+        # the setup section and the appendix
+        "\\caption{Macro F1 on the " + config["split"] + " split "
+        f"{count_phrase}, {CLEAN} and corrupted ({corrupted}); No-sp.: "
+        f"clean, languages without spaces ({ns_note}). $\\Delta$: seed "
+        f"minus {tex_escape(ref['label'])}, 95\\% CI of a paired block "
+        "bootstrap; mean and sd over the seeds. Throughput: end-to-end "
+        f"characters per second (median); $\\times$: speed-up over "
+        f"{tex_escape(spd['label'])} at the same thread count; --: not "
+        "applicable or not timed." + partial_text + "}",
         "\\label{tab:main}",
         "\\end{table*}",
         "",

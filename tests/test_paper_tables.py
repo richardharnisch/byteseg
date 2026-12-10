@@ -1050,7 +1050,8 @@ def test_corrupted_variant_named_per_split(tmp_path):
     out = tmp_path / "out"
     mt.generate_tables(config, tmp_path, out)
     tex = (out / "main.tex").read_text(encoding="utf-8")
-    assert "sacrene (corrupted) variant" in tex
+    # the (short, 10 Dec) caption names the split's corrupted build
+    assert "corrupted (sacrene)" in tex
     # a compare file without the split's corrupted build is an error
     write_compare(tmp_path / "results/final/compare",
                   "s0__vs__sat-3l-sm_fp32.json", "bytestudent:test/export",

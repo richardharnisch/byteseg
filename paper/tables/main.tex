@@ -205,6 +205,6 @@ System & Seed & Clean & Corr. & No-sp. & Clean & Corr. & chars/s & $\times$ & ch
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Macro F1 (points; per-language mean over the corpora present, macro over languages) on the dev split over 20 languages, on the clean and the sacrene (corrupted) variant. No-sp.\ is the clean macro over the no-space languages present (zh, ja, th). $\Delta$ is each student seed minus the SaT accuracy reference (sat-3l-sm fp32) with its 95\% confidence interval from a paired bootstrap over blocks of ten sentences, copied from the comparison files and never recomputed; the reference's Clean and Corr.\ cells come from the same comparison. The mean row averages the seeds and the sd row gives their standard deviation; its difference cells average the seeds' point differences and its throughput cells the timed seeds. Throughput is end-to-end characters per second (median) at 1 thread and at 4 threads; $\times$ is the speed-up over sat-3l-sm int8 at the same thread count; a missing timing record is printed as an em dash.}
+\caption{Macro F1 on the dev split over 20 languages, clean and corrupted (sacrene); No-sp.: clean, languages without spaces (zh, ja, th). $\Delta$: seed minus sat-3l-sm fp32, 95\% CI of a paired block bootstrap; mean and sd over the seeds. Throughput: end-to-end characters per second (median); $\times$: speed-up over sat-3l-sm int8 at the same thread count; --: not applicable or not timed.}
 \label{tab:main}
 \end{table*}

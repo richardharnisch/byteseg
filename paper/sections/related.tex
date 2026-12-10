@@ -15,17 +15,15 @@ a subword encoder initialized from XLM-R
 \citep{conneau-etal-2020-unsupervised}, removes punctuation and casing
 during training, and fine-tunes its ``-sm'' variants on
 sentence-segmented corpora \citep{frohmann-etal-2024-segment}; we adopt its
-benchmark. The SEPP-NLG shared task evaluated segmentation of
-unpunctuated transcripts \citep{tuggener-aghaebrahimian-2021-sepp}.
+benchmark.
 
-Knowledge distillation trains a student on a teacher's soft predictions
-\citep{hinton2015distillingknowledgeneuralnetwork}. Multilingual sequence
-taggers distilled from twelve-layer BERT models run tens of times faster
-on CPU \citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil},
-largely by removing layers. SaT's recommended model already has three, and
-our subword students stayed below a tenfold gain (\S\ref{sec:analysis}).
-Our student reads bytes with dilated convolutions
+Multilingual sequence taggers distilled
+\citep{hinton2015distillingknowledgeneuralnetwork} from twelve-layer BERT
+models run tens of times faster on CPU, largely by removing layers
+\citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil};
+SaT's recommended model already has three layers, and our subword
+students stayed below a tenfold gain (\S\ref{sec:analysis}). Our
+student reads bytes with dilated convolutions
 \citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
-model reads characters, and learns the teacher's clean-text decisions while
-reading corrupted text; SaT's own training rests on the same idea, with
-newlines as labels.
+model reads characters, and learns the teacher's clean-text decisions
+from corrupted text, as SaT learns newlines.

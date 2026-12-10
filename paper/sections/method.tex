@@ -12,11 +12,10 @@ without HTML escaping, removal of punctuation tokens and detokenization
 \citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}. Every view
 character records the clean character it comes from and inherits its
 probability; where removed punctuation leaves several clean positions
-behind one view position, the view takes their maximum. The teacher's
-boundary after ``home.'' thus lands on the final ``e'' of ``home'' in
-the unpunctuated view, where a teacher reading the view itself may miss
-it, and the student learns the teacher's clean-text decisions from the
-evidence that survives the corruption. Gold sentences from the training
+behind one view position, the view takes their maximum. The boundary
+after ``home.'' thus lands on the ``e'' of ``home'' in the unpunctuated
+view, and the student learns the teacher's clean-text decisions from
+the evidence that survives the corruption. Gold sentences from the training
 splits of Universal Dependencies v2.13 \citep{nivre-etal-2020-universal}
 are mixed in as hard labels. Web documents and gold sentences that
 overlap any evaluation set are removed before training
@@ -51,10 +50,8 @@ blocks with dilations up to \RecipeDilMax{}, the receptive field is
 byte.
 
 \paragraph{One-pass inference.}
-SaT averages predictions over overlapping windows of 512 tokens, so at
-its default stride of 64 every token is scored up to eight times. The
-student cuts the byte sequence into chunks
-that overlap by its receptive field and keeps from each chunk only the
+Where SaT averages over overlapping windows of 512 tokens, the student
+cuts the byte sequence into chunks that overlap by its receptive field and keeps from each chunk only the
 positions whose whole field lies inside it, so every byte is scored
 exactly once. Boundaries are proposed only where a sentence can end
 (after terminal punctuation, at whitespace, and between characters of

@@ -3,14 +3,12 @@
 
 \paragraph{Why bytes.}
 Our first students kept SaT's subword tokenizer under a smaller
-transformer. With four layers of width 256 and 8-bit weights, one
+transformer: with four layers of width 256 and 8-bit weights, one
 segments \SubwordStudentOneThreadCps{} characters per second on one thread,
-\SubwordSpeedupOverSat{} times the optimized SaT; the tokenizer takes
-\SubwordTokenizerSharePct{}\% of that time and the transformer the rest.
-We did not try smaller subword students. The byte student spends
-\RecipeMacs{} multiply-accumulates per byte, and its table lookups add
-none; on one thread \StudentModelSharePct\% of its time is spent in the
-network, the rest in reading bytes and writing boundaries.
+\SubwordSpeedupOverSat{} times the optimized SaT, and the tokenizer alone
+takes \SubwordTokenizerSharePct{}\% of that time (we did not try smaller
+ones). The byte student needs no tokenizer; on one thread
+\StudentModelSharePct\% of its time is spent in the network.
 
 % (A "Text without punctuation" paragraph - G0c and the byte pilot as dev
 % evidence for why the noisy gap stays - was cut for the page limit on
@@ -33,11 +31,22 @@ target, changes them by \DevWideGainClean{} and \DevWideGainNoisy{}, and
 a table twice as large with seven $n$-gram orders adds
 \DevHashLargeGainClean{} and \DevHashLargeGainNoisy{} to the first table.
 The clean gap to SaT shrinks from \DevBaseCleanDiff{} to
-\DevHashCleanDiff{} points but does not close. The threshold matters
-for text without punctuation: at the threshold its trainer chose on
-clean text alone, instead of our rule's \DevHashThr{}, the table student
-scores \DevHashNoisyExported{} there instead of \DevHashNoisy{}. These
-intervals cover the sampled sentences of one training run per model.
-% TODO(results): seed replicates of the base and table students (D41)
-% and the D40 ablations, as macros, when they exist.
-% TODO(results): per-language and per-corpus behaviour, error analysis.
+\DevHashCleanDiff{} points but does not close. These intervals cover
+only the sampled sentences: a second run of the plain byte student with
+another seed differs from the first by \RepBaseOneClean{} points on
+clean text (\RepBaseOneCleanLo{} to \RepBaseOneCleanHi{}), more than the
+larger teacher, the wider network or the larger table change it. Training
+only on the clean view of each window changes F1 by \AblViewsClean{}
+points on clean text and by \AblViewsNoisy{} without punctuation
+(\AblViewsNoisyLo{} to \AblViewsNoisyHi{}): the corrupted views carry
+the student's accuracy there. \AblDeepBlocks{} blocks of width
+\AblDeepWidth{} instead of the wider network's \WideBlocks{}, at
+\AblDeepMacPct\% computation, change F1 by \AblDeepClean{} and
+\AblDeepNoisy{} points (Table~\ref{tab:ablations}).
+
+\paragraph{Eighty-one languages.}
+Trained on all \FinalNumLangs{} languages, the table student changes F1
+on the \DevNumLangs{} development languages by \CoverageDevClean{}
+points on clean text (\CoverageDevCleanLo{} to \CoverageDevCleanHi{})
+and by \CoverageDevNoisy{} without punctuation; its 8-bit version
+differs from it by \IntEightDevClean{} and \IntEightDevNoisy{}.

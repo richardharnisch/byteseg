@@ -6,7 +6,6 @@ literal	file	reason	source
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
 512	paper/sections/method.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
-64	paper/sections/method.tex	SaT default stride (model constant)	src/microsplit/fastinfer.py; wtpsplit library default
 0.25	paper/sections/setup.tex	fixed decision threshold of the SaT -sm models (protocol constant)	src/microsplit/final_eval.py SAT_SM_THRESHOLD (line 77)
 1	paper/sections/setup.tex	versioned tool name "UDPipe~1" (baseline identifier, not a measurement)	external: UDPipe 1.x tool release line; no repo constant
 10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	BRIEF.md line 297 (statistics protocol)

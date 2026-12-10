@@ -104,3 +104,20 @@ def test_student_profile_macro(tmp_path):
     import pytest
     with pytest.raises(ValueError):
         make_numbers.student_profile_macros(tmp_path)
+
+
+def test_deep_cost_macros(tmp_path):
+    assert make_numbers.deep_cost_macros(tmp_path) == []
+    for rel, arch in ((make_numbers.DEEP_EXPORT,
+                       {"dim": 16, "width": 96, "dilations": list(range(11))}),
+                      (make_numbers.WIDE_EXPORT,
+                       {"dim": 16, "width": 120, "dilations": list(range(7))})):
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"arch": arch}), encoding="utf-8")
+    m = _by_name(make_numbers.deep_cost_macros(tmp_path))
+    # 16*96 + 11*3*96^2 + 96 = 305,760; 16*120 + 7*3*120^2 + 120 = 304,440
+    assert m["AblDeepBlocks"].value == "11"
+    assert m["AblDeepWidth"].value == "96"
+    assert m["WideBlocks"].value == "7"
+    assert m["AblDeepMacPct"].value == "$+$0.4"
