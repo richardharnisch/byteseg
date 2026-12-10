@@ -187,21 +187,22 @@
 % ===========================================================================
 \begin{table*}[t]
 \centering
-\small
-\setlength{\tabcolsep}{3pt}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
- & & & & \multicolumn{2}{c}{$\Delta$ student $-$ SaT [95\% CI]} & \multicolumn{2}{c}{1\,thread} & \multicolumn{2}{c}{4\,threads} \\
+ & & & & & \multicolumn{2}{c}{$\Delta$ student $-$ SaT [95\% CI]} & \multicolumn{2}{c}{1\,thread} & \multicolumn{2}{c}{4\,threads} \\
 \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
 System & Seed & Clean & Corr. & No-sp. & Clean & Corr. & chars/s & $\times$ & chars/s & $\times$ \\
 \midrule
-\multicolumn{2}{l}{SaT-3L (s256, fp32)} & 89.56 & 64.59 & 82.89 & -- & -- & 2{,}675 & 0.4 & 5{,}933 & 0.5 \\
-\multicolumn{2}{l}{SaT-3L (s256, int8)} & 89.55 & 64.40 & 82.76 & -- & -- & 6{,}860 & 1.0 & 12{,}575 & 1.0 \\
+\multicolumn{2}{l}{sat-3l-sm fp32} & 89.56 & 64.59 & 82.89 & -- & -- & 2{,}675 & 0.4 & 5{,}933 & 0.5 \\
+\multicolumn{2}{l}{sat-3l-sm int8} & 89.55 & 64.40 & 82.76 & -- & -- & 6{,}860 & 1.0 & 12{,}575 & 1.0 \\
 \midrule
-\multirow{2}{*}{Byte student (hash)} & seed 0 & 85.38 & 40.63 & 71.94 & $-4.18\, [-4.48, -3.93]$ & $-23.96\, [-24.71, -23.45]$ & 108{,}164 & 15.8 & 220{,}821 & 17.6 \\
- & \emph{mean (sd)} & 85.38\,(0.00) & 40.63\,(0.00) & 71.94\,(0.00) & $-4.18$ & $-23.96$ & 108{,}164 & 15.8 & 220{,}821 & 17.6 \\
+\multirow{3}{*}{Student} & seed 0 & 85.38 & 40.63 & 71.94 & $-4.18$\,{\scriptsize$[-4.48, -3.93]$} & $-23.96$\,{\scriptsize$[-24.71, -23.45]$} & 108{,}164 & 15.8 & 220{,}821 & 17.6 \\
+ & \emph{mean} & 85.38 & 40.63 & 71.94 & $-4.18$ & $-23.96$ & 108{,}164 & 15.8 & 220{,}821 & 17.6 \\
+ & \emph{sd} & 0.00 & 0.00 & 0.00 & & & & & & \\
 \bottomrule
 \end{tabular}
-\caption{Macro F1 (points; per-language mean over the corpora present, macro over languages) on the dev split over 20 languages, on the clean and the sacrene (corrupted) variant. No-sp.\ is the clean macro over the no-space languages present (zh, ja, th). $\Delta$ is each student seed minus the SaT accuracy reference (SaT-3L (s256, fp32)) with its 95\% confidence interval from a paired bootstrap over blocks of ten sentences, copied from the comparison files and never recomputed; the reference's Clean and Corr.\ cells come from the same comparison. The mean row averages the seeds (standard deviation in parentheses); its difference cells average the seeds' point differences and its throughput cells the timed seeds. Throughput is end-to-end characters per second (median) at 1 thread and at 4 threads; $\times$ is the speed-up over SaT-3L (s256, int8) at the same thread count; a missing timing record is printed as an em dash.}
+\caption{Macro F1 (points; per-language mean over the corpora present, macro over languages) on the dev split over 20 languages, on the clean and the sacrene (corrupted) variant. No-sp.\ is the clean macro over the no-space languages present (zh, ja, th). $\Delta$ is each student seed minus the SaT accuracy reference (sat-3l-sm fp32) with its 95\% confidence interval from a paired bootstrap over blocks of ten sentences, copied from the comparison files and never recomputed; the reference's Clean and Corr.\ cells come from the same comparison. The mean row averages the seeds and the sd row gives their standard deviation; its difference cells average the seeds' point differences and its throughput cells the timed seeds. Throughput is end-to-end characters per second (median) at 1 thread and at 4 threads; $\times$ is the speed-up over sat-3l-sm int8 at the same thread count; a missing timing record is printed as an em dash.}
 \label{tab:main}
 \end{table*}

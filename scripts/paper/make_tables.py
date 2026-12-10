@@ -91,6 +91,13 @@ def fmt_diff_ci(diff: float, lo: float, hi: float) -> str:
             f"{100.0 * hi:+.2f}]$")
 
 
+def fmt_diff_ci_main(diff: float, lo: float, hi: float) -> str:
+    """The main table's compact difference cell: the difference, then its
+    95% CI in script size (the full-width table must fit \\textwidth)."""
+    return (f"${100.0 * diff:+.2f}$\\,{{\\scriptsize$[{100.0 * lo:+.2f}, "
+            f"{100.0 * hi:+.2f}]$}}")
+
+
 def fmt_mean_sd(mean: float, sd: float) -> str:
     """A mean over seeds with its standard deviation, F1 points."""
     return f"{100.0 * mean:.2f}\\,({100.0 * sd:.2f})"
@@ -869,7 +876,7 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
     stu_lines = []
     n_seeds = len(seed_rows)
     for i, r in enumerate(seed_rows):
-        lead = (f"\\multirow{{{n_seeds + 1}}}{{*}}"
+        lead = (f"\\multirow{{{n_seeds + 2}}}{{*}}"
                 f"{{{tex_escape(stu_label)}}}" if i == 0 else "")
         # a partial (allowed) comparison marks its seed row with a dagger
         marker = "$^{\\dagger}$" if r["partial"] else ""
@@ -877,8 +884,8 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
             f"{lead} & {tex_escape(r['label'])}{marker} & "
             f"{fmt_f1(r['clean'])} & "
             f"{fmt_f1(r['corrupted'])} & {_cell(r['no_space'], fmt_f1)} & "
-            f"{fmt_diff_ci(*r['d_clean'])} & "
-            f"{fmt_diff_ci(*r['d_corrupted'])} & "
+            f"{fmt_diff_ci_main(*r['d_clean'])} & "
+            f"{fmt_diff_ci_main(*r['d_corrupted'])} & "
             f"{_cell(r['cps1'][0], fmt_chars)} & "
             f"{_cell(r['cps1'][1], fmt_speedup)} & "
             f"{_cell(r['cps4'][0], fmt_chars)} & "
@@ -887,11 +894,13 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
     # difference columns as the mean of the seeds' point differences (no
     # CI: the per-seed CIs are in the seed rows), the throughput columns
     # as the mean over the timed seeds
-    mean_acc = []
+    # (mean and sd on two rows: a "mean (sd)" cell would widen three
+    # columns of a table that must fit \textwidth)
+    mean_acc, sd_acc = [], []
     for field in ("clean", "corrupted", "no_space"):
         vals = [r[field] for r in seed_rows if r[field] is not None]
-        mean_acc.append(fmt_mean_sd(_mean(vals), _sd(vals)) if vals
-                        else MISSING)
+        mean_acc.append(fmt_f1(_mean(vals)) if vals else MISSING)
+        sd_acc.append(fmt_f1(_sd(vals)) if vals else MISSING)
     mean_d = [fmt_diff(_mean([r[field][0] for r in seed_rows]))
               for field in ("d_clean", "d_corrupted")]
     mean_thr = []
@@ -903,9 +912,12 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         mean_thr.append(fmt_chars(_mean(cps_vals)) if cps_vals else MISSING)
         mean_thr.append(fmt_speedup(_mean(sp_vals)) if sp_vals else MISSING)
     stu_lines.append(
-        f" & \\emph{{mean (sd)}} & {mean_acc[0]} & {mean_acc[1]} & "
+        f" & \\emph{{mean}} & {mean_acc[0]} & {mean_acc[1]} & "
         f"{mean_acc[2]} & {mean_d[0]} & {mean_d[1]} & {mean_thr[0]} & "
         f"{mean_thr[1]} & {mean_thr[2]} & {mean_thr[3]} \\\\")
+    stu_lines.append(
+        f" & \\emph{{sd}} & {sd_acc[0]} & {sd_acc[1]} & {sd_acc[2]} "
+        f"& & & & & & \\\\")
 
     ns_note = ", ".join(no_space) if no_space else "none"
     if partial_note is not None:
@@ -924,11 +936,11 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         _header("main", inputs),
         "\\begin{table*}[t]",
         "\\centering",
-        "\\small",
-        "\\setlength{\\tabcolsep}{3pt}",
+        "\\footnotesize",
+        "\\setlength{\\tabcolsep}{2.5pt}",
         "\\begin{tabular}{llrrrrrrrrr}",
         "\\toprule",
-        " & & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
+        " & & & & & \\multicolumn{2}{c}{$\\Delta$ student $-$ SaT [95\\% CI]} & "
         "\\multicolumn{2}{c}{1\\,thread} & "
         f"\\multicolumn{{2}}{{c}}{{{threads_all}\\,threads}} \\\\",
         "\\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11}",
@@ -950,7 +962,7 @@ def build_main(cfg: dict, inputs: Inputs, config: dict) -> str:
         "from a paired bootstrap over blocks of ten sentences, copied "
         "from the comparison files and never recomputed; the reference's "
         "Clean and Corr.\\ cells come from the same comparison. The mean "
-        "row averages the seeds (standard deviation in parentheses); its "
+        "row averages the seeds and the sd row gives their standard deviation; its "
         "difference cells average the seeds' point differences and its "
         "throughput cells the timed seeds. Throughput is end-to-end "
         f"characters per second (median) at 1 thread and at "

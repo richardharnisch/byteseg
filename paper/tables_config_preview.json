@@ -74,21 +74,21 @@
   "sat_rows": [
    {
     "system": "fastsat:sat-3l-sm:s256:fp32",
-    "label": "SaT-3L (s256, fp32)",
+    "label": "sat-3l-sm fp32",
     "role": "reference",
     "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
     "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
    },
    {
     "system": "fastsat:sat-3l-sm:s256:int8pc",
-    "label": "SaT-3L (s256, int8)",
+    "label": "sat-3l-sm int8",
     "role": "speed_reference",
     "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
     "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4"
    }
   ],
   "students": {
-   "label": "Byte student (hash)",
+   "label": "Student",
    "seeds": [
     {
      "label": "seed 0",

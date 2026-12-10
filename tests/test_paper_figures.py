@@ -65,8 +65,8 @@ def test_sidecar_lists_points_and_missing(final_figure):
                              "n_langs"}
     # the seeds that name no timing record are omitted with a reason
     missing = {m["label"]: m for m in sidecar["missing"]}
-    assert set(missing) == {"Byte student (hash) seed 1",
-                            "Byte student (hash) seed 2"}
+    assert set(missing) == {"Student seed 1",
+                            "Student seed 2"}
     assert all("not timed" in m["reason"] for m in missing.values())
     # the vertical line's throughput
     assert sidecar["library_default"]["chars_per_s"] == 500.0

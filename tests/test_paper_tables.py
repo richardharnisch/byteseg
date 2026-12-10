@@ -282,10 +282,10 @@ def minimal_config(*, split="test", langs=None, corrupted="corrupted",
             "system_cells": {},
         },
         "sat_rows": [
-            {"system": SAT, "label": "SaT-3L (s256, fp32)",
+            {"system": SAT, "label": "sat-3l-sm fp32",
              "role": "reference",
              "timing_t1": sat_timing[0], "timing_t4": sat_timing[1]},
-            {"system": SAT_INT8, "label": "SaT-3L (s256, int8)",
+            {"system": SAT_INT8, "label": "sat-3l-sm int8",
              "role": "speed_reference",
              "timing_t1": sat_int8_timing[0],
              "timing_t4": sat_int8_timing[1]},
@@ -658,24 +658,24 @@ def test_final_config_fixture_tree(tmp_path):
 
     # ---- the main table --------------------------------------------------
     tex = (out / "main.tex").read_text(encoding="utf-8")
-    assert f"\\multicolumn{{2}}{{l}}{{SaT-3L (s256, fp32)}} & " \
+    assert f"\\multicolumn{{2}}{{l}}{{sat-3l-sm fp32}} & " \
         f"{100*sat_clean_macro:.2f} & {100*sat_corr_macro:.2f} & 80.00 & " \
         "-- & -- & 2{,}000 & 0.2 & 4{,}000 & 0.2 \\\\" in tex
-    assert "SaT-3L (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+    assert "sat-3l-sm int8} & 70.67 & 37.33 & 80.00 & -- & -- & " \
         "10{,}000 & 1.0 & 20{,}000 & 1.0 \\\\" in tex
     # sat-1l-sm's 4-thread record comes from the frontier-t4 glob
-    assert "SaT-1L (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+    assert "sat-1l-sm int8} & 70.67 & 37.33 & 80.00 & -- & -- & " \
         "30{,}000 & 3.0 & 60{,}000 & 3.0 \\\\" in tex
-    assert "SaT-3L full (s256, int8)} & 70.67 & 37.33 & 80.00 & -- & -- & " \
+    assert "sat-3l int8} & 70.67 & 37.33 & 80.00 & -- & -- & " \
         "5{,}000 & 0.5 & 8{,}000 & 0.4 \\\\" in tex
     # the seed rows: macro from the compare file, delta with its CI
     for k in range(3):
         row = (f" & seed {k} & {100*seed_clean[k]:.2f} & "
                f"{100*seed_corr[k]:.2f} & {100*seed_nospace[k]:.2f} & "
-               f"${100*d_clean[k]:+.2f}\\, [{100*(d_clean[k]-0.01):+.2f}, "
-               f"{100*(d_clean[k]+0.01):+.2f}]$ & "
-               f"${100*d_corr[k]:+.2f}\\, [{100*(d_corr[k]-0.01):+.2f}, "
-               f"{100*(d_corr[k]+0.01):+.2f}]$")
+               f"${100*d_clean[k]:+.2f}$\\,{{\\scriptsize$[{100*(d_clean[k]-0.01):+.2f}, "
+               f"{100*(d_clean[k]+0.01):+.2f}]$}} & "
+               f"${100*d_corr[k]:+.2f}$\\,{{\\scriptsize$[{100*(d_corr[k]-0.01):+.2f}, "
+               f"{100*(d_corr[k]+0.01):+.2f}]$}}")
         if k == 0:                       # only seed 0 was timed
             row += (f" & 100{{,}}000 & {stu_t1_speedup:.1f} & "
                     f"200{{,}}000 & {stu_t4_speedup:.1f} \\\\")
@@ -684,10 +684,13 @@ def test_final_config_fixture_tree(tmp_path):
         assert row in tex, row
     # the mean (sd) row: accuracy columns mean (sd), difference columns
     # the mean of the seeds' point differences, throughput the timed seed
-    mean_row = (f" & \\emph{{mean (sd)}} & "
-                f"{100*clean_mean:.2f}\\,({100*clean_sd:.2f}) & "
-                f"{100*corr_mean:.2f}\\,({100*corr_sd:.2f}) & "
-                f"{100*nospace_mean:.2f}\\,({100*nospace_sd:.2f}) & "
+    sd_row = (f" & \\emph{{sd}} & {100*clean_sd:.2f} & {100*corr_sd:.2f} & "
+              f"{100*nospace_sd:.2f} & & & & & & \\\\")
+    assert sd_row in tex, sd_row
+    mean_row = (f" & \\emph{{mean}} & "
+                f"{100*clean_mean:.2f} & "
+                f"{100*corr_mean:.2f} & "
+                f"{100*nospace_mean:.2f} & "
                 f"${100*d_clean_mean:+.2f}$ & ${100*d_corr_mean:+.2f}$ & "
                 f"100{{,}}000 & {stu_t1_speedup:.1f} & "
                 f"200{{,}}000 & {stu_t4_speedup:.1f} \\\\")
@@ -782,20 +785,20 @@ def test_final_config_fixture_tree(tmp_path):
     by_label = {p["label"]: p for p in sidecar["points"]}
     # the frontier points, the one timed seed and the four tools
     assert {p["label"] for p in sidecar["points"]} == {
-        "SaT-3L (s256, fp32)", "SaT-3L (s256, int8)", "SaT-1L (s256, int8)",
-        "SaT-3L full (s256, int8)", "Byte student (hash) seed 0",
+        "sat-3l-sm fp32", "sat-3l-sm int8", "sat-1l-sm int8",
+        "sat-3l int8", "Student seed 0",
         "Blingfire", "Segtok", "Syntok", "spaCy xx_sent_ud"}
-    assert by_label["Byte student (hash) seed 0"]["chars_per_s"] == 100000.0
+    assert by_label["Student seed 0"]["chars_per_s"] == 100000.0
     # one marker per seed: the point is seed 0's own macro over the cells
     # (0.54, the seed-mean 0.56 belongs to no single seed)
-    assert by_label["Byte student (hash) seed 0"]["f1_clean"] == \
+    assert by_label["Student seed 0"]["f1_clean"] == \
         pytest.approx(100 * 0.54, abs=1e-3)
     assert by_label["Blingfire"]["chars_per_s"] == 1000000.0
     # seeds 1 and 2 name no timing record: omitted and listed as missing
     missing = {m["label"]: m for m in sidecar["missing"]}
-    assert set(missing) == {"Byte student (hash) seed 1",
-                            "Byte student (hash) seed 2"}
-    assert "not timed" in missing["Byte student (hash) seed 1"]["reason"]
+    assert set(missing) == {"Student seed 1",
+                            "Student seed 2"}
+    assert "not timed" in missing["Student seed 1"]["reason"]
     # the vertical line's throughput
     assert sidecar["library_default"]["chars_per_s"] == 500.0
 
@@ -871,10 +874,10 @@ def test_compare_py_output_feeds_make_tables(tmp_path):
             in tex)
     assert (f"{mt.fmt_f1(clean['macro_a'])} & {mt.fmt_f1(corr['macro_a'])}"
             in tex)
-    assert mt.fmt_diff_ci(clean["point"], clean["ci_low"],
-                          clean["ci_high"]) in tex
-    assert mt.fmt_diff_ci(corr["point"], corr["ci_low"],
-                          corr["ci_high"]) in tex
+    assert mt.fmt_diff_ci_main(clean["point"], clean["ci_low"],
+                               clean["ci_high"]) in tex
+    assert mt.fmt_diff_ci_main(corr["point"], corr["ci_low"],
+                               corr["ci_high"]) in tex
     # the speed-up over the int8 speed reference at both thread counts
     assert "24{,}800 & 5.0 & 49{,}600 & 5.0 \\\\" in tex
     # a complete comparison carries no dagger note
@@ -1544,7 +1547,7 @@ def test_real_repo_preview_numbers():
     main = (REPO / "paper" / "tables" / "main.tex").read_text("utf-8")
     assert "89.56 & 64.59 &" in main
     assert "85.38 & 40.63 &" in main
-    assert "$-4.18\\, [-4.48, -3.93]$" in main
+    assert "$-4.18$\\,{\\scriptsize$[-4.48, -3.93]$}" in main
     assert "108{,}164 & 15.8 & 220{,}821 & 17.6" in main
     tools = (REPO / "paper" / "tables" / "tools.tex").read_text("utf-8")
     assert "Punkt & 10 & 87.53 & $+3.64\\, [+3.19, +4.11]$" in tools

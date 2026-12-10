@@ -42,7 +42,7 @@
   {
    "group": "sat_frontier",
    "group_label": "SaT frontier",
-   "label": "SaT-3L (s256, fp32)",
+   "label": "sat-3l-sm fp32",
    "system": "fastsat:sat-3l-sm:s256:fp32",
    "chars_per_s": 2675.0608211401,
    "f1_clean": 89.5564,
@@ -52,7 +52,7 @@
   {
    "group": "sat_frontier",
    "group_label": "SaT frontier",
-   "label": "SaT-3L (s256, int8)",
+   "label": "sat-3l-sm int8",
    "system": "fastsat:sat-3l-sm:s256:int8pc",
    "chars_per_s": 6860.064028661862,
    "f1_clean": 89.5494,
@@ -62,7 +62,7 @@
   {
    "group": "students",
    "group_label": "Byte student seeds",
-   "label": "Byte student (hash) seed 0",
+   "label": "Student seed 0",
    "system": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export",
    "chars_per_s": 108163.7955289741,
    "f1_clean": 85.3794,
