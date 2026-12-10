@@ -44,6 +44,17 @@ record does not meet the idle-machine rule, so
 blingfire again, alone, after the tools block and `frontier_t4`. No
 other CPU work of the lead runs during a timing block.
 
+**Int8 student speed (12:02 UTC, 10 Dec).** `int8_speed.sh` timed the
+dynamic int8 model of seed 0 (11:48 to 11:57; D31 protocol):
+- 1 thread: 34,308 chars/s, against 106,628 for fp32;
+- 4 threads: 73,864 chars/s, against 225,340 for fp32.
+
+ONNX Runtime's dynamic quantization of the convolutions makes the model
+about three times slower, while dev accuracy is unchanged (-0.04). As
+fixed in advance (11:05 entry), the headline stays fp32. The int8
+model is an extra row of the speed table, and the model card says to
+use it only when memory is the constraint.
+
 **Final test evaluation complete (11:49 UTC, 10 Dec).** `final_chain.sh`
 finished all three seeds by 11:46 (TEST_ACCESS A13, 632 logged cells per
 seed, each run once). Against SaT, 81 languages:

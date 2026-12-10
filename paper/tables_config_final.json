@@ -222,6 +222,12 @@
       "latency": "bytestudent__p2-hash-t3l-s0__fp32__latency__t1"
      },
      {
+      "label": "Byte student (hash, s0) int8",
+      "timing_t1": "bytestudent__p2-hash-t3l-s0__int8__t1",
+      "timing_t4": "bytestudent__p2-hash-t3l-s0__int8__t4",
+      "latency": "bytestudent__p2-hash-t3l-s0__int8__latency__t1"
+     },
+     {
       "label": "SaT-3L fp32",
       "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
       "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"

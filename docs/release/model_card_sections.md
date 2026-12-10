@@ -55,7 +55,10 @@ Speed, end to end, measured on an Intel Core i7-1195G7
 - 4 threads: 225,340 characters per second, 17.9 times.
 
 On development data, the 8-bit version of this model differs from it by
--0.04 F1 points, and its file is 17 MB instead of 68 MB.
+-0.04 F1 points, and its file is 17 MB instead of 68 MB. It is slower,
+though: 34,308 characters per second on 1 thread and 73,864 on 4 threads
+(dynamic quantization of the convolutions). Use the 32-bit model unless
+memory is the constraint.
 
 ## Licence
 
