@@ -1,0 +1,21 @@
+{
+ "gpu": {
+  "labelling_s": 46737.53,
+  "labelling_units": 122,
+  "training_s": 50713.0,
+  "training_runs": 12
+ },
+ "cpu": {
+  "evaluation_cells_core_s": 202386.33229416926,
+  "evaluation_cells": 6199,
+  "timing_core_s": 69737.00985403909,
+  "timing_records": 173
+ },
+ "gpu_hours": 27.1,
+ "cpu_core_hours": 75.6,
+ "desktop_logs": [
+  "results/compute/desktop_logs/phase1",
+  "results/compute/desktop_logs/phase2"
+ ],
+ "note": "lower bounds from the run logs and result files; see scripts/paper/compute_budget.py"
+}

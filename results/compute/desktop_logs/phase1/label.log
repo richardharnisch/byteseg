@@ -1,0 +1,536 @@
+plan: 20 label units -> /home/richard/sat-cascade-src/results/phase1/label_plan.json
+[cut] en unit 0: 6252 docs / 20,003,048 chars from en.fineweb-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm en unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --ort-batch 64 --tok-workers 0
+[0;93m2026-12-08 23:17:56.748981844 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+plan: 20 label units -> /home/richard/sat-cascade-src/results/phase1/label_plan.json
+[label] sat-3l-sm en unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-08 23:24:52.610516310 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+plan: 20 label units -> /home/richard/sat-cascade-src/results/phase1/label_plan.json
+[label] sat-3l-sm en unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:27:48.136842692 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6252 docs / 20,003,048 chars (20,003,048 bytes targets) in 139.39s -> /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets: 6252 docs, 20,003,048 chars, checksum ok=True
+random-access read back 6252/6252 documents aligned
+mid-doc 3126 probs_float: min 0.000 max 1.000 len 1234
+[done] sat-3l-sm en unit 0: 6252 docs / 20,003,048 chars in 143s -> /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets
+[cut] de unit 0: 5828 docs / 20,002,143 chars from de.fw2-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm de unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:30:11.715788033 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5828 docs / 20,002,143 chars (20,002,143 bytes targets) in 139.35s -> /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets: 5828 docs, 20,002,143 chars, checksum ok=True
+random-access read back 5828/5828 documents aligned
+mid-doc 2914 probs_float: min 0.000 max 1.000 len 950
+[done] sat-3l-sm de unit 0: 5828 docs / 20,002,143 chars in 143s -> /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] fr unit 0: 6091 docs / 20,001,266 chars from fr.fw2-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm fr unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:32:35.082156908 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6091 docs / 20,001,266 chars (20,001,266 bytes targets) in 149.54s -> /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets: 6091 docs, 20,001,266 chars, checksum ok=True
+random-access read back 6091/6091 documents aligned
+mid-doc 3045 probs_float: min 0.000 max 1.000 len 3558
+[done] sat-3l-sm fr unit 0: 6091 docs / 20,001,266 chars in 154s -> /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] es unit 0: 5122 docs / 20,002,409 chars from es.fw2-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm es unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:35:08.810145268 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5122 docs / 20,002,409 chars (20,002,409 bytes targets) in 139.14s -> /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets: 5122 docs, 20,002,409 chars, checksum ok=True
+random-access read back 5122/5122 documents aligned
+mid-doc 2561 probs_float: min 0.000 max 1.000 len 1011
+[done] sat-3l-sm es unit 0: 5122 docs / 20,002,409 chars in 143s -> /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] ru unit 0: 3343 docs / 20,000,345 chars from ru.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm ru unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:37:32.063647915 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 3343 docs / 20,000,345 chars (20,000,345 bytes targets) in 159.73s -> /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets: 3343 docs, 20,000,345 chars, checksum ok=True
+random-access read back 3343/3343 documents aligned
+mid-doc 1671 probs_float: min 0.000 max 1.000 len 6495
+[done] sat-3l-sm ru unit 0: 3343 docs / 20,000,345 chars in 164s -> /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] pl unit 0: 4209 docs / 20,001,700 chars from pl.fw2-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm pl unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:40:15.954084874 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 4209 docs / 20,001,700 chars (20,001,700 bytes targets) in 161.71s -> /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets: 4209 docs, 20,001,700 chars, checksum ok=True
+random-access read back 4209/4209 documents aligned
+mid-doc 2104 probs_float: min 0.000 max 1.000 len 922
+[done] sat-3l-sm pl unit 0: 4209 docs / 20,001,700 chars in 166s -> /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] it unit 0: 5634 docs / 20,000,679 chars from it.fw2-00000.jsonl.zst (0.2s)
+[label] sat-3l-sm it unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:43:01.815977324 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5634 docs / 20,000,679 chars (20,000,679 bytes targets) in 143.64s -> /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets: 5634 docs, 20,000,679 chars, checksum ok=True
+random-access read back 5634/5634 documents aligned
+mid-doc 2817 probs_float: min 0.000 max 1.000 len 1357
+[done] sat-3l-sm it unit 0: 5634 docs / 20,000,679 chars in 148s -> /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] tr unit 0: 4292 docs / 20,018,739 chars from tr.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm tr unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:45:30.225144492 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 4292 docs / 20,018,739 chars (20,018,739 bytes targets) in 152.69s -> /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets: 4292 docs, 20,018,739 chars, checksum ok=True
+random-access read back 4292/4292 documents aligned
+mid-doc 2146 probs_float: min 0.000 max 1.000 len 1132
+[done] sat-3l-sm tr unit 0: 4292 docs / 20,018,739 chars in 157s -> /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] hi unit 0: 6960 docs / 20,001,949 chars from hi.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm hi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:48:07.245947466 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6960 docs / 20,001,949 chars (20,001,949 bytes targets) in 167.08s -> /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets: 6960 docs, 20,001,949 chars, checksum ok=True
+random-access read back 6960/6960 documents aligned
+mid-doc 3480 probs_float: min 0.000 max 1.000 len 829
+[done] sat-3l-sm hi unit 0: 6960 docs / 20,001,949 chars in 172s -> /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] ko unit 0: 10089 docs / 20,000,535 chars from ko.fw2-00000.jsonl.zst (0.5s)
+[label] sat-3l-sm ko unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:51:00.123723454 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 10089 docs / 20,000,535 chars (20,000,535 bytes targets) in 291.98s -> /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets: 10089 docs, 20,000,535 chars, checksum ok=True
+random-access read back 10089/10089 documents aligned
+mid-doc 5044 probs_float: min 0.000 max 1.000 len 1363
+[done] sat-3l-sm ko unit 0: 10089 docs / 20,000,535 chars in 301s -> /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] zh unit 0: 10666 docs / 20,000,743 chars from zh.fw2-00000.jsonl.zst (0.5s)
+[label] sat-3l-sm zh unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 10:56:01.399764393 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 10666 docs / 20,000,743 chars (20,000,743 bytes targets) in 398.63s -> /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets: 10666 docs, 20,000,743 chars, checksum ok=True
+random-access read back 10666/10666 documents aligned
+mid-doc 5333 probs_float: min 0.000 max 1.000 len 1320
+[done] sat-3l-sm zh unit 0: 10666 docs / 20,000,743 chars in 409s -> /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] ja unit 0: 11893 docs / 20,000,447 chars from ja.fw2-00000.jsonl.zst (0.9s)
+[label] sat-3l-sm ja unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:02:50.850724326 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 11893 docs / 20,000,447 chars (20,000,447 bytes targets) in 1050.8s -> /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets: 11893 docs, 20,000,447 chars, checksum ok=True
+random-access read back 11893/11893 documents aligned
+mid-doc 5946 probs_float: min 0.000 max 1.000 len 1528
+[done] sat-3l-sm ja unit 0: 11893 docs / 20,000,447 chars in 1061s -> /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] th unit 0: 5479 docs / 20,000,340 chars from th.fw2-00000.jsonl.zst (0.6s)
+[label] sat-3l-sm th unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:20:32.566053667 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5479 docs / 20,000,340 chars (20,000,340 bytes targets) in 443.11s -> /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets: 5479 docs, 20,000,340 chars, checksum ok=True
+random-access read back 5479/5479 documents aligned
+mid-doc 2739 probs_float: min 0.000 max 1.000 len 1746
+[done] sat-3l-sm th unit 0: 5479 docs / 20,000,340 chars in 461s -> /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] ar unit 0: 2107 docs / 20,005,214 chars from ar.fw2-00000.jsonl.zst (0.4s)
+[label] sat-3l-sm ar unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:28:14.033896351 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 2107 docs / 20,005,214 chars (20,005,214 bytes targets) in 193.55s -> /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets: 2107 docs, 20,005,214 chars, checksum ok=True
+random-access read back 2107/2107 documents aligned
+mid-doc 1053 probs_float: min 0.000 max 0.875 len 1260
+[done] sat-3l-sm ar unit 0: 2107 docs / 20,005,214 chars in 203s -> /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] fa unit 0: 2435 docs / 20,029,328 chars from fa.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm fa unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:31:37.030925627 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 2435 docs / 20,029,328 chars (20,029,328 bytes targets) in 178.97s -> /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets: 2435 docs, 20,029,328 chars, checksum ok=True
+random-access read back 2435/2435 documents aligned
+mid-doc 1217 probs_float: min 0.000 max 1.000 len 12561
+[done] sat-3l-sm fa unit 0: 2435 docs / 20,029,328 chars in 187s -> /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] he unit 0: 5329 docs / 20,000,626 chars from he.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm he unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:34:43.998258693 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5329 docs / 20,000,626 chars (20,000,626 bytes targets) in 199.22s -> /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets: 5329 docs, 20,000,626 chars, checksum ok=True
+random-access read back 5329/5329 documents aligned
+mid-doc 2664 probs_float: min 0.000 max 1.000 len 834
+[done] sat-3l-sm he unit 0: 5329 docs / 20,000,626 chars in 205s -> /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] el unit 0: 5042 docs / 20,022,740 chars from el.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm el unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:38:08.865910204 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5042 docs / 20,022,740 chars (20,022,740 bytes targets) in 175.78s -> /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets: 5042 docs, 20,022,740 chars, checksum ok=True
+random-access read back 5042/5042 documents aligned
+mid-doc 2521 probs_float: min 0.000 max 1.000 len 24001
+[done] sat-3l-sm el unit 0: 5042 docs / 20,022,740 chars in 183s -> /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] vi unit 0: 3836 docs / 20,002,598 chars from vi.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm vi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:41:12.621853525 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 3836 docs / 20,002,598 chars (20,002,598 bytes targets) in 160.91s -> /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets: 3836 docs, 20,002,598 chars, checksum ok=True
+random-access read back 3836/3836 documents aligned
+mid-doc 1918 probs_float: min 0.000 max 1.000 len 1445
+[done] sat-3l-sm vi unit 0: 3836 docs / 20,002,598 chars in 168s -> /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] fi unit 0: 6051 docs / 20,009,454 chars from fi.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm fi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:44:00.815534052 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6051 docs / 20,009,454 chars (20,009,454 bytes targets) in 151.59s -> /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets: 6051 docs, 20,009,454 chars, checksum ok=True
+random-access read back 6051/6051 documents aligned
+mid-doc 3025 probs_float: min 0.000 max 1.000 len 15318
+[done] sat-3l-sm fi unit 0: 6051 docs / 20,009,454 chars in 160s -> /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets
+[cut] ta unit 0: 5330 docs / 20,001,198 chars from ta.fw2-00000.jsonl.zst (0.3s)
+[label] sat-3l-sm ta unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-3l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 11:46:40.746100533 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5330 docs / 20,001,198 chars (20,001,198 bytes targets) in 161.17s -> /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets: 5330 docs, 20,001,198 chars, checksum ok=True
+random-access read back 5330/5330 documents aligned
+mid-doc 2665 probs_float: min 0.000 max 1.000 len 1621
+[done] sat-3l-sm ta unit 0: 5330 docs / 20,001,198 chars in 168s -> /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets
+label phase: 20 labelled, 0 skipped (done), 4901s total
+plan: 20 label units -> /home/richard/sat-cascade-src/results/phase1/label_plan.json
+[skip] sat-3l-sm en unit 0 (done marker + targets present)
+[skip] sat-3l-sm de unit 0 (done marker + targets present)
+[skip] sat-3l-sm fr unit 0 (done marker + targets present)
+[skip] sat-3l-sm es unit 0 (done marker + targets present)
+[skip] sat-3l-sm ru unit 0 (done marker + targets present)
+[skip] sat-3l-sm pl unit 0 (done marker + targets present)
+[skip] sat-3l-sm it unit 0 (done marker + targets present)
+[skip] sat-3l-sm tr unit 0 (done marker + targets present)
+[skip] sat-3l-sm hi unit 0 (done marker + targets present)
+[skip] sat-3l-sm ko unit 0 (done marker + targets present)
+[skip] sat-3l-sm zh unit 0 (done marker + targets present)
+[skip] sat-3l-sm ja unit 0 (done marker + targets present)
+[skip] sat-3l-sm th unit 0 (done marker + targets present)
+[skip] sat-3l-sm ar unit 0 (done marker + targets present)
+[skip] sat-3l-sm fa unit 0 (done marker + targets present)
+[skip] sat-3l-sm he unit 0 (done marker + targets present)
+[skip] sat-3l-sm el unit 0 (done marker + targets present)
+[skip] sat-3l-sm vi unit 0 (done marker + targets present)
+[skip] sat-3l-sm fi unit 0 (done marker + targets present)
+[skip] sat-3l-sm ta unit 0 (done marker + targets present)
+[label] sat-12l-sm en unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 12:48:44.852028908 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6252 docs / 20,003,048 chars (20,003,048 bytes targets) in 526.54s -> /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets: 6252 docs, 20,003,048 chars, checksum ok=True
+random-access read back 6252/6252 documents aligned
+mid-doc 3126 probs_float: min 0.000 max 1.000 len 1234
+[done] sat-12l-sm en unit 0: 6252 docs / 20,003,048 chars in 532s -> /home/richard/sat-cascade-src/results/phase1/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm de unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 12:57:37.095797626 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5828 docs / 20,002,143 chars (20,002,143 bytes targets) in 521.09s -> /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets: 5828 docs, 20,002,143 chars, checksum ok=True
+random-access read back 5828/5828 documents aligned
+mid-doc 2914 probs_float: min 0.000 max 1.000 len 950
+[done] sat-12l-sm de unit 0: 5828 docs / 20,002,143 chars in 528s -> /home/richard/sat-cascade-src/results/phase1/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm fr unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:06:25.170392802 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6091 docs / 20,001,266 chars (20,001,266 bytes targets) in 564.75s -> /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets: 6091 docs, 20,001,266 chars, checksum ok=True
+random-access read back 6091/6091 documents aligned
+mid-doc 3045 probs_float: min 0.000 max 1.000 len 3558
+[done] sat-12l-sm fr unit 0: 6091 docs / 20,001,266 chars in 573s -> /home/richard/sat-cascade-src/results/phase1/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm es unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:15:58.278397128 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5122 docs / 20,002,409 chars (20,002,409 bytes targets) in 521.38s -> /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets: 5122 docs, 20,002,409 chars, checksum ok=True
+random-access read back 5122/5122 documents aligned
+mid-doc 2561 probs_float: min 0.000 max 1.000 len 1011
+[done] sat-12l-sm es unit 0: 5122 docs / 20,002,409 chars in 529s -> /home/richard/sat-cascade-src/results/phase1/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm ru unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:24:47.097425052 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 3343 docs / 20,000,345 chars (20,000,345 bytes targets) in 593.35s -> /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets: 3343 docs, 20,000,345 chars, checksum ok=True
+random-access read back 3343/3343 documents aligned
+mid-doc 1671 probs_float: min 0.000 max 1.000 len 6495
+[done] sat-12l-sm ru unit 0: 3343 docs / 20,000,345 chars in 601s -> /home/richard/sat-cascade-src/results/phase1/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm pl unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:34:47.897798071 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 4209 docs / 20,001,700 chars (20,001,700 bytes targets) in 609.24s -> /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets: 4209 docs, 20,001,700 chars, checksum ok=True
+random-access read back 4209/4209 documents aligned
+mid-doc 2104 probs_float: min 0.000 max 1.000 len 922
+[done] sat-12l-sm pl unit 0: 4209 docs / 20,001,700 chars in 617s -> /home/richard/sat-cascade-src/results/phase1/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm it unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:45:05.067714414 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5634 docs / 20,000,679 chars (20,000,679 bytes targets) in 534.19s -> /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets: 5634 docs, 20,000,679 chars, checksum ok=True
+random-access read back 5634/5634 documents aligned
+mid-doc 2817 probs_float: min 0.000 max 1.000 len 1357
+[done] sat-12l-sm it unit 0: 5634 docs / 20,000,679 chars in 542s -> /home/richard/sat-cascade-src/results/phase1/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm tr unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 13:54:07.099664365 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 4292 docs / 20,018,739 chars (20,018,739 bytes targets) in 570.5s -> /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets: 4292 docs, 20,018,739 chars, checksum ok=True
+random-access read back 4292/4292 documents aligned
+mid-doc 2146 probs_float: min 0.000 max 1.000 len 1132
+[done] sat-12l-sm tr unit 0: 4292 docs / 20,018,739 chars in 579s -> /home/richard/sat-cascade-src/results/phase1/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm hi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 14:03:46.058437486 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6960 docs / 20,001,949 chars (20,001,949 bytes targets) in 618.57s -> /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets: 6960 docs, 20,001,949 chars, checksum ok=True
+random-access read back 6960/6960 documents aligned
+mid-doc 3480 probs_float: min 0.000 max 1.000 len 829
+[done] sat-12l-sm hi unit 0: 6960 docs / 20,001,949 chars in 628s -> /home/richard/sat-cascade-src/results/phase1/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm ko unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 14:14:13.682125821 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 10089 docs / 20,000,535 chars (20,000,535 bytes targets) in 1078.79s -> /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets: 10089 docs, 20,000,535 chars, checksum ok=True
+random-access read back 10089/10089 documents aligned
+mid-doc 5044 probs_float: min 0.000 max 0.988 len 1363
+[done] sat-12l-sm ko unit 0: 10089 docs / 20,000,535 chars in 1084s -> /home/richard/sat-cascade-src/results/phase1/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm zh unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 14:32:17.316361666 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 10666 docs / 20,000,743 chars (20,000,743 bytes targets) in 1509.72s -> /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets: 10666 docs, 20,000,743 chars, checksum ok=True
+random-access read back 10666/10666 documents aligned
+mid-doc 5333 probs_float: min 0.000 max 1.000 len 1320
+[done] sat-12l-sm zh unit 0: 10666 docs / 20,000,743 chars in 1515s -> /home/richard/sat-cascade-src/results/phase1/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm ja unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 14:57:32.392476385 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 11893 docs / 20,000,447 chars (20,000,447 bytes targets) in 1176.96s -> /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets: 11893 docs, 20,000,447 chars, checksum ok=True
+random-access read back 11893/11893 documents aligned
+mid-doc 5946 probs_float: min 0.000 max 1.000 len 1528
+[done] sat-12l-sm ja unit 0: 11893 docs / 20,000,447 chars in 1183s -> /home/richard/sat-cascade-src/results/phase1/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm th unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 15:17:15.048061272 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5479 docs / 20,000,340 chars (20,000,340 bytes targets) in 616.65s -> /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets: 5479 docs, 20,000,340 chars, checksum ok=True
+random-access read back 5479/5479 documents aligned
+mid-doc 2739 probs_float: min 0.000 max 0.000 len 1746
+[done] sat-12l-sm th unit 0: 5479 docs / 20,000,340 chars in 621s -> /home/richard/sat-cascade-src/results/phase1/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm ar unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 15:27:35.719918066 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 2107 docs / 20,005,214 chars (20,005,214 bytes targets) in 714.3s -> /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets: 2107 docs, 20,005,214 chars, checksum ok=True
+random-access read back 2107/2107 documents aligned
+mid-doc 1053 probs_float: min 0.000 max 0.992 len 1260
+[done] sat-12l-sm ar unit 0: 2107 docs / 20,005,214 chars in 718s -> /home/richard/sat-cascade-src/results/phase1/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm fa unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 15:39:33.520206156 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 2435 docs / 20,029,328 chars (20,029,328 bytes targets) in 660.02s -> /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets: 2435 docs, 20,029,328 chars, checksum ok=True
+random-access read back 2435/2435 documents aligned
+mid-doc 1217 probs_float: min 0.000 max 1.000 len 12561
+[done] sat-12l-sm fa unit 0: 2435 docs / 20,029,328 chars in 664s -> /home/richard/sat-cascade-src/results/phase1/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm he unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 15:50:37.442947464 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5329 docs / 20,000,626 chars (20,000,626 bytes targets) in 736.17s -> /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets: 5329 docs, 20,000,626 chars, checksum ok=True
+random-access read back 5329/5329 documents aligned
+mid-doc 2664 probs_float: min 0.000 max 1.000 len 834
+[done] sat-12l-sm he unit 0: 5329 docs / 20,000,626 chars in 740s -> /home/richard/sat-cascade-src/results/phase1/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm el unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 16:02:57.870806565 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5042 docs / 20,022,740 chars (20,022,740 bytes targets) in 643.65s -> /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets: 5042 docs, 20,022,740 chars, checksum ok=True
+random-access read back 5042/5042 documents aligned
+mid-doc 2521 probs_float: min 0.000 max 1.000 len 24001
+[done] sat-12l-sm el unit 0: 5042 docs / 20,022,740 chars in 648s -> /home/richard/sat-cascade-src/results/phase1/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm vi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 16:13:46.008486796 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 3836 docs / 20,002,598 chars (20,002,598 bytes targets) in 594.27s -> /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets: 3836 docs, 20,002,598 chars, checksum ok=True
+random-access read back 3836/3836 documents aligned
+mid-doc 1918 probs_float: min 0.000 max 1.000 len 1445
+[done] sat-12l-sm vi unit 0: 3836 docs / 20,002,598 chars in 598s -> /home/richard/sat-cascade-src/results/phase1/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm fi unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 16:23:44.003039873 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 6051 docs / 20,009,454 chars (20,009,454 bytes targets) in 556.9s -> /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets: 6051 docs, 20,009,454 chars, checksum ok=True
+random-access read back 6051/6051 documents aligned
+mid-doc 3025 probs_float: min 0.000 max 1.000 len 15318
+[done] sat-12l-sm fi unit 0: 6051 docs / 20,009,454 chars in 561s -> /home/richard/sat-cascade-src/results/phase1/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets
+[label] sat-12l-sm ta unit 0: /home/richard/sat-cascade-src/scripts/corpus/label_shard.py --shard /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl --engine onnxgpu --model sat-12l-sm --batch 32 --stride 256 --ort-batch 32 --tok-workers 0
+[0;93m2026-12-09 16:33:04.916910974 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+onnxgpu: providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Could not load symbol cuStreamGetGreenCtx. Error: /usr/lib/wsl/lib/libcuda.so.1: undefined symbol: cuStreamGetGreenCtx
+labelled 5330 docs / 20,001,198 chars (20,001,198 bytes targets) in 589.16s -> /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets
+  quantization: uint8: round(255*p); dequantize p = u8/255
+  extrapolated to 10B chars / ~4M docs: 10.1 GB (probs 10.0 GB + offsets 32 MB + ids 96 MB)
+targets /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets: 5330 docs, 20,001,198 chars, checksum ok=True
+random-access read back 5330/5330 documents aligned
+mid-doc 2665 probs_float: min 0.000 max 1.000 len 1621
+[done] sat-12l-sm ta unit 0: 5330 docs / 20,001,198 chars in 593s -> /home/richard/sat-cascade-src/results/phase1/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets
+label phase: 20 labelled, 20 skipped (done), 14053s total

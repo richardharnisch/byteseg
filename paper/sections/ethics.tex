@@ -24,7 +24,11 @@ for misuse.
 Teacher labelling and student training ran on one consumer GPU with
 6\,GB of memory. Every speed measurement ran on one laptop CPU; accuracy
 evaluations ran on the CPUs of that laptop and of the training machine.
-% TODO(results): total CPU hours from the run logs.
+Counted from the logs of the GPU labelling and training runs and from
+the evaluation and timing result files, the project used at least
+\ComputeGpuHours{} GPU hours and \ComputeCpuCoreHours{} CPU core-hours;
+early CPU pilots and runs that left no record are not included.
+% Source: results/compute/budget.json (scripts/paper/compute_budget.py).
 
 \paragraph{AI assistance.}
 AI assistants wrote most of the code and drafted the text under the

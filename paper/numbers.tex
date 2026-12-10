@@ -189,6 +189,12 @@
 \newcommand{\RepBaseOneNoisy}{$+$0.08} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.point x 100
 \newcommand{\RepBaseOneNoisyLo}{$-$0.29} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_low x 100
 \newcommand{\RepBaseOneNoisyHi}{$+$0.42} % results/phase1/g1/rep-base-s1__vs__byte-4x-t3l-d35.json: variants.sacrene.ci_high x 100
+\newcommand{\RepHashGainOneClean}{$+$4.53} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.point x 100
+\newcommand{\RepHashGainOneCleanLo}{$+$4.25} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.ci_low x 100
+\newcommand{\RepHashGainOneCleanHi}{$+$4.82} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.clean.ci_high x 100
+\newcommand{\RepHashGainOneNoisy}{$+$15.13} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.sacrene.point x 100
+\newcommand{\RepHashGainOneNoisyLo}{$+$14.70} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.sacrene.ci_low x 100
+\newcommand{\RepHashGainOneNoisyHi}{$+$15.67} % results/phase1/g1/rep-hash-s1__vs__rep-base-s1.json: variants.sacrene.ci_high x 100
 \newcommand{\IntEightDevClean}{$-$0.04} % results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json: variants.clean.point x 100
 \newcommand{\IntEightDevCleanLo}{$-$0.08} % results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json: variants.clean.ci_low x 100
 \newcommand{\IntEightDevCleanHi}{$-$0.01} % results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json: variants.clean.ci_high x 100
@@ -214,6 +220,10 @@
 \newcommand{\GoldDroppedMaxPct}{0.95} % results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json: langs.*.gold.decontam max over languages of dropped / read x 100
 \newcommand{\GoldDroppedMaxLang}{Chinese} % results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json: langs.*.gold.decontam argmax language
 
+% --- Compute budget ------------------------------------------------------
+\newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded
+\newcommand{\ComputeCpuCoreHours}{76} % results/compute/budget.json: cpu_core_hours rounded
+
 % --- Final test ----------------------------------------------------------
 \newcommand{\TestSeedZeroClean}{82.3} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
 \newcommand{\TestSeedZeroCorr}{44.75} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_a x 100
@@ -224,3 +234,12 @@
 \newcommand{\TestSeedZeroCorrLo}{$-$20.83} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
 \newcommand{\TestSeedZeroCorrHi}{$-$20.33} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
 \newcommand{\TestSeedZeroThr}{0.2} % results/phase2/exports/p2-hash-t3l-s0/student.json: threshold (the D35 rule, fixed on dev)
+\newcommand{\TestSeedOneClean}{81.64} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.macro_a x 100
+\newcommand{\TestSeedOneCorr}{44.93} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.macro_a x 100
+\newcommand{\TestSeedOneCleanDiff}{$-$9.83} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.point x 100 (student minus SaT)
+\newcommand{\TestSeedOneCleanLo}{$-$9.98} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.ci_low x 100
+\newcommand{\TestSeedOneCleanHi}{$-$9.67} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.clean.ci_high x 100
+\newcommand{\TestSeedOneCorrDiff}{$-$20.41} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.point x 100 (student minus SaT)
+\newcommand{\TestSeedOneCorrLo}{$-$20.64} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_low x 100
+\newcommand{\TestSeedOneCorrHi}{$-$20.17} % results/final/compare/p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json: variants.corrupted.ci_high x 100
+\newcommand{\TestSeedOneThr}{0.15} % results/phase2/exports/p2-hash-t3l-s1/student.json: threshold (the D35 rule, fixed on dev)
