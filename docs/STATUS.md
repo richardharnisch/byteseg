@@ -32,6 +32,23 @@ Plan, no further owner questions:
    mistral-large-4-0, thinking high) as soon as each draft exists; release
    checks; BRIEF Section 9.
 
+**Final seeds (07:15 UTC, 10 Dec).** The desktop slept from about
+03:50 to 07:00 UTC. That was its nightly sleep, not a restart: uptime
+continued, and the WSL jobs were frozen and resumed. Progress:
+- Seed 0 was trained and exported at 07:01 UTC; its best clean dev
+  criterion was 0.9513, at step 11,000.
+- Seed 1 is training.
+- Seed 2 started at 07:07 UTC.
+
+`seq_p2.sh` sweeps the thresholds and runs the dev cells only after all
+three seeds are trained, which is expected around 10:30 to 11:00 UTC.
+After that, each seed gets its one logged test evaluation on codeserver
+(`final_chain.sh`). The ablations (`abl_train.sh`) take a GPU slot once
+fewer than two trainers run. On codeserver, the full test suite passes
+(`c9c78b8`, `docs/TESTING.md`); the fresh-clone `pip install .` check
+passes again (`docs/RELEASE.md`); and the tools timing (D39) started at
+07:07 UTC.
+
 **D41 results (01:16 UTC, 10 Dec; dev, 20 Phase-1 languages, each student at
 its D35-rule threshold, paired block bootstrap).** Files:
 `results/phase1/g1/*-d35__vs__*.json`.
