@@ -49,9 +49,14 @@ Considerations", "Data and licences" (checked 10 Dec).
 sizes in Experimental Setup and the appendix; the model card documents
 training data, languages, evaluation, intended use and limitations.
 
-**B6. Statistics of the data?** Yes: training characters per language,
-evaluation set sizes, development data used for selection (TODO:
-appendix table from the data manifests).
+**B6. Statistics of the data?** Yes. Experimental Setup gives the
+training web text (about the same number of characters, 20 million, per language for all
+81 languages, and the total) and the evaluation sets. The appendix gives
+the views mix, the gold-sentence share and the gold sentences removed by
+decontamination ("Decontamination", macros from the final seed-0 corpus
+manifest). The development data used for selection is named in Setup
+(the threshold rule). Decided 10 Dec: no per-language data table,
+because every language has the same web budget.
 
 ## C. Computational experiments
 
@@ -61,7 +66,9 @@ Method. Teacher labelling and student training ran on one consumer GPU
 (NVIDIA GTX 1660 SUPER, 6 GB). Every speed measurement ran on one laptop
 CPU (Intel Core i7-1195G7, 4 cores, 15 GB RAM, no GPU). Accuracy
 evaluations ran on the CPUs of both machines ("Ethical Considerations",
-Compute). TODO: total GPU and CPU hours from the run logs. (Corrected
+Compute), with the total GPU hours and CPU core-hours counted from the
+run logs and result files (`scripts/paper/compute_budget.py`, lower
+bounds, regenerated at the paper freeze). (Corrected
 10 Dec: the 8 Dec draft said all training ran on a CPU, which was the
 plan before the desktop GPU became available.)
 
