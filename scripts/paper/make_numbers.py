@@ -799,8 +799,10 @@ def compute_budget_macros(root: Path) -> list[Macro]:
 # run"); the prose cites only what exists.
 ABLATION_PAIRS = {
     "AblViews": ("abl-views-clean", "byte-4x-hash-t3l-d35"),
-    "AblDataQuarter": ("abl-data25", "byte-4x-hash-t3l-d35"),
-    "AblDataHalf": ("abl-data50", "byte-4x-hash-t3l-d35"),
+    # D42: the rerun data-size ablations (per-view fraction); the first
+    # runs abl-data25/abl-data50 kept clean views only and are not cited
+    "AblDataQuarter": ("abl-data25v", "byte-4x-hash-t3l-d35"),
+    "AblDataHalf": ("abl-data50v", "byte-4x-hash-t3l-d35"),
     "AblHard": ("abl-hard", "byte-4x-hash-t3l-d35"),
     "AblDeep": ("abl-deep", "byte-w120-t3l-d35"),
     "RepBaseOne": ("rep-base-s1", "byte-4x-t3l-d35"),
