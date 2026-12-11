@@ -772,6 +772,203 @@ def gold_decontam_macros(root: Path) -> list[Macro]:
     ]
 
 
+# The routed system (D45-D49): the clean specialist cleanonly48k plus the
+# current student of the same seed behind the D46 router, one logged test
+# evaluation per seed (final_routed_eval.sh), timed in timing_punct
+# together with the current student of seed 0 (same block).
+ROUTED_NAME = "final-cleanonly48k"
+TIMING_PUNCT = Path("results/speed2/timing_punct")
+ROUTED_NAMED_TOOLS = (("Punkt", "tool:punkt:pretrained:nltk-3.10.4"),
+                      ("Senter", "tool:spacy:senter:spacy-3.8.18"),
+                      ("Anyseg", "tool:anyseg:default:anyseg-0.5.0"),
+                      ("Razdel", "tool:razdel:default:razdel-0.5.0"))
+
+
+def routed_macros(root: Path) -> list[Macro]:
+    """The routed system's test results over its three seeds: leads over
+    every tool faster than it (timing_d31 1-thread speed above the routed
+    system's timing_punct speed), against SaT and against the current
+    student, and its speed and memory next to the student timed in the same
+    block.  Nothing (a note on stderr) until every seed's files exist."""
+    topic = "Routed system (test, D45-D49)"
+    seeds = range(3)
+    names = [f"{ROUTED_NAME}-s{s}" for s in seeds]
+    gate_rels = [FINAL_TOOLS_DIR / f"{n}__tools_gate.json" for n in names]
+    sat_rels = [FINAL_COMPARE_DIR / f"{n}__vs__sat-3l-sm_fp32.json"
+                for n in names]
+    stu_rels = [FINAL_COMPARE_DIR / f"{n}__vs__current_student.json"
+                for n in names]
+    tim = {k: TIMING_PUNCT / f"{cid}.json" for k, cid in (
+        ("r1", f"routed__{names[0]}__fp32__t1"),
+        ("r4", f"routed__{names[0]}__fp32__t4"),
+        ("s1", f"{STUDENT_TIMING}__t1"), ("s4", f"{STUDENT_TIMING}__t4"))}
+    needed = gate_rels + sat_rels + stu_rels + list(tim.values())
+    missing = [str(r) for r in needed if not (root / r).is_file()]
+    if missing:
+        print(f"routed: {len(missing)} input file(s) missing (first "
+              f"{missing[0]}); no routed macros", file=sys.stderr)
+        return []
+    td = {k: _read_json(root / r) for k, r in tim.items()}
+    cps = {k: float(_field(d, "chars_per_s_median", tim[k], k))
+           for k, d in td.items()}
+    rss = {k: float(_field(td[k], "peak_rss_kb", tim[k], k)) for k in
+           ("r1", "s1")}
+    config = _pareto_cfg(root)
+    fig = (config.get("figures") or {}).get("pareto")
+    if not fig:
+        raise ValueError("routed: no figures.pareto in the final control "
+                         "file (the tool list and their timing ids)")
+    faster = []
+    for trow in fig["tools"]:
+        tcps, trel = _d31_cps(root, trow["timing_t1"])
+        if abs(tcps / cps["r1"] - 1.0) <= 0.10:
+            raise ValueError(
+                f"routed: {trow['label']} ({tcps:.0f} chars/s, {trel}) is "
+                f"within 10% of the routed system ({cps['r1']:.0f}, "
+                f"{tim['r1']}): timed in different sessions, the order "
+                "is not safe")
+        if tcps > cps["r1"]:
+            faster.append(trow["system"])
+    gates = [{r["tool"]: r for r in _read_json(root / g)["rows"]}
+             for g in gate_rels]
+    for s, g in zip(seeds, gates):
+        lost = [t for t in faster if t not in g]
+        if lost:
+            raise ValueError(f"routed: {gate_rels[s]} has no row for the "
+                             f"faster tool(s) {lost}")
+    gsrc = str(gate_rels[0])
+    also = " (and the seeds' " + ", ".join(r.name for r in gate_rels[1:]) \
+        + ")"
+
+    def over(key, field, tools=None):
+        return [100.0 * g[t][key][field] for g in gates
+                for t in (tools or faster)]
+
+    def frontier(key):
+        return sum(all(g[t][key]["point"] > 0 for t in faster)
+                   for g in gates)
+
+    out = [
+        Macro("RoutedFasterCount", str(len(faster)), gsrc,
+              "tools of figures.pareto whose timing_d31 1-thread "
+              f"chars_per_s_median exceeds the routed system's ({tim['r1']})",
+              topic),
+        Macro("RoutedSeedsCleanFrontier", str(frontier("clean")), gsrc,
+              "seeds in which every faster tool has clean.point > 0" + also,
+              topic),
+        Macro("RoutedSeedsCorrFrontier", str(frontier("corrupted")), gsrc,
+              "seeds in which every faster tool has corrupted.point > 0"
+              + also, topic),
+        Macro("RoutedCleanLeadMin", fmt_signed(min(over("clean", "point"))),
+              gsrc, "min over the faster tools and the seeds of "
+              "rows[tool].clean.point x 100 (routed minus tool)" + also,
+              topic),
+        Macro("RoutedCleanLeadMax", fmt_signed(max(over("clean", "point"))),
+              gsrc, "max of the same" + also, topic),
+        Macro("RoutedCleanCiLowMin",
+              fmt_signed(min(over("clean", "ci_low"))), gsrc,
+              "min over the faster tools and the seeds of clean.ci_low x 100"
+              + also, topic),
+        Macro("RoutedCorrLeadMin",
+              fmt_signed(min(over("corrupted", "point"))), gsrc,
+              "min over the faster tools and the seeds of corrupted.point "
+              "x 100" + also, topic),
+        Macro("RoutedCorrCiLowMin",
+              fmt_signed(min(over("corrupted", "ci_low"))), gsrc,
+              "min over the faster tools and the seeds of corrupted.ci_low "
+              "x 100" + also, topic),
+    ]
+    for word, sid in ROUTED_NAMED_TOOLS:
+        if any(sid not in g for g in gates):
+            raise ValueError(f"routed: a seed's tools gate has no row for "
+                             f"{sid}")
+        pts = over("clean", "point", [sid])
+        out += [
+            Macro(f"Routed{word}LeadMin", fmt_signed(min(pts)), gsrc,
+                  f"min over the seeds of rows[{sid}].clean.point x 100"
+                  + also, topic),
+            Macro(f"Routed{word}LeadMax", fmt_signed(max(pts)), gsrc,
+                  "max of the same" + also, topic),
+            Macro(f"Routed{word}CiLowMin",
+                  fmt_signed(min(over("clean", "ci_low", [sid]))), gsrc,
+                  f"min over the seeds of rows[{sid}].clean.ci_low x 100"
+                  + also, topic),
+            Macro(f"Routed{word}Langs", str(gates[0][sid]["n_langs"]), gsrc,
+                  f"rows[{sid}].n_langs", topic),
+        ]
+    corr = config["corrupted_variant"]
+    sat = [_read_json(root / r)["variants"] for r in sat_rels]
+    stu = [_read_json(root / r)["variants"] for r in stu_rels]
+    ssrc, usrc = str(sat_rels[0]), str(stu_rels[0])
+    sat_also = " (and the other seeds' files)"
+
+    def mean(xs):
+        return sum(xs) / len(xs)
+
+    def col(docs, var, field):
+        return [100.0 * d[var][field] for d in docs]
+
+    out += [
+        Macro("RoutedCleanMean", fmt_fixed(mean(col(sat, "clean", "macro_a"))),
+              ssrc, "mean over the seeds of variants.clean.macro_a x 100"
+              + sat_also, topic),
+        Macro("RoutedCorrMean", fmt_fixed(mean(col(sat, corr, "macro_a"))),
+              ssrc, f"mean over the seeds of variants.{corr}.macro_a x 100"
+              + sat_also, topic),
+        Macro("RoutedSatCleanDiffMean",
+              fmt_signed(mean(col(sat, "clean", "point"))), ssrc,
+              "mean over the seeds of variants.clean.point x 100 (routed "
+              "minus sat-3l-sm)" + sat_also, topic),
+        Macro("RoutedSatCorrDiffMean",
+              fmt_signed(mean(col(sat, corr, "point"))), ssrc,
+              f"mean over the seeds of variants.{corr}.point x 100"
+              + sat_also, topic),
+    ]
+    for word, var in (("Clean", "clean"), ("Corr", corr)):
+        pts = col(stu, var, "point")
+        out += [
+            Macro(f"RoutedVsStudent{word}Min", fmt_signed(min(pts)), usrc,
+                  f"min over the seeds of variants.{var}.point x 100 "
+                  "(routed minus the current student of the same seed)"
+                  + sat_also, topic),
+            Macro(f"RoutedVsStudent{word}Max", fmt_signed(max(pts)), usrc,
+                  "max of the same" + sat_also, topic),
+            Macro(f"RoutedVsStudent{word}CiLowMin",
+                  fmt_signed(min(col(stu, var, "ci_low"))), usrc,
+                  f"min over the seeds of variants.{var}.ci_low x 100"
+                  + sat_also, topic),
+            Macro(f"RoutedVsStudent{word}CiHighMax",
+                  fmt_signed(max(col(stu, var, "ci_high"))), usrc,
+                  f"max over the seeds of variants.{var}.ci_high x 100"
+                  + sat_also, topic),
+        ]
+    out += [
+        Macro("RoutedSpeedOne", fmt_int(int(round(cps["r1"]))),
+              str(tim["r1"]), "chars_per_s_median", topic),
+        Macro("RoutedSpeedFour", fmt_int(int(round(cps["r4"]))),
+              str(tim["r4"]), "chars_per_s_median", topic),
+        Macro("RoutedStudentSpeedOne", fmt_int(int(round(cps["s1"]))),
+              str(tim["s1"]), "chars_per_s_median (same timing block)",
+              topic),
+        Macro("RoutedStudentSpeedFour", fmt_int(int(round(cps["s4"]))),
+              str(tim["s4"]), "chars_per_s_median (same timing block)",
+              topic),
+        Macro("RouterCostPctOne",
+              fmt_fixed(100.0 * (1.0 - cps["r1"] / cps["s1"]), 1),
+              str(tim["r1"]), f"(1 - routed / student) x 100, with "
+              f"{tim['s1']}", topic),
+        Macro("RouterCostPctFour",
+              fmt_fixed(100.0 * (1.0 - cps["r4"] / cps["s4"]), 1),
+              str(tim["r4"]), f"(1 - routed / student) x 100, with "
+              f"{tim['s4']}", topic),
+        Macro("RoutedRssMb", str(int(round(rss["r1"] / 1024.0))),
+              str(tim["r1"]), "peak_rss_kb / 1024", topic),
+        Macro("RoutedStudentRssMb", str(int(round(rss["s1"] / 1024.0))),
+              str(tim["s1"]), "peak_rss_kb / 1024", topic),
+    ]
+    return out
+
+
 def compute_budget_macros(root: Path) -> list[Macro]:
     """GPU hours and CPU core-hours (lower bounds) from
     results/compute/budget.json (scripts/paper/compute_budget.py)."""
@@ -1836,6 +2033,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += onel_macros(root)
     macros += stride_macros(root)
     macros += pareto_macros(root)
+    macros += routed_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 
