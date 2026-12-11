@@ -755,10 +755,29 @@ def run_training(args, cfg, out: Path) -> int:
         except (json.JSONDecodeError, OSError):
             pass
 
+    snapshot_steps = {int(x) for x in (args.snapshot_steps or [])}
+    last_res: dict = {}
+
+    def save_snapshot(step: int) -> None:
+        """D45 lead 3: the model at a fixed step (step_<n>.pt, the same
+        checkpoint format as best.pt, threshold of the dev evaluation at
+        that step), so a long run can be scored at several lengths."""
+        if step not in snapshot_steps:
+            return
+        bs.save_checkpoint(
+            model, cfg, out / f"step_{step}.pt",
+            threshold=last_res.get("threshold", 0.5),
+            state_dict={k: v.detach().clone() for k, v in
+                        model.state_dict().items()},
+            criterion=float(last_res.get("criterion", float("nan"))),
+            step=int(step), dev_views_summary=last_res.get("views_summary"))
+        print(f"  saved step_{step}.pt")
+
     def run_eval(step: int) -> dict:
-        nonlocal best
+        nonlocal best, last_res
         was_training = model.training
         res = evaluate_dev(ms, packs, criterion_views)
+        last_res = res
         model.train(was_training)
         append_log(dev_log, {"step": int(step), **res})
         print(f"dev @ step {step}: criterion {res['criterion']:.5f} "
@@ -853,11 +872,14 @@ def run_training(args, cfg, out: Path) -> int:
         if args.eval_every > 0 and (step + 1) % args.eval_every == 0 \
                 and step != total_steps - 1:
             run_eval(step + 1)
+        if step != total_steps - 1:
+            save_snapshot(step + 1)
         if args.save_every > 0 and (step + 1) % args.save_every == 0:
             save_last(step + 1)
         done = step + 1
     save_last(done)
     run_eval(done)
+    save_snapshot(done)
     summary = {
         "steps": total_steps, "steps_run": done, "stop_after": stop_after,
         "batch": batch, "seed": seed, "device": str(device),
@@ -1045,6 +1067,11 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--save-every", type=int, default=500)
+    ap.add_argument("--snapshot-steps", type=int, nargs="*", default=None,
+                    help="D45: also save the model at these steps as "
+                         "step_<n>.pt (best.pt format); put them on the "
+                         "--eval-every grid so each carries that step's "
+                         "dev threshold")
     ap.add_argument("--log-every", type=int, default=50)
     ap.add_argument("--resume", dest="resume", action="store_true",
                     default=True)

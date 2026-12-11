@@ -430,6 +430,30 @@ def test_overfit_200_steps_high_f1(tmp_path, monkeypatch):
     assert cand and (probs >= 0).all()
 
 
+def test_snapshot_steps(tmp_path):
+    """D45 lead 3: --snapshot-steps saves step_<n>.pt in best.pt's format
+    at the named steps (the last one after the final dev evaluation), and
+    the final snapshot holds the final weights."""
+    import torch
+    trainer = load_trainer()
+    args, _w = _trainer_args(tmp_path, "snap", 40,
+                             extra=("--snapshot-steps", "20", "40"))
+    assert trainer.main(args) == 0
+    run = tmp_path / "runs" / "snap"
+    assert sorted(p.name for p in run.glob("step_*.pt")) == \
+        ["step_20.pt", "step_40.pt"]
+    for name in ("step_20.pt", "step_40.pt"):
+        ms = MicroSplit.load(run / name)
+        cand, probs = ms.predict_proba("Abra kad zol. Sus rat vel!")
+        assert cand and (probs >= 0).all()
+    last = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
+    snap = torch.load(run / "step_40.pt", map_location="cpu",
+                      weights_only=False)
+    key = "model" if "model" in snap else "state_dict"
+    for k, v in last["model"].items():
+        assert torch.equal(v, snap[key][k]), k
+
+
 def test_resume_equals_uninterrupted(tmp_path):
     trainer = load_trainer()
     args_a, _w = _trainer_args(tmp_path, "full", 40)
