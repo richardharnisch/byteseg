@@ -1,6 +1,6 @@
 """Common harness for the idle-machine speed profile (results/speed/).
 
-Protocol (task spec + PLAN.md "Engineering rules"):
+Protocol:
 
 - Machine gate: before every timed run, check that the 1-minute load average
   EXCLUDING OUR OWN recent compute activity is < 1.5; otherwise wait and

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# desk_night_guard.sh (BRIEF Section 3 "Availability", owner rule of
+# desk_night_guard.sh (owner rule of
 # 10 Dec): nothing may start on the desktop between 23:00 and 08:00 CET
 # (22:00-07:00 UTC). At 21:50 UTC this stops the MAIN loops of the desktop
 # launchers that would start new steps (seq_p2.sh, p2_train2.sh,

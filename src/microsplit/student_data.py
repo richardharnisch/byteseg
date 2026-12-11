@@ -5,7 +5,7 @@ Turns the distill0-format per-character teacher targets
 into fixed-size token blocks for the S1 student (LocalSubwordTransformer),
 with a per-block view label and a source label (web vs gold UD).
 
-Design (task spec, PHASE1_CPU_PLAN.md section 3):
+Design (Phase-1 CPU plan):
 
 - **Piece-based view mixing.**  The training text of a language is cut
   into pieces of at least ``piece_chars`` characters, each cut at a

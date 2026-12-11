@@ -277,5 +277,5 @@ def test_benchmark_covers_full_path():
     assert res["chars"] == len(text)
     assert res["chars_per_s"] == len(text) / res["median_s"]
     assert res["n_offsets"] > 0  # offsets were produced inside the timed path
-    # monotonic per PLAN.md protocol: every time must be strictly positive
+    # monotonic timer: every time must be strictly positive
     assert all(t > 0 for t in res["times_s"])

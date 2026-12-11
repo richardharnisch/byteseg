@@ -1,6 +1,6 @@
 """Masked-context scoring: boundary probability from a controlled visible
-window of L bytes left and R bytes right of the candidate (RQ1/RQ2 of
-PLAN.md). One candidate per forward pass; the model sees NOTHING outside
+window of L bytes left and R bytes right of the candidate (research
+questions RQ1/RQ2). One candidate per forward pass; the model sees NOTHING outside
 [t-L, t+R).
 
 Buffer layout and readout (the invariant this module guarantees):
@@ -71,7 +71,7 @@ DEFAULT_DILATIONS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1)
 
 
 def grid_points(l_values=tuple(GRID_L), r_values=tuple(GRID_R)) -> list[tuple[int, int]]:
-    """The 4x5 evaluation grid; (1024, 256) is the PLAN's 'full' point."""
+    """The 4x5 evaluation grid; (1024, 256) is the 'full' point."""
     return [(L, R) for L in l_values for R in r_values]
 
 
@@ -90,7 +90,7 @@ def make_lr_draw(rng: np.random.Generator,
         point = (int(fixed_lr[0]), int(fixed_lr[1]))
         return lambda: point
     # the grid's maximum point is the "full" training anchor; with the
-    # default grid that is (1024, 256) = PLAN's full point
+    # default grid that is (1024, 256) = the full point
     full = grid[-1]
 
     def draw():

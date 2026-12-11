@@ -1,10 +1,5 @@
 # sat-cascade: a fast byte-level sentence segmenter distilled from SaT
 
-> **New to the repository?** [HANDOFF.md](HANDOFF.md) gives the project
-> state and how to continue. [SETUP.md](SETUP.md) explains how to set up a
-> fresh clone (environments, third-party assets, caches, licences).
-> [docs/STATUS.md](docs/STATUS.md) is the decision log.
-
 This repository distills SaT (wtpsplit; the `sat-3l-sm` model) into a small
 byte-level student for multilingual sentence segmentation on CPU. The
 student is a dilated convolutional network over UTF-8 bytes. It adds a
@@ -22,8 +17,10 @@ those tools are faster and somewhat more accurate.
 The accompanying paper is "A Byte-Level Sentence Segmenter on the
 Speed-Accuracy Frontier for Text without Punctuation" (`paper/`, ACL 2027
 short-paper submission, anonymous). Every number in it is generated from a committed result file
-(`scripts/paper/make_numbers.py`, `make_tables.py`); `check_numbers.py`
-verifies them.
+(`scripts/paper/make_numbers.py`, `make_tables.py`, `make_figures.py`,
+configured by `paper/tables_config_final.json`); `check_numbers.py`
+verifies them. [SETUP.md](SETUP.md) explains how to set up a fresh clone
+(environments, third-party assets, caches, licences).
 
 ## Results
 
@@ -93,9 +90,10 @@ python scripts/release/package_model.py --byte-student-dir EXPORT_DIR --out MODE
 
 The directory holds `model.onnx`, `student.json` and `config.json`, which
 record the architecture, the threshold with how it was selected, and the
-sha256 values checked at load time. It also holds a model card. The model
-is released by the owner upon publication; nothing is published from this
-repository.
+sha256 values checked at load time. It also holds a model card. With
+`--byte-checkpoint best.pt` it also holds the PyTorch weights
+(`pytorch_model.pt`). The model is released by the owner upon publication;
+nothing is published from this repository.
 
 ## Reproduction
 
@@ -118,6 +116,10 @@ The command proceeds in five steps:
 On the test split, it keeps its own test-access log and never touches
 `results/final/TEST_LOG.jsonl` (`docs/TEST_ACCESS.md`). The full run takes
 about 1 to 1.5 hours on one laptop CPU.
+
+Before a release or a submission, `bash scripts/release/check_all.sh` runs
+the secrets, anonymity and privacy checks and the paper number check
+(`docs/RELEASE.md`).
 
 Training from scratch takes these steps; the drivers are in
 `scripts/desktop/drivers/` and each decision is recorded in
@@ -146,9 +148,12 @@ Training from scratch takes these steps; the drivers are in
 - `scripts/release/`: packaging, reproduction and the secrets checks.
 - `results/`: every result the paper uses, with logs.
   `results/final/TEST_LOG.jsonl` records each test-set access.
-- `paper/`: the ACL submission (`latexmk -pdf main.tex`).
-- `docs/`: `STATUS.md` (decisions D1 to D41, spend), `TEST_ACCESS.md`,
-  `RELEASE.md`, `reviews/`.
+- `paper/`: the ACL submission (`latexmk -pdf main.tex`), with its
+  generated tables, figure and number macros.
+- `docs/`: `STATUS.md` (the decision log, D1 to D44), `TEST_ACCESS.md`
+  (every access to test data), `TESTING.md`, `RELEASE.md`,
+  `ARR_CHECKLIST.md`, `reviews/paper/`, `release/` (model card sections).
+- `OWNER_ACTION_NEEDED.md`: the open items for the owner.
 
 ## Limitations
 
@@ -169,5 +174,5 @@ Training from scratch takes these steps; the drivers are in
 ## Earlier phase
 
 This repository first held a UD-only byte CNN with a confidence cascade to
-SaT. That README, with its results, is kept at
-[docs/archive/README_previous_phase.md](docs/archive/README_previous_phase.md).
+SaT. The earlier README, with its results, is in the git history at commit
+`20455b4` under `docs/archive/README_previous_phase.md`.

@@ -1,10 +1,10 @@
 # ARR Responsible NLP Research checklist: draft answers
 
-Draft by the lead orchestrator, 8 December 2026. Question structure from
+Question structure from
 https://aclrollingreview.org/responsibleNLPresearch/ (fetched 8 December
-2026). The answers go into the ARR submission form; the owner submits.
-Section references and numbers marked TODO are filled when the paper is
-final.
+2026). The answers go into the ARR submission form. Section references
+and numbers marked TODO are filled when the paper is final; re-check
+every pointer against the final PDF before pasting into OpenReview.
 
 ## A. For every submission
 
@@ -13,7 +13,8 @@ test results and the scope of the measured frontier, hardware, training
 compute and language coverage, statistical scope, dependence on the
 teacher, evaluation scope).
 
-**A2. Potential risks?** Yes: "Ethical Considerations". A segmenter is a
+**A2. Potential risks?** Yes: "Ethical Considerations", paragraph "Use and
+risks". A segmenter is a
 preprocessing tool; its main risk is silent error propagation into
 downstream systems, larger for languages and registers the model covers
 poorly. We report per-language results so that users can see where it is
@@ -24,13 +25,14 @@ weak.
 **B1. Creators cited?** Yes: SaT and wtpsplit, XLM-R (tokenizer and
 embedding initialization), Universal Dependencies, OPUS-100, the Ersatz
 test suite, SEPP-NLG, FineWeb and FineWeb-2, and every baseline tool
-(sections Related Work and Experimental Setup).
+(sections Related Work and Experimental Setup, and the appendix); tool
+versions are pinned in `results/baselines/AUDIT.md`.
 
 **B2. Licences discussed?** Yes, in "Ethical Considerations" and the
 appendix: SaT and wtpsplit (MIT); FineWeb and FineWeb-2 (ODC-By 1.0);
 Universal Dependencies (per-treebank licences, some non-commercial);
 OPUS-100 (licence not stated by the distributor; used for evaluation
-only); TED-derived sets (evaluation only, as TED's terms require); the
+only); TED-derived sets (evaluation only: TED's terms forbid training); the
 Ersatz test suite (derived from WMT news test sets, research use). TODO:
 final licence of the released model and code (must be compatible with
 MIT and with the data terms; owner decides).
@@ -42,8 +44,9 @@ intended for sentence segmentation of text in the covered languages.
 **B4. Personal information or offensive content?** Training text is web
 text (FineWeb, FineWeb-2) that may contain names and offensive content;
 we do not release the training text, only model weights that predict
-boundary probabilities. We did not filter for offensive content beyond
-the dataset creators' own filtering. The paper says so in "Ethical
+boundary probabilities. We rely on FineWeb's filtering (PII anonymisation
+of e-mail and IP addresses) and did not filter for offensive content
+beyond the dataset creators' own filtering. The paper says so in "Ethical
 Considerations", "Data and licences" (checked 10 Dec).
 
 **B5. Documentation of artifacts?** Yes: languages, domains and data
@@ -65,13 +68,11 @@ because every language has the same web budget.
 in the speed table, and the student's multiply-accumulates per byte in
 Method. Teacher labelling and student training ran on one consumer GPU
 (NVIDIA GTX 1660 SUPER, 6 GB). Every speed measurement ran on one laptop
-CPU (Intel Core i7-1195G7, 4 cores, 15 GB RAM, no GPU). Accuracy
+CPU (Intel Core i7-1195G7, 4 cores, 8 threads, 15 GB RAM, no GPU). Accuracy
 evaluations ran on the CPUs of both machines ("Ethical Considerations",
 Compute), with the total GPU hours and CPU core-hours counted from the
 run logs and result files (`scripts/paper/compute_budget.py`, lower
-bounds, regenerated at the paper freeze). (Corrected
-10 Dec: the 8 Dec draft said all training ran on a CPU, which was the
-plan before the desktop GPU became available.)
+bounds, regenerated at the paper freeze).
 
 **C2. Experimental setup and hyperparameters?** Yes: Method, Experimental
 Setup and the appendix "Training details" (optimizer, schedule, batch
@@ -113,7 +114,7 @@ the median of three timed repetitions after a three-minute warm-up
 build for labelling and training on the GPU, CPU build for evaluation),
 transformers 4.51.3, wtpsplit 2.2.2, the Moses tokenizer (no HTML
 escaping) for the corruption, and the official SEPP-NLG scorer; versions
-of every baseline tool in the appendix.
+of every baseline tool in the appendix and in `results/baselines/AUDIT.md`.
 
 ## D. Human annotators
 
@@ -127,4 +128,6 @@ and adjust. Draft answer: AI agents were used throughout. Software
 under the authors' direction; the authors specified each task, reviewed
 the code and verified the results against raw outputs. The text was
 drafted with an AI assistant and revised by the authors, who take full
-responsibility for all content. No AI system is an author.
+responsibility for all content. All numbers are generated from committed
+result files by scripts and checked against the text by a script. No AI
+system is an author.

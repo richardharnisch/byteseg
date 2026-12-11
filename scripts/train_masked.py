@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Train the masked-context model (PLAN.md: "Masked-context model").
+"""Train the masked-context model.
 
 One ByteFC (dilated residual byte CNN, default dilations 1,2,...,512,+1 ->
 half receptive field 1024) is trained on masked candidate windows: each

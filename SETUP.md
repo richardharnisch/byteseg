@@ -47,7 +47,7 @@ release asset; `perl` for `scripts/check_port.py`; `unzip` for SEPP.
 | `data/corpus/` (meta/samples/decontam JSONs) | 8 MB | FineWeb-2 manifests, sampling configs, decontam registry |
 | `results/pilot/` | 123 MB | earlier masked-model pilot incl. probability dumps |
 | `results/` rest | ~200 MB | all run summaries, logs, small checkpoints (`micro_cnn.pt` 232 KB, ONNX fp32/int8 students of the pilot), baselines audit + fitted Punkt models, SEPP/sateval/speed/speed2/corpus/distill0 state, `eval_final.json` |
-| `src/`, `scripts/`, `tests/`, `reports/`, `research_notes/` | ~1.5 MB | code + docs |
+| `src/`, `scripts/`, `tests/`, `research_notes/` | ~1.5 MB | code + docs |
 | `requirements/`, `ASSETS*.sha256`, `scripts/setup/` | <1 MB | environment pins, asset checksums, setup scripts |
 
 ## What is NOT in git, and how to get it back (category table)

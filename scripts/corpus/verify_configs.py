@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Verify the language map against live Hugging Face / HPLT metadata.
 
-Task 1 of the Phase 0 data pipeline (PLAN.md item 4): for every one of
+Task 1 of the Phase 0 data pipeline (item 4): for every one of
 SaT's 85 languages, check that the mapped FineWeb-2 config (ISO 639-3 +
 script), HPLT v3 code and Wikipedia config exist, and record the published
 size per language (rows / bytes). Downloads are metadata only (dataset

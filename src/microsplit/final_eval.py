@@ -116,7 +116,7 @@ INT8_VARIANT_FILES = {"int8pc": "perchannel", "int8pt": "pertensor"}
 # languages.  This is the harness's own definition (src/microsplit/
 # sateval.py): MACRO81_EXCLUDED plus macro_average's default language set,
 # verified against the 81 *_f.tex files of wtpsplit's main_table_mean
-# (results/sateval/SATEVAL.md, HANDOFF.md G0a).  `--langs all` in the
+# (results/sateval/SATEVAL.md, gate G0a).  `--langs all` in the
 # final-eval drivers resolves to this list.
 MAIN_TABLE_LANGS = [l for l in sateval.LANGS_85
                     if l not in sateval.MACRO81_EXCLUDED]

@@ -5,7 +5,7 @@ CLI over microsplit/student_train.py.  Data: data/student/<name>/<lang>.npz
 (built by scripts/student/build_blocks.py).  Loss: BCE with soft targets
 (target/255) over unmasked (edge-masked) positions.  Optimizer AdamW with
 linear warm-up then cosine decay.  Dev evaluation every --eval-every steps
-on TWO dev sources (PHASE1_CPU_PLAN.md section 3 "Selection"): the
+on TWO dev sources: the
 held-out web dev text (teacher clean-view boundaries as gold) and the UD
 v2.13 dev split of the benchmark's treebank per language (gold = sentence
 ends, asserted evaluation-clean against the benchmark test sets), in the

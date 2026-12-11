@@ -59,7 +59,7 @@ slot_free() {
   # 10 Dec: an ablation trainer peaks at about 4.2 GB resident while it
   # builds its dev packs (abl-views-clean beside seed 2 left 600 MiB of
   # 7.8 GB), so a new run needs 4,600 MiB available; and nothing starts
-  # in the desktop's quiet window, 22:00-07:00 UTC (BRIEF Section 3)
+  # in the desktop's quiet window, 22:00-07:00 UTC
   local hm; hm=$(date -u +%H%M)
   [ "$hm" -ge 700 ] && [ "$hm" -lt 2130 ] || return 1
   [ "${n:-0}" -lt 2 ] && [ "${free:-0}" -ge 3000 ] && [ "${avail:-0}" -ge 4600 ]

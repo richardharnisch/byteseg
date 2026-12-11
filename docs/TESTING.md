@@ -48,7 +48,7 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 prlimit --as=8589934592 \
   only - numerics are identical - and the suite passes the cap with it.
 - `-rf -rs` lists every failure and skip; `-q` keeps the output compact.
 
-## Process layout (since 10 Dec 2026)
+## Process layout
 
 The `.venv` part runs as one pytest process for all files except four
 model-heavy files, which run in a pytest process each:
@@ -58,18 +58,17 @@ model-heavy files, which run in a pytest process each:
 torch keep the address space that earlier modules used. After
 `tests/test_fastinfer.py` this was about 2.6 GB resident and 3.9 GB of
 address space. `test_segmenter.py`'s s1 parity test adds a peak of about
-4.2 GB, so on 10 Dec the single process crossed the 8 GiB cap: ONNX
+4.2 GB, so a single process crossed the 8 GiB cap: ONNX
 Runtime aborted in `Segmenter.__init__`. The numbers come from a pytest
-plugin that recorded VmSize, VmPeak and VmRSS after every test, kept in
-`~/sat-cascade-staging/drafts/vmtrack_2026-12-10.tsv`. Each heavy file
+plugin that recorded VmSize, VmPeak and VmRSS after every test. Each heavy file
 passes alone under the same cap.
 
 `tests/test_build_p1_corpus.py::test_resume_after_kill_continues_unfinished_languages`
 kills its driver at a fixed delay after two samplers start. It failed
-once under heavy machine load (10 Dec, nice 19, with an evaluation job
-running), and it passes alone and in the run below.
+once under heavy machine load (nice 19, with an evaluation job
+running), and it passes alone and in a normal run.
 
-## Run time (codeserver, 10 Dec 2026, an evaluation job running)
+## Run time (codeserver, an evaluation job running)
 
 | process | tests | time |
 |---|---|---|
@@ -81,17 +80,6 @@ running), and it passes alone and in the run below.
 | `envs/corpus` (3 corpus files) | 39 passed | 100 s |
 
 The whole suite took about 75 minutes (`scripts/run_all_tests.sh`, exit 0).
-
-## Earlier run time (codeserver, 8 Dec 2026, with another evaluation job running)
-
-| environment | tests | time |
-|---|---|---|
-| `.venv` (whole `tests/`) | 851 passed, 11 skipped | 1250 s (~21 min) |
-| `envs/corpus` (3 corpus files) | 35 passed | 18-41 s |
-
-Measured with `scripts/run_all_tests.sh` under the resource prefix above;
-`nice -n 19` plus the co-running evaluation job roughly doubles the wall
-time versus an idle machine.
 
 ## Tests skipped by design
 
@@ -154,9 +142,6 @@ Global state is process-wide, so the suite follows these rules
 
 ## What each environment's run covers
 
-The `.venv` run collects every `tests/test_*.py` file
-(`tests/test_q26_corruption.py` is excluded by the script while the q26
-job owns it - remove the exclusion in `scripts/run_all_tests.sh` once
-q26 is accepted). The `envs/corpus` run re-runs the three corpus files
+The `.venv` run collects every `tests/test_*.py` file. The `envs/corpus` run re-runs the three corpus files
 with zstandard/xxhash installed, so the zst shard tests execute there
 (and skip under `.venv`).

@@ -278,7 +278,7 @@ class MicroSplit:
 
     def benchmark(self, text: str, warmup: int = 1, repeats: int = 3,
                   batch_windows: int = 8) -> dict:
-        """End-to-end timing, string -> boundary offsets (PLAN.md protocol).
+        """End-to-end timing, string -> boundary offsets.
 
         time.perf_counter (monotonic, high-resolution; v2 benchmark scripts
         used time.time), warm-up, `repeats` repetitions, median. The timed

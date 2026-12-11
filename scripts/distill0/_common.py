@@ -1,6 +1,6 @@
 """Shared helpers for the distill0 scripts (main venv).
 
-Paths, thread pinning (PLAN.md engineering rules: heavy jobs use at most
+Paths, thread pinning (heavy jobs use at most
 10 threads; env vars must be set before numpy/torch/onnxruntime import),
 atomic JSON dumps, simple perf_counter logging.
 """

@@ -4,7 +4,7 @@ Self-contained on purpose: scripts/speed/ (results/speed/) is not owned by
 this work package; only its *data* (bench_texts, tok_stats, bench_text
 metadata) is read.  All speed2 outputs go to results/speed2/.
 
-Light-job rules (PLAN.md): at most 2 threads for anything run NOW;
+Light-job rule: at most 2 threads for anything run NOW;
 run_timing.py (idle machine only) is the only script that may use more,
 and it sets its own thread environment per configuration.
 """

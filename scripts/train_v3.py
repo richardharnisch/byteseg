@@ -56,7 +56,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# default thread cap per PLAN.md (engineering rules); must be set BEFORE
+# default thread cap (4 threads); must be set BEFORE
 # torch is imported (train_lib imports torch).
 os.environ.setdefault("OMP_NUM_THREADS", "4")
 

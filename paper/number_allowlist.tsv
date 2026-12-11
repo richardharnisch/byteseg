@@ -1,10 +1,10 @@
 literal	file	reason	source
 8	paper/sections/intro.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
-95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
+95	paper/sections/intro.tex	95 percent confidence-interval level of the statistical protocol	protocol constant: 95% confidence level of the paired bootstrap, stated in the paper's Setup section
 512	paper/sections/method.tex	SaT scoring window size in tokens (model constant)	src/microsplit/fastinfer.py MAX_BLOCK (line 79)
 0.25	paper/sections/setup.tex	fixed decision threshold of the SaT -sm models (protocol constant)	src/microsplit/final_eval.py SAT_SM_THRESHOLD (line 77)
 1	paper/sections/setup.tex	versioned tool name "UDPipe~1" (baseline identifier, not a measurement)	external: UDPipe 1.x tool release line; no repo constant
-10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	BRIEF.md line 297 (statistics protocol)
+10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	protocol constant: number of paired-bootstrap resamples; scripts/final_eval/compare.py (--n default)
 100	paper/sections/setup.tex	corpus name "OPUS-100" and latency input length of 100 characters	scripts/speed2/run_timing.py LATENCY_KEYS prefix100; external: OPUS-100 corpus (zhang-etal-2020-improving)
 2.13	paper/sections/setup.tex	Universal Dependencies release of the rebuilt benchmark, "v2.13" (dataset version)	results/sateval/SATEVAL.md section 1 (UD treebanks v2.13)
 2.13	paper/sections/method.tex	Universal Dependencies release of the gold training splits, "v2.13" (dataset version, same release as the benchmark's UD test sets)	docs/STATUS.md D6; scripts/student/build_blocks.py --gold-ud
@@ -33,7 +33,7 @@ literal	file	reason	source
 37	paper/sections/appendix.tex	D20 rule constant: longest space-delimited exact-sentence candidate, 37 characters	src/microsplit/corpus.py (NGRAM_RUN_MIN + NGRAM_N - 2)
 0.025	paper/sections/appendix.tex	decision threshold of SaT base (non -sm) models in the authors' evaluation, used for the G0a corrupted referee	docs/STATUS.md D3; results/sateval/repro/referee_sat3l_sacrene.json
 20	paper/sections/appendix.tex	recall audit sampling parameter: up to 20 sentences per benchmark file (protocol constant, not a measurement)	docs/STATUS.md D23; results/corpus/recall_audit_v2.json (parameters.sents_per_file)
-6	paper/sections/ethics.tex	GPU memory in GB of the one consumer GPU used for labelling and training (hardware fact, not a measurement)	BRIEF.md Section 3, desktop table (GTX 1660 SUPER, 6 GB)
+6	paper/sections/ethics.tex	GPU memory in GB of the one consumer GPU used for labelling and training (hardware fact, not a measurement)	docs/STATUS.md D5 (desktop GTX 1660 SUPER, 6 GB; nvidia-smi 6144 MiB)
 0.05	paper/sections/setup.tex	step of the student threshold grid (protocol constant, D35)	scripts/final_eval/threshold_sweep.py default_grid (0.05 to 0.95)
 256	paper/sections/analysis.tex	width of the subword student s1_4L_d256_w128 (configuration constant, not a measurement)	src/microsplit/students.py S1_CONFIGS
 8	paper/sections/analysis.tex	8-bit weights (int8 ONNX export; configuration constant)	scripts/speed2/run_timing.py (precision of the timed subword student)
@@ -41,9 +41,9 @@ literal	file	reason	source
 95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 6	paper/sections/appendix.tex	GPU memory of the training GPU, "6\,GB" (hardware fact, not a measurement)	docs/STATUS.md D5 (desktop GTX 1660 SUPER, 6 GB; nvidia-smi 6144 MiB)
 2	paper/sections/method.tex	base of the power-of-two table size $B=2^{k}$ (notation; the exponent is the macro HashBucketsLog)	scripts/paper/make_numbers.py recipe_macros
-0.5	paper/sections/results.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	PLAN.md line 18 (non-inferiority definition)
-1.0	paper/sections/results.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	PLAN.md line 19
-95	paper/sections/results.tex	95 percent confidence-interval level of the statistical protocol	PLAN.md line 18; BRIEF.md line 255
+0.5	paper/sections/results.tex	non-inferiority margin on clean text, written as $-0.5$ F1 points (protocol constant, not a measurement)	protocol constant: non-inferiority margin of 0.5 F1 points on clean text (the project's original target), stated in the paper's Results section
+1.0	paper/sections/results.tex	non-inferiority margin on corrupted text, written as $-1.0$ F1 points (protocol constant)	protocol constant: non-inferiority margin of 1.0 F1 points on corrupted text (the project's original target), stated in the paper's Results section
+95	paper/sections/results.tex	95 percent confidence-interval level of the statistical protocol	protocol constant: 95% confidence level of the paired bootstrap, stated in the paper's Setup section
 8	paper/sections/results.tex	8-bit (int8) weight variant of the SaT frontier	scripts/speed2/run_timing.py (precision matrix)
 8	paper/sections/appendix.tex	8-bit (int8) weight variant of the student (dynamic quantization)	scripts/student/export_byte_student.py --int8
 32	paper/sections/appendix.tex	32-bit (fp32) weights of the student	scripts/student/export_byte_student.py (fp32 export)

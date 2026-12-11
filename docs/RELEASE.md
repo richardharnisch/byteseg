@@ -1,11 +1,10 @@
-# RELEASE: pre-release checks and checklist (Q28)
+# RELEASE: pre-release checks and checklist
 
-Written 8 December 2026 (Q28). The definition of done (BRIEF section 9)
-requires that the repository stays private, that no secret is committed
-in any commit of the history (not only the tip), and that the paper is
-anonymous for ARR review. This document describes the four checks that
-make those properties checkable by one command, their current results
-on the real repository, and the release checklist.
+A release requires that the repository stays private until the owner
+publishes it, that no secret is committed in any commit of the history
+(not only the tip), and that the paper is anonymous for ARR review. This
+document describes the four checks that make those properties checkable
+by one command, the one-command reproduction, and the release checklist.
 
 ## One command before release and before submission
 
@@ -67,24 +66,24 @@ needs the blob sha, the rule name and a reason:
 ```
 
 A finding is suppressed only when both blob and rule match an entry;
-stale entries are reported. The list is empty: nothing has been
-reviewed yet. Only the lead adds entries after reviewing the finding
+stale entries are reported. Add an entry only after reviewing the finding
 (the report's masked excerpt plus the file and line are enough to
 decide; never paste the full value into the reason).
 
 ## B. `scripts/release/check_anonymity.py`
 
-Scans every `.tex`, `.bib` and `.sty` file under `paper/` (recursive)
-and `paper/main.pdf` for:
+Scans the submission's TeX sources (`paper/main.tex` and every file it
+inputs; the template example file is not part of the submission), every
+`.bib` and `.sty` file under `paper/` and `paper/main.pdf` for:
 
-- the owner's names and handles (`Richard`, `Harnisch`,
-  `richardharnisch`), case-insensitive, word-bounded (`Richardson`
-  does not match `Richard`);
+- the owner's full name, surname and handle (`Richard Harnisch`,
+  `Harnisch`, `richardharnisch`), case-insensitive; the first name alone
+  is not matched, because it matches cited authors;
 - e-mail addresses (masked in the report);
 - the GitHub repository URL (github.com URLs naming the owner's
   handle or the repository);
 - `/home/` paths (and `/Users/`, the same leak on macOS);
-- machine names (`codeserver`, `DESKTOP-<id>`);
+- machine names (`codeserver`, `DESKTOP-<id>`), outside TeX comments;
 - "our previous work"-style self-citation phrasing, flagged for
   review;
 - `\author` content other than the ACL anonymous default (empty,
@@ -104,8 +103,7 @@ and `paper/main.pdf` for:
 Every finding is printed as `file:line` (for the PDF text,
 `file:p<page>`). Exit status: 0 clean, 1 findings, 2 operational
 error. There is no allow-list: anything it reports must be resolved in
-the paper or explicitly accepted by the lead (record the decision
-under "Open findings" below). Runtime: under 1 s.
+the paper. Runtime: under 1 s.
 
 ## C. `scripts/release/check_private.py`
 
@@ -124,154 +122,7 @@ Runs A, B, C and the paper number check
 non-zero if any fails. The log of a failing check is kept and its path
 printed.
 
-## Current results (8 December 2026, HEAD `0830a271ee`)
-
-A snapshot: the paper and results were being edited by other tasks on
-the same day, so re-run the gate before relying on these numbers.
-`scripts/release/secrets_allowlist.json` is empty, so every finding
-below is live. Nothing was fixed or rewritten; the findings are listed
-for the lead.
-
-### A. check_secrets: FAIL, 8 findings (0 allow-listed)
-
-Scanned 5,375 blobs (5,371; 4 skipped over 20 MB), 208.2 s.
-
-| # | rule | where | blob | commit | in HEAD | excerpt |
-|---|---|---|---|---|---|---|
-| 1 | `assigned_secret` | `data/distill_pilot/corpus/ko/train.txt:1` | `8b293fdd47da` | `a585c2202d` | yes | `f5a2***` |
-| 2 | `assigned_secret` | `data/distill_pilot/raw/ko.jsonl:874` | `c276d768b01b` | `a585c2202d` | yes | `f5a2***` |
-| 3 | `corpus_text` | `data/corpus/samples/smoke1/ru.fw2-00000.jsonl.zst:1` | `efbdeed4ad6c` | `286d36640b` | yes | `Добр***` |
-| 4 | `corpus_text` | `data/corpus/samples/smoke1/ru.fw2-00001.jsonl.zst:1` | `81be938c2253` | `286d36640b` | yes | `- Вы***` |
-| 5 | `corpus_text` | `data/corpus/samples/smoke1/tr.fw2-00000.jsonl.zst:1` | `dff93e2efd5b` | `286d36640b` | yes | `Epil***` |
-| 6 | `corpus_text` | `data/corpus/samples/smoke1/tr.fw2-00001.jsonl.zst:1` | `3a8d276e93d4` | `286d36640b` | yes | `EPDK***` |
-| 7 | `corpus_text` | `data/corpus/samples/smoke1/xh.fw2-00000.jsonl.zst:1` | `78ea4da8fa84` | `286d36640b` | yes | `INKC***` |
-| 8 | `corpus_text` | `data/corpus/samples/smoke1/xh.fw2-00001.jsonl.zst:1` | `e757a1160f9e` | `286d36640b` | yes | `D'An***` |
-
-Informational: no file over 50 MB in HEAD; the 20 largest blobs are 15
-to 23 MiB (results JSONs and the Russian-Taiga training views); the 4
-skipped blobs are `results/runs/pilot-aug/dev_probs.json` (23.2 MiB),
-`results/pilot/eval/micro_cnn.json` (22.7 MiB),
-`results/runs/pilot-aug-smoke/dev_probs.json` (22.5 MiB) and
-`results/pilot/eval/aug.json` (22.3 MiB), all in HEAD.
-
-### B. check_anonymity: FAIL, 15 findings
-
-Scanned 21 source files (19 tex, 1 bib, 1 sty) and `main.pdf` (7
-pages; metadata: Author and Title empty, Creator `LaTeX with
-hyperref`, Producer `pdfTeX-1.40.25`). No GitHub URL, no e-mail, no
-`/home/` path, no self-citation phrasing, and the PDF metadata is
-clean.
-
-| rule | where | excerpt |
-|---|---|---|
-| `acknowledgements` | `paper/acl_latex_example.tex:343` | `\section*{Acknowledgments}` |
-| `author_field` | `paper/acl_latex_example.tex:69` | template placeholder tokens (commented example block) |
-| `machine_name` | `paper/numbers.tex:29`-`39` (11 lines) | `codeserver` |
-| `identity` | `paper/references.bib:403` | `Richard` (cited author "Richard Zens", Moses toolkit paper) |
-| `identity` | `paper/main.pdf:p4` | `Richard` (the same "Richard Zens" citation rendered in the references) |
-
-### C. check_private: PASS
-
-```
-github.com status: 404  api.github.com status: 404
-PRIVATE (404 to anonymous)
-```
-
-### D. check_all: FAIL (A and B red, C and the number check green)
-
-```
-[check_secrets] FAIL 8 finding(s) (0 allow-listed)
-       details: /home/richard/.hermes-sat-cascade/cache/scratch/release_check_check_secrets_taqQQN.log
-[check_anonymity] FAIL 15 finding(s)
-       details: /home/richard/.hermes-sat-cascade/cache/scratch/release_check_check_anonymity_PV9lAM.log
-[check_private] PASS the repository is private
-[check_numbers] PASS All paper numbers match the committed result files.
-RESULT: FAIL at least one release check failed
-```
-
-Exit status 1 (A and B have findings). Wall time of the whole gate:
-136 s with a warm page cache (the standalone cold secrets scan took
-208 s; runtimes are indicative, the machine is shared).
-
-## Lead's decisions on the findings below (8 Dec 2026, 19:50 UTC)
-
-1. and 2. **Allow-listed with reasons** in
-   `scripts/release/secrets_allowlist.json` (8 blobs). The two
-   `assigned_secret` hits are a sample key printed in a public Korean
-   Rails tutorial (Copycopter initializer) inside the pilot's scraped web
-   text: not a credential of this project, and never tested (found
-   credentials are never used). The six `corpus_text` hits are FineWeb-2
-   (ODC-By) smoke fixtures. Nothing is deleted (BRIEF section 6: no
-   deletion of earlier results, no history rewrite). **For the owner
-   before any public release:** decide whether `data/distill_pilot/` and
-   `data/corpus/samples/` are published; the history keeps them either
-   way, so a public release would be a fresh export of the tree, not the
-   private repository itself.
-3. **Rule refined:** machine names are checked outside TeX comments (the
-   rendered paper is what reviewers see; `codeserver` is a generic host
-   name in the provenance comments of `numbers.tex`).
-4. **Rule refined:** the identity rule checks the full name, the surname
-   and the handle; the first name alone matched a cited author.
-5. **Scope refined:** TeX sources are `main.tex` and the files it inputs;
-   the template example file is not part of the submission.
-
-After these changes `check_anonymity.py` reports 0 findings (19:42 UTC).
-
-## Open findings (as reported by Q28 before the lead's decisions)
-
-From check A (all in HEAD, so a `git rm` + release note would remove
-them from the tip, but the history keeps them; the release is a
-private hand-over, not a public archive):
-
-1. `data/distill_pilot/{corpus/ko/train.txt,raw/ko.jsonl}` contain a
-   quoted Ruby configuration snippet inside scraped Korean web text:
-   `config.api_key = "f5a2..."` (32 characters, masked above). It is a
-   tutorial-style key in public web text, almost certainly not a live
-   credential, but it IS a secret-shaped string committed in two
-   tracked files. Decide: remove the quoted snippet from the corpus
-   files and re-derive, or verify the key is dead (e.g. against the
-   service's docs) and allow-list both blobs with the reason.
-2. The six `data/corpus/samples/smoke1/*.jsonl.zst` files contain real
-   FineWeb-2 document text (about 100 k characters per language,
-   Russian, Turkish, Xhosa). The corpus is not redistributed, so
-   tracked corpus text is a release-policy question, not a licensing
-   hole per se (FineWeb-2 is ODC-By). Decide: keep the smoke samples
-   as committed test fixtures and allow-list the six blobs, or stop
-   tracking them. They are also reachable in the history regardless.
-
-From check B (the paper itself is anonymous; the PDF author block
-renders "Anonymous ACL submission", metadata is clean, and no finding
-names the owner):
-
-3. `paper/numbers.tex:29`-`39` mention the machine name `codeserver`
-   in the provenance comments of the hardware macros
-   (`% results/hardware/codeserver.json: ...`). The rendered PDF does
-   not contain the string (the macros' values are used, the comments
-   are not), but ARR gets the source. `numbers.tex` is generated by
-   `scripts/paper/make_numbers.py`, so the fix, if wanted, belongs
-   there (e.g. record the hardware file without the hostname) or the
-   finding is accepted as a non-identifying generic host name.
-4. `paper/references.bib:403` and `paper/main.pdf:p4`: the cited author
-   "Richard Zens" (Koehn et al. 2007, Moses) matches the owner's first
-   name. This is a third-party citation, not an identity leak. The
-   check flags any `Richard` by design (the owner's first name is the
-   specified pattern); either accept the finding as reviewed noise or
-   have the check refined (e.g. skip author fields in `.bib` and
-   reference pages) with the decision recorded here.
-5. `paper/acl_latex_example.tex` is the official ACL template example
-   file, not part of the compiled paper (`main.tex` does not input
-   it). It contains the template's `\section*{Acknowledgments}`
-   example (line 343) and a commented multi-author block (line 69)
-   whose placeholder tokens ("ninth tenth ...") the author rule does
-   not know. Decide: exclude the template files from the submission
-   source tarball (they are documented in `paper/TEMPLATE_SOURCE.md`),
-   or refine the check's file scope, or accept the two findings.
-
-The two `assigned_secret` findings and the six corpus findings are
-allow-listable in `scripts/release/secrets_allowlist.json` once
-reviewed; check B has no allow-list by design.
-
-## One-command reproduction (Q38)
+## One-command reproduction
 
 `scripts/release/reproduce.sh` reproduces the paper's main table and
 the speed table from a RELEASED model directory (a `package_model.py
@@ -327,15 +178,14 @@ release directory whose student.json sha256 map disagrees with its
 model.onnx is refused; `--split dev` refuses an evalsets root inside
 `data/sateval/evalsets`.
 
-Run times (measured on the source machine, 2026-12-10, single-threaded
+Run times (measured on the source machine, single-threaded
 evaluation): the dev smoke below took 87 s wall for 2 languages
 (8 cells, no ersatz on the dev tree) including the comparison; the
 81-language test split evaluates about 40 M characters, roughly
 50-60 min, plus 2-5 min of bootstrap in step 3.  The speed step adds
 roughly 15 min under run_timing's steady-state protocol (a 3-minute
 preheat per configuration) and must run on an idle machine (its own
-load gate waits, and no timing under the owner's quiet-hours cap is
-valid).  Plan for 1 to 1.5 hours without `--skip-speed`.
+load gate waits).  Plan for 1 to 1.5 hours without `--skip-speed`.
 
 Benchmark data: the reproduction does NOT rebuild the benchmark.  Pass
 `--evalsets-root` pointing at an existing build of the SaT evaluation
@@ -350,22 +200,21 @@ it is evaluated through the alias, so its provenance (the evalset
 sha256 recorded in every cell) is checked against the committed cells
 by steps 2 and 3.
 
-Dev smoke (verified 10 Dec 2026, HEAD `bae79fe0`, the Phase-1 hash
-student as a stand-in - the final students do not exist yet):
+Dev smoke (reads dev data only; a small model directory is enough):
 
 ```bash
 OMP_NUM_THREADS=1 nice -n 15 bash scripts/release/reproduce.sh \
-    "$TMPDIR/q38/model" --out "$TMPDIR/q38/out" --split dev \
+    "$TMPDIR/smoke/model" --out "$TMPDIR/smoke/out" --split dev \
     --langs en de --evalsets-root data/sateval/devsets --skip-speed
 ```
 
-Result: 8 cells evaluated (4 missing evalsets: no ersatz on the dev
-tree), all 8 reproduced cells equal to the committed Phase-1 dev cells
-to 4 decimals (in fact identical F1s, max |difference| 0.0000 points),
-the clean and sacrene main-table rows against the committed SaT dev
-cells, `REPRODUCTION.md` written, exit 0.
+With a model that has committed dev cells, this evaluates 8 cells (4
+evalsets are missing: no ersatz on the dev tree), compares them with the
+committed dev cells to 4 decimals, prints the clean and sacrene
+main-table rows against the committed SaT dev cells, writes
+`REPRODUCTION.md` and exits 0.
 
-PyTorch weights (Q40): the brief ships the student "as ONNX and
+PyTorch weights: the release ships the student "as ONNX and
 PyTorch weights with a model card", so the byte mode takes an optional
 `--byte-checkpoint best.pt` - the trainer's `best.pt` the export was
 made from.  The packager verifies it BEFORE writing anything (the
@@ -387,11 +236,10 @@ inference package never reads it: `Segmenter.load` verifies only
 the file - a package built without the flag - is byte-identical to
 today's.  Tests: `tests/test_release_weights.py` (6 tests).
 
-## Release checklist (BRIEF section 9 item 5, plus the items these
-checks gate)
+## Release checklist
 
-Section 9 item 5 (Artefacts): Section 8 complete; `pip install .` and
-the reproduction command tested in a fresh clone.
+The release artefacts are the packaged model, the installable package and
+the reproduction command, tested in a fresh clone.
 
 - [ ] Model packaged with `scripts/release/package_model.py` (fp32
       and int8 students with config, tokenizer and model card),
@@ -405,35 +253,22 @@ the reproduction command tested in a fresh clone.
       without the research extras, runs `pip install .`, then runs the
       installed `microsplit split --offsets` on a multilingual sample.
       The output must equal the in-tree segmenter's byte for byte.
-      - PASS on 9 Dec 2026, 19:27 UTC, clone `0b32c2f`, with the
-        Phase-1 hash student packaged by `package_model.py` (67.9 MB;
-        13 sentences; numpy 2.5.5, onnxruntime 1.32.0, tokenizers
-        0.23.3).
-      - PASS again on 10 Dec 2026, 06:35 UTC, clone `c9c78b8`, with the
-        same student packaged with `--byte-checkpoint` (PyTorch weights
-        included; 13 output lines). Log:
-        `~/sat-cascade-staging/drafts/fresh_clone_2026-12-10.out`.
-      - Repeat it with the final packaged model.
-- [ ] The one-command reproduction ("One-command reproduction (Q38)"
-      above) passes in that clone on the final packaged model: run
+      Repeat it with the final packaged model.
+- [ ] The one-command reproduction ("One-command reproduction" above)
+      passes in that clone on the final packaged model: run
       `scripts/release/reproduce.sh MODEL_DIR --out DIR` (test split,
       `--evalsets-root` at the clone's benchmark build, see the section
       for the run time) and require exit 0 with every reproduced cell
       equal to its committed cell to 4 decimals, the clean and corrupted
       main-table rows, and the speed-table rows with the machine
-      warning, all in `<out>/REPRODUCTION.md`.  Verified on DEV data
-      with the Phase-1 hash student as a stand-in (10 Dec 2026, 8 of 8
-      cells identical to 4 decimals, exit 0); repeat on the test split
-      with the final students.
+      warning, all in `<out>/REPRODUCTION.md`.
 - [ ] Release checks green: `bash scripts/release/check_all.sh`
-      (A secrets, B anonymity, C private, paper numbers). PASS on
-      10 Dec 2026, 02:04 UTC (0 secrets findings, 22 allow-listed;
-      anonymity 0; private; numbers match); repeat on the final tree.
-- [ ] BRIEF section 9 item 6: all tests pass; everything committed and
-      pushed; repository still private (C); `docs/STATUS.md` and
-      `HANDOFF.md` describe the final state; no secrets committed (A)
-      with every finding allow-listed with a reason or removed from
-      the tip.
+      (A secrets, B anonymity, C private, paper numbers); repeat on the
+      final tree.
+- [ ] All tests pass; everything committed and pushed; repository still
+      private (C); `docs/STATUS.md` describes the final state; no secrets
+      committed (A) with every finding allow-listed with a reason or
+      removed from the tip.
 
 ## Notes and uncertainties
 

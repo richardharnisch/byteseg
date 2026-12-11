@@ -3,7 +3,7 @@
 
 PREPARED FOR THE ORCHESTRATOR - DO NOT RUN ON A BUSY MACHINE.
 Every number here is a timing; it is only valid on an idle machine
-(PLAN.md protocol: 1-minute load < 1.5 excluding this job).
+(idle-machine protocol: 1-minute load < 1.5 excluding this job).
 
 What is measured, per configuration (one OS process per configuration,
 sequential, resumable, results/speed2/timing/<id>.json):
@@ -31,7 +31,7 @@ and 4 for the G0b gate, "final" adds 8):
 - teacher: sat-12l-sm and sat-3l-sm through fastsat at batch 64/128,
   stride 256.
 
-Q30 presets (the paper's speed table, BRIEF section 4):
+Q30 presets (the paper's speed table):
 
 - "final-batchsweep": fastsat sat-1l-sm / sat-3l-sm / sat-12l-sm /
   sat-3l at stride 256, ONNX batch 4/8/16/32/64 (4 and 8 added by
@@ -130,7 +130,7 @@ MIN_REP_S = 30.0
 LATENCY_KEYS = ("prefix100", "prefix1000")
 
 # CPU power state. The owner may cap codeserver's CPU at night (quiet
-# hours, BRIEF Section 3: turbo off, frequency ceiling below 100%, EPP
+# hours: turbo off, frequency ceiling below 100%, EPP
 # "power"); no timing taken then is valid. Same rule as
 # ~/sat-cascade-staging/quiet.sh status, plus EPP "power". Read-only: this
 # script never changes power settings. Checked before the run, before the
@@ -193,8 +193,8 @@ def require_uncapped(label: str) -> dict:
             f"CPU capped at {label}: no_turbo={st.get('no_turbo')} "
             f"max_perf_pct={st.get('max_perf_pct')} epp={st.get('epp')} "
             f"PL1_uW={st.get('rapl_mmio_pl1_uw')}/{st.get('rapl_pl1_uw')}; "
-            "no timing is valid under the cap (quiet hours, BRIEF "
-            "Section 3) - run again once quiet.sh status says NORMAL")
+            "no timing is valid under the cap (quiet hours) - run again "
+            "once quiet.sh status says NORMAL")
     return st
 
 
@@ -510,7 +510,7 @@ def best_batch_prec(model: str, threads: int, tag: str) -> tuple[int, str]:
     return DEFAULT_BATCH, "default (no sweep)"
 
 
-# The common tools of BRIEF Section 4 (the Pareto figure's tool points),
+# The common tools (the Pareto figure's tool points),
 # in their evaluated configurations (results/final/*/tool:*). Timed at 1
 # thread on the bench12clean slices of the languages each tool supports
 # (its coverage file; none = all twelve); the time is the adapter call

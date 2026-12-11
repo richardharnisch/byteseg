@@ -2,9 +2,7 @@
 # reproduce.sh - ONE command that reproduces the paper's main table and
 # speed table from a RELEASED model directory (the output of
 # scripts/release/package_model.py --byte-student-dir), with no access to
-# training data or checkpoints.  Q38, BRIEF section 8 ("one command that
-# reproduces the main table and the speed table from the released
-# checkpoints").
+# training data or checkpoints.  Q38.
 #
 #   bash scripts/release/reproduce.sh MODEL_DIR \
 #       [--out DIR] [--langs all | en de ...] [--threads-list 1 4] \

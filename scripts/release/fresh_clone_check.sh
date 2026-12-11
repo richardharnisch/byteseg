@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fresh_clone_check.sh - BRIEF Section 9 item 5: `pip install .` in a fresh
+# fresh_clone_check.sh - `pip install .` in a fresh
 # clone, then the installed `microsplit split` CLI on a packaged model must
 # return exactly the offsets the in-tree segmenter returns.
 #

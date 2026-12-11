@@ -1,6 +1,6 @@
 """Phase-0 decisive experiment (gate G0c): clean-view targets under corruption.
 
-Question (PLAN.md Phase 0.1 / report section 5): does training sat-1l-sm on
+Question (Phase 0.1): does training sat-1l-sm on
 corrupted text with SOFT targets taken from the CLEAN view of the same text
 add noisy-text accuracy that SaT's own training lacks?
 

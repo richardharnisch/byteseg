@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""phase1_decision.py - BRIEF Section 9 item 1 (owner decision of 9 Dec)
-and D34/D36 applied mechanically to the committed Phase-1 dev results.
+"""phase1_decision.py - the owner's decision of 9 Dec and D34/D36 applied
+mechanically to the committed Phase-1 dev results.
 
 Reads, per student (dev, 20 languages, exported thresholds):
   results/phase1/g1/<s>__vs__sat-3l-sm_fp32.json      (compare.py)

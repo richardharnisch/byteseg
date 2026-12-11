@@ -8,7 +8,7 @@ cosine decay (documented below), resumable checkpoints, seed-controlled
 block order, and a dev evaluation that runs the student through the
 SAME one-pass chunk plan as inference.
 
-Design decisions (documented; task spec + PHASE1_CPU_PLAN.md):
+Design decisions (documented here):
 
 - **Edge mask (default on).**  A training block of B tokens is a slice
   of a token stream; its first ``W//2`` and last ``W-1-W//2`` positions
@@ -57,7 +57,7 @@ Design decisions (documented; task spec + PHASE1_CPU_PLAN.md):
   4 steps, identical parameters) is tested.
 
 - **Dev evaluation (checkpoint selection + threshold).**  TWO dev
-  sources (PHASE1_CPU_PLAN.md section 3 "Selection"):
+  sources:
 
   1. the held-out web dev text of each --dev-langs language
      (corpus/<lang>/dev.txt, gold = teacher clean-view boundaries

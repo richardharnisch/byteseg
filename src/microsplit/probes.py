@@ -1,4 +1,4 @@
-"""Probe ladder: frozen subword encoders with a linear head (PLAN.md C3).
+"""Probe ladder: frozen subword encoders with a linear head.
 
 Purpose: test whether sentence-boundary detection on (un)punctuated text
 depends on pretrained knowledge by training the SAME supervision (a logical

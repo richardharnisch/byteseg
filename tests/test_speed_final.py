@@ -375,7 +375,7 @@ def test_bytestudent_worker_smoke(exported_student, tmp_path,
 
 
 def test_cpu_power_state_rule(tmp_path, monkeypatch):
-    """Quiet hours (BRIEF Section 3): turbo off, a frequency ceiling below
+    """Quiet hours: turbo off, a frequency ceiling below
     100% or EPP 'power' is a cap; no intel_pstate means no cap known. The
     orchestrator refuses to start under a cap; --dry-run still works."""
     ps = tmp_path / "intel_pstate"

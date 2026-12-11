@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""tools_gate.py - the owner's decisive comparison (b) (BRIEF Section 9
-item 1, D34): a student against every fast common tool on the same dev
-cells.
+"""tools_gate.py - the decisive comparison of D34: a student against
+every fast common tool on the same dev cells.
 
 For each tool: the languages it supports (its run_eval coverage file),
 intersected with the requested languages, then `compare.py` student minus

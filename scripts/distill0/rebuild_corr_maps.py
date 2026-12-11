@@ -26,7 +26,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _common as c  # noqa: E402
 
-c.set_thread_env(2)  # light job (PLAN.md engineering rules)
+c.set_thread_env(2)  # light job: at most 2 threads
 
 from microsplit import distill0 as d0  # noqa: E402
 

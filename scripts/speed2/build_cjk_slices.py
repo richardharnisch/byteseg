@@ -13,7 +13,7 @@ built here from the pinned UD v2.13 test conllu (the sateval external
 data) through the SAME two code paths: the same conllu->text builder and
 the same cut rule, giving the same ~20k size per slice.
 
-These slices are TIMING INPUTS ONLY (BRIEF section 4: per-script
+These slices are TIMING INPUTS ONLY (per-script
 throughput).  Like the other 10, they are cut from benchmark test text,
 but no accuracy number is ever computed from them: no gold labels are
 recorded here, and no model evaluation runs on them.  bench10clean stays

@@ -20,7 +20,7 @@ Protocol (per set, per variant, para layout, test split):
 - counts via microsplit.metrics2.counts_per_unit in "standard" and "nonpara"
   modes (identical units for all systems -> paired bootstrapping works);
 - wall time: time.perf_counter around the full prediction call (one pass,
-  no warmup; NOT the PLAN.md speed protocol - the machine is shared and this
+  no warmup; NOT the idle-machine speed protocol - the machine is shared and this
   is a cost record, not a benchmark);
 - learned systems additionally dump probabilities for the oracle-threshold
   sweep (results/pilot/probs/<sys>/<treebank>__<variant>.npy for SaT: one

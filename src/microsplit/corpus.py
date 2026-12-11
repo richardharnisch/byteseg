@@ -1,4 +1,4 @@
-"""Corpus pipeline for the SaT distillation data (PLAN.md Phase 0, item 4).
+"""Corpus pipeline for the SaT distillation data (Phase 0, item 4).
 
 This module owns:
 - the language map: SaT's 85 languages (wtpsplit README list) -> FineWeb-2
@@ -61,7 +61,7 @@ import numpy as np
 # wtpsplit 2.2.2 data/language_info.csv, installed at
 # .venv/lib/python3.12/site-packages/wtpsplit/data/language_info.csv;
 # the README list is cited in
-# sat-cascade/research_notes/Tenfold faster sentence segmentation/
+# research_notes/Tenfold faster sentence segmentation/
 # distillation_corpora.md, Key Question 1).
 SAT_LANGUAGES: list[str] = [
     "af", "am", "ar", "az", "be", "bg", "bn", "ca", "ceb", "cs", "cy", "da",
