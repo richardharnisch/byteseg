@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "id": "bytestudent__p2-hash-t3l-s0__fp32__t1",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": 112198.94999299143,
+   "chars_per_s_min": 111890.6520529824,
+   "chars_per_s_max": 112411.98054254946,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 176664.22398326383,
+    "Cyrillic": 102402.77673243315,
+    "Devanagari": 72140.64866612997,
+    "Hangul": 74838.58283528055,
+    "CJK": 65569.05108351284
+   },
+   "peak_rss_kb": 587608,
+   "model_size_mb": 67.945749,
+   "model_load_s": 0.965533739014063
+  },
+  {
+   "id": "routed__final-cleanonly48k-s0__fp32__t1",
+   "kind": "routed",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": 111262.97613150765,
+   "chars_per_s_min": 111116.86851261565,
+   "chars_per_s_max": 111500.71760033374,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 174526.25991903953,
+    "Cyrillic": 101653.74885008672,
+    "Devanagari": 71759.75999588476,
+    "Hangul": 74599.11744195675,
+    "CJK": 65284.941124481964
+   },
+   "peak_rss_kb": 720352,
+   "model_size_mb": null,
+   "model_load_s": 1.2713302519987337
+  },
+  {
+   "id": "bytestudent__p2-hash-t3l-s0__fp32__t4",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 4,
+   "chars_per_s_median": 225164.50231806605,
+   "chars_per_s_min": 225022.01693829574,
+   "chars_per_s_max": 225402.44652213025,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 356060.9527177044,
+    "Cyrillic": 206438.28144418664,
+    "Devanagari": 144787.4374295363,
+    "Hangul": 150304.78494668705,
+    "CJK": 130802.24430798966
+   },
+   "peak_rss_kb": 587656,
+   "model_size_mb": 67.945749,
+   "model_load_s": 1.0951258050044999
+  },
+  {
+   "id": "routed__final-cleanonly48k-s0__fp32__t4",
+   "kind": "routed",
+   "onnx": "fp32",
+   "threads": 4,
+   "chars_per_s_median": 222436.35593497643,
+   "chars_per_s_min": 222271.96446096434,
+   "chars_per_s_max": 222879.4054832591,
+   "latency_ms": null,
+   "per_script_chars_per_s": {
+    "Latin": 345976.31581442634,
+    "Cyrillic": 204683.66830921586,
+    "Devanagari": 144796.1822459833,
+    "Hangul": 149519.4529834621,
+    "CJK": 130821.52144940637
+   },
+   "peak_rss_kb": 720828,
+   "model_size_mb": null,
+   "model_load_s": 1.454533264040947
+  },
+  {
+   "id": "bytestudent__p2-hash-t3l-s0__fp32__latency__t1",
+   "kind": "bytestudent",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": null,
+   "chars_per_s_min": null,
+   "chars_per_s_max": null,
+   "latency_ms": {
+    "prefix100": 1.4507800224237144,
+    "prefix1000": 6.004410039167851
+   },
+   "per_script_chars_per_s": {},
+   "peak_rss_kb": 443000,
+   "model_size_mb": 67.945749,
+   "model_load_s": 1.159735126013402
+  },
+  {
+   "id": "routed__final-cleanonly48k-s0__fp32__latency__t1",
+   "kind": "routed",
+   "onnx": "fp32",
+   "threads": 1,
+   "chars_per_s_median": null,
+   "chars_per_s_min": null,
+   "chars_per_s_max": null,
+   "latency_ms": {
+    "prefix100": 1.3999289949424565,
+    "prefix1000": 5.742227018345147
+   },
+   "per_script_chars_per_s": {},
+   "peak_rss_kb": 580820,
+   "model_size_mb": null,
+   "model_load_s": 1.316070167988073
+  }
+ ],
+ "failures": [],
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ }
+}
