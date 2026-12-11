@@ -1,0 +1,1114 @@
+{
+ "system": "tool:spacy:xx_sent_ud",
+ "system_id": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+ "lang": "ne",
+ "dataset": "opus100",
+ "variant": "clean",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sateval/devsets2/ne/opus100.jsonl",
+ "evalset_sha256": "9b33e7d38b5ad71529c4417a9147dee1fa0cf2970af74f5bd8641c7790ba28d0",
+ "n_sentences": 1229,
+ "n_chars": 43653,
+ "f1": 0.07556675062972293,
+ "precision": 0.5294117647058824,
+ "recall": 0.0406871609403255,
+ "seconds": 0.06325031002052128,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {},
+ "predicted_offsets": [
+  1061,
+  1110,
+  1626,
+  2224,
+  2728,
+  5800,
+  6012,
+  6070,
+  6514,
+  6639,
+  7072,
+  7374,
+  7976,
+  8779,
+  8821,
+  9348,
+  9781,
+  10094,
+  10700,
+  11554,
+  11986,
+  12058,
+  12864,
+  14786,
+  14990,
+  15700,
+  16274,
+  16641,
+  17608,
+  17768,
+  17873,
+  18413,
+  18591,
+  19486,
+  19764,
+  19794,
+  21358,
+  21375,
+  21527,
+  21906,
+  22070,
+  22087,
+  22530,
+  24120,
+  24891,
+  25506,
+  25865,
+  26901,
+  27744,
+  28482,
+  28747,
+  29499,
+  29515,
+  30134,
+  30218,
+  30290,
+  30935,
+  31464,
+  31744,
+  31944,
+  32012,
+  32306,
+  32370,
+  32911,
+  32960,
+  33489,
+  33721,
+  33761,
+  34353,
+  34977,
+  35865,
+  36133,
+  36814,
+  36951,
+  37583,
+  37669,
+  37970,
+  38434,
+  38881,
+  39142,
+  39513,
+  40609,
+  40806,
+  41283,
+  41512,
+  41915,
+  42167,
+  42374,
+  42624,
+  43653
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 8,
+   "first_sentence": 80,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 9,
+   "first_sentence": 90,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 10,
+   "first_sentence": 100,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 11,
+   "first_sentence": 110,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 12,
+   "first_sentence": 120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 13,
+   "first_sentence": 130,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 14,
+   "first_sentence": 140,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 15,
+   "first_sentence": 150,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 16,
+   "first_sentence": 160,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 17,
+   "first_sentence": 170,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 18,
+   "first_sentence": 180,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 19,
+   "first_sentence": 190,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 20,
+   "first_sentence": 200,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 21,
+   "first_sentence": 210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 22,
+   "first_sentence": 220,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 23,
+   "first_sentence": 230,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 24,
+   "first_sentence": 240,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 25,
+   "first_sentence": 250,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 26,
+   "first_sentence": 260,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 27,
+   "first_sentence": 270,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 28,
+   "first_sentence": 280,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 29,
+   "first_sentence": 290,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 30,
+   "first_sentence": 300,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 31,
+   "first_sentence": 310,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 32,
+   "first_sentence": 320,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 33,
+   "first_sentence": 330,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 34,
+   "first_sentence": 340,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 35,
+   "first_sentence": 350,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 36,
+   "first_sentence": 360,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 37,
+   "first_sentence": 370,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 38,
+   "first_sentence": 380,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 39,
+   "first_sentence": 390,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 40,
+   "first_sentence": 400,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 41,
+   "first_sentence": 410,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 42,
+   "first_sentence": 420,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 43,
+   "first_sentence": 430,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 44,
+   "first_sentence": 440,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 45,
+   "first_sentence": 450,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 46,
+   "first_sentence": 460,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 47,
+   "first_sentence": 470,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 48,
+   "first_sentence": 480,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 49,
+   "first_sentence": 490,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 50,
+   "first_sentence": 500,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 51,
+   "first_sentence": 510,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 52,
+   "first_sentence": 520,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 53,
+   "first_sentence": 530,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 54,
+   "first_sentence": 540,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 55,
+   "first_sentence": 550,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 56,
+   "first_sentence": 560,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 57,
+   "first_sentence": 570,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 58,
+   "first_sentence": 580,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 59,
+   "first_sentence": 590,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 60,
+   "first_sentence": 600,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 61,
+   "first_sentence": 610,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 62,
+   "first_sentence": 620,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 63,
+   "first_sentence": 630,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 64,
+   "first_sentence": 640,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 65,
+   "first_sentence": 650,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 66,
+   "first_sentence": 660,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 67,
+   "first_sentence": 670,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 68,
+   "first_sentence": 680,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 69,
+   "first_sentence": 690,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 70,
+   "first_sentence": 700,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 71,
+   "first_sentence": 710,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 72,
+   "first_sentence": 720,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 73,
+   "first_sentence": 730,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 74,
+   "first_sentence": 740,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 75,
+   "first_sentence": 750,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 76,
+   "first_sentence": 760,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 77,
+   "first_sentence": 770,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 78,
+   "first_sentence": 780,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 79,
+   "first_sentence": 790,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 80,
+   "first_sentence": 800,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 81,
+   "first_sentence": 810,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 82,
+   "first_sentence": 820,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 83,
+   "first_sentence": 830,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 84,
+   "first_sentence": 840,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 85,
+   "first_sentence": 850,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 86,
+   "first_sentence": 860,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 87,
+   "first_sentence": 870,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 88,
+   "first_sentence": 880,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 89,
+   "first_sentence": 890,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 90,
+   "first_sentence": 900,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 91,
+   "first_sentence": 910,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 92,
+   "first_sentence": 920,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 93,
+   "first_sentence": 930,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 94,
+   "first_sentence": 940,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 95,
+   "first_sentence": 950,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 96,
+   "first_sentence": 960,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 97,
+   "first_sentence": 970,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 98,
+   "first_sentence": 980,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 99,
+   "first_sentence": 990,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 100,
+   "first_sentence": 1000,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 101,
+   "first_sentence": 1010,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 102,
+   "first_sentence": 1020,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 103,
+   "first_sentence": 1030,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 104,
+   "first_sentence": 1040,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 105,
+   "first_sentence": 1050,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 106,
+   "first_sentence": 1060,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 107,
+   "first_sentence": 1070,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 108,
+   "first_sentence": 1080,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 109,
+   "first_sentence": 1090,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 110,
+   "first_sentence": 1100,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 111,
+   "first_sentence": 1110,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 112,
+   "first_sentence": 1120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 113,
+   "first_sentence": 1130,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 114,
+   "first_sentence": 1140,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 115,
+   "first_sentence": 1150,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 116,
+   "first_sentence": 1160,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 117,
+   "first_sentence": 1170,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 118,
+   "first_sentence": 1180,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 119,
+   "first_sentence": 1190,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 120,
+   "first_sentence": 1200,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 121,
+   "first_sentence": 1210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 122,
+   "first_sentence": 1220,
+   "n_sentences": 9,
+   "tp": 0,
+   "fp": 0,
+   "fn": 8
+  }
+ ],
+ "split": "dev",
+ "git_commit": "fca6dbf1842edd5debc13bf5bb69783b82cb547b",
+ "command_line": "scripts/final_eval/run_eval.py --system tool:spacy:xx_sent_ud --langs af am ar az be bg bn ca cs cy da de el en eo es et eu fa fi fr fy ga gd gl gu ha he hi hu hy id ig is it ja ka kk km kn ko ku ky la lt lv mg mk ml mr ms mt my ne nl no pa pl ps pt ro ru si sk sl sq sr sv ta te tg th tr uk ur uz vi xh yi zh zu --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets2 --out-root results/punct/dev --threads 1 --worker-tag pdA",
+ "tool": "spacy",
+ "tool_variant": "xx_sent_ud",
+ "tool_version": "spacy-3.8.18",
+ "tool_versions": {
+  "spacy": "3.8.18"
+ },
+ "tool_env": "main",
+ "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_model_files": {
+  "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
+   "error": "[Errno 21] Is a directory: '/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
+  }
+ },
+ "contamination": "senter trained on a UD v2.8 subset (AUDIT.md); no overlap with this language's eval treebank"
+}

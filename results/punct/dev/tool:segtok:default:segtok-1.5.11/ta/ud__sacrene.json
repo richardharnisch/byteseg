@@ -1,0 +1,112 @@
+{
+ "system": "tool:segtok:default",
+ "system_id": "tool:segtok:default:segtok-1.5.11",
+ "lang": "ta",
+ "dataset": "ud",
+ "variant": "sacrene",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sateval/devsets2/ta/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "1d193c406ed4e65faea15b54f0936fd2e0bd13bfa7013cf0739e92d711e3ecf0",
+ "n_sentences": 80,
+ "n_chars": 8921,
+ "f1": 0.0,
+ "precision": 0.0,
+ "recall": 0.0,
+ "seconds": 0.003510745009407401,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {},
+ "predicted_offsets": [
+  2365,
+  2738,
+  2781,
+  2871,
+  2954,
+  2968,
+  2983,
+  3030,
+  3259,
+  3278,
+  3392,
+  8921
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 11,
+   "fn": 9
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  }
+ ],
+ "split": "dev",
+ "git_commit": "fca6dbf1842edd5debc13bf5bb69783b82cb547b",
+ "command_line": "scripts/final_eval/run_eval.py --system tool:segtok:default --langs af am ar az be bg bn ca cs cy da de el en eo es et eu fa fi fr fy ga gd gl gu ha he hi hu hy id ig is it ja ka kk km kn ko ku ky la lt lv mg mk ml mr ms mt my ne nl no pa pl ps pt ro ru si sk sl sq sr sv ta te tg th tr uk ur uz vi xh yi zh zu --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets2 --out-root results/punct/dev --threads 1 --worker-tag pdA",
+ "tool": "segtok",
+ "tool_variant": "default",
+ "tool_version": "segtok-1.5.11",
+ "tool_versions": {
+  "segtok": "1.5.11"
+ },
+ "tool_env": "main",
+ "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_model_files": {},
+ "contamination": "no training data - hand-written regexes, latin-script oriented (AUDIT.md)"
+}

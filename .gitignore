@@ -75,5 +75,8 @@ results/phase2/exports/*/*.onnx
 
 # D41: re-thresholded copies of Phase-1 exports link to the gitignored model.onnx
 results/phase1/diag/exports/*/model.onnx
+# D45: dev exports of the punctuated-text work (student.json committed,
+#     model.onnx sha256 in student.json)
+results/punct/exports/*/*.onnx
 results/phase1/g1root_*/
 data/sateval/devsets_sib/_opus100_raw.json
