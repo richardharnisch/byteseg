@@ -78,5 +78,8 @@ results/phase1/diag/exports/*/model.onnx
 # D45: dev exports of the punctuated-text work (student.json committed,
 #     model.onnx sha256 in student.json)
 results/punct/exports/*/*.onnx
+# D48: the final routed systems (routed.json, config.json, student.json
+#     committed; every model.onnx sha256 is in routed.json and student.json)
+results/punct/final_models/**/model.onnx
 results/phase1/g1root_*/
 data/sateval/devsets_sib/_opus100_raw.json

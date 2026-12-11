@@ -27,3 +27,4 @@ result.
 | `p5_train3.sh`, `p5_queue2.sh` | D47: clean48k / deep48k (11 x 76 with the table) per seed, corpus cache shared per seed; queue runs one trainer at a time (night waiver 11-12 Dec, no window check) |
 | `p5_train4.sh`, `p5_queue3.sh` | D48: adds cleanonly48k (clean48k recipe with `--view-filter clean` on the shared cache); queue runs one trainer at a time (night waiver 11-12 Dec, no window check) |
 | `p5_d47_chain.sh`, `p5_d48_chain.sh` | codeserver: routed dev gate (`punct_gate.sh`) on each candidate's best.pt once swept, then `punct_decide.py pilot` (D47 over two, D48 over three candidates) |
+| `p5_snap_watch3.sh`, `p5_seed_chain.sh` | codeserver, after D48: pull/export/sweep the winner's seeds 1 and 2, gate seeds 0-2 as `results/punct/final_models/final-<var>-s<seed>` (routed with the current student of the same seed), then `punct_decide.py pretest` -> `results/punct/final_config.json` (reviewed and committed by the lead before any test run) |
