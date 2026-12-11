@@ -15,6 +15,9 @@
 # Needs network access to PyPI for the dependencies (or a pip cache).
 set -euo pipefail
 MODEL=$(cd "$1" && pwd)
+if [ -f "$MODEL/routed.json" ]; then
+  echo "model $MODEL is a ROUTED system (routed.json: two byte students behind the punct_density rule); the CLI handles it like a single byte model"
+fi
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 REF=${2:-origin/main}
 W=$(mktemp -d "${TMPDIR:-/tmp}/fresh_clone.XXXXXX")

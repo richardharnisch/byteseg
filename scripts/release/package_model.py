@@ -78,6 +78,14 @@ source_export block (the export directory, its sha256 map and its
 student.json's sha256) and the packaging time, so the release is
 self-describing for scripts/release/reproduce.sh.
 
+--routed-dir DIR packages a ROUTED system (D45, microsplit.routed.
+RoutedSegmenter): a directory holding routed.json and two byte-student
+model subdirectories (a make_routed.py output).  The release directory
+holds both models' REAL files (symlinks dereferenced) under the same
+subdirectory names, routed.json and a model card listing both models
+and the router; nothing else.  --threshold/--precision/--inf-win/
+--byte-checkpoint do not apply to this mode.
+
 --byte-checkpoint best.pt adds the trainer's checkpoint to the byte
 mode.  It is verified against the export BEFORE anything is written:
 the export's student.json records the checkpoint's sha256
@@ -301,6 +309,74 @@ TODO(lead): licence of this model and of the training data.
 
 TODO(lead): fill in from the final model card (trained weights, measured
 accuracy/speed); this packaging template ships no accuracy claim.
+"""
+
+
+def routed_model_card(doc: dict, model_meta: dict) -> str:
+    """The model card of a routed release: the router rule and a table
+    listing BOTH models (name, threshold, model.onnx sha256, size)."""
+    r = doc["router"]
+    models = doc["models"]
+    shared = bool(doc.get("shared_model_onnx"))
+    rows = []
+    for name in ("clean", "unpunct"):
+        m = models[name]
+        meta = model_meta[name]
+        onnx = m.get("model_onnx") or {}
+        size = onnx.get("bytes")
+        size_note = ("shared with the clean model"
+                     if shared and name == "unpunct"
+                     else f"{(size or 0) / 1e6:.1f} MB")
+        rows.append(
+            f"| {name} | `{meta['name']}` (`{meta['variant']}`) | "
+            f"`{m['dir']}/` | {m['threshold']} | "
+            f"`{(onnx.get('sha256') or 'n/a')[:16]}...` | {size_note} |")
+    sel = doc.get("selection") or {}
+    import json as _json
+
+    sel_note = ("empty - to be filled by the lead when the router "
+                "parameters are chosen on dev data"
+                if not sel else _json.dumps(sel, ensure_ascii=False))
+    return f"""# microsplit routed byte student segmenter
+
+A ROUTED system of the `microsplit` inference package (D45): TWO
+byte-level students of the ByteFC family behind a small text-only
+router, with the same Python and CLI API as a single byte model
+(`microsplit.RoutedSegmenter`; `microsplit split --model DIR` on this
+directory). Each input text is routed by its own punctuation density;
+the chosen model does all the inference.
+
+## The router
+
+| field | value |
+|---|---|
+| kind | `{r['kind']}` |
+| cutoff | {r['cutoff']} |
+| rule | {r['rule']} |
+| sentence-final punctuation | `{r.get('punctuation', '')}` |
+
+## Models
+
+| model | student (variant) | subdirectory | threshold | model.onnx sha256 | size |
+|---|---|---|---|---|---|
+{chr(10).join(rows)}
+
+## Selection record
+
+{sel_note}
+
+## Usage
+
+```python
+from microsplit import RoutedSegmenter
+seg = RoutedSegmenter.load("MODEL_DIR", threads=1)
+seg.split("Some text. And more.")      # -> list[str]
+```
+
+## Training data / Languages / Accuracy / Licence
+
+TODO(lead): see each model subdirectory's README.md; this packaging
+template ships no accuracy claim.
 """
 
 
@@ -617,6 +693,64 @@ def package_byte(args, out: Path) -> None:
               f"byte_student.load_release_weights)")
 
 
+def package_routed(args, out: Path) -> None:
+    """--routed-dir: package a routed system (see the module
+    docstring)."""
+    import microsplit
+    from microsplit.routed import load_routed_doc
+
+    d = Path(args.routed_dir)
+    if not d.is_dir():
+        raise SystemExit(f"--routed-dir: {d} not found")
+    doc = load_routed_doc(d)     # routed.json + every sha256 verified
+    t0 = time.perf_counter()
+    model_meta = {}
+    for name in ("clean", "unpunct"):
+        m = doc["models"][name]
+        sub_src = d / str(m["dir"])
+        sub_out = out / str(m["dir"])
+        sub_out.mkdir(parents=True, exist_ok=True)
+        for f in sorted(sub_src.iterdir()):
+            if not f.is_file() or f.name.startswith("."):
+                continue
+            shutil.copy2(f, sub_out / f.name, follow_symlinks=True)
+        cfg = json.loads((sub_out / "config.json")
+                         .read_text(encoding="utf-8"))
+        sj = sub_out / "student.json"
+        stu = (json.loads(sj.read_text(encoding="utf-8"))
+               if sj.is_file() else {})
+        model_meta[name] = {
+            "dir": str(m["dir"]),
+            "name": str(cfg.get("student", {}).get("name", name)),
+            "variant": str(cfg.get("student", {}).get("variant",
+                                                     stu.get("variant", ""))),
+            "threshold": float(m["threshold"]),
+        }
+    copy_s = time.perf_counter() - t0
+    new_doc = dict(doc)
+    new_doc["packaged_from"] = str(d)
+    new_doc["packaged_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                           time.gmtime())
+    new_doc["packaged_by"] = (f"package_model.py "
+                              f"{microsplit.__version__}")
+    (out / "routed.json").write_text(
+        json.dumps(new_doc, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    (out / "README.md").write_text(routed_model_card(new_doc, model_meta),
+                                   encoding="utf-8")
+    print(f"packaged routed system -> {out}")
+    for name in ("clean", "unpunct"):
+        m = new_doc["models"][name]
+        onnx = out / m["dir"] / "model.onnx"
+        print(f"  {name}: threshold {m['threshold']}, "
+              f"{onnx.stat().st_size / 1e6:.1f} MB from {m['dir']}/ "
+              f"({copy_s:.0f}s for both)")
+    print(f"  router {new_doc['router']['kind']} cutoff "
+          f"{new_doc['router']['cutoff']}; microsplit "
+          f"{microsplit.__version__}")
+    print(f"  model card: {out / 'README.md'} (lists both models)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Package a student ONNX or checkpoint into a "
@@ -631,6 +765,12 @@ def main() -> None:
                      help="export_byte_student.py output directory "
                           "(model.onnx + student.json; byte-level "
                           "student)")
+    src.add_argument("--routed-dir", type=Path,
+                     help="a routed system directory (routed.json + two "
+                          "byte-student model subdirectories, e.g. a "
+                          "make_routed.py output): packaged "
+                          "self-contained with both models, routed.json "
+                          "and a routed model card")
     ap.add_argument("--config", default=None,
                     help="S1_CONFIGS key (default: --onnx file name stem, "
                          "or run_config.json for --run)")
@@ -680,11 +820,22 @@ def main() -> None:
     if args.byte_checkpoint is not None and args.byte_student_dir is None:
         raise SystemExit("--byte-checkpoint requires --byte-student-dir "
                          "(byte mode only)")
+    if args.routed_dir is not None and (
+            args.precision is not None or args.inf_win is not None
+            or args.threshold is not None
+            or args.byte_checkpoint is not None):
+        raise SystemExit("--routed-dir takes no --precision, --inf-win, "
+                         "--threshold or --byte-checkpoint (package or "
+                         "re-threshold the models first)")
 
     out = args.out
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"--out {out} exists and is not empty")
     out.mkdir(parents=True, exist_ok=True)
+
+    if args.routed_dir is not None:
+        package_routed(args, out)
+        return
 
     if args.byte_student_dir is not None:
         package_byte(args, out)

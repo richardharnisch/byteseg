@@ -13,8 +13,9 @@ The research modules (microsplit.students, microsplit.fastinfer.FastSat,
 ``[research]`` extra (torch, transformers, wtpsplit, ...); importing
 ``microsplit`` itself never imports torch.
 """
+from .routed import RoutedSegmenter
 from .segmenter import Segmenter
 
 __version__ = "0.1.0"
 
-__all__ = ["Segmenter", "__version__"]
+__all__ = ["Segmenter", "RoutedSegmenter", "__version__"]

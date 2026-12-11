@@ -66,6 +66,17 @@ student.json's threshold), the same pre/post-processing, plus
 model.int8.onnx when present.  --check-bytestudent-parity proves the
 offsets equal final_eval's bytestudent: output on a few slices.
 
+--routed DIR (repeatable; the configuration name is the directory name)
+times a ROUTED system (D45, microsplit.routed.RoutedSegmenter:
+routed.json + two byte-student model subdirectories) END TO END with
+the router inside the timed span.  Each model runs through EXACTLY the
+--bytestudent path (_load_bytestudent over the subdir's student.json),
+so the timed offsets equal final_eval's bytestudent: output of the
+chosen model; the timing JSON records which model each slice routed
+to, both models' sizes and thresholds and (like every config) the
+worker's peak RSS.  Both models load before the warm-up (load_s covers
+the two loads); only one runs per text.
+
 Idle gate: before warm-up and before every repetition the worker waits
 until the 1-minute load average MINUS this harness's own recent activity
 (EMA estimate over results/speed2/activity.jsonl, same rectangle-EMA
@@ -389,8 +400,35 @@ def _bytestudent_configs(dirs, threads, reps, texts, latency: bool):
     return out
 
 
+def _routed_configs(dirs, threads, reps, texts, latency):
+    """One fp32 config per routed system dir (routed.json + two
+    byte-student subdirectories; the model files routed.json names -
+    a release has model.onnx only).  The name is the directory name."""
+    out = []
+    for d in dirs:
+        d = Path(d)
+        rj = d / "routed.json"
+        if not rj.is_file():
+            raise SystemExit(f"--routed {d}: no routed.json (build one "
+                             "with scripts/release/make_routed.py)")
+        doc = json.loads(rj.read_text(encoding="utf-8"))
+        router = doc.get("router") or {}
+        if router.get("kind") != "punct_density":
+            raise SystemExit(
+                f"--routed {d}: router kind {router.get('kind')!r} != "
+                "'punct_density' (the only router this harness times)")
+        name = d.name
+        out.append(dict(
+            kind="routed", student=name, dir=str(d),
+            cutoff=float(router["cutoff"]), onnx="fp32",
+            threads=threads, reps=reps, texts=texts,
+            id=f"routed__{name}__fp32"
+               f"{'__latency' if latency else ''}__t{threads}"))
+    return out
+
+
 def _final_configs(preset: str, threads_list: list[int], reps: int,
-                   bytestudents: list) -> list[dict]:
+                   bytestudents: list, routed: list | None = None) -> list[dict]:
     """The paper's speed table (Q30 deliverable D).
 
     "final": threads 1/4/8 - fastsat sat-1l-sm, sat-3l-sm, sat-12l-sm,
@@ -433,6 +471,8 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
                         f"__t{threads}"))
         out += _bytestudent_configs(bytestudents, threads, reps,
                                     "bench12clean", latency=False)
+        out += _routed_configs(routed or [], threads, reps,
+                               "bench12clean", latency=False)
     if 1 in threads_list:
         for model, tag in ((sat3, "fp32"), (sat3, "int8pc"),
                            ("sat-12l-sm", "fp32"), ("sat-12l-sm",
@@ -448,6 +488,8 @@ def _final_configs(preset: str, threads_list: list[int], reps: int,
                             f"__latency__t1"))
         out += _bytestudent_configs(bytestudents, 1, 30, "latency",
                                     latency=True)
+        out += _routed_configs(routed or [], 1, 30, "latency",
+                               latency=True)
     return out
 
 
@@ -574,7 +616,8 @@ FRONTIER_T4_EDGE_BATCHES = [1]
 FRONTIER_T1_SWEEP = {"sat-1l-sm": [1, 2, 4, 8], "sat-3l": [1, 2, 4, 8, 16]}
 
 
-def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
+def _paper_configs(preset: str, reps: int, bytestudents: list,
+                   routed: list | None = None) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
     if preset in ("frontier-t4sweep", "frontier-t4sweep-edge"):
@@ -625,7 +668,7 @@ def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
                                 id=f"sweep__{sat3}__s256b{batch}int8pc"
                                    f"__t{threads}"))
         return out
-    if not bytestudents:
+    if not bytestudents and not routed:
         out.append(dict(kind="wtpsplit", model=sat3, stride=64, batch=32,
                         threads=1, reps=reps, texts="bench12clean",
                         onnx="fp32", id=f"wtpsplit__{sat3}__s64b32__t1"))
@@ -657,12 +700,16 @@ def _paper_configs(preset: str, reps: int, bytestudents: list) -> list[dict]:
     for threads in (1, 4):
         out += _bytestudent_configs(bytestudents, threads, reps,
                                     "bench12clean", latency=False)
+        out += _routed_configs(routed or [], threads, reps,
+                               "bench12clean", latency=False)
     out += _bytestudent_configs(bytestudents, 1, 30, "latency", latency=True)
+    out += _routed_configs(routed or [], 1, 30, "latency", latency=True)
     return out
 
 
 def configs(preset: str, threads_list: list[int], reps: int,
-            bytestudents: list | None = None) -> list[dict]:
+            bytestudents: list | None = None,
+            routed: list | None = None) -> list[dict]:
     out: list[dict] = []
     sat3 = "sat-3l-sm"
     stu_dir = c2.OUT / "students"
@@ -671,11 +718,12 @@ def configs(preset: str, threads_list: list[int], reps: int,
     if preset in ("paper", "paper-t4sweep", "frontier-t4sweep",
                   "frontier-t4sweep-edge", "frontier-t4",
                   "frontier-t1sweep", "frontier-t1"):
-        return _paper_configs(preset, reps, bytestudents)
+        return _paper_configs(preset, reps, bytestudents, routed)
     if preset == "tools":
         return _tool_configs(reps, TOOLS_ONLY)
     if preset in ("final", "final-reduced"):
-        return _final_configs(preset, threads_list, reps, bytestudents)
+        return _final_configs(preset, threads_list, reps, bytestudents,
+                              routed)
     if preset == "final-subword":
         return _subword_configs(stu_dir, threads_list, reps)
     if preset == "final-batchsweep":
@@ -717,6 +765,9 @@ def configs(preset: str, threads_list: list[int], reps: int,
         # --- byte students (Q30 deliverable A) ------------------------------
         out += _bytestudent_configs(bytestudents, threads, reps,
                                     "bench10clean", latency=False)
+        # --- routed systems (D45: two byte students + the router) ---------
+        out += _routed_configs(routed or [], threads, reps,
+                               "bench10clean", latency=False)
         # --- teacher throughput mode ---------------------------------------
         for model in ("sat-12l-sm", sat3):
             for batch in (64, 128):
@@ -737,6 +788,8 @@ def configs(preset: str, threads_list: list[int], reps: int,
                                    latency=True)
             out += _bytestudent_configs(bytestudents, 1, 30, "latency",
                                         latency=True)
+            out += _routed_configs(routed or [], 1, 30, "latency",
+                                   latency=True)
     return out
 
 
@@ -899,6 +952,58 @@ def _build_engine(cfg: dict, threads: int):
             for key, text in slices:
                 t1 = time.perf_counter()
                 stu.boundary_offsets(text)
+                per.append((key, len(text), time.perf_counter() - t1))
+            return per
+        return info, one_pass
+
+    if kind == "routed":
+        # D45: the routed system end to end, the router INSIDE the timed
+        # span.  Each model runs through EXACTLY the --bytestudent path
+        # (_load_bytestudent over the subdir's student.json = final_
+        # eval's bytestudent: path), so the timed offsets equal the
+        # chosen model's bytestudent offsets.  Both models load here
+        # (load_s covers the two loads); only one runs per text.
+        # model_info records which model each slice routed to (the last
+        # pass's choices), both models' files, sizes and thresholds;
+        # peak RSS is recorded like every config (run_worker).
+        from microsplit.routed import route_text
+
+        d = Path(cfg["dir"])
+        doc = json.loads((d / "routed.json").read_text(encoding="utf-8"))
+        cutoff = float(doc["router"]["cutoff"])
+        models = {}
+        for mname, m in doc["models"].items():
+            sub = d / str(m["dir"])
+            models[mname] = _load_bytestudent(sub, sub / "model.onnx",
+                                              threads)
+        chosen: dict = {}
+
+        info = {
+            "type": "routed (punct_density router + the final_eval "
+                    "bytestudent: path per model)",
+            "student": cfg["student"],
+            "dir": str(d),
+            "router": doc["router"],
+            "cutoff": cutoff,
+            "models": {n: {
+                "dir": str(m["dir"]),
+                "onnx": str(d / str(m["dir"]) / "model.onnx"),
+                "onnx_size_mb":
+                    (d / str(m["dir"]) / "model.onnx").stat().st_size
+                    / 1e6,
+                "threshold": float(m["threshold"])}
+                for n, m in doc["models"].items()},
+            "per_slice_model": chosen,     # filled by each pass
+            "load_s": time.perf_counter() - t0,
+        }
+
+        def one_pass(slices):
+            per = []
+            for key, text in slices:
+                t1 = time.perf_counter()
+                name = route_text(text, cutoff)
+                chosen[key] = name
+                models[name].boundary_offsets(text)
                 per.append((key, len(text), time.perf_counter() - t1))
             return per
         return info, one_pass
@@ -1098,7 +1203,8 @@ def estimate_seconds(cfg: dict, anchors: dict | None = None) -> float:
     reps = int(cfg["reps"])
     chars = BENCH_CHARS.get(cfg["texts"], 199_448)
     if cfg["texts"] == "latency":
-        return 60.0 if cfg["kind"] != "bytestudent" else 20.0
+        return (60.0 if cfg["kind"] not in ("bytestudent", "routed")
+                else 20.0)
     if cfg["kind"] == "wtpsplit":
         a = anchors.get(("wtpsplit", 1 if threads == 1 else 4))
         if not a:
@@ -1113,6 +1219,15 @@ def estimate_seconds(cfg: dict, anchors: dict | None = None) -> float:
             return 120.0
         pass_s = a["pass_s"] / 1.12 if threads >= 8 else a["pass_s"]
         return a["load_s"] + (reps + 1) * pass_s * chars / 199_448 \
+            + PROCESS_OVERHEAD_S
+    if cfg["kind"] == "routed":
+        # two byte-student loads (both models load; only one runs per
+        # text), one byte student's pass cost + the O(n) router
+        a = anchors.get(("bytestudent", "fp32", 1 if threads == 1 else 4))
+        if not a:
+            return 120.0
+        pass_s = a["pass_s"] / 1.12 if threads >= 8 else a["pass_s"]
+        return 2 * a["load_s"] + (reps + 1) * pass_s * chars / 199_448 \
             + PROCESS_OVERHEAD_S
     if cfg["kind"] == "fastsat":
         model = cfg["model"]
@@ -1321,6 +1436,14 @@ def main() -> None:
                          "export_byte_student.py; model.int8.onnx "
                          "optional); repeatable; the configuration name "
                          "is the directory name")
+    ap.add_argument("--routed", action="append", default=[],
+                    metavar="DIR",
+                    help="routed system dir (routed.json + two "
+                         "byte-student model subdirectories, e.g. a "
+                         "make_routed.py output); repeatable; timed end "
+                         "to end with the router inside the timed span, "
+                         "each model through the --bytestudent path; "
+                         "the configuration name is the directory name")
     ap.add_argument("--check-bytestudent-parity", action="store_true",
                     help="do not time anything: prove that the offsets "
                          "run_timing times equal final_eval's "
@@ -1385,7 +1508,7 @@ def run_all(args) -> None:
             raise SystemExit(f"REFUSING to time: {e}") from None
         print(f"cpu power state: {st}", flush=True)
     cs = configs(args.preset, args.threads, args.reps,
-                 bytestudents=args.bytestudent)
+                 bytestudents=args.bytestudent, routed=args.routed)
     for cfg in cs:
         if cfg["texts"] == "latency":
             cfg["reps"] = args.latency_reps

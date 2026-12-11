@@ -551,5 +551,5 @@ choices use dev data. Outcome D13.
 
 ## Spend
 
-Vibe (Mistral) allowance spend for December 2026: USD 138.77, under the
+Vibe (Mistral) allowance spend for December 2026: USD 141.07, under the
 monthly cap of USD 200 (stop rule: no new runs at the cap; ask the owner).

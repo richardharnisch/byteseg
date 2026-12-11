@@ -665,3 +665,128 @@ def test_tool_bench_langs_uses_the_test_coverage_when_no_dev_file(
     (final / "dev" / "tool_spacy_senter_spacy-3.8.18.coverage.json"
      ).write_text(json.dumps({"supported": ["fr"]}), encoding="utf-8")
     assert run_timing.tool_bench_langs("spacy", "senter") == ["fr"]
+
+
+# ---------------------------------------------------------------------------
+# --routed DIR (D45): a routed system timed end to end (router included),
+# each model through the --bytestudent path; tiny fake export, no timing
+# ---------------------------------------------------------------------------
+def _fake_routed_dir(export: Path, tmp: Path, cutoff: float = 0.02) -> Path:
+    """A minimal routed dir over the tiny export (the ENGINE reads
+    routed.json + each subdir's model.onnx/student.json; no packaging
+    needed here - make_routed's layout rules are covered by
+    tests/test_routed.py)."""
+    import hashlib
+    import shutil
+
+    d = tmp / "routed_sys"
+    sha = hashlib.sha256((export / "model.onnx").read_bytes()).hexdigest()
+    doc = {"format": "microsplit-routed/1",
+           "router": {"kind": "punct_density", "cutoff": cutoff},
+           "models": {}}
+    for name in ("clean", "unpunct"):
+        sub = d / name
+        sub.mkdir(parents=True)
+        shutil.copy2(export / "model.onnx", sub / "model.onnx")
+        sj = json.loads((export / "student.json").read_text("utf-8"))
+        (sub / "student.json").write_text(json.dumps(sj), encoding="utf-8")
+        doc["models"][name] = {
+            "dir": name, "threshold": float(sj["threshold"]),
+            "model_onnx": {"sha256": sha,
+                           "bytes": (export / "model.onnx").stat().st_size}}
+    (d / "routed.json").write_text(json.dumps(doc), encoding="utf-8")
+    return d
+
+
+def test_routed_configs_names(tmp_path, exported_student):
+    """--routed: one fp32 config per routed dir, the directory name in
+    the id, the latency variant at 1 thread; no routed.json -> refusal."""
+    d = _fake_routed_dir(exported_student, tmp_path)
+    cs = run_timing._routed_configs([d], 1, 5, "bench12clean", False)
+    assert [c["id"] for c in cs] == ["routed__routed_sys__fp32__t1"]
+    assert cs[0]["kind"] == "routed" and cs[0]["dir"] == str(d)
+    assert cs[0]["cutoff"] == 0.02 and cs[0]["texts"] == "bench12clean"
+    lat = run_timing._routed_configs([d], 1, 30, "latency", True)
+    assert [c["id"] for c in lat] == [
+        "routed__routed_sys__fp32__latency__t1"]
+    with pytest.raises(SystemExit):
+        run_timing._routed_configs([tmp_path / "nope"], 1, 5,
+                                   "bench12clean", False)
+    # a routed dir whose router is not punct_density is refused
+    bad = _fake_routed_dir(exported_student, tmp_path / "bad")
+    doc = json.loads((bad / "routed.json").read_text("utf-8"))
+    doc["router"]["kind"] = "something_else"
+    (bad / "routed.json").write_text(json.dumps(doc), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run_timing._routed_configs([bad], 1, 5, "bench12clean", False)
+
+
+def test_routed_engine_records_which_model_ran(exported_student,
+                                               tmp_path):
+    """The routed engine: the router runs INSIDE the timed span, each
+    model loads through the --bytestudent path (_load_bytestudent), and
+    model_info records which model each slice routed to, both models'
+    files, sizes and thresholds.  One pass on two tiny slices - no
+    timing protocol, no timing JSON."""
+    d = _fake_routed_dir(exported_student, tmp_path)
+    cfg = run_timing._routed_configs([d], 2, 5, "bench12clean", False)[0]
+    info, one_pass = run_timing._build_engine(cfg, 2)
+    assert info["router"]["kind"] == "punct_density"
+    assert info["cutoff"] == 0.02
+    assert set(info["models"]) == {"clean", "unpunct"}
+    for m in info["models"].values():
+        assert m["onnx_size_mb"] > 0 and "threshold" in m
+        assert Path(m["onnx"]).is_file()
+    punct = ("The quick brown fox jumps over the lazy dog. "
+             "It was sunny. Birds sang!")
+    nopunct = ("no punctuation at all here just words going on and on "
+               "we still want sentences")
+    per = one_pass([("punct_slice", punct),
+                    ("nopunct_slice", nopunct)])
+    assert [(k, n) for k, n, _t in per] == [
+        ("punct_slice", len(punct)), ("nopunct_slice", len(nopunct))]
+    assert all(t > 0 for _k, _n, t in per)
+    assert info["per_slice_model"] == {"punct_slice": "clean",
+                                      "nopunct_slice": "unpunct"}
+    # the routed system's offsets are the chosen model's bytestudent
+    # offsets (the engine times boundary_offsets; verify the underlying
+    # model on the same slices through the --bytestudent path directly)
+    from microsplit.routed import route_text
+
+    for key, text in (("punct_slice", punct), ("nopunct_slice", nopunct)):
+        name = route_text(text, 0.02)
+        want = run_timing._load_bytestudent(
+            d / name, d / name / "model.onnx", 2).boundary_offsets(text)
+        assert want is not None and isinstance(want, set)
+
+
+def test_routed_wired_into_presets(tmp_path, exported_student):
+    """--routed joins the presets like --bytestudent: throughput next to
+    the byte students, latency at 1 thread; without --routed nothing
+    changes (the headline matrix stays at 41 configs)."""
+    d = _fake_routed_dir(exported_student, tmp_path)
+    assert len(run_timing.configs("headline", [1], 5)) == 41
+    ids = [c["id"] for c in
+           run_timing.configs("headline", [1], 5, routed=[d])]
+    assert "routed__routed_sys__fp32__t1" in ids
+    assert "routed__routed_sys__fp32__latency__t1" in ids
+    ids = [c["id"] for c in
+           run_timing.configs("final", [1, 4], 5, routed=[d])]
+    assert "routed__routed_sys__fp32__t1" in ids
+    assert "routed__routed_sys__fp32__t4" in ids
+    assert "routed__routed_sys__fp32__latency__t1" in ids
+    ids = [c["id"] for c in
+           run_timing.configs("paper", [1], 5, routed=[d])]
+    assert "routed__routed_sys__fp32__t1" in ids
+    # the paper preset without any student/routed dir is the SaT side
+    assert "wtpsplit__sat-3l-sm__s64b32__t1" in [
+        c["id"] for c in run_timing.configs("paper", [1], 5)]
+    # duration estimate: a routed system is one byte student's pass cost
+    # plus TWO model loads
+    est = run_timing.estimate_seconds(
+        {"kind": "routed", "threads": 1, "reps": 5,
+         "texts": "bench12clean", "onnx": "fp32"},
+        {("bytestudent", "fp32", 1): {"pass_s": 10.0, "load_s": 1.0}})
+    assert est == pytest.approx(
+        2 * 1.0 + 6 * 10.0 * run_timing.BENCH_CHARS["bench12clean"]
+        / 199_448 + 30.0)

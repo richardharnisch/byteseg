@@ -11,7 +11,11 @@ with a blank line between documents; ``--offsets`` writes one JSON array
 not applied to them).
 
 The model directory defaults to $MICROSPLIT_MODEL when --model is not
-given.
+given.  A directory holding ``routed.json`` is a ROUTED system (D45,
+``microsplit.routed.RoutedSegmenter``): two byte students behind the
+punct_density rule; the CLI handles it exactly like a single byte model
+(each document is routed by its own punctuation density, empty or
+whitespace-only documents go to the clean model).
 """
 from __future__ import annotations
 
@@ -82,12 +86,20 @@ def main(argv=None) -> int:
               "$MICROSPLIT_MODEL", file=sys.stderr)
         return 2
 
-    from .segmenter import Segmenter
-
     docs = _read_docs(args.files)
     try:
-        seg = Segmenter.load(model, threads=args.threads,
-                             threshold=args.threshold)
+        if (Path(model) / "routed.json").is_file():
+            # a routed system (routed.json): same API, two byte students
+            # behind the punct_density rule
+            from .routed import RoutedSegmenter
+
+            seg = RoutedSegmenter.load(model, threads=args.threads,
+                                        threshold=args.threshold)
+        else:
+            from .segmenter import Segmenter
+
+            seg = Segmenter.load(model, threads=args.threads,
+                                 threshold=args.threshold)
     except (OSError, ValueError, NotImplementedError) as e:
         print(f"microsplit: cannot load model {model}: {e}",
               file=sys.stderr)

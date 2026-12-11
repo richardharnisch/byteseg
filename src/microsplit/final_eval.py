@@ -333,6 +333,16 @@ class SystemSpec:
            boundary_offsets via byte_student.OnnxByteStudent; the PyTorch
            model is rebuilt from arch ONLY for the window plan - structural
            properties, its weights are never run)
+      routed:<dir>                           -- a routed system (D45,
+           microsplit.routed.RoutedSegmenter): the dir holds routed.json
+           (router rule + cutoff, both models' subdirectory names,
+           thresholds and model sha256 values) and two byte-student
+           subdirectories, each exactly a bytestudent:<dir> directory;
+           every cell's text is routed by the punct_density rule to ONE
+           model, which runs through the SAME ONNX path as the
+           bytestudent kind (so a routed cell equals bytestudent:<the
+           chosen subdirectory> at that model's threshold); each cell
+           JSON records the router, the chosen model and both thresholds
       tool:<adapter>:<variant>               -- common-tool baseline via its
            scripts/baselines/adapter_<adapter>.py in the environment AUDIT.md
            assigns to the tool (own venv or the main .venv); the variant is
@@ -345,7 +355,7 @@ class SystemSpec:
     """
 
     kind: str                  # fastsat | wtpsplit | student |
-                               # bytestudent | tool
+                               # bytestudent | routed | tool
     model: str                 # HF model name / student dir / adapter / ""
     stride: int = 64
     precision: str = "fp32"    # resolved: fp32 | int8pc | int8pt (fastsat only)
@@ -366,6 +376,8 @@ class SystemSpec:
             return f"student:{self.model}"
         if self.kind == "bytestudent":
             return f"bytestudent:{self.model}"
+        if self.kind == "routed":
+            return f"routed:{self.model}"
         if self.kind == "tool":
             return f"tool:{self.model}:{self.variant}:{self.extra['version']}"
         raise ValueError(self.kind)
@@ -383,6 +395,11 @@ class SystemSpec:
         """The system's fixed threshold for all corpora (None for tools:
         rule/model-based baselines have no decision threshold)."""
         if self.kind == "tool":
+            return None
+        if self.kind == "routed":
+            # a routed system has TWO thresholds (one per model); the
+            # cell JSON records the chosen model's, plus both, in its
+            # "routed" block (write_cell_json)
             return None
         if self.kind in ("student", "bytestudent"):
             return float(self.extra["threshold"])
@@ -416,6 +433,15 @@ class SystemSpec:
             sj = Path(self.model) / "student.json"
             if sj.is_file():
                 files.append(sj)
+        elif self.kind == "routed":
+            # both models' files: the cell JSON records every file the
+            # routed system may run
+            for name in ("clean", "unpunct"):
+                sub = Path(self.model) / str(self.extra["models"][name]["dir"])
+                files.append(sub / "model.onnx")
+                sj = sub / "student.json"
+                if sj.is_file():
+                    files.append(sj)
         elif self.kind == "tool":
             # the tool's model files are recorded per cell from the worker's
             # ready line (extra["tool_model_files"]), not here: they are
@@ -448,8 +474,10 @@ class SystemSpec:
 def parse_system(spec: str) -> SystemSpec:
     """Parse `fastsat:<model>:s<stride>:<fp32|int8pc|int8pt>`,
     `wtpsplit:<model>`, `student:<dir>`, `bytestudent:<dir>` or
-    `tool:<adapter>:<variant>`; loads student.json for student and
-    bytestudent specs.  The old precision token `int8`
+    `tool:<adapter>:<variant>` or `routed:<dir>`; loads student.json
+    for student and bytestudent specs and routed.json (with the model
+    sha256 verification of microsplit.routed.load_routed_doc) for routed
+    specs.  The old precision token `int8`
     is accepted as an alias of `int8pt` and resolved at parse time, so the
     system id and the cell JSON always name the variant that actually ran.
 
@@ -532,6 +560,29 @@ def parse_system(spec: str) -> SystemSpec:
                 f"{sj}: 'arch' must hold dim, width and dilations "
                 f"(the ByteFC keys), got {arch!r}")
         return SystemSpec("bytestudent", parts[1], extra=extra)
+    if parts[0] == "routed":
+        if len(parts) != 2:
+            raise ValueError(
+                f"bad routed spec {spec!r}: expected routed:<dir>")
+        d = Path(parts[1])
+        if not d.is_dir():
+            raise FileNotFoundError(f"routed dir not found: {d}")
+        from .routed import load_routed_doc
+
+        # load_routed_doc validates routed.json (format, router kind and
+        # cutoff, both models) and refuses a recorded sha256 that does
+        # not match a model file
+        doc = load_routed_doc(d)
+        models = doc["models"]
+        return SystemSpec(
+            "routed", parts[1],
+            extra={
+                "router": dict(doc["router"]),
+                "thresholds": {n: float(models[n]["threshold"])
+                               for n in ("clean", "unpunct")},
+                "models": {n: {"dir": str(models[n]["dir"])}
+                           for n in ("clean", "unpunct")},
+            })
     if parts[0] == "tool":
         if len(parts) != 3 or not parts[1] or not parts[2]:
             raise ValueError(
@@ -829,6 +880,35 @@ def load_sentences(path: Path) -> List[str]:
 # System construction
 # ---------------------------------------------------------------------------
 
+def _load_onnx_byte_student(student_dir, threads: int):
+    """OnnxByteStudent over a byte-student directory's student.json -
+    the bytestudent kind's construction, shared with the routed kind so
+    a routed model runs through EXACTLY the bytestudent: path (same
+    class, same window plan, same files)."""
+    from .byte_student import (ByteStudentConfig, OnnxByteStudent,
+                               build_model)
+    from .model import MicroSplit
+
+    sj = json.loads((Path(student_dir) / "student.json")
+                    .read_text(encoding="utf-8"))
+    arch = dict(sj["arch"])
+    cfg = ByteStudentConfig.from_dict({
+        **arch, "name": str(sj.get("name", "bytestudent")),
+        "variant": str(sj.get("variant", "res")),
+        "threshold": float(sj["threshold"])})
+    model = build_model(cfg, seed=0)
+    declared = int(sj["receptive_field"])
+    actual = int(model.receptive_field())
+    if actual != declared:
+        raise ValueError(
+            f"student.json declares receptive field {declared} but "
+            f"arch {arch} rebuilds to {actual}; refusing to run a "
+            "student whose metadata does not match its architecture")
+    ms = MicroSplit(model, threshold=float(cfg.threshold))
+    return OnnxByteStudent(ms, Path(student_dir) / "model.onnx",
+                           threads=threads)
+
+
 def system_boundary_segmenter(spec: SystemSpec, threads: int,
                               lang: Optional[str] = None,
                               ) -> Callable[[str], List[int]]:
@@ -911,31 +991,41 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
         # The PyTorch model is rebuilt from student.json's arch ONLY to
         # give MicroSplit its structural margins (receptive field ->
         # safe/inf_win/window plan); its random weights are never run,
-        # the ONNX session does all inference.
-        from .byte_student import ByteStudentConfig, OnnxByteStudent
-        from .model import MicroSplit
-
-        arch = dict(spec.extra["arch"])
-        cfg = ByteStudentConfig.from_dict({
-            **arch, "name": str(spec.extra.get("name", "bytestudent")),
-            "variant": str(spec.extra.get("variant", "res")),
-            "threshold": float(spec.extra["threshold"])})
-        from .byte_student import build_model
-        model = build_model(cfg, seed=0)
-        declared = int(spec.extra["receptive_field"])
-        actual = int(model.receptive_field())
-        if actual != declared:
-            raise ValueError(
-                f"student.json declares receptive field {declared} but "
-                f"arch {arch} rebuilds to {actual}; refusing to run a "
-                "student whose metadata does not match its architecture")
-        ms = MicroSplit(model, threshold=float(cfg.threshold))
-        student = OnnxByteStudent(
-            ms, Path(spec.model) / "model.onnx", threads=threads)
+        # the ONNX session does all inference.  The construction is
+        # shared with the routed kind (_load_onnx_byte_student), so a
+        # routed model runs through exactly this path.
+        student = _load_onnx_byte_student(Path(spec.model), threads)
 
         def seg(text: str) -> List[int]:
             return offsets_to_label_positions(text,
                                               student.boundary_offsets(text))
+        return seg
+
+    if spec.kind == "routed":
+        # D45: the routed system delegates each cell's text to ONE of
+        # its two byte students, chosen by the punct_density rule of
+        # routed.json (microsplit.routed.RoutedSegmenter).  Each model
+        # runs through EXACTLY the bytestudent path (same construction,
+        # same files, its own student.json threshold), so a routed cell
+        # equals bytestudent:<the chosen subdirectory>.  The model the
+        # router chose is recorded on the spec and lands in the cell
+        # JSON (write_cell_json's "routed" block).
+        from .routed import RoutedSegmenter
+
+        def factory(subdir, _threads, _threshold=None):
+            # the subdirectory's own student.json threshold is the one
+            # the bytestudent path runs; load_routed_doc verified it
+            # against routed.json's record
+            return _load_onnx_byte_student(subdir, _threads)
+
+        rs = RoutedSegmenter(spec.model, threads=threads,
+                             model_factory=factory)
+
+        def seg(text: str) -> List[int]:
+            name = rs.route(text)
+            spec.extra["routed_last_choice"] = name
+            return offsets_to_label_positions(
+                text, rs.boundary_offsets(text))
         return seg
 
     raise ValueError(spec.kind)
@@ -1278,6 +1368,21 @@ def write_cell_json(path: Path, *, spec_str: str, system: SystemSpec,
         "predicted_offsets": result["predicted_offsets"],
         "blocks": result["blocks"],
     }
+    if system.kind == "routed":
+        # the routed system's per-cell metadata: the router rule, the
+        # model the router chose for THIS cell's text and both models'
+        # thresholds (a routed cell is one model's bytestudent cell;
+        # "threshold" names the chosen model's)
+        chosen = system.extra.get("routed_last_choice")
+        doc["routed"] = {
+            "router": dict(system.extra["router"]),
+            "chosen_model": chosen,
+            "thresholds": dict(system.extra["thresholds"]),
+            "models": {n: dict(system.extra["models"][n])
+                       for n in system.extra["models"]},
+        }
+        if chosen is not None:
+            doc["threshold"] = float(system.extra["thresholds"][chosen])
     if system.kind == "fastsat":
         # resolved precision, int8 variant and ONNX file actually evaluated
         # (names the variant even when the spec used the old `int8` alias).
