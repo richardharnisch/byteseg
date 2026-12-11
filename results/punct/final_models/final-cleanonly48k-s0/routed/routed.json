@@ -1,0 +1,57 @@
+{
+ "format": "microsplit-routed/1",
+ "router": {
+  "kind": "punct_density",
+  "cutoff": 0.013,
+  "upper_min": 0.001,
+  "punctuation": ".!?…。！？؟۔।॥։።။។།",
+  "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+ },
+ "models": {
+  "clean": {
+   "export": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/clean-model",
+   "threshold": 0.3,
+   "threshold_source": "selected on development data (threshold_selection)",
+   "model_onnx": {
+    "sha256": "e73f20024092d9e9dece1bac1ad60e4ae0ef2bfb4776fb9f2f9214189befe9e6",
+    "bytes": 67945749
+   },
+   "config_sha256": "abcd95cdb0db085b53573641fa2621d021677f2f2dc29f0006965c0028376589",
+   "student_json_sha256": "d68f56e5d986216753f56ac537ec5bf1b2083b44c43fba7066272b0f3dfeffbe",
+   "dir": "clean"
+  },
+  "unpunct": {
+   "export": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/unpunct-model",
+   "threshold": 0.15,
+   "threshold_source": "selected on development data (threshold_selection)",
+   "model_onnx": {
+    "sha256": "e8f3328021357541d27c85ae5736e2e7344b6ce245cfe6c9546dc237bc425241",
+    "bytes": 67945749
+   },
+   "config_sha256": "ff39921cfa1824c453bbf310c224a58e1efd02aff46d58740e7905069d85bbf2",
+   "student_json_sha256": "ba7aaec4eaf926177860c7d579c9a72e5bd606ef51aa107d93ec8b556f7b215f",
+   "dir": "unpunct"
+  }
+ },
+ "selection": {
+  "file": "results/punct/routed/final-cleanonly48k-s0.router_select.json",
+  "sha256": "dfc0a801c8d96e92d332324f59d5a449e0d34d67f7ab5a46fead465f7c00a93b",
+  "rule": "D46: argmax over the router grid of the mean of the routed clean and sacrene dev macros (devsets2, 81 languages)",
+  "best": {
+   "upper_min": 0.001,
+   "cutoff": 0.013,
+   "clean": 85.14829386556626,
+   "clean_to_clean": 146,
+   "sacrene": 45.0605260539513,
+   "sacrene_to_clean": 1,
+   "mean": 65.10440995975878
+  },
+  "thresholds": {
+   "clean": 0.3,
+   "unpunct": 0.15
+  }
+ },
+ "made_at": "2026-12-11T18:39:40Z",
+ "made_by": "scripts/release/make_routed.py",
+ "shared_model_onnx": false
+}

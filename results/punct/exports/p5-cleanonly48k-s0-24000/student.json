@@ -1,0 +1,52 @@
+{
+ "kind": "bytestudent",
+ "name": "p5-cleanonly48k-s0",
+ "arch": {
+  "dim": 16,
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "hash_orders": [
+   3,
+   4,
+   6,
+   8
+  ],
+  "hash_buckets": 1048576,
+  "hash_dim": 16
+ },
+ "receptive_field": 269,
+ "variant": "hash",
+ "threshold": 0.6,
+ "threshold_source": "checkpoint (best dev threshold)",
+ "source_checkpoint": {
+  "path": "/home/richard/.hermes-sat-cascade/cache/scratch/snaps/p5-cleanonly48k-s0-24000/step_24000.pt",
+  "sha256": "8df43d7e6a02ca72f2aa513609e81004a72df8a3341d73ac5088c8285bda9713"
+ },
+ "best": {
+  "criterion": 0.9596334752364024,
+  "step": 24000
+ },
+ "sha256": {
+  "model.onnx": "f19d23f442f18679435f59594f8403e649f9b8c2ba2348868624da2bdc3978d7"
+ },
+ "sizes": {
+  "model.onnx": 67945749
+ },
+ "parity": {
+  "rows": 4,
+  "length": 4096,
+  "max_abs_logit_diff": 8.58306884765625e-06,
+  "max_abs_prob_diff": 3.959647445483938e-07,
+  "end_to_end_chars": 489,
+  "end_to_end_offsets": 13
+ },
+ "export_wall_s": 1.055671583977528
+}

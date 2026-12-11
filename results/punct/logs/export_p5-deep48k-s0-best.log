@@ -1,0 +1,11 @@
+checkpoint /home/richard/.hermes-sat-cascade/cache/scratch/snaps/p5-deep48k-s0-best/best.pt: variant hash dim 16 width 76 dilations (1, 2, 4, 8, 16, 32, 64, 1, 2, 4, 8) rf 299 threshold 0.65 (best criterion 0.9626900495333931 @ step 42500)
+/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/torch/onnx/_internal/jit_utils.py:309: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/torch/onnx/utils.py:691: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/torch/onnx/utils.py:1161: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+export: results/punct/exports/p5-deep48k-s0-best/model.onnx (67.94 MB, 1.1s)
+parity: max |logit diff| = 7.63e-06, max |P diff| = 7.23e-07 on 4x4096 synthetic bytes
+end-to-end: OnnxByteStudent segmented 489 chars -> 19 boundary offsets, 297 candidates
+wrote results/punct/exports/p5-deep48k-s0-best/student.json

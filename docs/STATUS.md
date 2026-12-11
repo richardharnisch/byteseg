@@ -48,6 +48,44 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D49 (11 Dec, 18:41): the clean specialist is `cleanonly48k` (D48 outcome)
+- **The decision:** `punct_decide.py pilot` applied D48 to the three
+  seed-0 candidates (`results/punct/gate/d48_decision.json`).
+  `cleanonly48k` passes the pilot rule with the highest routed clean
+  macro, 85.15. `deep48k` (84.85) also passes. `clean48k` (84.63) fails
+  against anySeg at +0.92 [−0.01, +1.92].
+- **`cleanonly48k+s0` on dev** (`results/punct/gate/cleanonly48k+s0/`;
+  `best.pt` is step 38,000; clean threshold 0.30; router as in D46).
+  Against the faster tools:
+
+  | Tool | Lead [95% CI] | Languages |
+  |---|---|---|
+  | anySeg | +1.16 [+0.25, +2.10] | 2 |
+  | Punkt | +1.47 [+1.27, +1.68] | 19 |
+  | spaCy senter | +1.77 [+1.38, +2.16] | 7 |
+  | razdel | +6.25 [+4.38, +8.27] | 1 |
+  | the other five | ≥ +13.36 | — |
+
+  Against the current student of seed 0: clean +3.04 [+2.87, +3.21],
+  sacrene +0.49 [+0.27, +0.74].
+- **Speed:** the shape is the current student's (7 × 96), so the routed
+  pilot timing applies (109,094 chars/s on 1 thread). The next tool by
+  speed, UDPipe (80,856), is slower, so the set of faster tools is
+  unchanged.
+- **Seeds 1 and 2:** `cleanonly48k` with the same flags on the desktop.
+  `deep48k` seed 1 had been queued ahead of the decision; it was stopped
+  at step 2,200, and its seed-1 cache is reused.
+  - Every seed is gated as `results/punct/final_models/final-cleanonly48k-s<seed>`,
+    routed with the current student of the same seed.
+  - `punct_decide.py pretest` (D45 item 3) then writes
+    `results/punct/final_config.json`.
+  - That file and its STATUS entry are committed before any test run.
+- **Tried, not adopted: two thresholds**, one after sentence-final
+  punctuation and one at bare whitespace. On `clean48k`'s `best.pt`, the
+  81-language choice (0.30 / 0.25) lowers the lead over anySeg to +0.43.
+  It gains only with thresholds chosen on the tools' own languages, which
+  the rules exclude.
+
 ### D48 (11 Dec, 14:07): a third clean candidate, clean views only
 Recorded before any of its results exist.
 - **Where D47 stands:** `clean48k` (`best.pt`, step 36,500), routed with

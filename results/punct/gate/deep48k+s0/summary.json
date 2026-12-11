@@ -1,0 +1,96 @@
+{
+ "name": "deep48k+s0",
+ "tools": [
+  {
+   "tool": "tool:anyseg:default:anyseg-0.5.0",
+   "n_langs": 2,
+   "point": 1.0894532720269634,
+   "ci_low": 0.240165909680507,
+   "ci_high": 2.000797592204877,
+   "pass": true
+  },
+  {
+   "tool": "tool:blingfire:default:blingfire-0.1.8",
+   "n_langs": 80,
+   "point": 16.134556043214275,
+   "ci_low": 15.82151398368695,
+   "ci_high": 16.518003364760116,
+   "pass": true
+  },
+  {
+   "tool": "tool:punkt:pretrained:nltk-3.10.4",
+   "n_langs": 19,
+   "point": 1.2549453682647704,
+   "ci_low": 1.048979468558746,
+   "ci_high": 1.4644938807043917,
+   "pass": true
+  },
+  {
+   "tool": "tool:razdel:default:razdel-0.5.0",
+   "n_langs": 1,
+   "point": 6.372652642174936,
+   "ci_low": 4.522948761589241,
+   "ci_high": 8.342819918163425,
+   "pass": true
+  },
+  {
+   "tool": "tool:segtok:default:segtok-1.5.11",
+   "n_langs": 81,
+   "point": 18.437290361844994,
+   "ci_low": 18.128688259902912,
+   "ci_high": 18.817234974138884,
+   "pass": true
+  },
+  {
+   "tool": "tool:spacy:sentencizer:spacy-3.8.18",
+   "n_langs": 55,
+   "point": 12.960846733297105,
+   "ci_low": 12.649114977874683,
+   "ci_high": 13.325124620051307,
+   "pass": true
+  },
+  {
+   "tool": "tool:spacy:senter:spacy-3.8.18",
+   "n_langs": 7,
+   "point": 1.6464876773206072,
+   "ci_low": 1.2555485575070824,
+   "ci_high": 2.044837758019236,
+   "pass": true
+  },
+  {
+   "tool": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+   "n_langs": 81,
+   "point": 19.47204124564038,
+   "ci_low": 19.16127552999854,
+   "ci_high": 19.846681220267214,
+   "pass": true
+  },
+  {
+   "tool": "tool:syntok:default:syntok-1.4.4",
+   "n_langs": 81,
+   "point": 18.90099497102967,
+   "ci_low": 18.594427145303587,
+   "ci_high": 19.283252070828482,
+   "pass": true
+  }
+ ],
+ "missing_tools": [],
+ "vs_current_student": {
+  "clean": {
+   "macro_a": 0.8484952210556013,
+   "macro_b": 0.8210750235678732,
+   "point": 0.02742019748772806,
+   "ci_low": 0.025353340726824297,
+   "ci_high": 0.02932225720013459
+  },
+  "sacrene": {
+   "macro_a": 0.45070428059268786,
+   "macro_b": 0.4456938899710742,
+   "point": 0.005010390621613681,
+   "ci_low": 0.0028427228457847302,
+   "ci_high": 0.007520509244258071
+  }
+ },
+ "tools_rule": true,
+ "sacrene_rule": true
+}
