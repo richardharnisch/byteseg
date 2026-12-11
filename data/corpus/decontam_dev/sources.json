@@ -1,0 +1,10 @@
+{
+ "devsets2": {
+  "kind": "sateval",
+  "globs": [
+   "data/sateval/devsets2/*/*.jsonl"
+  ],
+  "lang_from": "parent_dir",
+  "note": "D45 dev cells (docs/STATUS.md D45): data/sateval/devsets2, the union of data/sateval/devsets and the new data/sateval/devsets_sib (symlinked; every variant, clean and corrupted, is indexed). Every new training run excludes training documents and gold sentences that overlap any of these sentences or any benchmark file. Built with exactly the main index's rules, normalization, n-gram unit, eligibility and DECONTAM_RULES (the same library code, microsplit.corpus); the loader refuses an index built under other rules."
+ }
+}

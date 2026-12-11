@@ -55,6 +55,17 @@ in config.json / train_summary.json and are part of the resume
 identity; none touches the corpus cache (its identity is unchanged, an
 existing cache is reused).
 
+D45 dev decontamination: ``--decontam-index`` accepts ONE OR MORE index
+directories and ``--web-decontam-index`` adds index(es) the web corpus was
+NOT sampled with (the dev index ``data/corpus/decontam_dev``, built by
+``scripts/corpus/build_decontam_index.py --sources devsets2`` over the D45
+dev cells ``data/sateval/devsets2``).  Every index filters the gold
+sentences; the web indices additionally drop flagged WEB documents before
+they are cut into pieces (budget filled by the following documents), with
+per-index drop counts in the manifests.  Both index sets are part of the
+corpus cache identity and the resume identity; defaults (no new flag)
+leave the cache identity and the built data bit-identical to before.
+
 Corpus storage (Q29): by default the viewed training corpus is built to a
 DISK-BACKED cache (``--corpus-cache DIR``, default ``<run dir>/
 corpus_cache``) and sampled through np.load(..., mmap_mode="r") views -
@@ -333,10 +344,14 @@ def check_recorded_speed(cfg, floor: float, force: bool) -> None:
 # data / dev packs
 # ---------------------------------------------------------------------------
 def build_corpus(data_spec: dict, views: dict, piece_chars: int,
-                 gold_weight: float, seed: int, decontam_index):
+                 gold_weight: float, seed: int, decontam_index,
+                 web_decontam_indices=None):
     """Today's in-RAM build (--corpus-in-memory): every language's entries
     are kept in one list.  The language split is the library's
-    split_data_spec - the SAME split the disk-backed cache path uses."""
+    split_data_spec - the SAME split the disk-backed cache path uses.
+    D45: decontam_index (single index or list) filters the gold
+    sentences; web_decontam_indices additionally drop flagged WEB
+    documents (byte_student.build_language_windows)."""
     from microsplit import byte_student as bs
 
     lang_jobs = bs.split_data_spec(data_spec)
@@ -352,7 +367,8 @@ def build_corpus(data_spec: dict, views: dict, piece_chars: int,
             lang, job["web"], job["gold"],
             gold_weight=gold_weight, views=views, piece_chars=piece_chars,
             chars_cap=job["chars"], seed=seed,
-            decontam_index=decontam_index)
+            decontam_index=decontam_index,
+            web_decontam_indices=web_decontam_indices)
         manifest["build_s"] = round(time.perf_counter() - t0, 1)
         manifests[lang] = manifest
         entries.extend(lang_entries)
@@ -547,10 +563,33 @@ def run_training(args, cfg, out: Path) -> int:
     if not data_spec["web"] and not data_spec["gold"]:
         sys.exit("error: --data has no languages")
     decontam_index = None
-    if args.decontam_index:
+    web_decontam_indices = None
+    if args.decontam_index or args.web_decontam_index:
+        # D45: --decontam-index = the index(es) the gold sentences are
+        # filtered with (the MAIN index, data/corpus/decontam, is the one
+        # the web corpus was filtered against at SAMPLING time, so it is
+        # NOT re-applied to web documents).  --web-decontam-index = the
+        # index(es) the web corpus was NOT sampled with (the dev index,
+        # data/corpus/decontam_dev): applied to every WEB DOCUMENT (a
+        # flagged document is skipped; the char budget fills from the
+        # following documents) AND, like --decontam-index, to the gold
+        # sentences.  Every index is recorded in the per-language
+        # manifests and is part of the corpus cache identity and the
+        # resume identity.
         from microsplit.student_data import load_decontam_index
 
-        decontam_index = load_decontam_index(Path(args.decontam_index))
+        # decontam_index carries ONLY the --decontam-index entries: the
+        # library (build_language_windows, corpus_cache_identity) adds
+        # the web indices to the GOLD set itself, so no index is applied
+        # twice.  Do not pass one directory to both flags - the web one
+        # already filters gold.
+        gold_only = [load_decontam_index(Path(p))
+                     for p in (args.decontam_index or [])]
+        web_decontam_indices = [load_decontam_index(Path(p))
+                               for p in (args.web_decontam_index or [])]
+        decontam_index = gold_only[0] if len(gold_only) == 1 \
+            else (gold_only or None)
+        web_decontam_indices = web_decontam_indices or None
     data_sha256 = bs.data_spec_sha256(args.data)
     window = (int(args.window) if args.window
               else max(2048, min_chunk(safe_margin(cfg.receptive_field))))
@@ -558,7 +597,8 @@ def run_training(args, cfg, out: Path) -> int:
         docs, manifests = build_corpus(data_spec, views,
                                        int(args.piece_chars),
                                        float(args.gold_weight), seed,
-                                       decontam_index)
+                                       decontam_index,
+                                       web_decontam_indices)
     else:
         cache_dir = Path(args.corpus_cache) if args.corpus_cache \
             else out / "corpus_cache"
@@ -570,6 +610,7 @@ def run_training(args, cfg, out: Path) -> int:
                 piece_chars=int(args.piece_chars),
                 gold_weight=float(args.gold_weight), seed=seed,
                 decontam_index=decontam_index,
+                web_decontam_indices=web_decontam_indices,
                 moses_backend=str(args.moses_backend),
                 data_sha256=data_sha256, log=print)
         except bs.ByteCorpusCacheMismatch as e:
@@ -659,7 +700,18 @@ def run_training(args, cfg, out: Path) -> int:
     # issue 2): a reused run name with other hyperparameters or other data
     # refuses instead of silently continuing the old run.  data_sha256 is
     # the sha256 of --data as given (file bytes or inline string) - the
-    # SAME value the corpus cache identity uses.
+    # SAME value the corpus cache identity uses.  The decontamination
+    # index set (D45: --decontam-index plus --web-decontam-index) is part
+    # of it: a resume with a changed index set is refused, like other knob
+    # changes.  A single index is recorded as the bare path string (the
+    # pre-D45 record), several as a list, so an existing single-index run
+    # resumes unchanged.
+    def _index_paths_arg(paths):
+        if not paths:
+            return None
+        strs = [str(p) for p in paths]
+        return strs[0] if len(strs) == 1 else strs
+
     run_spec = {
         "cfg": cfg.to_dict(),
         "lr": float(args.lr), "steps": int(args.steps),
@@ -670,8 +722,8 @@ def run_training(args, cfg, out: Path) -> int:
         "piece_chars": int(args.piece_chars),
         "moses_backend": str(args.moses_backend),
         "data_sha256": data_sha256,
-        "decontam_index": (str(args.decontam_index)
-                           if args.decontam_index else None),
+        "decontam_index": _index_paths_arg(args.decontam_index),
+        "web_decontam_index": _index_paths_arg(args.web_decontam_index),
         "target_mode": str(args.target_mode),
         "hard_threshold": float(args.hard_threshold),
         "data_fraction": float(args.data_fraction),
@@ -941,9 +993,31 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--piece-chars", type=int, default=3000)
     ap.add_argument("--gold-weight", type=float, default=0.1,
                     help="target gold:web char ratio per language")
-    ap.add_argument("--decontam-index", type=Path, default=None,
-                    help="decontamination index for gold sentences "
-                    "(student_data.load_decontam_index)")
+    ap.add_argument("--decontam-index", type=Path, nargs="+", default=None,
+                    metavar="INDEX",
+                    help="decontamination index(es) for GOLD sentences "
+                    "(student_data.load_decontam_index); every listed index "
+                    "is applied to the gold UD sentences. The MAIN index "
+                    "(data/corpus/decontam) is the one the web corpus was "
+                    "filtered against at SAMPLING time, so it is NOT "
+                    "re-applied to web documents. Part of the corpus cache "
+                    "identity and the resume identity")
+    ap.add_argument("--web-decontam-index", type=Path, nargs="+",
+                    default=None, metavar="INDEX",
+                    help="D45: index(es) the web corpus was NOT sampled "
+                    "with (the dev index, data/corpus/decontam_dev, built "
+                    "over data/sateval/devsets2): applied to every WEB "
+                    "DOCUMENT in build_language_windows BEFORE it is cut "
+                    "into pieces (the same DecontamIndex.measure check the "
+                    "sampler uses; a flagged document is skipped and the "
+                    "language's char budget is filled by the following "
+                    "documents) AND, like --decontam-index, to the gold "
+                    "sentences - so a directory given here must NOT also "
+                    "be given to --decontam-index (it would be applied "
+                    "twice). Per-language drop counts (documents, chars, "
+                    "gold sentences) go to the per-language manifests and "
+                    "the cache manifest; the index set is part of the "
+                    "corpus cache identity and the resume identity")
     ap.add_argument("--corpus-cache", type=Path, default=None,
                     help="directory of the disk-backed training corpus "
                     "cache (default: <run dir>/corpus_cache); holds the "

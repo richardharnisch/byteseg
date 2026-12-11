@@ -475,20 +475,28 @@ def load_decontam_index(index_dir: Path):
     return idx
 
 
-def decontam_provenance(index) -> dict:
+def decontam_provenance(index, pins: bool = False) -> dict:
     """Manifest record for the index used: directory, ``built_at``
     timestamp from index.json, the sha256 of index.json itself, and the
     measure-time rules (D20: they changed without an index rebuild, so the
-    index hash alone does not identify what was filtered)."""
+    index hash alone does not identify what was filtered).
+    ``pins=True`` (D45) adds ``pins_sha256``, the sha256 of the index
+    directory's PINS.sha256 (None when the file is absent), so a
+    multi-index record pins the index by its pins file too."""
     from .corpus import DECONTAM_RULES
 
     index_dir = Path(index.index_dir)
-    return {
+    out = {
         "index_dir": str(index_dir),
         "index_built_at": index.meta.get("built_at"),
         "index_sha256": sha256_of_file(index_dir / "index.json"),
         "measure_rules": DECONTAM_RULES,
     }
+    if pins:
+        pins_path = index_dir / "PINS.sha256"
+        out["pins_sha256"] = (sha256_of_file(pins_path)
+                              if pins_path.is_file() else None)
+    return out
 
 
 def decontam_gold_sentences(sentences: list[str], lang: str, index
@@ -521,6 +529,48 @@ def decontam_gold_sentences(sentences: list[str], lang: str, index
         "dropped_exact": n_exact,
         "dropped_ngram": n_ngram,
         "kept": len(kept),
+    }
+    return kept, stats
+
+
+def decontam_gold_sentences_multi(sentences: list[str], lang: str, indices
+                                  ) -> tuple[list[str], dict]:
+    """Drop contaminated gold UD sentences under EVERY index (D45).
+
+    The indices are applied in the given order; a sentence survives only
+    when no index flags it. Each drop is attributed to the FIRST index
+    that flagged the sentence (the same first-flag attribution the web
+    document loop of byte_student.build_language_windows uses), so the
+    per-index counts sum to the total.
+
+    Returns (kept sentences in order, stats): the flat totals of
+    :func:`decontam_gold_sentences` plus an ``indices`` list holding each
+    index's provenance (:func:`decontam_provenance` with pins) and its
+    own sentences_read / dropped_exact / dropped_ngram / kept_after
+    counts (relative to what reached that index, i.e. after the earlier
+    indices dropped theirs).
+    """
+    kept = list(sentences)
+    per: list[dict] = []
+    n_exact = n_ngram = 0
+    for index in indices:
+        before = len(kept)
+        kept, dstats = decontam_gold_sentences(kept, lang, index)
+        n_exact += dstats["dropped_exact"]
+        n_ngram += dstats["dropped_ngram"]
+        per.append({
+            **decontam_provenance(index, pins=True),
+            "sentences_read": before,
+            "dropped_exact": dstats["dropped_exact"],
+            "dropped_ngram": dstats["dropped_ngram"],
+            "kept_after": dstats["kept"],
+        })
+    stats = {
+        "sentences_read": len(sentences),
+        "dropped_exact": n_exact,
+        "dropped_ngram": n_ngram,
+        "kept": len(kept),
+        "indices": per,
     }
     return kept, stats
 

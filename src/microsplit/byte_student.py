@@ -643,14 +643,22 @@ def soft_bce(logits: torch.Tensor, values_u8: np.ndarray) -> torch.Tensor:
 # ---------------------------------------------------------------------------
 # corpus building: teacher shards + gold UD -> viewed byte windows
 # ---------------------------------------------------------------------------
-def iter_web_docs(targets_dir, text_shard, chars_cap: int = 0):
+def iter_web_docs(targets_dir, text_shard, chars_cap: int = 0,
+                  skip_fn=None):
     """Yield (doc_id, text, pb, targets_u8) for one teacher shard.
 
     targets_dir: a ``<shard>.targets`` dir (corpus.TargetShard; per-doc
     uint8 probabilities, one per character).  text_shard: the matching
     jsonl(.zst) shard, read through ``corpus.iter_jsonl_zst`` (never
     reimplemented); document ids must match the target store's ids.json.
-    chars_cap stops AFTER the doc that crosses it (doc-aligned cap)."""
+    chars_cap stops AFTER the doc that crosses it (doc-aligned cap).
+
+    skip_fn (optional, D45): called with each document's text before it
+    is yielded; a truthy return DROPS the document - it is not yielded
+    and its characters do NOT count toward chars_cap, so the budget is
+    filled by the following documents.  The trainer's web-document
+    decontamination passes the same DecontamIndex.measure check the
+    sampler applies, as a skip_fn."""
     from .corpus import TargetShard, iter_jsonl_zst
 
     ts = TargetShard(Path(targets_dir))
@@ -675,6 +683,8 @@ def iter_web_docs(targets_dir, text_shard, chars_cap: int = 0):
             raise ValueError(
                 f"{did}: targets length {len(tgt)} != text length "
                 f"{len(text)} (targets are per character)")
+        if skip_fn is not None and skip_fn(text):
+            continue                 # dropped: not yielded, not counted
         pb = list(rec.get("pb", []) or [])
         yield did, text, pb, tgt
         total += len(text)
@@ -707,7 +717,9 @@ def build_language_windows(lang: str, web_shards: list[dict],
                            gold_files, gold_weight: float,
                            views: dict[str, float], piece_chars: int,
                            chars_cap: int, seed: int,
-                           decontam_index=None) -> tuple[list[ByteDoc], dict]:
+                           decontam_index=None,
+                           web_decontam_indices=None
+                           ) -> tuple[list[ByteDoc], dict]:
     """All training entries for one language (web shards + gold UD).
 
     Mirrors student_data.build_language: pieces are cut at whitespace
@@ -718,6 +730,26 @@ def build_language_windows(lang: str, web_shards: list[dict],
     the target gold:web char ratio (floor(r) whole repetitions plus a
     seeded-Bernoulli fractional pass), exactly like the subword builder.
     Returns (entries, manifest).
+
+    D45 decontamination.  ``decontam_index`` (a single index, as before,
+    or a list) and ``web_decontam_indices`` (a list) together form the
+    GOLD index set: every one of them is applied to the gold sentences
+    (a sentence survives only when no index flags it;
+    ``student_data.decontam_gold_sentences[_multi]``), so the dev index
+    also protects the gold supervision.  ``web_decontam_indices`` alone
+    is additionally applied to every WEB DOCUMENT before it is cut into
+    pieces - the same ``DecontamIndex.measure(text, lang)`` call the
+    sampler applies - and a document flagged by any of them is skipped,
+    the char budget being filled by the following documents (as for any
+    skipped document; the MAIN index is deliberately NOT among them: the
+    web corpus was already filtered against it at sampling time, which
+    is why the trainer passes it only as ``decontam_index``).  The drop
+    is attributed to the FIRST index that flags the document; the
+    per-index counts (documents and chars dropped, gold sentences
+    dropped) go to manifest["web"]["decontam"] and the gold decontam
+    record.  With no ``web_decontam_indices`` and a single
+    ``decontam_index`` the manifest is exactly today's (no new keys), so
+    default builds are unchanged.
     """
     kinds = sdata.view_kinds_order(views)
     rng = np.random.default_rng(seed)
@@ -726,6 +758,14 @@ def build_language_windows(lang: str, web_shards: list[dict],
                       "piece_chars": piece_chars, "chars_cap": chars_cap,
                       "views": {k: float(views[k]) for k in kinds},
                       "view_kinds": kinds, "web": {}, "gold": {}}
+    web_indices = list(web_decontam_indices or [])
+    if decontam_index is None:
+        gold_indices = []
+    elif isinstance(decontam_index, (list, tuple)):
+        gold_indices = list(decontam_index)
+    else:
+        gold_indices = [decontam_index]
+    gold_indices = gold_indices + web_indices
 
     # ---- web documents from the teacher shards (single capped pass:
     # count, force paragraph targets, cut pieces, draw views)
@@ -733,12 +773,25 @@ def build_language_windows(lang: str, web_shards: list[dict],
     # each shard gets what is left; a spent budget ends the language
     n_docs = n_chars = n_pb = 0
     cap = int(chars_cap or 0)
+    skip_fn = None
+    drop_docs = [0] * len(web_indices)
+    drop_chars = [0] * len(web_indices)
+    if web_indices:
+        def skip_fn(text, _indices=tuple(web_indices),
+                    _docs=drop_docs, _chars=drop_chars):
+            for j, widx in enumerate(_indices):
+                if widx.measure(text, lang)["contaminated"]:
+                    _docs[j] += 1
+                    _chars[j] += len(text)
+                    return True
+            return False
     for shard in web_shards or []:
         if cap > 0 and n_chars >= cap:
             break
         for did, text, pb, tgt in iter_web_docs(
                 shard["targets_dir"], shard["text_shard"],
-                chars_cap=(cap - n_chars) if cap > 0 else 0):
+                chars_cap=(cap - n_chars) if cap > 0 else 0,
+                skip_fn=skip_fn):
             n_docs += 1
             n_chars += len(text)
             tgt, forced = force_paragraph_targets(text, pb, tgt)
@@ -752,23 +805,40 @@ def build_language_windows(lang: str, web_shards: list[dict],
              "text_shard": str(shard["text_shard"])})
     manifest["web"].update({"docs": n_docs, "chars": n_chars,
                             "paragraph_breaks_forced": n_pb})
+    if web_indices:
+        manifest["web"]["decontam"] = {
+            "indices": [sdata.decontam_provenance(i, pins=True)
+                        for i in web_indices],
+            "docs_dropped": {str(Path(i.index_dir)): drop_docs[j]
+                             for j, i in enumerate(web_indices)},
+            "chars_dropped": {str(Path(i.index_dir)): drop_chars[j]
+                              for j, i in enumerate(web_indices)},
+            "docs_dropped_total": sum(drop_docs),
+            "chars_dropped_total": sum(drop_chars),
+        }
 
     # ---- gold UD (hard labels), decontaminated, repeated to the ratio
     gold_info: dict = {"files": [str(f) for f in (gold_files or [])],
                        "weight": float(gold_weight), "sentences": 0,
                        "chars": 0, "repetitions": 0.0,
-                       "decontam": {"enabled": decontam_index is not None}}
+                       "decontam": {"enabled": bool(gold_indices)}}
     if gold_files:
         sents: list[str] = []
         for fp in gold_files:
             sents.extend(sdata.read_conllu_sentences(Path(fp)))
         gold_info["sentences"] = len(sents)
-        if decontam_index is not None:
+        if len(gold_indices) == 1:
+            # today's single-index path: flat stats + that index's
+            # provenance (byte-identical manifest when no web indices)
             sents, dstats = sdata.decontam_gold_sentences(sents, lang,
-                                                          decontam_index)
+                                                          gold_indices[0])
             gold_info["decontam"].update(dstats)
             gold_info["decontam"].update(
-                sdata.decontam_provenance(decontam_index))
+                sdata.decontam_provenance(gold_indices[0]))
+        elif gold_indices:
+            sents, gstats = sdata.decontam_gold_sentences_multi(
+                sents, lang, gold_indices)
+            gold_info["decontam"].update(gstats)
         else:
             gold_info["decontam"].update({
                 "sentences_read": len(sents), "dropped_exact": 0,
@@ -940,17 +1010,44 @@ def split_data_spec(data_spec: dict) -> dict[str, dict]:
 def corpus_cache_identity(*, data_sha256: str, views: dict[str, float],
                            moses_backend: str, piece_chars: int,
                            gold_weight: float, seed: int,
-                           decontam_index) -> dict:
+                           decontam_index,
+                           web_decontam_indices=None) -> dict:
     """The cache's identity: everything the corpus build is a function of.
     A cache is reused only when this matches field for field; the Moses
     backend is in it because it changes the viewed text (D19), and the
     decontamination provenance (index directory, built_at, sha256 of its
-    index.json) because it changes which gold sentences are kept."""
-    if decontam_index is not None:
-        decontam = {"enabled": True,
-                    **sdata.decontam_provenance(decontam_index)}
+    index.json) because it changes which gold sentences are kept.
+
+    D45: ``decontam_index`` (single index or list) plus
+    ``web_decontam_indices`` form the index set, and EVERY index's
+    provenance is part of the identity - the web-document indices
+    change which web documents are kept, the gold indices which gold
+    sentences - so a cache built without the dev index is never reused by
+    a run that asks for it (and the reverse).  Each record pins the
+    index by directory, built_at, index.json sha256, PINS.sha256 sha256
+    and measure rules.  With ONE gold index and no web indices the
+    ``decontam`` record is exactly the pre-D45 shape (and None everywhere
+    gives ``{"enabled": False}``), so default identities are unchanged.
+    """
+    if decontam_index is None:
+        gold = []
+    elif isinstance(decontam_index, (list, tuple)):
+        gold = list(decontam_index)
     else:
+        gold = [decontam_index]
+    web = list(web_decontam_indices or [])
+    gold = gold + web
+    if not gold and not web:
         decontam = {"enabled": False}
+    elif len(gold) == 1 and not web:
+        decontam = {"enabled": True,
+                    **sdata.decontam_provenance(gold[0])}
+    else:
+        decontam = {"enabled": True,
+                    "gold_indices": [sdata.decontam_provenance(i, pins=True)
+                                     for i in gold],
+                    "web_indices": [sdata.decontam_provenance(i, pins=True)
+                                    for i in web]}
     kinds = sdata.view_kinds_order(views)
     return {
         "builder_version": int(BYTE_CORPUS_CACHE_VERSION),
@@ -1087,6 +1184,7 @@ def build_or_load_byte_corpus_cache(cache_dir, *, data_spec: dict,
                                     piece_chars: int, gold_weight: float,
                                     seed: int, decontam_index,
                                     moses_backend: str, data_sha256: str,
+                                    web_decontam_indices=None,
                                     log=print) -> tuple[list[MemmapByteDoc],
                                                         dict]:
     """The trainer's corpus, disk-backed: build language by language into
@@ -1101,12 +1199,18 @@ def build_or_load_byte_corpus_cache(cache_dir, *, data_spec: dict,
     a killed build) means the cache is incomplete: languages with a
     matching done marker are kept, the rest are rebuilt, and the manifest
     is written LAST and atomically - so a killed build never leaves a
-    cache that looks complete."""
+    cache that looks complete.
+
+    D45: ``web_decontam_indices`` are applied to every web document (see
+    :func:`build_language_windows`) in addition to the gold-sentence
+    filtering by ``decontam_index`` + ``web_decontam_indices``; both index
+    sets are part of the identity."""
     cache_dir = Path(cache_dir)
     identity = corpus_cache_identity(
         data_sha256=data_sha256, views=views, moses_backend=moses_backend,
         piece_chars=piece_chars, gold_weight=gold_weight, seed=seed,
-        decontam_index=decontam_index)
+        decontam_index=decontam_index,
+        web_decontam_indices=web_decontam_indices)
     lang_jobs = split_data_spec(data_spec)
     langs = sorted(lang_jobs)
     manifest_path = cache_dir / "manifest.json"
@@ -1167,15 +1271,20 @@ def build_or_load_byte_corpus_cache(cache_dir, *, data_spec: dict,
         entries, manifest = build_language_windows(
             lang, job["web"], job["gold"], gold_weight=gold_weight,
             views=views, piece_chars=piece_chars, chars_cap=job["chars"],
-            seed=seed, decontam_index=decontam_index)
+            seed=seed, decontam_index=decontam_index,
+            web_decontam_indices=web_decontam_indices)
         manifest["build_s"] = round(time.perf_counter() - t0, 1)
         rec = _write_lang_cache(lang_dir, lang, entries, manifest, identity)
         del entries                    # free ONE language before the next
+        wd = manifest["web"].get("decontam") or {}
         log(f"  {lang}: {manifest['entries']} windows, "
             f"{manifest['total_bytes']:,} bytes, "
             f"web {manifest['web'].get('docs', 0)} docs / "
-            f"{manifest['web'].get('chars', 0):,} chars, gold "
-            f"{manifest['gold'].get('sentences', 0)} sentences "
+            f"{manifest['web'].get('chars', 0):,} chars"
+            + (f", web-decontam dropped {wd.get('docs_dropped_total', 0)} "
+               f"docs / {wd.get('chars_dropped_total', 0):,} chars"
+               if wd else "")
+            + f", gold {manifest['gold'].get('sentences', 0)} sentences "
             f"(cached, {manifest['build_s']}s)")
         records.append(rec)
     keep = {_lang_dir_name(l) for l in langs}

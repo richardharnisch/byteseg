@@ -41,6 +41,8 @@ results/speed2/int8/
 results/speed2/students/
 data/corpus/decontam/*.npy
 data/corpus/decontam/parts/
+data/corpus/decontam_dev/*.npy
+data/corpus/decontam_dev/parts/
 
 # --- distill0 checkpoints and ONNX exports (JSON summaries stay in git;
 #     the .pt/.onnx files exceed the 50 MB file limit) ---

@@ -98,8 +98,13 @@ fi
 # 6. Decontamination index arrays (data/corpus/decontam/*.npy + parts/,
 #    ~1.3 GB). Current build ~2 min per rebuild (results/corpus/CORPUS.md,
 #    'index rebuilds' row). Light job, corpus env.
-if want decontam; then hdr "data/corpus/decontam/*.npy (~2 min)";
-  nice -n 10 envs/corpus/bin/python scripts/corpus/build_decontam_index.py --verify
+if want decontam; then hdr "data/corpus/decontam/*.npy + decontam_dev (~3 min)";
+  # --verify is load-only since p5-devdecontam (D45): build, then verify;
+  # the dev index (devsets2, D45) is a separate source set
+  nice -n 10 envs/corpus/bin/python scripts/corpus/build_decontam_index.py && \
+  nice -n 10 envs/corpus/bin/python scripts/corpus/build_decontam_index.py --verify && \
+  nice -n 10 envs/corpus/bin/python scripts/corpus/build_decontam_index.py --sources devsets2 --out data/corpus/decontam_dev && \
+  nice -n 10 envs/corpus/bin/python scripts/corpus/build_decontam_index.py --sources devsets2 --verify
 fi
 
 # 7. int8-quantized SaT ONNX (results/speed2/int8/, 3.8 GB) and student
