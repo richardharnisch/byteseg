@@ -1,0 +1,348 @@
+{
+ "kind": "routed",
+ "student": "pilot-timing-routed",
+ "dir": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed",
+ "cutoff": 0.013,
+ "onnx": "fp32",
+ "threads": 1,
+ "reps": 30,
+ "texts": "latency",
+ "id": "routed__pilot-timing-routed__fp32__latency__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "routed (punct_density router + the final_eval bytestudent: path per model)",
+  "student": "pilot-timing-routed",
+  "dir": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed",
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.013,
+   "upper_min": 0.001,
+   "punctuation": ".!?\u2026\u3002\uff01\uff1f\u061f\u06d4\u0964\u0965\u0589\u1362\u104b\u17d4\u0f0d",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "cutoff": 0.013,
+  "models": {
+   "clean": {
+    "dir": "clean",
+    "onnx": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed/clean/model.onnx",
+    "onnx_size_mb": 67.945749,
+    "threshold": 0.35
+   },
+   "unpunct": {
+    "dir": "unpunct",
+    "onnx": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed/unpunct/model.onnx",
+    "onnx_size_mb": 67.945749,
+    "threshold": 0.15
+   }
+  },
+  "per_slice_model": {
+   "prefix100": "clean",
+   "prefix1000": "clean"
+  },
+  "load_s": 1.3081497380044311
+ },
+ "chars": 1100,
+ "warmup_perf_s": 0.009491701028309762,
+ "protocol": "latency",
+ "preheat_s": 0.009491981996688992,
+ "preheat_passes": 1,
+ "passes_per_rep": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "reps_perf_s": [
+  0.007354884990490973,
+  0.007178555009886622,
+  0.007179804029874504,
+  0.007190380012616515,
+  0.007173396006692201,
+  0.007235671975649893,
+  0.007217791047878563,
+  0.007317945011891425,
+  0.007172956946305931,
+  0.007170404016505927,
+  0.007156648032832891,
+  0.00709309201920405,
+  0.007230657036416233,
+  0.007236087985802442,
+  0.007204241002909839,
+  0.007075041008647531,
+  0.007229060051031411,
+  0.007102479983586818,
+  0.007123421994037926,
+  0.007191926997620612,
+  0.007188167015556246,
+  0.00712591502815485,
+  0.007149826968088746,
+  0.007411672035232186,
+  0.007189538038801402,
+  0.007215265999548137,
+  0.0070690749562345445,
+  0.007121719012502581,
+  0.007230918039567769,
+  0.007119584013707936
+ ],
+ "median_perf_s": 0.007188167015556246,
+ "min_perf_s": 0.0070690749562345445,
+ "max_perf_s": 0.007411672035232186,
+ "chars_per_s_median": null,
+ "chars_per_s_min": null,
+ "chars_per_s_max": null,
+ "per_slice_median_s": {
+  "prefix100": 0.0014106989838182926,
+  "prefix1000": 0.005773985001724213
+ },
+ "per_slice_chars": {
+  "prefix100": 100,
+  "prefix1000": 1000
+ },
+ "per_script_chars_per_s": {},
+ "latency_ms": {
+  "prefix100": 1.4106989838182926,
+  "prefix1000": 5.773985001724213
+ },
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796986818.5309124
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796986818.804443
+  }
+ ],
+ "gates": [
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5054686105797268
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5059923793761252
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5064314278775974
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5068634222890633
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5072957561233262
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5077222865354156
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep6",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5081508946104156
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep7",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.508589294946677
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep8",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5090203623700256
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep9",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5094627317475031
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep10",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5098895961217531
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep11",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5103172598827284
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep12",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5107415556225114
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep13",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5111647747844614
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep14",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5115902810282327
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep15",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5120233839693027
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep16",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5124514610113104
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep17",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5128751757734795
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep18",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5133022377081988
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep19",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5137268246864006
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep20",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5141509260644739
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep21",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.514581316807937
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep22",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.515009186494217
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep23",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5154312685611253
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep24",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5158511213808166
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep25",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5162840134302713
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep26",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5167112977715647
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep27",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5171380310797042
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep28",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5175583664655132
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep29",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5179789343343799
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__latency__t1 rep30",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.5184085896631858
+  }
+ ],
+ "peak_rss_kb": 581128
+}

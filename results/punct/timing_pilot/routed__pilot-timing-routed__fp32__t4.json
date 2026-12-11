@@ -1,0 +1,181 @@
+{
+ "kind": "routed",
+ "student": "pilot-timing-routed",
+ "dir": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed",
+ "cutoff": 0.013,
+ "onnx": "fp32",
+ "threads": 4,
+ "reps": 5,
+ "texts": "bench12clean",
+ "id": "routed__pilot-timing-routed__fp32__t4",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "routed (punct_density router + the final_eval bytestudent: path per model)",
+  "student": "pilot-timing-routed",
+  "dir": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed",
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.013,
+   "upper_min": 0.001,
+   "punctuation": ".!?\u2026\u3002\uff01\uff1f\u061f\u06d4\u0964\u0965\u0589\u1362\u104b\u17d4\u0f0d",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "cutoff": 0.013,
+  "models": {
+   "clean": {
+    "dir": "clean",
+    "onnx": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed/clean/model.onnx",
+    "onnx_size_mb": 67.945749,
+    "threshold": 0.35
+   },
+   "unpunct": {
+    "dir": "unpunct",
+    "onnx": "/home/richard/sat-cascade-staging/p5_models/pilot-timing-routed/unpunct/model.onnx",
+    "onnx_size_mb": 67.945749,
+    "threshold": 0.15
+   }
+  },
+  "per_slice_model": {
+   "English-EWT__clean": "clean",
+   "German-GSD__clean": "clean",
+   "French-GSD__clean": "clean",
+   "Spanish-AnCora__clean": "clean",
+   "Russian-SynTagRus__clean": "clean",
+   "Polish-PDB__clean": "clean",
+   "Italian-ISDT__clean": "clean",
+   "Turkish-IMST__clean": "clean",
+   "Hindi-HDTB__clean": "clean",
+   "Korean-Kaist__clean": "clean",
+   "Chinese-GSDSimp__clean": "clean",
+   "Japanese-GSD__clean": "clean"
+  },
+  "load_s": 1.427130252995994
+ },
+ "chars": 238643,
+ "warmup_perf_s": 0.9341044679749757,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.78658084903145,
+ "preheat_passes": 169,
+ "passes_per_rep": [
+  29,
+  28,
+  28,
+  29,
+  29
+ ],
+ "reps_perf_s": [
+  1.0690905584829282,
+  1.0715355287518054,
+  1.0785754611424636,
+  1.069930489379752,
+  1.069512712241327
+ ],
+ "median_perf_s": 1.069930489379752,
+ "min_perf_s": 1.0690905584829282,
+ "max_perf_s": 1.0785754611424636,
+ "chars_per_s_median": 223045.33085915085,
+ "chars_per_s_min": 221257.58335649624,
+ "chars_per_s_max": 223220.56640238373,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.05367097593053976,
+  "German-GSD__clean": 0.05814726690055225,
+  "French-GSD__clean": 0.056623581349287695,
+  "Spanish-AnCora__clean": 0.05627054382709722,
+  "Russian-SynTagRus__clean": 0.0975356104859986,
+  "Polish-PDB__clean": 0.058263363445113445,
+  "Italian-ISDT__clean": 0.05542375692487534,
+  "Turkish-IMST__clean": 0.06365421659248913,
+  "Hindi-HDTB__clean": 0.13812346706881412,
+  "Korean-Kaist__clean": 0.13358744166205347,
+  "Chinese-GSDSimp__clean": 0.14738423762048178,
+  "Japanese-GSD__clean": 0.1519899210724016
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997,
+  "Hindi-HDTB__clean": 19999,
+  "Korean-Kaist__clean": 19998,
+  "Chinese-GSDSimp__clean": 19236,
+  "Japanese-GSD__clean": 19959
+ },
+ "per_script_chars_per_s": {
+  "Latin": 346854.1597208296,
+  "Cyrillic": 205022.55433025258,
+  "Devanagari": 144790.74718010338,
+  "Hangul": 149699.70044482546,
+  "CJK": 130923.1236628164
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796986481.0153646
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796986815.0660803
+  }
+ ],
+ "gates": [
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.03601390145096062
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.24444112805618845
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.4017839029052963
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.34127016358804774
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.20318365507570624
+  },
+  {
+   "label": "routed__pilot-timing-routed__fp32__t4 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.12584927997857687
+  }
+ ],
+ "peak_rss_kb": 720664
+}

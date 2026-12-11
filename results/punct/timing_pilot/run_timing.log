@@ -1,0 +1,15 @@
+cpu power state: {'available': True, 'no_turbo': 0, 'max_perf_pct': 100, 'epp': 'balance_performance', 'rapl_mmio_pl1_uw': 15000000, 'rapl_pl1_uw': 200000000, 'capped': False, 't': 1796985474.950381}
+6 configurations, 6 to run
+[1/6] bytestudent__p2-hash-t3l-s0__fp32__t1
+  ok (333s)
+[2/6] routed__pilot-timing-routed__fp32__t1
+  ok (336s)
+[3/6] bytestudent__p2-hash-t3l-s0__fp32__t4
+  ok (336s)
+[4/6] routed__pilot-timing-routed__fp32__t4
+  ok (336s)
+[5/6] bytestudent__p2-hash-t3l-s0__fp32__latency__t1
+  ok (2s)
+[6/6] routed__pilot-timing-routed__fp32__latency__t1
+  ok (2s)
+wrote /home/richard/.hermes-sat-cascade/cache/scratch/p5time_pilot/summary__paper.json; failures: []
