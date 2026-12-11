@@ -155,6 +155,7 @@ def load_system_cells(results_root: Path, system_id: str,
                     "evalset_sha256": doc.get("evalset_sha256"),
                     "git_commit": doc.get("git_commit"),
                     "threshold": doc.get("threshold"),
+                    "routed": doc.get("routed"),
                     "path": str(cpath),
                 }
     return cells
@@ -375,7 +376,23 @@ def main():
         for sid, cells in ((args.a, cells_a), (args.b, cells_b)):
             for c in cells.values():
                 git_commits[sid].add(c["git_commit"])
-                thresholds[sid].add(c["threshold"])
+                # a routed system (D45/D46) runs one model per cell: one
+                # threshold per (system, chosen model), and the cell's
+                # threshold must be the one routed.json gives that model
+                rt = c.get("routed")
+                if rt:
+                    ch = rt.get("chosen_model")
+                    if float(c["threshold"]) != float(
+                            rt.get("thresholds", {}).get(ch, float("nan"))):
+                        raise SystemExit(
+                            f"REFUSING the comparison: a cell of {sid} "
+                            f"used threshold {c['threshold']} but its "
+                            f"routed model {ch!r} has "
+                            f"{rt.get('thresholds', {}).get(ch)!r}")
+                    thresholds[sid].add((ch, tuple(sorted(
+                        rt["thresholds"].items()))))
+                else:
+                    thresholds[sid].add(c["threshold"])
         grid_a = {(k[0], k[1]) for k in cells_a}
         grid_b = {(k[0], k[1]) for k in cells_b}
         missing_by_variant[variant] = {
@@ -387,7 +404,17 @@ def main():
     # per system ONE threshold across all its cells: thresholds are fixed
     # per model (chosen on dev data, never on test data)
     for sid in (args.a, args.b):
-        if len(thresholds[sid]) > 1:
+        kinds = {type(v) for v in thresholds[sid]}
+        if tuple in kinds and len(kinds) > 1:
+            raise SystemExit(f"REFUSING the comparison: {sid} mixes routed "
+                             "and unrouted cells")
+        if tuple in kinds:
+            maps = {v[1] for v in thresholds[sid]}
+            if len(maps) > 1:
+                raise SystemExit(
+                    f"REFUSING the comparison: routed system {sid} was "
+                    f"evaluated with {len(maps)} different threshold maps")
+        elif len(thresholds[sid]) > 1:
             vals = sorted(thresholds[sid], key=repr)
             raise SystemExit(
                 f"REFUSING the comparison: system {sid} was evaluated "
@@ -438,8 +465,12 @@ def main():
     doc["provenance"] = {
         sid: {"git_commits": sorted(git_commits[sid],
                                     key=lambda v: (v is None, str(v))),
-              "threshold": (next(iter(thresholds[sid]))
-                            if len(thresholds[sid]) == 1 else None)}
+              "threshold": (
+                  dict(next(iter(thresholds[sid]))[1])
+                  if thresholds[sid] and isinstance(
+                      next(iter(thresholds[sid])), tuple)
+                  else next(iter(thresholds[sid]))
+                  if len(thresholds[sid]) == 1 else None)}
         for sid in (args.a, args.b)
     }
 

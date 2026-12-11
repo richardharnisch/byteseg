@@ -139,6 +139,10 @@ def main() -> None:
                     help="D46: also route to the clean model when the "
                          "share of uppercase among cased letters is at "
                          "least this (default: casing not used)")
+    ap.add_argument("--selection", type=Path, default=None,
+                    help="D46: the router_select.py output that chose "
+                         "--cutoff/--upper-min (recorded with its sha256; "
+                         "refused if it names other values)")
     ap.add_argument("--out", required=True, type=Path,
                     help="output routed directory (create; must not "
                          "exist non-empty)")
@@ -171,6 +175,27 @@ def main() -> None:
             else:
                 os.symlink(os.path.relpath(f, str(sub)), str(link))
 
+    selection: dict = {}
+    if args.selection is not None:
+        import hashlib
+        raw = args.selection.read_bytes()
+        sel = json.loads(raw)
+        best = sel["best"]
+        if float(best["cutoff"]) != float(args.cutoff) or (
+                best["upper_min"] != (None if args.upper_min is None
+                                      else float(args.upper_min))):
+            raise SystemExit(
+                f"--selection {args.selection} chose cutoff "
+                f"{best['cutoff']} / upper_min {best['upper_min']}, not "
+                f"{args.cutoff} / {args.upper_min}")
+        selection = {"file": str(args.selection),
+                     "sha256": hashlib.sha256(raw).hexdigest(),
+                     "rule": "D46: argmax over the router grid of the mean "
+                             "of the routed clean and sacrene dev macros "
+                             "(devsets2, 81 languages)",
+                     "best": best,
+                     "thresholds": {"clean": sel["clean_threshold"],
+                                    "unpunct": sel["unpunct_threshold"]}}
     doc = {
         "format": ROUTED_FORMAT,
         "router": {
@@ -183,7 +208,7 @@ def main() -> None:
         },
         "models": {n: {k: v for k, v in recs[n].items() if k != "dir"}
                    for n in MODEL_NAMES},
-        "selection": {},
+        "selection": selection,
         "made_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "made_by": "scripts/release/make_routed.py",
         "shared_model_onnx": bool(shared),
@@ -207,8 +232,8 @@ def main() -> None:
               f"{r['model_onnx']['sha256'][:16]}... from {r['export']}")
     print(f"  model.onnx "
           f"{'shared via a relative symlink' if shared else 'two distinct files'}")
-    print(f"  selection: empty (filled by the lead when the router "
-          f"parameters are chosen on dev data)")
+    print("  selection: " + (doc["selection"].get("file")
+                             or "empty (no --selection given)"))
 
 
 if __name__ == "__main__":

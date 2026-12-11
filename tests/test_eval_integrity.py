@@ -506,6 +506,37 @@ def test_compare_refuses_mixed_thresholds(tmp_path, monkeypatch):
     assert not (tmp_path / "cmp.json").exists()
 
 
+def test_compare_routed_system_thresholds(tmp_path, monkeypatch):
+    """D45/D46: a routed system's cells carry the chosen model's
+    threshold; one threshold map per system, each cell's threshold must
+    match its model's, and a second map is refused."""
+    _write_pair(tmp_path)
+    tmap = {"clean": 0.35, "unpunct": 0.15}
+    for lang, ch in (("en", "clean"), ("tr", "unpunct")):
+        cpath = fe.cell_path(tmp_path, A2, fe.CellKey(lang, "ud", "clean"))
+        doc = fe.load_cell_json(cpath)
+        doc["threshold"] = tmap[ch]
+        doc["routed"] = {"chosen_model": ch, "thresholds": dict(tmap)}
+        fe.atomic_write_json(cpath, doc)
+    monkeypatch.setattr(sys, "argv", _compare_argv(tmp_path))
+    compare.main()
+    out = json.loads((tmp_path / "cmp.json").read_text())
+    assert out["provenance"][A2]["threshold"] == tmap
+    # a cell whose threshold is not its model's
+    cpath = fe.cell_path(tmp_path, A2, fe.CellKey("tr", "ud", "clean"))
+    doc = fe.load_cell_json(cpath)
+    doc["threshold"] = 0.35
+    fe.atomic_write_json(cpath, doc)
+    with pytest.raises(SystemExit, match="routed model"):
+        compare.main()
+    # two threshold maps
+    doc["threshold"] = 0.2
+    doc["routed"]["thresholds"] = {"clean": 0.35, "unpunct": 0.2}
+    fe.atomic_write_json(cpath, doc)
+    with pytest.raises(SystemExit, match="threshold maps"):
+        compare.main()
+
+
 # ---------------------------------------------------------------------------
 # M4 + minors: compared languages, claim, seeds
 # ---------------------------------------------------------------------------
