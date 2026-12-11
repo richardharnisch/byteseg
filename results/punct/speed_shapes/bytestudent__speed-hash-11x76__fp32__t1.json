@@ -1,0 +1,148 @@
+{
+ "kind": "bytestudent",
+ "student": "speed-hash-11x76",
+ "dir": "/home/richard/.hermes-sat-cascade/cache/scratch/deep_speed/exp/speed-hash-11x76",
+ "onnx_file": "/home/richard/.hermes-sat-cascade/cache/scratch/deep_speed/exp/speed-hash-11x76/model.onnx",
+ "onnx": "fp32",
+ "threshold": 0.5,
+ "threads": 1,
+ "reps": 5,
+ "texts": "bench12clean",
+ "id": "bytestudent__speed-hash-11x76__fp32__t1",
+ "machine": {
+  "nproc": 8,
+  "model_name": "11th Gen Intel(R) Core(TM) i7-1195G7 @ 2.90GHz"
+ },
+ "onnxruntime_version": "1.32.0",
+ "model_info": {
+  "type": "bytestudent (final_eval bytestudent: path)",
+  "student": "speed-hash-11x76",
+  "onnx": "/home/richard/.hermes-sat-cascade/cache/scratch/deep_speed/exp/speed-hash-11x76/model.onnx",
+  "threshold": 0.5,
+  "onnx_size_mb": 67.937389,
+  "load_s": 1.0529581310111098
+ },
+ "chars": 238643,
+ "warmup_perf_s": 2.280842253996525,
+ "protocol": "D31 steady-state",
+ "preheat_s": 180.8047066059662,
+ "preheat_passes": 80,
+ "passes_per_rep": [
+  14,
+  14,
+  14,
+  14,
+  14
+ ],
+ "reps_perf_s": [
+  2.2562064879997967,
+  2.2620113978586494,
+  2.2775355327841162,
+  2.2967943127150647,
+  2.2998169597121887
+ ],
+ "median_perf_s": 2.2775355327841162,
+ "min_perf_s": 2.2562064879997967,
+ "max_perf_s": 2.2998169597121887,
+ "chars_per_s_median": 104781.24119902395,
+ "chars_per_s_min": 103766.0840756062,
+ "chars_per_s_max": 105771.79051176521,
+ "per_slice_median_s": {
+  "English-EWT__clean": 0.11489477949466423,
+  "German-GSD__clean": 0.11880035900061817,
+  "French-GSD__clean": 0.1209012477109874,
+  "Spanish-AnCora__clean": 0.11991986778282028,
+  "Russian-SynTagRus__clean": 0.20892838764120825,
+  "Polish-PDB__clean": 0.12387430308237006,
+  "Italian-ISDT__clean": 0.11854232478487704,
+  "Turkish-IMST__clean": 0.1289753492248045,
+  "Hindi-HDTB__clean": 0.2962346058505188,
+  "Korean-Kaist__clean": 0.28598739327363937,
+  "Chinese-GSDSimp__clean": 0.31794586215151605,
+  "Japanese-GSD__clean": 0.3225065665735331
+ },
+ "per_slice_chars": {
+  "English-EWT__clean": 19464,
+  "German-GSD__clean": 19999,
+  "French-GSD__clean": 19996,
+  "Spanish-AnCora__clean": 20000,
+  "Russian-SynTagRus__clean": 19997,
+  "Polish-PDB__clean": 19998,
+  "Italian-ISDT__clean": 20000,
+  "Turkish-IMST__clean": 19997,
+  "Hindi-HDTB__clean": 19999,
+  "Korean-Kaist__clean": 19998,
+  "Chinese-GSDSimp__clean": 19236,
+  "Japanese-GSD__clean": 19959
+ },
+ "per_script_chars_per_s": {
+  "Latin": 164857.12619413348,
+  "Cyrillic": 95712.22094692444,
+  "Devanagari": 67510.68107853536,
+  "Hangul": 69926.15923061143,
+  "CJK": 61198.9247632734
+ },
+ "latency_ms": null,
+ "suspends": [],
+ "cpu_power": [
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796989063.687303
+  },
+  {
+   "available": true,
+   "no_turbo": 0,
+   "max_perf_pct": 100,
+   "epp": "balance_performance",
+   "rapl_mmio_pl1_uw": 15000000,
+   "rapl_pl1_uw": 200000000,
+   "capped": false,
+   "t": 1796989403.9952412
+  }
+ ],
+ "gates": [
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 warmup",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.15624516913849862
+  },
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 rep1",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.23872372071179426
+  },
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 rep2",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1378517161348538
+  },
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 rep3",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.1671461824260727
+  },
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 rep4",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.10009512488914041
+  },
+  {
+   "label": "bytestudent__speed-hash-11x76__fp32__t1 rep5",
+   "waited_s": 0.0,
+   "n_polls": 1,
+   "last_external": 0.17592387944737042
+  }
+ ],
+ "peak_rss_kb": 508820
+}

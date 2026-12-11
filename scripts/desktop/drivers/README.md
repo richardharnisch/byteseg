@@ -24,3 +24,4 @@ result.
 | `p5_train.sh`, `p5_train2.sh` | D45 81-language runs with the dev index (`--web-decontam-index`): base48k, clean48k (clean 0.75 / lower 0.25, 48,000 steps, snapshots), clean12k (clean views only, 12,000 steps); `p5_train2.sh` adds clean12k and exports best.pt |
 | `p5_queue.sh` | D45: one trainer at a time on the desktop (two filled its swap); written for the owner-waived night of 11-12 Dec, no window check |
 | `p5_snap_watch2.sh`, `p5_summ.py` | codeserver: pull each snapshot or best.pt when stable, export, sweep on devsets2, summarize against the tools (dev only) |
+| `p5_train3.sh`, `p5_queue2.sh` | D47: clean48k / deep48k (11 x 76 with the table) per seed, corpus cache shared per seed; queue runs one trainer at a time (night waiver 11-12 Dec, no window check) |

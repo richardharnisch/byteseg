@@ -48,6 +48,56 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D47 (11 Dec, 11:49): the deep clean specialist (lead 5); how the final clean model is chosen
+Recorded before any deep-model accuracy exists.
+- **What dev has shown so far, on `clean48k` at step 12,000** (dev
+  only; probe scripts in the scratch area):
+  - At its clean-optimal threshold of 0.30 it trails Punkt by 0.34 and
+    anySeg by 1.69.
+  - Thresholds cannot close the gap. A second threshold for positions
+    without sentence-final punctuation, chosen over all 81 languages,
+    adds nothing (82.91 either way).
+  - Making that second threshold depend on the text's punctuation
+    density adds 0.32: Punkt +0.22, anySeg −0.72.
+  - The reason is in the cells: 57 of the 148 clean cells, mostly
+    OPUS100, need splits where no punctuation precedes, and density does
+    not tell them apart from the cells that must not get such splits.
+  - What remains is the model.
+- **Run `deep48k`:**
+  - Shape: the `abl-deep` dilation cycle (11 blocks: 1…64, then 1, 2, 4,
+    8) with the hashed table, at width 76.
+  - Computation: 193,116 MACs/byte against 196,704 for the current
+    7 × 96 shape. `abl-deep` gained +2.03 clean at equal computation,
+    without the table (D40).
+  - Recipe: otherwise exactly `clean48k`'s (views clean 0.75 /
+    lowercased 0.25, 48,000 steps, seed 0, the same corpus cache, dev
+    index, snapshots), so the two runs differ only in shape.
+  - Speed, measured on untrained exports of both shapes (codeserver
+    alone, D31 protocol): 104,781 chars/s on 1 thread for 11 × 76,
+    against 111,344 for 7 × 96. Above the 85,000 floor. The 11 × 80 shape
+    runs at 96,354 and is not used.
+- **`clean12k` is dropped.** It would only tell clean views alone from
+  the clean/lowercased mix, which matters less than shape.
+- **Choosing the final clean model, on `devsets2` only:**
+  - **Checkpoint:** each run's `best.pt` (the trainer's clean dev
+    criterion), as for the current students. The snapshots are
+    diagnostics of exposure (lead 3) and select nothing.
+  - **Candidates:** `clean48k` and `deep48k`, each as the clean model of
+    a routed system whose unpunctuated model is the current student of
+    the same seed. Thresholds by D45 item 5; router by D46.
+  - **Rule:** among candidates that pass the D45 item 3 pilot rule
+    (seed 0), the one with the higher routed clean macro over all 81
+    languages wins. Its seeds 1 and 2 then train with `--seed` (own
+    corpus draws, like the current students).
+  - **If neither passes:** the candidate whose smallest point lead over
+    a faster tool is larger still gets seeds 1 and 2, but only if that
+    lead is at least +0.5 with every CI lower bound above 0. The
+    pre-test rule (each seed's CI lower bound above 0, mean lead over
+    the seeds at least +1.0) can still hold then, because the seeds
+    differ: the current student's seeds 1 and 2 are about 0.5 ahead of
+    seed 0 against Punkt. Otherwise the result goes to the owner
+    (BRIEF §4, second form).
+
 ### D45 progress (11 Dec, 10:49): what dev says so far, and the GPU plan
 - **The gap is in the model:** on `devsets2` (seed 0, the threshold
   that is best on clean text, 0.25), the student trails Punkt by 0.54,
