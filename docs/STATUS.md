@@ -48,6 +48,64 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D45 (11 Dec, 08:54): clean-text frontier; rules fixed before any new number
+New goal (owner, 11 Dec): the student on the speed-accuracy frontier for
+clean, punctuated text too, without the unpunctuated result getting
+worse. On clean test four faster tools are more accurate on their
+languages (seed 0: Punkt -0.97, spaCy senter -1.43, anySeg -1.07,
+razdel -3.42). Nothing else from the test sets guides this work. These
+rules are fixed before any new dev cell or test cell exists.
+
+1. **Dev extension (`devsets2`).** `data/sateval/devsets` plus new cells
+   for the corpora that have no dev split, from the same source
+   distribution:
+   - Ersatz, from the suite's other manually segmented file: cs `wmt18`,
+     de `wmt19`, en `merged.nc-wsj`, fi `wmt18`, fr `wmt15.fr-en`, ru
+     `wmt18`, tr `wmt16`, zh `wmt18`. es has no second file.
+   - OPUS100, from the OPUS-100 `en-fr`, `en-nl` and `en-ru` validation
+     splits (the benchmark's `fr-nl`, `nl-ru` and `ru-zh` pairs have
+     none).
+   - Every new cell is filtered against every benchmark file of its
+     language (the D14 rule), with all corrupted variants built as before.
+   - Every new training run excludes training documents and gold
+     sentences that overlap any `devsets2` or benchmark file.
+2. **Test rule, per kind of text (clean; corrupted = sacrene).** Our
+   system lies on the frontier if, in every seed, no measured system that
+   is faster on one thread (D31 timing records) has a higher macro F1
+   than ours on the languages it supports (point estimate of the paired
+   difference, test cells). The CI version is reported beside it. The
+   measured systems are the 18 of `paper/figures/pareto_*.json`, plus any
+   new one. The claim needs both kinds of text.
+3. **Dev rule for choosing the final configuration.** On `devsets2`
+   clean cells, against every tool faster than the candidate on one
+   thread, each on all of its dev languages, by the paired block
+   bootstrap (10,000 resamples):
+   - for a pilot (seed 0), the lead over every such tool is at least
+     +1.0 point and the CI lower bound is above 0;
+   - before the test runs, every seed of the final configuration leads
+     every such tool with a CI lower bound above 0, and the mean lead over
+     the seeds is at least +1.0.
+
+   On the corrupted (sacrene) cells of all 81 languages, the system is
+   not worse than the current final student of the same seed: the paired
+   difference is at least -0.2 points in each seed. If the corrupted path
+   is the current final student itself, this holds by construction.
+4. **Speed floor.** At least 85,000 chars/s on one thread under the D31
+   protocol for the system as released, router included. UDPipe (80,856)
+   beats the student on clean test, so a slower system would add it to
+   the faster set.
+5. **Thresholds and routing.** Each model's threshold comes from its own
+   text kind, on the 0.05 grid over all 81 languages of `devsets2`. A
+   clean model maximizes the clean dev macro, an unpunctuated model the
+   sacrene dev macro, and a single model keeps the D35 joint rule. A
+   router picks one model for each input text from that text alone. Its
+   rule and cut-off are chosen on dev text and recorded before any test
+   run.
+6. The configuration (models, router, thresholds) is written here before
+   its test runs. Each final model gets one logged test evaluation per
+   seed (TEST_ACCESS). The paper says that the clean-text model was
+   developed after the first test results were known.
+
 ### D44 (10 Dec, 21:05): owner accepts G0a
 The owner (22:10 CET) accepted G0a as met. The clean half is within
 tolerance for all three models (largest macro difference 0.05; 10 of 10

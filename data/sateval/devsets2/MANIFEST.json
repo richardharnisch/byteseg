@@ -1,0 +1,9 @@
+{
+ "split": "dev",
+ "decision": "D45",
+ "union_of": [
+  "data/sateval/devsets",
+  "data/sateval/devsets_sib"
+ ],
+ "note": "symlinks; each source tree's MANIFEST.json records the cells"
+}

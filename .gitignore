@@ -74,3 +74,4 @@ results/phase2/exports/*/*.onnx
 # D41: re-thresholded copies of Phase-1 exports link to the gitignored model.onnx
 results/phase1/diag/exports/*/model.onnx
 results/phase1/g1root_*/
+data/sateval/devsets_sib/_opus100_raw.json
