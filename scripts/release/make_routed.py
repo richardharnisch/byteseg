@@ -135,6 +135,10 @@ def main() -> None:
                     help="the punct_density cutoff: text at or above it "
                          "routes to the clean model, below it to the "
                          "unpunct model")
+    ap.add_argument("--upper-min", type=float, default=None,
+                    help="D46: also route to the clean model when the "
+                         "share of uppercase among cased letters is at "
+                         "least this (default: casing not used)")
     ap.add_argument("--out", required=True, type=Path,
                     help="output routed directory (create; must not "
                          "exist non-empty)")
@@ -172,6 +176,8 @@ def main() -> None:
         "router": {
             "kind": ROUTER_KIND,
             "cutoff": float(args.cutoff),
+            "upper_min": (None if args.upper_min is None
+                          else float(args.upper_min)),
             "punctuation": SENTENCE_FINAL_PUNCT,
             "rule": ROUTER_RULE_DOC,
         },
@@ -191,7 +197,8 @@ def main() -> None:
         encoding="utf-8")
 
     print(f"routed system -> {out}")
-    print(f"  router punct_density cutoff {args.cutoff}")
+    print(f"  router punct_density cutoff {args.cutoff}, upper_min "
+          f"{args.upper_min}")
     for n in MODEL_NAMES:
         r = recs[n]
         print(f"  {n}: threshold {r['threshold']} "

@@ -48,6 +48,31 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D46 (11 Dec, 09:34): router family and how it is chosen
+Recorded before any clean-specialist number exists. The evaluator passes
+each cell's whole text to the system, so the router decides once per
+input text. On `devsets2` (no model involved, router_calibration),
+punctuation density alone separates the two kinds poorly. The sacrene
+build keeps some sentence-final punctuation (Korean OPUS100 sacrene has
+0.0138, above most clean cells). Any cutoff that keeps every clean cell
+on the clean model also sends 31 to 77 of the 148 sacrene cells there.
+Casing separates the kinds wherever the script has it: every sacrene
+cell has no uppercase letters, and every cased clean cell has some
+except Latin UD, whose punctuation density is 0.011.
+
+- **Router family:** route to the clean model if the share of uppercase
+  letters among cased letters is at least u, or if the punctuation density
+  (sentence-final punctuation over non-whitespace characters) is at least
+  c; otherwise route to the unpunctuated model.
+  - u takes one of: disabled, 0.001, 0.005, 0.01.
+  - c takes values on a 0.0005 grid up to 0.03.
+  - Both are in `routed.json`.
+- **Criterion:** maximize the mean of the routed system's clean and sacrene
+  dev macros over the 81 languages of `devsets2`. Each cell's routed F1 is
+  the chosen model's F1 on that cell, at that model's D45 threshold. The
+  D45 item 3 constraints (tools on clean text, sacrene against the final
+  student) apply to the routed system. Ties go to the larger c.
+
 ### D45 (11 Dec, 08:54): clean-text frontier; rules fixed before any new number
 New goal (owner, 11 Dec): the student on the speed-accuracy frontier for
 clean, punctuated text too, without the unpunctuated result getting

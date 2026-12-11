@@ -65,6 +65,7 @@ __all__ = [
     "MODEL_NAMES",
     "SENTENCE_FINAL_PUNCT",
     "punct_density",
+    "upper_share",
     "route_text",
     "load_routed_doc",
     "RoutedSegmenter",
@@ -97,9 +98,11 @@ _PUNCT_RE = re.compile("[" + re.escape(SENTENCE_FINAL_PUNCT) + "]")
 
 ROUTER_RULE_DOC = (
     "punct_density = characters of sentence-final punctuation / "
-    "non-whitespace characters; >= cutoff -> clean, < cutoff -> "
-    "unpunct; text with no non-whitespace characters (including the "
-    "empty string) -> clean")
+    "non-whitespace characters; upper_share = uppercase letters / cased "
+    "letters (letters whose lower and upper forms differ); clean if "
+    "upper_min is set and upper_share >= upper_min, or if punct_density "
+    ">= cutoff; otherwise unpunct; text with no non-whitespace characters "
+    "(including the empty string) -> clean (D46)")
 
 
 def _counts(text: str) -> tuple[int, int]:
@@ -124,13 +127,44 @@ def punct_density(text: str) -> float:
     return n_punct / nws
 
 
-def route_text(text: str, cutoff: float) -> str:
+def upper_share(text: str) -> float:
+    """Uppercase letters per cased letter of the text (a letter is cased
+    when its lower and upper forms differ); 0.0 for text without cased
+    letters.  Vectorized over UTF-32 code points; falls back to a
+    per-character pass when case mapping changes the text's length
+    (e.g. U+0130)."""
+    if not text:
+        return 0.0
+    lo, up = text.lower(), text.upper()
+    if len(lo) == len(text) == len(up):
+        import numpy as np
+        a = np.frombuffer(text.encode("utf-32-le"), dtype=np.uint32)
+        lo_a = np.frombuffer(lo.encode("utf-32-le"), dtype=np.uint32)
+        up_a = np.frombuffer(up.encode("utf-32-le"), dtype=np.uint32)
+        cased = lo_a != up_a
+        n_cased = int(np.count_nonzero(cased))
+        n_upper = int(np.count_nonzero(cased & (a != lo_a)))
+    else:
+        n_cased = n_upper = 0
+        for ch in text:
+            l, u = ch.lower(), ch.upper()
+            if l != u:
+                n_cased += 1
+                if ch != l:
+                    n_upper += 1
+    return n_upper / n_cased if n_cased else 0.0
+
+
+def route_text(text: str, cutoff: float, upper_min=None) -> str:
     """The router rule: which model name ('clean' or 'unpunct') a text
-    routes to at the given cutoff (see ROUTER_RULE_DOC).  Text with no
-    non-whitespace characters - including the empty string - routes to
-    'clean'."""
+    routes to (see ROUTER_RULE_DOC): 'clean' when upper_min is not None
+    and upper_share(text) >= upper_min, or when punct_density(text) >=
+    cutoff; else 'unpunct'.  Text with no non-whitespace characters -
+    including the empty string - routes to 'clean'."""
     nws, n_punct = _counts(text)
     if nws == 0:
+        return "clean"
+    if upper_min is not None and upper_share(text) >= float(upper_min):
         return "clean"
     return "clean" if n_punct / nws >= float(cutoff) else "unpunct"
 
@@ -183,6 +217,13 @@ def load_routed_doc(routed_dir) -> dict:
         raise ValueError(
             f"router.cutoff must be a float in {path}, got "
             f"{router.get('cutoff')!r}") from None
+    if router.get("upper_min") is not None:
+        try:
+            float(router["upper_min"])
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"router.upper_min must be a float or null in {path}, got "
+                f"{router.get('upper_min')!r}") from None
     models = doc.get("models")
     if not isinstance(models, dict) or \
             not set(MODEL_NAMES) <= set(models):
@@ -270,6 +311,8 @@ class RoutedSegmenter:
         self.doc = load_routed_doc(self.model_dir)
         self.router = dict(self.doc["router"])
         self.cutoff = float(self.router["cutoff"])
+        um = self.router.get("upper_min")
+        self.upper_min = None if um is None else float(um)
         self.threads = int(threads)
         models = self.doc["models"]
         self.model_dirs = {n: self.model_dir / str(models[n]["dir"])
@@ -295,7 +338,7 @@ class RoutedSegmenter:
     # ------------------------------------------------------------------
     def route(self, text: str) -> str:
         """The model name this text routes to (the whole rule)."""
-        return route_text(text, self.cutoff)
+        return route_text(text, self.cutoff, self.upper_min)
 
     def _model(self, name: str):
         seg = self._models[name]

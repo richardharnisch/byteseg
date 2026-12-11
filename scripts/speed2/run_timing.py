@@ -971,6 +971,7 @@ def _build_engine(cfg: dict, threads: int):
         d = Path(cfg["dir"])
         doc = json.loads((d / "routed.json").read_text(encoding="utf-8"))
         cutoff = float(doc["router"]["cutoff"])
+        upper_min = doc["router"].get("upper_min")
         models = {}
         for mname, m in doc["models"].items():
             sub = d / str(m["dir"])
@@ -1001,7 +1002,7 @@ def _build_engine(cfg: dict, threads: int):
             per = []
             for key, text in slices:
                 t1 = time.perf_counter()
-                name = route_text(text, cutoff)
+                name = route_text(text, cutoff, upper_min)
                 chosen[key] = name
                 models[name].boundary_offsets(text)
                 per.append((key, len(text), time.perf_counter() - t1))

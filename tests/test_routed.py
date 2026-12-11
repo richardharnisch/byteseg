@@ -574,3 +574,24 @@ def test_router_calibration(tmp_path):
         capture_output=True, text=True)
     assert r.returncode != 0
     assert "REFUSING" in (r.stdout + r.stderr)
+
+
+def test_upper_share_and_casing_router():
+    """D46: upper_share counts uppercase among cased letters (uncased
+    scripts count nothing); with upper_min set, cased text with capitals
+    routes to the clean model even without punctuation, and lowercased
+    text falls back to the punctuation rule."""
+    from microsplit.routed import route_text, upper_share
+    assert upper_share("") == 0.0
+    assert upper_share("abc def") == 0.0
+    assert abs(upper_share("Abc Def") - 2 / 6) < 1e-12
+    assert upper_share("日本語のテキスト") == 0.0          # no cased letters
+    assert abs(upper_share("İstanbul") - 1 / 8) < 1e-9     # length-changing lower()
+    no_punct_cased = "Zor kal vem dun Sat pil mon"
+    no_punct_lower = "zor kal vem dun sat pil mon"
+    assert route_text(no_punct_cased, cutoff=0.01) == "unpunct"
+    assert route_text(no_punct_cased, cutoff=0.01, upper_min=0.05) == "clean"
+    assert route_text(no_punct_lower, cutoff=0.01, upper_min=0.05) == "unpunct"
+    punct_lower = "zor kal. vem dun! sat pil?"
+    assert route_text(punct_lower, cutoff=0.01, upper_min=0.05) == "clean"
+    assert route_text("", cutoff=0.5, upper_min=0.5) == "clean"
