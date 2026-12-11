@@ -48,6 +48,34 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D45 progress (11 Dec, 10:45): what dev says so far, and the GPU plan
+- **The gap is in the model:** on `devsets2` (seed 0, the threshold
+  that is best on clean text, 0.25), the student trails Punkt by 0.54,
+  spaCy senter by 0.67 and anySeg by 1.92 (point estimates, each tool on
+  its own languages); seeds 1 and 2 are level with Punkt and senter. The
+  student leads razdel by 2.53. A two-threshold variant (one threshold
+  after punctuation, one elsewhere) adds 0.05, so it is dropped. By
+  corpus, the gap is on Ersatz (about −3) and UD; on OPUS100 the student
+  already leads. On Ersatz it makes 3,142 false positives where no
+  punctuation precedes; Punkt makes 3.
+- **The clean-only ablation:** `abl-views-clean` (20 languages, clean
+  views only, threshold 0.35) is level with Punkt overall (−0.03). It
+  leads by 2.19 on the 10 languages it was trained on and trails by 2.50
+  on the 9 it was not. A clean specialist trained on all 81 languages is
+  therefore the main lead.
+- **The desktop runs one trainer at a time:**
+  - With the dev index, the trainer peaks at 4.9 GB resident. Two
+    trainers filled the desktop's 2 GB swap.
+  - `base48k` (lead 3) was stopped during its corpus build and is
+    deferred: the unpunctuated model can be the current student, whose
+    three seeds exist.
+  - The queue is `clean48k` first (views clean 0.75 / lowercased 0.25,
+    48,000 steps, snapshots at 12k, 24k, 36k and 48k, checkpoint chosen
+    on clean dev), then `clean12k` (clean views only, 12,000 steps).
+- **The night of 11–12 December** runs under the owner's waiver
+  (BRIEF §6); the queue script has no window check, and it must not be
+  reused after 12 December, 23:00 CET.
+
 ### D46 (11 Dec, 09:34): router family and how it is chosen
 Recorded before any clean-specialist number exists. The evaluator passes
 each cell's whole text to the system, so the router decides once per
