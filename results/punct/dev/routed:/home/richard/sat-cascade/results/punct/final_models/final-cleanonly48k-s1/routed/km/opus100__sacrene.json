@@ -1,0 +1,1375 @@
+{
+ "system": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+ "system_id": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+ "lang": "km",
+ "dataset": "opus100",
+ "variant": "sacrene",
+ "threshold": 0.15,
+ "evalset": "/home/richard/sat-cascade/data/sateval/devsets2/km/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "324526799a0c686e6a44c057b168775203388ef3e3c7beaa80b330878984691d",
+ "n_sentences": 1300,
+ "n_chars": 71292,
+ "f1": 0.061409630146545706,
+ "precision": 0.16730038022813687,
+ "recall": 0.037606837606837605,
+ "seconds": 0.8378907580045052,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed/clean/model.onnx": {
+   "sha256": "f7c6954827c24162ff249793ef119a9b1286c1f35ea7207c4258a9da188c8f3b",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed/clean/student.json": {
+   "sha256": "a35ab64beff2044781f78868958541040588a3632ef775040afd3c80c9b1a44f",
+   "bytes": 1763
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed/unpunct/model.onnx": {
+   "sha256": "a7e73286a13b32f778024ab55d98ba3af4d9b355369cba9ecae3481cb12ea116",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed/unpunct/student.json": {
+   "sha256": "e4bed574a417529707988f89c1b8bb8f2e577d517322125b4a67c9a9763b64e5",
+   "bytes": 3258
+  }
+ },
+ "predicted_offsets": [
+  1115,
+  2693,
+  3899,
+  3931,
+  4071,
+  4879,
+  5034,
+  5853,
+  6006,
+  6023,
+  6126,
+  6399,
+  6699,
+  6801,
+  7658,
+  8119,
+  8132,
+  8152,
+  8170,
+  8175,
+  8824,
+  8924,
+  9020,
+  9767,
+  9826,
+  9976,
+  11634,
+  11721,
+  12359,
+  12626,
+  12661,
+  13393,
+  13455,
+  13590,
+  14498,
+  14799,
+  14808,
+  14991,
+  15069,
+  15754,
+  16861,
+  17665,
+  18272,
+  18681,
+  18918,
+  20822,
+  21936,
+  22624,
+  22662,
+  22756,
+  23600,
+  23882,
+  24297,
+  24578,
+  25344,
+  25374,
+  25378,
+  25394,
+  25407,
+  25409,
+  25435,
+  25444,
+  25448,
+  25457,
+  25459,
+  25485,
+  25494,
+  25501,
+  25506,
+  25512,
+  25538,
+  25542,
+  25553,
+  25558,
+  25560,
+  25586,
+  25598,
+  25602,
+  25628,
+  25642,
+  25648,
+  25657,
+  25662,
+  25677,
+  25679,
+  25705,
+  25714,
+  25719,
+  25724,
+  25737,
+  25748,
+  25756,
+  25758,
+  25784,
+  25793,
+  25803,
+  25805,
+  25809,
+  25835,
+  25844,
+  25854,
+  25856,
+  25862,
+  25888,
+  25897,
+  25904,
+  25917,
+  25924,
+  25931,
+  25933,
+  25959,
+  25968,
+  25978,
+  25980,
+  25984,
+  25986,
+  26012,
+  26026,
+  26039,
+  26046,
+  26053,
+  26081,
+  26089,
+  26096,
+  26109,
+  26116,
+  26123,
+  26133,
+  26141,
+  26147,
+  26173,
+  26190,
+  26203,
+  26211,
+  26215,
+  26217,
+  26243,
+  26252,
+  26262,
+  26264,
+  26270,
+  26296,
+  26310,
+  26331,
+  26363,
+  26379,
+  26400,
+  26404,
+  26414,
+  26428,
+  26454,
+  26459,
+  26467,
+  26473,
+  26480,
+  27559,
+  27723,
+  27982,
+  28079,
+  28811,
+  28876,
+  29198,
+  30452,
+  30843,
+  30868,
+  30902,
+  30912,
+  30933,
+  30945,
+  31000,
+  31045,
+  31767,
+  32615,
+  33074,
+  33092,
+  33109,
+  33507,
+  33692,
+  34312,
+  34754,
+  35178,
+  35396,
+  36348,
+  36453,
+  36802,
+  37333,
+  38186,
+  38894,
+  39053,
+  39119,
+  40065,
+  40080,
+  40358,
+  41530,
+  42558,
+  42600,
+  42770,
+  43355,
+  43628,
+  43673,
+  43934,
+  44178,
+  44238,
+  44486,
+  44508,
+  45652,
+  45763,
+  45869,
+  45968,
+  45982,
+  46495,
+  47372,
+  48317,
+  48728,
+  48829,
+  48868,
+  49932,
+  50266,
+  50522,
+  50614,
+  51017,
+  51110,
+  51793,
+  51891,
+  52081,
+  52264,
+  52268,
+  53313,
+  53462,
+  54328,
+  54407,
+  54886,
+  55064,
+  55152,
+  56435,
+  57696,
+  58354,
+  58499,
+  58996,
+  59379,
+  59676,
+  59894,
+  59977,
+  61828,
+  63305,
+  63332,
+  63564,
+  63616,
+  64087,
+  64766,
+  64791,
+  64865,
+  65172,
+  65312,
+  66736,
+  66780,
+  67201,
+  67214,
+  67239,
+  67273,
+  67283,
+  67316,
+  67442,
+  67595,
+  68692,
+  69241,
+  69310,
+  69507,
+  70623,
+  71292
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 6,
+   "first_sentence": 60,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 7,
+   "first_sentence": 70,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 8,
+   "first_sentence": 80,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 9,
+   "first_sentence": 90,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 10,
+   "first_sentence": 100,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 11,
+   "first_sentence": 110,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 12,
+   "first_sentence": 120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 13,
+   "first_sentence": 130,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 6,
+   "fn": 9
+  },
+  {
+   "block": 14,
+   "first_sentence": 140,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 15,
+   "first_sentence": 150,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 16,
+   "first_sentence": 160,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 17,
+   "first_sentence": 170,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 18,
+   "first_sentence": 180,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 19,
+   "first_sentence": 190,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 20,
+   "first_sentence": 200,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 21,
+   "first_sentence": 210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 22,
+   "first_sentence": 220,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 23,
+   "first_sentence": 230,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 24,
+   "first_sentence": 240,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 25,
+   "first_sentence": 250,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 3,
+   "fn": 8
+  },
+  {
+   "block": 26,
+   "first_sentence": 260,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 27,
+   "first_sentence": 270,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 28,
+   "first_sentence": 280,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 29,
+   "first_sentence": 290,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 30,
+   "first_sentence": 300,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 31,
+   "first_sentence": 310,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 32,
+   "first_sentence": 320,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 33,
+   "first_sentence": 330,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 34,
+   "first_sentence": 340,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 35,
+   "first_sentence": 350,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 36,
+   "first_sentence": 360,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 37,
+   "first_sentence": 370,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 38,
+   "first_sentence": 380,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 39,
+   "first_sentence": 390,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 40,
+   "first_sentence": 400,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 41,
+   "first_sentence": 410,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 42,
+   "first_sentence": 420,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 43,
+   "first_sentence": 430,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 44,
+   "first_sentence": 440,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 101,
+   "fn": 9
+  },
+  {
+   "block": 45,
+   "first_sentence": 450,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 46,
+   "first_sentence": 460,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 47,
+   "first_sentence": 470,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 4,
+   "fn": 9
+  },
+  {
+   "block": 48,
+   "first_sentence": 480,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 49,
+   "first_sentence": 490,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 50,
+   "first_sentence": 500,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 51,
+   "first_sentence": 510,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 52,
+   "first_sentence": 520,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 7,
+   "fn": 8
+  },
+  {
+   "block": 53,
+   "first_sentence": 530,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 54,
+   "first_sentence": 540,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 55,
+   "first_sentence": 550,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 56,
+   "first_sentence": 560,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 57,
+   "first_sentence": 570,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 58,
+   "first_sentence": 580,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 59,
+   "first_sentence": 590,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 60,
+   "first_sentence": 600,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 61,
+   "first_sentence": 610,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 62,
+   "first_sentence": 620,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 63,
+   "first_sentence": 630,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 64,
+   "first_sentence": 640,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 65,
+   "first_sentence": 650,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 66,
+   "first_sentence": 660,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 67,
+   "first_sentence": 670,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 68,
+   "first_sentence": 680,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 69,
+   "first_sentence": 690,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 70,
+   "first_sentence": 700,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 71,
+   "first_sentence": 710,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 72,
+   "first_sentence": 720,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 73,
+   "first_sentence": 730,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 74,
+   "first_sentence": 740,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 75,
+   "first_sentence": 750,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 76,
+   "first_sentence": 760,
+   "n_sentences": 10,
+   "tp": 3,
+   "fp": 0,
+   "fn": 6
+  },
+  {
+   "block": 77,
+   "first_sentence": 770,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 78,
+   "first_sentence": 780,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 79,
+   "first_sentence": 790,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 80,
+   "first_sentence": 800,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 81,
+   "first_sentence": 810,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 82,
+   "first_sentence": 820,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 83,
+   "first_sentence": 830,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 84,
+   "first_sentence": 840,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 85,
+   "first_sentence": 850,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 86,
+   "first_sentence": 860,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 87,
+   "first_sentence": 870,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 88,
+   "first_sentence": 880,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 89,
+   "first_sentence": 890,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 90,
+   "first_sentence": 900,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 91,
+   "first_sentence": 910,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 1,
+   "fn": 7
+  },
+  {
+   "block": 92,
+   "first_sentence": 920,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 93,
+   "first_sentence": 930,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 94,
+   "first_sentence": 940,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 95,
+   "first_sentence": 950,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 96,
+   "first_sentence": 960,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 97,
+   "first_sentence": 970,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 98,
+   "first_sentence": 980,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 99,
+   "first_sentence": 990,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 100,
+   "first_sentence": 1000,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 101,
+   "first_sentence": 1010,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 102,
+   "first_sentence": 1020,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 103,
+   "first_sentence": 1030,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 104,
+   "first_sentence": 1040,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 105,
+   "first_sentence": 1050,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 106,
+   "first_sentence": 1060,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 107,
+   "first_sentence": 1070,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 108,
+   "first_sentence": 1080,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 109,
+   "first_sentence": 1090,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 110,
+   "first_sentence": 1100,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 111,
+   "first_sentence": 1110,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 112,
+   "first_sentence": 1120,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 113,
+   "first_sentence": 1130,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 114,
+   "first_sentence": 1140,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 115,
+   "first_sentence": 1150,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 116,
+   "first_sentence": 1160,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 8
+  },
+  {
+   "block": 117,
+   "first_sentence": 1170,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 118,
+   "first_sentence": 1180,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 2,
+   "fn": 8
+  },
+  {
+   "block": 119,
+   "first_sentence": 1190,
+   "n_sentences": 10,
+   "tp": 2,
+   "fp": 0,
+   "fn": 7
+  },
+  {
+   "block": 120,
+   "first_sentence": 1200,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 121,
+   "first_sentence": 1210,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 122,
+   "first_sentence": 1220,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 2,
+   "fn": 9
+  },
+  {
+   "block": 123,
+   "first_sentence": 1230,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 6,
+   "fn": 9
+  },
+  {
+   "block": 124,
+   "first_sentence": 1240,
+   "n_sentences": 10,
+   "tp": 1,
+   "fp": 1,
+   "fn": 8
+  },
+  {
+   "block": 125,
+   "first_sentence": 1250,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 3,
+   "fn": 9
+  },
+  {
+   "block": 126,
+   "first_sentence": 1260,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 127,
+   "first_sentence": 1270,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  },
+  {
+   "block": 128,
+   "first_sentence": 1280,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 1,
+   "fn": 9
+  },
+  {
+   "block": 129,
+   "first_sentence": 1290,
+   "n_sentences": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9
+  }
+ ],
+ "routed": {
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.013,
+   "upper_min": 0.001,
+   "punctuation": ".!?…。！？؟۔।॥։።။។།",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "chosen_model": "unpunct",
+  "thresholds": {
+   "clean": 0.3,
+   "unpunct": 0.15
+  },
+  "models": {
+   "clean": {
+    "dir": "clean"
+   },
+   "unpunct": {
+    "dir": "unpunct"
+   }
+  }
+ },
+ "split": "dev",
+ "git_commit": "8785babffd7035085909c885866255f239be9307",
+ "command_line": "scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs af am ar az be bg bn ca cs cy da de el en eo es et eu fa fi fr fy ga gd gl gu ha he hi hu hy id ig is it ja ka kk km kn ko ku ky la lt lv mg mk ml mr ms mt my ne nl no pa pl ps pt ro ru si sk sl sq sr sv ta te tg th tr uk ur uz vi xh yi zh zu --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets2 --out-root results/punct/dev --threads 2"
+}

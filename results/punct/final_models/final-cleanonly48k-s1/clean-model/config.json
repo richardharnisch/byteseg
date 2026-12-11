@@ -1,0 +1,76 @@
+{
+ "format": "microsplit-model/1",
+ "student": {
+  "architecture": "bytefc",
+  "name": "p5-cleanonly48k-s1",
+  "variant": "hash",
+  "arch": {
+   "dim": 16,
+   "width": 96,
+   "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+   ],
+   "hash_orders": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "hash_buckets": 1048576,
+   "hash_dim": 16
+  },
+  "receptive_field": 269,
+  "params": {
+   "inf_win": 65536,
+   "batch": 8
+  }
+ },
+ "threshold": 0.3,
+ "threshold_source": "selected on development data (threshold_selection)",
+ "precision": "fp32",
+ "microsplit_version": "0.1.0",
+ "batch": 8,
+ "threshold_exported": 0.6,
+ "threshold_selection": {
+  "rule": "D45: argmax over the grid of the clean macro on the dev cells of all benchmark languages (clean-text model); ties -> higher threshold",
+  "rule_id": "clean",
+  "sweep": "results/punct/sweeps/p5-cleanonly48k-s1-best.json",
+  "sweep_sha256": "04b6973b3cb8daf2e50a1a1934afabe2f30b3ee60c641acc55806c99c7389dfe",
+  "sweep_export": "results/punct/exports/p5-cleanonly48k-s1-best",
+  "source": "results/punct/exports/p5-cleanonly48k-s1-best",
+  "model_onnx_sha256": "f7c6954827c24162ff249793ef119a9b1286c1f35ea7207c4258a9da188c8f3b",
+  "mean": 0.8502486757666726,
+  "clean": 0.8502486757666726,
+  "sacrene": 0.17107786936537583,
+  "selected": 0.3
+ },
+ "source_export": {
+  "dir": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/clean-thr",
+  "name": "clean-thr",
+  "model_file": "model.onnx",
+  "sha256": {
+   "model.onnx": "f7c6954827c24162ff249793ef119a9b1286c1f35ea7207c4258a9da188c8f3b"
+  },
+  "student_json": {
+   "sha256": "a35ab64beff2044781f78868958541040588a3632ef775040afd3c80c9b1a44f",
+   "bytes": 1763
+  }
+ },
+ "packaged_at": "2026-12-11T21:12:36Z",
+ "files": {
+  "model.onnx": {
+   "sha256": "f7c6954827c24162ff249793ef119a9b1286c1f35ea7207c4258a9da188c8f3b",
+   "bytes": 67945749
+  },
+  "student.json": {
+   "sha256": "a35ab64beff2044781f78868958541040588a3632ef775040afd3c80c9b1a44f",
+   "bytes": 1763
+  }
+ }
+}

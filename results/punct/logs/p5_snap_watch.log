@@ -81,3 +81,8 @@ fpull: 1 file(s) from /home/richard/sat-cascade-src/results/p5/runs/p5-cleanonly
 2026-12-11T18:31:18Z p5-cleanonly48k-s0-best swept
 2026-12-11T18:31:18Z watch2 end (pending 0)
 2026-12-11T18:39:37Z watch3 start items cleanonly48k:1:best.pt cleanonly48k:2:best.pt commit 4286a450fea65676daa527211e64b57e2c6d1b67
+fpull: 1 file(s) from /home/richard/sat-cascade-src/results/p5/runs/p5-cleanonly48k-s1, sha256 checked
+2026-12-11T21:03:59Z p5-cleanonly48k-s1-best exported
+== p5-cleanonly48k-s1-best.json: clean opt 0.3 -> 85.02; sacrene opt 0.05 -> 25.66
+   clean margin vs tools @clean-opt: punkt:+1.39(19) spacy-senter:+1.67(7) anyseg:+1.30(2) razdel:+6.85(1) blingfire:+16.30(80) segtok:+18.61(81) syntok:+19.08(81) spacy-sentencizer:+13.30(55) spacy-xx_sent_ud:+19.65(81)
+2026-12-11T21:10:52Z p5-cleanonly48k-s1-best swept
