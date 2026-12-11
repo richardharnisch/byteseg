@@ -1,0 +1,147 @@
+{
+ "system": "routed:/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed",
+ "system_id": "routed:/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed",
+ "lang": "ig",
+ "dataset": "opus100",
+ "variant": "clean",
+ "threshold": 0.3,
+ "evalset": "/home/richard/sat-cascade/data/sateval/devsets2/ig/opus100.jsonl",
+ "evalset_sha256": "3b99ec39c974f4604cd80d64d05b3ff1a3ebbc7ffca3d4a7668f1dea06a3fc0a",
+ "n_sentences": 47,
+ "n_chars": 2317,
+ "f1": 0.759493670886076,
+ "precision": 0.8108108108108109,
+ "recall": 0.7142857142857143,
+ "seconds": 0.00872566201724112,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed/clean/model.onnx": {
+   "sha256": "585e976ba898c6bd4454c2b4c19117fec8f3e72e427e393cf2363a3fdebe1408",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed/clean/student.json": {
+   "sha256": "06a2a8219ef16386c020d5ca96d2e576024450cdb2097f7af25459ee195132a9",
+   "bytes": 1753
+  },
+  "/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed/unpunct/model.onnx": {
+   "sha256": "e8f3328021357541d27c85ae5736e2e7344b6ce245cfe6c9546dc237bc425241",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed/unpunct/student.json": {
+   "sha256": "ba7aaec4eaf926177860c7d579c9a72e5bd606ef51aa107d93ec8b556f7b215f",
+   "bytes": 3257
+  }
+ },
+ "predicted_offsets": [
+  17,
+  42,
+  69,
+  182,
+  227,
+  282,
+  304,
+  344,
+  361,
+  414,
+  426,
+  448,
+  470,
+  492,
+  589,
+  628,
+  640,
+  658,
+  681,
+  693,
+  701,
+  825,
+  1025,
+  1186,
+  1206,
+  1236,
+  1368,
+  1568,
+  1729,
+  1741,
+  1761,
+  1803,
+  1857,
+  1877,
+  1894,
+  1934,
+  1978,
+  2020,
+  2153,
+  2250,
+  2289,
+  2317
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 5,
+   "fp": 0,
+   "fn": 4
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 7,
+   "fp": 0,
+   "fn": 2
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 8,
+   "fp": 6,
+   "fn": 1
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 7,
+   "fp": 0,
+   "fn": 2
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 7,
+   "tp": 3,
+   "fp": 1,
+   "fn": 3
+  }
+ ],
+ "routed": {
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.03,
+   "upper_min": 0.001,
+   "punctuation": ".!?…。！？؟۔।॥։።။។།",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "chosen_model": "clean",
+  "thresholds": {
+   "clean": 0.3,
+   "unpunct": 0.15
+  },
+  "models": {
+   "clean": {
+    "dir": "clean"
+   },
+   "unpunct": {
+    "dir": "unpunct"
+   }
+  }
+ },
+ "split": "dev",
+ "git_commit": "20b3606ef7a254148c7e560287037cd36af5828f",
+ "command_line": "scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed --langs af am ar az be bg bn ca cs cy da de el en eo es et eu fa fi fr fy ga gd gl gu ha he hi hu hy id ig is it ja ka kk km kn ko ku ky la lt lv mg mk ml mr ms mt my ne nl no pa pl ps pt ro ru si sk sl sq sr sv ta te tg th tr uk ur uz vi xh yi zh zu --datasets ud opus100 ersatz --variants clean sacrene --split dev --evalsets-root data/sateval/devsets2 --out-root results/punct/dev --threads 2"
+}

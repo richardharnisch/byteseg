@@ -1,0 +1,51 @@
+# Non-inferiority comparison: routed:/home/richard/sat-cascade-staging/p5_models/c48k+s0/routed vs tool:spacy:senter:spacy-3.8.18
+
+Paired bootstrap over blocks of 10 gold sentences, 10000 resamples, seed 0 (per-variant bootstrap seed = seed + the variant's index in (clean, corrupted)); percentile 95% CI; the verdict is a one-sided test at 2.5% (NON-INFERIOR iff the CI's lower bound is above the margin); SaT aggregation (per-language mean over the common datasets, macro over languages); 7 languages compared. Computing time: 1.5s.
+
+Overall claim: none -- an overall verdict is emitted only when both the clean and the corrupted variant are compared; per-variant verdicts below.
+
+## Variant: clean
+
+| measure | value |
+|---|---|
+| macro F1 A (routed:/home/richard/sat-cascade-staging/p5_models/c48k+s0/routed) | 91.23 |
+| macro F1 B (tool:spacy:senter:spacy-3.8.18) | 89.77 |
+| difference A-B (points) | +1.46 |
+| percentile 95% CI (points) | [+1.06, +1.88] |
+| margin (points) | +0.00 |
+| verdict | **NON-INFERIOR** |
+
+Per-language differences (points):
+
+| lang | datasets | A | B | A-B | 95% CI |
+|---|---|---|---|---|---|
+| de | ersatz,opus100,ud | 90.03 | 88.54 | +1.49 | [+0.71, +2.27] |
+| en | ersatz,opus100,ud | 94.89 | 92.20 | +2.69 | [+1.80, +3.64] |
+| es | opus100,ud | 93.62 | 93.42 | +0.21 | [-0.76, +1.10] |
+| fr | ersatz,opus100,ud | 92.82 | 92.50 | +0.32 | [-0.48, +1.09] |
+| it | opus100,ud | 92.31 | 92.27 | +0.04 | [-1.05, +1.19] |
+| pl | ersatz,opus100,ud | 92.92 | 93.28 | -0.37 | [-0.77, +0.04] |
+| ru | ersatz,opus100,ud | 82.04 | 76.17 | +5.88 | [+3.96, +7.90] |
+
+## Variant: sacrene
+
+| measure | value |
+|---|---|
+| macro F1 A (routed:/home/richard/sat-cascade-staging/p5_models/c48k+s0/routed) | 39.75 |
+| macro F1 B (tool:spacy:senter:spacy-3.8.18) | 1.59 |
+| difference A-B (points) | +38.17 |
+| percentile 95% CI (points) | [+37.65, +38.68] |
+| margin (points) | +0.00 |
+| verdict | **NON-INFERIOR** |
+
+Per-language differences (points):
+
+| lang | datasets | A | B | A-B | 95% CI |
+|---|---|---|---|---|---|
+| de | ersatz,opus100,ud | 41.88 | 1.05 | +40.83 | [+39.59, +42.08] |
+| en | ersatz,opus100,ud | 46.09 | 0.92 | +45.17 | [+43.99, +46.36] |
+| es | opus100,ud | 38.71 | 0.67 | +38.03 | [+36.74, +39.33] |
+| fr | ersatz,opus100,ud | 41.08 | 3.04 | +38.04 | [+36.81, +39.28] |
+| it | opus100,ud | 36.80 | 0.48 | +36.32 | [+34.34, +38.39] |
+| pl | ersatz,opus100,ud | 37.60 | 1.96 | +35.64 | [+34.69, +36.59] |
+| ru | ersatz,opus100,ud | 36.13 | 3.00 | +33.13 | [+31.62, +34.60] |

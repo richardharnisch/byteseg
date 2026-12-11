@@ -1,0 +1,13 @@
+/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/clean-thr: threshold 0.55 -> 0.3 ({'mean': 0.8438764013917353, 'clean': 0.8438764013917353, 'sacrene': 0.20566797168891124})
+/home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/unpunct-thr: threshold 0.6 -> 0.15 ({'mean': 0.45086823279173344, 'clean': 0.8116318210918844, 'sacrene': 0.45086823279173344})
+thresholds clean 0.3 unpunct 0.15
+  clean: clean model alone 84.39, unpunct model alone 81.16, per-cell oracle 84.79
+  sacrene: clean model alone 20.57, unpunct model alone 45.09, per-cell oracle 45.19
+best: upper_min 0.001 cutoff 0.03: clean 84.28 (145 cells to clean), sacrene 45.09 (0 to clean), mean 64.68
+routed system -> /home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed
+  router punct_density cutoff 0.03, upper_min 0.001
+  clean: threshold 0.3 (selected on development data (threshold_selection)), model.onnx 67.9 MB sha256 585e976ba898c6bd... from /home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/clean-model
+  unpunct: threshold 0.15 (selected on development data (threshold_selection)), model.onnx 67.9 MB sha256 e8f3328021357541... from /home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/unpunct-model
+  model.onnx two distinct files
+  selection: results/punct/routed/diag-c48k24+s0.router_select.json
+routed: /home/richard/sat-cascade-staging/p5_models/diag-c48k24+s0/routed (clean thr 0.3, unpunct thr 0.15, cutoff 0.03, upper_min 0.001)
