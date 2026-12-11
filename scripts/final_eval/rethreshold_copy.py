@@ -79,6 +79,7 @@ def main(argv=None) -> int:
         "sweep_sha256": hashlib.sha256(raw).hexdigest(),
         "sweep_export": sweep["export"], "source": str(args.source),
         "model_onnx_sha256": model_sha, **sel,
+        "selected": float(best),
     }
     out_sj = args.out / "student.json"
     if out_sj.exists():
@@ -96,6 +97,10 @@ def main(argv=None) -> int:
         sj["threshold_selection_of_source"] = src_sj["threshold_selection"]
     sj["threshold_exported"] = src_thr
     sj["threshold"] = float(best)
+    # the exporter's threshold_source names the checkpoint's threshold,
+    # which this copy replaces
+    sj["threshold_source"] = (f"selected on development data "
+                              f"(threshold_selection, rule {args.rule})")
     sj["threshold_selection"] = selection
     tmp = out_sj.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(sj, indent=1, ensure_ascii=False) + "\n", "utf-8")

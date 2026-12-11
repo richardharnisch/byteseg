@@ -101,6 +101,11 @@ def test_d45_rules_pick_per_kind_threshold(tmp_path, source):
         sj = json.loads((out / "student.json").read_text())
         picks[rule] = sj["threshold"]
         assert sj["threshold_selection"]["rule_id"] == rule
+        # the copy names its own threshold's source (package_model and
+        # make_routed print it), not the exporter's checkpoint threshold
+        assert sj["threshold_selection"]["selected"] == sj["threshold"]
+        assert sj["threshold_source"].startswith("selected on development")
+        assert rule in sj["threshold_source"]
     assert picks == {"d35": 0.25, "clean": 0.35, "sacrene": 0.15}
 
 
