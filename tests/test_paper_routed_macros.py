@@ -45,6 +45,7 @@ CLEAN = {
 }
 NLANGS = {PUNKT: 19, SENTER: 7, ANYSEG: 2, RAZDEL: 1, UDPIPE: 60}
 CORR = 0.30   # every corrupted point (and ci_low 0.25)
+SAT_SYS, SAT_TIMING = "fastsat:sat-3l-sm:s256:fp32", "fastsat__t1"
 
 # per seed: vs SaT (clean, corrupted) and vs the current student
 SAT = {0: ((0.85, -0.06), (0.45, -0.20)), 1: ((0.84, -0.07), (0.44, -0.21)),
@@ -70,7 +71,11 @@ def _tree(tmp: Path, seeds=(0, 1, 2), routed_cps=100_000.0,
         "corrupted_variant": "corrupted",
         "figures": {"pareto": {"tools": [
             {"label": lab, "kind": "rules", "system": sid, "timing_t1": tid}
-            for lab, sid, tid, _ in TOOLS]}}}})
+            for lab, sid, tid, _ in TOOLS],
+            "sat": [{"label": "sat-3l-sm", "system": SAT_SYS,
+                     "timing_t1": SAT_TIMING}]}}}})
+    _write(tmp / make_numbers.TIMING_D31 / f"{SAT_TIMING}.json",
+           {"chars_per_s_median": 3_000})
     for _, _, tid, cps in TOOLS:
         _write(tmp / make_numbers.TIMING_D31 / f"{tid}.json",
                {"chars_per_s_median": cps})
@@ -111,6 +116,10 @@ def test_three_seeds_values(tmp_path):
     v = _values(_tree(tmp_path))
     # faster than 100,000: Punkt, senter, anySeg, Razdel (not UDPipe)
     assert v["RoutedFasterCount"] == "4"
+    # slowest faster tool: senter 240,000 / 100,000; fastest slower
+    # system: UDPipe 80,000 / 100,000 (SaT at 3,000 is slower still)
+    assert v["RoutedFasterMinRatio"] == "2.4"
+    assert v["RoutedSlowerMaxRatio"] == "0.80"
     # seed 2 loses to anySeg on clean text; corrupted wins everywhere
     assert v["RoutedSeedsCleanFrontier"] == "2"
     assert v["RoutedSeedsCorrFrontier"] == "3"

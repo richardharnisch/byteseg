@@ -818,8 +818,8 @@ def routed_macros(root: Path) -> list[Macro]:
     if not fig:
         raise ValueError("routed: no figures.pareto in the final control "
                          "file (the tool list and their timing ids)")
-    faster = []
-    for trow in fig["tools"]:
+    faster, ratios_fast, ratios_slow = [], [], []
+    for trow in list(fig["tools"]) + list(fig.get("sat", [])):
         tcps, trel = _d31_cps(root, trow["timing_t1"])
         if abs(tcps / cps["r1"] - 1.0) <= 0.10:
             raise ValueError(
@@ -828,7 +828,13 @@ def routed_macros(root: Path) -> list[Macro]:
                 f"{tim['r1']}): timed in different sessions, the order "
                 "is not safe")
         if tcps > cps["r1"]:
+            if trow in fig.get("sat", []):
+                raise ValueError(f"routed: the SaT row {trow['label']} is "
+                                 "faster than the routed system")
             faster.append(trow["system"])
+            ratios_fast.append(tcps / cps["r1"])
+        else:
+            ratios_slow.append(tcps / cps["r1"])
     gates = [{r["tool"]: r for r in _read_json(root / g)["rows"]}
              for g in gate_rels]
     for s, g in zip(seeds, gates):
@@ -855,6 +861,14 @@ def routed_macros(root: Path) -> list[Macro]:
               "tools of figures.pareto whose timing_d31 1-thread "
               f"chars_per_s_median exceeds the routed system's ({tim['r1']})",
               topic),
+        Macro("RoutedFasterMinRatio", fmt_fixed(min(ratios_fast), 1),
+              str(tim["r1"]), "min over the faster tools of their "
+              "timing_d31 chars_per_s_median / the routed system's "
+              "(timing_punct), rounded to one decimal", topic),
+        Macro("RoutedSlowerMaxRatio", fmt_fixed(max(ratios_slow), 2),
+              str(tim["r1"]), "max over the slower tools and SaT rows of "
+              "figures.pareto of their timing_d31 chars_per_s_median / the "
+              "routed system's (timing_punct)", topic),
         Macro("RoutedSeedsCleanFrontier", str(frontier("clean")), gsrc,
               "seeds in which every faster tool has clean.point >= 0"
               + also, topic),
