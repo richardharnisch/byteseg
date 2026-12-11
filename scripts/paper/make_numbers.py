@@ -845,7 +845,9 @@ def routed_macros(root: Path) -> list[Macro]:
                 for t in (tools or faster)]
 
     def frontier(key):
-        return sum(all(g[t][key]["point"] > 0 for t in faster)
+        # D45 item 2: no faster tool has a HIGHER point estimate (a tie
+        # does not break the frontier)
+        return sum(all(g[t][key]["point"] >= 0 for t in faster)
                    for g in gates)
 
     out = [
@@ -854,10 +856,10 @@ def routed_macros(root: Path) -> list[Macro]:
               f"chars_per_s_median exceeds the routed system's ({tim['r1']})",
               topic),
         Macro("RoutedSeedsCleanFrontier", str(frontier("clean")), gsrc,
-              "seeds in which every faster tool has clean.point > 0" + also,
-              topic),
+              "seeds in which every faster tool has clean.point >= 0"
+              + also, topic),
         Macro("RoutedSeedsCorrFrontier", str(frontier("corrupted")), gsrc,
-              "seeds in which every faster tool has corrupted.point > 0"
+              "seeds in which every faster tool has corrupted.point >= 0"
               + also, topic),
         Macro("RoutedCleanLeadMin", fmt_signed(min(over("clean", "point"))),
               gsrc, "min over the faster tools and the seeds of "
@@ -966,6 +968,73 @@ def routed_macros(root: Path) -> list[Macro]:
         Macro("RoutedStudentRssMb", str(int(round(rss["s1"] / 1024.0))),
               str(tim["s1"]), "peak_rss_kb / 1024", topic),
     ]
+    return out
+
+
+ROUTED_FINAL_CONFIG = Path("results/punct/final_config.json")
+ROUTED_JSON_S0 = Path(f"results/punct/final_models/{ROUTED_NAME}-s0/routed/"
+                      "routed.json")
+
+
+def routed_dev_macros(root: Path) -> list[Macro]:
+    """How the routed system was fixed on development data: the router's
+    rule (seed 0's routed.json; D46) and the pre-test record over the three
+    seeds (punct_decide.py pretest, D45 item 3).  Nothing until the
+    pre-test record exists with pretest_rule PASS."""
+    topic = "Routed system (development, D45-D49)"
+    cfg_p, rj_p = root / ROUTED_FINAL_CONFIG, root / ROUTED_JSON_S0
+    if not cfg_p.is_file() or not rj_p.is_file():
+        print(f"routed dev: no {ROUTED_FINAL_CONFIG} or {ROUTED_JSON_S0}; "
+              "no routed dev macros", file=sys.stderr)
+        return []
+    cfg, rj = _read_json(cfg_p), _read_json(rj_p)
+    if cfg.get("pretest_rule") != "PASS":
+        print(f"routed dev: {ROUTED_FINAL_CONFIG} records pretest_rule "
+              f"{cfg.get('pretest_rule')!r}; no routed dev macros",
+              file=sys.stderr)
+        return []
+    if cfg.get("name") != ROUTED_NAME:
+        raise ValueError(f"{ROUTED_FINAL_CONFIG}: name {cfg.get('name')!r}, "
+                         f"the paper describes {ROUTED_NAME!r}")
+    seeds = cfg["seeds"]
+    if sorted(seeds) != ["0", "1", "2"]:
+        raise ValueError(f"{ROUTED_FINAL_CONFIG}: seeds {sorted(seeds)}")
+    router = _field(rj, "router", ROUTED_JSON_S0, "routed.json")
+    if router.get("kind") != "punct_density":
+        raise ValueError(f"{ROUTED_JSON_S0}: router kind {router.get('kind')!r}")
+    clean_thr = float(rj["models"]["clean"]["threshold"])
+    leads = [v for s in seeds.values()
+             for v in s["facts"]["leads"].values()]
+    src, rsrc = str(ROUTED_FINAL_CONFIG), str(ROUTED_JSON_S0)
+    out = [
+        Macro("RouterCutoffPct", fmt_float(100.0 * float(router["cutoff"]), 2),
+              rsrc, "router.cutoff x 100 (share of sentence-final "
+              "punctuation among non-whitespace characters, percent)", topic),
+        Macro("RoutedCleanThr", fmt_fixed(clean_thr, 2), rsrc,
+              "models.clean.threshold", topic),
+        Macro("RoutedDevToolsCount", str(len(seeds["0"]["facts"]["leads"])),
+              src, "faster tools in seed 0's gate (seeds.0.facts.leads)",
+              topic),
+        Macro("RoutedDevLeadMin", fmt_signed(min(v[0] for v in leads)), src,
+              "min over the seeds and the faster tools of "
+              "seeds.*.facts.leads[tool][0] (points)", topic),
+        Macro("RoutedDevCiLowMin", fmt_signed(min(v[1] for v in leads)), src,
+              "min over the seeds and the faster tools of "
+              "seeds.*.facts.leads[tool][1] (CI low, points)", topic),
+        Macro("RoutedDevMeanLeadMin",
+              fmt_signed(min(cfg["mean_leads"].values())), src,
+              "min over the tools of mean_leads (points)", topic),
+        Macro("RoutedDevSacMin",
+              fmt_signed(min(s["facts"]["sacrene_point"]
+                             for s in seeds.values())), src,
+              "min over the seeds of seeds.*.facts.sacrene_point (routed "
+              "minus the current student, sacrene, points)", topic),
+    ]
+    upper = router.get("upper_min")
+    if upper is not None:
+        out.append(Macro("RouterUpperMinPct", fmt_float(100.0 * float(upper), 2),
+                         rsrc, "router.upper_min x 100 (share of uppercase "
+                         "among cased letters, percent)", topic))
     return out
 
 
@@ -2034,6 +2103,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += stride_macros(root)
     macros += pareto_macros(root)
     macros += routed_macros(root)
+    macros += routed_dev_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

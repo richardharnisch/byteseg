@@ -170,3 +170,70 @@ def test_speed_within_ten_percent_raises(tmp_path):
 def test_faster_tool_missing_from_gate_raises(tmp_path):
     with pytest.raises(ValueError, match="no row"):
         make_numbers.routed_macros(_tree(tmp_path, drop_tool=SENTER))
+
+
+def test_tie_does_not_break_the_frontier(tmp_path):
+    # D45 item 2: a faster tool must have a HIGHER point to break it
+    CLEAN_TIE = {s: dict(v) for s, v in CLEAN.items()}
+    CLEAN_TIE[2][ANYSEG] = (0.0, -0.009, 0.009)
+    old = dict(CLEAN)
+    CLEAN.update(CLEAN_TIE)
+    try:
+        v = _values(_tree(tmp_path))
+    finally:
+        CLEAN.clear()
+        CLEAN.update(old)
+    assert v["RoutedSeedsCleanFrontier"] == "3"
+
+
+# ------------------------------------------------- routed_dev_macros
+def _dev_tree(tmp: Path, rule="PASS", name="final-cleanonly48k",
+              upper=0.001) -> Path:
+    router = {"kind": "punct_density", "cutoff": 0.013}
+    if upper is not None:
+        router["upper_min"] = upper
+    _write(tmp / make_numbers.ROUTED_JSON_S0,
+           {"router": router, "models": {"clean": {"threshold": 0.3},
+                                         "unpunct": {"threshold": 0.15}}})
+
+    def seed(lead_any, ci_any, sac):
+        return {"facts": {"sacrene_point": sac, "leads": {
+            PUNKT: [1.47, 1.27, 1.68, 19], SENTER: [1.77, 1.38, 2.16, 7],
+            ANYSEG: [lead_any, ci_any, 2.1, 2], RAZDEL: [6.25, 4.38, 8.27, 1]}}}
+    _write(tmp / make_numbers.ROUTED_FINAL_CONFIG, {
+        "name": name, "pretest_rule": rule,
+        "mean_leads": {PUNKT: 1.47, SENTER: 1.77, ANYSEG: 1.05, RAZDEL: 6.25},
+        "seeds": {"0": seed(1.16, 0.25, 0.49), "1": seed(0.95, 0.05, 0.31),
+                  "2": seed(1.04, 0.12, 0.40)}})
+    return tmp
+
+
+def test_dev_macros_values(tmp_path):
+    v = {m.name: m.value for m in make_numbers.routed_dev_macros(
+        _dev_tree(tmp_path))}
+    assert v["RouterCutoffPct"] == "1.3"
+    assert v["RouterUpperMinPct"] == "0.1"
+    assert v["RoutedCleanThr"] == "0.30"
+    assert v["RoutedDevToolsCount"] == "4"
+    assert v["RoutedDevLeadMin"] == "$+$0.95"
+    assert v["RoutedDevCiLowMin"] == "$+$0.05"
+    assert v["RoutedDevMeanLeadMin"] == "$+$1.05"
+    assert v["RoutedDevSacMin"] == "$+$0.31"
+
+
+def test_dev_macros_absent_or_failed(tmp_path, capsys):
+    assert make_numbers.routed_dev_macros(tmp_path) == []
+    assert make_numbers.routed_dev_macros(
+        _dev_tree(tmp_path / "f", rule="FAIL")) == []
+    assert "pretest_rule 'FAIL'" in capsys.readouterr().err
+
+
+def test_dev_macros_wrong_name_raises(tmp_path):
+    with pytest.raises(ValueError, match="describes"):
+        make_numbers.routed_dev_macros(_dev_tree(tmp_path, name="final-x"))
+
+
+def test_dev_macros_without_upper_min(tmp_path):
+    names = {m.name for m in make_numbers.routed_dev_macros(
+        _dev_tree(tmp_path, upper=None))}
+    assert "RouterUpperMinPct" not in names and "RouterCutoffPct" in names
