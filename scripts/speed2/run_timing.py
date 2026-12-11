@@ -66,7 +66,8 @@ student.json's threshold), the same pre/post-processing, plus
 model.int8.onnx when present.  --check-bytestudent-parity proves the
 offsets equal final_eval's bytestudent: output on a few slices.
 
---routed DIR (repeatable; the configuration name is the directory name)
+--routed DIR (repeatable; the configuration name is the directory name,
+or its parent's name for build_routed.sh's NAME/routed layout)
 times a ROUTED system (D45, microsplit.routed.RoutedSegmenter:
 routed.json + two byte-student model subdirectories) END TO END with
 the router inside the timed span.  Each model runs through EXACTLY the
@@ -403,7 +404,9 @@ def _bytestudent_configs(dirs, threads, reps, texts, latency: bool):
 def _routed_configs(dirs, threads, reps, texts, latency):
     """One fp32 config per routed system dir (routed.json + two
     byte-student subdirectories; the model files routed.json names -
-    a release has model.onnx only).  The name is the directory name."""
+    a release has model.onnx only).  The name is the directory name, or
+    the parent's name when the directory is called "routed" (the
+    build_routed.sh layout NAME/routed), so seeds get distinct ids."""
     out = []
     for d in dirs:
         d = Path(d)
@@ -417,7 +420,7 @@ def _routed_configs(dirs, threads, reps, texts, latency):
             raise SystemExit(
                 f"--routed {d}: router kind {router.get('kind')!r} != "
                 "'punct_density' (the only router this harness times)")
-        name = d.name
+        name = d.parent.name if d.name == "routed" else d.name
         out.append(dict(
             kind="routed", student=name, dir=str(d),
             cutoff=float(router["cutoff"]), onnx="fp32",

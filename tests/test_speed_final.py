@@ -709,6 +709,13 @@ def test_routed_configs_names(tmp_path, exported_student):
     lat = run_timing._routed_configs([d], 1, 30, "latency", True)
     assert [c["id"] for c in lat] == [
         "routed__routed_sys__fp32__latency__t1"]
+    # build_routed.sh layout NAME/routed: the parent's name is the id
+    nested = _fake_routed_dir(exported_student, tmp_path / "final-x-s1")
+    named = nested.parent / "routed"
+    nested.rename(named)
+    assert [c["id"] for c in run_timing._routed_configs(
+        [named], 4, 5, "bench12clean", False)] == [
+        "routed__final-x-s1__fp32__t4"]
     with pytest.raises(SystemExit):
         run_timing._routed_configs([tmp_path / "nope"], 1, 5,
                                    "bench12clean", False)
