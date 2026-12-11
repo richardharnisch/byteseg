@@ -880,7 +880,7 @@ def load_sentences(path: Path) -> List[str]:
 # System construction
 # ---------------------------------------------------------------------------
 
-def _load_onnx_byte_student(student_dir, threads: int):
+def _load_onnx_byte_student(student_dir, threads: int, sj: dict | None = None):
     """OnnxByteStudent over a byte-student directory's student.json -
     the bytestudent kind's construction, shared with the routed kind so
     a routed model runs through EXACTLY the bytestudent: path (same
@@ -889,8 +889,9 @@ def _load_onnx_byte_student(student_dir, threads: int):
                                build_model)
     from .model import MicroSplit
 
-    sj = json.loads((Path(student_dir) / "student.json")
-                    .read_text(encoding="utf-8"))
+    if sj is None:
+        sj = json.loads((Path(student_dir) / "student.json")
+                        .read_text(encoding="utf-8"))
     arch = dict(sj["arch"])
     cfg = ByteStudentConfig.from_dict({
         **arch, "name": str(sj.get("name", "bytestudent")),
@@ -994,7 +995,10 @@ def system_boundary_segmenter(spec: SystemSpec, threads: int,
         # the ONNX session does all inference.  The construction is
         # shared with the routed kind (_load_onnx_byte_student), so a
         # routed model runs through exactly this path.
-        student = _load_onnx_byte_student(Path(spec.model), threads)
+        # spec.extra (student.json as parsed, possibly with the threshold
+        # overridden, as threshold_sweep's check does) - not the file again
+        student = _load_onnx_byte_student(Path(spec.model), threads,
+                                          sj=spec.extra)
 
         def seg(text: str) -> List[int]:
             return offsets_to_label_positions(text,

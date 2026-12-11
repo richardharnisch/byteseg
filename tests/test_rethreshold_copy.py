@@ -85,3 +85,46 @@ def test_refuses_test_split(tmp_path, source):
     with pytest.raises(SystemExit, match="not on dev"):
         rc.main(["--source", str(source), "--sweep", str(sw),
                  "--out", str(tmp_path / "copy")])
+
+
+def test_d45_rules_pick_per_kind_threshold(tmp_path, source):
+    """D45 item 5: --rule clean / sacrene take the argmax of that kind's
+    macro (the joint d35 pick is 0.25 here)."""
+    clean = {0.15: 0.80, 0.25: 0.84, 0.35: 0.85}
+    sac = {0.15: 0.40, 0.25: 0.38, 0.35: 0.30}
+    sw = _sweep(tmp_path / "sw.json", 0.55, clean, sac)
+    picks = {}
+    for rule in ("d35", "clean", "sacrene"):
+        out = tmp_path / f"copy-{rule}"
+        assert rc.main(["--source", str(source), "--sweep", str(sw),
+                        "--out", str(out), "--rule", rule]) == 0
+        sj = json.loads((out / "student.json").read_text())
+        picks[rule] = sj["threshold"]
+        assert sj["threshold_selection"]["rule_id"] == rule
+    assert picks == {"d35": 0.25, "clean": 0.35, "sacrene": 0.15}
+
+
+def test_sweep_of_the_rethresholded_source_itself(tmp_path, source):
+    """A sweep made on the source dir after its threshold was re-set
+    records the current threshold; it is accepted for that dir only, and
+    the source's own selection is kept in the copy."""
+    sj = json.loads((source / "student.json").read_text())
+    sj.update(threshold=0.2, threshold_exported=0.55,
+              threshold_selection={"rule": "D35", "sweep": "old.json"})
+    (source / "student.json").write_text(json.dumps(sj))
+    sw = _sweep(tmp_path / "sw.json", 0.2, {0.15: 0.8, 0.25: 0.9},
+                {0.15: 0.4, 0.25: 0.3})
+    d = json.loads(sw.read_text())
+    d["export"] = str(source)
+    sw.write_text(json.dumps(d))
+    out = tmp_path / "copy"
+    assert rc.main(["--source", str(source), "--sweep", str(sw),
+                    "--out", str(out), "--rule", "clean"]) == 0
+    got = json.loads((out / "student.json").read_text())
+    assert got["threshold"] == 0.25 and got["threshold_exported"] == 0.55
+    assert got["threshold_selection_of_source"]["sweep"] == "old.json"
+    d["export"] = "/elsewhere/other"
+    sw.write_text(json.dumps(d))
+    with pytest.raises(SystemExit):
+        rc.main(["--source", str(source), "--sweep", str(sw),
+                 "--out", str(tmp_path / "copy2"), "--rule", "clean"])

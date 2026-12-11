@@ -24,15 +24,32 @@ from pathlib import Path
 
 RULE = ("D35: argmax over the grid of mean(clean macro, sacrene macro) on "
         "the dev cells of all benchmark languages; ties -> higher threshold")
+# D45 item 5: in a two-model system each model's threshold is chosen on
+# its own text kind (same grid, languages and tie-break)
+RULES = {
+    "d35": RULE,
+    "clean": ("D45: argmax over the grid of the clean macro on the dev "
+              "cells of all benchmark languages (clean-text model); ties -> "
+              "higher threshold"),
+    "sacrene": ("D45: argmax over the grid of the sacrene macro on the dev "
+                "cells of all benchmark languages (unpunctuated-text model); "
+                "ties -> higher threshold"),
+}
 
 
-def select(sweep: dict) -> tuple[float, dict]:
+def select(sweep: dict, rule: str = "d35") -> tuple[float, dict]:
     for v in ("clean", "sacrene"):
         if v not in sweep.get("macro", {}):
             raise SystemExit(f"sweep lacks the {v!r} variant")
+    if rule not in RULES:
+        raise SystemExit(f"unknown rule {rule!r}")
     grid = [float(t) for t in sweep["grid"]]
     m = sweep["macro"]
-    mean = {t: (m["clean"][str(t)] + m["sacrene"][str(t)]) / 2 for t in grid}
+    if rule == "d35":
+        mean = {t: (m["clean"][str(t)] + m["sacrene"][str(t)]) / 2
+                for t in grid}
+    else:
+        mean = {t: m[rule][str(t)] for t in grid}
     best = max(grid, key=lambda t: (mean[t], t))
     return best, {"mean": mean[best], "clean": m["clean"][str(best)],
                   "sacrene": m["sacrene"][str(best)]}
@@ -43,6 +60,8 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--export", required=True, type=Path)
     ap.add_argument("--sweep", required=True, type=Path)
+    ap.add_argument("--rule", choices=sorted(RULES), default="d35",
+                    help="d35 (default): joint; clean / sacrene: D45 item 5")
     args = ap.parse_args(argv)
 
     raw = args.sweep.read_bytes()
@@ -63,11 +82,12 @@ def main(argv=None) -> int:
             sj.get("threshold_exported", sj["threshold"])):
         raise SystemExit("REFUSING: the sweep's exported threshold does not "
                          "match student.json")
-    best, macros = select(sweep)
+    best, macros = select(sweep, args.rule)
     sj.setdefault("threshold_exported", float(sj["threshold"]))
     sj["threshold"] = float(best)
     sj["threshold_selection"] = {
-        "rule": RULE, "sweep": str(args.sweep), "sweep_sha256": sha,
+        "rule": RULES[args.rule], "rule_id": args.rule,
+        "sweep": str(args.sweep), "sweep_sha256": sha,
         "grid": sweep["grid"], "langs": sweep["langs"],
         "datasets": sweep["datasets"], "selected": float(best),
         "selected_macros": macros}

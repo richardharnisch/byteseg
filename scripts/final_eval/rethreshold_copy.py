@@ -48,6 +48,10 @@ def main(argv=None) -> int:
     ap.add_argument("--source", required=True, type=Path)
     ap.add_argument("--sweep", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--rule", choices=sorted(apply_threshold.RULES),
+                    default="d35",
+                    help="d35 (default): joint; clean / sacrene: D45 item 5 "
+                         "(a two-model system's per-kind thresholds)")
     args = ap.parse_args(argv)
 
     raw = args.sweep.read_bytes()
@@ -56,15 +60,22 @@ def main(argv=None) -> int:
         raise SystemExit("REFUSING: the sweep is not on dev data")
     src_sj = json.loads((args.source / "student.json").read_text("utf-8"))
     src_thr = float(src_sj.get("threshold_exported", src_sj["threshold"]))
-    if float(sweep["exported_threshold"]) != src_thr:
+    # a sweep run on the source directory itself after its own threshold
+    # was re-set (D45: the final exports, swept again on devsets2) records
+    # the source's CURRENT threshold as its exported one
+    same_dir_current = (
+        Path(sweep["export"]).resolve() == args.source.resolve()
+        and float(sweep["exported_threshold"]) == float(src_sj["threshold"]))
+    if float(sweep["exported_threshold"]) != src_thr and not same_dir_current:
         raise SystemExit(
             f"REFUSING: the sweep's exported threshold "
             f"{sweep['exported_threshold']} is not the source's {src_thr}")
     onnx = args.source / "model.onnx"
     model_sha = _sha256(onnx)
-    best, sel = apply_threshold.select(sweep)
+    best, sel = apply_threshold.select(sweep, args.rule)
     selection = {
-        "rule": apply_threshold.RULE, "sweep": str(args.sweep),
+        "rule": apply_threshold.RULES[args.rule], "rule_id": args.rule,
+        "sweep": str(args.sweep),
         "sweep_sha256": hashlib.sha256(raw).hexdigest(),
         "sweep_export": sweep["export"], "source": str(args.source),
         "model_onnx_sha256": model_sha, **sel,
@@ -81,6 +92,8 @@ def main(argv=None) -> int:
     if not link.exists():
         os.symlink(onnx.resolve(), link)
     sj = dict(src_sj)
+    if src_sj.get("threshold_selection"):
+        sj["threshold_selection_of_source"] = src_sj["threshold_selection"]
     sj["threshold_exported"] = src_thr
     sj["threshold"] = float(best)
     sj["threshold_selection"] = selection
