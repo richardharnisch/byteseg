@@ -48,6 +48,42 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D50 (11 Dec, 23:59): the final routed configuration, recorded before test
+- **The configuration:** `results/punct/final_config.json`, name
+  `final-cleanonly48k`, pretest_rule PASS. It records the sha256 of every
+  seed's routed.json and gate summary, and `final_routed_eval.sh` checks
+  them. For seed s:
+  - **System:** `results/punct/final_models/final-cleanonly48k-s<s>/routed`.
+  - **Clean model:** `p5-cleanonly48k-s<s>` `best.pt`, steps 38,000,
+    41,500 and 39,500. Clean views only, 7 × 96, 48k steps. Threshold
+    0.30 in every seed: the clean dev optimum on the 0.05 grid.
+  - **Unpunctuated model:** the current student `p2-hash-t3l-s<s>` at its
+    sacrene dev optimum, 0.15 in every seed (D45 item 5), not at its
+    released threshold.
+  - **Router:** `punct_density` with `upper_min`. An input goes to the
+    clean model if uppercase is at least upper_min of its cased letters,
+    or if sentence-final punctuation is at least the cutoff share of its
+    non-whitespace characters. Both are the D46 argmax on dev: upper_min
+    0.001 in every seed; cutoff 0.013 for seeds 0 and 1 and 0.03 (the top
+    of the grid) for seed 2.
+- **Pre-test rule (D45 item 3), dev, devsets2:**
+  - Every seed leads every faster tool with CI low above 0. Lowest leads:
+    anySeg +1.16 [CI low +0.25] (seed 0), +1.30 [+0.38], +1.40 [+0.52].
+  - Mean leads over the seeds: anySeg +1.29, Punkt +1.43, senter +1.72,
+    razdel +6.59, the other five at least +13.26.
+  - Sacrene against the current student of the same seed: +0.49, −0.02,
+    +0.44; the limit is −0.2.
+  - Routed clean dev macro: 85.15, 84.95, 85.00.
+- **Speed (D45 item 4):** 111,263 chars/s on one thread and 222,436 on
+  four (routed seed 0, `results/speed2/timing_punct`), above the 85,000
+  floor. The seeds share the architecture.
+- **Next:** one logged test evaluation per seed,
+  `scripts/final_eval/final_routed_eval.sh 0 1 2` (TEST_ACCESS A14). Then
+  the D45 test rule: in every seed, no faster measured system has a
+  higher point estimate on clean or on corrupted text, with the paired
+  95% CIs reported beside it. If it fails in any seed, the paper's claim
+  stays as it is and the options go to `OWNER_ACTION_NEEDED.md`.
+
 ### D49 (11 Dec, 18:41): the clean specialist is `cleanonly48k` (D48 outcome)
 - **The decision:** `punct_decide.py pilot` applied D48 to the three
   seed-0 candidates (`results/punct/gate/d48_decision.json`).

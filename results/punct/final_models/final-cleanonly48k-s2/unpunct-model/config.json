@@ -1,0 +1,76 @@
+{
+ "format": "microsplit-model/1",
+ "student": {
+  "architecture": "bytefc",
+  "name": "p2-hash-t3l-s2",
+  "variant": "hash",
+  "arch": {
+   "dim": 16,
+   "width": 96,
+   "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+   ],
+   "hash_orders": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "hash_buckets": 1048576,
+   "hash_dim": 16
+  },
+  "receptive_field": 269,
+  "params": {
+   "inf_win": 65536,
+   "batch": 8
+  }
+ },
+ "threshold": 0.15,
+ "threshold_source": "selected on development data (threshold_selection)",
+ "precision": "fp32",
+ "microsplit_version": "0.1.0",
+ "batch": 8,
+ "threshold_exported": 0.65,
+ "threshold_selection": {
+  "rule": "D45: argmax over the grid of the sacrene macro on the dev cells of all benchmark languages (unpunctuated-text model); ties -> higher threshold",
+  "rule_id": "sacrene",
+  "sweep": "results/punct/sweeps/p2-hash-t3l-s2.json",
+  "sweep_sha256": "f3ece4ea18f5f54aa52ca16f7a79c90c9b0edc4d2ba6af629fa93a8f86cad11b",
+  "sweep_export": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+  "source": "results/phase2/exports/p2-hash-t3l-s2",
+  "model_onnx_sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+  "mean": 0.4505282666888113,
+  "clean": 0.8094091138730273,
+  "sacrene": 0.4505282666888113,
+  "selected": 0.15
+ },
+ "source_export": {
+  "dir": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/unpunct-thr",
+  "name": "unpunct-thr",
+  "model_file": "model.onnx",
+  "sha256": {
+   "model.onnx": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c"
+  },
+  "student_json": {
+   "sha256": "05ff7805c94f86fc6ab2860f0aa32e0a7e521b86a7ba3cee04703b08ade6f244",
+   "bytes": 3255
+  }
+ },
+ "packaged_at": "2026-12-11T23:50:44Z",
+ "files": {
+  "model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "student.json": {
+   "sha256": "05ff7805c94f86fc6ab2860f0aa32e0a7e521b86a7ba3cee04703b08ade6f244",
+   "bytes": 3255
+  }
+ }
+}

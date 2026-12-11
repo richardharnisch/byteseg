@@ -1,0 +1,237 @@
+{
+ "name": "final-cleanonly48k",
+ "pretest_rule": "PASS",
+ "rule": "D45 item 3: every seed CI low > 0 against every faster tool and sacrene >= -0.2 against the current student; mean lead over seeds >= +1.0",
+ "mean_leads": {
+  "tool:anyseg:default:anyseg-0.5.0": 1.2866068978700647,
+  "tool:blingfire:default:blingfire-0.1.8": 16.314013976785898,
+  "tool:punkt:pretrained:nltk-3.10.4": 1.433631689053642,
+  "tool:razdel:default:razdel-0.5.0": 6.586214451699764,
+  "tool:segtok:default:segtok-1.5.11": 18.621072754738744,
+  "tool:spacy:sentencizer:spacy-3.8.18": 13.261730345895792,
+  "tool:spacy:senter:spacy-3.8.18": 1.720359924311136,
+  "tool:spacy:xx_sent_ud:spacy-3.8.18": 19.65582363853413,
+  "tool:syntok:default:syntok-1.4.4": 19.084777363923422
+ },
+ "seeds": {
+  "0": {
+   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+   "routed_json_sha256": "3f1723a1ce5111cc83a61a00f804107e9b9cf4e7e1b5aef633d595563233386f",
+   "gate": "results/punct/gate/final-cleanonly48k-s0/summary.json",
+   "gate_sha256": "8388bd4526e7037a10d6077a078505236a6a2e7ba4ea53054abc1024c79b8cda",
+   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+   "facts": {
+    "name": "final-cleanonly48k-s0",
+    "routed_clean_macro": 85.14829386556625,
+    "min_point": 1.1598914395778648,
+    "all_ci_positive": true,
+    "tools_rule": true,
+    "sacrene_point": 0.4911370568438711,
+    "sacrene_rule": true,
+    "leads": {
+     "tool:anyseg:default:anyseg-0.5.0": [
+      1.1598914395778648,
+      0.2527913813940563,
+      2.1043635506190443,
+      2
+     ],
+     "tool:blingfire:default:blingfire-0.1.8": [
+      16.4332784720281,
+      16.152255089853217,
+      16.792349179132383,
+      80
+     ],
+     "tool:punkt:pretrained:nltk-3.10.4": [
+      1.4746526814720107,
+      1.2682263687240172,
+      1.6838844075620987,
+      19
+     ],
+     "tool:razdel:default:razdel-0.5.0": [
+      6.247294522295488,
+      4.378412839226162,
+      8.270307571933794,
+      1
+     ],
+     "tool:segtok:default:segtok-1.5.11": [
+      18.736062121851106,
+      18.4576230746696,
+      19.095197769190666,
+      81
+     ],
+     "tool:spacy:sentencizer:spacy-3.8.18": [
+      13.362499334355672,
+      13.072072957888212,
+      13.711050608025802,
+      55
+     ],
+     "tool:spacy:senter:spacy-3.8.18": [
+      1.7709843313351792,
+      1.3813730214253785,
+      2.161995617648547,
+      7
+     ],
+     "tool:spacy:xx_sent_ud:spacy-3.8.18": [
+      19.77081300564649,
+      19.47912216830764,
+      20.126756078958007,
+      81
+     ],
+     "tool:syntok:default:syntok-1.4.4": [
+      19.199766731035783,
+      18.917731203606824,
+      19.562980523606534,
+      81
+     ]
+    }
+   },
+   "seed_ok": true
+  },
+  "1": {
+   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+   "routed_json_sha256": "ea721cf11db88d54b9823da804d04a801db42709278944ec7341b909517884a4",
+   "gate": "results/punct/gate/final-cleanonly48k-s1/summary.json",
+   "gate_sha256": "47d7892774b8ee5f55e872c58346fb3a4bd0f1457a096b968c7e1e79f7dfd2ba",
+   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+   "facts": {
+    "name": "final-cleanonly48k-s1",
+    "routed_clean_macro": 84.94707657376203,
+    "min_point": 1.2968912668789523,
+    "all_ci_positive": true,
+    "tools_rule": true,
+    "sacrene_point": -0.015281775854120161,
+    "sacrene_rule": true,
+    "leads": {
+     "tool:anyseg:default:anyseg-0.5.0": [
+      1.2968912668789523,
+      0.37500977187517,
+      2.2643664952032756,
+      2
+     ],
+     "tool:blingfire:default:blingfire-0.1.8": [
+      16.222911872443447,
+      15.937420360566094,
+      16.588632128025395,
+      80
+     ],
+     "tool:punkt:pretrained:nltk-3.10.4": [
+      1.386159357990957,
+      1.181078569436544,
+      1.5916282185529813,
+      19
+     ],
+     "tool:razdel:default:razdel-0.5.0": [
+      6.848543212903335,
+      4.951192875662424,
+      8.866112126237326,
+      1
+     ],
+     "tool:segtok:default:segtok-1.5.11": [
+      18.534844830046904,
+      18.249053433501196,
+      18.891969731067476,
+      81
+     ],
+     "tool:spacy:sentencizer:spacy-3.8.18": [
+      13.187644313900272,
+      12.879522743588717,
+      13.539140803363766,
+      55
+     ],
+     "tool:spacy:senter:spacy-3.8.18": [
+      1.674955089522634,
+      1.2854088778188704,
+      2.0711252358326395,
+      7
+     ],
+     "tool:spacy:xx_sent_ud:spacy-3.8.18": [
+      19.56959571384229,
+      19.27049090646488,
+      19.92273009203677,
+      81
+     ],
+     "tool:syntok:default:syntok-1.4.4": [
+      18.99854943923158,
+      18.711009622842592,
+      19.361437240294602,
+      81
+     ]
+    }
+   },
+   "seed_ok": true
+  },
+  "2": {
+   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed",
+   "routed_json_sha256": "288d9cc0d6d4a7ff27718adb69367aa967703b5c9af19df7ae84b28014602e46",
+   "gate": "results/punct/gate/final-cleanonly48k-s2/summary.json",
+   "gate_sha256": "48dae1070b4d2f6a9764b19674177e1a6335fe6766132b4e3a9f1794722e12ab",
+   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+   "facts": {
+    "name": "final-cleanonly48k-s2",
+    "routed_clean_macro": 85.00454305603336,
+    "min_point": 1.4030379871533771,
+    "all_ci_positive": true,
+    "tools_rule": true,
+    "sacrene_point": 0.4435621218132013,
+    "sacrene_rule": true,
+    "leads": {
+     "tool:anyseg:default:anyseg-0.5.0": [
+      1.4030379871533771,
+      0.5216584630265858,
+      2.345554728016058,
+      2
+     ],
+     "tool:blingfire:default:blingfire-0.1.8": [
+      16.285851585886146,
+      15.986696133582875,
+      16.66213280261924,
+      80
+     ],
+     "tool:punkt:pretrained:nltk-3.10.4": [
+      1.4400830276979582,
+      1.2310595539820681,
+      1.6481778224600583,
+      19
+     ],
+     "tool:razdel:default:razdel-0.5.0": [
+      6.662805619900469,
+      4.76348913850427,
+      8.664248760335996,
+      1
+     ],
+     "tool:segtok:default:segtok-1.5.11": [
+      18.592311312318223,
+      18.29764761355253,
+      18.962629482727543,
+      81
+     ],
+     "tool:spacy:sentencizer:spacy-3.8.18": [
+      13.23504738943143,
+      12.933033781470286,
+      13.582737635604532,
+      55
+     ],
+     "tool:spacy:senter:spacy-3.8.18": [
+      1.7151403520755948,
+      1.3176169105195021,
+      2.116147592657653,
+      7
+     ],
+     "tool:spacy:xx_sent_ud:spacy-3.8.18": [
+      19.62706219611361,
+      19.319370464156584,
+      19.995760240120863,
+      81
+     ],
+     "tool:syntok:default:syntok-1.4.4": [
+      19.0560159215029,
+      18.757819535609684,
+      19.435920832579228,
+      81
+     ]
+    }
+   },
+   "seed_ok": true
+  }
+ }
+}
