@@ -25,3 +25,4 @@ result.
 | `p5_queue.sh` | D45: one trainer at a time on the desktop (two filled its swap); written for the owner-waived night of 11-12 Dec, no window check |
 | `p5_snap_watch2.sh`, `p5_summ.py` | codeserver: pull each snapshot or best.pt when stable, export, sweep on devsets2, summarize against the tools (dev only) |
 | `p5_train3.sh`, `p5_queue2.sh` | D47: clean48k / deep48k (11 x 76 with the table) per seed, corpus cache shared per seed; queue runs one trainer at a time (night waiver 11-12 Dec, no window check) |
+| `p5_train4.sh`, `p5_queue3.sh` | D48: adds cleanonly48k (clean48k recipe with `--view-filter clean` on the shared cache); queue runs one trainer at a time (night waiver 11-12 Dec, no window check) |

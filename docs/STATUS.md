@@ -48,6 +48,31 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D48 (11 Dec, 14:07): a third clean candidate, clean views only
+Recorded before any of its results exist.
+- **Where D47 stands:** `clean48k` (`best.pt`, step 36,500), routed with
+  the current student of seed 0, fails the pilot rule only against
+  anySeg: +0.92 [−0.01, +1.92] on 2 languages. Its leads are Punkt +1.20
+  [+0.99, +1.41], senter +1.46 [+1.06, +1.88] and razdel +6.27; the
+  fallback misses too, because anySeg's CI lower bound is −0.01
+  (`results/punct/gate/c48k+s0/`). `deep48k` matches `clean48k` at step
+  12,000 (clean dev 83.00 against 82.91).
+- **Why a third candidate:** the dev sweeps show that the gap is
+  calibration, not the teacher.
+  - On Spanish UD the teacher sat-3l-sm scores 99.03; `clean48k` scores
+    95.36 at the global threshold 0.30 but 98.20 at that cell's best
+    threshold (0.85).
+  - The clean-views-only ablation `abl-views-clean` (D40) has its cell
+    optima near the global threshold (Spanish UD 97.78 at 0.30).
+  - The 25% lowercased views appear to teach the model to split where
+    clean text has a capital-letter cue it should rely on.
+- **Run `cleanonly48k`:** the `clean48k` recipe and corpus cache with
+  `--view-filter clean` (sampling-time filter, D40; cache and identity
+  unchanged), seed 0, 48,000 steps, snapshots, the same shape and speed.
+- **Rule:** D47 applies unchanged to the three candidates `clean48k`,
+  `deep48k` and `cleanonly48k` (pilot rule, then the fallback, then the
+  owner). The winner's seeds 1 and 2 use the same flags.
+
 ### D47 (11 Dec, 11:49): the deep clean specialist (lead 5); how the final clean model is chosen
 Recorded before any deep-model accuracy exists.
 - **What dev has shown so far, on `clean48k` at step 12,000** (dev
