@@ -20,3 +20,7 @@ result.
 | `g1_fast.sh`, `diag_thr.sh`, `par_eval_desk.sh` | dev G1 compare, threshold diagnostic, desktop dev evaluation |
 | `mem_watchdog.sh`, `p1_markers_invalidate.sh` | desktop memory guard; marker reset after the Czech glob fix |
 | `abl_train.sh`, `deploy_abl.sh` | D40/D41 ablations and seed replicates on the 20 Phase-1 languages (worktree `/home/richard/sat-cascade-abl`; deployed from codeserver by `deploy_abl.sh`), plus byte-4x-t12l at its D35-rule threshold |
+| `deploy_p5.sh`, `desk_p5_ff.sh` | D45: bring the desktop clone to a commit (bundle; untracked files the merge would overwrite are moved aside, not deleted) and push the dev index; run on codeserver |
+| `p5_train.sh`, `p5_train2.sh` | D45 81-language runs with the dev index (`--web-decontam-index`): base48k, clean48k (clean 0.75 / lower 0.25, 48,000 steps, snapshots), clean12k (clean views only, 12,000 steps); `p5_train2.sh` adds clean12k and exports best.pt |
+| `p5_queue.sh` | D45: one trainer at a time on the desktop (two filled its swap); written for the owner-waived night of 11-12 Dec, no window check |
+| `p5_snap_watch2.sh`, `p5_summ.py` | codeserver: pull each snapshot or best.pt when stable, export, sweep on devsets2, summarize against the tools (dev only) |

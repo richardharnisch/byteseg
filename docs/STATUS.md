@@ -48,7 +48,7 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
-### D45 progress (11 Dec, 10:45): what dev says so far, and the GPU plan
+### D45 progress (11 Dec, 10:49): what dev says so far, and the GPU plan
 - **The gap is in the model:** on `devsets2` (seed 0, the threshold
   that is best on clean text, 0.25), the student trails Punkt by 0.54,
   spaCy senter by 0.67 and anySeg by 1.92 (point estimates, each tool on

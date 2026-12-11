@@ -1,0 +1,68 @@
+{
+ "name": "ablclean+s0",
+ "tools": [
+  [
+   "tool:anyseg:default:anyseg-0.5.0",
+   "-5.28 [-6.30, -4.17] L=2",
+   "fail"
+  ],
+  [
+   "tool:blingfire:default:blingfire-0.1.8",
+   "+12.07 [+11.76, +12.46] L=80",
+   "PASS"
+  ],
+  [
+   "tool:punkt:pretrained:nltk-3.10.4",
+   "-3.31 [-3.55, -3.05] L=19",
+   "fail"
+  ],
+  [
+   "tool:razdel:default:razdel-0.5.0",
+   "-2.39 [-4.39, -0.22] L=1",
+   "fail"
+  ],
+  [
+   "tool:segtok:default:segtok-1.5.11",
+   "+14.36 [+14.06, +14.75] L=81",
+   "PASS"
+  ],
+  [
+   "tool:spacy:sentencizer:spacy-3.8.18",
+   "+8.95 [+8.66, +9.32] L=55",
+   "PASS"
+  ],
+  [
+   "tool:spacy:senter:spacy-3.8.18",
+   "-3.50 [-3.92, -3.05] L=7",
+   "fail"
+  ],
+  [
+   "tool:spacy:xx_sent_ud:spacy-3.8.18",
+   "+15.40 [+15.09, +15.78] L=81",
+   "PASS"
+  ],
+  [
+   "tool:syntok:default:syntok-1.4.4",
+   "+14.83 [+14.52, +15.22] L=81",
+   "PASS"
+  ]
+ ],
+ "vs_current_student": {
+  "clean": {
+   "macro_a": 0.8077511491210758,
+   "macro_b": 0.8210750235678732,
+   "point": -0.01332387444679739,
+   "ci_low": -0.014372901041719266,
+   "ci_high": -0.012171084401993229
+  },
+  "sacrene": {
+   "macro_a": 0.45086823279173344,
+   "macro_b": 0.4456938899710742,
+   "point": 0.005174342820659261,
+   "ci_low": 0.003012353790488498,
+   "ci_high": 0.007683871442685483
+  }
+ },
+ "tools_rule": false,
+ "sacrene_rule": true
+}
