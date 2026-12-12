@@ -250,7 +250,11 @@ without punctuation its smallest difference to the student was
 Each seed ran on the test sets once. In every seed the pair leads all
 \RoutedFasterCount{} faster tools on clean text: Table~\ref{tab:routed}
 gives the four that are more accurate than the student, and the other
-\RoutedOtherCount{} trail by at least \RoutedOtherLeadMin{} points. The
+\RoutedOtherCount{} trail by at least \RoutedOtherLeadMin{} points.
+Counting the slower tools as well, the pair is more accurate on clean
+text than all \RoutedToolsCount{} tools, with every CI above zero in all
+\RoutedAllToolsCleanSeeds{} seeds (lowest bound
+\RoutedAllToolsCleanCiLowMin{}). The
 comparison with the student uses its released thresholds, so where these
 differ from \RoutedUnpunctThr{} the difference without punctuation
 includes the change of threshold. Without punctuation, the pair leads every faster
@@ -258,7 +262,14 @@ tool by at least \RoutedCorrLeadMin{} points (CI bounds from
 \RoutedCorrCiLowMin{}). Averaged over the seeds, the pair scores
 \RoutedCleanMean{} F1 on clean text and \RoutedCorrMean{} without
 punctuation, \RoutedSatCleanDiffMean{} and \RoutedSatCorrDiffMean{}
-points against sat-3l-sm.
+points against sat-3l-sm. Of the slower SaT configurations, the pair
+is more accurate than sat-1l-sm with 8-bit weights on both kinds of
+text (\RoutedOneLCleanMin{} to \RoutedOneLCleanMax{} on clean text,
+lowest CI bound \RoutedOneLCleanCiLowMin{}; \RoutedOneLCorrMin{} to
+\RoutedOneLCorrMax{} without punctuation, lowest \RoutedOneLCorrCiLowMin{})
+and than sat-3l with 8-bit weights on clean text
+(\RoutedThreeLCleanMin{} to \RoutedThreeLCleanMax{}, lowest
+\RoutedThreeLCleanCiLowMin{}).
 
 \begin{table}[t]
 \centering
@@ -283,17 +294,19 @@ faster and more accurate than the student on clean text.}
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
 \toprule
- & 1 thread & \HwCores{} threads & Peak MiB \\
+ & 1 thr. & \HwCores{} thr. & MB & Peak MiB \\
 \midrule
-Routed pair & \RoutedSpeedOne{} & \RoutedSpeedFour{} & \RoutedRssMb{} \\
-Student & \RoutedStudentSpeedOne{} & \RoutedStudentSpeedFour{} & \RoutedStudentRssMb{} \\
+Routed pair & \RoutedSpeedOne{} & \RoutedSpeedFour{} & \RoutedSizeMb{} & \RoutedRssMb{} \\
+Student & \RoutedStudentSpeedOne{} & \RoutedStudentSpeedFour{} & \RoutedStudentSizeMb{} & \RoutedStudentRssMb{} \\
 \bottomrule
 \end{tabular}
 \caption{End-to-end characters per second of the routed pair and the
 student (released seed), timed together in one block under the protocol
-of Appendix~\ref{app:speed}, and peak resident memory.}
+of Appendix~\ref{app:speed} on 1 and \HwCores{} threads (thr.); MB: size
+of the ONNX files on disk; peak resident memory.}
 \label{tab:routed-speed}
 \end{table}
 

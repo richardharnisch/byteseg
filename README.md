@@ -75,7 +75,12 @@ seed (`docs/TEST_ACCESS.md` A14). Test results over three seeds
   | anySeg | 2 | +3.00 to +3.13 | +2.31 |
   | razdel | 1 | +2.17 to +2.42 | +0.83 |
 
+- Counting the slower tools too, it is more accurate on clean text than
+  all 14 tools in every seed (lowest CI bound +0.15, Stanza).
 - Without punctuation, every faster tool trails by at least 35.8 points.
+- It is more accurate than SaT's smallest model, `sat-1l-sm` int8, which
+  is 5.6 times slower: +2.82 to +2.94 on clean text and +2.72 to +3.24
+  without punctuation, every CI above +2.4.
 - Against the student alone it gains +2.92 to +3.45 on clean text, and
   differs by −0.19 to +0.77 without punctuation. The −0.19 (seed 1) is
   a small but significant loss.
@@ -88,7 +93,8 @@ seed (`docs/TEST_ACCESS.md` A14). Test results over three seeds
   | 1 | 111,263 | 112,199 |
   | 4 | 222,436 | 225,165 |
 
-  It holds both models in memory: peak 703 MiB against 574 MiB.
+  It holds both models in memory: peak 703 MiB against 574 MiB, and
+  135.9 MB on disk against 67.9 MB.
 
 **Speed.** End-to-end characters per second on the paper's laptop CPU
 (Intel Core i7-1195G7). The student is the fp32 seed 0; SaT is

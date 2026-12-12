@@ -66,7 +66,7 @@ def _cmp(point, ci_low, ci_high, macro_a=0.5, macro_b=0.5):
 
 
 def _tree(tmp: Path, seeds=(0, 1, 2), routed_cps=100_000.0,
-          drop_tool=None) -> Path:
+          drop_tool=None, int8_seeds=()) -> Path:
     _write(tmp / "paper/tables_config_final.json", {"config": {
         "corrupted_variant": "corrupted",
         "figures": {"pareto": {"tools": [
@@ -81,13 +81,18 @@ def _tree(tmp: Path, seeds=(0, 1, 2), routed_cps=100_000.0,
                {"chars_per_s_median": cps})
     tp = tmp / make_numbers.TIMING_PUNCT
     stu = make_numbers.STUDENT_TIMING
-    for cid, cps, rss in (
-            ("routed__final-cleanonly48k-s0__fp32__t1", routed_cps, 720_000),
-            ("routed__final-cleanonly48k-s0__fp32__t4", 200_000.0, 720_000),
-            (f"{stu}__t1", 101_000.0, 588_000),
-            (f"{stu}__t4", 202_000.0, 588_000)):
+    routed_info = {"models": {"clean": {"onnx_size_mb": 67.9},
+                              "unpunct": {"onnx_size_mb": 68.04}}}
+    for cid, cps, rss, info in (
+            ("routed__final-cleanonly48k-s0__fp32__t1", routed_cps, 720_000,
+             routed_info),
+            ("routed__final-cleanonly48k-s0__fp32__t4", 200_000.0, 720_000,
+             routed_info),
+            (f"{stu}__t1", 101_000.0, 588_000, {"onnx_size_mb": 67.94}),
+            (f"{stu}__t4", 202_000.0, 588_000, {"onnx_size_mb": 67.94})):
         _write(tp / f"{cid}.json",
-               {"chars_per_s_median": cps, "peak_rss_kb": rss})
+               {"chars_per_s_median": cps, "peak_rss_kb": rss,
+                "model_info": info})
     for s in seeds:
         n = f"final-cleanonly48k-s{s}"
         rows = [{"tool": sid, "n_langs": NLANGS[sid],
@@ -105,6 +110,16 @@ def _tree(tmp: Path, seeds=(0, 1, 2), routed_cps=100_000.0,
         _write(tmp / make_numbers.FINAL_COMPARE_DIR
                / f"{n}__vs__current_student.json",
                {"variants": {"clean": _cmp(*c), "corrupted": _cmp(*k)}})
+        if s in int8_seeds:
+            for cfg, (cp, kp) in (("sat-1l-sm_int8pc", (0.03, 0.02)),
+                                  ("sat-3l_int8pc", (0.005, -0.12))):
+                d = 0.001 * s      # seed s shifts every point by +0.1 s
+                _write(tmp / make_numbers.FINAL_COMPARE_DIR
+                       / f"{n}__vs__{cfg}.json",
+                       {"variants": {
+                           "clean": _cmp(cp + d, cp + d - 0.002, cp + d + 0.002),
+                           "corrupted": _cmp(kp + d, kp + d - 0.003,
+                                             kp + d + 0.003)}})
     return tmp
 
 
@@ -132,6 +147,11 @@ def test_three_seeds_values(tmp_path):
     assert v["RoutedFourLeadMin"] == "$-$0.20"
     assert v["RoutedFourLeadMax"] == "$+$6.00"
     assert v["RoutedFourCiLowMin"] == "$-$1.10"
+    # all five gate tools: seed 0 UDPipe -0.06, seed 1 UDPipe exactly 0.00
+    # (not > 0), seed 2 anySeg -0.011 -> no seed clears every tool
+    assert v["RoutedToolsCount"] == "5"
+    assert v["RoutedAllToolsCleanSeeds"] == "0"
+    assert v["RoutedAllToolsCleanCiLowMin"] == "$-$6.00"
     assert "RoutedOtherLeadMin" not in v   # no other faster tool here
     assert v["RoutedPunktLeadMin"] == "$+$1.30"
     assert v["RoutedPunktLeadMax"] == "$+$1.50"
@@ -159,6 +179,8 @@ def test_three_seeds_values(tmp_path):
     assert v["RouterCostPctOne"] == "1.0"
     assert v["RouterCostPctFour"] == "1.0"
     assert v["RoutedRssMb"] == "703"
+    assert v["RoutedSizeMb"] == "135.9"         # 67.9 + 68.04
+    assert v["RoutedStudentSizeMb"] == "67.9"
     assert v["RoutedStudentRssMb"] == "574"
 
 
@@ -259,3 +281,18 @@ def test_dev_macros_without_upper_min(tmp_path):
 def test_dev_macros_unequal_thresholds_raise(tmp_path):
     with pytest.raises(ValueError, match="thresholds differ"):
         make_numbers.routed_dev_macros(_dev_tree(tmp_path, bad_thr_seed="2"))
+
+
+def test_int8_sat_compares_all_seeds_or_none(tmp_path):
+    """Routed{OneL,ThreeL}* appear only when every seed has the compare."""
+    v = _values(_tree(tmp_path / "all", int8_seeds=(0, 1, 2)))
+    assert v["RoutedOneLCleanMin"] == "$+$3.00"
+    assert v["RoutedOneLCleanMax"] == "$+$3.20"
+    assert v["RoutedOneLCleanCiLowMin"] == "$+$2.80"
+    assert v["RoutedOneLCorrMin"] == "$+$2.00"
+    assert v["RoutedOneLCorrCiLowMin"] == "$+$1.70"
+    assert v["RoutedThreeLCleanMin"] == "$+$0.50"
+    assert v["RoutedThreeLCorrMax"] == "$-$11.80"
+    part = _values(_tree(tmp_path / "part", int8_seeds=(0, 1)))
+    assert not any(k.startswith(("RoutedOneL", "RoutedThreeL")) for k in part)
+    assert "RoutedSpeedOne" in part     # the rest is unaffected

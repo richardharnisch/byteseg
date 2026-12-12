@@ -64,8 +64,16 @@ text, each tool is compared on the languages it supports:
 | razdel | 1 | +2.33 [+0.99, +3.77] |
 | the other five | 55 to 81 | at least +14.0 |
 
+Counting the slower tools as well, this system is more accurate on clean
+text than all 14 tools, every CI above zero (the closest is Stanza, +0.43
+[+0.15, +0.70]).
+
 Without punctuation, every faster tool trails by at least 35.8 points.
-The more accurate systems are all slower: SaT and nnsplit.
+The more accurate systems are all slower: SaT `sat-3l-sm` on both kinds
+of text, and `sat-3l` and nnsplit without punctuation. SaT's smallest
+model, `sat-1l-sm` with 8-bit weights, is 5.6 times slower and less
+accurate on both: +2.94 [+2.78, +3.12] on clean text and +3.24 [+2.96,
++3.54] without punctuation.
 
 Speed, end to end, on an Intel Core i7-1195G7
 (`results/speed2/timing_punct/`), timed in one block with the student
@@ -77,7 +85,7 @@ alone:
 | 4 | 222,436 | 225,165 |
 
 Peak memory is 703 MiB, against 574 MiB for one model, because both
-models are loaded.
+models are loaded. The two models take 135.9 MB on disk (67.9 MB each).
 
 ## Licence
 

@@ -813,6 +813,15 @@ def routed_macros(root: Path) -> list[Macro]:
            for k, d in td.items()}
     rss = {k: float(_field(td[k], "peak_rss_kb", tim[k], k)) for k in
            ("r1", "s1")}
+    # model size on disk: the routed system loads both models' model.onnx
+    r_models = (_field(td["r1"], "model_info", tim["r1"], "r1")
+                .get("models") or {})
+    if sorted(r_models) != ["clean", "unpunct"]:
+        raise ValueError(f"routed: {tim['r1']} model_info.models has "
+                         f"{sorted(r_models)}, expected clean and unpunct")
+    size_r = sum(float(m["onnx_size_mb"]) for m in r_models.values())
+    size_s = float(_field(td["s1"], "model_info", tim["s1"], "s1")
+                   ["onnx_size_mb"])
     config = _pareto_cfg(root)
     fig = (config.get("figures") or {}).get("pareto")
     if not fig:
@@ -910,6 +919,25 @@ def routed_macros(root: Path) -> list[Macro]:
               "min over Punkt, senter, anySeg, razdel and the seeds of "
               "clean.ci_low x 100" + also, topic),
     ]
+    # every tool of the gate (faster or not) on clean text
+    tool_sets = {frozenset(g) for g in gates}
+    if len(tool_sets) != 1:
+        raise ValueError("routed: the seeds' tools gates cover different "
+                         "tools")
+    all_tools = sorted(next(iter(tool_sets)))
+    out += [
+        Macro("RoutedToolsCount", str(len(all_tools)), gsrc,
+              "rows of the tools gate (the same tools in every seed)" + also,
+              topic),
+        Macro("RoutedAllToolsCleanSeeds",
+              str(sum(all(g[t]["clean"]["ci_low"] > 0 for t in all_tools)
+                      for g in gates)), gsrc,
+              "seeds in which every tool has clean.ci_low > 0" + also, topic),
+        Macro("RoutedAllToolsCleanCiLowMin",
+              fmt_signed(min(over("clean", "ci_low", all_tools))), gsrc,
+              "min over every tool and the seeds of clean.ci_low x 100"
+              + also, topic),
+    ]
     others = [t for t in faster if t not in named]
     if others:
         out += [
@@ -967,6 +995,29 @@ def routed_macros(root: Path) -> list[Macro]:
               f"mean over the seeds of variants.{corr}.point x 100"
               + sat_also, topic),
     ]
+    # the slower SaT int8 configurations of the frontier (all seeds or none)
+    for word, cfg_id in (("OneL", "sat-1l-sm_int8pc"),
+                         ("ThreeL", "sat-3l_int8pc")):
+        rels = [FINAL_COMPARE_DIR / f"{n}__vs__{cfg_id}.json" for n in names]
+        if not all((root / r).is_file() for r in rels):
+            print(f"routed: vs {cfg_id} not run for every seed; no "
+                  f"Routed{word}* macros", file=sys.stderr)
+            continue
+        docs = [_read_json(root / r)["variants"] for r in rels]
+        src = str(rels[0])
+        for vword, var in (("Clean", "clean"), ("Corr", corr)):
+            pts = col(docs, var, "point")
+            out += [
+                Macro(f"Routed{word}{vword}Min", fmt_signed(min(pts)), src,
+                      f"min over the seeds of variants.{var}.point x 100 "
+                      f"(routed minus {cfg_id})" + sat_also, topic),
+                Macro(f"Routed{word}{vword}Max", fmt_signed(max(pts)), src,
+                      "max of the same" + sat_also, topic),
+                Macro(f"Routed{word}{vword}CiLowMin",
+                      fmt_signed(min(col(docs, var, "ci_low"))), src,
+                      f"min over the seeds of variants.{var}.ci_low x 100"
+                      + sat_also, topic),
+            ]
     for word, var in (("Clean", "clean"), ("Corr", corr)):
         pts = col(stu, var, "point")
         out += [
@@ -1008,6 +1059,10 @@ def routed_macros(root: Path) -> list[Macro]:
               str(tim["r1"]), "peak_rss_kb / 1024", topic),
         Macro("RoutedStudentRssMb", str(int(round(rss["s1"] / 1024.0))),
               str(tim["s1"]), "peak_rss_kb / 1024", topic),
+        Macro("RoutedSizeMb", fmt_fixed(size_r, 1), str(tim["r1"]),
+              "sum of model_info.models.{clean,unpunct}.onnx_size_mb", topic),
+        Macro("RoutedStudentSizeMb", fmt_fixed(size_s, 1), str(tim["s1"]),
+              "model_info.onnx_size_mb", topic),
     ]
     return out
 

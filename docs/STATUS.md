@@ -100,6 +100,12 @@ reproduction is not reproducible (D44).
     set).
 - **Against SaT:** means of 85.15 clean and 45.08 corrupted, −6.32 and
   −20.25 against sat-3l-sm (the student: 82.03 and 44.72).
+  - `sat-1l-sm` int8 (5.6 times slower): the pair leads on both, clean
+    +2.82 to +2.94 and corrupted +2.72 to +3.24, every CI ≥ +2.44.
+  - `sat-3l` int8: clean +0.44 to +0.57.
+  - Compare files added 12 Dec 01:56 from committed cells only.
+- **All 14 tools on clean**, slower ones included: the pair leads each
+  in every seed with CI low > 0. The closest is Stanza, +0.43 [+0.15].
 - **Paper** (`3663495f`):
   - Abstract, intro, results, conclusion and limitations report the pair.
   - New Appendix G with Tables 7 and 8 (speed on one and four threads).
@@ -835,11 +841,3 @@ choices use dev data. Outcome D13.
 
 Vibe (Mistral) allowance spend for December 2026: USD 143.07, under the
 monthly cap of USD 200 (stop rule: no new runs at the cap; ask the owner).
-The total is the sum of the runs' `export.json` costs. The 12 December
-runs:
-- probe-1211, a CLI check after the Hermes delegate route returned 402:
-  USD 0.001.
-- Reviews of the routed-pair additions: r5glm USD 0.60 and r5mistral
-  USD 0.34, filed as `docs/reviews/paper/2026-12-12_P5_routed_*.md`.
-- The confirmation round: r6glm USD 0.70 and r6mistral USD 0.35, filed
-  as `docs/reviews/paper/2026-12-12_P6_routed_confirm_*.md`.
