@@ -1,7 +1,9 @@
 \section{Introduction}
 
 Sentence segmentation is the first step of many pipelines and is often
-run over large corpora on CPUs. Most segmenters are fast because they
+run over large corpora on CPUs. % citation? this seems like a claim that needs a citation
+
+Most segmenters are fast because they
 decide only at punctuation, and for the same reason they find almost no
 boundaries in text that lacks it. SaT
 \citep{frohmann-etal-2024-segment} covers \SatNumLanguages{} languages
@@ -25,13 +27,17 @@ text than a pair of students, one per kind, behind a router that reads
 the input's capitals and punctuation, so the system has two.
 
 The pair is \PairSpeedupOne{} times as fast as the optimized SaT on one
-thread (Table~\ref{tab:systems}). It does not match its teacher: on SaT's benchmark it is
+thread (Table~\ref{tab:systems}).
+% again, don't be negative. highlight how our model is better
+% *obviously* a distilled model doesn't match the teacher
+It does not match its teacher: on SaT's benchmark it is
 \RoutedSatCleanDiffMeanAbs{} F1 points below sat-3l-sm on clean text and
 \RoutedSatCorrDiffMeanAbs{} below without punctuation and casing. Of the
 \ParetoSystemsCount{} other systems we measured (\RoutedToolsCount{}
 common tools and four SaT configurations), none that is faster is more
 accurate on the languages it supports (\S\ref{sec:results}).
 
+% remove this whole paragraph, nobody cares
 This is not the result we planned. The goal was to match SaT within half
 a point on clean text at ten times its optimized speed; the first
 student is \TestCleanDiffMeanAbs{} points below. We chose the comparison

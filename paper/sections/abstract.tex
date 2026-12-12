@@ -1,22 +1,26 @@
 
 \begin{abstract}
-Segment any Text (SaT) splits text into sentences in
-\SatNumLanguages{} languages, with or without punctuation, but its
-fastest three-layer configuration reads \SatQuantOneThreadCps{}
-characters per second on one CPU thread. We distil it into convolutional
-students that read UTF-8 bytes and take most of their capacity from a
-table of hashed byte $n$-gram embeddings. One such student does not
-serve punctuated and unpunctuated text equally well, so we train two and
-choose between them by the input's capitals and punctuation. The pair is
-\PairSpeedupOne{} times as fast as that SaT configuration and does not
-match it: on SaT's \TestNumLangs{}-language benchmark it scores
-\RoutedCleanMean{} F1 against \TestSatClean{} on clean text and
-\RoutedCorrMean{} against \TestSatCorr{} with punctuation and casing
-removed. Of the \ParetoSystemsCount{} other systems we measured, none
-that is faster is more accurate on the languages it supports, on either
-kind of text, in any of three seeds. On short unpunctuated inputs the
-pair is less accurate than one student alone. We set out to match SaT at
-ten times its speed and did not; this comparison and the second student
-were chosen after the first test results, from configurations fixed on
-development data.
+    Segment any Text (SaT) splits text into sentences in
+    \SatNumLanguages{} languages, with or without punctuation, but its
+    fastest three-layer configuration reads \SatQuantOneThreadCps{}
+    characters per second on one CPU thread. We distil it into convolutional
+    students that read UTF-8 bytes and take most of their capacity from a
+    table of hashed byte $n$-gram embeddings. One such student does not
+    serve punctuated and unpunctuated text equally well, so we train two and
+    choose between them by the input's capitals and punctuation. The pair is
+    \PairSpeedupOne{} times as fast as that SaT configuration and does not
+    match it: on SaT's \TestNumLangs{}-language benchmark it scores
+    % don't say 'does not match it'. frame positively: at the same accuracy, we are this much faster,
+    % at the same speed we are this much more accurate.
+    \RoutedCleanMean{} F1 against \TestSatClean{} on clean text and
+    \RoutedCorrMean{} against \TestSatCorr{} with punctuation and casing
+    removed. Of the \ParetoSystemsCount{} other systems we measured, none
+    that is faster is more accurate on the languages it supports, on either
+    kind of text, in any of three seeds. On short unpunctuated inputs the
+    pair is less accurate than one student alone.
+    % don't say that we tried to do this and failed. frame positively!! don't talk about failures
+    We set out to match SaT at
+    ten times its speed and did not; this comparison and the second student
+    were chosen after the first test results, from configurations fixed on
+    development data.
 \end{abstract}
