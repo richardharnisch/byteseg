@@ -387,88 +387,89 @@
    },
    "ablations": {
     "reference": {
-     "label": "byte student without the table",
+     "label": "byte student without the hashed table (B)",
      "compare": "byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json"
     },
     "rows": [
      {
-      "label": "+ hashed n-gram table (T), vs. first row",
+      "label": "with the hashed table (T), against B",
       "compare": "byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "larger teacher (sat-12l-sm), vs. first row",
+      "label": "B with sat-12l-sm as the teacher, against B",
       "compare": "byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "wider network (width 120; W), vs. first row",
+      "label": "B at width 120 instead of 96 (W), against B",
       "compare": "byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "11 blocks instead of 7, vs. W",
+      "label": "11 blocks of width 96 instead of 7 of width 120, against W",
       "compare": "abl-deep__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-deep__vs__byte-w120-t3l-d35.json"
      },
      {
-      "label": "second seed, vs. first row",
+      "label": "B, second seed, against B",
       "compare": "rep-base-s1__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-base-s1__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "third seed, vs. first row",
+      "label": "B, third seed, against B",
       "compare": "rep-base-s2__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-base-s2__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "+ table, second seed, vs. second seed",
+      "label": "T, second seed, against B of that seed",
       "compare": "rep-hash-s1__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-hash-s1__vs__rep-base-s1.json"
      },
      {
-      "label": "+ table, third seed, vs. third seed",
+      "label": "T, third seed, against B of that seed",
       "compare": "rep-hash-s2__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-hash-s2__vs__rep-base-s2.json"
      },
      {
-      "label": "table twice as large, vs. T",
+      "label": "T with a table twice as large, against T",
       "compare": "byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "clean views only, vs. T",
+      "label": "T trained on clean views only, against T",
       "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "25% of the training text, vs. T",
+      "label": "T on 25% of the training text, against T",
       "compare": "abl-data25v__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-data25v__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "50% of the training text, vs. T",
+      "label": "T on 50% of the training text, against T",
       "compare": "abl-data50v__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-data50v__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "0/1 teacher targets, vs. T",
+      "label": "T with 0/1 instead of soft teacher targets, against T",
       "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "81 training languages (S), vs. T",
+      "label": "T trained on all benchmark languages (general student, seed 0; G), against T",
       "compare": "p2-hash-t3l-s0-dev20__vs__sat-3l-sm_fp32.json",
       "compare_reference": "p2-hash-t3l-s0-dev20__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "8-bit weights, vs. S",
+      "label": "G with 8-bit weights, against G",
       "compare": "p2-hash-t3l-s0-int8__vs__sat-3l-sm_fp32.json",
       "compare_reference": "p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json"
      }
     ],
     "split": "dev",
-    "corrupted_variant": "sacrene"
+    "corrupted_variant": "sacrene",
+    "wide": true
    },
    "repro": {
     "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",

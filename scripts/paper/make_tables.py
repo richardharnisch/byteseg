@@ -1613,13 +1613,16 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
             d_cells = [fmt_diff(clean - ref_clean), fmt_diff(corr - ref_corr)]
         rows.append((row["label"], clean, corr, d_cells[0], d_cells[1],
                      partial))
+    # 'wide': a full-width table (long row labels); default one column
+    env = "table*" if cfg.get("wide") else "table"
+    width = "\\textwidth" if cfg.get("wide") else "\\columnwidth"
     out = [
         _header("ablations", inputs),
-        "\\begin{table}[t]",
+        f"\\begin{{{env}}}[t]",
         "\\centering",
         "\\small",
         # shrinks only when wider than the column (10 Dec: 52pt too wide)
-        "\\begin{adjustbox}{max width=\\columnwidth}",
+        f"\\begin{{adjustbox}}{{max width={width}}}",
         "\\begin{tabular}{lrrrr}",
         "\\toprule",
         "Configuration & Clean & No punct. & $\\Delta$ clean & "
@@ -1651,15 +1654,14 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         + fmt_int(n_ref)
         + " languages: macro F1 of each configuration on clean text and "
         "without punctuation and casing, and its paired difference to the "
-        "configuration named in its row (to the first row where none is "
-        "named) with the 95\\% confidence interval; negative differences "
-        "are worse. Each student is scored at the threshold chosen for it "
+        "configuration named in its row, with the 95\\% confidence "
+        "interval; negative differences are worse. Each student is scored at the threshold chosen for it "
         "by the rule of \\S\\ref{sec:setup}." + ci_sentence
         + (" A dagger marks a comparison over a subset of the languages."
            if any_partial else "")
         + "}",
         "\\label{tab:ablations}",
-        "\\end{table}",
+        f"\\end{{{env}}}",
         "",
     ]
     return "\n".join(out)

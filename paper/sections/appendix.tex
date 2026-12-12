@@ -214,13 +214,13 @@ news and Wikipedia text and NNSplit on undocumented corpora.
 
 Table~\ref{tab:ablations} lists the development comparisons of
 \S\ref{sec:analysis} on the \DevNumLangs{} first-round languages. The
-clean-views-only student in it is scored at a threshold chosen for both
-kinds of text, which favours a low threshold; Table~\ref{tab:specialists}
-scores the clean-only students of the final round at a threshold for
-clean text. With \AblDeepBlocks{} blocks of width \AblDeepWidth{}
-instead of \WideBlocks{} of width \WideWidth{} (\AblDeepMacPct\%
-computation, no table), F1 changes by \AblDeepClean{} and
-\AblDeepNoisy{} points.
+student trained on clean views only is scored there at a threshold
+chosen for both kinds of text, which favours a low threshold;
+Table~\ref{tab:specialists} scores the clean-only students of the final
+round at a threshold for clean text. Depth helps a student without the
+table: \AblDeepBlocks{} blocks of width \AblDeepWidth{} instead of
+\WideBlocks{} of width \WideWidth{}, at \AblDeepMacPct\% computation,
+change F1 by \AblDeepClean{} and \AblDeepNoisy{} points.
 \input{tables/ablations}
 
 \paragraph{What did not work.}

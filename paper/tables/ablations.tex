@@ -35,34 +35,34 @@
 %   results/phase1/g1/p2-hash-t3l-s0-int8__vs__sat-3l-sm_fp32.json  sha256=b0ade586682c13166109f8a397c06078adcdfff2eb34ae637fa74090bcfc0e34
 %   results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json  sha256=0e191c41b960e90b53a23496001db98d66a782c52dbfe193ea94a74f04d25863
 % ===========================================================================
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrr}
 \toprule
 Configuration & Clean & No punct. & $\Delta$ clean & $\Delta$ no punct. \\
 \midrule
-\emph{byte student without the table} & 81.08 & 36.58 & -- & -- \\
+\emph{byte student without the hashed table (B)} & 81.08 & 36.58 & -- & -- \\
 \midrule
-+ hashed n-gram table (T), vs. first row & 85.04 & 52.92 & $+3.96\, [+3.70, +4.22]$ & $+16.34\, [+15.92, +16.87]$ \\
-larger teacher (sat-12l-sm), vs. first row & 81.38 & 36.43 & $+0.30\, [+0.18, +0.43]$ & $-0.15\, [-0.39, +0.10]$ \\
-wider network (width 120; W), vs. first row & 80.86 & 39.00 & $-0.22\, [-0.41, -0.03]$ & $+2.42\, [+2.10, +2.74]$ \\
-11 blocks instead of 7, vs. W & 82.89 & 39.37 & $+2.03\, [+1.82, +2.24]$ & $+0.37\, [+0.03, +0.72]$ \\
-second seed, vs. first row & 80.24 & 36.67 & $-0.84\, [-1.05, -0.62]$ & $+0.08\, [-0.29, +0.42]$ \\
-third seed, vs. first row & 81.26 & 36.04 & $+0.18\, [-0.05, +0.39]$ & $-0.54\, [-0.95, -0.20]$ \\
-+ table, second seed, vs. second seed & 84.77 & 51.79 & $+4.53\, [+4.25, +4.82]$ & $+15.13\, [+14.70, +15.67]$ \\
-+ table, third seed, vs. third seed & 84.97 & 52.76 & $+3.71\, [+3.45, +3.98]$ & $+16.72\, [+16.29, +17.33]$ \\
-table twice as large, vs. T & 85.25 & 53.22 & $+0.21\, [+0.04, +0.37]$ & $+0.29\, [-0.02, +0.59]$ \\
-clean views only, vs. T & 84.60 & 20.62 & $-0.44\, [-0.68, -0.25]$ & $-32.30\, [-33.06, -31.84]$ \\
-25\% of the training text, vs. T & 83.37 & 47.05 & $-1.68\, [-1.88, -1.50]$ & $-5.87\, [-6.28, -5.52]$ \\
-50\% of the training text, vs. T & 84.53 & 49.81 & $-0.52\, [-0.69, -0.36]$ & $-3.12\, [-3.48, -2.79]$ \\
-0/1 teacher targets, vs. T & 85.00 & 53.03 & $-0.04\, [-0.12, +0.03]$ & $+0.11\, [-0.02, +0.26]$ \\
-81 training languages (S), vs. T & 83.45 & 48.71 & $-1.60\, [-1.78, -1.39]$ & $-4.21\, [-4.57, -3.86]$ \\
-8-bit weights, vs. S & 83.40 & 48.67 & $-0.04\, [-0.08, -0.01]$ & $-0.04\, [-0.10, +0.02]$ \\
+with the hashed table (T), against B & 85.04 & 52.92 & $+3.96\, [+3.70, +4.22]$ & $+16.34\, [+15.92, +16.87]$ \\
+B with sat-12l-sm as the teacher, against B & 81.38 & 36.43 & $+0.30\, [+0.18, +0.43]$ & $-0.15\, [-0.39, +0.10]$ \\
+B at width 120 instead of 96 (W), against B & 80.86 & 39.00 & $-0.22\, [-0.41, -0.03]$ & $+2.42\, [+2.10, +2.74]$ \\
+11 blocks of width 96 instead of 7 of width 120, against W & 82.89 & 39.37 & $+2.03\, [+1.82, +2.24]$ & $+0.37\, [+0.03, +0.72]$ \\
+B, second seed, against B & 80.24 & 36.67 & $-0.84\, [-1.05, -0.62]$ & $+0.08\, [-0.29, +0.42]$ \\
+B, third seed, against B & 81.26 & 36.04 & $+0.18\, [-0.05, +0.39]$ & $-0.54\, [-0.95, -0.20]$ \\
+T, second seed, against B of that seed & 84.77 & 51.79 & $+4.53\, [+4.25, +4.82]$ & $+15.13\, [+14.70, +15.67]$ \\
+T, third seed, against B of that seed & 84.97 & 52.76 & $+3.71\, [+3.45, +3.98]$ & $+16.72\, [+16.29, +17.33]$ \\
+T with a table twice as large, against T & 85.25 & 53.22 & $+0.21\, [+0.04, +0.37]$ & $+0.29\, [-0.02, +0.59]$ \\
+T trained on clean views only, against T & 84.60 & 20.62 & $-0.44\, [-0.68, -0.25]$ & $-32.30\, [-33.06, -31.84]$ \\
+T on 25\% of the training text, against T & 83.37 & 47.05 & $-1.68\, [-1.88, -1.50]$ & $-5.87\, [-6.28, -5.52]$ \\
+T on 50\% of the training text, against T & 84.53 & 49.81 & $-0.52\, [-0.69, -0.36]$ & $-3.12\, [-3.48, -2.79]$ \\
+T with 0/1 instead of soft teacher targets, against T & 85.00 & 53.03 & $-0.04\, [-0.12, +0.03]$ & $+0.11\, [-0.02, +0.26]$ \\
+T trained on all benchmark languages (general student, seed 0; G), against T & 83.45 & 48.71 & $-1.60\, [-1.78, -1.39]$ & $-4.21\, [-4.57, -3.86]$ \\
+G with 8-bit weights, against G & 83.40 & 48.67 & $-0.04\, [-0.08, -0.01]$ & $-0.04\, [-0.10, +0.02]$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Ablations on the development sets of 20 languages: macro F1 of each configuration on clean text and without punctuation and casing, and its paired difference to the configuration named in its row (to the first row where none is named) with the 95\% confidence interval; negative differences are worse. Each student is scored at the threshold chosen for it by the rule of \S\ref{sec:setup}.}
+\caption{Ablations on the development sets of 20 languages: macro F1 of each configuration on clean text and without punctuation and casing, and its paired difference to the configuration named in its row, with the 95\% confidence interval; negative differences are worse. Each student is scored at the threshold chosen for it by the rule of \S\ref{sec:setup}.}
 \label{tab:ablations}
-\end{table}
+\end{table*}

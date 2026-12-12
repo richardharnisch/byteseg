@@ -3,7 +3,7 @@ literal	file	reason	source
 95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 8	paper/sections/analysis.tex	8-bit weights (int8 ONNX export; configuration constant)	scripts/speed2/run_timing.py (precision of the timed subword student)
 2	paper/sections/appendix.tex	part of the dataset name "FineWeb-2" (dataset name)	external: HuggingFaceFW/fineweb-2; also results/corpus/config_sizes.json (fw2 metadata)
-256	paper/sections/appendix.tex	SaT stride of the optimized pipeline and of teacher labelling (protocol constant)	scripts/speed2/run_timing.py (stride grid); scripts/student/phase1_label.py --stride default
+256	paper/sections/appendix.tex	SaT stride of the optimized pipeline and of teacher labelling (protocol constant); width of the subword student s1_4L_d256_w128 (configuration constant)	scripts/speed2/run_timing.py (stride grid); scripts/student/phase1_label.py --stride default; src/microsplit/students.py S1_CONFIGS
 2.13	paper/sections/appendix.tex	Universal Dependencies release "(v2.13)" (dataset version)	results/sateval/SATEVAL.md section 1 (UD treebanks v2.13)
 10	paper/sections/appendix.tex	decontamination rule constant: shortest exact-sentence candidate, 10 characters	src/microsplit/corpus.py EXACT_SENT_MIN_CHARS_NOWS = 10
 13	paper/sections/appendix.tex	decontamination n-gram size: word 13-grams and character 13-grams (dataset/rule constant)	src/microsplit/corpus.py NGRAM_N (line 779)
