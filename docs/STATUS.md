@@ -802,5 +802,11 @@ choices use dev data. Outcome D13.
 
 ## Spend
 
-Vibe (Mistral) allowance spend for December 2026: USD 141.07, under the
+Vibe (Mistral) allowance spend for December 2026: USD 142.02, under the
 monthly cap of USD 200 (stop rule: no new runs at the cap; ask the owner).
+The total is the sum of the runs' `export.json` costs. The 12 December
+runs:
+- probe-1211, a CLI check after the Hermes delegate route returned 402:
+  USD 0.001.
+- Reviews of the routed-pair additions: r5glm USD 0.60 and r5mistral
+  USD 0.34, filed as `docs/reviews/paper/2026-12-12_P5_routed_*.md`.

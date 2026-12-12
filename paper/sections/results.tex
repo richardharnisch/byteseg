@@ -42,12 +42,12 @@ every seed (\TestToolsBeatCleanComparable{} of the
 (Table~\ref{tab:secondary}).
 
 \paragraph{A second student for clean text.}
-A student trained only on clean text, to which a router sends every
-punctuated or cased input (Appendix~\ref{app:routed}), closes this gap:
-the pair leads each of these tools in every seed by
-\RoutedPunktLeadMin{} to \RoutedAnysegLeadMax{} points, every CI at or
-above \RoutedCleanCiLowMin{} (Table~\ref{tab:routed}). Against the
+A student trained only on clean text, to which a router sends input with
+enough punctuation or any capitals (Appendix~\ref{app:routed}), closes
+this gap: the pair leads each of them in every seed by
+\RoutedFourLeadMin{} to \RoutedFourLeadMax{} points, every CI at or above
+\RoutedCleanCiLowMin{} (Table~\ref{tab:routed}). Against the released
 student it gains \RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{}
 points on clean text and differs by \RoutedVsStudentCorrMin{} to
-\RoutedVsStudentCorrMax{} without punctuation, at
-\RouterCostPctOne{}\% lower speed.
+\RoutedVsStudentCorrMax{} without punctuation, and is
+\RouterCostPctOne{}\% slower timed with it.

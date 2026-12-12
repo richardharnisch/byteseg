@@ -894,6 +894,29 @@ def routed_macros(root: Path) -> list[Macro]:
               "min over the faster tools and the seeds of corrupted.ci_low "
               "x 100" + also, topic),
     ]
+    named = [sid for _, sid in ROUTED_NAMED_TOOLS]
+    if any(sid not in g for g in gates for sid in named):
+        raise ValueError("routed: a seed's tools gate lacks a named tool")
+    out += [
+        Macro("RoutedFourLeadMin",
+              fmt_signed(min(over("clean", "point", named))), gsrc,
+              "min over Punkt, senter, anySeg, razdel and the seeds of "
+              "clean.point x 100" + also, topic),
+        Macro("RoutedFourLeadMax",
+              fmt_signed(max(over("clean", "point", named))), gsrc,
+              "max of the same" + also, topic),
+    ]
+    others = [t for t in faster if t not in named]
+    if others:
+        out += [
+            Macro("RoutedOtherLeadMin",
+                  fmt_signed(min(over("clean", "point", others))), gsrc,
+                  "min over the other faster tools and the seeds of "
+                  "clean.point x 100" + also, topic),
+            Macro("RoutedOtherCount", str(len(others)), gsrc,
+                  "faster tools other than Punkt, senter, anySeg, razdel",
+                  topic),
+        ]
     for word, sid in ROUTED_NAMED_TOOLS:
         if any(sid not in g for g in gates):
             raise ValueError(f"routed: a seed's tools gate has no row for "
@@ -1016,7 +1039,16 @@ def routed_dev_macros(root: Path) -> list[Macro]:
     router = _field(rj, "router", ROUTED_JSON_S0, "routed.json")
     if router.get("kind") != "punct_density":
         raise ValueError(f"{ROUTED_JSON_S0}: router kind {router.get('kind')!r}")
-    clean_thr = float(rj["models"]["clean"]["threshold"])
+    thr = {}
+    for s in ("0", "1", "2"):
+        p = root / str(ROUTED_JSON_S0).replace("-s0/", f"-s{s}/")
+        m = _read_json(p)["models"]
+        thr[s] = (float(m["clean"]["threshold"]),
+                  float(m["unpunct"]["threshold"]))
+    if len(set(thr.values())) != 1:
+        raise ValueError(f"routed: the seeds' thresholds differ {thr}; the "
+                         "paper states one clean and one unpunct threshold")
+    clean_thr, unpunct_thr = thr["0"]
     leads = [v for s in seeds.values()
              for v in s["facts"]["leads"].values()]
     src, rsrc = str(ROUTED_FINAL_CONFIG), str(ROUTED_JSON_S0)
@@ -1025,7 +1057,11 @@ def routed_dev_macros(root: Path) -> list[Macro]:
               rsrc, "router.cutoff x 100 (share of sentence-final "
               "punctuation among non-whitespace characters, percent)", topic),
         Macro("RoutedCleanThr", fmt_fixed(clean_thr, 2), rsrc,
-              "models.clean.threshold", topic),
+              "models.clean.threshold (equal in the three seeds' routed.json)",
+              topic),
+        Macro("RoutedUnpunctThr", fmt_fixed(unpunct_thr, 2), rsrc,
+              "models.unpunct.threshold (equal in the three seeds' "
+              "routed.json)", topic),
         Macro("RoutedDevToolsCount", str(len(seeds["0"]["facts"]["leads"])),
               src, "faster tools in seed 0's gate (seeds.0.facts.leads)",
               topic),

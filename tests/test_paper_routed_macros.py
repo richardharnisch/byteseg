@@ -128,6 +128,10 @@ def test_three_seeds_values(tmp_path):
     assert v["RoutedCleanCiLowMin"] == "$-$1.10"
     assert v["RoutedCorrLeadMin"] == "$+$30.00"
     assert v["RoutedCorrCiLowMin"] == "$+$25.00"
+    # over the four named tools: anySeg seed 2 -0.20 .. razdel seed 0 +6.00
+    assert v["RoutedFourLeadMin"] == "$-$0.20"
+    assert v["RoutedFourLeadMax"] == "$+$6.00"
+    assert "RoutedOtherLeadMin" not in v   # no other faster tool here
     assert v["RoutedPunktLeadMin"] == "$+$1.30"
     assert v["RoutedPunktLeadMax"] == "$+$1.50"
     assert v["RoutedPunktCiLowMin"] == "$+$1.00"
@@ -197,13 +201,15 @@ def test_tie_does_not_break_the_frontier(tmp_path):
 
 # ------------------------------------------------- routed_dev_macros
 def _dev_tree(tmp: Path, rule="PASS", name="final-cleanonly48k",
-              upper=0.001) -> Path:
+              upper=0.001, bad_thr_seed=None) -> Path:
     router = {"kind": "punct_density", "cutoff": 0.013}
     if upper is not None:
         router["upper_min"] = upper
-    _write(tmp / make_numbers.ROUTED_JSON_S0,
-           {"router": router, "models": {"clean": {"threshold": 0.3},
-                                         "unpunct": {"threshold": 0.15}}})
+    for s in ("0", "1", "2"):
+        rel = str(make_numbers.ROUTED_JSON_S0).replace("-s0/", f"-s{s}/")
+        _write(tmp / rel, {"router": router, "models": {
+            "clean": {"threshold": 0.3},
+            "unpunct": {"threshold": 0.15 if s != bad_thr_seed else 0.2}}})
 
     def seed(lead_any, ci_any, sac):
         return {"facts": {"sacrene_point": sac, "leads": {
@@ -223,6 +229,7 @@ def test_dev_macros_values(tmp_path):
     assert v["RouterCutoffPct"] == "1.3"
     assert v["RouterUpperMinPct"] == "0.1"
     assert v["RoutedCleanThr"] == "0.30"
+    assert v["RoutedUnpunctThr"] == "0.15"
     assert v["RoutedDevToolsCount"] == "4"
     assert v["RoutedDevLeadMin"] == "$+$0.95"
     assert v["RoutedDevCiLowMin"] == "$+$0.05"
@@ -246,3 +253,8 @@ def test_dev_macros_without_upper_min(tmp_path):
     names = {m.name for m in make_numbers.routed_dev_macros(
         _dev_tree(tmp_path, upper=None))}
     assert "RouterUpperMinPct" not in names and "RouterCutoffPct" in names
+
+
+def test_dev_macros_unequal_thresholds_raise(tmp_path):
+    with pytest.raises(ValueError, match="thresholds differ"):
+        make_numbers.routed_dev_macros(_dev_tree(tmp_path, bad_thr_seed="2"))
