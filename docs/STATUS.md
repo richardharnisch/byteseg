@@ -48,6 +48,41 @@ reproduction is not reproducible (D44).
 
 ## Decisions
 
+### D51 (12 Dec, 01:02): the test rule holds; the paper reports the routed pair
+- **A14** (one logged test evaluation per seed; 11 Dec 23:59:49 to 12 Dec
+  00:53:08 UTC): every seed completed its main cells, SEPP, tweets, pairs,
+  compare files and tools gate.
+- **D45 test rule** (`scripts/final_eval/routed_test_rule.py` →
+  `results/final/compare/final-cleanonly48k__test_rule.json`): PASS in
+  every seed, on clean and on corrupted text. Every CI lower bound against
+  a faster tool is also above 0. Clean, routed minus tool, seeds 0/1/2:
+
+  | Tool | Seed 0 | Seed 1 | Seed 2 | Lowest CI bound |
+  |---|---|---|---|---|
+  | anySeg | +3.10 | +3.00 | +3.13 | +2.31 |
+  | Punkt | +1.67 | +1.63 | +1.68 | +1.42 |
+  | spaCy senter | +1.80 | +1.86 | +1.85 | +1.46 |
+  | razdel (1 language) | +2.33 | +2.17 | +2.42 | +0.83 |
+
+  - The other five faster tools trail by at least 13 points.
+  - Corrupted: every faster tool trails by at least 35.89 (CI ≥ +34.79).
+- **Against the current student of the same seed:**
+  - Clean: +2.92, +3.45, +3.00 (CI ≥ +2.79).
+  - Corrupted: +0.50, −0.19 [−0.20, −0.18], +0.77. Seed 1 is
+    significantly but slightly below the student. The paper states this
+    (D50 addendum: the student is a component, not part of the frontier
+    set).
+- **Against SaT:** means of 85.15 clean and 45.08 corrupted, −6.32 and
+  −20.25 against sat-3l-sm (the student: 82.03 and 44.72).
+- **Paper** (`3663495f`):
+  - Abstract, intro, results, conclusion and limitations report the pair.
+  - New Appendix G with Tables 7 and 8 (speed on one and four threads).
+  - The main text still ends on page 4.
+  - The title is unchanged; a new title is proposed in
+    `OWNER_ACTION_NEEDED.md`.
+- **Reviews:** two independent reviews (GLM-5.3, Mistral Large 4,
+  through Vibe) on an export of `3663495f`.
+
 ### D50 (11 Dec, 23:59): the final routed configuration, recorded before test
 - **The configuration:** `results/punct/final_config.json`, name
   `final-cleanonly48k`, pretest_rule PASS. It records the sha256 of every
