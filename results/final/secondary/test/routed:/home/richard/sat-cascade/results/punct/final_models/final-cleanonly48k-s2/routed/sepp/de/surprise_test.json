@@ -1,0 +1,59 @@
+{
+ "system": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed",
+ "system_id": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed",
+ "task": "sepp",
+ "lang": "de",
+ "dataset": "sepp",
+ "variant": "surprise_test",
+ "split": "test",
+ "threshold": null,
+ "evalset": "/home/richard/sat-cascade/data/sepp/de/surprise_test/text.txt",
+ "evalset_sha256": "592c9c91ab81e6bd0eee286f0986746cf2a8871759b21db9c1430e9e72058a4a",
+ "model_files": {
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed/clean/model.onnx": {
+   "sha256": "47b1bccd8a2761fa155541fc164b5da08a2c7a0f1f303a85450781acfa300902",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed/clean/student.json": {
+   "sha256": "36181694166c74a0795a7a39e1fb8e2217d2cd3f7552bcdad5012278462af16d",
+   "bytes": 1763
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/student.json": {
+   "sha256": "05ff7805c94f86fc6ab2860f0aa32e0a7e521b86a7ba3cee04703b08ade6f244",
+   "bytes": 3255
+  }
+ },
+ "official_f1": 0.48,
+ "official_precision": 0.4,
+ "official_recall": 0.61,
+ "official_support": 73278,
+ "official_report": "precision    recall  f1-score   support\n\n           0       0.97      0.93      0.95    906704\n           1       0.40      0.61      0.48     73278\n\n    accuracy                           0.90    979982\n   macro avg       0.68      0.77      0.71    979982\nweighted avg       0.92      0.90      0.91    979982",
+ "exact_f1": 0.4805925925925925,
+ "exact_precision": 0.39702884812233524,
+ "exact_recall": 0.6087092988345751,
+ "exact_tp": 44605,
+ "exact_fp": 67742,
+ "exact_fn": 28673,
+ "n_docs": 500,
+ "n_segments": 112350,
+ "n_pred_offsets": 112350,
+ "tsv_diag": {
+  "n_docs": 500,
+  "n_tokens": 979982,
+  "n_matched_offsets": 112347,
+  "n_unmatched_offsets": 3
+ },
+ "official_scorer_seconds": 3.9557937419740483,
+ "git_commit": "aab17bc8d869f0fd7645c604bdf3018ce09f5b3b",
+ "command_line": "scripts/final_eval/run_secondary.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed --task sepp --split test --threads 1",
+ "seconds": 36.057391997019295,
+ "segmenter_calls": 500,
+ "segmenter_chars": 6190452,
+ "sepp_split_dir": "/home/richard/sat-cascade/data/sepp/de/surprise_test",
+ "official_zip": "/home/richard/sat-cascade/data/sepp/raw/sepp_nlg_2021_data_v5.zip",
+ "official_zip_sha256": "88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c"
+}

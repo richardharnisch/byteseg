@@ -1,0 +1,810 @@
+[2026-12-12T00:17:35] start pid=827709 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:35] start pid=827708 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:35] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs am --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:17:35] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs af --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:17:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud.jsonl
+[2026-12-12T00:17:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:35] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=af)
+[2026-12-12T00:17:35] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=am)
+[2026-12-12T00:17:35] cell af/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud.jsonl
+[2026-12-12T00:17:35] cell am/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100.jsonl
+[2026-12-12T00:17:37] cell af/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:38] cell af/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100.jsonl
+[2026-12-12T00:17:39] cell af/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/af/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz.jsonl
+[2026-12-12T00:17:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/af/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:17:40] cell am/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/am/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:40] start pid=827714 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:40] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ar --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:17:40] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ar)
+[2026-12-12T00:17:40] cell ar/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud.jsonl
+[2026-12-12T00:17:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz.jsonl
+[2026-12-12T00:17:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/am/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:42] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:17:43] start pid=827717 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:43] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs az --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:17:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud.jsonl
+[2026-12-12T00:17:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:43] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=az)
+[2026-12-12T00:17:43] cell az/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100.jsonl
+[2026-12-12T00:17:43] cell ar/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:45] cell ar/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100.jsonl
+[2026-12-12T00:17:46] cell az/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/az/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:47] cell ar/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz.jsonl
+[2026-12-12T00:17:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/az/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:48] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:17:48] cell ar/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz.jsonl
+[2026-12-12T00:17:49] start pid=827720 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:49] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs bg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:17:49] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=bg)
+[2026-12-12T00:17:49] cell bg/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud.jsonl
+[2026-12-12T00:17:50] cell ar/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ar/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:52] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:17:52] cell bg/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:52] start pid=827730 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:52] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:17:52] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=be)
+[2026-12-12T00:17:52] cell be/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/ud.jsonl
+[2026-12-12T00:17:53] cell bg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100.jsonl
+[2026-12-12T00:17:55] cell bg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:55] cell be/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz.jsonl
+[2026-12-12T00:17:56] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:56] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:17:57] start pid=827733 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:17:57] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:17:57] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ca)
+[2026-12-12T00:17:57] cell ca/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud.jsonl
+[2026-12-12T00:17:57] cell be/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/opus100.jsonl
+[2026-12-12T00:17:58] cell be/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/be/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz.jsonl
+[2026-12-12T00:17:59] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/be/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:17:59] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:00] start pid=827736 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:00] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs bn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:00] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=bn)
+[2026-12-12T00:18:00] cell bn/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud.jsonl
+[2026-12-12T00:18:01] cell ca/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:01] cell bn/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:02] cell bn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100.jsonl
+[2026-12-12T00:18:03] cell ca/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100.jsonl
+[2026-12-12T00:18:04] cell ca/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ca/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:05] cell bn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/bn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz.jsonl
+[2026-12-12T00:18:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ca/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:05] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:06] start pid=827742 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:06] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:18:06] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=cy)
+[2026-12-12T00:18:06] cell cy/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/ud.jsonl
+[2026-12-12T00:18:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz.jsonl
+[2026-12-12T00:18:08] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/bn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:08] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:08] start pid=827745 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:08] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:08] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=cs)
+[2026-12-12T00:18:08] cell cs/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud.jsonl
+[2026-12-12T00:18:08] cell cy/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:10] cell cy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/opus100.jsonl
+[2026-12-12T00:18:10] cell cy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz.jsonl
+[2026-12-12T00:18:11] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/cy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:11] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:11] start pid=827748 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:11] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:18:11] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=de)
+[2026-12-12T00:18:11] cell de/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl
+[2026-12-12T00:18:14] cell de/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:15] cell de/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100.jsonl
+[2026-12-12T00:18:17] cell de/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:18] cell cs/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:19] cell de/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl
+[2026-12-12T00:18:21] cell de/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:23] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:18:23] start pid=827774 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:23] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:18:23] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=en)
+[2026-12-12T00:18:23] cell en/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl
+[2026-12-12T00:18:26] cell en/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:27] cell en/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100.jsonl
+[2026-12-12T00:18:27] cell cs/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100.jsonl
+[2026-12-12T00:18:28] cell en/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:29] cell cs/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:29] cell en/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz.jsonl
+[2026-12-12T00:18:30] cell cs/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz.jsonl
+[2026-12-12T00:18:31] cell cs/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/cs/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:33] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:18:33] start pid=827778 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:33] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs da --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:33] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=da)
+[2026-12-12T00:18:33] cell da/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud.jsonl
+[2026-12-12T00:18:35] cell da/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:36] cell da/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100.jsonl
+[2026-12-12T00:18:38] cell en/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/en/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:38] cell da/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/da/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz.jsonl
+[2026-12-12T00:18:39] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/da/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:39] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:40] start pid=827785 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:40] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:40] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=el)
+[2026-12-12T00:18:40] cell el/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud.jsonl
+[2026-12-12T00:18:43] cell el/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:44] cell el/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100.jsonl
+[2026-12-12T00:18:45] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:18:46] cell el/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/el/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:46] start pid=827789 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:46] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:18:46] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=es)
+[2026-12-12T00:18:46] cell es/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud.jsonl
+[2026-12-12T00:18:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz.jsonl
+[2026-12-12T00:18:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/el/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:47] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:18:48] start pid=827792 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:48] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud.jsonl
+[2026-12-12T00:18:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:48] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=eo)
+[2026-12-12T00:18:48] cell eo/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eo/opus100.jsonl
+[2026-12-12T00:18:50] cell es/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:50] cell eo/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eo/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz.jsonl
+[2026-12-12T00:18:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eo/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:51] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:18:52] start pid=827797 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:18:52] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs et --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:18:52] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=et)
+[2026-12-12T00:18:52] cell et/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud.jsonl
+[2026-12-12T00:18:53] cell es/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100.jsonl
+[2026-12-12T00:18:54] cell es/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:56] cell es/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz.jsonl
+[2026-12-12T00:18:56] cell et/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:59] cell es/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/es/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:18:59] cell et/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100.jsonl
+[2026-12-12T00:19:00] cell et/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:01] cell et/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz.jsonl
+[2026-12-12T00:19:02] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:19:02] start pid=827809 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:02] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs eu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:02] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=eu)
+[2026-12-12T00:19:03] cell eu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud.jsonl
+[2026-12-12T00:19:03] cell et/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/et/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:05] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:19:05] cell eu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:05] start pid=827816 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:05] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs fa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:06] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=fa)
+[2026-12-12T00:19:06] cell fa/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud.jsonl
+[2026-12-12T00:19:07] cell eu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100.jsonl
+[2026-12-12T00:19:09] cell eu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/eu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:09] cell fa/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz.jsonl
+[2026-12-12T00:19:10] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/eu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:10] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:10] start pid=827819 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:10] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:10] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=fi)
+[2026-12-12T00:19:11] cell fi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl
+[2026-12-12T00:19:11] cell fa/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100.jsonl
+[2026-12-12T00:19:13] cell fa/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fa/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:13] cell fi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz.jsonl
+[2026-12-12T00:19:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:14] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:15] start pid=827822 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:15] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs fr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:15] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=fr)
+[2026-12-12T00:19:15] cell fr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud.jsonl
+[2026-12-12T00:19:15] cell fi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100.jsonl
+[2026-12-12T00:19:16] cell fi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:17] cell fr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:17] cell fi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz.jsonl
+[2026-12-12T00:19:17] cell fr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100.jsonl
+[2026-12-12T00:19:19] cell fi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:19] cell fr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:20] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:19:21] cell fr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz.jsonl
+[2026-12-12T00:19:21] start pid=827828 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:21] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs fy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud.jsonl
+[2026-12-12T00:19:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:21] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=fy)
+[2026-12-12T00:19:21] cell fy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/fy/opus100.jsonl
+[2026-12-12T00:19:23] cell fr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:23] cell fy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/fy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz.jsonl
+[2026-12-12T00:19:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/fy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:24] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:19:24] start pid=827831 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:24] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:24] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=gd)
+[2026-12-12T00:19:24] cell gd/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud.jsonl
+[2026-12-12T00:19:24] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:19:25] start pid=827833 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:25] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ga --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:25] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ga)
+[2026-12-12T00:19:25] cell ga/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud.jsonl
+[2026-12-12T00:19:26] cell gd/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:27] cell gd/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100.jsonl
+[2026-12-12T00:19:27] cell ga/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:27] cell gd/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gd/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:28] cell ga/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100.jsonl
+[2026-12-12T00:19:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz.jsonl
+[2026-12-12T00:19:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gd/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:28] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:28] start pid=827837 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:28] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs gu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud.jsonl
+[2026-12-12T00:19:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:28] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=gu)
+[2026-12-12T00:19:29] cell gu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100.jsonl
+[2026-12-12T00:19:30] cell ga/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ga/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:31] cell gu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz.jsonl
+[2026-12-12T00:19:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ga/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:32] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:32] start pid=827841 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:32] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs gl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:32] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=gl)
+[2026-12-12T00:19:32] cell gl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/ud.jsonl
+[2026-12-12T00:19:33] cell gu/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz.jsonl
+[2026-12-12T00:19:34] cell gl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:35] cell gu/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:35] cell gl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/opus100.jsonl
+[2026-12-12T00:19:36] cell gl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/gl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:37] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz.jsonl
+[2026-12-12T00:19:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/gl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:37] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:37] start pid=827845 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:37] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs he --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:38] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=he)
+[2026-12-12T00:19:38] cell he/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud.jsonl
+[2026-12-12T00:19:38] start pid=827847 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:38] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ha --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud.jsonl
+[2026-12-12T00:19:38] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:38] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ha)
+[2026-12-12T00:19:38] cell ha/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ha/opus100.jsonl
+[2026-12-12T00:19:40] cell he/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:41] cell ha/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ha/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:41] cell he/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100.jsonl
+[2026-12-12T00:19:42] cell he/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/he/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz.jsonl
+[2026-12-12T00:19:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ha/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:43] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:19:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz.jsonl
+[2026-12-12T00:19:43] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/he/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:43] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:44] start pid=827851 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:44] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs hi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:19:44] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=hi)
+[2026-12-12T00:19:44] cell hi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud.jsonl
+[2026-12-12T00:19:44] start pid=827853 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:44] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs hu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:44] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=hu)
+[2026-12-12T00:19:44] cell hu/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud.jsonl
+[2026-12-12T00:19:46] cell hu/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:48] cell hu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100.jsonl
+[2026-12-12T00:19:48] cell hi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:49] cell hu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz.jsonl
+[2026-12-12T00:19:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:50] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:51] start pid=827858 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:51] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs id --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:51] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=id)
+[2026-12-12T00:19:51] cell id/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud.jsonl
+[2026-12-12T00:19:52] cell hi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100.jsonl
+[2026-12-12T00:19:53] cell id/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:55] cell id/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100.jsonl
+[2026-12-12T00:19:55] cell hi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:56] cell id/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/id/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz.jsonl
+[2026-12-12T00:19:57] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/id/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:19:57] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:19:57] start pid=827868 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:19:57] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs is --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:19:57] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=is)
+[2026-12-12T00:19:57] cell is/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud.jsonl
+[2026-12-12T00:19:58] cell hi/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz.jsonl
+[2026-12-12T00:20:03] cell hi/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:05] cell is/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:09] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:20:09] start pid=827883 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:09] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs hy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:09] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=hy)
+[2026-12-12T00:20:09] cell hy/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud.jsonl
+[2026-12-12T00:20:11] cell is/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100.jsonl
+[2026-12-12T00:20:12] cell hy/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:12] cell is/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/is/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:13] cell hy/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100.jsonl
+[2026-12-12T00:20:13] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz.jsonl
+[2026-12-12T00:20:13] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/is/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:13] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:20:14] start pid=827886 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:14] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ja --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:14] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ja)
+[2026-12-12T00:20:14] cell ja/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ud.jsonl
+[2026-12-12T00:20:16] cell ja/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:17] cell hy/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/hy/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:17] cell ja/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/opus100.jsonl
+[2026-12-12T00:20:18] cell ja/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:19] cell ja/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ersatz.jsonl
+[2026-12-12T00:20:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz.jsonl
+[2026-12-12T00:20:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/hy/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:20] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:20:20] cell ja/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ja/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:21] start pid=827906 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:21] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ig --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud.jsonl
+[2026-12-12T00:20:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:21] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ig)
+[2026-12-12T00:20:21] cell ig/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ig/opus100.jsonl
+[2026-12-12T00:20:22] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:20:22] start pid=827909 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:22] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs kk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:22] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=kk)
+[2026-12-12T00:20:22] cell kk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ud.jsonl
+[2026-12-12T00:20:23] cell ig/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ig/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz.jsonl
+[2026-12-12T00:20:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ig/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:24] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:20:25] start pid=827912 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:25] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:25] cell kk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:25] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=it)
+[2026-12-12T00:20:25] cell it/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl
+[2026-12-12T00:20:26] cell kk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/opus100.jsonl
+[2026-12-12T00:20:27] cell it/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:27] cell kk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:28] cell it/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100.jsonl
+[2026-12-12T00:20:28] cell kk/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ersatz.jsonl
+[2026-12-12T00:20:29] cell it/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/it/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:30] cell kk/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz.jsonl
+[2026-12-12T00:20:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/it/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:31] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:20:31] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:20:31] start pid=827915 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:31] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ka --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud.jsonl
+[2026-12-12T00:20:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:31] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ka)
+[2026-12-12T00:20:32] cell ka/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ka/opus100.jsonl
+[2026-12-12T00:20:32] start pid=827917 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:32] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud.jsonl
+[2026-12-12T00:20:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:32] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=kn)
+[2026-12-12T00:20:32] cell kn/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100.jsonl
+[2026-12-12T00:20:34] cell kn/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:34] cell ka/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ka/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz.jsonl
+[2026-12-12T00:20:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/kn/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:35] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:20:35] start pid=827923 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:35] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ku --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud.jsonl
+[2026-12-12T00:20:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:35] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ku)
+[2026-12-12T00:20:35] cell ku/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ku/opus100.jsonl
+[2026-12-12T00:20:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz.jsonl
+[2026-12-12T00:20:36] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ka/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:36] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:20:37] start pid=827926 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:37] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs km --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud.jsonl
+[2026-12-12T00:20:37] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/km/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:37] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=km)
+[2026-12-12T00:20:37] cell km/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/opus100.jsonl
+[2026-12-12T00:20:38] cell ku/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ku/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz.jsonl
+[2026-12-12T00:20:40] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ku/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:40] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:20:40] cell km/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:40] start pid=827929 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:40] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs la --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:40] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=la)
+[2026-12-12T00:20:41] cell la/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud.jsonl
+[2026-12-12T00:20:42] cell km/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/ersatz.jsonl
+[2026-12-12T00:20:44] cell la/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/la/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100.jsonl
+[2026-12-12T00:20:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz.jsonl
+[2026-12-12T00:20:45] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/la/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:45] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:20:46] start pid=827932 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:46] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs lv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:20:46] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=lv)
+[2026-12-12T00:20:46] cell lv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud.jsonl
+[2026-12-12T00:20:47] cell km/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/km/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:49] cell lv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:52] cell lv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100.jsonl
+[2026-12-12T00:20:52] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:20:53] start pid=827942 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:20:53] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ko --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:20:53] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ko)
+[2026-12-12T00:20:53] cell ko/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/ud.jsonl
+[2026-12-12T00:20:54] cell lv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:56] cell lv/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz.jsonl
+[2026-12-12T00:20:57] cell ko/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:59] cell lv/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:20:59] cell ko/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/opus100.jsonl
+[2026-12-12T00:21:00] cell ko/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ko/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:01] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:21:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz.jsonl
+[2026-12-12T00:21:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ko/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:01] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:01] start pid=827948 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:01] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs mk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud.jsonl
+[2026-12-12T00:21:01] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:01] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=mk)
+[2026-12-12T00:21:01] cell mk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100.jsonl
+[2026-12-12T00:21:02] start pid=827952 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:02] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ky --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud.jsonl
+[2026-12-12T00:21:02] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:02] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ky)
+[2026-12-12T00:21:02] cell ky/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100.jsonl
+[2026-12-12T00:21:04] cell ky/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ky/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:04] cell mk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz.jsonl
+[2026-12-12T00:21:05] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ky/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:05] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:06] start pid=827957 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:06] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz.jsonl
+[2026-12-12T00:21:06] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:06] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:06] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=lt)
+[2026-12-12T00:21:06] cell lt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud.jsonl
+[2026-12-12T00:21:06] start pid=827959 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:06] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:06] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=mr)
+[2026-12-12T00:21:07] cell mr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud.jsonl
+[2026-12-12T00:21:08] cell mr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:08] cell lt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:09] cell mr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100.jsonl
+[2026-12-12T00:21:10] cell lt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100.jsonl
+[2026-12-12T00:21:10] cell mr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz.jsonl
+[2026-12-12T00:21:12] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:12] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:12] cell lt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:12] start pid=827963 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:12] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs mt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:12] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=mt)
+[2026-12-12T00:21:12] cell mt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/ud.jsonl
+[2026-12-12T00:21:14] cell lt/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz.jsonl
+[2026-12-12T00:21:14] cell mt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:15] cell mt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/opus100.jsonl
+[2026-12-12T00:21:15] cell lt/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:17] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:21:17] start pid=827972 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:17] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs mg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud.jsonl
+[2026-12-12T00:21:17] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:18] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=mg)
+[2026-12-12T00:21:18] cell mg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/mg/opus100.jsonl
+[2026-12-12T00:21:18] cell mt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz.jsonl
+[2026-12-12T00:21:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:20] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:21] start pid=827977 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:21] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ne --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud.jsonl
+[2026-12-12T00:21:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:21] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ne)
+[2026-12-12T00:21:21] cell ne/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100.jsonl
+[2026-12-12T00:21:21] cell mg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/mg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:23] cell ne/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ne/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz.jsonl
+[2026-12-12T00:21:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/mg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:24] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz.jsonl
+[2026-12-12T00:21:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ne/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:25] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:25] start pid=827982 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:25] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud.jsonl
+[2026-12-12T00:21:25] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:25] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ml)
+[2026-12-12T00:21:25] cell ml/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100.jsonl
+[2026-12-12T00:21:25] start pid=827984 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:25] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:25] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=no)
+[2026-12-12T00:21:25] cell no/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud.jsonl
+[2026-12-12T00:21:28] cell ml/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:28] cell no/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:30] cell no/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100.jsonl
+[2026-12-12T00:21:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz.jsonl
+[2026-12-12T00:21:30] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ml/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:30] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:31] start pid=827988 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:31] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ms --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud.jsonl
+[2026-12-12T00:21:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:31] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ms)
+[2026-12-12T00:21:31] cell ms/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100.jsonl
+[2026-12-12T00:21:31] cell no/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/no/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz.jsonl
+[2026-12-12T00:21:32] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/no/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:32] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:33] start pid=827991 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:33] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:33] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=pl)
+[2026-12-12T00:21:33] cell pl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl
+[2026-12-12T00:21:33] cell ms/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ms/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz.jsonl
+[2026-12-12T00:21:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ms/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:35] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:35] start pid=827995 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:35] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs my --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud.jsonl
+[2026-12-12T00:21:35] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:35] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=my)
+[2026-12-12T00:21:35] cell my/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/my/opus100.jsonl
+[2026-12-12T00:21:36] cell pl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:38] cell pl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100.jsonl
+[2026-12-12T00:21:39] cell my/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/my/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:39] cell pl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:41] cell pl/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz.jsonl
+[2026-12-12T00:21:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz.jsonl
+[2026-12-12T00:21:41] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/my/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:41] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:42] cell pl/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:42] start pid=827998 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:42] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:42] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=nl)
+[2026-12-12T00:21:42] cell nl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud.jsonl
+[2026-12-12T00:21:43] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:21:43] start pid=828000 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:43] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:43] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=pt)
+[2026-12-12T00:21:43] cell pt/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud.jsonl
+[2026-12-12T00:21:44] cell nl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:45] cell nl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100.jsonl
+[2026-12-12T00:21:46] cell pt/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:46] cell nl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/nl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz.jsonl
+[2026-12-12T00:21:47] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/nl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:47] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:48] start pid=828004 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:48] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs pa --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud.jsonl
+[2026-12-12T00:21:48] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:48] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=pa)
+[2026-12-12T00:21:48] cell pa/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pa/opus100.jsonl
+[2026-12-12T00:21:48] cell pt/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100.jsonl
+[2026-12-12T00:21:50] cell pt/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pt/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:50] cell pa/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/pa/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz.jsonl
+[2026-12-12T00:21:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pt/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:51] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:21:52] start pid=828008 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:52] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ru --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:21:52] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ru)
+[2026-12-12T00:21:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz.jsonl
+[2026-12-12T00:21:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/pa/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:52] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:21:52] cell ru/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud.jsonl
+[2026-12-12T00:21:52] start pid=828010 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:21:52] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ps --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:21:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud.jsonl
+[2026-12-12T00:21:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ps/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:52] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ps)
+[2026-12-12T00:21:52] cell ps/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/opus100.jsonl
+[2026-12-12T00:21:54] cell ru/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:54] cell ps/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:21:55] cell ps/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/ersatz.jsonl
+[2026-12-12T00:21:55] cell ru/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100.jsonl
+[2026-12-12T00:21:58] cell ps/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ps/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:00] cell ru/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:02] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:03] start pid=828019 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:03] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ro --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:03] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ro)
+[2026-12-12T00:22:03] cell ro/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud.jsonl
+[2026-12-12T00:22:05] cell ru/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz.jsonl
+[2026-12-12T00:22:05] cell ro/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:06] cell ru/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ru/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:07] cell ro/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100.jsonl
+[2026-12-12T00:22:08] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:22:08] cell ro/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:08] start pid=828026 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:08] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs sk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:08] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=sk)
+[2026-12-12T00:22:09] cell sk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud.jsonl
+[2026-12-12T00:22:09] cell ro/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz.jsonl
+[2026-12-12T00:22:11] cell sk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:11] cell ro/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ro/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:12] cell sk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100.jsonl
+[2026-12-12T00:22:14] cell sk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:14] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:22:14] start pid=828032 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:14] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud.jsonl
+[2026-12-12T00:22:14] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:14] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=si)
+[2026-12-12T00:22:15] cell si/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100.jsonl
+[2026-12-12T00:22:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz.jsonl
+[2026-12-12T00:22:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:15] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:15] start pid=828034 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:15] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:15] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=sq)
+[2026-12-12T00:22:15] cell sq/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud.jsonl
+[2026-12-12T00:22:17] cell sq/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:17] cell sq/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100.jsonl
+[2026-12-12T00:22:17] cell si/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/si/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:19] cell sq/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sq/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz.jsonl
+[2026-12-12T00:22:19] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/si/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:19] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:22:20] start pid=828038 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:20] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:20] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=sl)
+[2026-12-12T00:22:20] cell sl/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud.jsonl
+[2026-12-12T00:22:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz.jsonl
+[2026-12-12T00:22:20] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sq/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:20] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:21] start pid=828054 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:21] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs sv --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:21] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=sv)
+[2026-12-12T00:22:21] cell sv/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud.jsonl
+[2026-12-12T00:22:23] cell sl/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:23] cell sv/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:25] cell sl/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100.jsonl
+[2026-12-12T00:22:25] cell sv/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100.jsonl
+[2026-12-12T00:22:26] cell sl/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:26] cell sv/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sv/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz.jsonl
+[2026-12-12T00:22:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sl/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:27] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz.jsonl
+[2026-12-12T00:22:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sv/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:27] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:27] start pid=828058 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:27] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs sr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:27] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=sr)
+[2026-12-12T00:22:27] cell sr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud.jsonl
+[2026-12-12T00:22:28] start pid=828060 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:28] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs te --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud.jsonl
+[2026-12-12T00:22:28] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:28] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=te)
+[2026-12-12T00:22:28] cell te/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100.jsonl
+[2026-12-12T00:22:30] cell sr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:30] cell te/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/te/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:31] cell sr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100.jsonl
+[2026-12-12T00:22:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz.jsonl
+[2026-12-12T00:22:31] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/te/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:31] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:22:32] start pid=828064 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:32] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs th --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:32] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=th)
+[2026-12-12T00:22:32] cell th/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/ud.jsonl
+[2026-12-12T00:22:32] cell sr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/sr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz.jsonl
+[2026-12-12T00:22:33] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/sr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:33] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:34] start pid=828067 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:34] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:34] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ta)
+[2026-12-12T00:22:34] cell ta/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud.jsonl
+[2026-12-12T00:22:36] cell ta/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:36] cell th/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:36] cell ta/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100.jsonl
+[2026-12-12T00:22:38] cell ta/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:39] cell th/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/opus100.jsonl
+[2026-12-12T00:22:40] cell th/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/th/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:41] cell ta/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz.jsonl
+[2026-12-12T00:22:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz.jsonl
+[2026-12-12T00:22:42] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/th/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:42] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:43] start pid=828128 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:43] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs uk --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:43] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=uk)
+[2026-12-12T00:22:43] cell uk/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud.jsonl
+[2026-12-12T00:22:43] cell ta/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:46] cell uk/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:46] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:22:46] start pid=828208 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:46] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud.jsonl
+[2026-12-12T00:22:46] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:46] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=tg)
+[2026-12-12T00:22:47] cell tg/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tg/opus100.jsonl
+[2026-12-12T00:22:47] cell uk/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100.jsonl
+[2026-12-12T00:22:49] cell uk/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uk/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:50] cell tg/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tg/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz.jsonl
+[2026-12-12T00:22:50] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uk/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:50] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:22:51] start pid=828273 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:51] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs uz --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud.jsonl
+[2026-12-12T00:22:51] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:51] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=uz)
+[2026-12-12T00:22:51] cell uz/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/uz/opus100.jsonl
+[2026-12-12T00:22:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz.jsonl
+[2026-12-12T00:22:52] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/tg/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:52] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:22:53] start pid=828277 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:53] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs tr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:22:53] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=tr)
+[2026-12-12T00:22:53] cell tr/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud.jsonl
+[2026-12-12T00:22:55] cell uz/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/uz/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:55] cell tr/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:56] cell tr/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100.jsonl
+[2026-12-12T00:22:57] cell tr/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz.jsonl
+[2026-12-12T00:22:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/uz/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:58] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:22:58] start pid=828280 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:22:58] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs xh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:22:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud.jsonl
+[2026-12-12T00:22:58] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:22:58] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=xh)
+[2026-12-12T00:22:58] cell xh/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/xh/opus100.jsonl
+[2026-12-12T00:22:58] cell tr/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz.jsonl
+[2026-12-12T00:23:01] cell xh/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/xh/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:02] cell tr/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/tr/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz.jsonl
+[2026-12-12T00:23:03] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/xh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:03] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:23:04] start pid=828401 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:23:04] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w1
+[2026-12-12T00:23:04] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=zh)
+[2026-12-12T00:23:04] cell zh/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud.jsonl
+[2026-12-12T00:23:05] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:23:06] start pid=828408 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:23:06] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs ur --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:23:06] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=ur)
+[2026-12-12T00:23:06] cell ur/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud.jsonl
+[2026-12-12T00:23:06] cell zh/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:07] cell zh/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100.jsonl
+[2026-12-12T00:23:08] cell ur/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:09] cell zh/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:10] cell ur/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100.jsonl
+[2026-12-12T00:23:11] cell zh/ersatz__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz.jsonl
+[2026-12-12T00:23:13] cell ur/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/ur/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:13] cell zh/ersatz__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zh/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz.jsonl
+[2026-12-12T00:23:15] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/ur/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:15] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:23:15] finished: 6 done, 0 skipped (existing), 0 missing evalsets, 0 unsupported
+[2026-12-12T00:23:16] start pid=828419 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:23:16] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs vi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:23:16] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=vi)
+[2026-12-12T00:23:16] cell vi/ud__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/ud.jsonl
+[2026-12-12T00:23:18] cell vi/ud__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:19] cell vi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/opus100.jsonl
+[2026-12-12T00:23:20] cell vi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/vi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz.jsonl
+[2026-12-12T00:23:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/vi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:21] finished: 4 done, 0 skipped (existing), 2 missing evalsets, 0 unsupported
+[2026-12-12T00:23:21] start pid=828492 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:23:21] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs yi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:23:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud.jsonl
+[2026-12-12T00:23:21] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:21] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=yi)
+[2026-12-12T00:23:22] cell yi/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/yi/opus100.jsonl
+[2026-12-12T00:23:23] cell yi/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/yi/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz.jsonl
+[2026-12-12T00:23:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/yi/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:24] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported
+[2026-12-12T00:23:24] start pid=828558 commit=aab17bc8d869f0fd7645c604bdf3018ce09f5b3b
+[2026-12-12T00:23:24] command: scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed --langs zu --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed1w0
+[2026-12-12T00:23:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud.jsonl
+[2026-12-12T00:23:24] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ud-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:24] loading system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed (threads=1, lang=zu)
+[2026-12-12T00:23:24] cell zu/opus100__clean evalset=/home/richard/sat-cascade/data/sateval/evalsets/zu/opus100.jsonl
+[2026-12-12T00:23:26] cell zu/opus100__corrupted evalset=/home/richard/sat-cascade/data/sateval/evalsets/zu/opus100-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz.jsonl
+[2026-12-12T00:23:27] MISSING evalset /home/richard/sat-cascade/data/sateval/evalsets/zu/ersatz-corrupted-asr-sacrene.jsonl
+[2026-12-12T00:23:27] finished: 2 done, 0 skipped (existing), 4 missing evalsets, 0 unsupported

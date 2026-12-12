@@ -1,0 +1,181 @@
+{
+ "system": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+ "system_id": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+ "lang": "sq",
+ "dataset": "ud",
+ "variant": "corrupted",
+ "threshold": 0.15,
+ "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sq/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "93b49baad554dd72089d8fcd0c2ab7eab7cc444fb1874749e40413afb06a1eb3",
+ "n_sentences": 60,
+ "n_chars": 5246,
+ "f1": 0.5666666666666667,
+ "precision": 0.5151515151515151,
+ "recall": 0.6296296296296297,
+ "seconds": 0.32952446897979826,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed/clean/model.onnx": {
+   "sha256": "e73f20024092d9e9dece1bac1ad60e4ae0ef2bfb4776fb9f2f9214189befe9e6",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed/clean/student.json": {
+   "sha256": "d68f56e5d986216753f56ac537ec5bf1b2083b44c43fba7066272b0f3dfeffbe",
+   "bytes": 1762
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed/unpunct/model.onnx": {
+   "sha256": "e8f3328021357541d27c85ae5736e2e7344b6ce245cfe6c9546dc237bc425241",
+   "bytes": 67945749
+  },
+  "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed/unpunct/student.json": {
+   "sha256": "ba7aaec4eaf926177860c7d579c9a72e5bd606ef51aa107d93ec8b556f7b215f",
+   "bytes": 3257
+  }
+ },
+ "predicted_offsets": [
+  20,
+  39,
+  145,
+  204,
+  231,
+  314,
+  402,
+  469,
+  520,
+  581,
+  755,
+  762,
+  829,
+  853,
+  984,
+  1004,
+  1107,
+  1167,
+  1230,
+  1274,
+  1347,
+  1419,
+  1476,
+  1512,
+  1614,
+  1761,
+  1810,
+  1944,
+  2013,
+  2032,
+  2074,
+  2117,
+  2180,
+  2467,
+  2561,
+  2601,
+  2651,
+  2730,
+  2773,
+  2874,
+  2939,
+  2969,
+  3030,
+  3152,
+  3185,
+  3316,
+  3443,
+  3554,
+  3575,
+  3700,
+  3713,
+  3722,
+  3822,
+  3955,
+  4046,
+  4136,
+  4175,
+  4244,
+  4298,
+  4441,
+  4519,
+  4673,
+  4892,
+  4900,
+  4972,
+  4987,
+  5152,
+  5246
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 5,
+   "fp": 7,
+   "fn": 4
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 4,
+   "fp": 7,
+   "fn": 5
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 5,
+   "fp": 4,
+   "fn": 4
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 6,
+   "fp": 6,
+   "fn": 3
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 10,
+   "tp": 7,
+   "fp": 5,
+   "fn": 2
+  },
+  {
+   "block": 5,
+   "first_sentence": 50,
+   "n_sentences": 10,
+   "tp": 7,
+   "fp": 3,
+   "fn": 2
+  }
+ ],
+ "routed": {
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.013,
+   "upper_min": 0.001,
+   "punctuation": ".!?…。！？؟۔।॥։።။។།",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "chosen_model": "unpunct",
+  "thresholds": {
+   "clean": 0.3,
+   "unpunct": 0.15
+  },
+  "models": {
+   "clean": {
+    "dir": "clean"
+   },
+   "unpunct": {
+    "dir": "unpunct"
+   }
+  }
+ },
+ "split": "test",
+ "git_commit": "79cee72c4442270c4801958504f05306c1de4c21",
+ "command_line": "scripts/final_eval/run_eval.py --system routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed --langs sq --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed0w1"
+}

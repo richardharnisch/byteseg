@@ -1,0 +1,543 @@
+{
+ "name": "final-cleanonly48k",
+ "rule": "D45 item 2 + D50 addendum: in every seed no faster measured system has a higher point estimate (clean and corrupted)",
+ "routed_chars_per_s_t1": 111262.97613150765,
+ "faster": [
+  {
+   "label": "anySeg",
+   "system": "tool:anyseg:default:anyseg-0.5.0",
+   "chars_per_s": 51505736.77413708
+  },
+  {
+   "label": "Blingfire",
+   "system": "tool:blingfire:default:blingfire-0.1.8",
+   "chars_per_s": 6377942.886409249
+  },
+  {
+   "label": "Punkt",
+   "system": "tool:punkt:pretrained:nltk-3.10.4",
+   "chars_per_s": 2600191.8411686462
+  },
+  {
+   "label": "Razdel",
+   "system": "tool:razdel:default:razdel-0.5.0",
+   "chars_per_s": 8492898.022299463
+  },
+  {
+   "label": "Segtok",
+   "system": "tool:segtok:default:segtok-1.5.11",
+   "chars_per_s": 1738612.5539370773
+  },
+  {
+   "label": "Syntok",
+   "system": "tool:syntok:default:syntok-1.4.4",
+   "chars_per_s": 1566216.8664517186
+  },
+  {
+   "label": "spaCy sentencizer",
+   "system": "tool:spacy:sentencizer:spacy-3.8.18",
+   "chars_per_s": 1777080.5852688695
+  },
+  {
+   "label": "spaCy senter",
+   "system": "tool:spacy:senter:spacy-3.8.18",
+   "chars_per_s": 238137.84741405444
+  },
+  {
+   "label": "spaCy xx_sent_ud",
+   "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+   "chars_per_s": 2287404.7556325183
+  }
+ ],
+ "slower": [
+  "PySBD",
+  "Stanza",
+  "UDPipe",
+  "NNSplit",
+  "Ersatz",
+  "sat-3l-sm",
+  "sat-3l-sm int8",
+  "sat-3l int8",
+  "sat-1l-sm int8"
+ ],
+ "seeds": {
+  "0": {
+   "clean_rule": true,
+   "corrupted_rule": true,
+   "ci_all_positive_clean": true,
+   "ci_all_positive_corrupted": true,
+   "faster_tools": {
+    "anySeg": {
+     "clean": {
+      "point": 3.1008363916991355,
+      "ci_low": 2.4017650220332794,
+      "ci_high": 3.8510268243683767
+     },
+     "corrupted": {
+      "point": 38.207158548344594,
+      "ci_low": 37.48567116341875,
+      "ci_high": 38.97786020638675
+     },
+     "n_langs": 2
+    },
+    "Blingfire": {
+     "clean": {
+      "point": 16.859169367504524,
+      "ci_low": 16.653118239627176,
+      "ci_high": 17.08603785909812
+     },
+     "corrupted": {
+      "point": 44.341940927813624,
+      "ci_low": 44.12329889889141,
+      "ci_high": 44.577556914188
+     },
+     "n_langs": 81
+    },
+    "Punkt": {
+     "clean": {
+      "point": 1.6665935258030506,
+      "ci_low": 1.4529676371825535,
+      "ci_high": 1.8839718954914324
+     },
+     "corrupted": {
+      "point": 43.16261124223011,
+      "ci_low": 42.835706066530214,
+      "ci_high": 43.510258097612876
+     },
+     "n_langs": 19
+    },
+    "Razdel": {
+     "clean": {
+      "point": 2.3272113982441556,
+      "ci_low": 0.9916836467486321,
+      "ci_high": 3.7701788876329974
+     },
+     "corrupted": {
+      "point": 35.891704348650954,
+      "ci_low": 34.79423076906922,
+      "ci_high": 37.0585472220941
+     },
+     "n_langs": 1
+    },
+    "Segtok": {
+     "clean": {
+      "point": 19.645566799778024,
+      "ci_low": 19.417613359528257,
+      "ci_high": 19.89875132724817
+     },
+     "corrupted": {
+      "point": 41.84631115482907,
+      "ci_low": 41.6141409968145,
+      "ci_high": 42.09240932617399
+     },
+     "n_langs": 81
+    },
+    "Syntok": {
+     "clean": {
+      "point": 19.86720729302469,
+      "ci_low": 19.661824961392448,
+      "ci_high": 20.099142785681792
+     },
+     "corrupted": {
+      "point": 44.46273934970972,
+      "ci_low": 44.2442734314454,
+      "ci_high": 44.69972007260786
+     },
+     "n_langs": 81
+    },
+    "spaCy sentencizer": {
+     "clean": {
+      "point": 14.082225334005848,
+      "ci_low": 13.724199605042289,
+      "ci_high": 14.470717761280419
+     },
+     "corrupted": {
+      "point": 45.68252461047892,
+      "ci_low": 45.413691641750674,
+      "ci_high": 45.977912940060115
+     },
+     "n_langs": 55
+    },
+    "spaCy senter": {
+     "clean": {
+      "point": 1.8013663066962948,
+      "ci_low": 1.459866796871168,
+      "ci_high": 2.1452952216698864
+     },
+     "corrupted": {
+      "point": 38.098504237925745,
+      "ci_low": 37.53936019680106,
+      "ci_high": 38.69047614278279
+     },
+     "n_langs": 7
+    },
+    "spaCy xx_sent_ud": {
+     "clean": {
+      "point": 20.477390082641712,
+      "ci_low": 20.252003212511756,
+      "ci_high": 20.739764614010255
+     },
+     "corrupted": {
+      "point": 44.238854368098494,
+      "ci_low": 44.01803776387678,
+      "ci_high": 44.478366557857356
+     },
+     "n_langs": 81
+    }
+   },
+   "vs": {
+    "sat-3l-sm_fp32": {
+     "clean": {
+      "macro_a": 85.21543047979947,
+      "macro_b": 91.46740036575812,
+      "point": -6.251969885958664,
+      "ci_low": -6.384510248179051,
+      "ci_high": -6.121836798130817
+     },
+     "corrupted": {
+      "macro_a": 45.253548517875295,
+      "macro_b": 65.33281227930235,
+      "point": -20.079263761427047,
+      "ci_low": -20.3130627373554,
+      "ci_high": -19.827830116347595
+     }
+    },
+    "current_student": {
+     "clean": {
+      "macro_a": 85.21543047979947,
+      "macro_b": 82.2986683140662,
+      "point": 2.9167621657332554,
+      "ci_low": 2.7914968995597667,
+      "ci_high": 3.036105418347001
+     },
+     "corrupted": {
+      "macro_a": 45.253548517875295,
+      "macro_b": 44.75352957655051,
+      "point": 0.5000189413247869,
+      "ci_low": 0.37832714664371714,
+      "ci_high": 0.6309885246384451
+     }
+    }
+   }
+  },
+  "1": {
+   "clean_rule": true,
+   "corrupted_rule": true,
+   "ci_all_positive_clean": true,
+   "ci_all_positive_corrupted": true,
+   "faster_tools": {
+    "anySeg": {
+     "clean": {
+      "point": 2.998946411394665,
+      "ci_low": 2.311303541552886,
+      "ci_high": 3.723428033326681
+     },
+     "corrupted": {
+      "point": 38.35443958414873,
+      "ci_low": 37.555809897428986,
+      "ci_high": 39.170652272220025
+     },
+     "n_langs": 2
+    },
+    "Blingfire": {
+     "clean": {
+      "point": 16.731502659647003,
+      "ci_low": 16.526266923021346,
+      "ci_high": 16.962440352888176
+     },
+     "corrupted": {
+      "point": 43.8250935007073,
+      "ci_low": 43.5959445090124,
+      "ci_high": 44.074194746451255
+     },
+     "n_langs": 81
+    },
+    "Punkt": {
+     "clean": {
+      "point": 1.6276389355854293,
+      "ci_low": 1.4238608485173183,
+      "ci_high": 1.8330696564928115
+     },
+     "corrupted": {
+      "point": 43.48910649585282,
+      "ci_low": 43.15656758825314,
+      "ci_high": 43.83431642706332
+     },
+     "n_langs": 19
+    },
+    "Razdel": {
+     "clean": {
+      "point": 2.1656205319499966,
+      "ci_low": 0.8319292181528868,
+      "ci_high": 3.568333801553248
+     },
+     "corrupted": {
+      "point": 36.88972368761462,
+      "ci_low": 35.65258469966893,
+      "ci_high": 38.19383537271178
+     },
+     "n_langs": 1
+    },
+    "Segtok": {
+     "clean": {
+      "point": 19.517900091920502,
+      "ci_low": 19.287902258165264,
+      "ci_high": 19.77349686824826
+     },
+     "corrupted": {
+      "point": 41.32946372772274,
+      "ci_low": 41.087828264613194,
+      "ci_high": 41.59301287407837
+     },
+     "n_langs": 81
+    },
+    "Syntok": {
+     "clean": {
+      "point": 19.73954058516717,
+      "ci_low": 19.53409604309276,
+      "ci_high": 19.970224115573952
+     },
+     "corrupted": {
+      "point": 43.945891922603394,
+      "ci_low": 43.71782574277185,
+      "ci_high": 44.19397445543977
+     },
+     "n_langs": 81
+    },
+    "spaCy sentencizer": {
+     "clean": {
+      "point": 13.812577063516363,
+      "ci_low": 13.46228358962144,
+      "ci_high": 14.200288527592406
+     },
+     "corrupted": {
+      "point": 45.392616236989404,
+      "ci_low": 45.092425477948915,
+      "ci_high": 45.70748425813548
+     },
+     "n_langs": 55
+    },
+    "spaCy senter": {
+     "clean": {
+      "point": 1.8569628150217787,
+      "ci_low": 1.5345957828970178,
+      "ci_high": 2.1819303026900987
+     },
+     "corrupted": {
+      "point": 38.06981526185935,
+      "ci_low": 37.50605256953302,
+      "ci_high": 38.66979921062842
+     },
+     "n_langs": 7
+    },
+    "spaCy xx_sent_ud": {
+     "clean": {
+      "point": 20.34972337478419,
+      "ci_low": 20.123236656281858,
+      "ci_high": 20.613919441935654
+     },
+     "corrupted": {
+      "point": 43.722006940992166,
+      "ci_low": 43.492225184664605,
+      "ci_high": 43.97228091010635
+     },
+     "n_langs": 81
+    }
+   },
+   "vs": {
+    "sat-3l-sm_fp32": {
+     "clean": {
+      "macro_a": 85.08776377194194,
+      "macro_b": 91.46740036575812,
+      "point": -6.379636593816185,
+      "ci_low": -6.515977057902575,
+      "ci_high": -6.245259115104136
+     },
+     "corrupted": {
+      "macro_a": 44.73670109076897,
+      "macro_b": 65.33281227930235,
+      "point": -20.596111188533378,
+      "ci_low": -20.82596924713159,
+      "ci_high": -20.355661299230302
+     }
+    },
+    "current_student": {
+     "clean": {
+      "macro_a": 85.08776377194194,
+      "macro_b": 81.63983204223068,
+      "point": 3.447931729711262,
+      "ci_low": 3.3211919927709306,
+      "ci_high": 3.5651296552820906
+     },
+     "corrupted": {
+      "macro_a": 44.73670109076897,
+      "macro_b": 44.92640801694067,
+      "point": -0.18970692617170104,
+      "ci_low": -0.2026719762167055,
+      "ci_high": -0.1767490703979402
+     }
+    }
+   }
+  },
+  "2": {
+   "clean_rule": true,
+   "corrupted_rule": true,
+   "ci_all_positive_clean": true,
+   "ci_all_positive_corrupted": true,
+   "faster_tools": {
+    "anySeg": {
+     "clean": {
+      "point": 3.127363120900317,
+      "ci_low": 2.4307450552210144,
+      "ci_high": 3.864566026763145
+     },
+     "corrupted": {
+      "point": 37.6545575785522,
+      "ci_low": 36.90737106365993,
+      "ci_high": 38.423625404867174
+     },
+     "n_langs": 2
+    },
+    "Blingfire": {
+     "clean": {
+      "point": 16.784299283862524,
+      "ci_low": 16.581255138554862,
+      "ci_high": 17.013403866363728
+     },
+     "corrupted": {
+      "point": 44.34171486865393,
+      "ci_low": 44.108712236049016,
+      "ci_high": 44.591683697962736
+     },
+     "n_langs": 81
+    },
+    "Punkt": {
+     "clean": {
+      "point": 1.6841402061796518,
+      "ci_low": 1.471995389911961,
+      "ci_high": 1.903274106752327
+     },
+     "corrupted": {
+      "point": 43.040111371894014,
+      "ci_low": 42.71693964541982,
+      "ci_high": 43.387908928925754
+     },
+     "n_langs": 19
+    },
+    "Razdel": {
+     "clean": {
+      "point": 2.4235010496976517,
+      "ci_low": 1.084382468661419,
+      "ci_high": 3.8592512837768025
+     },
+     "corrupted": {
+      "point": 36.26661770830811,
+      "ci_low": 35.12220248687808,
+      "ci_high": 37.444593395717
+     },
+     "n_langs": 1
+    },
+    "Segtok": {
+     "clean": {
+      "point": 19.570696716136027,
+      "ci_low": 19.34029478461754,
+      "ci_high": 19.825922228332512
+     },
+     "corrupted": {
+      "point": 41.84608509566937,
+      "ci_low": 41.602113119283054,
+      "ci_high": 42.105293872296876
+     },
+     "n_langs": 81
+    },
+    "Syntok": {
+     "clean": {
+      "point": 19.792337209382694,
+      "ci_low": 19.589688268345405,
+      "ci_high": 20.023432648110646
+     },
+     "corrupted": {
+      "point": 44.46251329055003,
+      "ci_low": 44.22840919989245,
+      "ci_high": 44.71214410654249
+     },
+     "n_langs": 81
+    },
+    "spaCy sentencizer": {
+     "clean": {
+      "point": 13.94781948935817,
+      "ci_low": 13.607962663170353,
+      "ci_high": 14.321000681350055
+     },
+     "corrupted": {
+      "point": 45.54165587301332,
+      "ci_low": 45.257619116029076,
+      "ci_high": 45.85507541090725
+     },
+     "n_langs": 55
+    },
+    "spaCy senter": {
+     "clean": {
+      "point": 1.8474346113619755,
+      "ci_low": 1.5088945555100213,
+      "ci_high": 2.1932461630913926
+     },
+     "corrupted": {
+      "point": 37.73422372534255,
+      "ci_low": 37.186459114346235,
+      "ci_high": 38.30931217273172
+     },
+     "n_langs": 7
+    },
+    "spaCy xx_sent_ud": {
+     "clean": {
+      "point": 20.402519998999715,
+      "ci_low": 20.181051793590328,
+      "ci_high": 20.663876199965404
+     },
+     "corrupted": {
+      "point": 44.2386283089388,
+      "ci_low": 44.00367375686226,
+      "ci_high": 44.49075110005014
+     },
+     "n_langs": 81
+    }
+   },
+   "vs": {
+    "sat-3l-sm_fp32": {
+     "clean": {
+      "macro_a": 85.14056039615745,
+      "macro_b": 91.46740036575812,
+      "point": -6.326839969600662,
+      "ci_low": -6.458300933707734,
+      "ci_high": -6.195610070553725
+     },
+     "corrupted": {
+      "macro_a": 45.2533224587156,
+      "macro_b": 65.33281227930235,
+      "point": -20.079489820586744,
+      "ci_low": -20.316891707693703,
+      "ci_high": -19.835795603099506
+     }
+    },
+    "current_student": {
+     "clean": {
+      "macro_a": 85.14056039615745,
+      "macro_b": 82.1371814173811,
+      "point": 3.003378978776361,
+      "ci_low": 2.878061580166211,
+      "ci_high": 3.12508229283135
+     },
+     "corrupted": {
+      "macro_a": 45.2533224587156,
+      "macro_b": 44.48549472815287,
+      "point": 0.7678277305627312,
+      "ci_low": 0.6477703609191859,
+      "ci_high": 0.9040227523501323
+     }
+    }
+   }
+  }
+ },
+ "test_rule": "PASS"
+}
