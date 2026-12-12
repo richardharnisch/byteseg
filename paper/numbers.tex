@@ -411,6 +411,85 @@
 \newcommand{\RoutedDevSacMin}{$-$0.02} % results/punct/final_config.json: min over the seeds of seeds.*.facts.sacrene_point (routed minus the current student, sacrene, points)
 \newcommand{\RouterUpperMinPct}{0.1} % results/punct/final_models/final-cleanonly48k-s0/routed/routed.json: router.upper_min x 100 (share of uppercase among cased letters, percent)
 
+% --- Two-model system next to the single student -------------------------
+\newcommand{\PairSpeedupOne}{15.4} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: chars_per_s_median of the single student in timing_d31 x (two-model system / single student in timing_punct) / that of sat-3l-sm int8 (results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json)
+\newcommand{\PairSpeedupFour}{17.7} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t4.json: chars_per_s_median of the single student in timing_d31 x (two-model system / single student in timing_punct) / that of sat-3l-sm int8 (results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4int8pc__t4.json)
+\newcommand{\PairSpeedupOverOneL}{5.3} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: chars_per_s_median of the single student in timing_d31 x (two-model system / single student in timing_punct) / that of sat-1l-sm int8 (results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t1.json)
+\newcommand{\PairSpeedupOverDefault}{159} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: chars_per_s_median of the single student in timing_d31 x (two-model system / single student in timing_punct) / that of the wtpsplit library default (results/speed2/timing_d31/wtpsplit__sat-3l-sm__s64b32__t1.json)
+\newcommand{\PairSpeedupOverNnsplit}{2.2} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: chars_per_s_median of the single student in timing_d31 x (two-model system / single student in timing_punct) / that of NNSplit (results/speed2/timing_d31/tool__nnsplit__default__t1.json)
+\newcommand{\SessionDriftPct}{5.2} % results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t1.json: the single student's chars_per_s_median in timing_punct over its own in timing_d31 (results/speed2/timing_d31/bytestudent__p2-hash-t3l-s0__fp32__t1.json), minus 1, x 100
+\newcommand{\RouteCellsTotal}{312} % results/final/test: main test cells per seed, clean and unpunctuated (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteMisroutedMin}{2} % results/final/test: min over the seeds of the cells sent to the model of the other kind of text (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteMisroutedMax}{3} % results/final/test: max of the same (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteCorrToCleanNames}{Armenian and Korean} % results/final/test: languages of the unpunctuated cells sent to the clean-text student in any seed (all OPUS-100) (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteCorrToCleanSeeds}{2} % results/final/test: seeds in which an unpunctuated cell went to the clean-text student (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteCleanToUnpunctNames}{Hindi and Latin} % results/final/test: languages of the clean cells sent to the first student in any seed (all UD) (routed.chosen_model of the main test cells of the three routed systems)
+\newcommand{\RouteSameThrDiffCells}{2} % results/final/test: unpunctuated cells whose F1 differs from the single student's, in the seed whose released threshold equals the unpunctuated one (exactly the misrouted cells)
+\newcommand{\PairVsSingleCorrSameThr}{$-$0.19} % results/final/compare/final-cleanonly48k-s1__vs__current_student.json: variants.corrupted.point x 100 of the seed whose released threshold equals the unpunctuated one
+\newcommand{\PairVsSingleCorrSameThrAbs}{0.19} % results/final/compare/final-cleanonly48k-s1__vs__current_student.json: the same, unsigned
+\newcommand{\PairVsSingleCorrSameThrLo}{$-$0.20} % results/final/compare/final-cleanonly48k-s1__vs__current_student.json: variants.corrupted.ci_low x 100 of that seed
+\newcommand{\PairVsSingleCorrSameThrHi}{$-$0.18} % results/final/compare/final-cleanonly48k-s1__vs__current_student.json: variants.corrupted.ci_high x 100 of that seed
+\newcommand{\PairVsSingleCorrOtherMin}{$+$0.50} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min of variants.corrupted.point x 100 over the seeds whose released threshold differs from the unpunctuated one
+\newcommand{\PairVsSingleCorrOtherMax}{$+$0.77} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max of the same
+\newcommand{\PairSameThrSeed}{1} % results/punct/final_models/final-cleanonly48k-s0/routed/routed.json: the seed whose released threshold equals models.unpunct.threshold
+\newcommand{\PairSlowerCount}{9} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: tools and SaT rows of figures.pareto slower than the two-model system on one thread
+\newcommand{\PairCleanBetterCount}{2} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: systems of figures.pareto with a negative clean point in some seed (two-model system minus system): sat-3l-sm, sat-3l-sm int8
+\newcommand{\PairCorrBetterCount}{4} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: systems of figures.pareto with a negative corrupted point in some seed: NNSplit, sat-3l-sm, sat-3l-sm int8, sat-3l int8
+\newcommand{\PairAllToolsCleanLeadMin}{$+$0.43} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over every tool and the seeds of clean.point x 100
+\newcommand{\PairAllToolsCleanLeadMinMax}{$+$0.49} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max over the seeds of clean.point x 100 of the tool with the smallest lead
+\newcommand{\PairClosestToolName}{Stanza} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: the tool with the smallest clean.point over the seeds
+\newcommand{\PairClosestToolLangs}{8} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: its n_langs
+\newcommand{\PairNnsplitCorrGainMin}{6.78} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of -rows[NNSplit].corrupted.point x 100
+\newcommand{\PairNnsplitCorrGainMax}{7.11} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same
+\newcommand{\PairSatIntEightCleanGainMin}{6.20} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json: min over the seeds of -variants.clean.point x 100 (system minus the two-model system)
+\newcommand{\PairSatIntEightCleanGainMax}{6.33} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json: max of the same
+\newcommand{\PairSatIntEightCorrGainMin}{19.86} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json: min over the seeds of -variants.corrupted.point x 100 (system minus the two-model system)
+\newcommand{\PairSatIntEightCorrGainMax}{20.38} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json: max of the same
+\newcommand{\PairSatFullThreeCorrGainMin}{11.94} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l_int8pc.json: min over the seeds of -variants.corrupted.point x 100 (system minus the two-model system)
+\newcommand{\PairSatFullThreeCorrGainMax}{12.45} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l_int8pc.json: max of the same
+\newcommand{\RoutedSatCleanDiffMeanAbs}{6.32} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.clean.point x 100, unsigned (SaT minus the two-model system)
+\newcommand{\RoutedSatCorrDiffMeanAbs}{20.25} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.corrupted.point x 100, unsigned (SaT minus the two-model system)
+\newcommand{\IntEightDevAbsMax}{0.04} % results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json: max over the variants of |point| x 100 (8-bit minus 32-bit student, development)
+\newcommand{\PairCorrPrecision}{41.34} % results/final/test: precision of the seed-0 corrupted cells of the routed system: per-language mean over the datasets present, macro over the languages, x 100
+\newcommand{\PairCorrRecall}{54.42} % results/final/test: recall of the seed-0 corrupted cells of the routed system: per-language mean over the datasets present, macro over the languages, x 100
+\newcommand{\PairBeatsOneLLangs}{51} % results/final/compare/final-cleanonly48k-s0__vs__sat-1l-sm_int8pc.json: languages with corrupted per_language.macro_a >= macro_b (two-model system vs sat-1l-sm int8, seed 0)
+\newcommand{\PairCorrLangsCount}{81} % results/final/compare/final-cleanonly48k-s0__vs__sat-1l-sm_int8pc.json: languages in per_language
+\newcommand{\SecPairsCleanDiffMin}{$+$1.23} % results/final/secondary/test: min over the corpora and the seeds, clean, of the sentence-pair score u (macro over the languages), two-model system minus single student of the same seed, points
+\newcommand{\SecPairsCleanDiffMax}{$+$4.92} % results/final/secondary/test: max of the same
+\newcommand{\SecPairsCorrOtherMin}{$-$4.60} % results/final/secondary/test: min over the corpora and the seeds whose thresholds differ, corrupted, of the sentence-pair score u (macro over the languages), two-model system minus single student of the same seed, points
+\newcommand{\SecPairsCorrOtherMax}{$-$1.54} % results/final/secondary/test: max of the same
+\newcommand{\SecPairsCorrOtherMinAbs}{4.60} % results/final/secondary/test: the min of the same, unsigned (the largest deficit)
+\newcommand{\SecPairsCorrOtherMaxAbs}{1.54} % results/final/secondary/test: the max of the same, unsigned (the smallest deficit)
+\newcommand{\SecPairsCorrSameMin}{$+$0.12} % results/final/secondary/test: min over the corpora, corrupted, the seed whose thresholds coincide, of the sentence-pair score u (macro over the languages), two-model system minus single student of the same seed, points
+\newcommand{\SecPairsCorrSameMax}{$+$0.18} % results/final/secondary/test: max of the same
+\newcommand{\SecTweetsSlCleanTwo}{76.74} % results/final/secondary/test: f1 x 100 of the clean sl tweets, two-model system, mean over the seeds
+\newcommand{\SecTweetsSlCleanOne}{83.55} % results/final/secondary/test: f1 x 100 of the clean sl tweets, single student, mean over the seeds
+\newcommand{\SecTweetsSlCleanSat}{80.35} % results/final/secondary/test: f1 x 100 of the clean sl tweets, sat-3l-sm
+\newcommand{\SecTweetsSrCleanTwo}{90.97} % results/final/secondary/test: f1 x 100 of the clean sr tweets, two-model system, mean over the seeds
+\newcommand{\SecTweetsSrCleanOne}{89.13} % results/final/secondary/test: f1 x 100 of the clean sr tweets, single student, mean over the seeds
+\newcommand{\SecTweetsSrCleanSat}{92.20} % results/final/secondary/test: f1 x 100 of the clean sr tweets, sat-3l-sm
+\newcommand{\SecTweetsSlGapAbs}{6.81} % results/final/secondary/test: f1 x 100 of the clean sl tweets, single student minus two-model system (seed means)
+\newcommand{\SpecFirstClean}{82.45} % results/punct/sweeps/p2-hash-t3l-s0.json: argmax.clean.macro x 100 (the first student at its best threshold for clean text; development, 81 languages, seed 0)
+\newcommand{\SpecFirstCleanReleased}{82.11} % results/punct/sweeps/p2-hash-t3l-s0.json: macro.clean at exported_threshold x 100 (the first student at its released threshold)
+\newcommand{\SpecFirstCorr}{45.09} % results/punct/sweeps/p2-hash-t3l-s0.json: argmax.sacrene.macro x 100 (the first student at its best threshold without punctuation; development, 81 languages, seed 0)
+\newcommand{\SpecEarlyClean}{84.21} % results/punct/sweeps/p5-cleanonly48k-s0-12000.json: argmax.clean.macro x 100 (clean views only, the snapshot at the first student's number of steps; development, 81 languages, seed 0)
+\newcommand{\SpecLastClean}{85.07} % results/punct/sweeps/p5-cleanonly48k-s0-48000.json: argmax.clean.macro x 100 (clean views only, the last step; development, 81 languages, seed 0)
+\newcommand{\SpecFinalClean}{85.23} % results/punct/sweeps/p5-cleanonly48k-s0-best.json: argmax.clean.macro x 100 (clean views only, the selected checkpoint; development, 81 languages, seed 0)
+\newcommand{\SpecFinalCorr}{26.10} % results/punct/sweeps/p5-cleanonly48k-s0-best.json: argmax.sacrene.macro x 100 (clean views only, the selected checkpoint, best threshold without punctuation; development, 81 languages, seed 0)
+\newcommand{\SpecMixClean}{84.70} % results/punct/sweeps/p5-clean48k-s0-best.json: argmax.clean.macro x 100 (clean and lowercased views; development, 81 languages, seed 0)
+\newcommand{\SpecDeepClean}{84.93} % results/punct/sweeps/p5-deep48k-s0-best.json: argmax.clean.macro x 100 (clean and lowercased views, deeper and narrower network; development, 81 languages, seed 0)
+\newcommand{\SpecEarlyStep}{12{,}000} % results/punct/exports/p5-cleanonly48k-s0-12000/student.json: best.step (the snapshot)
+\newcommand{\SpecLastStep}{48{,}000} % results/punct/exports/p5-cleanonly48k-s0-48000/student.json: best.step (the last step of the run)
+\newcommand{\SpecFinalStep}{38{,}000} % results/punct/exports/p5-cleanonly48k-s0-best/student.json: best.step (the selected checkpoint)
+\newcommand{\SpecFirstStep}{11{,}000} % results/phase2/exports/p2-hash-t3l-s0/student.json: best.step (the first student's checkpoint)
+\newcommand{\CandMixClean}{84.63} % results/punct/gate/d48_decision.json: candidates[c48k+s0].routed_clean_macro (development)
+\newcommand{\CandDeepClean}{84.85} % results/punct/gate/d48_decision.json: candidates[deep48k+s0].routed_clean_macro (development)
+\newcommand{\CandCleanOnlyClean}{85.15} % results/punct/gate/d48_decision.json: candidates[cleanonly48k+s0].routed_clean_macro (development)
+\newcommand{\CandCount}{3} % results/punct/gate/d48_decision.json: candidates
+\newcommand{\CandPassCount}{2} % results/punct/gate/d48_decision.json: candidates with tools_rule and sacrene_rule
+\newcommand{\CandMixAnysegLead}{$+$0.92} % results/punct/gate/d48_decision.json: candidates[c48k+s0].leads[anySeg][0] (points)
+\newcommand{\CandMixAnysegCiLow}{$-$0.01} % results/punct/gate/d48_decision.json: candidates[c48k+s0].leads[anySeg][1] (CI low)
+
 % --- Compute budget ------------------------------------------------------
 \newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded
 \newcommand{\ComputeCpuCoreHours}{76} % results/compute/budget.json: cpu_core_hours rounded

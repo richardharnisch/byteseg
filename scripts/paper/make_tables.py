@@ -57,7 +57,8 @@ MANIFEST_JSON = PAPER_DIR / "generated.json"
 TABLES_DIR = PAPER_DIR / "tables"
 
 TABLE_NAMES = ("main", "tools", "speed", "perlang", "secondary", "ablations",
-               "repro")
+               "repro", "systems", "seeds", "frontier_single",
+               "frontier_pair", "specialists")
 # repro is the one table that never reads the config's split-dependent
 # roots: it always reads the two committed compare files named in its own
 # config entry (results/sateval/compare, the corrupted-benchmark
@@ -390,9 +391,14 @@ TABLE_VALIDATORS = {
     "secondary": _validate_secondary,
     "ablations": _validate_ablations,
     "repro": _validate_repro,
+    "systems": lambda cfg: _validate_systems(cfg),
+    "seeds": lambda cfg: _validate_seeds(cfg),
+    "frontier_single": lambda cfg: _validate_frontier("frontier_single")(cfg),
+    "frontier_pair": lambda cfg: _validate_frontier("frontier_pair")(cfg),
+    "specialists": lambda cfg: _validate_specialists(cfg),
 }
 
-FIGURE_NAMES = ("speed_accuracy", "pareto")
+FIGURE_NAMES = ("speed_accuracy", "pareto", "pareto_pair")
 
 
 def _sha(obj) -> str:
@@ -1143,9 +1149,12 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
     systems = []
     for row in cfg["systems"]:
         label = row["label"]
-        t1 = inputs.timing_optional(row.get("timing_t1"))
-        t4 = inputs.timing_optional(row.get("timing_t4"))
-        lat = inputs.timing_optional(row.get("latency"))
+        # a row may name its own (repo-relative) timing directory: a system
+        # timed in a later session than the config's timing directory
+        tdir = row.get("timing_dir")
+        t1 = _timing_in(inputs, tdir, row.get("timing_t1"))
+        t4 = _timing_in(inputs, tdir, row.get("timing_t4"))
+        lat = _timing_in(inputs, tdir, row.get("latency"))
         if t1 is None and t4 is None:
             raise ValueError(
                 f"config tables.speed.systems: {label!r} names no timing "
@@ -1202,7 +1211,7 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
     def size(t1, t4, lat):
         if t1 is None:
             return None
-        value = (t1.get("model_info") or {}).get("onnx_size_mb")
+        value = model_size_mb(t1)
         return fmt_mb(value) if value is not None else None
 
     def load(t1, t4, lat):
@@ -1278,17 +1287,16 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\end{tabular}",
         "\\end{adjustbox}",
     ] + tool_block + [
-        "\\caption{End-to-end throughput and cost per system on the speed "
-        "benchmark's clean slices at 1 thread and at all cores ("
-        f"{threads_all} threads): characters per second (median and "
-        "min--max over the repetitions); per-script rates, latency, peak "
-        "RSS, model size and load time at 1 thread; the ONNX batch size. "
-        "A dash marks a measure a timing record lacks (the byte student "
-        "has no batch dimension; only the student and SaT-3L int8 were run "
-        "on the latency protocol; tools were timed at 1 thread only). "
-        "The lower block lists the tools' throughput (the adapter call "
-        "inside the tool's worker, over the slices of the languages each "
-        "tool supports).}",
+        "\\caption{End-to-end speed and cost of every timed configuration "
+        "on the clean timing text, on 1 thread and on all "
+        f"{threads_all} cores: characters per second (median and range of "
+        "the repetitions), the rate per script, latency on a single "
+        "string, peak resident memory, size of the model files, load time "
+        "and batch size. A dash marks a quantity that was not measured or "
+        "does not apply. The lower block gives the characters per second "
+        "of the common tools on one thread, each on the text of the "
+        "languages it supports." + str(cfg.get("caption_note") or "")
+        + "}",
         "\\label{tab:speed}",
         "\\end{table*}",
         "",
@@ -1301,9 +1309,10 @@ def build_speed(cfg: dict, inputs: Inputs, config: dict) -> str:
 
 def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
     """Per-language table (appendix, longtable): per language the clean and
-    corrupted F1 of the SaT reference and the student (per-language mean
-    over the corpora, averaged over the seeds); the no-space languages in
-    a separate block at the end."""
+    unpunctuated F1 of the SaT reference and the student (per-language
+    mean over the corpora, averaged over the seeds), and of every further
+    system the entry names under 'extra' (label, systems = its seeds); the
+    no-space languages in a separate block at the end."""
     langs = config["langs"]
     datasets = config["datasets"]
     corrupted = config["corrupted_variant"]
@@ -1311,7 +1320,13 @@ def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
     sat = _sat_reference(config)
     seeds = config["students"]["seeds"]
     sat_label = "SaT"
-    stu_label = config["students"]["label"]
+    groups = [(cfg.get("student_label") or config["students"]["label"],
+               [seed["system"] for seed in seeds])]
+    for extra in cfg.get("extra") or []:
+        _require(extra, ("label", "systems"), "config tables.perlang.extra")
+        groups.append((extra["label"],
+                       _is_str_list(extra["systems"],
+                                    "config tables.perlang.extra.systems")))
 
     # read every cell BEFORE the header is rendered, so the header's input
     # log is complete
@@ -1319,53 +1334,60 @@ def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
         cells = read_cells(inputs, system_id, [lang], datasets, [variant])
         return _aggregate(cells, [lang], datasets, variant)
 
-    def stu_value(lang, variant):
-        vals = [value(seed["system"], lang, variant) for seed in seeds]
+    def group_value(systems, lang, variant):
+        vals = [value(system, lang, variant) for system in systems]
         vals = [v for v in vals if v is not None]
         return _mean(vals) if vals else None
 
     def lang_rows(lang_list):
         out = []
         for lang in lang_list:
-            sc = value(sat["system"], lang, CLEAN)
-            sx = value(sat["system"], lang, corrupted)
-            uc = stu_value(lang, CLEAN)
-            ux = stu_value(lang, corrupted)
-            out.append(
-                f"{tex_escape(lang)} & {_cell(sc, fmt_f1)} & "
-                f"{_cell(uc, fmt_f1)} & {_cell(sx, fmt_f1)} & "
-                f"{_cell(ux, fmt_f1)} \\\\")
+            cells_ = []
+            for variant in (CLEAN, corrupted):
+                cells_.append(_cell(value(sat["system"], lang, variant),
+                                    fmt_f1))
+                cells_ += [_cell(group_value(systems, lang, variant), fmt_f1)
+                           for _label, systems in groups]
+            out.append(f"{tex_escape(lang)} & " + " & ".join(cells_)
+                       + " \\\\")
         return out
 
     spaced = [l for l in langs if l not in no_space]
     unspaced = [l for l in langs if l in no_space]
     spaced_rows = lang_rows(spaced)
     unspaced_rows = lang_rows(unspaced) if unspaced else []
-    header = (f"Lang & {tex_escape(sat_label)} & {tex_escape(stu_label)} & "
-              f"{tex_escape(sat_label)} & {tex_escape(stu_label)}")
+    per_kind = " & ".join([tex_escape(sat_label)]
+                          + [tex_escape(label) for label, _s in groups])
+    header = f"Lang & {per_kind} & {per_kind}"
+    width = 1 + len(groups)
+    ncols = 1 + 2 * width
     n_seeds = len(seeds)
+    top = (f" & \\multicolumn{{{width}}}{{c}}{{Clean}} & "
+           f"\\multicolumn{{{width}}}{{c}}{{{NOPUNCT_HEAD}}} \\\\")
+    rules = (f"\\cmidrule(lr){{2-{1 + width}}} "
+             f"\\cmidrule(lr){{{2 + width}-{ncols}}}")
     lines = [
         _header("perlang", inputs),
-        "\\begin{longtable}{lrrrr}",
-        "\\caption{Per-language boundary F1 (points) on the "
-        f"{config['split']} split: the per-language mean over the corpora "
-        "present of the SaT accuracy reference ("
-        f"{tex_escape(sat['label'])}) and of the student (mean over "
-        f"{fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}), on the "
-        f"{CLEAN} and the {corrupted} (corrupted) variant. The languages "
-        "without spaces are reported in a separate block at the end; a "
-        "missing cell is shown as an em dash.\\label{tab:perlang}}",
+        f"\\begin{{longtable}}{{l{'r' * (2 * width)}}}",
+        "\\caption{F1 per language on the "
+        + ("test" if config["split"] == "test" else "development")
+        + " sets, averaged over the corpora of the language, on clean text "
+        "and without punctuation and casing: the SaT reference ("
+        f"{tex_escape(_display(sat))}) and our systems (mean over "
+        f"{fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}). Languages "
+        "written without spaces form a separate block; a dash marks a "
+        "missing cell.\\label{tab:perlang}}",
         "\\\\",
         "\\toprule",
-        " & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Corrupted} \\\\",
-        "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
+        top,
+        rules,
         f"{header} \\\\",
         "\\midrule",
         "\\endfirsthead",
-        "\\multicolumn{5}{l}{\\emph{(continued)}} \\\\",
+        f"\\multicolumn{{{ncols}}}{{l}}{{\\emph{{(continued)}}}} \\\\",
         "\\toprule",
-        " & \\multicolumn{2}{c}{Clean} & \\multicolumn{2}{c}{Corrupted} \\\\",
-        "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",
+        top,
+        rules,
         f"{header} \\\\",
         "\\midrule",
         "\\endhead",
@@ -1375,7 +1397,8 @@ def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
     lines += spaced_rows
     if unspaced_rows:
         lines += ["\\midrule",
-                  "\\multicolumn{5}{l}{\\emph{Languages without spaces}} \\\\"]
+                  f"\\multicolumn{{{ncols}}}{{l}}{{\\emph{{Languages without "
+                  "spaces}} \\\\"]
         lines += unspaced_rows
     lines += ["\\end{longtable}", ""]
     return "\n".join(lines)
@@ -1385,74 +1408,94 @@ def build_perlang(cfg: dict, inputs: Inputs, config: dict) -> str:
 
 
 def build_secondary(cfg: dict, inputs: Inputs, config: dict) -> str:
-    """Secondary protocols (appendix, test split): the SEPP-NLG surprise
+    """Secondary test sets (appendix, test split): the SEPP-NLG surprise
     test (the official scorer's F1 of the sentence-ending class), the
-    document-mode tweet files (per-document mean F1) and SaT's
-    short-sequence protocol on sentence pairs (the mean pair score u,
-    macro-averaged over the config's languages) -- the SaT accuracy
-    reference against the student (seed mean), from run_secondary.py's
-    cells."""
+    tweet files (per-document mean F1; the variants the entry names,
+    default the unpunctuated one) and SaT's short-sequence protocol on
+    sentence pairs (the mean pair score u, macro-averaged over the
+    config's languages) -- the SaT accuracy reference against the student
+    (seed mean) and every further system the entry names under 'extra',
+    from run_secondary.py's cells."""
     corrupted = config["corrupted_variant"]
     datasets = config["datasets"]
     sat = _sat_reference(config)["system"]
-    seeds = [seed["system"] for seed in config["students"]["seeds"]]
     sat_label = "SaT"
-    stu_label = "Student"
+    groups = [(cfg.get("student_label") or "Student",
+               [seed["system"] for seed in config["students"]["seeds"]])]
+    for extra in cfg.get("extra") or []:
+        _require(extra, ("label", "systems"),
+                 "config tables.secondary.extra")
+        groups.append((extra["label"],
+                       _is_str_list(extra["systems"],
+                                    "config tables.secondary.extra.systems")))
     if inputs.secondary_root is None:
         raise ValueError("the secondary table needs config "
                          "inputs.secondary_root (run_secondary.py's "
                          "output root)")
 
+    def kind(variant):
+        return "clean" if variant == CLEAN else "no punct."
+
     def sat_doc(task, lang, dataset, variant):
         return inputs.secondary_cell(sat, task, lang, dataset, variant)
 
-    def stu_mean(task, lang, dataset, variant, field):
+    def group_mean(systems, task, lang, dataset, variant, field):
         docs = [inputs.secondary_cell(s, task, lang, dataset, variant)
-                for s in seeds]
+                for s in systems]
         docs = [d for d in docs if d is not None]
         if not docs:
             return None
         return _mean([_number(d, field, f"the {task} cell of {lang}")
                       for d in docs])
 
+    def row(name, cell, sat_value, values):
+        return (f"{name} & {cell} & {_cell(sat_value, fmt_f1)} & "
+                + " & ".join(_cell(v, fmt_f1) for v in values) + " \\\\")
+
     lines_rows = []
     for lang in (cfg.get("sepp") or {}).get("langs", []):
         doc = sat_doc("sepp", lang, "sepp", "surprise_test")
-        stu = stu_mean("sepp", lang, "sepp", "surprise_test", "official_f1")
-        lines_rows.append(
-            "SEPP surprise test & " + tex_escape(lang) + " & "
-            + _cell(_number(doc, "official_f1", f"the sepp cell of {lang}")
-                    if doc else None, fmt_f1)
-            + " & " + _cell(stu, fmt_f1) + " \\\\")
-    for lang in (cfg.get("tweets") or {}).get("langs", []):
-        doc = sat_doc("tweets", lang, "short-sequences", corrupted)
-        stu = stu_mean("tweets", lang, "short-sequences", corrupted, "f1")
-        lines_rows.append(
-            "Tweets & " + tex_escape(lang) + " & "
-            + _cell(_number(doc, "f1", f"the tweets cell of {lang}")
-                    if doc else None, fmt_f1)
-            + " & " + _cell(stu, fmt_f1) + " \\\\")
+        lines_rows.append(row(
+            "SEPP-NLG", tex_escape(lang),
+            _number(doc, "official_f1", f"the sepp cell of {lang}")
+            if doc else None,
+            [group_mean(systems, "sepp", lang, "sepp", "surprise_test",
+                        "official_f1") for _l, systems in groups]))
+    tweets = cfg.get("tweets") or {}
+    tweet_variants = tweets.get("variants") or [corrupted]
+    for lang in tweets.get("langs", []):
+        for variant in tweet_variants:
+            doc = sat_doc("tweets", lang, "short-sequences", variant)
+            cell = tex_escape(lang) + (f", {kind(variant)}"
+                                       if len(tweet_variants) > 1 else "")
+            lines_rows.append(row(
+                "Tweets", cell,
+                _number(doc, "f1", f"the tweets cell of {lang}")
+                if doc else None,
+                [group_mean(systems, "tweets", lang, "short-sequences",
+                            variant, "f1") for _l, systems in groups]))
     if cfg.get("pairs") is not None:
         for dataset in datasets:
             for variant in (CLEAN, corrupted):
-                sat_vals, stu_vals = [], []
+                sat_vals = []
+                group_vals = [[] for _g in groups]
                 for lang in config["langs"]:
                     doc = sat_doc("pairs", lang, dataset, variant)
                     if doc is not None:
                         sat_vals.append(_number(doc, "u",
                                                 f"the pairs cell of {lang}"))
-                    stu = stu_mean("pairs", lang, dataset, variant, "u")
-                    if stu is not None:
-                        stu_vals.append(stu)
-                lines_rows.append(
-                    "Sentence pairs (macro over languages) & "
-                    f"{tex_escape(dataset)}/{tex_escape(variant)} & "
-                    + (_cell(_mean(sat_vals), fmt_f1) if sat_vals
-                       else MISSING)
-                    + " & "
-                    + (_cell(_mean(stu_vals), fmt_f1) if stu_vals
-                       else MISSING) + " \\\\")
-    n_seeds = len(seeds)
+                    for vals, (_l, systems) in zip(group_vals, groups):
+                        v = group_mean(systems, "pairs", lang, dataset,
+                                       variant, "u")
+                        if v is not None:
+                            vals.append(v)
+                lines_rows.append(row(
+                    "Sentence pairs",
+                    f"{tex_escape(CORPUS_LABELS.get(dataset, dataset))}, "
+                    f"{kind(variant)}",
+                    _mean(sat_vals) if sat_vals else None,
+                    [_mean(vals) if vals else None for vals in group_vals]))
+    n_seeds = len(groups[0][1])
     body = "\n".join([
         _header("secondary", inputs),
         "\\begin{table}[t]",
@@ -1460,25 +1503,23 @@ def build_secondary(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\small",
         # shrinks only when wider than the column (10 Dec: 83pt too wide)
         "\\begin{adjustbox}{max width=\\columnwidth}",
-        "\\begin{tabular}{llrr}",
+        f"\\begin{{tabular}}{{ll{'r' * (1 + len(groups))}}}",
         "\\toprule",
-        f"Protocol & Cell & {tex_escape(sat_label)} & "
-        f"{tex_escape(stu_label)} \\\\",
+        f"Test set & Cell & {tex_escape(sat_label)} & "
+        + " & ".join(tex_escape(label) for label, _s in groups) + " \\\\",
         "\\midrule",
         "\n".join(lines_rows),
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{adjustbox}",
-        "\\caption{The secondary protocols on the test split: the SEPP-NLG "
-        "2021 surprise test with its official scorer (the F1 of the "
-        "sentence-ending class), the document-mode tweet files "
-        "(per-document mean F1) and SaT's short-sequence protocol on "
-        "sentence pairs (the mean pair score $u$, macro-averaged over the "
-        f"{fmt_int(len(config['langs']))} languages), with the macro over "
-        "the languages per corpus and variant. The student column "
-        "averages the "
-        f"{fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}; a missing "
-        "cell is shown as an em dash.}",
+        "\\caption{Secondary test sets: the SEPP-NLG 2021 surprise test "
+        "(F1 of the sentence-end class by the official scorer), tweets "
+        "(mean F1 per tweet) and SaT's protocol for short sequences, in "
+        "which every pair of adjacent sentences is segmented on its own "
+        "(mean F1 per pair, macro-averaged over the "
+        f"{fmt_int(len(config['langs']))} languages). Our systems: mean "
+        f"over {fmt_int(n_seeds)} seed{'s' if n_seeds != 1 else ''}; a dash "
+        "marks a missing cell.}",
         "\\label{tab:secondary}",
         "\\end{table}",
         "",
@@ -1581,8 +1622,8 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\begin{adjustbox}{max width=\\columnwidth}",
         "\\begin{tabular}{lrrrr}",
         "\\toprule",
-        "Configuration & Clean & Corr. & $\\Delta$ clean & "
-        "$\\Delta$ corr. \\\\",
+        "Configuration & Clean & No punct. & $\\Delta$ clean & "
+        "$\\Delta$ no punct. \\\\",
         "\\midrule",
         f"\\emph{{{tex_escape(ref['label'])}}} & {fmt_f1(ref_clean)} & "
         f"{fmt_f1(ref_corr)} & {MISSING} & {MISSING} \\\\",
@@ -1593,32 +1634,29 @@ def build_ablations(cfg: dict, inputs: Inputs, config: dict) -> str:
         out.append(
             f"{tex_escape(label)}{marker} & {fmt_f1(clean)} & "
             f"{fmt_f1(corr)} & {dclean} & {dcorr} \\\\")
-    if any_pairwise:
-        ci_sentence = (
-            "Rows that name a pairwise comparison against a reference "
-            "student print that comparison's difference with its 95\\% "
-            "confidence interval (copied, never recomputed); every other "
-            "difference is a macro difference without a confidence "
-            "interval.")
-    else:
-        ci_sentence = ("The differences carry no confidence interval: "
-                       "they are macro differences, not bootstrap output.")
+    # a row without a pairwise file prints a plain macro difference
+    all_pairwise = all(row.get("compare_reference") for row in cfg["rows"])
+    ci_sentence = ("" if all_pairwise or not any_pairwise else
+                   " A difference without an interval is a difference of "
+                   "macro F1 to the first row.")
+    if not any_pairwise:
+        ci_sentence = (" The differences are differences of macro F1 to "
+                       "the first row, without confidence intervals.")
     out += [
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{adjustbox}",
-        "\\caption{Ablations on the " + split + " split over "
+        "\\caption{Ablations on the " + ("development" if split == "dev"
+                                        else split) + " sets of "
         + fmt_int(n_ref)
-        + " languages: macro F1 (points) of each ablated configuration "
-        "and its difference to the reference student (the first row), "
-        "computed from the macro values of the same paired-bootstrap "
-        "comparisons against the SaT accuracy reference; negative "
-        "differences are worse. The corrupted variant is the "
-        + ("development build of the corrupted benchmark (sacremoses "
-           "without HTML escaping, named sacrene). " if corrupted == "sacrene"
-           else f"{corrupted} build. ") + ci_sentence
-        + (" A dagger marks a partial comparison (compare.py "
-           "--allow-partial)." if any_partial else "")
+        + " languages: macro F1 of each configuration on clean text and "
+        "without punctuation and casing, and its paired difference to the "
+        "configuration named in its row (to the first row where none is "
+        "named) with the 95\\% confidence interval; negative differences "
+        "are worse. Each student is scored at the threshold chosen for it "
+        "by the rule of \\S\\ref{sec:setup}." + ci_sentence
+        + (" A dagger marks a comparison over a subset of the languages."
+           if any_partial else "")
         + "}",
         "\\label{tab:ablations}",
         "\\end{table}",
@@ -1763,6 +1801,570 @@ def build_repro(cfg: dict, inputs: Inputs, config: dict) -> str:
     return body
 
 
+# ===========================================================================
+# Tables of the rewritten paper (12 Dec): the two-model system next to the
+# single student.  They read the same committed files as the tables above
+# (compare JSONs, tools-gate summaries, timing records, threshold sweeps)
+# and are named in the final control file only.
+# ===========================================================================
+
+# how the corpora and the two kinds of text are named in the typeset tables
+CORPUS_LABELS = {"ud": "UD", "opus100": "OPUS-100", "ersatz": "Ersatz"}
+NOPUNCT_HEAD = "No punct."
+
+
+def fmt_f1_sd(mean: float, sd: float) -> str:
+    """A seed mean with the seeds' standard deviation in script size."""
+    return f"{100.0 * mean:.2f}\\,{{\\scriptsize$\\pm${100.0 * sd:.2f}}}"
+
+
+def fmt_point(frac: float) -> str:
+    """A signed difference of F1 fractions in points, without math-mode
+    delimiters (for use inside a larger math group)."""
+    return f"{100.0 * frac:+.2f}"
+
+
+def fmt_range(lo: float, hi: float) -> str:
+    """The range of a signed difference over the seeds, one math group."""
+    return f"${fmt_point(lo)}$ to ${fmt_point(hi)}$"
+
+
+def _display(row: dict) -> str:
+    """How a SaT row is named in the tables of the rewritten paper (its
+    'display' name when the config gives one, else its label)."""
+    return row.get("display") or row["label"]
+
+
+def _repo_json(inputs: Inputs, rel: str, what: str) -> dict:
+    """A committed file named repo-relative in the config."""
+    path = inputs.root / rel
+    if not path.is_file():
+        raise ValueError(f"{what} not found: {rel}")
+    return inputs._read_json(path)
+
+
+def _timing_in(inputs: Inputs, timing_dir: str | None,
+               timing_id: str | None) -> dict | None:
+    """A timing record from the config's timing directory, or from the
+    repo-relative directory a row names (a system timed in a later
+    session); None when the row names no id or the file is missing."""
+    if not timing_id:
+        return None
+    base = inputs.root / timing_dir if timing_dir else inputs.timing_dir
+    path = timing_path(base, timing_id)
+    return inputs._read_json(path) if path is not None else None
+
+
+def model_size_mb(doc: dict | None) -> float | None:
+    """The size on disk of the model files a timing record loaded: one
+    ONNX file, or the sum over the models of a routed system."""
+    if doc is None:
+        return None
+    info = doc.get("model_info") or {}
+    if isinstance(info.get("models"), dict) and info["models"]:
+        return sum(float(m["onnx_size_mb"]) for m in info["models"].values())
+    value = info.get("onnx_size_mb")
+    return float(value) if value is not None else None
+
+
+def _group_seeds(inputs: Inputs, config: dict, group: dict,
+                 where: str) -> list[dict]:
+    """The compare files of a system's seeds against the SaT reference,
+    each checked for the reference, the split and a full language grid."""
+    ref = _sat_reference(config)["system"]
+    corrupted = config["corrupted_variant"]
+    out = []
+    for name in group["seeds"]:
+        doc = inputs.compare(name)
+        if doc.get("b") != ref:
+            raise ValueError(f"{name}: compares against {doc.get('b')!r}, "
+                             f"{where} needs the reference {ref!r}")
+        if doc.get("split") != config["split"]:
+            raise ValueError(f"{name}: split {doc.get('split')!r}, the "
+                             f"config builds {config['split']!r}")
+        compare_lang_count(doc, name, allow_partial=False)
+        out.append({"name": name, "system": doc.get("a"),
+                    "clean": _variant_doc(doc, CLEAN, name),
+                    "corrupted": _variant_doc(doc, corrupted, name),
+                    "n_langs": doc["n_compared_langs"]})
+    systems = [s["system"] for s in out]
+    if len(set(systems)) != len(systems):
+        raise ValueError(f"{where}: two seeds name the same system")
+    return out
+
+
+def _validate_systems(cfg: dict) -> None:
+    _require(cfg, ("groups",), "config tables.systems")
+    if not cfg["groups"]:
+        raise ValueError("config tables.systems.groups is empty")
+    for i, g in enumerate(cfg["groups"]):
+        where = f"config tables.systems.groups[{i}]"
+        _require(g, ("label", "seeds"), where)
+        _is_str_list(g["seeds"], f"{where}.seeds")
+        _timing_id(g, "timing_t1", where)
+        _timing_id(g, "timing_t4", where)
+
+
+def build_systems(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """The paper's main table (full width): the SaT configurations, then
+    one row per system of ours with the mean over its seeds.  F1 of the SaT
+    reference from the compare files (the paired basis), of the other SaT
+    rows from their cells; the difference to the reference is the mean of
+    the seeds' paired differences with the lowest and the highest bound of
+    the seeds' 95% CIs; throughput and model size from the timing
+    records.  A group timed outside the config's timing directory carries
+    a dagger."""
+    langs = config["langs"]
+    datasets = config["datasets"]
+    corrupted = config["corrupted_variant"]
+    threads_all = config["threads"]["all_cores"]
+    ref = _sat_reference(config)
+    groups = []
+    ref_macro: dict[str, float] = {}
+    n_langs = None
+    for i, g in enumerate(cfg["groups"]):
+        seeds = _group_seeds(inputs, config, g,
+                             f"tables.systems.groups[{i}]")
+        for s in seeds:
+            if n_langs is None:
+                n_langs = s["n_langs"]
+            elif s["n_langs"] != n_langs:
+                raise ValueError(f"{s['name']}: {s['n_langs']} languages, "
+                                 f"an earlier file compares {n_langs}")
+            for key in ("clean", "corrupted"):
+                mb = _number(s[key], "macro_b", s["name"])
+                if ref_macro.setdefault(key, mb) != mb:
+                    raise ValueError(f"{s['name']}: the reference's {key} "
+                                     "macro differs between compare files")
+        t1 = _timing_in(inputs, g.get("timing_dir"), g.get("timing_t1"))
+        t4 = _timing_in(inputs, g.get("timing_dir"), g.get("timing_t4"))
+        groups.append((g, seeds, t1, t4))
+
+    lines = []
+    for row in config["sat_rows"]:
+        cells = read_cells(inputs, row["system"], langs, datasets,
+                           (CLEAN, corrupted))
+        f1c = _aggregate(cells, langs, datasets, CLEAN)
+        f1x = _aggregate(cells, langs, datasets, corrupted)
+        if row.get("role") == "reference":
+            f1c, f1x = ref_macro["clean"], ref_macro["corrupted"]
+        if f1c is None or f1x is None:
+            raise ValueError(f"system {row['system']!r} has no cells")
+        t1 = inputs.timing_optional(row.get("timing_t1"))
+        t4 = inputs.timing_optional(row.get("timing_t4"))
+        lines.append(
+            f"{tex_escape(_display(row))} & {fmt_f1(f1c)} & {fmt_f1(f1x)} & "
+            f"{MISSING} & {MISSING} & "
+            f"{_cell(_cps(t1, row['label']) if t1 else None, fmt_chars)} & "
+            f"{_cell(_cps(t4, row['label']) if t4 else None, fmt_chars)} & "
+            f"{_cell(model_size_mb(t1), fmt_mb)} \\\\")
+    lines.append("\\midrule")
+    any_mark = False
+    for g, seeds, t1, t4 in groups:
+        mark = "$^{\\dagger}$" if g.get("timing_dir") else ""
+        any_mark = any_mark or bool(mark)
+        cells_ = []
+        for key in ("clean", "corrupted"):
+            vals = [_number(s[key], "macro_a", s["name"]) for s in seeds]
+            cells_.append(fmt_f1_sd(_mean(vals), _sd(vals)))
+        for key in ("clean", "corrupted"):
+            pts = [_number(s[key], "point", s["name"]) for s in seeds]
+            lo = min(_number(s[key], "ci_low", s["name"]) for s in seeds)
+            hi = max(_number(s[key], "ci_high", s["name"]) for s in seeds)
+            cells_.append(fmt_diff_ci_main(_mean(pts), lo, hi))
+        where = f"the timing of {g['label']!r}"
+        lines.append(
+            f"{tex_escape(g['label'])} & " + " & ".join(cells_) + " & "
+            f"{_cell(_cps(t1, where) if t1 else None, fmt_chars)}{mark} & "
+            f"{_cell(_cps(t4, where) if t4 else None, fmt_chars)}{mark} & "
+            f"{_cell(model_size_mb(t1), fmt_mb)} \\\\")
+    n_seeds = len(groups[0][1])
+    return "\n".join([
+        _header("systems", inputs),
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\small",
+        "\\setlength{\\tabcolsep}{4pt}",
+        "\\begin{adjustbox}{max width=\\textwidth}",
+        "\\begin{tabular}{lrrrrrrr}",
+        "\\toprule",
+        " & \\multicolumn{2}{c}{Macro F1} & "
+        "\\multicolumn{2}{c}{$\\Delta$ to " + tex_escape(_display(ref))
+        + "} & \\multicolumn{2}{c}{Characters per second} & \\\\",
+        "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}",
+        f"System & Clean & {NOPUNCT_HEAD} & Clean & {NOPUNCT_HEAD} & "
+        f"1 thread & {threads_all} threads & MB \\\\",
+        "\\midrule",
+        "\n".join(lines),
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\end{adjustbox}",
+        "\\caption{Test results over " + fmt_int(n_langs) + " languages, on "
+        "clean text and with punctuation and casing removed. Our systems: "
+        "mean $\\pm$ standard deviation over " + fmt_int(n_seeds)
+        + " seeds; $\\Delta$: mean paired difference to "
+        + tex_escape(_display(ref)) + ", with the lowest and the highest "
+        "bound of the seeds' 95\\% confidence intervals. Speed: end to end "
+        "on one laptop CPU, released seed; MB: size of the model files."
+        + (" $\\dagger$: timed in a later session (\\S\\ref{sec:setup})."
+           if any_mark else "") + "}",
+        "\\label{tab:systems}",
+        "\\end{table*}",
+        "",
+    ])
+
+
+def _validate_seeds(cfg: dict) -> None:
+    _require(cfg, ("groups",), "config tables.seeds")
+    for i, g in enumerate(cfg["groups"]):
+        where = f"config tables.seeds.groups[{i}]"
+        _require(g, ("label", "seeds"), where)
+        _is_str_list(g["seeds"], f"{where}.seeds")
+        if g.get("versus") is not None:
+            _is_str_list(g["versus"], f"{where}.versus")
+            if len(g["versus"]) != len(g["seeds"]):
+                raise ValueError(f"{where}: versus needs one file per seed")
+
+
+def build_seeds(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """Per-seed results (appendix, full width): each seed of each system
+    with its paired difference to the SaT reference and, where the group
+    names 'versus' files, to another system of ours, each with its 95% CI
+    copied from the compare file."""
+    corrupted = config["corrupted_variant"]
+    ref = _sat_reference(config)
+    lines = []
+    versus_label = None
+    for i, g in enumerate(cfg["groups"]):
+        seeds = _group_seeds(inputs, config, g, f"tables.seeds.groups[{i}]")
+        versus = g.get("versus")
+        if versus:
+            versus_label = g.get("versus_label", versus_label)
+        if lines:
+            lines.append("\\midrule")
+        for k, s in enumerate(seeds):
+            lead = (f"\\multirow{{{len(seeds)}}}{{*}}"
+                    f"{{{tex_escape(g['label'])}}}" if k == 0 else "")
+            cells_ = [fmt_f1(_number(s[key], "macro_a", s["name"]))
+                      for key in ("clean", "corrupted")]
+            cells_ += [fmt_diff_ci_main(*(_number(s[key], f, s["name"])
+                                          for f in ("point", "ci_low",
+                                                    "ci_high")))
+                       for key in ("clean", "corrupted")]
+            if versus:
+                doc = inputs.compare(versus[k])
+                if doc.get("a") != s["system"]:
+                    raise ValueError(
+                        f"{versus[k]}: compares {doc.get('a')!r}, the row "
+                        f"is {s['system']!r}")
+                compare_lang_count(doc, versus[k], allow_partial=False)
+                for vname in (CLEAN, corrupted):
+                    v = _variant_doc(doc, vname, versus[k])
+                    cells_.append(fmt_diff_ci_main(
+                        *(_number(v, f, versus[k])
+                          for f in ("point", "ci_low", "ci_high"))))
+            else:
+                cells_ += [MISSING, MISSING]
+            lines.append(f"{lead} & {k} & " + " & ".join(cells_) + " \\\\")
+    vs_head = tex_escape(versus_label or "other")
+    return "\n".join([
+        _header("seeds", inputs),
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\small",
+        "\\setlength{\\tabcolsep}{4pt}",
+        "\\begin{adjustbox}{max width=\\textwidth}",
+        "\\begin{tabular}{llrrrrrr}",
+        "\\toprule",
+        " & & \\multicolumn{2}{c}{Macro F1} & \\multicolumn{2}{c}{$\\Delta$ "
+        "to " + tex_escape(_display(ref)) + "} & \\multicolumn{2}{c}{$\\Delta$ "
+        "to " + vs_head + "} \\\\",
+        "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6} \\cmidrule(lr){7-8}",
+        f"System & Seed & Clean & {NOPUNCT_HEAD} & Clean & {NOPUNCT_HEAD} & "
+        f"Clean & {NOPUNCT_HEAD} \\\\",
+        "\\midrule",
+        "\n".join(lines),
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\end{adjustbox}",
+        "\\caption{Test results of every seed: macro F1 and the paired "
+        "difference to " + tex_escape(_display(ref)) + " and to "
+        + vs_head + " of the same seed, each with its 95\\% confidence "
+        "interval.}",
+        "\\label{tab:seeds}",
+        "\\end{table*}",
+        "",
+    ])
+
+
+def _validate_frontier(name: str):
+    def validate(cfg: dict) -> None:
+        where = f"config tables.{name}"
+        _require(cfg, ("subject", "gate_files", "sat", "tools_from_figure",
+                       "timing_t1", "label"), where)
+        _is_str_list(cfg["gate_files"], f"{where}.gate_files")
+        for i, row in enumerate(cfg["sat"]):
+            _require(row, ("label", "system", "compare", "timing_t1"),
+                     f"{where}.sat[{i}]")
+            _is_str_list(row["compare"], f"{where}.sat[{i}].compare")
+            if len(row["compare"]) != len(cfg["gate_files"]):
+                raise ValueError(f"{where}.sat[{i}]: one compare file per "
+                                 "seed (as many as gate_files)")
+    return validate
+
+
+def _nearest_zero(points: list, lows: list, highs: list) -> str:
+    """The bound of the seeds' CIs that lies nearest zero: the lowest lower
+    bound when every interval is above zero, the highest upper bound when
+    every interval is below, and 'incl. 0' when some interval contains
+    zero."""
+    if all(lo > 0 for lo in lows):
+        return f"${fmt_point(min(lows))}$"
+    if all(hi < 0 for hi in highs):
+        return f"${fmt_point(max(highs))}$"
+    return "incl.\\ 0"
+
+
+def frontier_rows(cfg: dict, inputs: Inputs, config: dict) -> tuple:
+    """The compared systems of a frontier table: every tool of the gate
+    files and every SaT configuration the entry names, each with its
+    throughput at one thread and, per kind of text, its own F1 and the
+    seeds' paired differences (subject minus system) with their CI
+    bounds.  Returns (rows, the subject's chars/s, the seed count)."""
+    corrupted = config["corrupted_variant"]
+    gates = []
+    for gname in cfg["gate_files"]:
+        doc = inputs.tools_gate(gname)
+        rows = doc.get("rows") or []
+        for row in rows:
+            if "error" in row:
+                raise ValueError(f"{gname}: error row for {row.get('tool')!r}")
+        gates.append({"student": doc.get("student"),
+                      "rows": {r["tool"]: r for r in rows}})
+    subjects = [g["student"] for g in gates]
+    fig = (config.get("figures") or {}).get(cfg["tools_from_figure"])
+    if not fig or not fig.get("tools"):
+        raise ValueError(f"config figures.{cfg['tools_from_figure']} names "
+                         "no tools (the frontier table takes its tool list, "
+                         "labels and timing ids from it)")
+    sub_t = _timing_in(inputs, cfg.get("timing_dir"), cfg["timing_t1"])
+    if sub_t is None:
+        raise ValueError(f"no timing record {cfg['timing_t1']!r} for the "
+                         "subject of the frontier table")
+    sub_cps = _cps(sub_t, "the subject's timing")
+    out = []
+    for trow in fig["tools"]:
+        sid = trow["system"]
+        per_seed = []
+        for g, gname in zip(gates, cfg["gate_files"]):
+            if sid not in g["rows"]:
+                raise ValueError(f"{gname}: no row for {sid!r}")
+            per_seed.append(g["rows"][sid])
+        timing = inputs.timing_optional(trow.get("timing_t1"))
+        if timing is None:
+            raise ValueError(f"no timing record for {trow.get('label')!r}")
+        base = per_seed[0]
+        contaminated = False
+        for lang in base.get("langs") or []:
+            doc = inputs.contamination_cell(sid, lang)
+            if doc is not None and CONTAMINATION_MARKER in \
+                    doc.get("contamination", ""):
+                contaminated = True
+                break
+        rec = {"label": trow.get("label") or sid, "system": sid,
+               "kind": "tool", "contaminated": contaminated,
+               "n_langs": int(base.get("n_langs")
+                              or len(base.get("langs") or [])),
+               "chars_per_s": _cps(timing, f"the timing of {sid}")}
+        for key, vname in (("clean", CLEAN), ("corrupted", corrupted)):
+            blocks = [r[vname] for r in per_seed]
+            where = f"the gate rows of {sid}"
+            rec[key] = {
+                "f1": _number(blocks[0], "macro_b", where),
+                "points": [_number(b, "point", where) for b in blocks],
+                "lows": [_number(b, "ci_low", where) for b in blocks],
+                "highs": [_number(b, "ci_high", where) for b in blocks]}
+        out.append(rec)
+    for row in cfg["sat"]:
+        docs = []
+        for name, subject in zip(row["compare"], subjects):
+            doc = inputs.compare(name)
+            if doc.get("a") != subject or doc.get("b") != row["system"]:
+                raise ValueError(
+                    f"{name}: compares {doc.get('a')!r} with "
+                    f"{doc.get('b')!r}, the table needs {subject!r} vs "
+                    f"{row['system']!r}")
+            compare_lang_count(doc, name, allow_partial=False)
+            docs.append(doc)
+        timing = inputs.timing_optional(row["timing_t1"])
+        if timing is None:
+            raise ValueError(f"no timing record for {row['label']!r}")
+        rec = {"label": row["label"], "system": row["system"], "kind": "sat",
+               "contaminated": False,
+               "n_langs": int(docs[0]["n_compared_langs"]),
+               "chars_per_s": _cps(timing, f"the timing of {row['label']}")}
+        for key, vname in (("clean", CLEAN), ("corrupted", corrupted)):
+            blocks = [_variant_doc(d, vname, n)
+                      for d, n in zip(docs, row["compare"])]
+            where = f"the compare files of {row['label']}"
+            rec[key] = {
+                "f1": _number(blocks[0], "macro_b", where),
+                "points": [_number(b, "point", where) for b in blocks],
+                "lows": [_number(b, "ci_low", where) for b in blocks],
+                "highs": [_number(b, "ci_high", where) for b in blocks]}
+        out.append(rec)
+    out.sort(key=lambda r: r["chars_per_s"], reverse=True)
+    return out, sub_cps, len(gates)
+
+
+def build_frontier(name: str):
+    def build(cfg: dict, inputs: Inputs, config: dict) -> str:
+        """A frontier table (appendix, full width): every measured system
+        against one of ours on the languages that system supports, sorted
+        by speed, with a rule where our system's own speed falls."""
+        rows, sub_cps, n_seeds = frontier_rows(cfg, inputs, config)
+        subject = cfg["subject"]
+        lines = []
+        placed = False
+        any_dagger = False
+        for r in rows:
+            if not placed and r["chars_per_s"] < sub_cps:
+                lines += ["\\midrule",
+                          f"\\emph{{{tex_escape(subject)}}} & & "
+                          f"{fmt_chars(sub_cps)} & & & & & & \\\\",
+                          "\\midrule"]
+                placed = True
+            mark = "$^\\dagger$" if r["contaminated"] else ""
+            any_dagger = any_dagger or r["contaminated"]
+            cells_ = []
+            for key in ("clean", "corrupted"):
+                b = r[key]
+                cells_ += [fmt_f1(b["f1"]),
+                           fmt_range(min(b["points"]), max(b["points"])),
+                           _nearest_zero(b["points"], b["lows"], b["highs"])]
+            lines.append(
+                f"{tex_escape(r['label'])}{mark} & {fmt_int(r['n_langs'])} & "
+                f"{fmt_chars(r['chars_per_s'])} & " + " & ".join(cells_)
+                + " \\\\")
+        if not placed:
+            lines += ["\\midrule",
+                      f"\\emph{{{tex_escape(subject)}}} & & "
+                      f"{fmt_chars(sub_cps)} & & & & & & \\\\"]
+        return "\n".join([
+            _header(name, inputs),
+            "\\begin{table*}[t]",
+            "\\centering",
+            "\\small",
+            "\\setlength{\\tabcolsep}{4pt}",
+            "\\begin{adjustbox}{max width=\\textwidth}",
+            "\\begin{tabular}{lrrrrrrrr}",
+            "\\toprule",
+            " & & & \\multicolumn{3}{c}{Clean} & \\multicolumn{3}{c}{"
+            + NOPUNCT_HEAD + "} \\\\",
+            "\\cmidrule(lr){4-6} \\cmidrule(lr){7-9}",
+            "System & Lang. & chars/s & F1 & $\\Delta$ & CI & F1 & $\\Delta$ "
+            "& CI \\\\",
+            "\\midrule",
+            "\n".join(lines),
+            "\\bottomrule",
+            "\\end{tabular}",
+            "\\end{adjustbox}",
+            "\\caption{Every measured system against " + tex_escape(subject)
+            + " on the test sets of the languages that system supports "
+            "(Lang.), sorted by speed on one thread; the rule marks the "
+            "speed of " + tex_escape(subject) + ". F1: the system's own "
+            "macro F1. $\\Delta$: ours minus the system's, the range of "
+            "the paired differences over the " + fmt_int(n_seeds)
+            + " seeds. CI: the bound of the seeds' 95\\% confidence "
+            "intervals nearest zero, or `incl.\\ 0' if an interval contains "
+            "zero."
+            + (" $\\dagger$: trained on earlier releases of test treebanks "
+               "(Appendix~\\ref{app:baselines})." if any_dagger else "")
+            + "}",
+            "\\label{" + cfg["label"] + "}",
+            "\\end{table*}",
+            "",
+        ])
+    return build
+
+
+def _validate_specialists(cfg: dict) -> None:
+    _require(cfg, ("rows", "variant"), "config tables.specialists")
+    for i, row in enumerate(cfg["rows"]):
+        _require(row, ("label", "sweep"),
+                 f"config tables.specialists.rows[{i}]")
+
+
+def specialist_row(inputs: Inputs, row: dict, variant: str) -> dict:
+    """One row of the specialists table: the development macro F1 of a
+    student at the threshold that is best for clean text and at the one
+    that is best for unpunctuated text (the sweep file's argmax), and the
+    training step of its checkpoint (the export's record)."""
+    doc = _repo_json(inputs, row["sweep"], "threshold sweep")
+    if doc.get("split") != "dev":
+        raise ValueError(f"{row['sweep']}: split {doc.get('split')!r}; the "
+                         "specialists table is development data only")
+    arg = doc.get("argmax") or {}
+    out = {"n_langs": len(doc.get("langs") or [])}
+    for key, vname in (("clean", CLEAN), ("corrupted", variant)):
+        if vname not in arg:
+            raise ValueError(f"{row['sweep']}: no argmax for {vname!r}")
+        out[key] = (_number(arg[vname], "macro", row["sweep"]),
+                    _number(arg[vname], "threshold", row["sweep"]))
+    step = None
+    if row.get("export"):
+        exp = _repo_json(inputs, row["export"], "student export")
+        step = (exp.get("best") or {}).get("step")
+    out["step"] = step
+    return out
+
+
+def build_specialists(cfg: dict, inputs: Inputs, config: dict) -> str:
+    """Development results behind the second student (appendix, column):
+    per training configuration the checkpoint's step and the macro F1 on
+    clean and on unpunctuated development text, each at the threshold
+    that is best for that kind of text."""
+    lines = []
+    n_langs = None
+    for row in cfg["rows"]:
+        if row.get("rule"):
+            lines.append("\\midrule")
+        r = specialist_row(inputs, row, cfg["variant"])
+        if n_langs is None:
+            n_langs = r["n_langs"]
+        elif r["n_langs"] != n_langs:
+            raise ValueError(f"{row['sweep']}: {r['n_langs']} languages, an "
+                             f"earlier sweep covers {n_langs}")
+        lines.append(
+            f"{tex_escape(row['label'])} & "
+            f"{_cell(r['step'], fmt_int)} & {fmt_f1(r['clean'][0])} & "
+            f"{fmt_f1(r['corrupted'][0])} \\\\")
+    return "\n".join([
+        _header("specialists", inputs),
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\small",
+        "\\setlength{\\tabcolsep}{4pt}",
+        "\\begin{adjustbox}{max width=\\columnwidth}",
+        "\\begin{tabular}{lrrr}",
+        "\\toprule",
+        f"Training views & Step & Clean & {NOPUNCT_HEAD} \\\\",
+        "\\midrule",
+        "\n".join(lines),
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\end{adjustbox}",
+        "\\caption{Development macro F1 over " + fmt_int(n_langs)
+        + " languages of students with the same architecture and different "
+        "training views, each at the decision threshold that is best for "
+        "that kind of text. Step: the training step of the evaluated "
+        "checkpoint. One run per row and no confidence intervals.}",
+        "\\label{tab:specialists}",
+        "\\end{table}",
+        "",
+    ])
+
+
 BUILDERS = {
     "main": build_main,
     "tools": build_tools,
@@ -1771,6 +2373,11 @@ BUILDERS = {
     "secondary": build_secondary,
     "ablations": build_ablations,
     "repro": build_repro,
+    "systems": build_systems,
+    "seeds": build_seeds,
+    "frontier_single": build_frontier("frontier_single"),
+    "frontier_pair": build_frontier("frontier_pair"),
+    "specialists": build_specialists,
 }
 
 
@@ -1884,14 +2491,19 @@ def collect_input_paths(config: dict,
     if inp.get("secondary_root") and secondary:
         systems = [_sat_reference(config)["system"]] + \
             [seed["system"] for seed in config["students"]["seeds"]]
+        for extra in secondary.get("extra") or []:
+            systems += list(extra.get("systems") or [])
+        tweet_variants = (secondary.get("tweets") or {}).get("variants") \
+            or [config["corrupted_variant"]]
         for system in systems:
             for lang in (secondary.get("sepp") or {}).get("langs", []):
                 add("secondary_cell", root / inp["secondary_root"] / system
                     / "sepp" / lang / "surprise_test.json")
             for lang in (secondary.get("tweets") or {}).get("langs", []):
-                add("secondary_cell", root / inp["secondary_root"] / system
-                    / "tweets" / lang
-                    / f"short-sequences__{config['corrupted_variant']}.json")
+                for variant in tweet_variants:
+                    add("secondary_cell",
+                        root / inp["secondary_root"] / system / "tweets"
+                        / lang / f"short-sequences__{variant}.json")
             if secondary.get("pairs") is not None:
                 for lang in langs:
                     for dataset in config["datasets"]:
@@ -1920,9 +2532,45 @@ def collect_input_paths(config: dict,
         add_timing("timing", seed.get("timing_t4"))
     speed_cfg = config["tables"].get("speed") or {}
     for row in speed_cfg.get("systems", []):
+        if row.get("timing_dir"):
+            for key in ("timing_t1", "timing_t4", "latency"):
+                if row.get(key):
+                    add("timing", root / row["timing_dir"]
+                        / f"{row[key]}.json", False)
+            continue
         add_timing("timing", row.get("timing_t1"))
         add_timing("timing", row.get("timing_t4"))
         add_timing("timing_latency", row.get("latency"))
+    # -- the tables of the two-model system: compare files, gate files,
+    #    timing records and threshold sweeps named by their entries
+    for tname in ("systems", "seeds"):
+        for g in (config["tables"].get(tname) or {}).get("groups", []):
+            for name in list(g.get("seeds") or []) + \
+                    list(g.get("versus") or []):
+                add("compare", root / inp["compare_dir"] / name)
+            for key in ("timing_t1", "timing_t4"):
+                if g.get(key) and g.get("timing_dir"):
+                    add("timing", root / g["timing_dir"] / f"{g[key]}.json",
+                        False)
+                elif g.get(key):
+                    add_timing("timing", g[key])
+    for tname in ("frontier_single", "frontier_pair"):
+        fcfg = config["tables"].get(tname) or {}
+        for name in fcfg.get("gate_files", []):
+            add("tools_gate", root / inp["tools_gate_dir"] / name)
+        for row in fcfg.get("sat", []):
+            for name in row.get("compare") or []:
+                add("compare", root / inp["compare_dir"] / name)
+            add_timing("timing", row.get("timing_t1"))
+        if fcfg.get("timing_t1") and fcfg.get("timing_dir"):
+            add("timing", root / fcfg["timing_dir"]
+                / f"{fcfg['timing_t1']}.json")
+        elif fcfg.get("timing_t1"):
+            add_timing("timing", fcfg["timing_t1"], required=True)
+    for row in (config["tables"].get("specialists") or {}).get("rows", []):
+        add("sweep", root / row["sweep"])
+        if row.get("export"):
+            add("export", root / row["export"])
     for row in speed_cfg.get("tools") or []:
         add_timing("timing", row.get("timing_t1"))
     pareto = (config.get("figures") or {}).get("pareto") or {}

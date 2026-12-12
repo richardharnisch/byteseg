@@ -423,7 +423,8 @@ def check_no_synthetic(paper_dir: Path, root: Path) -> tuple[list[str],
 # Tables that report the test split: the paper may input them only when
 # paper/generated.json records the final control file (the preview config
 # builds them from dev files; skill rule "never \\input a preview table").
-FINAL_ONLY_TABLES = ("main", "tools", "perlang", "secondary")
+FINAL_ONLY_TABLES = ("main", "tools", "perlang", "secondary", "systems",
+                     "seeds", "frontier_single", "frontier_pair")
 FINAL_CONFIG = "paper/tables_config_final.json"
 
 

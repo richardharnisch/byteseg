@@ -29,27 +29,52 @@
    {
     "path": "paper/tables/speed.tex",
     "table": "speed",
-    "sha256": "1978bc2d3e5cb206492a63078393685f6b555f494692bdfbb2cb5eb2c14be100"
+    "sha256": "8b821a57c9002ab8e4e90a9c61b05cba90fc6128a76245f3f661a37cfedbc0d2"
    },
    {
     "path": "paper/tables/perlang.tex",
     "table": "perlang",
-    "sha256": "ec34a476e9b8d41cd3281ddc83d7c7ccc7e07c166364a0bf9d1d943270e94726"
+    "sha256": "0846a18ae695d3cf2fc9d157ade8915bbabc9fcfa5438306c1c6a3686c49ae84"
    },
    {
     "path": "paper/tables/secondary.tex",
     "table": "secondary",
-    "sha256": "edfb00bd0041e58ee86e5f4f34249199e335bd58fac5ee0714e5cc9d6b07ea7c"
+    "sha256": "d6f57ea5416f45e0e3c0e451e7102b51ad0febf0950ce2403db27b87bdd2cf59"
    },
    {
     "path": "paper/tables/ablations.tex",
     "table": "ablations",
-    "sha256": "11c4e716fd21685f2aa50c62ededa4b01ffd20f07425692a1184037b791a520c"
+    "sha256": "905aef54c163d78f3b5820ae5219e4971696b5b208b37f01d31f580c3cd23c1d"
    },
    {
     "path": "paper/tables/repro.tex",
     "table": "repro",
     "sha256": "f248e081991800961fd7686888dde18684768b79e0ac7e8122704417b51fbbb3"
+   },
+   {
+    "path": "paper/tables/systems.tex",
+    "table": "systems",
+    "sha256": "78218147fc9ba2396cc594176a5ecb91f70ec1bfc6ff2b249e811c79398c7e54"
+   },
+   {
+    "path": "paper/tables/seeds.tex",
+    "table": "seeds",
+    "sha256": "5590c0183604fb1fcafd82d228ce15cc1a6b0c602d9a68b9ccf47f5bba33c1d3"
+   },
+   {
+    "path": "paper/tables/frontier_single.tex",
+    "table": "frontier_single",
+    "sha256": "f28432685a1a720808a3b11dfd6a69719150acbf025f2f786334515f48b8568d"
+   },
+   {
+    "path": "paper/tables/frontier_pair.tex",
+    "table": "frontier_pair",
+    "sha256": "fe6154c4d36d03c60880b730c343b4652a3ae89d1cfa828893ab789e283e2373"
+   },
+   {
+    "path": "paper/tables/specialists.tex",
+    "table": "specialists",
+    "sha256": "798935df063d60782c400fca7878ec0f9736a5db4fc1961b12195091da7c48d9"
    }
   ],
   "figures": [
@@ -73,6 +98,20 @@
     "sidecar": "paper/figures/pareto_clean.json",
     "sha256": "b6fd7581cbad4192cb221b323c77dd1e36e59f987c0dac4ca12558217243be38",
     "sidecar_sha256": "151287ccedccfe9991b97324ff88219d47343650725e2964f99714a5a53d233e"
+   },
+   {
+    "path": "paper/figures/pareto_pair_corrupted.pdf",
+    "figure": "pareto_pair_corrupted",
+    "sidecar": "paper/figures/pareto_pair_corrupted.json",
+    "sha256": "8e85b48f953df8f27a773f24b75217c421003273cc57cac13cede83533c15291",
+    "sidecar_sha256": "fe0cb141b0db44b2aa8c65b83107e74072b94418b9f7bbdc78c7666e3f631b0f"
+   },
+   {
+    "path": "paper/figures/pareto_pair_clean.pdf",
+    "figure": "pareto_pair_clean",
+    "sidecar": "paper/figures/pareto_pair_clean.json",
+    "sha256": "a634c90b46730360ed8ec0300653ee99be76491df238be6478a56948e9103973",
+    "sidecar_sha256": "4ec24f33994b279ce207ef7372c7c5290c7b3a7c206dec364610263f3c74109b"
    }
   ]
  }

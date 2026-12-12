@@ -1,25 +1,22 @@
 
 \begin{abstract}
-Most sentence segmenters fail on text without punctuation, and Segment
-any Text (SaT), which does not, is slow on CPUs. We distil SaT into a
-byte-level convolutional student whose extra capacity is a table of
-hashed byte $n$-gram embeddings, which costs memory more than
-computation. On SaT's
-\TestNumLangs{}-language benchmark with punctuation and casing removed,
-each system compared on the languages it supports, the student lies on
-the speed--accuracy Pareto frontier of the \ParetoSystemsCount{} systems
-we measured, in each of three seeds. Every system faster on one CPU thread is
-\ParetoFasterCorrGapMin{} to \ParetoFasterCorrGapMax{} F1 points less
-accurate, and every more accurate one, SaT and NNSplit (on its
-\NnsplitLangs{} languages), is at least \StudentSpeedupOverNnsplit{}
-times slower. The student does not reach SaT: its macro F1 is
-\TestStudentCorr{} against \TestSatCorr{} without punctuation and
-\TestStudentClean{} against \TestSatClean{} on clean text, where
-\ParetoCleanDominatorsNames{} are both faster and more accurate on their
-languages. A second student for clean text, behind a router that sends
-it input with enough punctuation or capitals, puts the pair on the
-frontier with and without punctuation in every seed.
-We chose this framing, and added the second student, after seeing the
-test results, from configurations fixed on development data. On development data the
-table adds \DevHashGainNoisy{} F1 points without punctuation.
+Segment any Text (SaT) splits text into sentences in
+\SatNumLanguages{} languages, with or without punctuation, but its
+fastest three-layer configuration reads \SatQuantOneThreadCps{}
+characters per second on one CPU thread. We distil it into convolutional
+students that read UTF-8 bytes and take most of their capacity from a
+table of hashed byte $n$-gram embeddings. One such student does not
+serve punctuated and unpunctuated text equally well, so we train two and
+choose between them by the input's capitals and punctuation. The pair is
+\PairSpeedupOne{} times as fast as that SaT configuration and does not
+match it: on SaT's \TestNumLangs{}-language benchmark it scores
+\RoutedCleanMean{} F1 against \TestSatClean{} on clean text and
+\RoutedCorrMean{} against \TestSatCorr{} with punctuation and casing
+removed. Of the \ParetoSystemsCount{} other systems we measured, none
+that is faster is more accurate on the languages it supports, on either
+kind of text, in any of three seeds. On short unpunctuated inputs the
+pair is less accurate than one student alone. We set out to match SaT at
+ten times its speed and did not; this comparison and the second student
+were chosen after the first test results, from configurations fixed on
+development data.
 \end{abstract}

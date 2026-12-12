@@ -1,26 +1,20 @@
 \section{Related Work}
 
-Rule-based segmenters such as Punkt \citep{kiss-strunk-2006-unsupervised}
-and PySBD \citep{sadvilkar-neumann-2020-pysbd} split at punctuation with
-learned or hand-written exceptions. UDPipe
-\citep{straka-strakova-2017-tokenizing}, Stanza \citep{qi-etal-2020-stanza}
-and Trankit \citep{nguyen-etal-2021-trankit} learn segmentation from Universal
-Dependencies treebanks \citep{nivre-etal-2020-universal}. Ersatz classifies candidate punctuation
-with a small transformer \citep{wicks-post-2021-unified}, and NNSplit runs
-a byte-level recurrent model \citep{nnsplit}. WtP predicts newlines in web
-text from which punctuation is randomly removed
-\citep{minixhofer-etal-2023-wheres}. SaT replaces its character model with
-a subword encoder initialized from XLM-R
-\citep{conneau-etal-2020-unsupervised}, removes punctuation and casing
-during training, and fine-tunes its ``-sm'' variants on
-sentence-segmented corpora \citep{frohmann-etal-2024-segment}; we adopt its
-benchmark.
-
-Distilled multilingual taggers
-\citep{hinton2015distillingknowledgeneuralnetwork} gain their CPU speed
-largely by removing layers
+Punkt \citep{kiss-strunk-2006-unsupervised} and PySBD
+\citep{sadvilkar-neumann-2020-pysbd} split at punctuation by rules;
+UDPipe
+\citep{straka-strakova-2017-tokenizing}, Stanza
+\citep{qi-etal-2020-stanza} and Ersatz \citep{wicks-post-2021-unified}
+learn the decision from data. NNSplit, a byte-level recurrent model
+\citep{nnsplit}, is the only tool we measured that segments
+unpunctuated text. WtP predicts newlines with a character-level model
+\citep{minixhofer-etal-2023-wheres}; SaT replaces it by a subword
+encoder initialized from XLM-R \citep{conneau-etal-2020-unsupervised}
+and removes punctuation and casing during training
+\citep{frohmann-etal-2024-segment}. Distillation
+\citep{hinton2015distillingknowledgeneuralnetwork} of multilingual
+taggers usually removes transformer layers
 \citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil};
-SaT's recommended model already has three. Our student reads bytes with dilated convolutions
-\citep{kalchbrenner2017neuralmachinetranslationlinear}, as WtP's character
-model reads characters, and learns the teacher's clean-text decisions
-from corrupted text, as SaT learns newlines.
+we change the architecture, to dilated convolutions over bytes
+\citep{kalchbrenner2017neuralmachinetranslationlinear} with hashed
+$n$-gram embeddings.

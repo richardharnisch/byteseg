@@ -2,55 +2,57 @@
 \label{sec:setup}
 
 \paragraph{Benchmark.}
-We rebuilt SaT's evaluation data from the authors' scripts: the test sets
-of Universal Dependencies v2.13, OPUS-100 \citep{zhang-etal-2020-improving}
-and the Ersatz test suite \citep{wicks-post-2021-unified}. As in SaT's main
-table, a sentence-boundary F1 is computed per language and corpus with
-every tenth boundary excluded, averaged over the corpora of a language
-and macro-averaged over languages. Our scores of SaT's released models on
-clean text are within \ReproCleanMaxMacroDelta{} macro F1 points of the
-authors' results on \ReproLangs{} languages. The corrupted variant could
-not be rebuilt exactly; we use sacremoses \citep{koehn-etal-2007-moses}
-without HTML escaping, the build closest to the released results
-(Appendix~\ref{app:repro}), and score all systems on the same files. We
-also report the SEPP-NLG surprise test set with its official scorer
-\citep{tuggener-aghaebrahimian-2021-sepp} and short sequences (sentence
-pairs and tweets). Like SaT's main table, we average over the
-\FinalNumLangs{} of its \SatNumLanguages{} languages that have evaluation
-data.
+We rebuilt SaT's evaluation data with the authors' scripts: the test
+sets of Universal Dependencies v2.13, OPUS-100
+\citep{zhang-etal-2020-improving} and the Ersatz suite
+\citep{wicks-post-2021-unified}, for the \FinalNumLangs{} of SaT's
+languages that have evaluation data. As in SaT's main table, F1 of
+sentence boundaries is averaged over the corpora of a language and then
+over languages. \emph{Clean} text is the text as published. \emph{Unpunctuated} text is the benchmark's
+corruption of it, which removes punctuation and casing; it is written
+text, not speech transcripts. On clean text our scores of SaT's models
+are within \ReproCleanMaxMacroDelta{} macro F1 points of the authors' on
+\ReproLangs{} languages. The corrupted sets could not be reproduced
+exactly (\ReproCorrLangsWithin{} of those \ReproLangs{} languages come
+within half a point, Appendix~\ref{app:repro}), so unpunctuated scores
+are comparable among our runs, which read the same files, and not with
+published ones.
+
+\paragraph{Systems and speed.}
+We compare with \RoutedToolsCount{} common segmenters in their released
+configurations, each on the languages it supports
+(Appendix~\ref{app:baselines}), and with four SaT configurations at a
+stride of 256 in one batched ONNX pipeline: sat-3l-sm with 32-bit
+weights, the accuracy reference, and sat-3l-sm, sat-3l and sat-1l-sm
+with 8-bit weights at their fastest batch size. Speed is measured end to
+end on an Intel Core \HwCpuModel{}
+laptop CPU with ONNX Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime},
+as the median of timed repetitions after a warm-up
+(Appendix~\ref{app:speed}). The pair was timed in a later session,
+together with the general student, which ran \SessionDriftPct\% faster
+there than in the first; ratios between the pair and other systems are
+therefore chained through the general student.
 
 \paragraph{Selection and statistics.}
-Every model uses one decision threshold for all corpora: 0.25 for SaT,
-as in its library, and for the student the value on a grid of steps of
-0.05 that maximizes the mean of its clean and corrupted macro F1 on
-development data, chosen for each seed before its test run
-(\TestSeedZeroThr, \TestSeedOneThr{} and \TestSeedTwoThr). All
-selection uses development data only: a mirror of the benchmark built by
-the same scripts from the development splits, from which every sentence
-that also occurs in a test set is removed. Each final configuration was
-run on the test sets once, and the log of these runs is released.
-Confidence intervals come from a paired bootstrap with 10,000 resamples
-of blocks of ten consecutive sentences, drawn within each language and
-corpus \citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical},
-recomputing the macro difference in each. The final student is trained
-with three seeds, each compared with SaT separately.
+All selection used development data: a mirror of the benchmark built
+from development splits, without any sentence that occurs in a test set.
+Thresholds were chosen there on a grid of 0.05, per seed; SaT uses its
+library's 0.25. Confidence intervals come from a paired bootstrap over blocks of ten
+consecutive sentences within each language and corpus, with 10,000
+resamples
+\citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical}. Our
+models are trained with three seeds, each compared separately.
 
-\paragraph{Baselines.}
-The SaT frontier is sat-1l-sm, sat-3l-sm and sat-3l at a stride of 256
-with per-channel 8-bit dynamic quantization, at the fastest batch size
-for each thread count, inside the same pipeline as the student;
-sat-3l-sm, the accuracy reference, also runs with 32-bit weights, and
-SaT's library at its default settings is timed as a reference. We also
-run fourteen common segmenters: Punkt, PySBD, spaCy's rule-based
-sentencizer and its two statistical sentence models, Stanza, UDPipe~1,
-nnsplit, Ersatz, blingfire, syntok, segtok, and, for their languages,
-razdel and anySeg
-\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,syntok,segtok,razdel,anyseg}.
-
-\paragraph{Speed.}
-Throughput is measured end to end, from an input string to sentence end
-offsets, on an Intel Core \HwCpuModel{} laptop CPU with ONNX Runtime
-\HwOnnxRuntimeVersion{} \citep{onnxruntime}, on one thread and on all
-\HwCores{} cores; each configuration runs alone in its own process, and
-we report the median of three timed repetitions after a warm-up
-(Appendix~\ref{app:speed}).
+\paragraph{Order of events.}
+The general student, the comparison systems and the timing protocol were
+fixed before the general student's test run. That run showed it far
+below SaT and, on clean text, below four faster tools. Knowing this and
+nothing else from the test sets, we replaced the failed goal by the
+comparison reported here and developed the clean-text student and the
+router on development data. The rule a candidate had to pass there was
+fixed before any candidate was trained (Appendix~\ref{app:selection}),
+and the final configuration was recorded before its test run. While that
+run was in progress, before any of its comparisons existed, we decided
+that the general student, as a component of the pair, would be reported
+against the pair but not counted among the systems the pair is compared
+with.

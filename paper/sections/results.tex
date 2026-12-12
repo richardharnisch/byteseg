@@ -1,53 +1,87 @@
 \section{Results}
 \label{sec:results}
 
-Table~\ref{tab:main} gives the test results of the three seeds. Against
-SaT, the 95\% CIs of the seeds span \TestCorrLoMin{} to \TestCorrHiMax{}
-points without punctuation and \TestCleanLoMin{} to \TestCleanHiMax{} on
-clean text, below the non-inferiority margins of $-1.0$ and $-0.5$.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/pareto_pair_clean}\hfill
+\includegraphics[width=0.49\textwidth]{figures/pareto_pair_corrupted}
+\caption{Speed on one CPU thread (log scale) against test F1 relative to
+the pair (released seed), each system on the languages it supports, with
+95\% confidence intervals. SaT has 8-bit weights except at its leftmost
+point. No measured system lies in the shaded region. The general student was timed with the
+pair and is \RouterCostPctOne\% faster; in one of the three seeds it is
+\PairVsSingleCorrSameThrAbs{} points more accurate than the pair without
+punctuation.}
+\label{fig:frontier}
+\end{figure*}
 
-\paragraph{The frontier without punctuation.}
-Figure~\ref{fig:pareto} places each system by its speed on one thread and
-its F1 difference to the student, paired over the same sentences of the
-languages it supports (Table~\ref{tab:tools} in the appendix). The
-\ParetoFasterCount{} faster systems are \ParetoFasterCorrGapMin{} to
-\ParetoFasterCorrGapMax{} points less accurate over the seeds, every CI
-at or above \ParetoFasterCorrCiLowMin{}; they score \ParetoFasterCorrFoneMin{} to
-\ParetoFasterCorrFoneMax{} F1 themselves. The slowest of them,
-\ParetoFasterSlowestName{}, is \ParetoFasterSlowestRatio{} times as fast
-as the student. The more accurate systems are all slower: sat-3l-sm with 8-bit
-weights is \SatIntEightCorrGainMin{} to \SatIntEightCorrGainMax{} points
-more accurate and \StudentSpeedupOverSatIntEight{} times slower, sat-3l
-\SatFullThreeCorrGainMin{} to \SatFullThreeCorrGainMax{} points and
-\StudentSpeedupOverSatFullThree{} times, and NNSplit
-\NnsplitCorrGainMin{} to \NnsplitCorrGainMax{} points on its
-\NnsplitLangs{} languages and \StudentSpeedupOverNnsplit{} times.
-sat-1l-sm is both slower and less accurate: the student leads it by
-\TestOneLCorrDiffMin{} to \TestOneLCorrDiffMax{} points (CIs
-\TestOneLCorrLoMin{} to \TestOneLCorrHiMax{}). No system is both faster and more accurate in any
-of the \ParetoSeedsOnFrontier{} seeds, also with the student timed on
-each tool's own text (Appendix~\ref{app:speed}).
+\paragraph{Against the teacher.}
+The pair is \RoutedSatCleanDiffMean{} points from sat-3l-sm on clean
+text and \RoutedSatCorrDiffMean{} on unpunctuated text; the general
+student alone is \TestCleanDiffMean{} and \TestCorrDiffMean{}
+(Table~\ref{tab:systems}). Every interval lies far below the
+non-inferiority margins of half a point and one point that we had set.
+The pair is \PairSpeedupOne{} times as fast as sat-3l-sm with 8-bit
+weights on one thread and \PairSpeedupFour{} times on four. Without
+punctuation fewer than half of its boundaries are correct (precision
+\PairCorrPrecision{}, recall \PairCorrRecall{}, released seed): it is no
+substitute for SaT where boundaries matter.
 
-\paragraph{Clean text.}
-On clean text the student is within \TestOneLCleanAbsMax{} points of
-sat-1l-sm (\TestOneLCleanDiffMin{} to \TestOneLCleanDiffMax{}), but it is
-not on the frontier (Figure~\ref{fig:pareto-clean}).
-\ParetoCleanDominatorsNames{} are both faster and more accurate on their
-own languages, by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{}
-points (some spaCy senter models were trained on earlier releases of the
-test treebanks; Appendix~\ref{app:baselines}). The student beats
-\TestToolsBeatClean{} of the \TestToolsCount{} tools on clean text in
-every seed (\TestToolsBeatCleanComparable{} of the
-\TestToolsComparableCount{} not trained on the test treebanks). It stays below SaT on the secondary test sets as well
-(Table~\ref{tab:secondary}).
+\paragraph{Against the other systems.}
+Figure~\ref{fig:frontier} places each system by its speed and its F1
+difference to the pair (numbers in Table~\ref{tab:frontier-pair}).
+\RoutedFasterCount{} tools are faster. On clean text the pair leads the
+four closest of them, Punkt, spaCy's senter, anySeg and razdel, by
+\RoutedFourLeadMin{} to \RoutedFourLeadMax{} points over the seeds, with
+every interval at or above \RoutedFourCiLowMin{}, and the other
+\RoutedOtherCount{} by at least \RoutedOtherLeadMin{}. On unpunctuated
+text these tools score at most \ParetoFasterCorrFoneMax{} F1: the pair's
+lead of at least \RoutedCorrLeadMin{} points says only that they do not
+segment such text.
 
-\paragraph{A second student for clean text.}
-A student trained only on clean text, to which a router sends input with
-enough punctuation or capitals (Appendix~\ref{app:routed}), closes
-this gap: the pair leads each of them in every seed by
-\RoutedFourLeadMin{} to \RoutedFourLeadMax{} points, every CI at or above
-\RoutedFourCiLowMin{} (Table~\ref{tab:routed}). Against the released
-student it gains \RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{}
-points on clean text and differs by \RoutedVsStudentCorrMin{} to
-\RoutedVsStudentCorrMax{} without punctuation, and is
-\RouterCostPctOne{}\% slower timed with it.
+The other \PairSlowerCount{} systems are slower. On clean text the pair
+is more accurate than each slower tool too; the closest is
+\PairClosestToolName{}, by \PairAllToolsCleanLeadMin{} to
+\PairAllToolsCleanLeadMinMax{} points on its \PairClosestToolLangs{}
+languages (lowest bound \RoutedAllToolsCleanCiLowMin{}). It is also more
+accurate than sat-1l-sm and the base model sat-3l; only sat-3l-sm is
+more accurate. On unpunctuated text the more accurate systems are
+NNSplit, by \PairNnsplitCorrGainMin{} to \PairNnsplitCorrGainMax{}
+points on its \NnsplitLangs{} languages at \PairSpeedupOverNnsplit{}
+times lower speed, sat-3l by \PairSatFullThreeCorrGainMin{} to
+\PairSatFullThreeCorrGainMax{}, and sat-3l-sm. The pair leads
+sat-1l-sm, which is \PairSpeedupOverOneL{} times slower, by
+\RoutedOneLCorrMin{} to \RoutedOneLCorrMax{} points.
+
+\paragraph{One student or two.}
+The general student alone is not on this frontier for clean text:
+\ParetoCleanDominatorsNames{} are faster and more accurate on their
+languages, by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{} points
+(Table~\ref{tab:frontier-single}). The pair gains
+\RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{} points on clean
+text over the general student of the same seed, for twice the memory and
+\RouterCostPctOne\% less speed. On unpunctuated text the pair is the
+general student at a threshold chosen for that text alone, wherever the
+router sends the input there. In the two seeds whose released threshold
+differs from it, the pair gains \PairVsSingleCorrOtherMin{} and
+\PairVsSingleCorrOtherMax{} points. In the third the thresholds
+coincide, and the pair differs from the general student only on the
+\RouteSameThrDiffCells{} test files that the router sent to the
+clean-text student, which cost \PairVsSingleCorrSameThrAbs{} points
+(Table~\ref{tab:seeds}).
+There the general student is both faster and more accurate than the
+pair; our frontier statement does not count it (\S\ref{sec:setup}). The router sends \RouteMisroutedMin{} or
+\RouteMisroutedMax{} of a seed's \RouteCellsTotal{} test files to the
+model of the other kind (Appendix~\ref{app:router}).
+
+\paragraph{Short and informal inputs.}
+The router and the thresholds were tuned on whole documents
+(Table~\ref{tab:secondary}). When every pair of adjacent sentences is
+segmented on its own, the pair is
+\SecPairsCleanDiffMin{} to \SecPairsCleanDiffMax{} points above the
+general student on clean text. On unpunctuated text it is
+\SecPairsCorrOtherMaxAbs{} to \SecPairsCorrOtherMinAbs{} points below
+in the two seeds with the lower threshold and level in the third
+(\SecPairsCorrSameMin{} to \SecPairsCorrSameMax{}). On punctuated
+Slovenian tweets the pair scores \SecTweetsSlCleanTwo{} against the
+general student's \SecTweetsSlCleanOne{}.

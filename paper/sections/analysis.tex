@@ -1,32 +1,41 @@
-\section{What Moves the Student}
+\section{Where the Accuracy Comes From}
 \label{sec:analysis}
 
-\paragraph{Convolutions over bytes.}
-Our first students kept SaT's subword tokenizer under a smaller
-transformer: one with four layers of width 256 and 8-bit weights runs at
-\SubwordSpeedupOverSat{} times the optimized SaT on one thread, its
-tokenizer taking \SubwordTokenizerSharePct\% of that time (we tried no
-smaller ones). The byte student uses dilated convolutions instead and
-spends \StudentModelSharePct\% of its time in the network.
+This section uses development data. The first comparisons are between
+students trained on the \DevNumLangs{} languages of our first round,
+paired over the same sentences (Table~\ref{tab:ablations}).
 
-\paragraph{Lookup memory.}
-On the \DevNumLangs{} development languages of our first round, each
-student at its selected threshold, the byte student alone scores
-\DevBaseClean{} F1 on clean text and \DevBaseNoisy{} without
-punctuation. Against this student, paired over the
-same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
-points on clean text (95\% CI \DevHashGainCleanLo{} to
-\DevHashGainCleanHi{}) and by \DevHashGainNoisy{} without punctuation
-(\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{}), at \HashMacPct\% more
-computation and \TableThroughputCostPct\% lower throughput. Without the
-table the student is still far above the \DevFasterToolsDevCount{}
-faster tools with development cells (at most
-\DevFasterToolsCorrFoneMax{}); the table moves it along the frontier, by
-several times its test margin over sat-1l-sm. A larger teacher, a wider network and a larger table
-move clean F1 less than a second seed of the plain student does
-(\RepBaseOneClean{}; Table~\ref{tab:ablations}); over two more seeds the
-table gains \RepHashGainMinClean{} to \RepHashGainMaxClean{} (clean) and
-\RepHashGainMinNoisy{} to \RepHashGainMaxNoisy{} (unpunctuated). Training
-only on clean views changes F1 by \AblViewsClean{} points on clean text
-and \AblViewsNoisy{} without punctuation (\AblViewsNoisyLo{} to
-\AblViewsNoisyHi{}): the corrupted views carry the accuracy there.
+\paragraph{The table.}
+Without the hashed table, the byte student scores \DevBaseClean{} F1 on
+clean text and \DevBaseNoisy{} without punctuation. The table changes
+this by \DevHashGainClean{} points (95\% CI \DevHashGainCleanLo{} to
+\DevHashGainCleanHi{}) and \DevHashGainNoisy{} (\DevHashGainNoisyLo{} to
+\DevHashGainNoisyHi{}), for \HashMacPct\% more computation and
+\TableThroughputCostPct\% lower throughput; two more seeds agree.
+Nothing else we tried comes near it. A twelve-layer teacher changes clean F1 by
+\DevTeacherTwelveGainClean{}, a quarter more width by
+\DevWideGainClean{}, a table twice as large by \DevHashLargeGainClean{},
+and hard instead of soft targets by \AblHardClean{}, each smaller in
+size than the \RepBaseOneClean{} between two seeds of one student (the
+wider network gains \DevWideGainNoisy{} without punctuation). Text and
+coverage matter more: a quarter of the text changes F1 by
+\AblDataQuarterClean{} and \AblDataQuarterNoisy{} points, and training
+on all \FinalNumLangs{} languages by \CoverageDevClean{} and
+\CoverageDevNoisy{} on these \DevNumLangs{}.
+
+\paragraph{One model for both kinds of text.}
+Trained on clean views only, a first-round student changes by
+\AblViewsNoisy{} points without punctuation: the corrupted views carry
+that ability. They also cost clean accuracy. Over \FinalNumLangs{}
+development languages, each model at its best threshold for clean text,
+the general student scores \SpecFirstClean{}; a clean-only student
+scores \SpecEarlyClean{} after the same number of steps and
+\SpecFinalClean{} at the checkpoint selected from four times as many
+(Table~\ref{tab:specialists}; one run each, no intervals). That student
+reaches \SpecFinalCorr{} without punctuation, against the general
+student's \SpecFirstCorr{}. A mixture of clean and lowercased views
+scores \SpecMixClean{}, and \SpecDeepClean{} in a deeper, narrower
+network of about equal cost. At this size, robustness to missing
+punctuation costs a student clean accuracy, which is why we use two.
+Subword students and 8-bit weights did not pay off
+(Appendix~\ref{app:ablations}).

@@ -1,38 +1,36 @@
 \section*{Ethical Considerations}
 
 \paragraph{Data and licences.}
-The student is trained on FineWeb and FineWeb-2 web text (ODC-By 1.0)
+The students are trained on FineWeb and FineWeb-2 web text (ODC-By 1.0)
 \citep{NEURIPS2024_370df50c,penedo2025fineweb2pipelinescale} and on the
 training splits of Universal Dependencies treebanks, whose licences vary
 per treebank and in some cases exclude commercial use. Sets derived from
-TED talks and OPUS-100 were used for evaluation only; TED's terms do not
-allow training on its content. We release model weights, not training
-text. Web text can contain personal information and offensive language;
-we rely on the dataset creators' filtering and did not add our own.
+TED talks and OPUS-100 were used for evaluation only. We release model
+weights, not training text. Web text can contain personal information
+and offensive language; we rely on the dataset creators' filtering and
+did not add our own.
 % TODO(owner): licence of the released model and code, compatible with
 % SaT (MIT) and with the data terms.
 
 \paragraph{Use and risks.}
-A sentence segmenter is a preprocessing step, so its errors pass silently
-into downstream systems such as translation or retrieval. Accuracy varies
-by language and register, and we report it per language so that users
-can check the languages they need. A faster segmenter lowers the cost of
-processing large corpora; it does not by itself create new capabilities
-for misuse.
+A sentence segmenter is a preprocessing step, so its errors pass
+silently into downstream systems such as translation or retrieval.
+Accuracy varies by language and register, and we report it per language
+so that users can check the languages they need. A faster segmenter
+lowers the cost of processing large corpora; it does not by itself
+create new capabilities for misuse.
 
 \paragraph{Compute.}
-Teacher labelling and student training ran on one consumer GPU with
-6\,GB of memory. Every speed measurement ran on one laptop CPU; accuracy
-evaluations ran on the CPUs of that laptop and of the training machine.
 Counted from the logs of the GPU labelling and training runs and from
 the evaluation and timing result files, the project used at least
 \ComputeGpuHours{} GPU hours and \ComputeCpuCoreHours{} CPU core-hours;
-early CPU pilots and runs that left no record are not included.
-% Source: results/compute/budget.json (scripts/paper/compute_budget.py).
+early CPU pilots, runs that left no record and the training of the
+clean-text students, which came after this count, are not included.
 
 \paragraph{AI assistance.}
 AI assistants wrote most of the code and drafted the text under the
-authors' direction. Every number in the paper is generated from committed
-result files by scripts, and a script checks the text against them.
+authors' direction. Every number in the paper is generated from
+committed result files by scripts, and a script checks the text against
+them.
 % TODO(owner): confirm this wording against ACL's policy on AI writing
 % assistance before submission (the ARR checklist item E1 says the same).

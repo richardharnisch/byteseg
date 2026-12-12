@@ -1,93 +1,82 @@
 \section*{Limitations}
 
-\paragraph{A claim chosen after the test results.}
-We set out to show that the student matches SaT at ten times its speed.
-That failed, and we adopted the frontier framing after seeing the test
-results. The configurations, the comparison systems and the speed
-protocol were fixed beforehand, and nothing was selected on test, but the
-claim itself was chosen knowing the results. The frontier is over the
-\ParetoSystemsCount{} systems we measured, on one laptop CPU and one
-thread. We did not measure WtP \citep{minixhofer-etal-2023-wheres}, SaT's
-character-level predecessor; SaT's authors report SaT as about three
-times faster on a GPU \citep{frohmann-etal-2024-segment}, but we have no
-CPU measurement of it. Another segmenter or hardware could move the
-frontier, and so could running several single-threaded tool processes
-side by side; no tool was timed on four threads. SaT's twelve-layer model and
-its library default (stride 64) are not in the comparison: both are
-slower than the SaT configurations shown, so neither could be faster than
-the student; we used them only for the reproduction, the timing of SaT's
-defaults and the stride check.
-The second student for clean text came later still: we built it after the
-student's test results, chose among three candidates on development data
-under a rule fixed beforehand, and ran the chosen one on the test sets
-once (Appendix~\ref{app:routed}).
+\paragraph{Choices made after seeing test results.}
+We set out to show that a student matches SaT at ten times its speed.
+That failed. The comparison we report instead, the second student and
+the router were all chosen knowing the first student's test results,
+including which tools beat it on clean text. The models and thresholds
+were selected on development data and each configuration ran on the test
+sets once, but the question the paper answers was shaped by test
+outcomes, and a claim chosen this way deserves less confidence than one
+fixed in advance. The decision not to count the general student among
+the compared systems was taken while the pair's test run was in
+progress. Counted, it would break the statement for unpunctuated text in
+one seed, by \PairVsSingleCorrSameThrAbs{} points, at a speed
+\RouterCostPctOne\% higher that is within the variation between timing
+sessions.
 
-\paragraph{The router.}
-The router picks one model per input from its punctuation and casing. An
-input that mixes punctuated and unpunctuated text is segmented by one
-model, and text without punctuation that keeps its capitals goes to the
-clean-text student; our results without punctuation are for the
-benchmark's corruption, which also lowercases. The pair holds both models
-in memory, and its lead over anySeg and razdel rests on
-\RoutedAnysegLangs{} and \RoutedRazdelLangs{} languages. Without
-punctuation it is not always at least as accurate as the student it
-contains: its difference to the released student ranges from
-\RoutedVsStudentCorrMin{} to \RoutedVsStudentCorrMax{} points over the
-seeds, partly through a different threshold (Appendix~\ref{app:routed}).
+\paragraph{The set of systems and the hardware.}
+``No faster system is more accurate'' refers to the
+\ParetoSystemsCount{} systems we measured, on one laptop CPU with four
+cores and AVX-512 VNNI instructions, and for the tools on one thread. We
+did not measure WtP \citep{minixhofer-etal-2023-wheres}. Another
+segmenter, other hardware, or several tool processes side by side could
+change the picture; 8-bit inference in particular gains less on
+processors without integer dot-product instructions. SaT's twelve-layer
+model and its library defaults are left out because they are slower than
+the SaT configurations shown. Speed was measured on clean text only. We
+make no claim about GPUs. On unpunctuated text the faster tools score
+close to zero, so the statement there carries little information beyond
+the comparison with NNSplit and SaT. The pair's lead over anySeg and
+razdel rests on \RoutedAnysegLangs{} and \RoutedRazdelLangs{} languages,
+and several tools were trained on earlier releases of test treebanks
+(Appendix~\ref{app:baselines}).
 
-\paragraph{Hardware.}
-All speed measurements come from one laptop CPU with four cores and AVX-512
-VNNI instructions. Ratios between models depend on the hardware: 8-bit
-inference in particular gains less on processors without integer
-dot-product instructions, and a server with many cores parallelizes
-differently. We make no claim about GPU throughput.
-
-\paragraph{Training compute and coverage.}
-All teacher labelling and student training ran on one consumer GPU with
-6\,GB of memory. This limited the amount of teacher-labelled text, the
-number of architectures we could train, and the number of seeds.
-The student saw \FinalLabelCharsPerLangM{} million characters of
-teacher-labelled web text per language (\FinalLabelCharsTotalB{} billion
-in total), the same for every language, a cap set by labelling time;
-gold sentences exist only for languages with a Universal Dependencies
-treebank. Per-language results are in the appendix. Scripts whose
-characters take
-several bytes, so that a byte model sees fewer of them within its
-receptive field, may lose more accuracy than the macro average shows.
-
-\paragraph{Statistical scope.}
-Our confidence intervals come from a paired bootstrap over blocks of
-sentences within each language and corpus of the benchmark. They describe
-the uncertainty due to the sampled sentences, not due to the choice of
-languages or corpora, and a different benchmark could give a different
-answer. We train the final student with three seeds and report each;
-three seeds do not describe the full variance of training. The frontier
-claim needs the interval of every faster system to exclude zero in every
-seed. We do not correct these intervals for multiple comparisons, but the
-smallest lower bound is \ParetoFasterCorrCiLowMin{} points.
-
-\paragraph{Dependence on the teacher.}
-The student learns SaT's decisions, including its errors and its
-annotation conventions. On clean text it cannot be expected to exceed its
-teacher, and a stronger teacher would change the targets.
+\paragraph{The router and short inputs.}
+The router decides once per input from casing and punctuation. Text
+without punctuation that keeps its capitals goes to the clean-text
+student; an input that mixes both kinds is handled by one model; scripts
+without case are routed by punctuation alone. Our unpunctuated results
+are for the benchmark's corruption, which also lowercases, and the
+inputs of the main evaluation are whole test files. On sentence
+pairs without punctuation the pair is up to \SecPairsCorrOtherMinAbs{}
+points below the general student, and on one of two tweet sets with
+punctuation it is \SecTweetsSlGapAbs{} points below
+(\S\ref{sec:results}). We did not tune thresholds or the router for
+short inputs, and did not test speech transcripts, whose disfluencies
+and recognition errors the corruption does not model.
 
 \paragraph{Evaluation.}
-We inherit SaT's benchmark and its corruption, which removes punctuation
-and casing from written text. Our rebuild of the corrupted sets is not
-identical to the authors': for SaT itself, only \ReproCorrLangsWithin{}
-of the \ReproLangs{} reproduction languages score within half a point of
-the published corrupted results, with the largest differences on Hindi
-and on the Korean and Russian OPUS-100 sets
-(Appendix~\ref{app:repro}). Our corrupted numbers are therefore
-comparable with each other, since every system is scored on the same
-files, but not language by language with the published ones. Our SaT
-reference runs at a stride of 256; at its default stride of 64 its
-development F1 differs by \StrideSixtyFourClean{} points on clean text
-and by \StrideSixtyFourNoisy{} without punctuation
-(Appendix~\ref{app:speed}), so the gap to SaT's defaults is larger by
-about that much without punctuation. Speech recognition output and informal text
-differ in other ways (disfluencies, spelling, missing words), which the
-corrupted benchmark does not test. Two of SaT's evaluation sets could not
-be rebuilt: lyrics, whose source requires a signed agreement, and two
-code-switching sets whose preprocessing is not public. For Slovenian
-tweets, SaT's split was unseeded, so our test half differs from theirs.
+Our rebuild of the corrupted sets differs from the authors', with the
+largest differences on Hindi and on the Korean and Russian OPUS-100 sets
+(Appendix~\ref{app:repro}). SaT runs at a stride of 256; at its default
+of 64 its development F1 differs by \StrideSixtyFourClean{} points on
+clean text and \StrideSixtyFourNoisy{} without punctuation, so the gap
+to SaT at its defaults is larger by about that much. Two of SaT's
+evaluation sets could not be rebuilt: lyrics, whose source requires a
+signed agreement, and two code-switching sets whose preprocessing is not
+public. SaT's split of the Slovenian tweets was unseeded, so our test
+half differs from theirs.
+
+\paragraph{Statistical scope.}
+The confidence intervals reflect the sampling of sentences within each
+language and corpus, not the choice of languages or corpora. Three seeds
+do not describe the variance of training. The intervals are not
+corrected for the number of comparisons; the smallest lower bound among
+the faster tools is \RoutedFourCiLowMin{} points on clean text. The
+development comparisons behind the clean-text student
+(Table~\ref{tab:specialists}) are single runs without intervals, and
+they differ in more than the training views: the clean-only snapshot
+after the general student's number of steps comes from a longer learning
+rate schedule.
+
+\paragraph{Teacher, data and compute.}
+The students learn SaT's decisions, including its errors and annotation
+conventions, and SaT's ``-sm'' models were fine-tuned on the training
+splits of the benchmark's corpora, so the test sets are in domain for
+teacher and students. All labelling and training ran on one consumer GPU
+with 6\,GB of memory, which capped the teacher-labelled text at
+\FinalLabelCharsPerLangM{} million characters per language and the
+number of architectures and seeds we could try; our own ablation
+suggests that more text would help. Scripts whose characters take several
+bytes give a byte model fewer characters within its receptive field.

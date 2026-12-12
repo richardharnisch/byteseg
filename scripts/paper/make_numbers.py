@@ -1147,6 +1147,516 @@ def routed_dev_macros(root: Path) -> list[Macro]:
     return out
 
 
+# -- the two-model system next to the single student (rewrite, 12 Dec) -------
+# Everything here is derived from files the earlier sections already read
+# (compare files, tools gates, timing records) or from committed cells:
+# the routed systems' test cells record the model the router chose
+# (routed.chosen_model), the secondary cells hold the short-sequence
+# scores, and results/punct/sweeps holds the development threshold sweeps
+# of every candidate for the clean-text student.  No model is run.
+PAIR_CELLS = Path("results/final/test")
+PAIR_SECONDARY = Path("results/final/secondary/test")
+PAIR_SWEEPS = Path("results/punct/sweeps")
+PAIR_EXPORTS = Path("results/punct/exports")
+PAIR_DECISION = Path("results/punct/gate/d48_decision.json")
+PAIR_LANG_NAMES = {"hy": "Armenian", "ko": "Korean", "la": "Latin",
+                   "hi": "Hindi"}
+PAIR_MAIN_DATASETS = ("ud", "opus100", "ersatz")
+PAIR_TOOL_NAMES = {"tool:stanza:tokenize:stanza-1.15.1": "Stanza"}
+
+
+def _mean(xs):
+    xs = list(xs)
+    return sum(xs) / len(xs)
+
+
+def pair_macros(root: Path) -> list[Macro]:
+    """The two-model system (two students behind the router) next to the
+    single student: speed ratios chained through the session both were
+    timed in, the router's decisions on the test files, the short-sequence
+    test sets, and the development sweeps behind the second student.
+    Nothing (a note on stderr) until every input exists."""
+    import make_tables  # noqa: E402  (lazy: it imports this module)
+    topic = "Two-model system next to the single student"
+    seeds = range(3)
+    names = [f"{ROUTED_NAME}-s{s}" for s in seeds]
+    stu_rels = [FINAL_COMPARE_DIR / f"{n}__vs__current_student.json"
+                for n in names]
+    gate_rels = [FINAL_TOOLS_DIR / f"{n}__tools_gate.json" for n in names]
+    tim = {k: TIMING_PUNCT / f"{cid}.json" for k, cid in (
+        ("r1", f"routed__{names[0]}__fp32__t1"),
+        ("r4", f"routed__{names[0]}__fp32__t4"),
+        ("s1", f"{STUDENT_TIMING}__t1"), ("s4", f"{STUDENT_TIMING}__t4"))}
+    sweeps = {"first": PAIR_SWEEPS / "p2-hash-t3l-s0.json",
+              "early": PAIR_SWEEPS / "p5-cleanonly48k-s0-12000.json",
+              "last": PAIR_SWEEPS / "p5-cleanonly48k-s0-48000.json",
+              "final": PAIR_SWEEPS / "p5-cleanonly48k-s0-best.json",
+              "mix": PAIR_SWEEPS / "p5-clean48k-s0-best.json",
+              "deep": PAIR_SWEEPS / "p5-deep48k-s0-best.json"}
+    exports = {"first": FINAL_EXPORTS_DIR / "p2-hash-t3l-s0" / "student.json",
+               "early": PAIR_EXPORTS / "p5-cleanonly48k-s0-12000"
+               / "student.json",
+               "last": PAIR_EXPORTS / "p5-cleanonly48k-s0-48000"
+               / "student.json",
+               "final": PAIR_EXPORTS / "p5-cleanonly48k-s0-best"
+               / "student.json"}
+    needed = stu_rels + gate_rels + list(tim.values()) + \
+        list(sweeps.values()) + list(exports.values()) + [PAIR_DECISION]
+    missing = [str(r) for r in needed if not (root / r).is_file()]
+    if missing or not (root / PAIR_SECONDARY).is_dir():
+        print(f"pair: {len(missing)} input file(s) missing; no macros of "
+              "the two-model system", file=sys.stderr)
+        return []
+    out: list[Macro] = []
+
+    # ---- speed: ratios chained through the session both were timed in ----
+    cps = {k: float(_field(_read_json(root / r), "chars_per_s_median", r, k))
+           for k, r in tim.items()}
+    d31 = {1: _d31_cps(root, f"{STUDENT_TIMING}__t1"),
+           4: _d31_cps(root, f"{STUDENT_TIMING}__t4")}
+    # the two-model system's throughput in the session of every other
+    # system: the single student's there, times the ratio of the two in
+    # the session that timed both
+    adj = {1: d31[1][0] * cps["r1"] / cps["s1"],
+           4: d31[4][0] * cps["r4"] / cps["s4"]}
+    how = ("chars_per_s_median of the single student in timing_d31 x "
+           "(two-model system / single student in timing_punct) / ")
+    refs = (("PairSpeedupOne", SAT_REF_TIMING[1], 1, "sat-3l-sm int8", 1),
+            ("PairSpeedupFour", SAT_REF_TIMING[4], 4, "sat-3l-sm int8", 1),
+            ("PairSpeedupOverOneL", ONEL_TIMING[1], 1, "sat-1l-sm int8", 1),
+            ("PairSpeedupOverDefault", "wtpsplit__sat-3l-sm__s64b32__t1", 1,
+             "the wtpsplit library default", 0),
+            ("PairSpeedupOverNnsplit", "tool__nnsplit__default__t1", 1,
+             "NNSplit", 1))
+    for name, cid, threads, what, dec in refs:
+        ref_cps, ref_rel = _d31_cps(root, cid)
+        out.append(Macro(name, fmt_fixed(adj[threads] / ref_cps, dec),
+                         str(tim[f"r{threads}"]),
+                         how + f"that of {what} ({ref_rel})", topic))
+    out.append(Macro(
+        "SessionDriftPct",
+        fmt_fixed(100.0 * (cps["s1"] / d31[1][0] - 1.0), 1), str(tim["s1"]),
+        "the single student's chars_per_s_median in timing_punct over its "
+        f"own in timing_d31 ({d31[1][1]}), minus 1, x 100", topic))
+
+    # ---- the router's decisions on the main test files -------------------
+    config = _pareto_cfg(root)
+    corr = config["corrupted_variant"]
+    inputs = make_tables.resolve_inputs(config, root)
+    stu_docs = [_read_json(root / r) for r in stu_rels]
+    routed_ids = [d["a"] for d in stu_docs]
+    single_ids = [d["b"] for d in stu_docs]
+    unp_thr, rel_thr = [], []
+    for s in seeds:
+        rj = _read_json(root / str(ROUTED_JSON_S0).replace("-s0/", f"-s{s}/"))
+        unp_thr.append(float(rj["models"]["unpunct"]["threshold"]))
+        rel_thr.append(float(_read_json(
+            root / _final_export_rel(s))["threshold"]))
+    same = [s for s in seeds if unp_thr[s] == rel_thr[s]]
+    other = [s for s in seeds if s not in same]
+    if len(same) != 1 or not other:
+        raise ValueError("pair: the paper describes one seed whose released "
+                         f"threshold equals the unpunctuated one, got {same}")
+    n_cells, wrong_total = set(), []
+    to_clean, to_unp = [], []       # (seed, lang, dataset) misrouted cells
+    differ_same = 0
+    for s in seeds:
+        n = 0
+        for lang in config["langs"]:
+            for ds in config["datasets"]:
+                for variant in ("clean", corr):
+                    cell = inputs.cell(routed_ids[s], lang, ds, variant)
+                    if cell is None:
+                        continue
+                    n += 1
+                    chosen = cell["routed"]["chosen_model"]
+                    if variant == "clean" and chosen != "clean":
+                        to_unp.append((s, lang, ds))
+                    if variant != "clean" and chosen != "unpunct":
+                        to_clean.append((s, lang, ds))
+                    if s in same and variant != "clean":
+                        ref = inputs.cell(single_ids[s], lang, ds, variant)
+                        if ref is None:
+                            raise ValueError(f"no {variant} cell of the "
+                                             f"single student for {lang}/{ds}")
+                        differ_same += abs(cell["f1"] - ref["f1"]) > 1e-12
+        n_cells.add(n)
+        wrong_total.append(sum(1 for t in to_clean + to_unp if t[0] == s))
+    if len(n_cells) != 1:
+        raise ValueError(f"pair: the seeds cover different cells {n_cells}")
+    in_same = sum(1 for t in to_clean if t[0] in same)
+    if differ_same != in_same:
+        raise ValueError(
+            f"pair: in the seed with equal thresholds {differ_same} "
+            f"unpunctuated cells differ from the single student but "
+            f"{in_same} were sent to the clean-text student")
+
+    def names_of(cells, dataset):
+        if any(ds != dataset for _s, _l, ds in cells):
+            raise ValueError(f"pair: a misrouted cell is not {dataset}: "
+                             f"{sorted(set(cells))}")
+        langs = sorted({l for _s, l, _d in cells})
+        for l in langs:
+            if l not in PAIR_LANG_NAMES:
+                raise ValueError(f"PAIR_LANG_NAMES needs a name for {l!r}")
+        return _and_list(sorted(PAIR_LANG_NAMES[l] for l in langs))
+
+    csrc = str(PAIR_CELLS)
+    cwhere = (" (routed.chosen_model of the main test cells of the three "
+              "routed systems)")
+    out += [
+        Macro("RouteCellsTotal", str(next(iter(n_cells))), csrc,
+              "main test cells per seed, clean and unpunctuated" + cwhere,
+              topic),
+        Macro("RouteMisroutedMin", str(min(wrong_total)), csrc,
+              "min over the seeds of the cells sent to the model of the "
+              "other kind of text" + cwhere, topic),
+        Macro("RouteMisroutedMax", str(max(wrong_total)), csrc,
+              "max of the same" + cwhere, topic),
+        Macro("RouteCorrToCleanNames", names_of(to_clean, "opus100"), csrc,
+              "languages of the unpunctuated cells sent to the clean-text "
+              "student in any seed (all OPUS-100)" + cwhere, topic),
+        Macro("RouteCorrToCleanSeeds",
+              str(len({s for s, _l, _d in to_clean})), csrc,
+              "seeds in which an unpunctuated cell went to the clean-text "
+              "student" + cwhere, topic),
+        Macro("RouteCleanToUnpunctNames", names_of(to_unp, "ud"), csrc,
+              "languages of the clean cells sent to the first student in "
+              "any seed (all UD)" + cwhere, topic),
+        Macro("RouteSameThrDiffCells", str(differ_same), csrc,
+              "unpunctuated cells whose F1 differs from the single "
+              "student's, in the seed whose released threshold equals the "
+              "unpunctuated one (exactly the misrouted cells)", topic),
+    ]
+    usrc = str(stu_rels[0])
+    v_same = stu_docs[same[0]]["variants"][corr]
+    pts_other = [100.0 * stu_docs[s]["variants"][corr]["point"]
+                 for s in other]
+    out += [
+        Macro("PairVsSingleCorrSameThr", fmt_signed(100.0 * v_same["point"]),
+              str(stu_rels[same[0]]), f"variants.{corr}.point x 100 of the "
+              "seed whose released threshold equals the unpunctuated one",
+              topic),
+        Macro("PairVsSingleCorrSameThrAbs",
+              fmt_fixed(abs(100.0 * v_same["point"])),
+              str(stu_rels[same[0]]), "the same, unsigned", topic),
+        Macro("PairVsSingleCorrSameThrLo",
+              fmt_signed(100.0 * v_same["ci_low"]), str(stu_rels[same[0]]),
+              f"variants.{corr}.ci_low x 100 of that seed", topic),
+        Macro("PairVsSingleCorrSameThrHi",
+              fmt_signed(100.0 * v_same["ci_high"]), str(stu_rels[same[0]]),
+              f"variants.{corr}.ci_high x 100 of that seed", topic),
+        Macro("PairVsSingleCorrOtherMin", fmt_signed(min(pts_other)), usrc,
+              f"min of variants.{corr}.point x 100 over the seeds whose "
+              "released threshold differs from the unpunctuated one", topic),
+        Macro("PairVsSingleCorrOtherMax", fmt_signed(max(pts_other)), usrc,
+              "max of the same", topic),
+        Macro("PairSameThrSeed", str(same[0]), str(ROUTED_JSON_S0),
+              "the seed whose released threshold equals "
+              "models.unpunct.threshold", topic),
+    ]
+
+    # ---- every measured system against the two-model system --------------
+    gates = [{r["tool"]: r for r in _read_json(root / g)["rows"]}
+             for g in gate_rels]
+    fig = (config.get("figures") or {}).get("pareto") or {}
+    recs = []                       # (label, slower?, clean pts, corr pts)
+    for trow in fig.get("tools", []):
+        tcps, _ = _d31_cps(root, trow["timing_t1"])
+        recs.append((trow["label"], tcps < cps["r1"],
+                     [g[trow["system"]]["clean"]["point"] for g in gates],
+                     [g[trow["system"]][corr]["point"] for g in gates]))
+    sat_docs = {}
+    for srow in fig.get("sat", []):
+        tcps, _ = _d31_cps(root, srow["timing_t1"])
+        cid = srow["compare"].split("__vs__")[1]
+        docs = [_read_json(root / FINAL_COMPARE_DIR / f"{n}__vs__{cid}")
+                ["variants"] for n in names]
+        sat_docs[srow["label"]] = docs
+        recs.append((srow["label"], tcps < cps["r1"],
+                     [d["clean"]["point"] for d in docs],
+                     [d[corr]["point"] for d in docs]))
+    better_clean = [r[0] for r in recs if min(r[2]) < 0]
+    better_corr = [r[0] for r in recs if min(r[3]) < 0]
+    if any(not r[1] for r in recs if r[0] in better_clean + better_corr):
+        raise ValueError("pair: a faster system is more accurate in a seed")
+    gsrc = str(gate_rels[0])
+    all_clean = [(100.0 * g[t]["clean"]["point"], t) for g in gates
+                 for t in g]
+    closest = min(all_clean)[1]
+    if closest not in PAIR_TOOL_NAMES:
+        raise ValueError(f"PAIR_TOOL_NAMES needs a name for {closest!r}")
+    nn = [100.0 * -p for label, _sl, _c, x in recs if label == "NNSplit"
+          for p in x]
+    out += [
+        Macro("PairSlowerCount", str(sum(1 for r in recs if r[1])), gsrc,
+              "tools and SaT rows of figures.pareto slower than the "
+              "two-model system on one thread", topic),
+        Macro("PairCleanBetterCount", str(len(better_clean)), gsrc,
+              "systems of figures.pareto with a negative clean point in "
+              "some seed (two-model system minus system): "
+              + ", ".join(better_clean), topic),
+        Macro("PairCorrBetterCount", str(len(better_corr)), gsrc,
+              f"systems of figures.pareto with a negative {corr} point in "
+              "some seed: " + ", ".join(better_corr), topic),
+        Macro("PairAllToolsCleanLeadMin", fmt_signed(min(all_clean)[0]),
+              gsrc, "min over every tool and the seeds of clean.point x 100",
+              topic),
+        Macro("PairAllToolsCleanLeadMinMax",
+              fmt_signed(max(100.0 * g[closest]["clean"]["point"]
+                             for g in gates)), gsrc,
+              "max over the seeds of clean.point x 100 of the tool with the "
+              "smallest lead", topic),
+        Macro("PairClosestToolName", PAIR_TOOL_NAMES[closest], gsrc,
+              "the tool with the smallest clean.point over the seeds", topic),
+        Macro("PairClosestToolLangs", str(gates[0][closest]["n_langs"]),
+              gsrc, "its n_langs", topic),
+        Macro("PairNnsplitCorrGainMin", fmt_fixed(min(nn)), gsrc,
+              f"min over the seeds of -rows[NNSplit].{corr}.point x 100",
+              topic),
+        Macro("PairNnsplitCorrGainMax", fmt_fixed(max(nn)), gsrc,
+              "max of the same", topic),
+    ]
+    for word, label in (("SatIntEight", "sat-3l-sm int8"),
+                        ("SatFullThree", "sat-3l int8")):
+        if label not in sat_docs:
+            raise ValueError(f"pair: figures.pareto.sat has no {label!r}")
+        cid = {"sat-3l-sm int8": "sat-3l-sm_int8pc.json",
+               "sat-3l int8": "sat-3l_int8pc.json"}[label]
+        src = str(FINAL_COMPARE_DIR / f"{names[0]}__vs__{cid}")
+        for vword, var in (("Clean", "clean"), ("Corr", corr)):
+            gains = [-100.0 * d[var]["point"] for d in sat_docs[label]]
+            if min(gains) <= 0:
+                continue            # not more accurate on this kind of text
+            out += [
+                Macro(f"Pair{word}{vword}GainMin", fmt_fixed(min(gains)),
+                      src, f"min over the seeds of -variants.{var}.point x "
+                      "100 (system minus the two-model system)", topic),
+                Macro(f"Pair{word}{vword}GainMax", fmt_fixed(max(gains)),
+                      src, "max of the same", topic),
+            ]
+
+    # ---- unsigned forms of differences the prose states as distances -----
+    sat_rels = [FINAL_COMPARE_DIR / f"{n}__vs__sat-3l-sm_fp32.json"
+                for n in names]
+    sat_vs = [_read_json(root / r)["variants"] for r in sat_rels]
+    for word, var in (("Clean", "clean"), ("Corr", corr)):
+        m = statistics.mean(100.0 * d[var]["point"] for d in sat_vs)
+        if m >= 0:
+            raise ValueError("pair: the two-model system is not below SaT")
+        out.append(Macro(f"RoutedSat{word}DiffMeanAbs", fmt_fixed(abs(m)),
+                         str(sat_rels[0]), f"mean over the seeds of "
+                         f"variants.{var}.point x 100, unsigned (SaT minus "
+                         "the two-model system)", topic))
+    i8_rel = Path("results/phase1/g1/p2-hash-t3l-s0-int8__vs__"
+                  "p2-hash-t3l-s0.json")
+    if (root / i8_rel).is_file():
+        i8 = _read_json(root / i8_rel)["variants"]
+        out.append(Macro(
+            "IntEightDevAbsMax",
+            fmt_fixed(max(abs(100.0 * v["point"]) for v in i8.values())),
+            str(i8_rel), "max over the variants of |point| x 100 (8-bit "
+            "minus 32-bit student, development)", topic))
+
+    # ---- precision and recall without punctuation (released seed) --------
+    per_lang = {"precision": [], "recall": []}
+    for lang in config["langs"]:
+        cells = [inputs.cell(routed_ids[0], lang, ds, corr)
+                 for ds in config["datasets"]]
+        cells = [c for c in cells if c is not None]
+        if not cells:
+            raise ValueError(f"no {corr} cell of {routed_ids[0]} for {lang}")
+        for k in per_lang:
+            per_lang[k].append(_mean(c[k] for c in cells))
+    for k, word in (("precision", "Precision"), ("recall", "Recall")):
+        out.append(Macro(f"PairCorr{word}",
+                         fmt_fixed(100.0 * _mean(per_lang[k]), 2), csrc,
+                         f"{k} of the seed-0 {corr} cells of the routed "
+                         "system: per-language mean over the datasets "
+                         "present, macro over the languages, x 100", topic))
+    one_rel = FINAL_COMPARE_DIR / f"{names[0]}__vs__sat-1l-sm_int8pc.json"
+    one = _read_json(root / one_rel)["variants"][corr]["per_language"]
+    out += [
+        Macro("PairBeatsOneLLangs",
+              str(sum(v["macro_a"] >= v["macro_b"] for v in one.values())),
+              str(one_rel), f"languages with {corr} per_language.macro_a >= "
+              "macro_b (two-model system vs sat-1l-sm int8, seed 0)", topic),
+        Macro("PairCorrLangsCount", str(len(one)), str(one_rel),
+              "languages in per_language", topic),
+    ]
+
+    # ---- the short-sequence test sets -------------------------------------
+    sec = root / PAIR_SECONDARY
+
+    def sec_cell(system, task, lang, name):
+        path = sec / system / task / lang / f"{name}.json"
+        if not path.is_file():
+            raise ValueError(f"secondary cell not found: {path}")
+        return _read_json(path)
+
+    def pairs_diff(s, ds, variant):
+        """Mean over the languages of the pair score, two-model system
+        minus single student, points."""
+        vals = []
+        for lang in config["langs"]:
+            path = sec / routed_ids[s] / "pairs" / lang / \
+                f"{ds}__{variant}.json"
+            if not path.is_file():
+                continue
+            a = _read_json(path)["u"]
+            b = sec_cell(single_ids[s], "pairs", lang,
+                         f"{ds}__{variant}")["u"]
+            vals.append(100.0 * (a - b))
+        if not vals:
+            raise ValueError(f"pair: no pairs cells for {ds}/{variant}")
+        return _mean(vals)
+
+    clean_d = [pairs_diff(s, ds, "clean") for s in seeds
+               for ds in config["datasets"]]
+    corr_same = [pairs_diff(s, ds, corr) for s in same
+                 for ds in config["datasets"]]
+    corr_other = [pairs_diff(s, ds, corr) for s in other
+                  for ds in config["datasets"]]
+    if max(corr_other) >= 0 or v_same["point"] >= 0:
+        raise ValueError("pair: the prose states deficits (unsigned) that "
+                         "are no longer negative")
+    ssrc = str(PAIR_SECONDARY)
+    swhere = (" of the sentence-pair score u (macro over the languages), "
+              "two-model system minus single student of the same seed, "
+              "points")
+    out += [
+        Macro("SecPairsCleanDiffMin", fmt_signed(min(clean_d)), ssrc,
+              "min over the corpora and the seeds, clean," + swhere, topic),
+        Macro("SecPairsCleanDiffMax", fmt_signed(max(clean_d)), ssrc,
+              "max of the same", topic),
+        Macro("SecPairsCorrOtherMin", fmt_signed(min(corr_other)), ssrc,
+              f"min over the corpora and the seeds whose thresholds differ, "
+              f"{corr}," + swhere, topic),
+        Macro("SecPairsCorrOtherMax", fmt_signed(max(corr_other)), ssrc,
+              "max of the same", topic),
+        Macro("SecPairsCorrOtherMinAbs", fmt_fixed(abs(min(corr_other))),
+              ssrc, "the min of the same, unsigned (the largest deficit)",
+              topic),
+        Macro("SecPairsCorrOtherMaxAbs", fmt_fixed(abs(max(corr_other))),
+              ssrc, "the max of the same, unsigned (the smallest deficit)",
+              topic),
+        Macro("SecPairsCorrSameMin", fmt_signed(min(corr_same)), ssrc,
+              f"min over the corpora, {corr}, the seed whose thresholds "
+              "coincide," + swhere, topic),
+        Macro("SecPairsCorrSameMax", fmt_signed(max(corr_same)), ssrc,
+              "max of the same", topic),
+    ]
+    sat_id = config["sat_rows"][0]["system"]
+    for lang, word in (("sl", "Sl"), ("sr", "Sr")):
+        name = "short-sequences__clean"
+        two = _mean(sec_cell(routed_ids[s], "tweets", lang, name)["f1"]
+                    for s in seeds)
+        one_ = _mean(sec_cell(single_ids[s], "tweets", lang, name)["f1"]
+                     for s in seeds)
+        sat = sec_cell(sat_id, "tweets", lang, name)["f1"]
+        twhere = f"f1 x 100 of the clean {lang} tweets"
+        out += [
+            Macro(f"SecTweets{word}CleanTwo", fmt_fixed(100.0 * two), ssrc,
+                  twhere + ", two-model system, mean over the seeds", topic),
+            Macro(f"SecTweets{word}CleanOne", fmt_fixed(100.0 * one_), ssrc,
+                  twhere + ", single student, mean over the seeds", topic),
+            Macro(f"SecTweets{word}CleanSat", fmt_fixed(100.0 * sat), ssrc,
+                  twhere + ", sat-3l-sm", topic),
+        ]
+
+    sl = {k: statistics.mean(
+        sec_cell(ids[s], "tweets", "sl", "short-sequences__clean")["f1"]
+        for s in seeds) for k, ids in (("two", routed_ids),
+                                       ("one", single_ids))}
+    if sl["two"] >= sl["one"]:
+        raise ValueError("pair: the prose states a deficit on the clean "
+                         "Slovenian tweets")
+    out.append(Macro("SecTweetsSlGapAbs",
+                     fmt_fixed(100.0 * (sl["one"] - sl["two"])), ssrc,
+                     "f1 x 100 of the clean sl tweets, single student minus "
+                     "two-model system (seed means)", topic))
+
+    # ---- development: the sweeps behind the second student ---------------
+    sw = {k: _read_json(root / r) for k, r in sweeps.items()}
+    ex = {k: _read_json(root / r) for k, r in exports.items()}
+    for k, d in sw.items():
+        if d.get("split") != "dev":
+            raise ValueError(f"{sweeps[k]}: split {d.get('split')!r}")
+
+    def best(key, variant):
+        return 100.0 * float(sw[key]["argmax"][variant]["macro"])
+
+    def spec(name, key, variant, what):
+        return Macro(name, fmt_fixed(best(key, variant)), str(sweeps[key]),
+                     f"argmax.{variant}.macro x 100 ({what}; development, "
+                     "81 languages, seed 0)", topic)
+
+    def step(name, key, what):
+        return Macro(name, fmt_int(int(ex[key]["best"]["step"])),
+                     str(exports[key]), f"best.step ({what})", topic)
+
+    at_rel = sw["first"]["macro"]["clean"].get(
+        str(float(sw["first"]["exported_threshold"])))
+    if at_rel is None:
+        raise ValueError(f"{sweeps['first']}: no clean macro at the "
+                         "released threshold")
+    out += [
+        spec("SpecFirstClean", "first", "clean", "the first student at its "
+             "best threshold for clean text"),
+        Macro("SpecFirstCleanReleased", fmt_fixed(100.0 * float(at_rel)),
+              str(sweeps["first"]), "macro.clean at exported_threshold x "
+              "100 (the first student at its released threshold)", topic),
+        spec("SpecFirstCorr", "first", "sacrene", "the first student at its "
+             "best threshold without punctuation"),
+        spec("SpecEarlyClean", "early", "clean", "clean views only, the "
+             "snapshot at the first student's number of steps"),
+        spec("SpecLastClean", "last", "clean", "clean views only, the last "
+             "step"),
+        spec("SpecFinalClean", "final", "clean", "clean views only, the "
+             "selected checkpoint"),
+        spec("SpecFinalCorr", "final", "sacrene", "clean views only, the "
+             "selected checkpoint, best threshold without punctuation"),
+        spec("SpecMixClean", "mix", "clean", "clean and lowercased views"),
+        spec("SpecDeepClean", "deep", "clean", "clean and lowercased views, "
+             "deeper and narrower network"),
+        step("SpecEarlyStep", "early", "the snapshot"),
+        step("SpecLastStep", "last", "the last step of the run"),
+        step("SpecFinalStep", "final", "the selected checkpoint"),
+        step("SpecFirstStep", "first", "the first student's checkpoint"),
+    ]
+    dec = _read_json(root / PAIR_DECISION)
+    cands = {c["name"]: c for c in dec.get("candidates", [])}
+    want = {"Mix": "c48k+s0", "Deep": "deep48k+s0",
+            "CleanOnly": "cleanonly48k+s0"}
+    if dec.get("winner") != want["CleanOnly"] or \
+            any(n not in cands for n in want.values()):
+        raise ValueError(f"{PAIR_DECISION}: winner {dec.get('winner')!r}, "
+                         f"candidates {sorted(cands)}")
+    dsrc = str(PAIR_DECISION)
+    anyseg = "tool:anyseg:default:anyseg-0.5.0"
+    for word, name in want.items():
+        out.append(Macro(f"Cand{word}Clean",
+                         fmt_fixed(float(cands[name]["routed_clean_macro"])),
+                         dsrc, f"candidates[{name}].routed_clean_macro "
+                         "(development)", topic))
+    out += [
+        Macro("CandCount", str(len(cands)), dsrc, "candidates", topic),
+        Macro("CandPassCount",
+              str(sum(bool(c["tools_rule"]) and bool(c["sacrene_rule"])
+                      for c in cands.values())), dsrc,
+              "candidates with tools_rule and sacrene_rule", topic),
+        Macro("CandMixAnysegLead",
+              fmt_signed(float(cands[want["Mix"]]["leads"][anyseg][0])),
+              dsrc, f"candidates[{want['Mix']}].leads[anySeg][0] (points)",
+              topic),
+        Macro("CandMixAnysegCiLow",
+              fmt_signed(float(cands[want["Mix"]]["leads"][anyseg][1])),
+              dsrc, f"candidates[{want['Mix']}].leads[anySeg][1] (CI low)",
+              topic),
+    ]
+    return out
+
+
 def compute_budget_macros(root: Path) -> list[Macro]:
     """GPU hours and CPU core-hours (lower bounds) from
     results/compute/budget.json (scripts/paper/compute_budget.py)."""
@@ -2213,6 +2723,7 @@ def collect_macros(sources: Sources) -> list[Macro]:
     macros += pareto_macros(root)
     macros += routed_macros(root)
     macros += routed_dev_macros(root)
+    macros += pair_macros(root)
     macros += compute_budget_macros(root)
     macros += final_test_macros(root)
 

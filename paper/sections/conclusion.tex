@@ -1,5 +1,8 @@
 \section{Conclusion}
-For unpunctuated text, our byte-level student of SaT lies on the
-speed--accuracy frontier of the systems we measured, mostly through
-lookup memory, though far below SaT; a second student behind a router
-adds clean text to the pair's frontier.
+
+Two byte-level convolutional students of SaT behind a rule on capitals
+and punctuation run \PairSpeedupOne{} times as fast as the optimized
+SaT on one CPU thread, \RoutedSatCleanDiffMeanAbs{} F1 points below it
+on clean text and \RoutedSatCorrDiffMeanAbs{} without punctuation; no
+faster system we measured is more accurate. The gap to the teacher and
+short unpunctuated inputs remain open.

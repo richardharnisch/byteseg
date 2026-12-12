@@ -18,7 +18,16 @@
   "chosen by the frontier-t4sweep).  Since 10 Dec both name batch 1",
   "explicitly: the 2/4/8/16 sweep put both optima at batch 2, the",
   "edge extension (frontier-t4sweep-edge, D39) at batch 1, the smallest",
-  "batch; the batch-2 records stay in the directory, superseded."
+  "batch; the batch-2 records stay in the directory, superseded.",
+  "",
+  "12 Dec (rewrite): the tables systems, seeds, frontier_single,",
+  "frontier_pair and specialists and the figure pareto_pair report the",
+  "two-model system (final-cleanonly48k, three seeds) next to the single",
+  "student.  The two-model system was timed in a later session",
+  "(results/speed2/timing_punct) together with the single student; rows",
+  "that read it name that directory (timing_dir).  The tables main and",
+  "tools stay generated for the record (and for the macros that read",
+  "tables.tools.labels); the paper does not input them."
  ],
  "config": {
   "split": "test",
@@ -144,26 +153,30 @@
     "label": "sat-3l-sm fp32",
     "role": "reference",
     "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
-    "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
+    "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4",
+    "display": "sat-3l-sm"
    },
    {
     "system": "fastsat:sat-3l-sm:s256:int8pc",
     "label": "sat-3l-sm int8",
     "role": "speed_reference",
     "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
-    "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4"
+    "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4",
+    "display": "sat-3l-sm, 8-bit"
    },
    {
     "system": "fastsat:sat-1l-sm:s256:int8pc",
     "label": "sat-1l-sm int8",
     "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1",
-    "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
+    "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4",
+    "display": "sat-1l-sm, 8-bit"
    },
    {
     "system": "fastsat:sat-3l:s256:int8pc",
     "label": "sat-3l int8",
     "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1",
-    "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
+    "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4",
+    "display": "sat-3l, 8-bit"
    }
   ],
   "students": {
@@ -216,35 +229,49 @@
    "speed": {
     "systems": [
      {
-      "label": "Byte student (hash, s0)",
+      "label": "Pair*",
+      "timing_dir": "results/speed2/timing_punct",
+      "timing_t1": "routed__final-cleanonly48k-s0__fp32__t1",
+      "timing_t4": "routed__final-cleanonly48k-s0__fp32__t4",
+      "latency": "routed__final-cleanonly48k-s0__fp32__latency__t1"
+     },
+     {
+      "label": "General student*",
+      "timing_dir": "results/speed2/timing_punct",
       "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
       "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4",
       "latency": "bytestudent__p2-hash-t3l-s0__fp32__latency__t1"
      },
      {
-      "label": "Byte student (hash, s0) int8",
+      "label": "General student",
+      "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
+      "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4",
+      "latency": "bytestudent__p2-hash-t3l-s0__fp32__latency__t1"
+     },
+     {
+      "label": "General student, 8-bit",
       "timing_t1": "bytestudent__p2-hash-t3l-s0__int8__t1",
       "timing_t4": "bytestudent__p2-hash-t3l-s0__int8__t4",
       "latency": "bytestudent__p2-hash-t3l-s0__int8__latency__t1"
      },
      {
-      "label": "SaT-3L fp32",
+      "label": "sat-3l-sm",
       "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1",
       "timing_t4": "fastsat__sat-3l-sm__s256b4fp32__t4"
      },
      {
-      "label": "SaT-3L int8",
+      "label": "sat-3l-sm, 8-bit",
       "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1",
       "timing_t4": "fastsat__sat-3l-sm__s256b4int8pc__t4",
       "latency": "fastsat__sat-3l-sm__s256b32int8pc__latency__t1"
      },
      {
-      "label": "SaT-1L int8",
+      "label": "sat-1l-sm, 8-bit",
       "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1",
       "timing_t4": "fastsat__sat-1l-sm__s256b1int8pc__t4"
      },
      {
-      "label": "SaT-3L (full) int8",
+      "label": "sat-3l, 8-bit",
       "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1",
       "timing_t4": "fastsat__sat-3l__s256b1int8pc__t4"
      },
@@ -310,9 +337,22 @@
       "label": "UDPipe",
       "timing_t1": "tool__udpipe__tokenize__t1"
      }
+    ],
+    "caption_note": " *: timed in a later session than the other columns."
+   },
+   "perlang": {
+    "student_label": "General",
+    "extra": [
+     {
+      "label": "Pair",
+      "systems": [
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed"
+      ]
+     }
     ]
    },
-   "perlang": {},
    "secondary": {
     "sepp": {
      "langs": [
@@ -326,87 +366,103 @@
      "langs": [
       "sr",
       "sl"
+     ],
+     "variants": [
+      "clean",
+      "corrupted"
      ]
     },
-    "pairs": {}
+    "pairs": {},
+    "student_label": "General",
+    "extra": [
+     {
+      "label": "Pair",
+      "systems": [
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed"
+      ]
+     }
+    ]
    },
    "ablations": {
     "reference": {
-     "label": "hash student (byte-4x-hash-t3l)",
-     "compare": "byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json"
+     "label": "byte student without the table",
+     "compare": "byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json"
     },
     "rows": [
      {
-      "label": "no hash table (byte-4x-t3l)",
-      "compare": "byte-4x-t3l-d35__vs__sat-3l-sm_fp32.json"
+      "label": "+ hashed n-gram table (T), vs. first row",
+      "compare": "byte-4x-hash-t3l-d35__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "byte-4x-hash-t3l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "larger teacher, sat-12l-sm (vs. no table)",
+      "label": "larger teacher (sat-12l-sm), vs. first row",
       "compare": "byte-4x-t12l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-4x-t12l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "wider network, width 120 (vs. no table)",
+      "label": "wider network (width 120; W), vs. first row",
       "compare": "byte-w120-t3l-d35__vs__sat-3l-sm_fp32.json",
       "compare_reference": "byte-w120-t3l-d35__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "table twice as large",
-      "compare": "byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
-      "label": "clean-view targets only",
-      "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
-      "label": "25% of the training data",
-      "compare": "abl-data25v__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "abl-data25v__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
-      "label": "50% of the training data",
-      "compare": "abl-data50v__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "abl-data50v__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
-      "label": "0/1 teacher targets",
-      "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
-      "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
-     },
-     {
-      "label": "depth for width, 11 blocks (vs. width 120)",
+      "label": "11 blocks instead of 7, vs. W",
       "compare": "abl-deep__vs__sat-3l-sm_fp32.json",
       "compare_reference": "abl-deep__vs__byte-w120-t3l-d35.json"
      },
      {
-      "label": "no table, seed 1 (vs. seed 0)",
+      "label": "second seed, vs. first row",
       "compare": "rep-base-s1__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-base-s1__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "no table, seed 2 (vs. seed 0)",
+      "label": "third seed, vs. first row",
       "compare": "rep-base-s2__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-base-s2__vs__byte-4x-t3l-d35.json"
      },
      {
-      "label": "hash, seed 1 (vs. no table, seed 1)",
+      "label": "+ table, second seed, vs. second seed",
       "compare": "rep-hash-s1__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-hash-s1__vs__rep-base-s1.json"
      },
      {
-      "label": "hash, seed 2 (vs. no table, seed 2)",
+      "label": "+ table, third seed, vs. third seed",
       "compare": "rep-hash-s2__vs__sat-3l-sm_fp32.json",
       "compare_reference": "rep-hash-s2__vs__rep-base-s2.json"
      },
      {
-      "label": "final student, seed 0, trained on 81 languages",
+      "label": "table twice as large, vs. T",
+      "compare": "byte-4x-hash2-t3l-d35__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "byte-4x-hash2-t3l-d35__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "clean views only, vs. T",
+      "compare": "abl-views-clean__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-views-clean__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "25% of the training text, vs. T",
+      "compare": "abl-data25v__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-data25v__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "50% of the training text, vs. T",
+      "compare": "abl-data50v__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-data50v__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "0/1 teacher targets, vs. T",
+      "compare": "abl-hard__vs__sat-3l-sm_fp32.json",
+      "compare_reference": "abl-hard__vs__byte-4x-hash-t3l-d35.json"
+     },
+     {
+      "label": "81 training languages (S), vs. T",
       "compare": "p2-hash-t3l-s0-dev20__vs__sat-3l-sm_fp32.json",
       "compare_reference": "p2-hash-t3l-s0-dev20__vs__byte-4x-hash-t3l-d35.json"
      },
      {
-      "label": "final student, seed 0, 8-bit (vs. 32-bit)",
+      "label": "8-bit weights, vs. S",
       "compare": "p2-hash-t3l-s0-int8__vs__sat-3l-sm_fp32.json",
       "compare_reference": "p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json"
      }
@@ -418,6 +474,216 @@
     "mosesne": "results/sateval/compare/referee_sat3l_mosesne.json",
     "sacrene": "results/sateval/compare/referee_sat3l_sacrene.json",
     "model": "sat-3l"
+   },
+   "systems": {
+    "groups": [
+     {
+      "label": "General student",
+      "seeds": [
+       "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json"
+      ],
+      "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
+      "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4"
+     },
+     {
+      "label": "Pair (two students, router)",
+      "seeds": [
+       "final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s1__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s2__vs__sat-3l-sm_fp32.json"
+      ],
+      "timing_dir": "results/speed2/timing_punct",
+      "timing_t1": "routed__final-cleanonly48k-s0__fp32__t1",
+      "timing_t4": "routed__final-cleanonly48k-s0__fp32__t4"
+     }
+    ]
+   },
+   "seeds": {
+    "groups": [
+     {
+      "label": "General student",
+      "seeds": [
+       "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json"
+      ]
+     },
+     {
+      "label": "Pair",
+      "seeds": [
+       "final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s1__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s2__vs__sat-3l-sm_fp32.json"
+      ],
+      "versus": [
+       "final-cleanonly48k-s0__vs__current_student.json",
+       "final-cleanonly48k-s1__vs__current_student.json",
+       "final-cleanonly48k-s2__vs__current_student.json"
+      ],
+      "versus_label": "general student"
+     }
+    ]
+   },
+   "frontier_single": {
+    "subject": "the general student",
+    "label": "tab:frontier-single",
+    "tools_from_figure": "pareto",
+    "gate_files": [
+     "p2-hash-t3l-s0__tools_gate.json",
+     "p2-hash-t3l-s1__tools_gate.json",
+     "p2-hash-t3l-s2__tools_gate.json"
+    ],
+    "sat": [
+     {
+      "label": "sat-3l-sm",
+      "system": "fastsat:sat-3l-sm:s256:fp32",
+      "compare": [
+       "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json",
+       "p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json"
+      ],
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1"
+     },
+     {
+      "label": "sat-3l-sm, 8-bit",
+      "system": "fastsat:sat-3l-sm:s256:int8pc",
+      "compare": [
+       "p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json",
+       "p2-hash-t3l-s1__vs__sat-3l-sm_int8pc.json",
+       "p2-hash-t3l-s2__vs__sat-3l-sm_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1"
+     },
+     {
+      "label": "sat-3l, 8-bit",
+      "system": "fastsat:sat-3l:s256:int8pc",
+      "compare": [
+       "p2-hash-t3l-s0__vs__sat-3l_int8pc.json",
+       "p2-hash-t3l-s1__vs__sat-3l_int8pc.json",
+       "p2-hash-t3l-s2__vs__sat-3l_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1"
+     },
+     {
+      "label": "sat-1l-sm, 8-bit",
+      "system": "fastsat:sat-1l-sm:s256:int8pc",
+      "compare": [
+       "p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json",
+       "p2-hash-t3l-s1__vs__sat-1l-sm_int8pc.json",
+       "p2-hash-t3l-s2__vs__sat-1l-sm_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1"
+     }
+    ],
+    "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1"
+   },
+   "frontier_pair": {
+    "subject": "the pair",
+    "label": "tab:frontier-pair",
+    "tools_from_figure": "pareto",
+    "gate_files": [
+     "final-cleanonly48k-s0__tools_gate.json",
+     "final-cleanonly48k-s1__tools_gate.json",
+     "final-cleanonly48k-s2__tools_gate.json"
+    ],
+    "sat": [
+     {
+      "label": "sat-3l-sm",
+      "system": "fastsat:sat-3l-sm:s256:fp32",
+      "compare": [
+       "final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s1__vs__sat-3l-sm_fp32.json",
+       "final-cleanonly48k-s2__vs__sat-3l-sm_fp32.json"
+      ],
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1"
+     },
+     {
+      "label": "sat-3l-sm, 8-bit",
+      "system": "fastsat:sat-3l-sm:s256:int8pc",
+      "compare": [
+       "final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json",
+       "final-cleanonly48k-s1__vs__sat-3l-sm_int8pc.json",
+       "final-cleanonly48k-s2__vs__sat-3l-sm_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1"
+     },
+     {
+      "label": "sat-3l, 8-bit",
+      "system": "fastsat:sat-3l:s256:int8pc",
+      "compare": [
+       "final-cleanonly48k-s0__vs__sat-3l_int8pc.json",
+       "final-cleanonly48k-s1__vs__sat-3l_int8pc.json",
+       "final-cleanonly48k-s2__vs__sat-3l_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1"
+     },
+     {
+      "label": "sat-1l-sm, 8-bit",
+      "system": "fastsat:sat-1l-sm:s256:int8pc",
+      "compare": [
+       "final-cleanonly48k-s0__vs__sat-1l-sm_int8pc.json",
+       "final-cleanonly48k-s1__vs__sat-1l-sm_int8pc.json",
+       "final-cleanonly48k-s2__vs__sat-1l-sm_int8pc.json"
+      ],
+      "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1"
+     }
+    ],
+    "timing_dir": "results/speed2/timing_punct",
+    "timing_t1": "routed__final-cleanonly48k-s0__fp32__t1"
+   },
+   "specialists": {
+    "variant": "sacrene",
+    "rows": [
+     {
+      "label": "all views (general student), seed 0",
+      "sweep": "results/punct/sweeps/p2-hash-t3l-s0.json",
+      "export": "results/phase2/exports/p2-hash-t3l-s0/student.json"
+     },
+     {
+      "label": "clean only, seed 0, snapshot",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s0-12000.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s0-12000/student.json",
+      "rule": true
+     },
+     {
+      "label": "clean only, seed 0, snapshot",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s0-24000.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s0-24000/student.json"
+     },
+     {
+      "label": "clean only, seed 0, final step",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s0-48000.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s0-48000/student.json"
+     },
+     {
+      "label": "clean only, seed 0 (clean-text student)",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s0-best.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s0-best/student.json"
+     },
+     {
+      "label": "clean only, seed 1 (clean-text student)",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s1-best.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s1-best/student.json"
+     },
+     {
+      "label": "clean only, seed 2 (clean-text student)",
+      "sweep": "results/punct/sweeps/p5-cleanonly48k-s2-best.json",
+      "export": "results/punct/exports/p5-cleanonly48k-s2-best/student.json"
+     },
+     {
+      "label": "clean and lowercased, 3:1, seed 0",
+      "sweep": "results/punct/sweeps/p5-clean48k-s0-best.json",
+      "export": "results/punct/exports/p5-clean48k-s0-best/student.json",
+      "rule": true
+     },
+     {
+      "label": "same, deeper and narrower network",
+      "sweep": "results/punct/sweeps/p5-deep48k-s0-best.json",
+      "export": "results/punct/exports/p5-deep48k-s0-best/student.json"
+     }
+    ]
    }
   },
   "figures": {
@@ -673,6 +939,197 @@
      "corrupted": 2.3,
      "clean": 2.9
     }
+   },
+   "pareto_pair": {
+    "comment": "12 Dec: as figures.pareto, with the two-model system (released seed) as the subject; the single student is plotted as a system of ours, timed in the same session.",
+    "threads_for_x": 1,
+    "student_label": "Pair",
+    "tools_gate": "final-cleanonly48k-s0__tools_gate.json",
+    "titles": {
+     "corrupted": "Without punctuation and casing",
+     "clean": "Clean text"
+    },
+    "y_label": "F1 minus ours (points)",
+    "region_label": "faster and\nmore accurate",
+    "group_labels": {
+     "student": "Pair",
+     "ours": "General student",
+     "sat": "SaT",
+     "rules": "Rule-based",
+     "statistical": "Statistical"
+    },
+    "sat": [
+     {
+      "system": "fastsat:sat-3l-sm:s256:fp32",
+      "label": "sat-3l-sm, 32-bit",
+      "compare": "final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json",
+      "timing_t1": "fastsat__sat-3l-sm__s256b4fp32__t1"
+     },
+     {
+      "system": "fastsat:sat-3l-sm:s256:int8pc",
+      "label": "sat-3l-sm",
+      "compare": "final-cleanonly48k-s0__vs__sat-3l-sm_int8pc.json",
+      "timing_t1": "fastsat__sat-3l-sm__s256b1int8pc__t1"
+     },
+     {
+      "system": "fastsat:sat-3l:s256:int8pc",
+      "label": "sat-3l",
+      "compare": "final-cleanonly48k-s0__vs__sat-3l_int8pc.json",
+      "timing_t1": "fastsat__sat-3l__s256b1int8pc__t1"
+     },
+     {
+      "system": "fastsat:sat-1l-sm:s256:int8pc",
+      "label": "sat-1l-sm",
+      "compare": "final-cleanonly48k-s0__vs__sat-1l-sm_int8pc.json",
+      "timing_t1": "fastsat__sat-1l-sm__s256b1int8pc__t1"
+     }
+    ],
+    "tools": [
+     {
+      "system": "tool:anyseg:default:anyseg-0.5.0",
+      "label": "anySeg",
+      "timing_t1": "tool__anyseg__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:blingfire:default:blingfire-0.1.8",
+      "label": "Blingfire",
+      "timing_t1": "tool__blingfire__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:punkt:pretrained:nltk-3.10.4",
+      "label": "Punkt",
+      "timing_t1": "tool__punkt__pretrained__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:pysbd:default:pysbd-0.3.4",
+      "label": "PySBD",
+      "timing_t1": "tool__pysbd__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:razdel:default:razdel-0.5.0",
+      "label": "Razdel",
+      "timing_t1": "tool__razdel__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:segtok:default:segtok-1.5.11",
+      "label": "Segtok",
+      "timing_t1": "tool__segtok__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:syntok:default:syntok-1.4.4",
+      "label": "Syntok",
+      "timing_t1": "tool__syntok__default__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:spacy:sentencizer:spacy-3.8.18",
+      "label": "spaCy sentencizer",
+      "timing_t1": "tool__spacy__sentencizer__t1",
+      "kind": "rules"
+     },
+     {
+      "system": "tool:spacy:senter:spacy-3.8.18",
+      "label": "spaCy senter",
+      "timing_t1": "tool__spacy__senter__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:spacy:xx_sent_ud:spacy-3.8.18",
+      "label": "spaCy xx_sent_ud",
+      "timing_t1": "tool__spacy__xx_sent_ud__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:stanza:tokenize:stanza-1.15.1",
+      "label": "Stanza",
+      "timing_t1": "tool__stanza__tokenize__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:udpipe:tokenize:ufal.udpipe-1.4.0.1",
+      "label": "UDPipe",
+      "timing_t1": "tool__udpipe__tokenize__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:nnsplit:default:nnsplit-0.5.9-post0",
+      "label": "NNSplit",
+      "timing_t1": "tool__nnsplit__default__t1",
+      "kind": "statistical"
+     },
+     {
+      "system": "tool:ersatz:default:ersatz-1.0.0",
+      "label": "Ersatz",
+      "timing_t1": "tool__ersatz__default__t1",
+      "kind": "statistical"
+     }
+    ],
+    "annotate": {
+     "corrupted": {
+      "sat-3l-sm": [
+       5,
+       0,
+       "left"
+      ],
+      "sat-3l": [
+       5,
+       0,
+       "left"
+      ],
+      "sat-1l-sm": [
+       0,
+       -8,
+       "center"
+      ],
+      "NNSplit": [
+       -5,
+       0,
+       "right"
+      ]
+     },
+     "clean": {
+      "sat-3l-sm": [
+       5,
+       0,
+       "left"
+      ],
+      "sat-3l": [
+       -4,
+       -1,
+       "right"
+      ],
+      "sat-1l-sm": [
+       -3,
+       -7,
+       "right"
+      ]
+     }
+    },
+    "height_in": {
+     "corrupted": 1.8,
+     "clean": 1.8
+    },
+    "subject": {
+     "system": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+     "timing_dir": "results/speed2/timing_punct",
+     "timing_t1": "routed__final-cleanonly48k-s0__fp32__t1"
+    },
+    "ours": [
+     {
+      "label": "General student",
+      "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+      "compare": "final-cleanonly48k-s0__vs__current_student.json",
+      "timing_dir": "results/speed2/timing_punct",
+      "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1"
+     }
+    ],
+    "legend_ncol": 5
    }
   }
  }

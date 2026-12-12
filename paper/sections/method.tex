@@ -1,58 +1,53 @@
 \section{Method}
 \label{sec:method}
 
-\paragraph{Teacher and targets.}
-The teacher, sat-3l-sm at a stride of 256 tokens in our batched ONNX
-pipeline (which returns the reference library's boundaries), gives a
-boundary probability for every character of the \emph{clean} training
-text. The student is trained on the clean
-text and on corrupted views of it that remove punctuation, casing or
-both, including the corruption of SaT's benchmark: Moses tokenization
-without HTML escaping, removal of punctuation tokens and detokenization
-\citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}. Every view
-character records the clean character it comes from and inherits its
-probability; where removed punctuation leaves several clean positions
-behind one view position, the view takes their maximum (the boundary
-after ``home.'' lands on its ``e''), so the student learns the teacher's
-clean-text decisions from the evidence that survives the corruption. Gold sentences from the training
-splits of Universal Dependencies v2.13 \citep{nivre-etal-2020-universal}
-are mixed in as hard labels. Web documents and gold sentences that
-overlap any evaluation set are removed before training
-(Appendix~\ref{app:decontam}); Appendix~\ref{app:training} gives the
-mixture of views and the training details.
-
 \paragraph{Student.}
-The student reads UTF-8 bytes and needs no tokenizer. Each byte is
-embedded in $d$ dimensions and projected to width $w$. Hashed byte
-$n$-gram embeddings add capacity that costs memory instead of
-computation, as character $n$-grams do in fastText
-\citep{bojanowski-etal-2017-enriching} and hash embeddings in CANINE
+A student reads the UTF-8 bytes of the text. Each byte is embedded in
+$d$ dimensions and projected to width $w$. To this we add hashed byte
+$n$-gram embeddings, as in fastText
+\citep{bojanowski-etal-2017-enriching} and CANINE
 \citep{clark-etal-2022-canine}: for every byte and every order $n$ in a
-small set, the $n$-gram ending at the byte is hashed into one shared
-table of $B$ rows of dimension $d_h$, and the rows are summed, projected
-to width $w$ and added to the byte embedding. A lookup needs no
-multiply-accumulates, so the table adds only $d_h w$ of them per byte,
-while its $B d_h$ parameters outnumber the rest of the model many times
-over. We use
-orders \HashOrders{}, $B=2^{\HashBucketsLog}$ and $d_h=\HashDim{}$: the
-table takes \HashTableMB{}\,MB of the \ModelMB{}\,MB model. Residual
-blocks follow, each a convolution of kernel width three with dilation
-doubling from block to block, so that the receptive field, centred on
-the candidate boundary, grows exponentially with depth at a cost linear
-in the text's length; normalization, a GELU and a pointwise classifier
-give one boundary logit per byte. The boundary after a character is
-read at the first byte of the next character, with the teacher's
-probability or the gold boundary as the target of a binary cross-entropy
-loss. With $d=\RecipeDim{}$, $w=\RecipeWidth{}$ and \RecipeBlocks{}
-blocks with dilations up to \RecipeDilMax{}, the receptive field is
-\RecipeRf{} bytes and the cost \RecipeMacs{} multiply-accumulates per
-byte.
+small set, the $n$-gram that ends at the byte is hashed into one shared
+table of $B$ rows of dimension $d_h$; the rows are summed, projected to
+width $w$ and added to the byte embedding. A lookup needs no
+multiplications, so the table adds only $d_h w$ multiply-accumulates per
+byte while holding most of the parameters: with orders \HashOrders{},
+$B=2^{\HashBucketsLog}$ and $d_h=\HashDim{}$ it takes \HashTableMB{}\,MB
+of a \ModelMB{}\,MB model. \RecipeBlocks{} residual blocks follow, each
+a convolution of kernel width three whose dilation doubles from block to
+block, for a receptive field of \RecipeRf{} bytes, and a pointwise
+classifier gives one boundary logit per byte. With $d=\RecipeDim{}$ and
+$w=\RecipeWidth{}$ the network costs \RecipeMacs{} multiply-accumulates
+per byte.
 
-\paragraph{One-pass inference.}
-Where SaT averages over overlapping windows of 512 tokens, the student
-cuts the byte sequence into chunks that overlap by its receptive field and keeps from each chunk only the
-positions whose whole field lies inside it, so every byte is scored
-exactly once. Boundaries are proposed only where a sentence can end
-(after terminal punctuation, at whitespace, and between characters of
-scripts written without spaces), and their probabilities are
-thresholded.
+\paragraph{Targets and views.}
+The teacher, sat-3l-sm, labels every character of the \emph{clean}
+training text with a boundary probability. The student sees that text
+through several views: the clean text, and versions with punctuation
+removed, casing removed, or both, among them the corruption of SaT's
+benchmark (\S\ref{sec:setup}). Each character of a view inherits the
+probability of the clean character it comes from; where removed
+punctuation merges several clean positions into one, the view position
+takes their maximum. The student thus learns where the teacher splits
+clean text from whatever evidence a view retains, with a binary
+cross-entropy loss. Gold boundaries from Universal Dependencies training
+splits \citep{nivre-etal-2020-universal} are mixed in as hard labels,
+and training text that overlaps an evaluation set is removed
+(Appendix~\ref{app:training}).
+
+\paragraph{Inference.}
+Long inputs are cut into overlapping chunks such that every byte is
+scored once, with its whole receptive field; SaT averages over
+overlapping windows. A boundary is accepted where a sentence can end (after sentence-final
+punctuation, at whitespace, between characters of scripts written
+without spaces) and the probability exceeds a threshold.
+
+\paragraph{Two students and a router.}
+The \emph{general student} trains on all views. The \emph{clean-text
+student} has the same architecture, trains on the clean view only, and
+runs four times as many steps. A router reads each input once and sends
+it to the clean-text student if capitals make up at least
+\RouterUpperMinPct\% of its cased letters or sentence-final punctuation
+at least \RouterCutoffPct\% of its non-whitespace characters, and to the
+general student otherwise. Each student has its own threshold. We call
+the two students with the router the \emph{pair}.
