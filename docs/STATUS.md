@@ -118,7 +118,9 @@ reproduction is not reproducible (D44).
     `aafc5a6c`); Mistral accept, no majors.
   - Confirmation round r6, on `aafc5a6c`: every r5 issue resolved, no new
     major issue; the minor wording issues are fixed.
-  - Filed under `docs/reviews/paper/2026-12-12_P5_*` and `_P6_*`.
+  - Round r7 (Mistral), on the later 14-tool and SaT int8 additions
+    (`8172965e`): pass, no majors; two wording fixes.
+  - Filed under `docs/reviews/paper/2026-12-12_P5_*`, `_P6_*` and `_P7_*`.
 
 ### D50 (11 Dec, 23:59): the final routed configuration, recorded before test
 - **The configuration:** `results/punct/final_config.json`, name
@@ -839,5 +841,5 @@ choices use dev data. Outcome D13.
 
 ## Spend
 
-Vibe (Mistral) allowance spend for December 2026: USD 143.07, under the
+Vibe (Mistral) allowance spend for December 2026: USD 143.36, under the
 monthly cap of USD 200 (stop rule: no new runs at the cap; ask the owner).

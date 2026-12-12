@@ -76,11 +76,13 @@ seed (`docs/TEST_ACCESS.md` A14). Test results over three seeds
   | razdel | 1 | +2.17 to +2.42 | +0.83 |
 
 - Counting the slower tools too, it is more accurate on clean text than
-  all 14 tools in every seed (lowest CI bound +0.15, Stanza).
+  all 14 tools, each on its own languages, in every seed (lowest CI
+  bound +0.15, Stanza).
 - Without punctuation, every faster tool trails by at least 35.8 points.
 - It is more accurate than SaT's smallest model, `sat-1l-sm` int8, which
-  is 5.6 times slower: +2.82 to +2.94 on clean text and +2.72 to +3.24
-  without punctuation, every CI above +2.4.
+  is 5.6 times slower (timed in a separate session, `timing_d31`): +2.82
+  to +2.94 on clean text and +2.72 to +3.24 without punctuation, every CI
+  above +2.4.
 - Against the student alone it gains +2.92 to +3.45 on clean text, and
   differs by −0.19 to +0.77 without punctuation. The −0.19 (seed 1) is
   a small but significant loss.

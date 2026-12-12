@@ -71,7 +71,8 @@ text than all 14 tools, every CI above zero (the closest is Stanza, +0.43
 Without punctuation, every faster tool trails by at least 35.8 points.
 The more accurate systems are all slower: SaT `sat-3l-sm` on both kinds
 of text, and `sat-3l` and nnsplit without punctuation. SaT's smallest
-model, `sat-1l-sm` with 8-bit weights, is 5.6 times slower and less
+model, `sat-1l-sm` with 8-bit weights, is 5.6 times slower (timed in a
+separate session, `results/speed2/timing_d31/`) and less
 accurate on both: +2.94 [+2.78, +3.12] on clean text and +3.24 [+2.96,
 +3.54] without punctuation.
 
