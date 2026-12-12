@@ -1,10 +1,33 @@
 # Decision log
 
 The project's decision log, newest first: one entry per numbered decision
-(D1 to D44) with date (UTC), reason and files. New decisions go at the
-top with the next number (D45).
+(D1 to D51) with date (UTC), reason and files. New decisions go at the
+top with the next number (D52).
 
-## Current state (10 December 2026)
+## Current state (12 December 2026)
+
+**Routed pair (D45 to D51, TEST_ACCESS A14).** A second student
+(`p5-cleanonly48k`, the same architecture, trained on clean views only)
+and the student sit behind the D46 router. The configuration was fixed on
+development data (`results/punct/final_config.json`, D50) before one
+logged test evaluation per seed.
+- **Test rule:** holds in every seed (`results/final/compare/final-cleanonly48k__test_rule.json`).
+  No faster measured system is more accurate, on clean text or without
+  punctuation.
+- **Clean leads** over the four tools that beat the student: anySeg
+  +3.00 to +3.13, Punkt +1.63 to +1.68, spaCy senter +1.80 to +1.86,
+  razdel +2.17 to +2.42. Every CI is at or above +0.83.
+- **Against the released student:** clean +2.92 to +3.45; corrupted
+  −0.19 to +0.77.
+- **Means:** 85.15 clean and 45.08 corrupted.
+- **Speed:** 111,263 chars/s on one thread and 222,436 on four, timed in
+  one block with the student (112,199 and 225,165).
+- The paper, README, model card (`docs/release/model_card_sections_routed.md`)
+  and the release packaging (`package_model.py --routed-dir
+  --card-sections`) report the pair. The title is unchanged; a proposal
+  is in `OWNER_ACTION_NEEDED.md`.
+
+**The student (A13; the paper's main system).**
 
 A byte-level convolutional student (dilated residual blocks over UTF-8
 bytes) distilled from SaT `sat-3l-sm`, with a 67 MB table of hashed byte
@@ -31,8 +54,9 @@ are slower: NNSplit (+5.67 to +6.86 on its 9 languages) 2.2 times,
 dominated (student +2.47 to +2.91, CIs +2.16 to +3.21).
 Does not hold: the 10x goal at SaT's accuracy failed (SaT is 20.61 points
 better without punctuation, 9.44 clean; seed means); on clean text anySeg,
-Punkt, razdel and spaCy senter are faster and more accurate; the frontier
-framing came after the test results (D43); the corrupted half of the SaT
+Punkt, razdel and spaCy senter are faster and more accurate than the
+student alone (the routed pair above repairs this); the frontier framing
+came after the test results (D43); the corrupted half of the SaT
 reproduction is not reproducible (D44).
 
 ## Gates
@@ -45,6 +69,8 @@ reproduction is not reproducible (D44).
 | G1 | Phase-1 student on dev (D17); clean CI lower bound above -0.5 vs sat-3l-sm | FAIL, all five students; best hash -4.18 [-4.48, -3.93] (D32, D34) | `results/phase1/g1/`, `decision.json` |
 | Tools gate | Beat every fast tool on clean dev, lower bound above 0 (D34) | Not met: hash beats 9 of 10; anySeg +0.26 [-1.86, +2.64]; owner chose option A (D38) | `results/phase1/tools_gate/` |
 | Option A | Clearly beat Punkt on clean (D38) | 20-language student +3.64 [+3.19, +4.11] dev; final student test -0.97 [-1.20, -0.73]; reframed (D43) | `tools_gate/p2-hash-t3l-s0-dev20__tools_gate.md` |
+| D45 pre-test | Routed pair on dev: every seed CI low > 0 against every faster tool, mean lead >= +1.0, sacrene >= -0.2 | PASS: anySeg +1.29, Punkt +1.43, senter +1.72, razdel +6.59 (means) | `results/punct/final_config.json` |
+| D45 test | Routed pair on test: no faster system more accurate, every seed, clean and corrupted | PASS in every seed; lowest clean CI bound +0.83 (razdel) | `results/final/compare/final-cleanonly48k__test_rule.json` |
 
 ## Decisions
 
