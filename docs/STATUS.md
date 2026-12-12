@@ -83,6 +83,20 @@ reproduction is not reproducible (D44).
   higher point estimate on clean or on corrupted text, with the paired
   95% CIs reported beside it. If it fails in any seed, the paper's claim
   stays as it is and the options go to `OWNER_ACTION_NEEDED.md`.
+- **Addendum (12 Dec, 00:12; while the A14 run was going, before any of
+  its comparison files existed):**
+  - **What counts as a faster system.** The measured systems of D45
+    item 2 are the tools and SaT configurations of
+    `paper/figures/pareto_*.json`.
+  - **Where the current student sits.** It is one of the routed system's
+    two models, and in `timing_punct` it is 0.8% faster, which is within
+    session noise. It is not a competitor in the frontier set: item 3
+    compares it with the routed system under its −0.2 allowance (dev).
+  - **What the paper reports.** The test difference against the current
+    student, on clean and on corrupted text, per seed with CIs
+    (`RoutedVsStudent*`).
+  - **A tie.** A tool whose point estimate equals ours does not break the
+    frontier; it has to be more accurate.
 
 ### D49 (11 Dec, 18:41): the clean specialist is `cleanonly48k` (D48 outcome)
 - **The decision:** `punct_decide.py pilot` applied D48 to the three
