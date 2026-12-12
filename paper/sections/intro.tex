@@ -16,25 +16,25 @@ magnitude faster. Our students read UTF-8 bytes, need no tokenizer, and
 find boundaries with dilated convolutions; they learn SaT's decisions on
 web text in \FinalNumLangs{} languages. Two findings shape the system. A table of hashed byte $n$-gram embeddings,
 which adds \HashMacPct\% to the computation, raises development F1 by
-\DevHashGainClean{} points on clean text and \DevHashGainNoisy{} without
-punctuation, while a larger teacher, a wider network and a larger table
+\DevHashGainClean{} points on clean text and by \DevHashGainNoisy{}
+without punctuation, while a larger teacher, a wider network and a larger table
 change little (\S\ref{sec:analysis}). And one student for both kinds of
-text is \RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{} points
-worse on clean test text than a pair of students, one per kind, behind a
-router that reads the input's capitals and punctuation.
+text is \PairCleanGainMin{} to \PairCleanGainMax{} points worse on clean
+test text than a pair of students, one per kind, behind a router that
+reads the input's capitals and punctuation.
 
 The pair reads \RoutedSpeedOne{} characters per second on one thread,
 \PairSpeedupOne{} times the optimized SaT (Table~\ref{tab:systems}). It
 does not match its teacher: on SaT's benchmark it is
-\RoutedSatCleanDiffMean{} F1 points from sat-3l-sm on clean text and
-\RoutedSatCorrDiffMean{} without punctuation and casing. Of the
+\RoutedSatCleanDiffMeanAbs{} F1 points below sat-3l-sm on clean text and
+\RoutedSatCorrDiffMeanAbs{} below without punctuation and casing. Of the
 \ParetoSystemsCount{} other systems we measured (\RoutedToolsCount{}
 common tools and four SaT configurations), none that is faster is more
 accurate on the languages it supports (\S\ref{sec:results}).
 
 This is not the result we planned. The goal was to match SaT within half
 a point on clean text at ten times its optimized speed; the first
-student is \TestCleanDiffMean{} points away. We chose the comparison
+student is \TestCleanDiffMeanAbs{} points below. We chose the comparison
 above, and built the second student and the router, knowing the first
 student's test results. Every configuration was fixed on development
 data and run on the test sets once (\S\ref{sec:setup}). Models, code and

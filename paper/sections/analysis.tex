@@ -29,8 +29,9 @@ Trained on clean views only, a first-round student changes by
 that ability. They also cost clean accuracy. Over \FinalNumLangs{}
 development languages, each model at its best threshold for clean text,
 the general student scores \SpecFirstClean{}; a clean-only student
-scores \SpecEarlyClean{} after the same number of steps and
-\SpecFinalClean{} at the checkpoint selected from four times as many
+scores \SpecEarlyClean{} after as many steps as the general student's
+run and \SpecFinalClean{} at the checkpoint selected from four times as
+many
 (Table~\ref{tab:specialists}; one run each, no intervals). That student
 reaches \SpecFinalCorr{} without punctuation, against the general
 student's \SpecFirstCorr{}. A mixture of clean and lowercased views

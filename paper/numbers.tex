@@ -449,6 +449,10 @@
 \newcommand{\PairSatFullThreeCorrGainMax}{12.45} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l_int8pc.json: max of the same
 \newcommand{\RoutedSatCleanDiffMeanAbs}{6.32} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.clean.point x 100, unsigned (SaT minus the two-model system)
 \newcommand{\RoutedSatCorrDiffMeanAbs}{20.25} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.corrupted.point x 100, unsigned (SaT minus the two-model system)
+\newcommand{\TestCleanDiffMeanAbs}{9.44} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.clean.point x 100, unsigned (SaT minus the single student)
+\newcommand{\TestCorrDiffMeanAbs}{20.61} % results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.corrupted.point x 100, unsigned (SaT minus the single student)
+\newcommand{\PairCleanGainMin}{2.92} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min over the seeds of variants.clean.point x 100 (two-model system minus the single student), unsigned
+\newcommand{\PairCleanGainMax}{3.45} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max of the same
 \newcommand{\IntEightDevAbsMax}{0.04} % results/phase1/g1/p2-hash-t3l-s0-int8__vs__p2-hash-t3l-s0.json: max over the variants of |point| x 100 (8-bit minus 32-bit student, development)
 \newcommand{\PairCorrPrecision}{41.34} % results/final/test: precision of the seed-0 corrupted cells of the routed system: per-language mean over the datasets present, macro over the languages, x 100
 \newcommand{\PairCorrRecall}{54.42} % results/final/test: recall of the seed-0 corrupted cells of the routed system: per-language mean over the datasets present, macro over the languages, x 100

@@ -2088,8 +2088,8 @@ def build_seeds(cfg: dict, inputs: Inputs, config: dict) -> str:
         "\\end{tabular}",
         "\\end{adjustbox}",
         "\\caption{Test results of every seed: macro F1 and the paired "
-        "difference to " + tex_escape(_display(ref)) + " and to "
-        + vs_head + " of the same seed, each with its 95\\% confidence "
+        "difference to " + tex_escape(_display(ref)) + " and, for the "
+        "same seed, to " + vs_head + ", each with its 95\\% confidence "
         "interval.}",
         "\\label{tab:seeds}",
         "\\end{table*}",

@@ -1448,6 +1448,26 @@ def pair_macros(root: Path) -> list[Macro]:
                          str(sat_rels[0]), f"mean over the seeds of "
                          f"variants.{var}.point x 100, unsigned (SaT minus "
                          "the two-model system)", topic))
+    single_rels = [_final_compare_rel(s) for s in seeds]
+    single_vs = [_read_json(root / r)["variants"] for r in single_rels]
+    for word, var in (("Clean", "clean"), ("Corr", corr)):
+        m = statistics.mean(100.0 * d[var]["point"] for d in single_vs)
+        if m >= 0:
+            raise ValueError("pair: the single student is not below SaT")
+        out.append(Macro(f"Test{word}DiffMeanAbs", fmt_fixed(abs(m)),
+                         str(single_rels[0]), f"mean over the seeds of "
+                         f"variants.{var}.point x 100, unsigned (SaT minus "
+                         "the single student)", topic))
+    gains = [100.0 * d["variants"]["clean"]["point"] for d in stu_docs]
+    if min(gains) <= 0:
+        raise ValueError("pair: no clean gain over the single student")
+    out += [
+        Macro("PairCleanGainMin", fmt_fixed(min(gains)), usrc,
+              "min over the seeds of variants.clean.point x 100 (two-model "
+              "system minus the single student), unsigned", topic),
+        Macro("PairCleanGainMax", fmt_fixed(max(gains)), usrc,
+              "max of the same", topic),
+    ]
     i8_rel = Path("results/phase1/g1/p2-hash-t3l-s0-int8__vs__"
                   "p2-hash-t3l-s0.json")
     if (root / i8_rel).is_file():

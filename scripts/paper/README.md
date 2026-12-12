@@ -126,6 +126,37 @@ contain a single number that differs from the committed result files.**
     difference and the macro row; unlike the other tables it always reads
     the two committed compare files named in its own config entry, so it
     is identical from either control file.
+  - **Tables of the rewritten paper** (12 December; final control file
+    only). They report the two-model system (two students behind the
+    router; `final-cleanonly48k`, three seeds) next to the single student:
+    - **systems** (main text, full width): the SaT rows, then one row per
+      system of ours: seed mean and standard deviation of the macro F1,
+      the mean of the seeds' paired differences to the SaT reference with
+      the lowest and the highest bound of the seeds' CIs, throughput on
+      one thread and on all cores, and the size of the model files (the
+      sum over the models of a routed system). A group may name its own
+      `timing_dir` (a system timed in a later session); its throughput
+      cells carry a dagger.
+    - **seeds** (appendix): every seed of every system with its paired
+      difference to the SaT reference and, where the group names `versus`
+      files, to another system of ours, each with its CI.
+    - **frontier_single**, **frontier_pair** (appendix): every tool of the
+      gate files and every SaT configuration against one system of ours,
+      sorted by speed, with a row at our system's own speed. Per kind of
+      text: the system's own F1, the range of the paired differences over
+      the seeds, and the CI bound nearest zero (`incl. 0` if an interval
+      contains zero). The tool list, labels and timing ids come from the
+      figure entry named by `tools_from_figure`.
+    - **specialists** (appendix, development data): per training
+      configuration the checkpoint's step (`best.step` of its export) and
+      the macro F1 at the best threshold for each kind of text (`argmax`
+      of its threshold sweep under `results/punct/sweeps/`).
+    - **perlang** and **secondary** take further systems under `extra`
+      (label, the seeds' system ids), and **secondary** the tweet variants
+      under `tweets.variants`; a **speed** row may name its own
+      `timing_dir`. The tables **main** and **tools** are still generated
+      (macros read `tables.tools.labels`), but the paper no longer inputs
+      them.
 - **`make_figures.py`** — the speed-accuracy figure
   (`paper/figures/speed_accuracy.pdf` + a JSON sidecar with every plotted
   value): two side-by-side panels (clean, corrupted), x = end-to-end
@@ -139,6 +170,22 @@ contain a single number that differs from the committed result files.**
   (219.08 pt); constrained layout keeps every text element clear of every
   other and the ticks inside the axis ranges; Type 42 fonts embedded, fixed
   PDF metadata — byte-deterministic, so the checker can compare it exactly.
+  A second instance of the Pareto figure, **pareto_pair**
+  (`pareto_pair_clean.pdf`, `pareto_pair_corrupted.pdf`), is the rewritten
+  paper's main figure: the same plot with the two-model system as the
+  subject (`subject`: its system id and its timing record, which lies in
+  the later timing session's directory) and the single student as a
+  system of ours (`ours`: the pair-vs-student compare file and the
+  student's timing record of the same session).
+- **`make_numbers.py` `pair_macros`** — the macros of the two-model system
+  next to the single student: speed ratios chained through the session
+  that timed both (the single student's throughput in the first session
+  times the within-session ratio), the router's decisions on the test
+  files (`routed.chosen_model` of the committed cells), the
+  short-sequence test sets, which systems are more accurate, and the
+  development sweeps behind the clean-text student. Tests:
+  `tests/test_paper_pair_macros.py` recomputes each quoted value from the
+  committed files.
 - **`check_numbers.py`** — CI gate; exit 0 only if all of these pass:
   1. regenerating `numbers.tex` into a temporary file reproduces the
      committed `paper/numbers.tex` byte for byte;

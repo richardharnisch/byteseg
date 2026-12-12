@@ -16,10 +16,10 @@ punctuation.}
 \end{figure*}
 
 \paragraph{Against the teacher.}
-The pair is \RoutedSatCleanDiffMean{} points from sat-3l-sm on clean
-text and \RoutedSatCorrDiffMean{} on unpunctuated text; the general
-student alone is \TestCleanDiffMean{} and \TestCorrDiffMean{}
-(Table~\ref{tab:systems}). Every interval lies far below the
+The pair is \RoutedSatCleanDiffMeanAbs{} points below sat-3l-sm on clean
+text and \RoutedSatCorrDiffMeanAbs{} below on unpunctuated text, the
+general student alone \TestCleanDiffMeanAbs{} and
+\TestCorrDiffMeanAbs{} (Table~\ref{tab:systems}). Every interval lies far below the
 non-inferiority margins of half a point and one point that we had set.
 The pair is \PairSpeedupOne{} times as fast as sat-3l-sm with 8-bit
 weights on one thread and \PairSpeedupFour{} times on four. Without
@@ -29,9 +29,9 @@ substitute for SaT where boundaries matter.
 
 \paragraph{Against the other systems.}
 Figure~\ref{fig:frontier} places each system by its speed and its F1
-difference to the pair (numbers in Table~\ref{tab:frontier-pair}).
-\RoutedFasterCount{} tools are faster. On clean text the pair leads the
-four closest of them, Punkt, spaCy's senter, anySeg and razdel, by
+difference to the pair (numbers in Table~\ref{tab:frontier-pair}). Of
+the tools, \RoutedFasterCount{} are faster. On clean text the pair leads
+the four closest of them, Punkt, spaCy's senter, anySeg and razdel, by
 \RoutedFourLeadMin{} to \RoutedFourLeadMax{} points over the seeds, with
 every interval at or above \RoutedFourCiLowMin{}, and the other
 \RoutedOtherCount{} by at least \RoutedOtherLeadMin{}. On unpunctuated
@@ -57,17 +57,16 @@ sat-1l-sm, which is \PairSpeedupOverOneL{} times slower, by
 The general student alone is not on this frontier for clean text:
 \ParetoCleanDominatorsNames{} are faster and more accurate on their
 languages, by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{} points
-(Table~\ref{tab:frontier-single}). The pair gains
-\RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{} points on clean
-text over the general student of the same seed, for twice the memory and
-\RouterCostPctOne\% less speed. On unpunctuated text the pair is the
-general student at a threshold chosen for that text alone, wherever the
-router sends the input there. In the two seeds whose released threshold
-differs from it, the pair gains \PairVsSingleCorrOtherMin{} and
-\PairVsSingleCorrOtherMax{} points. In the third the thresholds
-coincide, and the pair differs from the general student only on the
-\RouteSameThrDiffCells{} test files that the router sent to the
-clean-text student, which cost \PairVsSingleCorrSameThrAbs{} points
+(Table~\ref{tab:frontier-single}). The pair gains \PairCleanGainMin{} to
+\PairCleanGainMax{} points on clean text over the general student of the
+same seed, for twice the memory and \RouterCostPctOne\% less speed. On
+unpunctuated text the pair runs the general student itself, at a
+threshold chosen for that text alone instead of one chosen for both
+kinds. In two seeds the two thresholds differ, and the pair gains
+\PairVsSingleCorrOtherMin{} and \PairVsSingleCorrOtherMax{} points. In
+the third they coincide, and the pair differs from the general student
+only on the \RouteSameThrDiffCells{} test files that the router sent to
+the clean-text student, which cost \PairVsSingleCorrSameThrAbs{} points
 (Table~\ref{tab:seeds}).
 There the general student is both faster and more accurate than the
 pair; our frontier statement does not count it (\S\ref{sec:setup}). The router sends \RouteMisroutedMin{} or
@@ -75,9 +74,9 @@ pair; our frontier statement does not count it (\S\ref{sec:setup}). The router s
 model of the other kind (Appendix~\ref{app:router}).
 
 \paragraph{Short and informal inputs.}
-The router and the thresholds were tuned on whole documents
-(Table~\ref{tab:secondary}). When every pair of adjacent sentences is
-segmented on its own, the pair is
+The router and the thresholds were tuned on whole documents;
+Table~\ref{tab:secondary} has other inputs. When every pair of adjacent
+sentences is segmented on its own, the pair is
 \SecPairsCleanDiffMin{} to \SecPairsCleanDiffMax{} points above the
 general student on clean text. On unpunctuated text it is
 \SecPairsCorrOtherMaxAbs{} to \SecPairsCorrOtherMinAbs{} points below

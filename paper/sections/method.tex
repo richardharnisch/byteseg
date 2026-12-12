@@ -13,10 +13,10 @@ width $w$ and added to the byte embedding. A lookup needs no
 multiplications, so the table adds only $d_h w$ multiply-accumulates per
 byte while holding most of the parameters: with orders \HashOrders{},
 $B=2^{\HashBucketsLog}$ and $d_h=\HashDim{}$ it takes \HashTableMB{}\,MB
-of a \ModelMB{}\,MB model. \RecipeBlocks{} residual blocks follow, each
-a convolution of kernel width three whose dilation doubles from block to
-block, for a receptive field of \RecipeRf{} bytes, and a pointwise
-classifier gives one boundary logit per byte. With $d=\RecipeDim{}$ and
+of a \ModelMB{}\,MB model. Then come \RecipeBlocks{} residual blocks,
+each a convolution of kernel width three whose dilation doubles from
+block to block, for a receptive field of \RecipeRf{} bytes, and a
+pointwise classifier that gives one boundary logit per byte. With $d=\RecipeDim{}$ and
 $w=\RecipeWidth{}$ the network costs \RecipeMacs{} multiply-accumulates
 per byte.
 
