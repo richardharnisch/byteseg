@@ -2153,8 +2153,13 @@ def frontier_rows(cfg: dict, inputs: Inputs, config: dict) -> tuple:
                          "subject of the frontier table")
     sub_cps = _cps(sub_t, "the subject's timing")
     out = []
+    # 'tools' (optional): the tools of the figure's list to compare with
+    # (default: all of them)
+    wanted = cfg.get("tools")
     for trow in fig["tools"]:
         sid = trow["system"]
+        if wanted is not None and sid not in wanted:
+            continue
         per_seed = []
         for g, gname in zip(gates, cfg["gate_files"]):
             if sid not in g["rows"]:

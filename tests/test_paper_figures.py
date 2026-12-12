@@ -295,3 +295,66 @@ def test_real_pareto_layout():
     finally:
         for fig, _s in built.values():
             make_figures.plt.close(fig)
+
+
+def test_pareto_pair_fixture(tmp_path):
+    """The second Pareto instance plots every system against the
+    two-model system: its own output files, the subject's throughput from
+    the later timing session, the single student as a system of ours
+    (from the pair-vs-student compare file, sign flipped) and the tools
+    from the pair's own gate file."""
+    config = build_final_fixture(tmp_path)
+    entries = make_figures.generate_pareto(config, tmp_path,
+                                           tmp_path / "figures",
+                                           "pareto_pair")
+    assert [e["path"] for e in entries] == [
+        "paper/figures/pareto_pair_corrupted.pdf",
+        "paper/figures/pareto_pair_clean.pdf"]
+    side = json.loads((tmp_path / "figures" / "pareto_pair_clean.json")
+                      .read_text(encoding="utf-8"))
+    fig_cfg = config["figures"]["pareto_pair"]
+    assert side["figure"] == "pareto_pair_clean"
+    assert side["student"]["system"] == fig_cfg["subject"]["system"]
+    assert side["student"]["chars_per_s"] == 99000.0
+    ours = [p for p in side["points"] if p["group"] == "ours"]
+    assert len(ours) == 1 and ours[0]["chars_per_s"] == 101000.0
+    # the pair is 3 points above the single student on clean text
+    assert ours[0]["diff"] == pytest.approx(-3.0, abs=1e-3)
+    punkt = next(p for p in side["points"] if p["label"] == "Punkt")
+    # Punkt minus the pair, seed 0: -(0.10 + 0.03)
+    assert punkt["diff"] == pytest.approx(-13.0, abs=1e-3)
+    # the single student is faster than the pair in this session and is
+    # listed among the faster systems, not above zero
+    assert "General student" in side["region"]["faster"]
+    assert "General student" not in side["region"][
+        "faster_and_more_accurate"]
+
+
+def test_real_pareto_pair_layout():
+    """The paper's main figure on the committed result files: no text
+    overlaps, every annotation inside the axes, no configured system
+    missing, and on both panels no system is faster and more accurate
+    than the two-model system (released seed)."""
+    config = mt.load_config(REPO / "paper" / "tables_config_final.json")[
+        "config"]
+    built = make_figures.build_pareto(config, REPO, "pareto_pair")
+    try:
+        for key, (fig, sidecar) in built.items():
+            boxes = _text_boxes(fig)
+            for i in range(len(boxes)):
+                for j in range(i + 1, len(boxes)):
+                    assert not boxes[i][1].overlaps(boxes[j][1]), (
+                        f"{key}: {boxes[i][0]!r} overlaps {boxes[j][0]!r}")
+            ax = fig.axes[0]
+            axbox = ax.get_window_extent()
+            for ann in ax.texts:
+                b = ann.get_window_extent()
+                assert axbox.x0 <= b.x0 and b.x1 <= axbox.x1 and \
+                    axbox.y0 <= b.y0 and b.y1 <= axbox.y1, (
+                        f"{key}: {ann.get_text()!r} leaves the axes")
+            assert sidecar["missing"] == []
+            assert sidecar["region"]["student_on_frontier"]
+            assert len(sidecar["points"]) == 19    # 14 tools, 4 SaT, 1 ours
+    finally:
+        for fig, _s in built.values():
+            make_figures.plt.close(fig)

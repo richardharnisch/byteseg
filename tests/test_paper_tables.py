@@ -650,7 +650,162 @@ def build_final_fixture(tmp_path: Path):
                         ours={("de", "ud"): 0.6438}, macro_ours=0.6438,
                         released={("de", "ud"): 0.6267},
                         macro_released=0.6267, macro_delta=0.0171)
+    write_pair_fixture(root, config, stu, sat_clean, sat_corr)
     return config
+
+
+# The two-model system ("the pair") of the rewritten paper: every cell is
+# the single student's plus PAIR_CLEAN / PAIR_CORR, so each expected value
+# below is plain arithmetic on the tables above.
+PAIR_CLEAN, PAIR_CORR = 0.03, 0.01
+PAIR_SECONDARY = 0.05                 # the pair's secondary cells: + 0.05
+TWEETS_CLEAN = 0.10                   # the clean tweet files: + 0.10
+PAIR_CPS = {"pair_t1": 99000.0, "pair_t4": 198000.0,
+            "stu_t1": 101000.0, "stu_t4": 202000.0}
+SPECIALIST_STEP0 = 1000               # row i: step 1000 * (i + 1)
+
+
+def write_pair_fixture(root: Path, config: dict, stu: list,
+                       sat_clean: float, sat_corr: float) -> None:
+    """Everything the tables systems, seeds, frontier_single,
+    frontier_pair and specialists, the extra columns of perlang and
+    secondary and the figure pareto_pair read, in the real writers'
+    formats: the routed systems' cells and compare files (against every
+    SaT row and against the single student of the same seed), their
+    tools-gate files, the records of the later timing session, the
+    secondary cells and the threshold sweeps with their exports."""
+    tables = config["tables"]
+    pair = tables["perlang"]["extra"][0]["systems"]
+    assert len(pair) == len(stu) and all(
+        s.startswith(f"routed:{root}/") for s in pair)
+    cells = root / "results/final/test"
+    compare = root / "results/final/compare"
+    for k, system in enumerate(pair):
+        for lang in LANGS3:
+            for ds in DATASETS:
+                write_eval_cell(cells, system, lang, ds, "clean",
+                                STU_CLEAN[lang][ds] + PAIR_CLEAN
+                                + SEED_STEP * k)
+                write_eval_cell(cells, system, lang, ds, "corrupted",
+                                STU_CORR[lang][ds] + PAIR_CORR
+                                + SEED_STEP * k)
+
+    def macros(k: int, is_pair: bool) -> dict:
+        return {"clean": _macro(STU_CLEAN, LANGS3, SEED_STEP, k)
+                + (PAIR_CLEAN if is_pair else 0.0),
+                "corrupted": _macro(STU_CORR, LANGS3, SEED_STEP, k)
+                + (PAIR_CORR if is_pair else 0.0)}
+
+    sat_macros = {"clean": sat_clean, "corrupted": sat_corr}
+    # against the SaT reference (the systems and seeds tables) and against
+    # the single student of the same seed (the seeds table's last columns)
+    for group in tables["systems"]["groups"]:
+        is_pair = "timing_dir" in group
+        for k, name in enumerate(group["seeds"]):
+            if not (compare / name).exists():
+                write_compare(compare, name, (pair if is_pair else stu)[k],
+                              SAT, LANGS3, DATASETS, macros(k, is_pair),
+                              sat_macros)
+    for group in tables["seeds"]["groups"]:
+        for k, name in enumerate(group.get("versus") or []):
+            write_compare(compare, name, pair[k], stu[k], LANGS3, DATASETS,
+                          macros(k, True), macros(k, False))
+    # against every SaT row, every seed (the frontier tables); every SaT
+    # row shares one cell table, so the difference equals the reference's
+    for tname, systems, is_pair in (("frontier_single", stu, False),
+                                    ("frontier_pair", pair, True)):
+        for row in tables[tname]["sat"]:
+            for k, name in enumerate(row["compare"]):
+                if not (compare / name).exists():
+                    write_compare(compare, name, systems[k], row["system"],
+                                  LANGS3, DATASETS, macros(k, is_pair),
+                                  sat_macros)
+        # the fixture's gates hold three of the tools the figure names
+        tables[tname]["tools"] = list(GATE_TOOLS)
+    # the pair's tools-gate files: the single student's rows, every point
+    # and bound shifted by the pair's offset
+    gate_dir = root / "results/final/compare/tools"
+    for k, system in enumerate(pair):
+        rows = []
+        for tool, (langs, macro_b, points) in GATE_TOOLS.items():
+            rows.append({
+                "tool": tool, "langs": langs,
+                "clean": {"macro_a": 0.80 + PAIR_CLEAN, "macro_b": macro_b,
+                          "point": points[k][0] + PAIR_CLEAN,
+                          "ci_low": points[k][1] + PAIR_CLEAN,
+                          "ci_high": points[k][0] + 0.03 + PAIR_CLEAN},
+                "corrupted": {"macro_a": 0.30 + PAIR_CORR,
+                              "macro_b": round(macro_b - 0.5, 2),
+                              "point": 0.30 + PAIR_CORR - (macro_b - 0.5),
+                              "ci_low": 0.29 + PAIR_CORR - (macro_b - 0.5),
+                              "ci_high": 0.31 + PAIR_CORR
+                              - (macro_b - 0.5)}})
+        write_tools_gate(gate_dir, tables["frontier_pair"]["gate_files"][k],
+                         student=system, tag=f"final-cleanonly48k-s{k}",
+                         rows=rows, langs_requested=LANGS3)
+    # the later timing session: the pair (two model files) and the single
+    # student, throughput and latency
+    punct = root / tables["frontier_pair"]["timing_dir"]
+    pair_group = tables["systems"]["groups"][1]
+    for key, cps_key, th in (("timing_t1", "pair_t1", 1),
+                             ("timing_t4", "pair_t4", 4)):
+        path = write_timing(punct, pair_group[key], PAIR_CPS[cps_key],
+                            kind="routed", batch=None, threads=th)
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["model_info"] = {"type": "routed", "models": {
+            "clean": {"onnx_size_mb": 67.9},
+            "unpunct": {"onnx_size_mb": 67.9}}, "load_s": 1.2}
+        write_json(path, doc)
+    write_timing(punct, "bytestudent__p2-hash-t3l-s0__fp32__t1",
+                 PAIR_CPS["stu_t1"], kind="bytestudent", batch=None,
+                 onnx_size_mb=67.9, load_s=1.0)
+    write_timing(punct, "bytestudent__p2-hash-t3l-s0__fp32__t4",
+                 PAIR_CPS["stu_t4"], kind="bytestudent", batch=None,
+                 threads=4)
+    for srow in tables["speed"]["systems"]:
+        tid = srow.get("latency")
+        if srow.get("timing_dir") and tid:
+            write_timing(root / srow["timing_dir"], tid, 0.0,
+                         kind="bytestudent", batch=None,
+                         latency={"prefix100": 1.6, "prefix1000": 6.1})
+    # the secondary cells of the pair, and the clean tweet files of every
+    # system (the table names both tweet variants)
+    secondary = root / "results/final/secondary/test"
+    for k, system in enumerate(pair):
+        step = PAIR_SECONDARY + SEED_STEP * k
+        for lang, f1 in SEPP_SAT.items():
+            write_secondary_cell(
+                secondary, system, "sepp", lang, "sepp", "surprise_test",
+                {"official_f1": f1 - 0.02 + step})
+        for lang, f1 in TWEETS_SAT.items():
+            write_secondary_cell(
+                secondary, system, "tweets", lang, "short-sequences",
+                "corrupted", {"f1": f1 - 0.02 + step})
+        for lang in LANGS3:
+            for ds in DATASETS:
+                for variant in ("clean", "corrupted"):
+                    write_secondary_cell(
+                        secondary, system, "pairs", lang, ds, variant,
+                        {"u": PAIRS_SAT_U - 0.10 + step})
+    for system, step in [(SAT, 0.0)] + \
+            [(s, SEED_STEP * k) for k, s in enumerate(stu)] + \
+            [(s, PAIR_SECONDARY + SEED_STEP * k)
+             for k, s in enumerate(pair)]:
+        for lang, f1 in TWEETS_SAT.items():
+            write_secondary_cell(
+                secondary, system, "tweets", lang, "short-sequences",
+                "clean", {"f1": f1 - 0.02 + TWEETS_CLEAN + step})
+    # the development sweeps behind the clean-text student and the
+    # exports that record each checkpoint's step
+    for i, row in enumerate(tables["specialists"]["rows"]):
+        write_json(root / row["sweep"], {
+            "split": "dev", "langs": list(LANGS3), "exported_threshold": 0.5,
+            "argmax": {"clean": {"threshold": 0.3,
+                                 "macro": 0.80 + i / 100},
+                       "sacrene": {"threshold": 0.05,
+                                   "macro": 0.20 + i / 100}}})
+        write_json(root / row["export"],
+                   {"best": {"step": SPECIALIST_STEP0 * (i + 1)}})
 
 
 # ---------------------------------------------------------------- the tests
@@ -668,7 +823,8 @@ def test_final_config_fixture_tree(tmp_path):
     # every configured table, in TABLE_NAMES order
     assert [e["table"] for e in entries] == [
         "main", "tools", "speed", "perlang", "secondary", "ablations",
-        "repro"]
+        "repro", "systems", "seeds", "frontier_single", "frontier_pair",
+        "specialists"]
     # --check-inputs on the complete fixture exits 0
     assert mt.check_inputs(config, tmp_path) == 0
 
@@ -760,19 +916,22 @@ def test_final_config_fixture_tree(tmp_path):
     # ---- the speed table --------------------------------------------------
     tex = (out / "speed.tex").read_text(encoding="utf-8")
     # the second column is the int8 student (a speed-table-only row)
-    assert "chars/s (1 thread) & 100{,}000 & 33{,}333 & 2{,}000 & " \
+    # the first two columns are the pair and the single student in the
+    # later timing session (their own timing directory)
+    assert "chars/s (1 thread) & 99{,}000 & 101{,}000 & 100{,}000 & 33{,}333 & 2{,}000 & " \
         "10{,}000 & 30{,}000 & 5{,}000 & 500 \\\\" in tex
-    assert "chars/s (4 threads) & 200{,}000 & 133{,}332 & 4{,}000 & " \
+    assert "chars/s (4 threads) & 198{,}000 & 202{,}000 & 200{,}000 & 133{,}332 & 4{,}000 & " \
         "20{,}000 & 60{,}000 & 8{,}000 & -- \\\\" in tex
-    assert "Latency 100 chars (ms) & 1.5 & 4.0 & -- & 5.5 & -- & -- & -- " \
+    assert "Latency 100 chars (ms) & 1.6 & 1.6 & 1.5 & 4.0 & -- & 5.5 & -- & -- & -- " \
         "\\\\" in tex
-    assert "Latency 1{,}000 chars (ms) & 6.0 & 20.0 & -- & 46.3 & -- & -- & " \
+    assert "Latency 1{,}000 chars (ms) & 6.1 & 6.1 & 6.0 & 20.0 & -- & 46.3 & -- & -- & " \
         "-- \\\\" in tex
     # model size drops the trailing zero (fmt_float, as in the committed
     # preview table: 200, 215), the student's 67.9 keeps its decimal
-    assert "Model size (MB) & 67.9 & 100 & 100 & 100 & 100 & 100 & " \
+    # the pair's size is the sum of its two model files
+    assert "Model size (MB) & 135.8 & 67.9 & 67.9 & 100 & 100 & 100 & 100 & 100 & " \
         "100 \\\\" in tex
-    assert "Batch & -- & -- & 32 & 32 & 32 & 32 & 32 \\\\" in tex
+    assert "Batch & -- & -- & -- & -- & 32 & 32 & 32 & 32 & 32 \\\\" in tex
     # the tools block: the first half of the list down the left column,
     # the second half down the right, two label/value pairs per row
     assert "anySeg & 500{,}000 & Segtok & 300{,}000 \\\\" in tex
@@ -782,9 +941,12 @@ def test_final_config_fixture_tree(tmp_path):
     # ---- the per-language table -------------------------------------------
     tex = (out / "perlang.tex").read_text(encoding="utf-8")
     block = tex.index("Languages without spaces")
-    assert "en & 81.00 & 78.00 & 51.00 & 33.00 \\\\" in tex
-    assert "ru & 51.00 & 48.00 & 21.00 & 13.00 \\\\" in tex
-    assert "zh & 80.00 & 42.00 & 40.00 & 32.00 \\\\" in tex[block:]
+    # per kind of text: SaT, the single student, the pair (the student's
+    # cell + 0.03 clean / + 0.01 unpunctuated)
+    assert "en & 81.00 & 78.00 & 81.00 & 51.00 & 33.00 & 34.00 \\\\" in tex
+    assert "ru & 51.00 & 48.00 & 51.00 & 21.00 & 13.00 & 14.00 \\\\" in tex
+    assert "zh & 80.00 & 42.00 & 45.00 & 40.00 & 32.00 & 33.00 \\\\" \
+        in tex[block:]
     assert "zh &" not in tex[:block]           # the no-space block only
 
     # ---- the secondary table ----------------------------------------------
@@ -793,14 +955,17 @@ def test_final_config_fixture_tree(tmp_path):
     # + k * SEED_STEP, so the student column (the seed mean) shows the
     # offset value and the SaT column the offset value minus the offset
     tex = (out / "secondary.tex").read_text(encoding="utf-8")
-    assert "SEPP surprise test & en & 58.00 & 60.00 \\\\" in tex
-    assert "SEPP surprise test & it & 43.00 & 45.00 \\\\" in tex
-    assert "Tweets & sr & 68.00 & 70.00 \\\\" in tex
-    assert "Tweets & sl & 63.00 & 65.00 \\\\" in tex
-    for ds in DATASETS:
-        for variant in ("clean", "corrupted"):
-            assert (f"Sentence pairs (macro over languages) & {ds}/{variant}"
-                    f" & 80.00 & 82.00 \\\\") in tex
+    # the third system column is the pair: the student's value + 0.05;
+    # the clean tweet files are the unpunctuated ones + 0.10
+    assert "SEPP-NLG & en & 58.00 & 60.00 & 65.00 \\\\" in tex
+    assert "SEPP-NLG & it & 43.00 & 45.00 & 50.00 \\\\" in tex
+    assert "Tweets & sr, clean & 78.00 & 80.00 & 85.00 \\\\" in tex
+    assert "Tweets & sr, no punct. & 68.00 & 70.00 & 75.00 \\\\" in tex
+    assert "Tweets & sl, no punct. & 63.00 & 65.00 & 70.00 \\\\" in tex
+    for ds in ("UD", "OPUS-100", "Ersatz"):
+        for kind in ("clean", "no punct."):
+            assert (f"Sentence pairs & {ds}, {kind}"
+                    f" & 80.00 & 82.00 & 87.00 \\\\") in tex
 
     # ---- the ablations table -----------------------------------------------
     tex = (out / "ablations.tex").read_text(encoding="utf-8")
@@ -818,6 +983,85 @@ def test_final_config_fixture_tree(tmp_path):
             expected = (f"& {100*clean:.2f} & {100*corr:.2f} & "
                         f"${100*dclean:+.2f}$ & ${100*dcorr:+.2f}$ \\\\")
         assert expected in tex, (row["label"], expected)
+
+    # ---- the systems table (the paper's main table) -------------------------
+    # one row per system of ours: seed mean and sd, the mean of the seeds'
+    # paired differences with the lowest and the highest CI bound (each
+    # seed's CI is its point -/+ 0.01), throughput and model size
+    tex = (out / "systems.tex").read_text(encoding="utf-8")
+
+    def sd_cell(mean, sd):
+        return f"{100*mean:.2f}\\,{{\\scriptsize$\\pm${100*sd:.2f}}}"
+
+    def d_cell(points):
+        return (f"${100*sum(points)/3:+.2f}$\\,{{\\scriptsize$"
+                f"[{100*(min(points)-0.01):+.2f}, "
+                f"{100*(max(points)+0.01):+.2f}]$}}")
+
+    assert ("sat-3l-sm & 70.67 & 37.33 & -- & -- & 2{,}000 & 4{,}000 & 100 "
+            "\\\\") in tex
+    assert ("General student & " + sd_cell(clean_mean, clean_sd) + " & "
+            + sd_cell(corr_mean, corr_sd) + " & " + d_cell(d_clean) + " & "
+            + d_cell(d_corr) + " & 100{,}000 & 200{,}000 & 67.9 \\\\") in tex
+    pair_clean = [v + 0.03 for v in seed_clean]          # 0.57 0.59 0.61
+    pair_corr = [v + 0.01 for v in seed_corr]            # 0.25 0.27 0.29
+    pd_clean = [v - sat_clean_macro for v in pair_clean]
+    pd_corr = [v - sat_corr_macro for v in pair_corr]
+    assert ("Pair (two students, router) & "
+            + sd_cell(clean_mean + 0.03, clean_sd) + " & "
+            + sd_cell(corr_mean + 0.01, corr_sd) + " & " + d_cell(pd_clean)
+            + " & " + d_cell(pd_corr) + " & 99{,}000$^{\\dagger}$ & "
+            "198{,}000$^{\\dagger}$ & 135.8 \\\\") in tex
+    assert "dagger" in tex and "later session" in tex
+
+    # ---- the seeds table -------------------------------------------------------
+    tex = (out / "seeds.tex").read_text(encoding="utf-8")
+
+    def ci_cell(point):
+        return (f"${100*point:+.2f}$\\,{{\\scriptsize$[{100*(point-0.01):+.2f}, "
+                f"{100*(point+0.01):+.2f}]$}}")
+
+    for k in range(3):
+        assert (f" & {k} & {100*seed_clean[k]:.2f} & {100*seed_corr[k]:.2f} "
+                f"& {ci_cell(d_clean[k])} & {ci_cell(d_corr[k])} & -- & -- "
+                "\\\\") in tex
+        # the pair against the single student of the same seed: +3 / +1
+        assert (f" & {k} & {100*pair_clean[k]:.2f} & {100*pair_corr[k]:.2f} "
+                f"& {ci_cell(pd_clean[k])} & {ci_cell(pd_corr[k])} & "
+                f"{ci_cell(0.03)} & {ci_cell(0.01)} \\\\") in tex
+
+    # ---- the frontier tables ----------------------------------------------------
+    # sorted by speed with our system's own row where its speed falls; the
+    # difference is the range over the seeds; CI is the bound nearest zero
+    tex = (out / "frontier_pair.tex").read_text(encoding="utf-8")
+    # Punkt: clean points 0.10 0.11 0.12 (+0.03), lower bounds 0.05 0.06
+    # 0.07 (+0.03); unpunctuated 0.30 + 0.01 - 0.20, bound 0.29 + 0.01 - 0.20
+    assert ("Punkt & 2 & 900{,}000 & 70.00 & $+13.00$ to $+15.00$ & $+8.00$ "
+            "& 20.00 & $+11.00$ to $+11.00$ & $+10.00$ \\\\") in tex
+    # UDPipe: clean points +0.01 0.00 -0.01: an interval contains zero
+    assert ("UDPipe$^\\dagger$ & 3 & 60{,}000 & 50.00 & $-1.00$ to $+1.00$ "
+            "& incl.\\ 0 & ") in tex
+    # every SaT row is below zero in every seed: the highest upper bound
+    assert ("sat-1l-sm, 8-bit & 3 & 30{,}000 & 70.67 & "
+            f"${100*min(pd_clean):+.2f}$ to ${100*max(pd_clean):+.2f}$ & "
+            f"${100*(max(pd_clean)+0.01):+.2f}$ & 37.33 & ") in tex
+    assert tex.index("Blingfire &") < tex.index("Punkt &") < \
+        tex.index("\\emph{the pair} & & 99{,}000") < tex.index("UDPipe") < \
+        tex.index("sat-1l-sm, 8-bit &") < tex.index("sat-3l-sm, 8-bit &") < \
+        tex.index("sat-3l, 8-bit &") < tex.index("sat-3l-sm & 3 & 2{,}000")
+    tex = (out / "frontier_single.tex").read_text(encoding="utf-8")
+    # Blingfire: lower bounds 0.02 0.03 -0.01 -> an interval contains zero
+    assert ("Blingfire & 3 & 1{,}000{,}000 & 60.00 & $+4.00$ to $+6.00$ & "
+            "incl.\\ 0 & ") in tex
+    assert "\\emph{the general student} & & 100{,}000" in tex
+
+    # ---- the specialists table ---------------------------------------------------
+    tex = (out / "specialists.tex").read_text(encoding="utf-8")
+    labels = [r["label"] for r in config["tables"]["specialists"]["rows"]]
+    for i, label in enumerate(labels):
+        assert (f"{mt.tex_escape(label)} & {mt.fmt_int(1000 * (i + 1))} & "
+                f"{80 + i:.2f} & {20 + i:.2f} \\\\") in tex, label
+    assert "over 3 languages" in tex
 
     # ---- the repro table ----------------------------------------------------
     tex = (out / "repro.tex").read_text(encoding="utf-8")
@@ -975,7 +1219,7 @@ def test_partial_compare_needs_allow_partial(tmp_path):
     mt.generate_tables(config, tmp_path, tmp_path / "out3")
     abl = (tmp_path / "out3" / "ablations.tex").read_text(encoding="utf-8")
     assert "ablation$^{\\dagger}$" in abl
-    assert "partial comparison" in abl
+    assert "subset of the languages" in abl
     # a partial row's grid is a subset of the reference's: its difference
     # to the reference is not defined and prints as em dashes
     assert "ablation$^{\\dagger}$ & 80.00 & 20.00 & -- & -- \\\\" in abl
@@ -1032,8 +1276,7 @@ def test_ablations_row_pairwise_compare_file(tmp_path):
     assert ("plain (no pairwise file) & 83.00 & 30.00 & $-2.00$ & "
             "$-10.00$ \\\\") in tex
     # the caption explains which rows carry a confidence interval
-    assert "pairwise comparison against a reference student" in tex
-    assert "without a confidence interval" in tex
+    assert "difference without an interval" in tex
     # --check-inputs lists the pairwise file as a required input
     assert mt.check_inputs(config, tmp_path) == 0
     (abl_dir / "abl__vs__ref.json").unlink()
@@ -1605,6 +1848,25 @@ def test_real_repo_final_numbers():
     assert "106{,}628 & 15.5 & 225{,}340 & 17.9" in main
     tools = (REPO / "paper" / "tables" / "tools.tex").read_text("utf-8")
     assert "Punkt & 19 & 91.36 & $-0.97\\, [-1.20, -0.73]$" in tools
+    # the rewritten paper's tables (12 Dec): the two-model system, three
+    # seeds, 85.15 / 45.08, -6.32 and -20.25 against sat-3l-sm; Punkt
+    # +1.63 to +1.68 with the lowest CI bound +1.42 over 19 languages
+    systems = (REPO / "paper" / "tables" / "systems.tex").read_text("utf-8")
+    assert "sat-3l-sm & 91.47 & 65.33 & -- & -- & 2{,}675 &" in systems
+    assert "General student & 82.03\\,{\\scriptsize$\\pm$0.28} & 44.72" \
+        in systems
+    assert ("85.15\\,{\\scriptsize$\\pm$0.05} & 45.08\\,{\\scriptsize$\\pm$0.24}"
+            " & $-6.32$\\,{\\scriptsize$[-6.52, -6.12]$} & "
+            "$-20.25$\\,{\\scriptsize$[-20.83, -19.83]$} & "
+            "111{,}263$^{\\dagger}$ & 222{,}436$^{\\dagger}$ & 135.9") in systems
+    frontier = (REPO / "paper" / "tables" / "frontier_pair.tex").read_text(
+        "utf-8")
+    assert ("Punkt & 19 & 2{,}600{,}192 & 91.36 & $+1.63$ to $+1.68$ & "
+            "$+1.42$ & 0.30 &") in frontier
+    assert ("NNSplit & 9 & 47{,}826 & 86.12 & $+6.40$ to $+6.50$ & $+6.02$ "
+            "& 50.84 & $-7.11$ to $-6.78$ & $-6.17$") in frontier
+    seeds = (REPO / "paper" / "tables" / "seeds.tex").read_text("utf-8")
+    assert "$-0.19$\\,{\\scriptsize$[-0.20, -0.18]$}" in seeds
 
 
 def test_real_repo_inputs_no_synthetic():
