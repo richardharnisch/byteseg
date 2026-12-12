@@ -221,10 +221,11 @@ at least \RouterUpperMinPct{}\% of its cased letters, or sentence-final
 punctuation (a fixed set of marks across scripts, listed in the released
 \texttt{routed.json}) at least \RouterCutoffPct{}\% of its non-whitespace
 characters, the clean-text student segments it, and the student
-otherwise; empty input goes to the clean-text student. Both settings
-maximize the mean of the routed clean and unpunctuated development
-macros on a grid; the cutoff is chosen per seed (\RouterCutoffPct{}\% for
-the released seed; one seed's lies at the top of the grid).
+otherwise; input without non-whitespace characters goes to the
+clean-text student. Both settings maximize the mean of the routed clean
+and unpunctuated development macros over a small search set; the cutoff
+is chosen per seed (\RouterCutoffPct{}\% for the released seed; one
+seed's cutoff lies at the top of the searched range).
 
 \paragraph{Selection on development data.}
 The pass rule was fixed before any candidate was trained; how to choose
@@ -239,10 +240,11 @@ over the seeds had to be at least one point. Of three candidates (mixed
 clean and lowercased views, a deeper and narrower network, clean views
 only), the last two passed, and the clean-only one had the higher routed
 clean macro.
-Over its three seeds it led the \RoutedDevToolsCount{} faster tools by at
-least \RoutedDevLeadMin{} points (lowest CI bound \RoutedDevCiLowMin{};
-mean leads at least \RoutedDevMeanLeadMin{}), and without punctuation its
-difference to the student was at least \RoutedDevSacMin{} points.
+Over its three seeds its smallest lead over the \RoutedDevToolsCount{}
+faster tools was \RoutedDevLeadMin{} points (lowest CI bound
+\RoutedDevCiLowMin{}; smallest mean lead \RoutedDevMeanLeadMin{}), and
+without punctuation its smallest difference to the student was
+\RoutedDevSacMin{} points.
 
 \paragraph{Test results.}
 Each seed ran on the test sets once. In every seed the pair leads all

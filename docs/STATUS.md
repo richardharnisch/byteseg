@@ -81,7 +81,12 @@ reproduction is not reproducible (D44).
   - The title is unchanged; a new title is proposed in
     `OWNER_ACTION_NEEDED.md`.
 - **Reviews:** two independent reviews (GLM-5.3, Mistral Large 4,
-  through Vibe) on an export of `3663495f`.
+  through Vibe) on an export of `3663495f`:
+  - Round r5: GLM accept with minor revisions (three majors, fixed in
+    `aafc5a6c`); Mistral accept, no majors.
+  - Confirmation round r6, on `aafc5a6c`: every r5 issue resolved, no new
+    major issue; the minor wording issues are fixed.
+  - Filed under `docs/reviews/paper/2026-12-12_P5_*` and `_P6_*`.
 
 ### D50 (11 Dec, 23:59): the final routed configuration, recorded before test
 - **The configuration:** `results/punct/final_config.json`, name
@@ -802,7 +807,7 @@ choices use dev data. Outcome D13.
 
 ## Spend
 
-Vibe (Mistral) allowance spend for December 2026: USD 142.02, under the
+Vibe (Mistral) allowance spend for December 2026: USD 143.07, under the
 monthly cap of USD 200 (stop rule: no new runs at the cap; ask the owner).
 The total is the sum of the runs' `export.json` costs. The 12 December
 runs:
@@ -810,3 +815,5 @@ runs:
   USD 0.001.
 - Reviews of the routed-pair additions: r5glm USD 0.60 and r5mistral
   USD 0.34, filed as `docs/reviews/paper/2026-12-12_P5_routed_*.md`.
+- The confirmation round: r6glm USD 0.70 and r6mistral USD 0.35, filed
+  as `docs/reviews/paper/2026-12-12_P6_routed_confirm_*.md`.

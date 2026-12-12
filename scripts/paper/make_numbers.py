@@ -905,6 +905,10 @@ def routed_macros(root: Path) -> list[Macro]:
         Macro("RoutedFourLeadMax",
               fmt_signed(max(over("clean", "point", named))), gsrc,
               "max of the same" + also, topic),
+        Macro("RoutedFourCiLowMin",
+              fmt_signed(min(over("clean", "ci_low", named))), gsrc,
+              "min over Punkt, senter, anySeg, razdel and the seeds of "
+              "clean.ci_low x 100" + also, topic),
     ]
     others = [t for t in faster if t not in named]
     if others:

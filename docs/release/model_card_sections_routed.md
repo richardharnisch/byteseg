@@ -62,9 +62,9 @@ text, each tool is compared on the languages it supports:
 | Punkt | 19 | +1.67 [+1.45, +1.88] |
 | spaCy senter | 7 | +1.80 [+1.46, +2.15] |
 | razdel | 1 | +2.33 [+0.99, +3.77] |
-| the other five | 55 to 81 | at least +14.1 |
+| the other five | 55 to 81 | at least +14.0 |
 
-Without punctuation, every faster tool trails by at least 35.9 points.
+Without punctuation, every faster tool trails by at least 35.8 points.
 The more accurate systems are all slower: SaT and nnsplit.
 
 Speed, end to end, on an Intel Core i7-1195G7

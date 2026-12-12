@@ -131,6 +131,7 @@ def test_three_seeds_values(tmp_path):
     # over the four named tools: anySeg seed 2 -0.20 .. razdel seed 0 +6.00
     assert v["RoutedFourLeadMin"] == "$-$0.20"
     assert v["RoutedFourLeadMax"] == "$+$6.00"
+    assert v["RoutedFourCiLowMin"] == "$-$1.10"
     assert "RoutedOtherLeadMin" not in v   # no other faster tool here
     assert v["RoutedPunktLeadMin"] == "$+$1.30"
     assert v["RoutedPunktLeadMax"] == "$+$1.50"

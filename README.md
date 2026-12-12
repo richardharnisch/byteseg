@@ -75,7 +75,7 @@ seed (`docs/TEST_ACCESS.md` A14). Test results over three seeds
   | anySeg | 2 | +3.00 to +3.13 | +2.31 |
   | razdel | 1 | +2.17 to +2.42 | +0.83 |
 
-- Without punctuation, every faster tool trails by at least 35.9 points.
+- Without punctuation, every faster tool trails by at least 35.8 points.
 - Against the student alone it gains +2.92 to +3.45 on clean text, and
   differs by −0.19 to +0.77 without punctuation. The −0.19 (seed 1) is
   a small but significant loss.
