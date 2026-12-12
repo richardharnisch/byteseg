@@ -52,6 +52,19 @@ the January 2027 cycle; submit. The paper stays anonymous.
   public release would be a fresh export of the tree.
 - **The ARR checklist** (`docs/ARR_CHECKLIST.md`): read the draft answers
   and the remaining `TODO` items.
+- **Title (proposal; the current one stays until you decide).** The
+  routed pair (D45 to D51) puts the paper's system on the frontier with
+  and without punctuation, in every seed. Details are in
+  `docs/STATUS.md` D51 and paper Appendix G.
+  - Current title: "A Byte-Level Sentence Segmenter on the
+    Speed-Accuracy Frontier for Text without Punctuation".
+  - Proposal: "Byte-Level Sentence Segmenters on the Speed-Accuracy
+    Frontier with and without Punctuation".
+  - The current title is still true: the single student is on the
+    frontier without punctuation. It does not name the clean-text
+    result, which the abstract now reports. Change `paper/main.tex`
+    (`\title`) and the README's first paragraph if you prefer the
+    proposal.
 
 ## 3. Optional
 
