@@ -330,6 +330,64 @@
 \newcommand{\UseCorrPrecision}{45.58} % results/final/test: precision of the seed-0 corrupted cells: per-language mean over the datasets present, macro over the languages, x 100
 \newcommand{\UseCorrRecall}{46.86} % results/final/test: recall of the seed-0 corrupted cells: per-language mean over the datasets present, macro over the languages, x 100
 
+% --- Routed system (test, D45-D49) ---------------------------------------
+\newcommand{\RoutedFasterCount}{9} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: tools of figures.pareto whose timing_d31 1-thread chars_per_s_median exceeds the routed system's (results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json)
+\newcommand{\RoutedFasterMinRatio}{2.1} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: min over the faster tools of their timing_d31 chars_per_s_median / the routed system's (timing_punct), rounded to one decimal
+\newcommand{\RoutedSlowerMaxRatio}{0.73} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: max over the slower tools and SaT rows of figures.pareto of their timing_d31 chars_per_s_median / the routed system's (timing_punct)
+\newcommand{\RoutedSeedsCleanFrontier}{3} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: seeds in which every faster tool has clean.point >= 0 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedSeedsCorrFrontier}{3} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: seeds in which every faster tool has corrupted.point >= 0 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedCleanLeadMin}{$+$1.63} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the faster tools and the seeds of rows[tool].clean.point x 100 (routed minus tool) (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedCleanLeadMax}{$+$20.48} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedCleanCiLowMin}{$+$0.83} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the faster tools and the seeds of clean.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedCorrLeadMin}{$+$35.89} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the faster tools and the seeds of corrupted.point x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedCorrCiLowMin}{$+$34.79} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the faster tools and the seeds of corrupted.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedPunktLeadMin}{$+$1.63} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:punkt:pretrained:nltk-3.10.4].clean.point x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedPunktLeadMax}{$+$1.68} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedPunktCiLowMin}{$+$1.42} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:punkt:pretrained:nltk-3.10.4].clean.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedPunktLangs}{19} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: rows[tool:punkt:pretrained:nltk-3.10.4].n_langs
+\newcommand{\RoutedSenterLeadMin}{$+$1.80} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:spacy:senter:spacy-3.8.18].clean.point x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedSenterLeadMax}{$+$1.86} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedSenterCiLowMin}{$+$1.46} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:spacy:senter:spacy-3.8.18].clean.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedSenterLangs}{7} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: rows[tool:spacy:senter:spacy-3.8.18].n_langs
+\newcommand{\RoutedAnysegLeadMin}{$+$3.00} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:anyseg:default:anyseg-0.5.0].clean.point x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedAnysegLeadMax}{$+$3.13} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedAnysegCiLowMin}{$+$2.31} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:anyseg:default:anyseg-0.5.0].clean.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedAnysegLangs}{2} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: rows[tool:anyseg:default:anyseg-0.5.0].n_langs
+\newcommand{\RoutedRazdelLeadMin}{$+$2.17} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:razdel:default:razdel-0.5.0].clean.point x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedRazdelLeadMax}{$+$2.42} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: max of the same (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedRazdelCiLowMin}{$+$0.83} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: min over the seeds of rows[tool:razdel:default:razdel-0.5.0].clean.ci_low x 100 (and the seeds' final-cleanonly48k-s1__tools_gate.json, final-cleanonly48k-s2__tools_gate.json)
+\newcommand{\RoutedRazdelLangs}{1} % results/final/compare/tools/final-cleanonly48k-s0__tools_gate.json: rows[tool:razdel:default:razdel-0.5.0].n_langs
+\newcommand{\RoutedCleanMean}{85.15} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.clean.macro_a x 100 (and the other seeds' files)
+\newcommand{\RoutedCorrMean}{45.08} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.corrupted.macro_a x 100 (and the other seeds' files)
+\newcommand{\RoutedSatCleanDiffMean}{$-$6.32} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.clean.point x 100 (routed minus sat-3l-sm) (and the other seeds' files)
+\newcommand{\RoutedSatCorrDiffMean}{$-$20.25} % results/final/compare/final-cleanonly48k-s0__vs__sat-3l-sm_fp32.json: mean over the seeds of variants.corrupted.point x 100 (and the other seeds' files)
+\newcommand{\RoutedVsStudentCleanMin}{$+$2.92} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min over the seeds of variants.clean.point x 100 (routed minus the current student of the same seed) (and the other seeds' files)
+\newcommand{\RoutedVsStudentCleanMax}{$+$3.45} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max of the same (and the other seeds' files)
+\newcommand{\RoutedVsStudentCleanCiLowMin}{$+$2.79} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min over the seeds of variants.clean.ci_low x 100 (and the other seeds' files)
+\newcommand{\RoutedVsStudentCleanCiHighMax}{$+$3.57} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max over the seeds of variants.clean.ci_high x 100 (and the other seeds' files)
+\newcommand{\RoutedVsStudentCorrMin}{$-$0.19} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min over the seeds of variants.corrupted.point x 100 (routed minus the current student of the same seed) (and the other seeds' files)
+\newcommand{\RoutedVsStudentCorrMax}{$+$0.77} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max of the same (and the other seeds' files)
+\newcommand{\RoutedVsStudentCorrCiLowMin}{$-$0.20} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: min over the seeds of variants.corrupted.ci_low x 100 (and the other seeds' files)
+\newcommand{\RoutedVsStudentCorrCiHighMax}{$+$0.90} % results/final/compare/final-cleanonly48k-s0__vs__current_student.json: max over the seeds of variants.corrupted.ci_high x 100 (and the other seeds' files)
+\newcommand{\RoutedSpeedOne}{111{,}263} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: chars_per_s_median
+\newcommand{\RoutedSpeedFour}{222{,}436} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t4.json: chars_per_s_median
+\newcommand{\RoutedStudentSpeedOne}{112{,}199} % results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t1.json: chars_per_s_median (same timing block)
+\newcommand{\RoutedStudentSpeedFour}{225{,}165} % results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t4.json: chars_per_s_median (same timing block)
+\newcommand{\RouterCostPctOne}{0.8} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: (1 - routed / student) x 100, with results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t1.json
+\newcommand{\RouterCostPctFour}{1.2} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t4.json: (1 - routed / student) x 100, with results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t4.json
+\newcommand{\RoutedRssMb}{703} % results/speed2/timing_punct/routed__final-cleanonly48k-s0__fp32__t1.json: peak_rss_kb / 1024
+\newcommand{\RoutedStudentRssMb}{574} % results/speed2/timing_punct/bytestudent__p2-hash-t3l-s0__fp32__t1.json: peak_rss_kb / 1024
+
+% --- Routed system (development, D45-D49) --------------------------------
+\newcommand{\RouterCutoffPct}{1.3} % results/punct/final_models/final-cleanonly48k-s0/routed/routed.json: router.cutoff x 100 (share of sentence-final punctuation among non-whitespace characters, percent)
+\newcommand{\RoutedCleanThr}{0.30} % results/punct/final_models/final-cleanonly48k-s0/routed/routed.json: models.clean.threshold
+\newcommand{\RoutedDevToolsCount}{9} % results/punct/final_config.json: faster tools in seed 0's gate (seeds.0.facts.leads)
+\newcommand{\RoutedDevLeadMin}{$+$1.16} % results/punct/final_config.json: min over the seeds and the faster tools of seeds.*.facts.leads[tool][0] (points)
+\newcommand{\RoutedDevCiLowMin}{$+$0.25} % results/punct/final_config.json: min over the seeds and the faster tools of seeds.*.facts.leads[tool][1] (CI low, points)
+\newcommand{\RoutedDevMeanLeadMin}{$+$1.29} % results/punct/final_config.json: min over the tools of mean_leads (points)
+\newcommand{\RoutedDevSacMin}{$-$0.02} % results/punct/final_config.json: min over the seeds of seeds.*.facts.sacrene_point (routed minus the current student, sacrene, points)
+\newcommand{\RouterUpperMinPct}{0.1} % results/punct/final_models/final-cleanonly48k-s0/routed/routed.json: router.upper_min x 100 (share of uppercase among cased letters, percent)
+
 % --- Compute budget ------------------------------------------------------
 \newcommand{\ComputeGpuHours}{27} % results/compute/budget.json: gpu_hours rounded
 \newcommand{\ComputeCpuCoreHours}{76} % results/compute/budget.json: cpu_core_hours rounded

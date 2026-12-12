@@ -17,6 +17,23 @@ its library default (stride 64) are not in the comparison: both are
 slower than the SaT configurations shown, so neither could be faster than
 the student; we used them only for the reproduction, the timing of SaT's
 defaults and the stride check.
+The second student for clean text came later still: we built it after the
+student's test results, chose among three candidates on development data
+under a rule fixed beforehand, and ran the chosen one on the test sets
+once (Appendix~\ref{app:routed}).
+
+\paragraph{The router.}
+The router picks one model per input from its punctuation and casing. An
+input that mixes punctuated and unpunctuated text is segmented by one
+model, and text without punctuation that keeps its capitals goes to the
+clean-text student; our results without punctuation are for the
+benchmark's corruption, which also lowercases. The pair holds both models
+in memory, and its lead over anySeg and razdel rests on
+\RoutedAnysegLangs{} and \RoutedRazdelLangs{} languages. Without
+punctuation it is not always at least as accurate as the student it
+contains: its difference to the student ranges from
+\RoutedVsStudentCorrMin{} to \RoutedVsStudentCorrMax{} points over the
+seeds.
 
 \paragraph{Hardware.}
 All speed measurements come from one laptop CPU with four cores and AVX-512

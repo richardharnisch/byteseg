@@ -16,7 +16,10 @@ times slower. The student does not reach SaT: its macro F1 is
 \TestStudentCorr{} against \TestSatCorr{} without punctuation and
 \TestStudentClean{} against \TestSatClean{} on clean text, where
 \ParetoCleanDominatorsNames{} are both faster and more accurate on their
-languages. We chose this framing after seeing the test results, from
-configurations fixed on development data. On development data the
+languages. A second student for clean text, behind a router that sends
+it punctuated or cased input, puts the pair on the frontier with and
+without punctuation in every seed, at \RouterCostPctOne{}\% lower speed.
+We chose this framing, and added the second student, after seeing the
+test results, from configurations fixed on development data. On development data the
 table adds \DevHashGainNoisy{} F1 points without punctuation.
 \end{abstract}

@@ -25,11 +25,8 @@ more accurate and \StudentSpeedupOverSatIntEight{} times slower, sat-3l
 sat-1l-sm is both slower and less accurate: the student leads it by
 \TestOneLCorrDiffMin{} to \TestOneLCorrDiffMax{} points (CIs
 \TestOneLCorrLoMin{} to \TestOneLCorrHiMax{}). No system is both faster and more accurate in any
-of the \ParetoSeedsOnFrontier{} seeds (only the released seed was timed;
-the others share its architecture and size), also with the student timed on each
-tool's own text (Appendix~\ref{app:speed}); the tools ran on one thread
-only, and on four cores the student runs at \StudentSpeedupFourThread{}
-times the optimized SaT.
+of the \ParetoSeedsOnFrontier{} seeds, also with the student timed on
+each tool's own text (Appendix~\ref{app:speed}).
 
 \paragraph{Clean text.}
 On clean text the student is within \TestOneLCleanAbsMax{} points of
@@ -43,3 +40,14 @@ test treebanks; Appendix~\ref{app:baselines}). The student beats
 every seed (\TestToolsBeatCleanComparable{} of the
 \TestToolsComparableCount{} not trained on the test treebanks). It stays below SaT on the secondary test sets as well
 (Table~\ref{tab:secondary}).
+
+\paragraph{A second student for clean text.}
+A student trained only on clean text, to which a router sends every
+punctuated or cased input (Appendix~\ref{app:routed}), closes this gap:
+the pair leads each of these tools in every seed by
+\RoutedPunktLeadMin{} to \RoutedAnysegLeadMax{} points, every CI at or
+above \RoutedCleanCiLowMin{} (Table~\ref{tab:routed}). Against the
+student it gains \RoutedVsStudentCleanMin{} to \RoutedVsStudentCleanMax{}
+points on clean text and differs by \RoutedVsStudentCorrMin{} to
+\RoutedVsStudentCorrMax{} without punctuation, at
+\RouterCostPctOne{}\% lower speed.

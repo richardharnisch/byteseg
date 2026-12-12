@@ -2,20 +2,19 @@
 \label{sec:method}
 
 \paragraph{Teacher and targets.}
-The teacher, sat-3l-sm at a stride of 256 tokens, runs through our
-batched ONNX pipeline, which in our equivalence tests returns the
-reference library's boundaries at the same stride, and gives a boundary probability for every character
-of the \emph{clean} training text. The student is trained on the clean
+The teacher, sat-3l-sm at a stride of 256 tokens in our batched ONNX
+pipeline (which returns the reference library's boundaries), gives a
+boundary probability for every character of the \emph{clean} training
+text. The student is trained on the clean
 text and on corrupted views of it that remove punctuation, casing or
 both, including the corruption of SaT's benchmark: Moses tokenization
 without HTML escaping, removal of punctuation tokens and detokenization
 \citep{koehn-etal-2007-moses,frohmann-etal-2024-segment}. Every view
 character records the clean character it comes from and inherits its
 probability; where removed punctuation leaves several clean positions
-behind one view position, the view takes their maximum. The boundary
-after ``home.'' thus lands on the ``e'' of ``home'' in the unpunctuated
-view, and the student learns the teacher's clean-text decisions from
-the evidence that survives the corruption. Gold sentences from the training
+behind one view position, the view takes their maximum (the boundary
+after ``home.'' lands on its ``e''), so the student learns the teacher's
+clean-text decisions from the evidence that survives the corruption. Gold sentences from the training
 splits of Universal Dependencies v2.13 \citep{nivre-etal-2020-universal}
 are mixed in as hard labels. Web documents and gold sentences that
 overlap any evaluation set are removed before training

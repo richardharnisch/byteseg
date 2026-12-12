@@ -51,3 +51,4 @@ literal	file	reason	source
 64	paper/sections/appendix.tex	SaT default stride (protocol constant)	src/microsplit/fastinfer.py; wtpsplit library default
 256	paper/sections/limitations.tex	SaT stride value of the optimized pipeline (protocol constant)	scripts/speed2/run_timing.py (stride grid)
 64	paper/sections/limitations.tex	SaT default stride (protocol constant)	src/microsplit/fastinfer.py; wtpsplit library default
+95	paper/sections/appendix.tex	95 percent confidence-interval level of the statistical protocol	protocol constant: 95% confidence level of the paired bootstrap, stated in the paper's Setup section

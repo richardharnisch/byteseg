@@ -39,31 +39,27 @@ accurate, every more accurate one is at least
 \StudentSpeedupOverNnsplit{} times slower, and SaT's smallest model,
 sat-1l-sm, is both slower and less accurate (\S\ref{sec:results}).
 
-Two things do not hold. We set out to match SaT at ten times its
-optimized speed, and the student does not: averaged over the seeds, it is
-\TestCorrDiffMean{} F1 points below SaT without punctuation and
-\TestCleanDiffMean{} on clean text. On clean text it is also not on the
-frontier: \ParetoCleanDominatorsNames{} are both faster and more accurate
-on the languages they support. We adopted the frontier framing after
-seeing the test results; every configuration was fixed on development
-data beforehand, each ran on the test sets once, and nothing was selected
-on test (\S\ref{sec:setup}).
+Two things do not hold for the student alone. We set out to match SaT at
+ten times its optimized speed, and the student does not: averaged over
+the seeds, it is \TestCorrDiffMean{} F1 points below SaT without
+punctuation and \TestCleanDiffMean{} on clean text. On clean text it is
+also not on the frontier: \ParetoCleanDominatorsNames{} are both faster
+and more accurate on the languages they support; a second student for
+clean text, behind a router, repairs this (\S\ref{sec:results}). We
+adopted the frontier framing, and built the pair, after seeing the test
+results; every configuration was fixed on development data beforehand,
+each ran on the test sets once, and nothing was selected on test
+(\S\ref{sec:setup}).
 
 Is a macro F1 of \TestStudentCorr{} (mean of the seeds) useful? For the
 released seed, fewer than half of the student's boundaries are correct, and it finds fewer than half of the
 true ones (precision \UseCorrPrecision{}, recall \UseCorrRecall{}), so it
 is no substitute for SaT where boundaries matter. It beats sat-1l-sm
 (\OneLTestCorr{} F1) in \UseBeatsOneLLangs{} of \UseCorrLangsCount{}
-languages, its worst language scores \UseCorrLangMin{}
-(\UseCorrLangMinName; sat-1l-sm's \UseOneLCorrLangMin), and its median
-language \UseCorrLangMedian. At
-its speed or higher, the alternatives score at most
-\ParetoFasterCorrFoneMax{} F1, leaving such text almost unsegmented. The
+languages, and at its speed or higher the alternatives score at most
+\ParetoFasterCorrFoneMax{} F1, leaving such text almost unsegmented: the
 student is useful where an approximate split beats none and SaT's
 throughput is too low.
 
-On development data, the table moved F1 most: by \DevHashGainNoisy{}
-points without punctuation and \DevHashGainClean{} on clean text, at
-\HashMacPct\% more computation (\S\ref{sec:analysis}). The model, an
-inference package and a reproduction command will be released upon
-publication.
+The models, an inference package and a reproduction command will be
+released upon publication.

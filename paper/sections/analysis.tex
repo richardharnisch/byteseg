@@ -1,39 +1,32 @@
-\section{What Moves the Student along the Frontier}
+\section{What Moves the Student}
 \label{sec:analysis}
 
 \paragraph{Convolutions over bytes.}
 Our first students kept SaT's subword tokenizer under a smaller
-transformer: with four layers of width 256 and 8-bit weights, one runs at
-\SubwordSpeedupOverSat{} times the optimized SaT on one thread, and its
-tokenizer takes only \SubwordTokenizerSharePct\% of that time (we did not
-try smaller ones). The byte student replaces the transformer with dilated
-convolutions; \StudentModelSharePct\% of its time is spent in the network.
+transformer: one with four layers of width 256 and 8-bit weights runs at
+\SubwordSpeedupOverSat{} times the optimized SaT on one thread, its
+tokenizer taking \SubwordTokenizerSharePct\% of that time (we tried no
+smaller ones). The byte student uses dilated convolutions instead and
+spends \StudentModelSharePct\% of its time in the network.
 
 \paragraph{Lookup memory.}
 On the \DevNumLangs{} development languages of our first round, each
-student at its selected threshold, sat-3l-sm scores \DevSatClean{} F1 on clean text and \DevSatNoisy{} on
-text without punctuation, and the byte student alone
-\DevBaseClean{} and \DevBaseNoisy{}. Against this student, paired over the
+student at its selected threshold, the byte student alone scores
+\DevBaseClean{} F1 on clean text and \DevBaseNoisy{} without
+punctuation. Against this student, paired over the
 same sentences, the hashed $n$-gram table changes F1 by \DevHashGainClean{}
 points on clean text (95\% CI \DevHashGainCleanLo{} to
 \DevHashGainCleanHi{}) and by \DevHashGainNoisy{} without punctuation
 (\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{}), at \HashMacPct\% more
-computation and \TableThroughputCostPct\% lower throughput (first-round
-pair: \TableFirstRoundCps{} against \NoTableOneThreadCps{} characters per
-second). Without the table, the student's \DevBaseNoisy{} (development,
-first-round languages) is still far above the \DevFasterToolsDevCount{}
-faster tools with development cells (at most \DevFasterToolsCorrFoneMax{},
-each on its own languages); the table moves it
-along the frontier, by a gain several times the student's test margin
-over sat-1l-sm. A larger teacher (sat-12l-sm), a wider network (width \WideWidth{}) and
-a table twice as large change clean F1 by \DevTeacherTwelveGainClean{},
-\DevWideGainClean{} and \DevHashLargeGainClean{} points
-(Table~\ref{tab:ablations}), less than a second seed of the plain student
-does (\RepBaseOneClean{}). Over two more seeds of both students the
-table's gain is \RepHashGainMinClean{} to \RepHashGainMaxClean{} on clean
-text and \RepHashGainMinNoisy{} to \RepHashGainMaxNoisy{} without
-punctuation. Training
-only on the clean view of each window changes F1 by \AblViewsClean{}
-points on clean text and by \AblViewsNoisy{} without punctuation
-(\AblViewsNoisyLo{} to \AblViewsNoisyHi{}): the corrupted views carry
-the student's accuracy there.
+computation and \TableThroughputCostPct\% lower throughput. Without the
+table the student is still far above the \DevFasterToolsDevCount{}
+faster tools with development cells (at most
+\DevFasterToolsCorrFoneMax{}); the table moves it along the frontier, by
+several times its test margin over sat-1l-sm. A larger teacher, a wider network and a larger table
+move clean F1 less than a second seed of the plain student does
+(\RepBaseOneClean{}; Table~\ref{tab:ablations}); over two more seeds the
+table gains \RepHashGainMinClean{} to \RepHashGainMaxClean{} (clean) and
+\RepHashGainMinNoisy{} to \RepHashGainMaxNoisy{} (unpunctuated). Training
+only on clean views changes F1 by \AblViewsClean{} points on clean text
+and \AblViewsNoisy{} without punctuation (\AblViewsNoisyLo{} to
+\AblViewsNoisyHi{}): the corrupted views carry the accuracy there.

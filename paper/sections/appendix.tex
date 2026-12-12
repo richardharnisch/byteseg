@@ -121,7 +121,8 @@ throughput of every timed system.
 \includegraphics[width=\columnwidth]{figures/pareto_clean}
 \caption{As Figure~\ref{fig:pareto}, on clean text. The four tools in
 the shaded region are faster and more accurate than the student on their
-languages.}
+languages; the routed pair of Appendix~\ref{app:routed} leads each of
+them (Table~\ref{tab:routed}).}
 \label{fig:pareto-clean}
 \end{figure}
 
@@ -201,6 +202,95 @@ treebank (\GoldDroppedPct\%), at most \GoldDroppedMaxPct\% in one language
 (\GoldDroppedMaxLang).
 % Source: results/phase2/runs/p2-hash-t3l-s0/corpus_manifest.json
 % (langs.*.gold.decontam; identical in the three seeds' manifests).
+
+\section{The routed pair}
+\label{app:routed}
+
+\paragraph{Construction.}
+The clean-text student has the student's architecture and size and learns
+the same teacher targets from the same decontaminated corpus, here also
+filtered against the development sets. It trains only on the clean view of
+each text, without lowercased or unpunctuated views, for four times as
+many steps. Its threshold, \RoutedCleanThr{} in every seed, maximizes the
+clean development macro F1. The unpunctuated path is the student itself,
+thresholded for development text without punctuation. A router reads
+each input once: if capitals make up at least \RouterUpperMinPct{}\% of
+its cased letters, or sentence-final punctuation at least
+\RouterCutoffPct{}\% of its non-space characters (released seed; the
+cutoff is chosen per seed), the clean-text student segments it, and the
+student otherwise. Both settings maximize the mean of the routed clean
+and unpunctuated development macros.
+
+\paragraph{Selection on development data.}
+The rule was fixed before any candidate was trained. A candidate had to
+lead every tool faster than it by at least one point, with the lower
+bound of the 95\% CI above zero, and to stay within a fifth of a point of
+the student without punctuation; before the test runs, every seed had to
+lead every faster tool with the lower bound above zero, and the mean lead
+over the seeds had to be at least one point. Of three candidates (mixed
+clean and lowercased views, a deeper and narrower network, clean views
+only), the clean-only one passed with the highest routed clean macro.
+Over its three seeds it led the \RoutedDevToolsCount{} faster tools by at
+least \RoutedDevLeadMin{} points (lowest CI bound \RoutedDevCiLowMin{};
+mean leads at least \RoutedDevMeanLeadMin{}), and without punctuation its
+difference to the student was at least \RoutedDevSacMin{} points.
+
+\paragraph{Test results.}
+Each seed ran on the test sets once. Table~\ref{tab:routed} gives the
+pair's lead over the tools that are faster and more accurate than the
+student on clean text. Without punctuation, the pair leads every faster
+tool by at least \RoutedCorrLeadMin{} points (CI bounds from
+\RoutedCorrCiLowMin{}). Averaged over the seeds, the pair scores
+\RoutedCleanMean{} F1 on clean text and \RoutedCorrMean{} without
+punctuation, \RoutedSatCleanDiffMean{} and \RoutedSatCorrDiffMean{}
+points against sat-3l-sm.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Tool & Lang. & Lead & Lowest CI \\
+\midrule
+Punkt & \RoutedPunktLangs{} & \RoutedPunktLeadMin{} to \RoutedPunktLeadMax{} & \RoutedPunktCiLowMin{} \\
+spaCy senter & \RoutedSenterLangs{} & \RoutedSenterLeadMin{} to \RoutedSenterLeadMax{} & \RoutedSenterCiLowMin{} \\
+anySeg & \RoutedAnysegLangs{} & \RoutedAnysegLeadMin{} to \RoutedAnysegLeadMax{} & \RoutedAnysegCiLowMin{} \\
+razdel & \RoutedRazdelLangs{} & \RoutedRazdelLeadMin{} to \RoutedRazdelLeadMax{} & \RoutedRazdelCiLowMin{} \\
+\bottomrule
+\end{tabular}
+\caption{Test macro F1 of the routed pair minus each tool's on clean
+text, on the tool's languages, in points: the range over the three seeds
+and the lowest lower bound of the paired 95\% CIs. These four tools are
+faster and more accurate than the student on clean text.}
+\label{tab:routed}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & 1 thread & \HwCores{} threads & Peak MiB \\
+\midrule
+Routed pair & \RoutedSpeedOne{} & \RoutedSpeedFour{} & \RoutedRssMb{} \\
+Student & \RoutedStudentSpeedOne{} & \RoutedStudentSpeedFour{} & \RoutedStudentRssMb{} \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end characters per second of the routed pair and the
+student (released seed), timed together in one block under the protocol
+of Appendix~\ref{app:speed}, and peak resident memory.}
+\label{tab:routed-speed}
+\end{table}
+
+\paragraph{Speed.}
+Both students have the same architecture, so routing changes speed only
+through the router (Table~\ref{tab:routed-speed}): the pair is
+\RouterCostPctOne{}\% slower than the student on one thread and
+\RouterCostPctFour{}\% on four, and holds both models in memory. This
+block ran separately from Table~\ref{tab:speed}; the slowest faster tool
+is \RoutedFasterMinRatio{} times as fast as the pair and the fastest
+slower system \RoutedSlowerMaxRatio{} times, so the order does not depend
+on the session.
 
 % The per-language table is a longtable, which needs one-column mode; it
 % comes last so that the switch does not break the other appendices.
