@@ -11,8 +11,11 @@ clean text and are carried over to corrupted views of the same text
 
 The student is meant for text that may lack punctuation or casing, where
 SaT is too slow. **It is not a replacement for SaT**: it is far less
-accurate. On clean text in languages that Punkt, anySeg or razdel cover,
-those tools are faster and somewhat more accurate.
+accurate. On clean text in languages that Punkt, anySeg, razdel or spaCy
+senter cover, those tools are faster and somewhat more accurate than the
+student alone. A second student trained on clean text, behind a router
+that sends it punctuated or cased input (the **routed pair**, below), is
+more accurate than each of them.
 
 The accompanying paper is "A Byte-Level Sentence Segmenter on the
 Speed-Accuracy Frontier for Text without Punctuation" (`paper/`, ACL 2027
@@ -49,7 +52,43 @@ the 18 systems measured, in every seed (`paper/figures/pareto_corrupted.json`):
   to 2.9 points less accurate.
 
 On clean text, anySeg, Punkt, razdel and spaCy senter are both faster and
-more accurate on their languages, by 0.8 to 5.1 points.
+more accurate than the student alone on their languages, by 0.8 to 5.1
+points.
+
+**The routed pair** (paper Appendix G; decisions D45 to D51 in
+`docs/STATUS.md`). A second student of the same architecture is trained
+on clean text only. A router sends each input to it when the input has
+any capitals (at least 0.1% of its cased letters) or enough
+sentence-final punctuation (at least 1.3% of its non-space characters for
+the released seed). Every other input goes to the student. All of this
+was chosen on development data before one logged test evaluation per
+seed (`docs/TEST_ACCESS.md` A14). Test results over three seeds
+(`results/final/compare/final-cleanonly48k__test_rule.json`):
+- No faster system is more accurate in any seed, on clean text or
+  without punctuation, so the pair is on the frontier for both.
+- On clean text it leads the four tools above, every 95% CI above zero:
+
+  | Tool | Languages | Lead (points) | Lowest CI bound |
+  |---|---|---|---|
+  | Punkt | 19 | +1.63 to +1.68 | +1.42 |
+  | spaCy senter | 7 | +1.80 to +1.86 | +1.46 |
+  | anySeg | 2 | +3.00 to +3.13 | +2.31 |
+  | razdel | 1 | +2.17 to +2.42 | +0.83 |
+
+- Without punctuation, every faster tool trails by at least 35.9 points.
+- Against the student alone it gains +2.92 to +3.45 on clean text, and
+  differs by −0.19 to +0.77 without punctuation. The −0.19 (seed 1) is
+  a small but significant loss.
+- Mean macro F1: 85.15 clean and 45.08 without punctuation (SaT 91.47
+  and 65.33).
+- Speed, timed in one block with the student (`results/speed2/timing_punct/`):
+
+  | Threads | Routed pair | Student |
+  |---|---|---|
+  | 1 | 111,263 | 112,199 |
+  | 4 | 222,436 | 225,165 |
+
+  It holds both models in memory: peak 703 MiB against 574 MiB.
 
 **Speed.** End-to-end characters per second on the paper's laptop CPU
 (Intel Core i7-1195G7). The student is the fp32 seed 0; SaT is
@@ -139,7 +178,8 @@ Training from scratch takes these steps; the drivers are in
 - `scripts/final_eval/`: evaluation of every system on the SaT benchmark
   (`run_eval.py`), paired comparisons (`compare.py`), the tools gate,
   threshold selection, and the one logged test evaluation per final seed
-  (`final_student_eval.sh`).
+  (`final_student_eval.sh`; for the routed pair `final_routed_eval.sh`
+  and `routed_test_rule.py`). The router is `src/microsplit/routed.py`.
 - `scripts/speed2/`: the speed protocol (`run_timing.py`). The optimized
   SaT inference is `src/microsplit/fastinfer.py`.
 - `scripts/student/`, `scripts/corpus/`, `scripts/desktop/drivers/`:
@@ -150,7 +190,7 @@ Training from scratch takes these steps; the drivers are in
   `results/final/TEST_LOG.jsonl` records each test-set access.
 - `paper/`: the ACL submission (`latexmk -pdf main.tex`), with its
   generated tables, figure and number macros.
-- `docs/`: `STATUS.md` (the decision log, D1 to D44), `TEST_ACCESS.md`
+- `docs/`: `STATUS.md` (the decision log, D1 to D51), `TEST_ACCESS.md`
   (every access to test data), `TESTING.md`, `RELEASE.md`,
   `ARR_CHECKLIST.md`, `reviews/paper/`, `release/` (model card sections).
 - `OWNER_ACTION_NEEDED.md`: the open items for the owner.
@@ -160,7 +200,13 @@ Training from scratch takes these steps; the drivers are in
 - The student does not reach SaT's accuracy. The gap is largest on text
   without punctuation: 20.6 F1 points on test, 9.4 on clean text.
 - The frontier claim was chosen after the test results. It holds for
-  the 18 systems measured on one laptop CPU at one thread.
+  the 18 systems measured on one laptop CPU at one thread. The routed
+  pair was built after the student's test results, chosen on development
+  data and evaluated once.
+- The router picks one model per input. Mixed input goes to one model,
+  and unpunctuated text that keeps its capitals goes to the clean-text
+  model. The "without punctuation" results are for the benchmark's
+  corruption, which also lowercases.
 - Its accuracy comes from a 67 MB table. It is fast because each byte
   costs little computation, not because the model is small.
 - Speeds were measured on one laptop CPU. Other machines will give other

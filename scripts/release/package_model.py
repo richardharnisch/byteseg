@@ -312,6 +312,9 @@ accuracy/speed); this packaging template ships no accuracy claim.
 """
 
 
+ROUTED_CARD_TODO_HEADING = "## Training data / Languages / Accuracy / Licence"
+
+
 def routed_model_card(doc: dict, model_meta: dict) -> str:
     """The model card of a routed release: the router rule and a table
     listing BOTH models (name, threshold, model.onnx sha256, size)."""
@@ -343,8 +346,9 @@ A ROUTED system of the `microsplit` inference package (D45): TWO
 byte-level students of the ByteFC family behind a small text-only
 router, with the same Python and CLI API as a single byte model
 (`microsplit.RoutedSegmenter`; `microsplit split --model DIR` on this
-directory). Each input text is routed by its own punctuation density;
-the chosen model does all the inference.
+directory). Each input text is routed by its own punctuation density
+(and, when `upper_min` is set, its share of capital letters); the chosen
+model does all the inference.
 
 ## The router
 
@@ -702,6 +706,13 @@ def package_routed(args, out: Path) -> None:
     d = Path(args.routed_dir)
     if not d.is_dir():
         raise SystemExit(f"--routed-dir: {d} not found")
+    card_extra = None
+    if getattr(args, "card_sections", None) is not None:
+        # checked before anything is written
+        card_extra = Path(args.card_sections).read_text(encoding="utf-8")
+        if "TODO" in card_extra:
+            raise SystemExit(f"--card-sections {args.card_sections} still "
+                             "contains TODO")
     doc = load_routed_doc(d)     # routed.json + every sha256 verified
     t0 = time.perf_counter()
     model_meta = {}
@@ -736,8 +747,12 @@ def package_routed(args, out: Path) -> None:
     (out / "routed.json").write_text(
         json.dumps(new_doc, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8")
-    (out / "README.md").write_text(routed_model_card(new_doc, model_meta),
-                                   encoding="utf-8")
+    card = routed_model_card(new_doc, model_meta)
+    if card_extra is not None:
+        # the release's own text replaces the template's TODO section
+        card = card[:card.index(ROUTED_CARD_TODO_HEADING)] + \
+            card_extra.lstrip("\n")
+    (out / "README.md").write_text(card, encoding="utf-8")
     print(f"packaged routed system -> {out}")
     for name in ("clean", "unpunct"):
         m = new_doc["models"][name]

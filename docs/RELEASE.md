@@ -245,6 +245,12 @@ the reproduction command, tested in a fresh clone.
       and int8 students with config, tokenizer and model card),
       written OUTSIDE the repository (e.g. `$TMPDIR/models`).
 - [ ] Model card TODO fields (training data, results, licence) filled.
+      The routed pair (D45 to D51) is packaged with
+      `package_model.py --routed-dir
+      results/punct/final_models/final-cleanonly48k-s0/routed
+      --card-sections docs/release/model_card_sections_routed.md --out
+      $TMPDIR/models/final-cleanonly48k-s0`. The single student is
+      packaged with `--card-sections docs/release/model_card_sections.md`.
 - [ ] Licence decided (compatible with SaT's MIT and the training
       data terms; `docs/ARR_CHECKLIST.md` B2 TODO).
 - [ ] `pip install .` works in a fresh clone of the released tree.

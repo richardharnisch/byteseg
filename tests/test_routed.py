@@ -508,6 +508,31 @@ def test_packaging_a_routed_directory(routed, tmp_path):
     assert "--routed-dir" in (r.stdout + r.stderr)
 
 
+def test_routed_card_sections(routed, tmp_path):
+    """--card-sections replaces the routed card's TODO section and is
+    refused (before anything is written) while it still contains TODO."""
+    sections = tmp_path / "sections.md"
+    sections.write_text("## Training data\n\nThe release's own text.\n",
+                        encoding="utf-8")
+    out = tmp_path / "pkg-card"
+    _run([sys.executable, PACKAGER, "--routed-dir", routed["dir"],
+          "--out", out, "--card-sections", sections])
+    card = (out / "README.md").read_text(encoding="utf-8")
+    assert "TODO" not in card
+    assert card.rstrip().endswith("The release's own text.")
+    assert "## The router" in card and "## Models" in card
+    todo = tmp_path / "todo.md"
+    todo.write_text("## Training data\n\nTODO(lead): fill in\n",
+                    encoding="utf-8")
+    bad = tmp_path / "pkg-todo"
+    r = subprocess.run(
+        [sys.executable, str(PACKAGER), "--routed-dir", str(routed["dir"]),
+         "--out", str(bad), "--card-sections", str(todo)],
+        capture_output=True, text=True)
+    assert r.returncode != 0 and "TODO" in (r.stdout + r.stderr)
+    assert not (bad / "README.md").exists()
+
+
 # ---------------------------------------------------------------------------
 # 8. router_calibration.py (dev only)
 # ---------------------------------------------------------------------------
