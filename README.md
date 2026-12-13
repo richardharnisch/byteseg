@@ -27,7 +27,7 @@ Test results on SaT's 81-language benchmark (Universal Dependencies, OPUS-100, E
 - **Speed-accuracy frontier**: Across 18 measured systems (14 rule-based/statistical tools and 4 SaT configurations), no faster system is more accurate than the routed pair on either clean or corrupted text in any of the three seeds (`results/final/compare/final-cleanonly48k__test_rule.json`).
 - **Clean-text leads over faster tools** (each on its supported languages, all 95% CIs > 0): Punkt (+1.63 to +1.68, 19 langs), spaCy `senter` (+1.80 to +1.86, 7 langs), anySeg (+3.00 to +3.13, 2 langs), Razdel (+2.17 to +2.42, 1 lang). Counting slower tools too, the pair beats all 14 tools on clean text in every seed.
 - **Without punctuation**: every faster tool trails by at least 35.8 F1 points. Both the general student and the routed pair outperform `sat-1l-sm` (8-bit) while running over 5× faster.
-- **Limitations**: Neither system matches `sat-3l-sm` (−6.32 clean / −20.25 corrupted for the pair). On short unpunctuated inputs (sentence pairs), the pair underperforms the general student alone.
+- **Trade-offs**: Higher accuracy is available from slower multi-layer transformers such as `sat-3l-sm` (+6.32 clean / +20.25 corrupted over the pair; even in 8-bit it runs 15.4× slower on one thread). On short unpunctuated inputs (sentence pairs), the general student alone is stronger than the routed pair.
 
 ## Installation and inference
 

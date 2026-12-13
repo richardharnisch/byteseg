@@ -896,10 +896,18 @@ def routed_macros(root: Path) -> list[Macro]:
               fmt_signed(min(over("corrupted", "point"))), gsrc,
               "min over the faster tools and the seeds of corrupted.point "
               "x 100" + also, topic),
+        Macro("RoutedCorrLeadMax",
+              fmt_signed(max(over("corrupted", "point"))), gsrc,
+              "max of the same" + also, topic),
         Macro("RoutedCorrCiLowMin",
               fmt_signed(min(over("corrupted", "ci_low"))), gsrc,
               "min over the faster tools and the seeds of corrupted.ci_low "
               "x 100" + also, topic),
+        Macro("RoutedFasterCorrFoneMax",
+              fmt_fixed(max(over("corrupted", "macro_b")), 2), gsrc,
+              "max over the faster tools and the seeds of corrupted.macro_b "
+              "x 100 (the tool's own unpunctuated F1 on its languages)"
+              + also, topic),
     ]
     named = [sid for _, sid in ROUTED_NAMED_TOOLS]
     if any(sid not in g for g in gates for sid in named):
@@ -1222,10 +1230,14 @@ def pair_macros(root: Path) -> list[Macro]:
     refs = (("PairSpeedupOne", SAT_REF_TIMING[1], 1, "sat-3l-sm int8", 1),
             ("PairSpeedupFour", SAT_REF_TIMING[4], 4, "sat-3l-sm int8", 1),
             ("PairSpeedupOverOneL", ONEL_TIMING[1], 1, "sat-1l-sm int8", 1),
+            ("PairSpeedupOverSatThreeL", "fastsat__sat-3l__s256b1int8pc__t1",
+             1, "sat-3l int8", 1),
             ("PairSpeedupOverDefault", "wtpsplit__sat-3l-sm__s64b32__t1", 1,
              "the wtpsplit library default", 0),
             ("PairSpeedupOverNnsplit", "tool__nnsplit__default__t1", 1,
-             "NNSplit", 1))
+             "NNSplit", 1),
+            ("PairSpeedupOverStanza", "tool__stanza__tokenize__t1", 1,
+             "Stanza", 1))
     for name, cid, threads, what, dec in refs:
         ref_cps, ref_rel = _d31_cps(root, cid)
         out.append(Macro(name, fmt_fixed(adj[threads] / ref_cps, dec),

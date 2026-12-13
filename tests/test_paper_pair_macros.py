@@ -74,7 +74,9 @@ def test_speed_ratios_are_chained_through_the_common_session(macros):
             (1, "PairSpeedupOne", "fastsat__sat-3l-sm__s256b1int8pc__t1"),
             (4, "PairSpeedupFour", "fastsat__sat-3l-sm__s256b4int8pc__t4"),
             (1, "PairSpeedupOverOneL", "fastsat__sat-1l-sm__s256b1int8pc__t1"),
-            (1, "PairSpeedupOverNnsplit", "tool__nnsplit__default__t1")):
+            (1, "PairSpeedupOverSatThreeL", "fastsat__sat-3l__s256b1int8pc__t1"),
+            (1, "PairSpeedupOverNnsplit", "tool__nnsplit__default__t1"),
+            (1, "PairSpeedupOverStanza", "tool__stanza__tokenize__t1")):
         t = f"__t{threads}"
         adjusted = cps(D31, stu + t) * cps(PUNCT, pair + t) / \
             cps(PUNCT, stu + t)
@@ -85,6 +87,8 @@ def test_speed_ratios_are_chained_through_the_common_session(macros):
             # cross-session ratio would flatter it
             assert adjusted < cps(PUNCT, pair + t)
     assert macros["PairSpeedupOne"].value == "15.4"
+    assert macros["PairSpeedupOverSatThreeL"].value == "17.5"
+    assert macros["PairSpeedupOverStanza"].value == "6.8"
     drift = cps(PUNCT, stu + "__t1") / cps(D31, stu + "__t1") - 1.0
     assert macros["SessionDriftPct"].value == f"{100 * drift:.1f}" == "5.2"
 
@@ -202,6 +206,31 @@ def test_which_systems_are_more_accurate(macros):
         "sat-3l-sm, sat-3l-sm int8")
     assert macros["PairClosestToolName"].value == "Stanza"
     assert macros["PairAllToolsCleanLeadMin"].value == "$+$0.43"
+
+
+def test_routed_faster_tools_corrupted_macros():
+    """Recompute the pair's unpunctuated lead range and max faster-tool F1
+    directly from the committed routed tools-gate files and timing files."""
+    routed_ms = {m.name: m for m in make_numbers.routed_macros(REPO)}
+    cfg = load(REPO / "paper/tables_config_final.json")["config"]
+    pair_cps = cps(PUNCT, "routed__final-cleanonly48k-s0__fp32__t1")
+    faster = [t["system"] for t in cfg["figures"]["pareto"]["tools"]
+              if cps(D31, t["timing_t1"]) > pair_cps]
+    assert len(faster) == 9
+    points, fones = [], []
+    for s in SEEDS:
+        gate = {r["tool"]: r for r in load(
+            COMPARE / f"tools/final-cleanonly48k-s{s}__tools_gate.json")["rows"]}
+        for tool in faster:
+            points.append(100.0 * gate[tool]["corrupted"]["point"])
+            fones.append(100.0 * gate[tool]["corrupted"]["macro_b"])
+    assert min(points) > 0
+    assert routed_ms["RoutedCorrLeadMin"].value == \
+        make_numbers.fmt_signed(min(points))
+    assert routed_ms["RoutedCorrLeadMax"].value == \
+        make_numbers.fmt_signed(max(points))
+    assert routed_ms["RoutedFasterCorrFoneMax"].value == \
+        f"{max(fones):.2f}" == "3.41"
 
 
 def test_nothing_without_the_inputs(tmp_path):
