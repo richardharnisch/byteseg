@@ -1,47 +1,16 @@
 \section{Introduction}
 
-Sentence segmentation is the first step of many pipelines and is often
-run over large corpora on CPUs. % citation? this seems like a claim that needs a citation
+Sentence segmentation opens many retrieval, translation, and corpus pipelines run at scale on CPUs.
+% citation? this seems like a claim that needs a citation
+Existing tools face a sharp speed--robustness divide: rule-based and lightweight statistical segmenters achieve high CPU speed by branching on punctuation, so they fail without it (at most \ParetoFasterCorrFoneMax{} F1; \S\ref{sec:results}). Segment any Text (SaT; \citealp{frohmann-etal-2024-segment}) covers \SatNumLanguages{} languages with or without punctuation, but its subword transformer reads only \SatDefaultOneThreadCps{} characters per second on one CPU thread at library defaults and \SatQuantOneThreadCps{} in our fastest 8-bit ONNX pipeline (\S\ref{sec:setup}).
 
-Most segmenters are fast because they
-decide only at punctuation, and for the same reason they find almost no
-boundaries in text that lacks it. SaT
-\citep{frohmann-etal-2024-segment} covers \SatNumLanguages{} languages
-and does not depend on punctuation, but it is a subword transformer: on
-one CPU thread its three-layer model reads
-\SatDefaultOneThreadCps{} characters per second at the library's
-defaults and \SatQuantOneThreadCps{} in the fastest configuration we
-found (\S\ref{sec:setup}).
+We ask how much of SaT's accuracy survives in a tokenization-free model an order of magnitude faster on CPUs, distilling \texttt{sat-3l-sm} into dilated byte CNNs over UTF-8 bytes on teacher-labeled web text in \FinalNumLangs{} languages (\S\ref{sec:method}). Two findings drive the design (\S\ref{sec:analysis}). First, shifting capacity from compute to memory via hashed byte $n$-gram embeddings adds \HashMacPct\% extra multiply-accumulates yet lifts development F1 by \DevHashGainClean{} clean and \DevHashGainNoisy{} unpunctuated---dwarfing gains from a deeper teacher, wider layers, or a larger table. Second, at this compute budget, multi-view robustness costs \PairCleanGainMin{} to \PairCleanGainMax{} clean test F1; pairing a \emph{general student} with a \emph{clean-text student} behind a linear-time casing-and-punctuation router recovers that accuracy at \RouterCostPctOne\% overhead.
 
-We ask how much of SaT's accuracy survives in a model an order of
-magnitude faster. Our students read UTF-8 bytes, need no tokenizer, and
-find boundaries with dilated convolutions; they learn SaT's decisions on
-web text in \FinalNumLangs{} languages. Their accuracy rests mainly on a
-table of hashed byte $n$-gram embeddings, which adds \HashMacPct\% to
-the computation and raises development F1 by \DevHashGainClean{} points
-on clean text and by \DevHashGainNoisy{} without punctuation; a larger
-teacher, a wider network and a larger table change little
-(\S\ref{sec:analysis}). One student for both kinds of text is
-\PairCleanGainMin{} to \PairCleanGainMax{} points worse on clean test
-text than a pair of students, one per kind, behind a router that reads
-the input's capitals and punctuation, so the system has two.
-
-The pair is \PairSpeedupOne{} times as fast as the optimized SaT on one
-thread (Table~\ref{tab:systems}).
+On one thread, this \emph{routed pair} runs \PairSpeedupOne{} times as fast as optimized 8-bit \texttt{sat-3l-sm} (\PairSpeedupOverDefault{} times library defaults; Table~\ref{tab:systems}).
 % again, don't be negative. highlight how our model is better
 % *obviously* a distilled model doesn't match the teacher
-It does not match its teacher: on SaT's benchmark it is
-\RoutedSatCleanDiffMeanAbs{} F1 points below sat-3l-sm on clean text and
-\RoutedSatCorrDiffMeanAbs{} below without punctuation and casing. Of the
-\ParetoSystemsCount{} other systems we measured (\RoutedToolsCount{}
-common tools and four SaT configurations), none that is faster is more
-accurate on the languages it supports (\S\ref{sec:results}).
+It trails \texttt{sat-3l-sm} by \RoutedSatCleanDiffMeanAbs{} clean and \RoutedSatCorrDiffMeanAbs{} unpunctuated F1, yet across \ParetoSystemsCount{} measured baselines (\RoutedToolsCount{} tools and four SaT configurations), no faster system is more accurate on its supported languages in either regime, and the pair beats all \RoutedToolsCount{} tools on clean text (\S\ref{sec:results}).
+
 
 % remove this whole paragraph, nobody cares
-This is not the result we planned. The goal was to match SaT within half
-a point on clean text at ten times its optimized speed; the first
-student is \TestCleanDiffMeanAbs{} points below. We chose the comparison
-above, and built the second student and the router, knowing the first
-student's test results. Every configuration was fixed on development
-data and run on the test sets once (\S\ref{sec:setup}). Models, code and
-the log of all test runs will be released.
+This is not what we originally targeted: we aimed to match \texttt{sat-3l-sm} within half a point on clean text at ten times its speed, and the general student fell \TestCleanDiffMeanAbs{} points short. Knowing those results, we adopted the frontier framing and built the clean-text specialist and router on development data, testing each final configuration once (\S\ref{sec:setup}). Code, weights, and the test-run log will be released.

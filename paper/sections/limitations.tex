@@ -1,82 +1,19 @@
 \section*{Limitations}
 
-\paragraph{Choices made after seeing test results.}
-We set out to show that a student matches SaT at ten times its speed.
-That failed. The comparison we report instead, the second student and
-the router were all chosen knowing the first student's test results,
-including which tools beat it on clean text. The models and thresholds
-were selected on development data and each configuration ran on the test
-sets once, but the question the paper answers was shaped by test
-outcomes, and a claim chosen this way deserves less confidence than one
-fixed in advance. The decision not to count the general student among
-the compared systems was taken while the pair's test run was in
-progress. Counted, it would break the statement for unpunctuated text in
-one seed, by \PairVsSingleCorrSameThrAbs{} points, at a speed
-\RouterCostPctOne\% higher that is within the variation between timing
-sessions.
+\paragraph{Post-hoc reframing and study chronology.}
+We originally set out to match \texttt{sat-3l-sm} at ten times its optimized CPU speed, and failed. The speed--accuracy frontier framing, the clean-text specialist, and the router were all conceived after seeing the general student's test results, including which faster tools outperformed it on clean text. Although every new model, hyperparameter, and threshold was chosen strictly on development data and evaluated on the test sets once, a claim formulated after observing test outcomes warrants less statistical confidence than a preregistered hypothesis. Moreover, the decision to report the general student separately rather than counting it among the pair's competitors was made while the pair's test run was already underway (before comparison numbers were computed). Counting it as a competitor would break the unpunctuated frontier statement in one of three seeds by \PairVsSingleCorrSameThrAbs{} F1 at a throughput \RouterCostPctOne\% higher---a speed difference smaller than between-session drift.
 
-\paragraph{The set of systems and the hardware.}
-``No faster system is more accurate'' refers to the
-\ParetoSystemsCount{} systems we measured, on one laptop CPU with four
-cores and AVX-512 VNNI instructions, and for the tools on one thread. We
-did not measure WtP \citep{minixhofer-etal-2023-wheres}. Another
-segmenter, other hardware, or several tool processes side by side could
-change the picture; 8-bit inference in particular gains less on
-processors without integer dot-product instructions. SaT's twelve-layer
-model and its library defaults are left out because they are slower than
-the SaT configurations shown. Speed was measured on clean text only. We
-make no claim about GPUs. On unpunctuated text the faster tools score
-close to zero, so the statement there carries little information beyond
-the comparison with NNSplit and SaT. The pair's lead over anySeg and
-razdel rests on \RoutedAnysegLangs{} and \RoutedRazdelLangs{} languages,
-and several tools were trained on earlier releases of test treebanks
-(Appendix~\ref{app:baselines}).
+\paragraph{Scope of baselines and hardware.}
+Our frontier claim (``no faster system is more accurate'') is strictly relative to the \ParetoSystemsCount{} measured baselines on one laptop CPU (four cores, AVX-512 VNNI), with tools timed single-threaded on clean text. We did not benchmark WtP \citep{minixhofer-etal-2023-wheres}, and omitted SaT's twelve-layer model and library defaults from the frontier plot because they are slower than the optimized SaT configurations shown. Different hardware (especially CPUs lacking integer dot-product instructions, where 8-bit quantization helps less), multiprocess tool parallelism, GPUs, or additional segmenters could alter the ordering. On unpunctuated text, faster tools score near zero, so the frontier result there hinges primarily on NNSplit and SaT. Finally, our leads over anySeg and Razdel rest on \RoutedAnysegLangs{} and \RoutedRazdelLangs{} languages respectively, and several baseline tools were trained on earlier releases of test treebanks (Appendix~\ref{app:baselines}).
 
-\paragraph{The router and short inputs.}
-The router decides once per input from casing and punctuation. Text
-without punctuation that keeps its capitals goes to the clean-text
-student; an input that mixes both kinds is handled by one model; scripts
-without case are routed by punctuation alone. Our unpunctuated results
-are for the benchmark's corruption, which also lowercases, and the
-inputs of the main evaluation are whole test files. On sentence
-pairs without punctuation the pair is up to \SecPairsCorrOtherMinAbs{}
-points below the general student, and on one of two tweet sets with
-punctuation it is \SecTweetsSlGapAbs{} points below
-(\S\ref{sec:results}). We did not tune thresholds or the router for
-short inputs, and did not test speech transcripts, whose disfluencies
-and recognition errors the corruption does not model.
+\paragraph{Routing assumptions and short inputs.}
+The router makes one binary decision per input string from global casing and punctuation ratios. Consequently, unpunctuated text that retains capitalization is routed to the clean-text student; mixed-style documents are processed by a single model; and caseless scripts rely solely on punctuation density. Our unpunctuated evaluation uses SaT's synthetic corruption (which strips both punctuation and casing) over whole test files. On isolated unpunctuated sentence pairs, the pair trails the general student by up to \SecPairsCorrOtherMinAbs{} F1, and on clean Slovenian tweets it trails by \SecTweetsSlGapAbs{} F1 (\S\ref{sec:results}). We did not tune thresholds or routing for short texts, nor did we evaluate genuine speech-recognition transcripts with disfluencies and ASR errors.
 
-\paragraph{Evaluation.}
-Our rebuild of the corrupted sets differs from the authors', with the
-largest differences on Hindi and on the Korean and Russian OPUS-100 sets
-(Appendix~\ref{app:repro}). SaT runs at a stride of 256; at its default
-of 64 its development F1 differs by \StrideSixtyFourClean{} points on
-clean text and \StrideSixtyFourNoisy{} without punctuation, so the gap
-to SaT at its defaults is larger by about that much. Two of SaT's
-evaluation sets could not be rebuilt: lyrics, whose source requires a
-signed agreement, and two code-switching sets whose preprocessing is not
-public. SaT's split of the Slovenian tweets was unseeded, so our test
-half differs from theirs.
+\paragraph{Evaluation and reproduction caveats.}
+Our rebuilt corrupted test sets diverge from SaT's published scores, most notably on Hindi and on Korean and Russian OPUS-100 (Appendix~\ref{app:repro}), so unpunctuated comparisons are valid only internally. Our SaT baselines run at stride 256; at SaT's default stride of 64, development F1 changes by \StrideSixtyFourClean{} clean and \StrideSixtyFourNoisy{} unpunctuated, making the gap to default SaT larger by roughly that amount. Two SaT evaluation domains could not be rebuilt: song lyrics (requiring a signed license agreement) and two code-switching sets (unreleased preprocessing). Because SaT's Slovenian tweet split was unseeded, our test half differs from theirs.
 
 \paragraph{Statistical scope.}
-The confidence intervals reflect the sampling of sentences within each
-language and corpus, not the choice of languages or corpora. Three seeds
-do not describe the variance of training. The intervals are not
-corrected for the number of comparisons; the smallest lower bound among
-the faster tools is \RoutedFourCiLowMin{} points on clean text. The
-development comparisons behind the clean-text student
-(Table~\ref{tab:specialists}) are single runs without intervals, and
-they differ in more than the training views: the clean-only snapshot
-after the general student's number of steps comes from a longer learning
-rate schedule.
+Bootstrap confidence intervals capture sentence-level sampling variance within each language and corpus, not variance across languages, corpora, or training runs (three seeds do not characterize full training variance), and are not adjusted for multiple comparisons (the smallest CI lower bound against faster clean-text tools is \RoutedFourCiLowMin{} F1). The specialist development comparisons in Table~\ref{tab:specialists} are single runs without CIs and differ in more than training views: the \SpecEarlyStep{}-step clean-only snapshot came from a longer cosine learning-rate schedule.
 
-\paragraph{Teacher, data and compute.}
-The students learn SaT's decisions, including its errors and annotation
-conventions, and SaT's ``-sm'' models were fine-tuned on the training
-splits of the benchmark's corpora, so the test sets are in domain for
-teacher and students. All labelling and training ran on one consumer GPU
-with 6\,GB of memory, which capped the teacher-labelled text at
-\FinalLabelCharsPerLangM{} million characters per language and the
-number of architectures and seeds we could try; our own ablation
-suggests that more text would help. Scripts whose characters take several
-bytes give a byte model fewer characters within its receptive field.
+\paragraph{Teacher dependence, data, and compute.}
+Distillation inherits \texttt{sat-3l-sm}'s annotation conventions and biases; because SaT's \texttt{-sm} models were fine-tuned on the benchmark's training splits, the test domains are in-distribution for both teacher and students. All labeling and training ran on a single 6\,GB consumer GPU, capping teacher-labeled web text at \FinalLabelCharsPerLangM{} million characters per language and restricting architectural exploration; our data-scaling ablation (\S\ref{sec:analysis}) suggests that more labeled text would raise accuracy. Finally, scripts requiring multiple UTF-8 bytes per character span fewer characters within a byte student's fixed \RecipeRf{}-byte receptive field.

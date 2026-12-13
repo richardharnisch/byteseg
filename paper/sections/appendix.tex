@@ -1,260 +1,86 @@
 \appendix
 
-\section{Training details}
+\section{Training Details and Decontamination}
 \label{app:training}
 
-\paragraph{Data.}
-For each of the \FinalNumLangs{} languages the teacher labels
-\FinalLabelCharsPerLangM{} million characters of web text from FineWeb
-and FineWeb-2
-\citep{NEURIPS2024_370df50c,penedo2025fineweb2pipelinescale},
-\FinalLabelCharsTotalB{} billion in total. The teacher runs at a stride
-of 256 tokens, the configuration it is evaluated in. Gold sentences from
-the training splits of Universal Dependencies v2.13 add
-\GoldWeightPct\% of each language's web characters where a treebank
-exists (\GoldLangs{} languages).
+\paragraph{Training corpus.}
+For each of the \FinalNumLangs{} evaluation languages, \texttt{sat-3l-sm} labels \FinalLabelCharsPerLangM{} million characters of web text from FineWeb and FineWeb-2 \citep{NEURIPS2024_370df50c,penedo2025fineweb2pipelinescale}, totaling \FinalLabelCharsTotalB{} billion characters. Teacher labeling runs at stride 256, matching the evaluated SaT pipeline. Gold sentences from Universal Dependencies v2.13 training splits contribute an additional \GoldWeightPct\% of each language's web character budget wherever a training treebank is available (\GoldLangs{} languages).
 
 \paragraph{General student.}
-Training runs for \TrainSteps{} steps on batches of \TrainBatch{}
-windows of \TrainWindow{} bytes with AdamW (learning rate
-$10^{\TrainLrExp{}}$, weight decay $10^{\TrainWdExp{}}$), a linear
-warm-up over \TrainWarmup{} steps followed by cosine decay, and gradient
-clipping at norm \TrainClip{}. Every \TrainEvalEvery{} steps the model
-is scored on Universal Dependencies development text, and the checkpoint
-with the highest clean F1 is kept. Windows draw \ViewCleanPct\% of their
-text from the clean view, \ViewMosesLowerPct\% from the benchmark's
-corruption (Moses tokenization without HTML escaping, removal of
-punctuation tokens, detokenization and lowercasing;
-\citealp{koehn-etal-2007-moses}), \ViewNopunctLowerPct\% from text with
-punctuation removed and lowercased by a simpler rule, \ViewLowerPct\%
-from lowercased text and \ViewMosesNopunctPct\% from the benchmark's
-punctuation removal without lowercasing. The threshold of each seed
-maximizes the mean of the clean and unpunctuated development macro F1
-(\TestSeedZeroThr, \TestSeedOneThr{} and \TestSeedTwoThr).
+Each general student trains for \TrainSteps{} steps with batch size \TrainBatch{} on \TrainWindow{}-byte windows using AdamW (learning rate $10^{\TrainLrExp{}}$, weight decay $10^{\TrainWdExp{}}$), linear warm-up over \TrainWarmup{} steps, cosine decay, and gradient-norm clipping at \TrainClip{}. Every \TrainEvalEvery{} steps we evaluate on Universal Dependencies development text and keep the checkpoint with the highest clean macro F1. Training passages are sampled across five views: \ViewCleanPct\% clean text, \ViewMosesLowerPct\% benchmark-corrupted text (Moses tokenization without HTML escaping, punctuation-token removal, detokenization, and lowercasing; \citealp{koehn-etal-2007-moses}), \ViewNopunctLowerPct\% text stripped of punctuation and lowercased by a simpler regex rule, \ViewLowerPct\% lowercased-only text, and \ViewMosesNopunctPct\% benchmark punctuation removal retaining case. Each seed's decision threshold maximizes the mean of clean and unpunctuated development macro F1 (\TestSeedZeroThr{}, \TestSeedOneThr{}, and \TestSeedTwoThr{} across seeds).
 
 \paragraph{Clean-text student.}
-The clean-text student uses the same architecture, optimizer and data
-sources. Its training text is drawn anew and is also filtered against
-the development sets, it sees the clean view only, and it runs for
-\SpecLastStep{} steps; the checkpoint kept for the released seed is from
-step \SpecFinalStep{}. Its threshold, \RoutedCleanThr{} in every
-seed, maximizes the clean development macro F1.
+This specialist shares the exact architecture, optimizer, and data sources, but draws a fresh web sample additionally filtered against the development sets, trains exclusively on clean views, and runs for \SpecLastStep{} steps (the released seed's selected checkpoint is step \SpecFinalStep{}). Its threshold (\RoutedCleanThr{} in every seed) maximizes clean development macro F1.
 
-\paragraph{Keeping test text out of training.}
+\paragraph{Decontamination.}
 \label{app:decontam}
-After normalization (NFKC, case folding, punctuation removed), a web
-document is dropped if it equals a test document, if one of its
-sentences equals a test sentence of at least five words (ten characters
-in scripts without spaces between words), or if it shares a word 13-gram
-with any test set. Chinese and Japanese use character 13-grams. In Thai,
-Khmer and Burmese, vowel signs and tone marks are separate characters,
-so 13 characters are only about three words, and a single shared
-character 13-gram dropped \DecontamThaiDropOld\% of Thai web documents.
-For these three languages a document is dropped only if it contains a
-span of at least 38 characters whose every 13-gram occurs in a test set,
-or a space-delimited span of 10 to 37 characters that equals a test
-sentence; this drops \DecontamThaiDropNew\% of Thai web documents and
-still flags all \DecontamRunLongTotal{} test sentences of at least 38
-characters in these languages when each is embedded in unrelated text.
-The rule does not catch a shorter test sentence glued to other text
-without punctuation or a space, nor a copy in which every span of 38
-characters contains a changed character. As a check, we sampled
-\DecontamAuditSampled{} sentences from the benchmark files and treated
-each as a document: the rules flag all \DecontamAuditEligible{} that are
-long enough to be indexed; the other \DecontamAuditShortPct\% are
-shorter than five words (ten characters) and are not protected. Gold
-sentences pass the same rule, which removed \GoldDropped{} of
-\GoldSentencesRead{} (\GoldDroppedPct\%), at most \GoldDroppedMaxPct\%
-in one language (\GoldDroppedMaxLang).
+After Unicode NFKC normalization, case folding, and punctuation stripping, a web document is discarded if it matches any test document, contains a sentence matching a test sentence of at least five words (ten characters in scripts without inter-word spaces), or shares a word 13-gram with any test set. Chinese and Japanese use character 13-grams. In Thai, Khmer, and Burmese, vowel signs and tone marks occupy separate code points so 13 characters span only roughly three words; rejecting any single shared character 13-gram dropped \DecontamThaiDropOld\% of Thai web documents. For these three languages we instead drop a document if it contains a span of at least 38 characters whose every 13-gram appears in a test set, or a space-delimited span of 10 to 37 characters matching a test sentence. This lowers Thai drops to \DecontamThaiDropNew\% while still flagging all \DecontamRunLongTotal{} benchmark sentences of at least 38 characters in those languages when embedded in unrelated filler text. The rule does not catch shorter test sentences concatenated without spaces or punctuation, nor modified copies where every 38-character span contains an edit. In a self-audit sampling \DecontamAuditSampled{} benchmark sentences as standalone documents, the index flagged all \DecontamAuditEligible{} sentences long enough to be indexed; the remaining \DecontamAuditShortPct\% fall below the five-word (ten-character) minimum. Applying the same index to gold UD training sentences removed \GoldDropped{} of \GoldSentencesRead{} sentences (\GoldDroppedPct\%, at most \GoldDroppedMaxPct\% in \GoldDroppedMaxLang{}).
 
-\section{Selecting the clean-text student and the router}
+\section{Selecting the Clean-Text Student and Router}
 \label{app:selection}
 
-\paragraph{Development data.}
-The work on the clean-text student used the development mirror of
-\S\ref{sec:setup}, extended beforehand with cells for corpora that have
-no development split: for Ersatz, the suite's other manually segmented
-file of each language; for OPUS-100, validation splits of other language
-pairs. Every sentence that occurs in a benchmark file was removed from
-them, and the new training runs exclude text that overlaps them.
+\paragraph{Extended development suite.}
+Development of the clean-text specialist used the development mirror from \S\ref{sec:setup}, augmented beforehand for corpora lacking official development splits: for Ersatz, the suite's alternate manually segmented file per language; for OPUS-100, validation splits from other language pairs. Every sentence occurring in any test file was removed, and all specialist training runs filtered out text overlapping this extended development set.
 
-\paragraph{Rule.}
-Before any candidate was trained we fixed what it had to achieve on
-development data as the clean-text model of a pair: lead every tool
-faster than the pair by at least one point on clean text, with the lower
-bound of the paired 95\% CI above zero, and stay within a fifth of a
-point of the general student on unpunctuated text. Before the test runs,
-every seed had to lead every faster tool with the lower bound above
-zero, and the mean lead over the seeds had to be at least one point.
-How to choose among passing candidates (the higher clean macro F1 of the
-pair) was fixed while the first candidate trained.
+\paragraph{Pre-specified acceptance rule.}
+Before training any specialist candidate, we fixed the development criteria required for a candidate paired with the general student: beat every tool faster than the pair by at least one F1 point on clean text with a strictly positive 95\% CI lower bound, and remain within one-fifth of a point of the general student on unpunctuated text. Before running test evaluation, all three seeds had to beat every faster tool with a positive CI lower bound and a mean lead of at least one point across seeds. The tie-breaker among passing candidates (highest paired clean development macro F1) was fixed while the first candidate was training.
 
-\paragraph{Candidates.}
-The first candidate trained on a three-to-one mixture of clean and
-lowercased views. It missed the rule against one tool: its lead over
-anySeg was \CandMixAnysegLead{} points with a lower bound of
-\CandMixAnysegCiLow{}. We added a second candidate, a deeper and
-narrower network on the same views, after an early development snapshot
-of the first, and a third, on clean views only, after the first one's
-final result. Of the
-\CandCount{} candidates the last \CandPassCount{} passed, and the
-clean-only one had the higher clean macro F1 as part of a pair
-(\CandCleanOnlyClean{}, against \CandDeepClean{} and \CandMixClean{}).
-Its other two seeds were then trained. Over the three seeds its smallest
-development lead over the \RoutedDevToolsCount{} faster tools was
-\RoutedDevLeadMin{} points (lowest bound \RoutedDevCiLowMin{}, smallest
-mean lead \RoutedDevMeanLeadMin{}), and on unpunctuated text its
-smallest difference to the general student was \RoutedDevSacMin{}
-points. Table~\ref{tab:specialists} gives the development scores of the
-candidates as single models.
+\paragraph{Candidates and outcome.}
+Our first candidate trained on a three-to-one mixture of clean and lowercased views; it failed the acceptance rule against anySeg (lead \CandMixAnysegLead{}, CI lower bound \CandMixAnysegCiLow{}). We then added a deeper, narrower network on the same mixture (after an early snapshot of the first run) and a clean-only candidate of the original architecture (after the first candidate's final dev score). Of the \CandCount{} candidates, the latter \CandPassCount{} passed, with the clean-only model achieving the highest paired clean development F1 (\CandCleanOnlyClean{} vs.\ \CandDeepClean{} and \CandMixClean{}). Across all three seeds of this selected configuration, the smallest development lead over the \RoutedDevToolsCount{} faster tools was \RoutedDevLeadMin{} points (lowest CI bound \RoutedDevCiLowMin{}, smallest mean lead \RoutedDevMeanLeadMin{}), and the largest unpunctuated deficit relative to the general student was \RoutedDevSacMin{} points. Table~\ref{tab:specialists} lists single-model development scores across candidates and checkpoints.
 \input{tables/specialists}
 
-\section{The router}
+\section{Router Specification and Test Decisions}
 \label{app:router}
 
-The router computes two numbers from an input: the share of uppercase
-letters among its cased letters, and the share of sentence-final
-punctuation marks (a fixed set across scripts, listed with the released
-model) among its non-whitespace characters. If the first is at least
-\RouterUpperMinPct\% or the second at least the cutoff, the clean-text
-student segments the input; otherwise the general student does, at
-\RoutedUnpunctThr{}, its best development threshold for unpunctuated
-text. Input without non-whitespace characters goes to the clean-text
-student. Both settings maximize the mean of the pair's clean and
-unpunctuated development macro F1 over a small grid; the cutoff is
-chosen per seed and is \RouterCutoffPct\% for the released seed, and for
-one seed it lies at the top of the grid. Casing does most of the work:
-the benchmark's corruption leaves some sentence-final punctuation in
-place, so punctuation alone separates the two kinds of text poorly.
+The router computes two linear-time features on each input string: the fraction of uppercase letters among cased letters, and the fraction of sentence-final punctuation characters (a fixed multilingual set documented with the released package) among non-whitespace characters. Inputs meeting or exceeding \RouterUpperMinPct\% uppercase share or the punctuation cutoff are dispatched to the clean-text student; all others go to the general student using its unpunctuated-optimal threshold (\RoutedUnpunctThr{}). Whitespace-only or empty inputs default to the clean-text student. Both router parameters maximize the mean of clean and unpunctuated development macro F1 over a small grid; the punctuation cutoff is selected per seed (\RouterCutoffPct\% for the released seed, lying at the top of the search grid for one seed). Casing provides most of the discrimination because SaT's benchmark corruption leaves some sentence-final punctuation intact, making punctuation density alone noisier.
 
-On the test sets the router sends \RouteMisroutedMin{} or
-\RouteMisroutedMax{} of a seed's \RouteCellsTotal{} files to the model
-of the other kind. In \RouteCorrToCleanSeeds{} seeds the unpunctuated
-\RouteCorrToCleanNames{} OPUS-100 files, which keep enough
-sentence-final punctuation after the corruption, go to the clean-text
-student; clean
-\RouteCleanToUnpunctNames{} Universal Dependencies files go to the
-general student in some seeds. Table~\ref{tab:seeds} gives every seed's
-result.
+On the test suite, the router dispatches \RouteMisroutedMin{} or \RouteMisroutedMax{} of a seed's \RouteCellsTotal{} files to the opposite specialist. In \RouteCorrToCleanSeeds{} seeds, unpunctuated \RouteCorrToCleanNames{} OPUS-100 files retain sufficient sentence-final punctuation after corruption to trigger the clean-text student, while clean \RouteCleanToUnpunctNames{} Universal Dependencies files route to the general student in some seeds. Table~\ref{tab:seeds} reports per-seed test results against both \texttt{sat-3l-sm} and the general student.
 \input{tables/seeds}
 
-\section{Speed protocol}
+\section{CPU Speed Benchmark Protocol}
 \label{app:speed}
 
-Each configuration (system, precision, batch size and thread count) runs
-in its own process, one after the other, on a \HwCores{}-core laptop
-processor; ``all cores'' means \HwCores{} threads. The input is the
-clean test text of \SpeedBenchLangs{} languages (about
-\SpeedBenchCharsApprox{} characters, in Latin, Cyrillic, Devanagari,
-Hangul and CJK script). After a warm-up pass, a configuration runs whole
-passes for three minutes before it is timed, because a run that starts
-on an idle processor is faster for the first minute; it then runs timed
-repetitions, each of whole passes for at least thirty seconds, from the
-input string to the list of sentence end offsets. We report the median
-repetition and the range. The harness waits for the machine to be idle
-before each repetition and refuses to run while the processor's turbo
-mode is off or its frequency or power is capped. Latency is the median
-of 30 calls on a single string of 100 or 1,000 characters, on one
-thread. Peak memory is the maximum resident set size of the process.
+Each configuration (system, precision, batch size, and thread count) executes sequentially in its own process on a \HwCores{}-core Intel Core \HwCpuModel{} laptop CPU (``all cores'' denotes \HwCores{} threads). The benchmark text concatenates clean test slices from \SpeedBenchLangs{} languages (about \SpeedBenchCharsApprox{} characters spanning Latin, Cyrillic, Devanagari, Hangul, and CJK scripts). After an initial warm-up pass, each configuration runs whole passes continuously for three minutes to reach thermal steady state---avoiding inflated cold-CPU turbo rates---followed by timed repetitions of at least thirty seconds each, measuring end-to-end time from raw input string to sentence-end character offsets. We report the median and min--max range across repetitions. The harness waits for system idleness before each repetition and aborts if turbo boost is disabled or power/frequency caps are active. Single-string latency is the median of 30 single-thread calls on 100- and 1,000-character prefixes; peak memory is maximum process RSS.
 
-SaT runs at the batch size with the highest throughput in a sweep for
-its precision and thread count. The stride of 256 costs it little: on
-the development sets of \DevNumLangs{} languages, sat-3l-sm with 8-bit
-weights at its default stride of 64 differs from stride 256 by
-\StrideSixtyFourClean{} points on clean text (\StrideSixtyFourCleanLo{}
-to \StrideSixtyFourCleanHi{}) and by \StrideSixtyFourNoisy{} without
-punctuation (\StrideSixtyFourNoisyLo{} to \StrideSixtyFourNoisyHi{}).
-All systems of ours and SaT use ONNX Runtime with all graph
-optimizations. The tools are timed on one thread on the text of the
-languages they support, counting only the tool's own segmentation call.
+SaT runs at the throughput-optimal batch size from a per-precision, per-thread sweep. Increasing SaT's stride from its default 64 to 256 has modest accuracy cost: on the \DevNumLangs{}-language development sets, 8-bit \texttt{sat-3l-sm} at stride 64 differs from stride 256 by \StrideSixtyFourClean{} clean (\StrideSixtyFourCleanLo{} to \StrideSixtyFourCleanHi{}) and \StrideSixtyFourNoisy{} unpunctuated (\StrideSixtyFourNoisyLo{} to \StrideSixtyFourNoisyHi{}). All neural models of ours and SaT execute via ONNX Runtime with all graph optimizations enabled. Baseline tools are timed single-threaded on the slices of their supported languages, measuring only the tool's own segmentation call.
 
-The pair was timed in a second session, in one block with the general
-student (Table~\ref{tab:speed}, starred columns). There the pair is
-\RouterCostPctOne\% slower than the general student on one thread and
-\RouterCostPctFour\% on four. The timing text is punctuated, so the pair
-is timed on its clean-text path; the other path is the general student
-itself. Ratios between the pair and systems of the first session
-multiply the general student's first-session throughput by this
-within-session ratio. The order of the systems by speed does not depend
-on the session: the nearest faster system is \RoutedFasterMinRatio{}
-times as fast as the pair and the nearest slower one
-\RoutedSlowerMaxRatio{} times. All throughput is measured on clean text.
+The routed pair was timed in a second session alongside the general student in the same block (starred columns in Table~\ref{tab:speed}). Within that block, the pair is \RouterCostPctOne\% slower on one thread and \RouterCostPctFour\% slower on four threads. Because the timing text is punctuated, this measures the clean-text path; the unpunctuated path executes the general student directly. Cross-session ratios multiply the general student's first-session throughput by this within-session ratio. Relative speed rankings are insensitive to session drift: the closest faster baseline runs \RoutedFasterMinRatio{} times as fast as the pair, and the closest slower baseline runs \RoutedSlowerMaxRatio{} times as fast. All throughput figures are measured on clean text.
 \input{tables/speed}
 
-\section{Baselines}
+\section{Baseline Tools and Full Frontier Tables}
 \label{app:baselines}
 
-The \RoutedToolsCount{} tools are Punkt, PySBD, spaCy's rule-based
-sentencizer and its two statistical sentence models, Stanza, UDPipe~1,
-NNSplit, Ersatz, blingfire, syntok, segtok, and, for their languages,
-razdel and anySeg
-\citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,syntok,segtok,razdel,anyseg}.
-Tables~\ref{tab:frontier-pair} and~\ref{tab:frontier-single} compare the
-pair and the general student with each of them and with the SaT
-configurations.
+Our \RoutedToolsCount{} baseline tools are Punkt, PySBD, spaCy's rule-based sentencizer and two statistical models (\texttt{senter} and \texttt{xx\_sent\_ud}), Stanza, UDPipe~1, NNSplit, Ersatz, BlingFire, Syntok, Segtok, and---for their target languages---Razdel and anySeg \citep{kiss-strunk-2006-unsupervised,sadvilkar-neumann-2020-pysbd,spacy,qi-etal-2020-stanza,straka-strakova-2017-tokenizing,nnsplit,wicks-post-2021-unified,blingfire,syntok,segtok,razdel,anyseg}. Tables~\ref{tab:frontier-pair} and~\ref{tab:frontier-single} detail paired comparisons of the routed pair and the general student against all \ParetoSystemsCount{} systems.
 \input{tables/frontier_pair}
 \input{tables/frontier_single}
 
-\paragraph{Training data of the baselines.}
-Several tools were trained on data that overlaps with the test sets.
-UDPipe~1 uses one model per treebank, trained on that treebank's
-training split of UD~2.5. Stanza's default tokenizers are trained on UD
-treebanks of the same languages; its English model includes the English
-PUD treebank, which is a test set in our benchmark. Of spaCy's
-per-language pipelines, those for Italian, Polish and Spanish are
-trained on UD treebanks we test on; its multilingual sentence model is
-trained on a UD~2.8 subset that includes five of our test treebanks.
-Our test treebanks come from a newer release (v2.13), so the overlap is
-with an earlier version of the same treebanks. PySBD, spaCy's
-sentencizer, blingfire and anySeg are rule based. Ersatz is trained on
-news and Wikipedia text and NNSplit on undocumented corpora.
+\paragraph{Baseline training overlap.}
+Several statistical baselines were trained on earlier releases of benchmark test treebanks (marked with $\dagger$ in Tables~\ref{tab:frontier-pair} and~\ref{tab:frontier-single}). UDPipe~1 trains one model per treebank on UD~2.5 training splits. Stanza's default tokenizers train on UD treebanks of the same languages, and its English model includes the English PUD treebank (a test set in our benchmark). spaCy's Italian, Polish, and Spanish pipelines train on UD treebanks present in our test set, and its multilingual model (\texttt{xx\_sent\_ud}) trains on a UD~2.8 subset containing five of our test treebanks. Because our benchmark uses UD~v2.13, overlap is with earlier treebank versions. PySBD, spaCy's sentencizer, BlingFire, and anySeg are rule-based; Ersatz trains on news and Wikipedia; NNSplit trains on undocumented corpora.
 
-\section{Ablations}
+\section{Development Ablations and Dead Ends}
 \label{app:ablations}
 
-Table~\ref{tab:ablations} lists the development comparisons of
-\S\ref{sec:analysis} on the \DevNumLangs{} first-round languages. The
-student trained on clean views only is scored there at a threshold
-chosen for both kinds of text, which favours a low threshold;
-Table~\ref{tab:specialists} scores the clean-only students of the final
-round at a threshold for clean text. Depth helps a student without the
-table: \AblDeepBlocks{} blocks of width \AblDeepWidth{} instead of
-\WideBlocks{} of width \WideWidth{}, at \AblDeepMacPct\% computation,
-change F1 by \AblDeepClean{} and \AblDeepNoisy{} points.
+Table~\ref{tab:ablations} summarizes the \DevNumLangs{}-language development ablations discussed in \S\ref{sec:analysis}. Note that the clean-only ablation row there is scored at a joint threshold chosen for both regimes (which favors lower thresholds), whereas Table~\ref{tab:specialists} scores the \FinalNumLangs{}-language specialist candidates at their optimal clean-text thresholds. Without the hashed table, increasing depth helps more than increasing width: \AblDeepBlocks{} blocks of width \AblDeepWidth{} vs.\ \WideBlocks{} blocks of width \WideWidth{} (\AblDeepMacPct\% compute) shifts F1 by \AblDeepClean{} clean and \AblDeepNoisy{} unpunctuated.
 \input{tables/ablations}
 
-\paragraph{What did not work.}
-Our first students kept SaT's tokenizer under a smaller transformer. One
-with four layers of width 256 and 8-bit weights is only
-\SubwordSpeedupOverSat{} times as fast as the optimized SaT, and its
-tokenizer takes \SubwordTokenizerSharePct\% of that time, so the cost
-lies in the layers; we tried no smaller ones. Dynamic 8-bit quantization
-of the byte student leaves its development F1 within
-\IntEightDevAbsMax{} points and makes it slower
-(Table~\ref{tab:speed}).
+\paragraph{Approaches that did not pay off.}
+Our earliest students kept SaT's subword tokenizer beneath a smaller transformer. A four-layer, width-256 8-bit subword student achieved only a \SubwordSpeedupOverSat{}-fold speedup over optimized 8-bit \texttt{sat-3l-sm}; its tokenizer consumed just \SubwordTokenizerSharePct\% of runtime, showing that the bottleneck remained in the transformer layers, so we switched to byte CNNs. Dynamic 8-bit quantization of the byte student kept development F1 within \IntEightDevAbsMax{} points but made CPU execution slower rather than faster (Table~\ref{tab:speed}).
 
-\section{Secondary test sets}
+\section{Secondary Test Sets}
 \label{app:secondary}
 
-Table~\ref{tab:secondary} gives SaT, the general student and the pair
-on the SEPP-NLG surprise test with its official scorer
-\citep{tuggener-aghaebrahimian-2021-sepp}, on tweets, and on sentence
-pairs.
+Table~\ref{tab:secondary} compares \texttt{sat-3l-sm}, the general student, and the routed pair on three secondary evaluations: the SEPP-NLG surprise test using its official scorer \citep{tuggener-aghaebrahimian-2021-sepp}, Serbian and Slovenian tweets, and SaT's short-sequence sentence-pair protocol.
 \input{tables/secondary}
 
-\section{Reproducing the corrupted benchmark}
+\section{Reproducing SaT's Corrupted Benchmark}
 \label{app:repro}
 
-With sacremoses and no HTML escaping, the build closest to the released
-results, SaT's base model sat-3l at threshold 0.025 scores a corrupted
-macro F1 of \ReproCorrOurs{} on the \ReproLangs{} reproduction
-languages, against \ReproCorrReleased{} in the authors' released
-results. Table~\ref{tab:repro} lists every cell.
+Using \texttt{sacremoses} without HTML escaping---the build closest to SaT's published numbers---the base model \texttt{sat-3l} at threshold 0.025 obtains \ReproCorrOurs{} corrupted macro F1 across the \ReproLangs{} reproduction languages, compared with \ReproCorrReleased{} reported by the authors. Table~\ref{tab:repro} breaks down every cell.
 \input{tables/repro}
 
 % The per-language table is a longtable, which needs one-column mode; it
 % comes last so that the switch does not break the other appendices.
 \onecolumn
-\section{Per-language results}
+\section{Per-Language Results}
 \label{app:perlang}
 \input{tables/perlang}

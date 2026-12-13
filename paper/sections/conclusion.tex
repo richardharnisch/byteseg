@@ -1,8 +1,3 @@
 \section{Conclusion}
 
-Two byte-level convolutional students of SaT behind a rule on capitals
-and punctuation run \PairSpeedupOne{} times as fast as the optimized
-SaT on one CPU thread, \RoutedSatCleanDiffMeanAbs{} F1 points below it
-on clean text and \RoutedSatCorrDiffMeanAbs{} without punctuation; no
-faster system we measured is more accurate. The gap to the teacher and
-short unpunctuated inputs remain open.
+Distilling SaT into byte-level dilated CNNs with hashed $n$-gram embeddings runs \PairSpeedupOne{} times as fast as optimized 8-bit \texttt{sat-3l-sm} on one CPU thread, and decoupling clean from unpunctuated inference via a routed pair places the system on the speed--accuracy frontier across \TestNumLangs{} languages in both regimes: no faster measured system is more accurate. Closing the gap to \texttt{sat-3l-sm} (\RoutedSatCleanDiffMeanAbs{} clean, \RoutedSatCorrDiffMeanAbs{} unpunctuated) and improving short unpunctuated inputs remain open.

@@ -1,5 +1,6 @@
 literal	file	reason	source
-8	paper/sections/abstract.tex	encoding name "UTF-8" (identifier, not a measurement)	external: Unicode standard encoding name
+8	paper/sections/abstract.tex	encoding name "UTF-8" and 8-bit quantized SaT weights (identifiers/configuration constants)	external: Unicode standard encoding name; scripts/speed2/run_timing.py
+8	paper/sections/conclusion.tex	8-bit (int8) quantized SaT weights (configuration constant)	scripts/speed2/run_timing.py (precision matrix)
 95	paper/sections/analysis.tex	confidence level of the bootstrap intervals (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 8	paper/sections/analysis.tex	8-bit weights (int8 ONNX export; configuration constant)	scripts/speed2/run_timing.py (precision of the timed subword student)
 2	paper/sections/appendix.tex	part of the dataset name "FineWeb-2" (dataset name)	external: HuggingFaceFW/fineweb-2; also results/corpus/config_sizes.json (fw2 metadata)
@@ -22,7 +23,7 @@ literal	file	reason	source
 2	paper/sections/ethics.tex	part of the dataset name "FineWeb-2" (dataset name)	external: HuggingFaceFW/fineweb-2; also results/corpus/config_sizes.json (fw2 metadata)
 1.0	paper/sections/ethics.tex	part of the licence identifier "ODC-By 1.0" (licence name, not a measurement)	external: FineWeb / FineWeb-2 dataset cards (licence)
 100	paper/sections/ethics.tex	part of the corpus name "OPUS-100" (evaluation-only mention)	external: OPUS-100 corpus (zhang-etal-2020-improving)
-8	paper/sections/intro.tex	encoding name "UTF-8" (identifier, not a measurement)	external: Unicode standard encoding name
+8	paper/sections/intro.tex	encoding name "UTF-8" and 8-bit quantized SaT weights (identifiers/configuration constants)	external: Unicode standard encoding name; scripts/speed2/run_timing.py
 512	paper/sections/limitations.tex	part of the instruction-set name "AVX-512" (hardware feature name, not a measurement)	results/hardware/codeserver.json (avx512_vnni and lscpu flags)
 8	paper/sections/limitations.tex	8-bit (int8) inference (protocol constant)	scripts/speed2/run_timing.py (precision matrix)
 100	paper/sections/limitations.tex	part of the corpus name "OPUS-100" (reproduction caveat)	external: OPUS-100 corpus (zhang-etal-2020-improving)
@@ -40,4 +41,5 @@ literal	file	reason	source
 8	paper/sections/setup.tex	8-bit (int8, per-channel dynamic quantization) weights of the SaT configurations (protocol constant)	scripts/speed2/run_timing.py; scripts/speed2/quantize_sat.py
 0.05	paper/sections/setup.tex	step of the student threshold grid (protocol constant, D35)	scripts/final_eval/threshold_sweep.py default_grid (0.05 to 0.95)
 0.25	paper/sections/setup.tex	fixed decision threshold of the SaT -sm models (protocol constant)	src/microsplit/final_eval.py SAT_SM_THRESHOLD (line 77)
+95	paper/sections/setup.tex	95 percent confidence-interval level of the paired bootstrap (protocol constant)	src/microsplit/final_eval.py (95% paired block bootstrap)
 10,000	paper/sections/setup.tex	paired-bootstrap resamples (protocol constant)	protocol constant: number of paired-bootstrap resamples; scripts/final_eval/compare.py (--n default)

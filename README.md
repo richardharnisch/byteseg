@@ -1,6 +1,6 @@
 # sat-cascade
 
-Code, evaluation results, and LaTeX sources for **"Distilling SaT into Byte-Level Convolutional Students for Sentence Segmentation on CPUs"** (`paper/`).
+Code, evaluation results, and LaTeX sources for **"Byte-Level Sentence Segmenters on the Speed–Accuracy Frontier with and without Punctuation"** (`paper/`).
 
 We distil Segment any Text (`sat-3l-sm`, wtpsplit) into lightweight dilated convolutional networks over UTF-8 bytes with a hashed byte $n$-gram embedding table (~67 MB on disk, lookup-based at 0.8% extra compute). Because one student does not serve punctuated and unpunctuated text equally well, we train two students of the same architecture:
 

@@ -1,20 +1,4 @@
 \section{Related Work}
+\label{sec:related}
 
-Punkt \citep{kiss-strunk-2006-unsupervised} and PySBD
-\citep{sadvilkar-neumann-2020-pysbd} split at punctuation by rules;
-UDPipe
-\citep{straka-strakova-2017-tokenizing}, Stanza
-\citep{qi-etal-2020-stanza} and Ersatz \citep{wicks-post-2021-unified}
-learn the decision from data. NNSplit, a byte-level recurrent model
-\citep{nnsplit}, is the only tool we measured that segments
-unpunctuated text. WtP predicts newlines with a character-level model
-\citep{minixhofer-etal-2023-wheres}; SaT replaces it by a subword
-encoder initialized from XLM-R \citep{conneau-etal-2020-unsupervised}
-and removes punctuation and casing during training
-\citep{frohmann-etal-2024-segment}. Distillation
-\citep{hinton2015distillingknowledgeneuralnetwork} of multilingual
-taggers usually removes transformer layers
-\citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil};
-we change the architecture, to dilated convolutions over bytes
-\citep{kalchbrenner2017neuralmachinetranslationlinear} with hashed
-$n$-gram embeddings.
+Classic segmenters achieve high CPU speed by branching at punctuation---via rules or unsupervised heuristics like Punkt \citep{kiss-strunk-2006-unsupervised} and PySBD \citep{sadvilkar-neumann-2020-pysbd}, or learned classifiers like UDPipe \citep{straka-strakova-2017-tokenizing}, Stanza \citep{qi-etal-2020-stanza}, and Ersatz \citep{wicks-post-2021-unified}---and thus break without punctuation. Among punctuation-robust neural models, NNSplit \citep{nnsplit} runs a byte RNN on \NnsplitLangs{} languages; WtP \citep{minixhofer-etal-2023-wheres} predicts newlines with a character encoder; and SaT \citep{frohmann-etal-2024-segment} replaces it with an XLM-R-initialized \citep{conneau-etal-2020-unsupervised} subword transformer trained with punctuation and casing removal across \SatNumLanguages{} languages. Unlike standard multilingual distillation \citep{hinton2015distillingknowledgeneuralnetwork}, which prunes transformer layers \citep{tsai-etal-2019-small,mukherjee-hassan-awadallah-2020-xtremedistil}, we distill across architectures into byte CNNs \citep{kalchbrenner2017neuralmachinetranslationlinear} with hashed $n$-gram tables \citep{bojanowski-etal-2017-enriching,clark-etal-2022-canine}.

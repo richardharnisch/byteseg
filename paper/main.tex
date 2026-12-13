@@ -22,7 +22,7 @@
 \usepackage{adjustbox}
 \usepackage{xcolor}
 
-\title{Distilling SaT into Byte-Level Convolutional Students\\ for Sentence Segmentation on CPUs}
+\title{Byte-Level Sentence Segmenters on the Speed--Accuracy Frontier\\ with and without Punctuation}
 
 % The template's default author block. In review mode acl.sty replaces the
 % whole block with "Anonymous ACL submission"; the placeholders below keep
@@ -47,17 +47,16 @@
 
 \input{sections/abstract}
 \input{sections/intro}
-\input{sections/method}
-% The main table and the main figure span both columns; they are input
-% here so that they float to the top of the pages that discuss them. Both
-% come from tables_config_final.json (check_numbers refuses a preview).
+% Table 1 spans both columns; inputting it here floats it to the top of page 2.
 \input{tables/systems}
+\input{sections/method}
 \input{sections/setup}
 \input{sections/results}
 \input{sections/analysis}
 \input{sections/related}
 \input{sections/conclusion}
 
+\clearpage
 \input{sections/limitations}
 \input{sections/ethics}
 

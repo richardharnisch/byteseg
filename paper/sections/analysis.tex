@@ -1,42 +1,10 @@
 \section{Analysis}
 \label{sec:analysis}
 
-This section uses development data. The first comparisons are between
-students trained on the \DevNumLangs{} languages of our first round,
-paired over the same sentences (Table~\ref{tab:ablations}).
+Development ablations show what drives byte-student accuracy and why one student struggles across both regimes, starting with paired comparisons on the \DevNumLangs{} first-round languages (Table~\ref{tab:ablations}, Appendix~\ref{app:ablations}).
 
-\paragraph{The table.}
-Without the hashed table, the byte student scores \DevBaseClean{} F1 on
-clean text and \DevBaseNoisy{} without punctuation. The table changes
-this by \DevHashGainClean{} points (95\% CI \DevHashGainCleanLo{} to
-\DevHashGainCleanHi{}) and \DevHashGainNoisy{} (\DevHashGainNoisyLo{} to
-\DevHashGainNoisyHi{}), for \HashMacPct\% more computation and
-\TableThroughputCostPct\% lower throughput; two more seeds agree.
-Nothing else we tried comes near it. A twelve-layer teacher changes clean F1 by
-\DevTeacherTwelveGainClean{}, a quarter more width by
-\DevWideGainClean{}, a table twice as large by \DevHashLargeGainClean{},
-and hard instead of soft targets by \AblHardClean{}, each smaller in
-size than the \RepBaseOneClean{} between two seeds of one student (the
-wider network gains \DevWideGainNoisy{} without punctuation). Text and
-coverage matter more: a quarter of the text changes F1 by
-\AblDataQuarterClean{} and \AblDataQuarterNoisy{} points, and training
-on all \FinalNumLangs{} languages by \CoverageDevClean{} and
-\CoverageDevNoisy{} on these \DevNumLangs{}.
+\paragraph{Hashed $n$-gram capacity.}
+Without hashed $n$-grams, the byte CNN scores \DevBaseClean{} clean and \DevBaseNoisy{} unpunctuated F1. Adding the hashed table lifts F1 by \DevHashGainClean{} clean (95\% CI \DevHashGainCleanLo{} to \DevHashGainCleanHi{}) and \DevHashGainNoisy{} unpunctuated (\DevHashGainNoisyLo{} to \DevHashGainNoisyHi{})---confirmed across two more seeds (mean \RepHashGainMeanClean{} clean, \RepHashGainMeanNoisy{} unpunctuated)---at \HashMacPct\% extra multiply-accumulates and \TableThroughputCostPct\% lower throughput. Other levers pale in comparison, often within seed variance (\RepBaseOneClean{} clean between baseline seeds): a twelve-layer teacher (\texttt{sat-12l-sm}) shifts clean F1 by \DevTeacherTwelveGainClean{}, a quarter more width by \DevWideGainClean{} (\DevWideGainNoisy{} unpunctuated), doubling the table by \DevHashLargeGainClean{}, and hard targets by \AblHardClean{}. Data scale and language breadth matter far more: halving training text shifts F1 by \AblDataHalfClean{} clean and \AblDataHalfNoisy{} unpunctuated (a quarter: \AblDataQuarterClean{} and \AblDataQuarterNoisy{}), while scaling from \DevNumLangs{} to \FinalNumLangs{} languages dilutes \DevNumLangs{}-language F1 by \CoverageDevClean{} clean and \CoverageDevNoisy{} unpunctuated.
 
-\paragraph{One model for both kinds of text.}
-Trained on clean views only, a first-round student changes by
-\AblViewsNoisy{} points without punctuation: the corrupted views carry
-that ability. They also cost clean accuracy. Over \FinalNumLangs{}
-development languages, each model at its best threshold for clean text,
-the general student scores \SpecFirstClean{}; a clean-only student
-scores \SpecEarlyClean{} after as many steps as the general student's
-run and \SpecFinalClean{} at the checkpoint selected from four times as
-many
-(Table~\ref{tab:specialists}; one run each, no intervals). That student
-reaches \SpecFinalCorr{} without punctuation, against the general
-student's \SpecFirstCorr{}. A mixture of clean and lowercased views
-scores \SpecMixClean{}, and \SpecDeepClean{} in a deeper, narrower
-network of about equal cost. At this size, robustness to missing
-punctuation costs a student clean accuracy, which is why we use two.
-Subword students and 8-bit weights did not pay off
-(Appendix~\ref{app:ablations}).
+\paragraph{The dual-regime trade-off.}
+On \DevNumLangs{} languages, removing corrupted views collapses unpunctuated F1 (\AblViewsNoisy{} points), confirming that multi-view supervision provides unpunctuated capability. Yet those views hurt clean accuracy: over \FinalNumLangs{} development languages at each model's best clean threshold (Table~\ref{tab:specialists}, Appendix~\ref{app:selection}; single runs, no CIs), the general student scores \SpecFirstClean{} clean (\SpecFirstCorr{} unpunctuated), whereas a clean-only student reaches \SpecEarlyClean{} at \SpecEarlyStep{} steps and \SpecFinalClean{} at the checkpoint chosen from \SpecLastStep{} steps---while dropping to \SpecFinalCorr{} unpunctuated. Mixing clean and lowercased views (\SpecMixClean{}) or deepening a narrower network (\SpecDeepClean{}) still trails clean-only training, motivating our routed pair. Subword students and 8-bit byte-student quantization did not pay off (Appendix~\ref{app:ablations}).

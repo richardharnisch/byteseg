@@ -1,86 +1,16 @@
 \section{Results}
 \label{sec:results}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.49\textwidth]{figures/pareto_pair_clean}\hfill
-\includegraphics[width=0.49\textwidth]{figures/pareto_pair_corrupted}
-\caption{Speed on one CPU thread (log scale) against test F1 relative to
-the pair (released seed), each system on the languages it supports, with
-95\% confidence intervals. SaT has 8-bit weights except at its leftmost
-point. No measured system lies in the shaded region. The general student was timed with the
-pair and is \RouterCostPctOne\% faster; in one of the three seeds it is
-\PairVsSingleCorrSameThrAbs{} points more accurate than the pair without
-punctuation.}
-\label{fig:frontier}
-\end{figure*}
+\paragraph{Gap to the teacher.}
+Across all \TestNumLangs{} languages (Table~\ref{tab:systems}), the routed pair runs \PairSpeedupOne{} times as fast as 8-bit \texttt{sat-3l-sm} on one thread (\PairSpeedupFour{} times on four; \PairSpeedupOverDefault{} times library defaults), but trails full-precision \texttt{sat-3l-sm} by \RoutedSatCleanDiffMeanAbs{} clean and \RoutedSatCorrDiffMeanAbs{} unpunctuated F1 (general student: \TestCleanDiffMeanAbs{} and \TestCorrDiffMeanAbs{}), far outside our initial half-point and one-point non-inferiority margins. Without punctuation, under half of its boundaries are correct (precision \PairCorrPrecision{}, recall \PairCorrRecall{}, released seed): it is no substitute for \texttt{sat-3l-sm} when unpunctuated fidelity is critical.
 
-\paragraph{Against the teacher.}
-The pair is \RoutedSatCleanDiffMeanAbs{} points below sat-3l-sm on clean
-text and \RoutedSatCorrDiffMeanAbs{} below on unpunctuated text, the
-general student alone \TestCleanDiffMeanAbs{} and
-\TestCorrDiffMeanAbs{} (Table~\ref{tab:systems}). Every interval lies far below the
-non-inferiority margins of half a point and one point that we had set.
-The pair is \PairSpeedupOne{} times as fast as sat-3l-sm with 8-bit
-weights on one thread and \PairSpeedupFour{} times on four. Without
-punctuation fewer than half of its boundaries are correct (precision
-\PairCorrPrecision{}, recall \PairCorrRecall{}, released seed): it is no
-substitute for SaT where boundaries matter.
+\paragraph{CPU frontier.}
+Figure~\ref{fig:frontier} maps single-thread speed against paired F1 difference to the pair for all \ParetoSystemsCount{} external systems (Table~\ref{tab:frontier-pair}, Appendix~\ref{app:baselines}). Of the \RoutedToolsCount{} tools, \RoutedFasterCount{} are faster. On clean text, the pair beats every faster tool in all three seeds: it leads the four closest---Punkt, spaCy senter, anySeg, and Razdel---by \RoutedFourLeadMin{} to \RoutedFourLeadMax{} F1 (every 95\% CI lower bound $\ge$ \RoutedFourCiLowMin{}), and the other \RoutedOtherCount{} by at least \RoutedOtherLeadMin{}. Without punctuation, those faster tools score at most \ParetoFasterCorrFoneMax{} F1, so the pair's lead of at least \RoutedCorrLeadMin{} points reflects their inability to segment unpunctuated text.
 
-\paragraph{Against the other systems.}
-Figure~\ref{fig:frontier} places each system by its speed and its F1
-difference to the pair (numbers in Table~\ref{tab:frontier-pair}). Of
-the tools, \RoutedFasterCount{} are faster. On clean text the pair leads
-the four closest of them, Punkt, spaCy's senter, anySeg and razdel, by
-\RoutedFourLeadMin{} to \RoutedFourLeadMax{} points over the seeds, with
-every interval at or above \RoutedFourCiLowMin{}, and the other
-\RoutedOtherCount{} by at least \RoutedOtherLeadMin{}. On unpunctuated
-text these tools score at most \ParetoFasterCorrFoneMax{} F1: the pair's
-lead of at least \RoutedCorrLeadMin{} points says only that they do not
-segment such text.
+Among the \PairSlowerCount{} slower systems, the pair beats every remaining tool on clean text too---closest is \PairClosestToolName{} by \PairAllToolsCleanLeadMin{} to \PairAllToolsCleanLeadMinMax{} on its \PairClosestToolLangs{} languages (lowest bound \RoutedAllToolsCleanCiLowMin{})---plus 8-bit \texttt{sat-1l-sm} (\RoutedOneLCleanMin{} to \RoutedOneLCleanMax{}) and \texttt{sat-3l} (\RoutedThreeLCleanMin{} to \RoutedThreeLCleanMax{}); only \texttt{sat-3l-sm} scores higher. Without punctuation, the pair beats 8-bit \texttt{sat-1l-sm} by \RoutedOneLCorrMin{} to \RoutedOneLCorrMax{} F1 at \PairSpeedupOverOneL{} times its speed, trailing only slower systems: NNSplit (by \PairNnsplitCorrGainMin{} to \PairNnsplitCorrGainMax{} on \NnsplitLangs{} languages at \PairSpeedupOverNnsplit{} times lower speed), \texttt{sat-3l} (\PairSatFullThreeCorrGainMin{} to \PairSatFullThreeCorrGainMax{}), and \texttt{sat-3l-sm}.
 
-The other \PairSlowerCount{} systems are slower. On clean text the pair
-is more accurate than each slower tool too; the closest is
-\PairClosestToolName{}, by \PairAllToolsCleanLeadMin{} to
-\PairAllToolsCleanLeadMinMax{} points on its \PairClosestToolLangs{}
-languages (lowest bound \RoutedAllToolsCleanCiLowMin{}). It is also more
-accurate than sat-1l-sm and the base model sat-3l; only sat-3l-sm is
-more accurate. On unpunctuated text the more accurate systems are
-NNSplit, by \PairNnsplitCorrGainMin{} to \PairNnsplitCorrGainMax{}
-points on its \NnsplitLangs{} languages at \PairSpeedupOverNnsplit{}
-times lower speed, sat-3l by \PairSatFullThreeCorrGainMin{} to
-\PairSatFullThreeCorrGainMax{}, and sat-3l-sm. The pair leads
-sat-1l-sm, which is \PairSpeedupOverOneL{} times slower, by
-\RoutedOneLCorrMin{} to \RoutedOneLCorrMax{} points.
-
-\paragraph{One student or two.}
-The general student alone is not on this frontier for clean text:
-\ParetoCleanDominatorsNames{} are faster and, by point estimate, more
-accurate on their languages, by \ParetoCleanDomGapMin{} to
-\ParetoCleanDomGapMax{} points (Table~\ref{tab:frontier-single}). The pair gains \PairCleanGainMin{} to
-\PairCleanGainMax{} points on clean text over the general student of the
-same seed, for twice the model size and \RouterCostPctOne\% less speed. On
-unpunctuated text the pair runs the general student itself, at a
-threshold chosen for that text alone instead of one chosen for both
-kinds. In two seeds the two thresholds differ, and the pair gains
-\PairVsSingleCorrOtherMin{} and \PairVsSingleCorrOtherMax{} points. In
-the third they coincide, and the pair differs from the general student
-only on the \RouteSameThrDiffCells{} test files that the router sent to
-the clean-text student, which cost \PairVsSingleCorrSameThrAbs{} points
-(Table~\ref{tab:seeds}).
-There the general student is both faster and more accurate than the
-pair; our frontier statement does not count it (\S\ref{sec:setup}). The router sends \RouteMisroutedMin{} or
-\RouteMisroutedMax{} of a seed's \RouteCellsTotal{} test files to the
-model of the other kind (Appendix~\ref{app:router}).
+\paragraph{One student vs.\ two.}
+Routing is essential on clean text: alone, the general student is beaten on clean text by four faster tools---\ParetoCleanDominatorsNames{}---by \ParetoCleanDomGapMin{} to \ParetoCleanDomGapMax{} points (Table~\ref{tab:frontier-single}, Appendix~\ref{app:baselines}). The pair gains \PairCleanGainMin{} to \PairCleanGainMax{} clean F1 over the same-seed general student, for twice the disk size (\RoutedSizeMb{} vs.\ \RoutedStudentSizeMb{}\,MB) and \RouterCostPctOne\% lower single-thread speed. On unpunctuated text, the router runs the general student at an unpunctuated-specific threshold (\RoutedUnpunctThr{}): in two seeds this gains \PairVsSingleCorrOtherMin{} and \PairVsSingleCorrOtherMax{} points; in the third, thresholds coincide and \RouteSameThrDiffCells{} misrouted files cost \PairVsSingleCorrSameThrAbs{} F1 (Table~\ref{tab:seeds}, Appendix~\ref{app:router}). There the general student is marginally faster and more accurate, reported here rather than counted as an external competitor (\S\ref{sec:setup}). Overall, \RouteMisroutedMin{} or \RouteMisroutedMax{} of \RouteCellsTotal{} test files are misrouted per seed.
 
 \paragraph{Short and informal inputs.}
-The router and the thresholds were tuned on whole documents;
-Table~\ref{tab:secondary} has other inputs. When every pair of adjacent
-sentences is segmented on its own, the pair is
-\SecPairsCleanDiffMin{} to \SecPairsCleanDiffMax{} points above the
-general student on clean text. On unpunctuated text it is
-\SecPairsCorrOtherMaxAbs{} to \SecPairsCorrOtherMinAbs{} points below
-in the two seeds with the lower threshold and level in the third
-(\SecPairsCorrSameMin{} to \SecPairsCorrSameMax{}). On punctuated
-Slovenian tweets the pair scores \SecTweetsSlCleanTwo{} against the
-general student's \SecTweetsSlCleanOne{}.
+On secondary test sets outside document-level tuning (Table~\ref{tab:secondary}, Appendix~\ref{app:secondary}), isolated adjacent sentence pairs still favor the pair on clean text (\SecPairsCleanDiffMin{} to \SecPairsCleanDiffMax{} F1 over the general student), but without punctuation it trails by \SecPairsCorrOtherMaxAbs{} to \SecPairsCorrOtherMinAbs{} points in the two seeds with the lower unpunctuated threshold (staying level, \SecPairsCorrSameMin{} to \SecPairsCorrSameMax{}, in the third). On punctuated tweets, the pair gains on Serbian (\SecTweetsSrCleanTwo{} vs.\ \SecTweetsSrCleanOne{}) but drops on Slovenian (\SecTweetsSlCleanTwo{} vs.\ \SecTweetsSlCleanOne{}), showing routing sensitivity on short informal inputs.

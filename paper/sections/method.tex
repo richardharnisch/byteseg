@@ -1,53 +1,14 @@
 \section{Method}
 \label{sec:method}
 
-\paragraph{Student.}
-A student reads the UTF-8 bytes of the text. Each byte is embedded in
-$d$ dimensions and projected to width $w$. To this we add hashed byte
-$n$-gram embeddings, as in fastText
-\citep{bojanowski-etal-2017-enriching} and CANINE
-\citep{clark-etal-2022-canine}: for every byte and every order $n$ in a
-small set, the $n$-gram that ends at the byte is hashed into one shared
-table of $B$ rows of dimension $d_h$; the rows are summed, projected to
-width $w$ and added to the byte embedding. A lookup needs no
-multiplications, so the table adds only $d_h w$ multiply-accumulates per
-byte while holding most of the parameters: with orders \HashOrders{},
-$B=2^{\HashBucketsLog}$ and $d_h=\HashDim{}$ it takes \HashTableMB{}\,MB
-of a \ModelMB{}\,MB model. Then come \RecipeBlocks{} residual blocks,
-each a convolution of kernel width three whose dilation doubles from
-block to block, for a receptive field of \RecipeRf{} bytes, and a
-pointwise classifier that gives one boundary logit per byte. With $d=\RecipeDim{}$ and
-$w=\RecipeWidth{}$ the network costs \RecipeMacs{} multiply-accumulates
-per byte.
+\paragraph{Student architecture.}
+To avoid subword tokenization overhead, each student reads raw UTF-8 bytes, embeds each byte in $d=\RecipeDim{}$ dimensions, and projects it to width $w=\RecipeWidth{}$. Following fastText \citep{bojanowski-etal-2017-enriching} and CANINE \citep{clark-etal-2022-canine}, we add lexical capacity without heavy matrix multiplications via a shared hashed byte $n$-gram table ($B=2^{\HashBucketsLog{}}$ rows of dimension $d_h=\HashDim{}$): for each byte, $n$-grams of orders \HashOrders{} ending there are hashed into the table, summed, projected to width $w$, and added to the byte representation. Because lookups require no multiplications, the table holds \HashTableMB{}\,MB of a \ModelMB{}\,MB model while adding only $d_h w$ multiply-accumulates per byte (\HashMacPct\% of compute). Next come \RecipeBlocks{} residual blocks---dilated 1D convolutions of kernel width three (dilation doubling to \RecipeDilMax{}), batch normalization, and GELU---giving a \RecipeRf{}-byte receptive field, and a pointwise head outputting one logit per byte (\RecipeMacs{} multiply-accumulates per byte total). For multi-byte characters, the boundary after a character is read at the first byte of the following character.
 
-\paragraph{Targets and views.}
-The teacher, sat-3l-sm, labels every character of the \emph{clean}
-training text with a boundary probability. The student sees that text
-through several views: the clean text, and versions with punctuation
-removed, casing removed, or both, among them the corruption of SaT's
-benchmark (\S\ref{sec:setup}). Each character of a view inherits the
-probability of the clean character it comes from; where removed
-punctuation merges several clean positions into one, the view position
-takes their maximum. The student thus learns where the teacher splits
-clean text from whatever evidence a view retains, with a binary
-cross-entropy loss. Gold boundaries from Universal Dependencies training
-splits \citep{nivre-etal-2020-universal} are mixed in as hard labels,
-and training text that overlaps an evaluation set is removed
-(Appendix~\ref{app:training}).
+\paragraph{Multi-view distillation.}
+Using \texttt{sat-3l-sm} as teacher, we label every character of clean web text across \FinalNumLangs{} languages with boundary probabilities. Each passage is presented through multiple views: clean text, or corrupted views removing punctuation, casing, or both, including SaT's benchmark corruption (\S\ref{sec:setup}). Each view character inherits its source clean character's probability, taking the maximum where deleted punctuation merges adjacent positions. Students minimize binary cross-entropy against these soft targets, mixed with hard Universal Dependencies gold boundaries \citep{nivre-etal-2020-universal}, after filtering out text overlapping evaluation sets (Appendix~\ref{app:training}).
 
 \paragraph{Inference.}
-Long inputs are cut into overlapping chunks such that every byte is
-scored once, with its whole receptive field; SaT averages over
-overlapping windows. A boundary is accepted where a sentence can end (after sentence-final
-punctuation, at whitespace, between characters of scripts written
-without spaces) and the probability exceeds a threshold.
+Unlike SaT, which averages overlapping windows, our students process overlapping byte chunks so every byte is scored once with its full \RecipeRf{}-byte context. A boundary is emitted when its probability exceeds a threshold at a valid candidate site: after sentence-final punctuation, at whitespace, or within spaceless scripts (Chinese, Japanese, Thai, Khmer, Burmese).
 
-\paragraph{Two students and a router.}
-The \emph{general student} trains on all views. The \emph{clean-text
-    student} has the same architecture, trains on the clean view only, and
-runs four times as many steps. A router reads each input once and sends
-it to the clean-text student if capitals make up at least
-\RouterUpperMinPct\% of its cased letters or sentence-final punctuation
-at least \RouterCutoffPct\% of its non-whitespace characters, and to the
-general student otherwise. Each student has its own threshold. We call
-the two students with the router the \emph{pair}.
+\paragraph{Routed pair.}
+Because one compact student trades clean accuracy for unpunctuated robustness (\S\ref{sec:analysis}), we pair two identical students: a \emph{general student} trained on all views, and a \emph{clean-text student} trained on clean views alone for four times as many steps. A linear-time router sends each input to the clean-text student if uppercase letters are at least \RouterUpperMinPct\% of cased letters or sentence-final punctuation is at least \RouterCutoffPct\% of non-whitespace characters, and to the general student otherwise, each with its own threshold (Appendix~\ref{app:router}). Models load lazily; we call this system the \emph{routed pair} (or \emph{pair}).

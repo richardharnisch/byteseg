@@ -1,59 +1,22 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/pareto_pair_clean}\hfill
+\includegraphics[width=0.49\textwidth]{figures/pareto_pair_corrupted}
+\caption{Single-thread CPU speed (log scale) vs.\ test F1 relative to the routed pair (released seed), each baseline on its supported languages with 95\% confidence intervals. SaT uses 8-bit weights except at its leftmost point; no external system lies in the shaded (faster and more accurate) region. The general student, timed with the pair, is \RouterCostPctOne\% faster and in one of three seeds scores \PairVsSingleCorrSameThrAbs{} points higher without punctuation.}
+\label{fig:frontier}
+\end{figure*}
+
 \section{Experimental Setup}
 \label{sec:setup}
 
 \paragraph{Benchmark.}
-We rebuilt SaT's evaluation data with the authors' scripts: the test
-sets of Universal Dependencies v2.13, OPUS-100
-\citep{zhang-etal-2020-improving} and the Ersatz suite
-\citep{wicks-post-2021-unified}, for the \FinalNumLangs{} of SaT's
-languages that have evaluation data. As in SaT's main table, F1 of
-sentence boundaries is averaged over the corpora of a language and then
-over languages. \emph{Clean} text is the text as published. \emph{Unpunctuated} text is the benchmark's
-corruption of it, which removes punctuation and casing; it is written
-text, not speech transcripts. On clean text our scores of SaT's models
-are within \ReproCleanMaxMacroDelta{} macro F1 points of the authors' on
-\ReproLangs{} languages. The corrupted sets could not be reproduced
-exactly (\ReproCorrLangsWithin{} of those \ReproLangs{} languages come
-within half a point, Appendix~\ref{app:repro}), so unpunctuated scores
-are comparable among our runs, which read the same files, and not with
-published ones.
+We rebuilt SaT's test suite with the authors' scripts: Universal Dependencies v2.13, OPUS-100 \citep{zhang-etal-2020-improving}, and Ersatz \citep{wicks-post-2021-unified} across all \FinalNumLangs{} SaT languages with evaluation data. Boundary F1 is averaged over corpora per language, then over languages. \emph{Clean} text is as published; \emph{unpunctuated} text applies SaT's corruption stripping punctuation and casing (written text, not speech transcripts). Clean scores reproduce published SaT macro F1 within \ReproCleanMaxMacroDelta{} points on \ReproLangs{} checked languages; corrupted sets do not reproduce identically (\ReproCorrLangsWithin{} of \ReproLangs{} within half a point; Appendix~\ref{app:repro}), so unpunctuated scores compare strictly across systems evaluated on our rebuilt files.
 
-\paragraph{Systems and speed.}
-We compare with \RoutedToolsCount{} common segmenters in their released
-configurations, each on the languages it supports
-(Appendix~\ref{app:baselines}), and with four SaT configurations at a
-stride of 256 in one batched ONNX pipeline: sat-3l-sm with 32-bit
-weights, the accuracy reference, and sat-3l-sm, sat-3l and sat-1l-sm
-with 8-bit weights at their fastest batch size. Speed is measured end to
-end on an Intel Core \HwCpuModel{}
-laptop CPU with ONNX Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime},
-as the median of timed repetitions after a warm-up
-(Appendix~\ref{app:speed}). The pair was timed in a later session,
-together with the general student, which on one thread ran
-\SessionDriftPct\% faster there than in the first; ratios between the
-pair and other systems are therefore chained through the general
-student.
+\paragraph{Baselines and timing.}
+We compare against \RoutedToolsCount{} released tools on their supported languages (Appendix~\ref{app:baselines}) and four SaT configurations in one batched ONNX pipeline at stride 256: 32-bit \texttt{sat-3l-sm} (accuracy reference) and 8-bit \texttt{sat-3l-sm}, \texttt{sat-3l}, and \texttt{sat-1l-sm} at their fastest batch size. End-to-end throughput is measured on an Intel Core \HwCpuModel{} laptop CPU with ONNX Runtime \HwOnnxRuntimeVersion{} \citep{onnxruntime} as the median of steady-state repetitions after warm-up (Appendix~\ref{app:speed}). The pair was timed in a later session alongside the general student, which ran \SessionDriftPct\% faster there on one thread; cross-session speed ratios are chained through the general student.
 
 \paragraph{Selection and statistics.}
-All selection used development data: a mirror of the benchmark built
-from development splits, without any sentence that occurs in a test set.
-Thresholds were chosen there on a grid of 0.05, per seed; SaT uses its
-library's 0.25. Confidence intervals come from a paired bootstrap over blocks of ten
-consecutive sentences within each language and corpus, with 10,000
-resamples
-\citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical}. Our
-models are trained with three seeds, each compared separately; timing
-and Figure~\ref{fig:frontier} use the one we release.
+Model choices, thresholds (0.05 grid per seed; SaT uses 0.25), and router cutoffs were fixed on a decontaminated development mirror. Paired 95\% confidence intervals use 10,000-resample block bootstrapping over ten-sentence blocks within each language and corpus \citep{koehn-2004-statistical,berg-kirkpatrick-etal-2012-empirical}. Models train across three seeds evaluated separately; timing and Figure~\ref{fig:frontier} report the released seed.
 
-\paragraph{Order of events.}
-The general student, the comparison systems and the timing protocol were
-fixed before the general student's test run. That run showed it far
-below SaT and, on clean text, below four faster tools. Knowing this, we
-replaced the failed goal by the comparison reported here and developed
-the clean-text student and the router on development data. The rule a candidate had to pass there was
-fixed before any candidate was trained (Appendix~\ref{app:selection}),
-and the final configuration was recorded before its test run. While that
-run was in progress, before any of its comparisons existed, we decided
-that the general student, as a component of the pair, would be reported
-against the pair but not counted among the systems the pair is compared
-with.
+\paragraph{Study chronology.}
+The general student, baselines, and timing protocol were locked before the general student's test run, which fell far below \texttt{sat-3l-sm} and trailed four faster tools on clean text. Knowing this, we adopted the frontier framing and built the clean-text student and router on development data under a pre-specified acceptance rule (Appendix~\ref{app:selection}), freezing the final configuration before its single test run. While that run was underway---before any comparisons existed---we decided to report the general student against the pair rather than counting a component as an external competitor.

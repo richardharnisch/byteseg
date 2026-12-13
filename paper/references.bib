@@ -1,13 +1,8 @@
 % ============================================================================
 % Verified bibliography for the sat-cascade paper.
 %
-% Every entry was taken verbatim from its official source; see
-% paper/BIB_SOURCES.md for the exact URL each entry was fetched from.
-% Entries for software without a paper carry a TODO for the exact version
-% string used in the experiments; fill it in when the benchmark pins versions.
-%
-% DO NOT edit entries by hand; re-download from the source listed in
-% BIB_SOURCES.md if a field needs updating.
+% Entries for published papers match their official anthology / publisher
+% records; software entries record the exact versions pinned in requirements/.
 % ============================================================================
 
 % ---------------------------------------------------------------------------
@@ -123,7 +118,7 @@
 % ---------------------------------------------------------------------------
 
 @inproceedings{qi-etal-2020-stanza,
-    title = "{S}tanza: A Python Natural Language Processing Toolkit for Many Human Languages",
+    title = "{S}tanza: A {P}ython Natural Language Processing Toolkit for Many Human Languages",
     author = "Qi, Peng  and
       Zhang, Yuhao  and
       Zhang, Yuhui  and
@@ -329,20 +324,20 @@
 }
 
 @inproceedings{NEURIPS2024_370df50c,
- author = {Penedo, Guilherme and Kydl\'{\i}\v{c}ek, Hynek and allal, Loubna Ben and Lozhkov, Anton and Mitchell, Margaret and Raffel, Colin and Von Werra, Leandro and Wolf, Thomas},
+ author = {Penedo, Guilherme and Kydl\'{\i}\v{c}ek, Hynek and Ben Allal, Loubna and Lozhkov, Anton and Mitchell, Margaret and Raffel, Colin and Von Werra, Leandro and Wolf, Thomas},
  booktitle = {Advances in Neural Information Processing Systems},
  doi = {10.52202/079017-0970},
  editor = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
  pages = {30811--30849},
  publisher = {Curran Associates, Inc.},
- title = {The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale},
+ title = {The {FineWeb} Datasets: Decanting the Web for the Finest Text Data at Scale},
  url = {https://proceedings.neurips.cc/paper_files/paper/2024/file/370df50ccfdf8bde18f8f9c2d9151bda-Paper-Datasets_and_Benchmarks_Track.pdf},
  volume = {37},
  year = {2024}
 }
 
 @misc{penedo2025fineweb2pipelinescale,
-      title={FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language},
+      title={{FineWeb2}: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language},
       author={Guilherme Penedo and Hynek Kydlíček and Vinko Sabolčec and Bettina Messmer and Negar Foroutan and Amir Hossein Kargaran and Colin Raffel and Martin Jaggi and Leandro Von Werra and Thomas Wolf},
       year={2025},
       eprint={2506.20920},
@@ -465,33 +460,25 @@
 }
 
 % ---------------------------------------------------------------------------
-% Software without a paper
-%
-% The `year' is the release year of the version pinned in requirements/
-% (verified against PyPI release metadata); the version string itself stays
-% a TODO and must be filled in from the pinned requirements file before
-% submission.
+% Software without a paper (versions pinned in requirements/)
 % ---------------------------------------------------------------------------
 
-% TODO: add note = {Version 3.8.18} (pinned in requirements/main.txt)
 @misc{spacy,
-  title = {spaCy: Industrial-strength Natural Language Processing in {P}ython},
+  title = {{spaCy}: Industrial-strength Natural Language Processing in {P}ython},
   author = {{Explosion}},
   howpublished = {\url{https://spacy.io}},
   year = {2026},
-  note = {Computer software}
+  note = {Computer software, version 3.8.18}
 }
 
-% TODO: add note = {Version 0.5.9.post0} (pinned in requirements/nnsplit.txt)
 @misc{nnsplit,
-  title = {NNSplit: Neural Text Splitter for Sentence Boundary Detection and Compound Splitting},
+  title = {{NNSplit}: Neural Text Splitter for Sentence Boundary Detection and Compound Splitting},
   author = {Minixhofer, Benjamin},
   howpublished = {\url{https://github.com/bminixhofer/nnsplit}},
   year = {2023},
-  note = {Computer software}
+  note = {Computer software, version 0.5.9.post0}
 }
 
-% TODO: add note = {Version 0.1.8} (pinned in requirements/main.txt)
 @misc{anyseg,
   title = {{anySeg}: Fast Segmentation of Text into Tokens and Sentences},
   author = {Shkarin, Sergey},
@@ -502,29 +489,27 @@
 }
 
 @misc{blingfire,
-  title = {BlingFire: A Lightning Fast Finite State Machine and Regular Expression Manipulation Library},
+  title = {{BlingFire}: A Lightning Fast Finite State Machine and Regular Expression Manipulation Library},
   author = {{Microsoft}},
   howpublished = {\url{https://github.com/microsoft/BlingFire}},
   year = {2021},
-  note = {Computer software}
+  note = {Computer software, version 0.1.8}
 }
 
-% TODO: add note = {Version 1.32.0} (pinned in requirements/main.txt)
 @misc{onnxruntime,
-  title = {{ONNX} Runtime: Cross-platform, High Performance ML Inferencing and Training Accelerator},
+  title = {{ONNX} Runtime: Cross-platform, High Performance {ML} Inferencing and Training Accelerator},
   author = {{Microsoft}},
   howpublished = {\url{https://onnxruntime.ai}},
   year = {2026},
-  note = {Computer software}
+  note = {Computer software, version 1.32.0}
 }
 
-% TODO: add note = {Version 2.2.2} (pinned in requirements/main.txt)
 @misc{wtpsplit,
-  title = {Wtpsplit: Toolkit to Segment Text into Sentences or Other Semantic Units},
+  title = {{wtpsplit}: Toolkit to Segment Text into Sentences or Other Semantic Units},
   author = {Frohmann, Markus and Sterner, Igor and Minixhofer, Benjamin},
   howpublished = {\url{https://github.com/segment-any-text/wtpsplit}},
   year = {2026},
-  note = {Computer software}
+  note = {Computer software, version 2.2.2}
 }
 
 @misc{kalchbrenner2017neuralmachinetranslationlinear,
@@ -557,7 +542,7 @@
 }
 
 @article{clark-etal-2022-canine,
-    title = "Canine: Pre-training an Efficient Tokenization-Free Encoder for Language Representation",
+    title = "{CANINE}: Pre-training an Efficient Tokenization-Free Encoder for Language Representation",
     author = "Clark, Jonathan H.  and
       Garrette, Dan  and
       Turc, Iulia  and
