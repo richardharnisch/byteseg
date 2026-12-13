@@ -1,6 +1,6 @@
 {
-  "results_path": "/home/richard/sat-cascade/results/sateval/repro/referee_sat3l_sacrene.json",
-  "released_dir": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
+  "results_path": "results/sateval/repro/referee_sat3l_sacrene.json",
+  "released_dir": "data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
   "released_metric": "u",
   "our_metric": "f1",
   "datasets": [
@@ -13,7 +13,7 @@
   "models": {
     "sat-3l": {
       "released_stem": "sat-3l",
-      "released_path": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-3l.json",
+      "released_path": "data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-3l.json",
       "candidate_stems": [
         "sat-3l"
       ],

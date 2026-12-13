@@ -5,7 +5,7 @@
  "dataset": "ersatz",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/de/ersatz.jsonl",
+ "evalset": "data/sateval/evalsets/de/ersatz.jsonl",
  "evalset_sha256": "bb6ee06da8b9aaba4abff40d2fad3147c2420e446538ede6af1c1634b1916a37",
  "n_sentences": 1965,
  "n_chars": 222802,
@@ -3505,7 +3505,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:spacy:xx_sent_ud --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:spacy:xx_sent_ud --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "spacy",
  "tool_variant": "xx_sent_ud",
  "tool_version": "spacy-3.8.18",
@@ -3513,10 +3513,10 @@
   "spacy": "3.8.18"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
-   "error": "[Errno 21] Is a directory: '/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
+  ".venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
+   "error": "[Errno 21] Is a directory: '.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
   }
  },
  "contamination": "senter trained on UD 2.8 subset incl. German-GSD (AUDIT.md) == eval treebank GSD - UD-trained model, test treebank overlap"

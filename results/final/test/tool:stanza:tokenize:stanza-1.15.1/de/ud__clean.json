@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl",
+ "evalset": "data/sateval/evalsets/de/ud.jsonl",
  "evalset_sha256": "30a2c9269f40a4befdbbd5629bbd6a9db8d666a53dc4f38fb4bdad00a7dcf8c5",
  "n_sentences": 977,
  "n_chars": 98016,
@@ -1702,7 +1702,7 @@
  ],
  "split": "test",
  "git_commit": "2bc2a4a2632108cee3668211f0e087ed6832bcd3",
- "command_line": "scripts/final_eval/run_eval.py --system tool:stanza:tokenize --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:stanza:tokenize --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "stanza",
  "tool_variant": "tokenize",
  "tool_version": "stanza-1.15.1",
@@ -1710,9 +1710,9 @@
   "stanza": "1.15.1"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-de/snapshots/e7acb8e5f0ff683032c9c60fe95c2a003c672a16/models/tokenize/combined_nocharlm.pt": {
+  "~/.cache/huggingface/hub/models--stanfordnlp--stanza-de/snapshots/e7acb8e5f0ff683032c9c60fe95c2a003c672a16/models/tokenize/combined_nocharlm.pt": {
    "sha256": "1c1a399870a2dd771356e0e611de8323b42df439a44a66dc8023d8d456217de1",
    "bytes": 655751
   }

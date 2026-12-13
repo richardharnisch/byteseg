@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/be/ud.jsonl",
+ "evalset": "data/sateval/evalsets/be/ud.jsonl",
  "evalset_sha256": "5114500b95fcb198ec14b97466a5e72211fe77cc016e1f8053b6582479f7f535",
  "n_sentences": 1077,
  "n_chars": 104486,
@@ -1694,7 +1694,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:syntok:default --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:syntok:default --langs be --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "syntok",
  "tool_variant": "default",
  "tool_version": "syntok-1.4.4",
@@ -1702,7 +1702,7 @@
   "syntok": "1.4.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - hand-written rules (AUDIT.md)"
 }

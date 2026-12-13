@@ -27,7 +27,7 @@
  "threshold": 0.2,
  "threshold_source": "checkpoint (best dev threshold)",
  "source_checkpoint": {
-  "path": "/home/richard/sat-cascade-src/results/phase2/runs/p2-hash-t3l-s2/best.pt",
+  "path": "results/phase2/runs/p2-hash-t3l-s2/best.pt",
   "sha256": "9f47062751e88e01c330883232dceb0dfa38255cc2b6d0a28b996045fdc309a5"
  },
  "best": {
@@ -52,7 +52,7 @@
  "threshold_exported": 0.65,
  "threshold_selection": {
   "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
-  "sweep": "/home/richard/sat-cascade-src/results/phase2/diag/threshold_sweep_p2-hash-t3l-s2.json",
+  "sweep": "results/phase2/diag/threshold_sweep_p2-hash-t3l-s2.json",
   "sweep_sha256": "990274cd9f5f4260236489179521ab1aef118425e9cec0fa855ab7c4e54b5037",
   "grid": [
    0.05,

@@ -1,0 +1,31 @@
+{
+ "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s2",
+ "system_id": "bytestudent:results/phase2/exports/p2-hash-t3l-s2",
+ "task": "pairs",
+ "lang": "hy",
+ "dataset": "ud",
+ "variant": "corrupted",
+ "split": "test",
+ "threshold": 0.2,
+ "evalset": "data/sateval/evalsets/hy/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "e78e05851e63313365db1664e49851e4f59f7f6c13d04f06bab0b20753e64100",
+ "model_files": {
+  "results/phase2/exports/p2-hash-t3l-s2/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "results/phase2/exports/p2-hash-t3l-s2/student.json": {
+   "sha256": "2c561ec0d68021767508444bb9bf940422f929bed8c08c51fb13a9be4f4b9725",
+   "bytes": 2517
+  }
+ },
+ "u": 0.6116788616788617,
+ "u_acc": 0.14864864864864866,
+ "n_pairs": 148,
+ "n_sentences": 595,
+ "git_commit": "79e40975d55c87ab2f38d2b507ccf6668ff4142b",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system bytestudent:results/phase2/exports/p2-hash-t3l-s2 --task pairs --split test --langs hy --threads 1",
+ "seconds": 0.40942031203303486,
+ "segmenter_calls": 148,
+ "segmenter_chars": 30771
+}

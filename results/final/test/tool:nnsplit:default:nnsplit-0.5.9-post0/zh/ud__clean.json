@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/zh/ud.jsonl",
+ "evalset": "data/sateval/evalsets/zh/ud.jsonl",
  "evalset_sha256": "c79d098d653da21281938b78cb28ad3c870182293366ffc7da5fe310044f7d0d",
  "n_sentences": 500,
  "n_chars": 19235,
@@ -954,7 +954,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:nnsplit:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:nnsplit:default --langs zh --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "nnsplit",
  "tool_variant": "default",
  "tool_version": "nnsplit-0.5.9-post0",
@@ -963,9 +963,9 @@
   "onnxruntime": "1.12.0"
  },
  "tool_env": "nnsplit",
- "tool_interpreter": "/home/richard/sat-cascade/envs/nnsplit/bin/python",
+ "tool_interpreter": "envs/nnsplit/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nnsplit/zh/model.onnx": {
+  "~/.cache/nnsplit/zh/model.onnx": {
    "sha256": "6cfdf98b039e38e84f7efea279b87666de12b3928576a1b331a0c8260eb34894",
    "bytes": 4062819
   }

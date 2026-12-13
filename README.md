@@ -1,136 +1,82 @@
-# sat-cascade
+# byteseg
 
-Code, evaluation results, and LaTeX sources for **"Byte-Level Sentence Segmenters on the Speed–Accuracy Frontier with and without Punctuation"** (`paper/`).
+Fast multilingual sentence segmentation on CPUs with byte-level models distilled from SaT. `byteseg` splits text into sentences in 81 languages, with or without punctuation. The released model, `byteseg-pair`, pairs two byte-level convolutional models with a router that sends each input to one of them.
 
-We distil Segment any Text (`sat-3l-sm`, wtpsplit) into lightweight dilated convolutional networks over UTF-8 bytes with a hashed byte $n$-gram embedding table (~67 MB on disk, lookup-based at 0.8% extra compute). Because one student does not serve punctuated and unpunctuated text equally well, we train two students of the same architecture:
+## Motivation
 
-- **General student**: trained on clean web text and corrupted views (lowercased, punctuation removed, Moses-tokenized) across 81 languages.
-- **Clean-text student**: trained on clean text only.
-- **Routed pair**: routes each input to the clean-text student when it contains sufficient capitalization or sentence-final punctuation, and to the general student otherwise.
+Fast rule-based and statistical segmenters rely on punctuation, and every tool faster than `byteseg` scores at most 3.41 F1 on text without punctuation and casing. SaT (Segment any Text) handles 85 languages with or without punctuation, but reads only 667 characters per second on one CPU thread with its library defaults and 6,860 in an optimized 8-bit ONNX pipeline.
 
-Every number, table, and figure in `paper/` is generated programmatically from the committed result files under `results/` and verified by `scripts/paper/check_numbers.py`.
+## Method
 
-## Main results
+SaT's `sat-3l-sm` is distilled into dilated convolutional networks that read UTF-8 bytes; most of each model's capacity is a table of hashed byte n-gram embeddings (67.1 of its 67.9 MB), read by lookup at 0.8% extra computation. The teacher's boundary probabilities on clean web text are transferred to corrupted views of the same text (lowercased, punctuation removed, or both), so one model learns both kinds of text. Because one compact model loses clean-text accuracy when it also learns unpunctuated text, there are two: a general model trained on all views and a clean-text model trained on clean text only; a rule sends an input to the clean-text model if uppercase letters make up at least 0.1% of its cased letters or sentence-final punctuation at least 1.3% of its non-whitespace characters, and to the general model otherwise.
 
-Test results on SaT's 81-language benchmark (Universal Dependencies, OPUS-100, Ersatz; 3 seeds, macro F1 in points; paired block-bootstrap 95% CIs over seeds). Throughput is end-to-end characters per second on an Intel Core i7-1195G7 CPU (`results/speed2/timing_d31/` and `results/speed2/timing_punct/`).
+## Results
 
-| System | Clean F1 | Corrupted F1 | 1-thread chars/s | 4-thread chars/s | Disk size |
-|---|---:|---:|---:|---:|---:|
-| `sat-3l-sm` (fp32) | 91.47 | 65.33 | 2,675 | 6,753 | 127.0 MB |
-| `sat-3l-sm` (int8, stride 256) | 91.37 | 64.93 | 6,860 | 12,575 | 127.0 MB |
-| `sat-1l-sm` (int8, stride 256) | 82.29 | 42.06 | 19,864 | 27,232 | 109.7 MB |
-| General student (mean, 3 seeds) | 82.03 | 44.72 | 106,628 | 225,340 | 67.9 MB |
-| Routed pair (mean, 3 seeds) | 85.15 | 45.08 | 111,263* | 222,436* | 135.9 MB |
+On SaT's 81-language test benchmark (Universal Dependencies, OPUS-100, and Ersatz; macro F1, mean over three training seeds unless stated):
 
-*\*Timed in a second session alongside the general student (112,199 and 225,165 chars/s), giving a 0.8% / 1.2% routing overhead and a 15.4× speed-up over 8-bit `sat-3l-sm` on one thread.*
+- **Accuracy:** `byteseg-pair` scores 85.15 on clean text and 45.08 without punctuation and casing (released seed: 85.22 and 45.25), compared with 91.47 and 65.33 for `sat-3l-sm`.
+- **Speed:** 111,263 characters per second on one thread of an Intel Core i7-1195G7 — 15.4 times as fast as 8-bit `sat-3l-sm` in an optimized ONNX pipeline and 159 times as fast as `sat-3l-sm` with the library defaults.
+- **Comparison with `sat-1l-sm`:** More accurate than SaT's smallest model, 8-bit `sat-1l-sm`, in every seed (+2.82 to +2.94 F1 on clean text and +2.72 to +3.24 without punctuation), at 5.3 times its speed.
+- **Comparison with other systems:** More accurate on clean text than each of the 14 rule-based and statistical tools measured, in every seed. Across all 18 systems measured (14 tools and 4 SaT configurations), none that is faster is more accurate, on clean text or without punctuation, in any seed.
+- **Short unpunctuated inputs:** On pairs of sentences without punctuation, the general model alone at its own threshold (0.2 in the release) is more accurate than the pair.
 
-- **Speed-accuracy frontier**: Across 18 measured systems (14 rule-based/statistical tools and 4 SaT configurations), no faster system is more accurate than the routed pair on either clean or corrupted text in any of the three seeds (`results/final/compare/final-cleanonly48k__test_rule.json`).
-- **Clean-text leads over faster tools** (each on its supported languages, all 95% CIs > 0): Punkt (+1.63 to +1.68, 19 langs), spaCy `senter` (+1.80 to +1.86, 7 langs), anySeg (+3.00 to +3.13, 2 langs), Razdel (+2.17 to +2.42, 1 lang). Counting slower tools too, the pair beats all 14 tools on clean text in every seed.
-- **Without punctuation**: every faster tool trails by at least 35.8 F1 points. Both the general student and the routed pair outperform `sat-1l-sm` (8-bit) while running over 5× faster.
-- **Trade-offs**: Higher accuracy is available from slower multi-layer transformers such as `sat-3l-sm` (+6.32 clean / +20.25 corrupted over the pair; even in 8-bit it runs 15.4× slower on one thread). On short unpunctuated inputs (sentence pairs), the general student alone is stronger than the routed pair.
+## Using the model
 
-## Installation and inference
+Install inside a clone of this repository (Python 3.11 or newer):
 
-`pip install .` installs the lightweight `microsplit` inference package (requires only `numpy`, `onnxruntime`, and `tokenizers`; `import microsplit` never imports PyTorch). Training, evaluation, and baseline scripts require the `[research]` extra and the environments documented in [SETUP.md](SETUP.md).
+```bash
+pip install .
+```
+
+Download the released model (version 1.0.0, tag `v1.0.0`) from the Releases page of this repository, for example with the GitHub CLI inside the clone:
+
+```bash
+gh release download v1.0.0 --pattern '*.tar.gz'
+tar -xzf byteseg-pair-v1.0.0.tar.gz
+```
+
+Use it from Python:
 
 ```python
-from microsplit import Segmenter, RoutedSegmenter
+import byteseg
 
-# Single byte student
-seg = Segmenter.load("path/to/student_model_dir", threads=1)
-seg.split("Hello world. This is a test.")
-seg.split_offsets("Hello world. This is a test.")
-seg.predict_proba("Hello world. This is a test.")
-
-# Routed pair (clean-text + general student)
-pair = RoutedSegmenter.load("path/to/routed_model_dir", threads=1)
-pair.split("Hello world. This is a test.")
+seg = byteseg.load("byteseg-pair-v1.0.0")
+seg.split("This is one sentence. This is another one.")
+seg.split_offsets("This is one sentence. This is another one.")   # (start, end) character spans
 ```
 
-Command-line usage:
+For short unpunctuated inputs, load the general model alone:
+
+```python
+seg = byteseg.load("byteseg-pair-v1.0.0/general", threshold=0.2)
+```
+
+Or from the command line (reads stdin, one document per blank-line-separated block; writes one sentence per line):
 
 ```bash
-microsplit split --model path/to/model_dir --offsets < input.txt
+byteseg split --model byteseg-pair-v1.0.0 < input.txt
 ```
 
-Packaging a trained export into a standalone model directory:
+## Reproducing the results
+
+Each script's `--help` documents its options. To evaluate the released model after downloading and extracting it:
 
 ```bash
-# Single student
-python scripts/release/package_model.py \
-    --byte-student-dir EXPORT_DIR \
-    --card-sections docs/release/model_card_sections.md \
-    --out MODEL_DIR
-
-# Routed pair
-python scripts/release/package_model.py \
-    --routed-dir ROUTED_DIR \
-    --card-sections docs/release/model_card_sections_routed.md \
-    --out MODEL_DIR
+bash scripts/0_setup/make_envs.sh        # Python environments (needs uv)
+bash scripts/0_setup/fetch_assets.sh     # SaT models and the baseline tools' models
+bash scripts/1_data/run.sh --steps ab    # SaT's test and development sets, checked against data/sateval/SHA256SUMS
+bash scripts/5_evaluate/run.sh byteseg-pair-v1.0.0 --split test   # evaluates the released model and compares it with the committed results
 ```
 
-## Reproducing the paper
-
-### Verifying paper numbers, tables, and figures
-
-All paper artifacts can be regenerated and verified against the committed results in `results/`:
+To train the models from scratch (requires a CUDA GPU for labelling and training):
 
 ```bash
-python scripts/paper/make_numbers.py
-python scripts/paper/make_tables.py --config paper/tables_config_final.json
-python scripts/paper/make_figures.py --config paper/tables_config_final.json
-python scripts/paper/check_numbers.py
+bash scripts/1_data/run.sh      # evaluation sets, decontamination indices, web-text sample
+bash scripts/2_labels/run.sh    # SaT teacher labels
+bash scripts/3_train/run.sh     # the general and clean-text models, seeds 0 1 2
+bash scripts/4_export/run.sh    # ONNX export, thresholds and router chosen on development data
 ```
-
-Compile the paper PDF:
-
-```bash
-cd paper && latexmk -pdf main.tex
-```
-
-### Reproducing evaluation and timing from a packaged model
-
-```bash
-OMP_NUM_THREADS=1 bash scripts/release/reproduce.sh MODEL_DIR --out "$TMPDIR/repro" \
-    [--split test|dev] [--langs all | en de ...] [--threads-list 1 4] [--skip-speed]
-```
-
-This evaluates the packaged model on the 81-language benchmark, compares cell-by-cell against the committed results and SaT reference cells with paired bootstrap CIs, optionally benchmarks CPU throughput, and writes `<out>/REPRODUCTION.md`.
-
-### Training from scratch
-
-See [SETUP.md](SETUP.md) for environment and data setup. The end-to-end training steps are:
-
-1. Build decontamination indices (`scripts/corpus/build_decontam_index.py`) and sample web corpora (`scripts/corpus/build_corpus.sh`, `scripts/corpus/sample.py`).
-2. Label clean text with the SaT teacher (`scripts/corpus/label_shard.py`, `scripts/student/phase1_label.py`).
-3. Train the byte student (`scripts/student/train_byte_student.py`) and export to ONNX (`scripts/student/export_byte_student.py`).
-4. Select thresholds on development data (`scripts/final_eval/threshold_sweep.py`, `scripts/final_eval/apply_threshold.py`) and build the routed pair (`scripts/final_eval/router_select.py`, `scripts/release/make_routed.py`).
-
-## Running tests
-
-```bash
-pytest                  # main test suite (.venv)
-bash scripts/run_all_tests.sh   # full suite across .venv and envs/corpus
-```
-
-## Repository layout
-
-- `src/microsplit/`: inference package (`segmenter.py`, `byte_segmenter.py`, `routed.py`, `cli.py`), byte-student architecture and training (`byte_student.py`, `students.py`, `student_data.py`, `student_train.py`, `views.py`, `corpus.py`, `devsets.py`), optimized SaT inference (`fastinfer.py`, `fastinfer_gpu.py`), and evaluation (`final_eval.py`, `sateval.py`, `secondary_eval.py`).
-- `scripts/corpus/`: decontamination index builder, corpus sampler, and teacher shard labeller.
-- `scripts/student/`: student training, export, and pipeline drivers.
-- `scripts/final_eval/`: benchmark evaluation (`run_eval.py`, `run_secondary.py`), paired bootstrap comparison (`compare.py`), threshold sweeps, router selection, and baseline tool workers.
-- `scripts/baselines/`: adapters for the 14 baseline segmentation tools.
-- `scripts/sateval/`, `scripts/sepp/`: benchmark reconstruction and official SEPP-NLG scorer.
-- `scripts/speed2/`: steady-state CPU timing harness, SaT quantization, and profiling.
-- `scripts/paper/`: deterministic generators and checker for `paper/numbers.tex`, tables, and figures.
-- `scripts/release/`: model packaging (`package_model.py`, `make_routed.py`) and reproduction (`reproduce.sh`).
-- `scripts/setup/`: environment creation and third-party asset fetching.
-- `results/`: committed evaluation cells, paired comparisons, timing records, ablations, and hardware metadata used by the paper.
-- `data/`: committed SaT benchmark evaluation and development sets (`data/sateval/`) and corpus metadata (`data/corpus/`).
-- `paper/`: ACL LaTeX sources (`main.tex`, `sections/`, generated `tables/`, `figures/`, `numbers.tex`).
-- `docs/release/`: model card section templates.
-- `tests/`: unit and integration tests.
 
 ## License
 
-MIT (see [LICENSE](LICENSE)). Training corpora carry their own licences (FineWeb / FineWeb-2: ODC-By 1.0; Universal Dependencies: per-treebank licences). No training text is distributed in this repository.
+MIT (see the `LICENSE` file). The training data have their own licences: FineWeb and FineWeb-2 are ODC-By 1.0, and the Universal Dependencies treebanks have per-treebank licences, some of which do not allow commercial use. No training text is included in the repository or the release.

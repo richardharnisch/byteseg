@@ -1,5 +1,5 @@
 {
- "rule": "first ~20000 chars; cut at last '\\n\\n' fully inside the limit if within the last 1000 chars, else after the last whitespace char <= 20000 (scripts/baselines/common.py:load_slice); gold/para/units restricted to < cut; a whitespace-mode cut leaves one trailing fragment whose gold end (>= cut) is excluded, as intended",
+ "rule": "first ~20000 chars; cut at last '\\n\\n' fully inside the limit if within the last 1000 chars, else after the last whitespace char <= 20000 (scripts/5_evaluate/baselines/common.py:load_slice); gold/para/units restricted to < cut; a whitespace-mode cut leaves one trailing fragment whose gold end (>= cut) is excluded, as intended",
  "limit": 20000,
  "time_text": [
   "English-EWT__clean",

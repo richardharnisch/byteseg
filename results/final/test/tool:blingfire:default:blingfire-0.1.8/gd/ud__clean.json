@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/gd/ud.jsonl",
+ "evalset": "data/sateval/evalsets/gd/ud.jsonl",
  "evalset_sha256": "22e760817b6a26eaa3ddef1f2ae1f06e5b48aa058cdda84293c2cc2f5a45668f",
  "n_sentences": 545,
  "n_chars": 51536,
@@ -710,7 +710,7 @@
  ],
  "split": "test",
  "git_commit": "163361544fefa6166c6c7fc3223fb4cba7887b03",
- "command_line": "scripts/final_eval/run_eval.py --system tool:blingfire:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:blingfire:default --langs gd --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "blingfire",
  "tool_variant": "default",
  "tool_version": "blingfire-0.1.8",
@@ -718,7 +718,7 @@
   "blingfire": "0.1.8"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "pattern-based sbd.bin; no published training corpus - unverified (AUDIT.md)"
 }

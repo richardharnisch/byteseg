@@ -1,0 +1,39 @@
+{
+ "system": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "system_id": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "task": "pairs",
+ "lang": "el",
+ "dataset": "ud",
+ "variant": "corrupted",
+ "split": "test",
+ "threshold": null,
+ "evalset": "data/sateval/evalsets/el/ud-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "4df5bbdbb14afae7ce907981e9817f81a9deb14082cb7cf2ac543ed9d26e5f64",
+ "model_files": {
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/model.onnx": {
+   "sha256": "47b1bccd8a2761fa155541fc164b5da08a2c7a0f1f303a85450781acfa300902",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/student.json": {
+   "sha256": "d9858af1d84345fb7c58fe64d2c2512aceca7776bde212123d709f5f58880781",
+   "bytes": 1763
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/student.json": {
+   "sha256": "941223f14d244a58c73f0f271985405a05502e5aa23715ccba836003fbf9ff62",
+   "bytes": 3255
+  }
+ },
+ "u": 0.6297492468545101,
+ "u_acc": 0.11403508771929824,
+ "n_pairs": 114,
+ "n_sentences": 456,
+ "git_commit": "aab17bc8d869f0fd7645c604bdf3018ce09f5b3b",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system routed:results/punct/final_models/final-cleanonly48k-s2/routed --task pairs --split test --langs el --threads 1",
+ "seconds": 0.6045505037764087,
+ "segmenter_calls": 114,
+ "segmenter_chars": 29817
+}

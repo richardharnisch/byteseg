@@ -3,43 +3,22 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "microsplit"
-version = "0.1.0"
-description = "Fast multilingual sentence segmentation: the sat-cascade student, a distilled SaT segmenter running on ONNX Runtime"
+name = "byteseg"
+version = "1.0.0"
+description = "Fast multilingual sentence segmentation on CPUs with byte-level models distilled from SaT"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+# Inference only. The research code (byteseg.research, scripts/) needs
+# requirements/research.txt instead.
 dependencies = [
-    # pinned compatibly with requirements/main.txt (repo .venv):
-    # numpy==2.5.4, onnxruntime==1.32.0, tokenizers==0.21.4
     "numpy>=2.5.4,<3",
     "onnxruntime>=1.32.0,<2",
-    # the student path uses the tokenizers library directly with the
-    # XLM-R tokenizer.json (verified identical ids/offsets to
-    # transformers' AutoTokenizer; see tests/test_segmenter.py)
-    "tokenizers>=0.21.4,<1",
-]
-
-[project.optional-dependencies]
-# everything the research modules (microsplit.students, microsplit.train_lib,
-# scripts/student/...) additionally need; NOT imported by the inference API
-research = [
-    "torch>=2.7.1,<3",
-    "transformers>=4.51.3,<5",
-    "wtpsplit==2.2.2",
-    "datasets>=5.2.0,<7",
-    "huggingface-hub>=0.36.2,<3",
-    "onnx>=1.23.2,<2",
-    "safetensors>=0.8.0,<2",
 ]
 
 [project.scripts]
-microsplit = "microsplit.cli:main"
+byteseg = "byteseg.cli:main"
 
-[tool.setuptools]
-package-dir = { "" = "src" }
-packages = ["microsplit"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
+[tool.setuptools.packages.find]
+where = ["src"]

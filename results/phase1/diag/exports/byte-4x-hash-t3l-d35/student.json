@@ -27,7 +27,7 @@
  "threshold": 0.25,
  "threshold_source": "checkpoint (best dev threshold)",
  "source_checkpoint": {
-  "path": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/best.pt",
+  "path": "results/phase1/runs/byte-4x-hash-t3l/best.pt",
   "sha256": "d58044d49869790fc2de924ac616f2fd72bd77a0bf772119edacf58fc165ee38"
  },
  "best": {
@@ -54,7 +54,7 @@
   "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
   "sweep": "results/phase1/diag/threshold_sweep_byte-4x-hash-t3l.json",
   "sweep_sha256": "9786185c87c44221318441052ccbb4fc3490d43b8431f10653940fe9bc1a291f",
-  "sweep_export": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-hash-t3l/export",
+  "sweep_export": "results/phase1/runs/byte-4x-hash-t3l/export",
   "source": "results/speed2/bytestudents/byte-4x-hash-t3l",
   "model_onnx_sha256": "6490bfb6f7e6d9ae59acb1e4c492b09829db60d87a168851a7b8fafca7fd5016",
   "mean": 0.6898264082373395,

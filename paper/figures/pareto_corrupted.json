@@ -1,6 +1,6 @@
 {
  "figure": "pareto_corrupted",
- "generator": "scripts/paper/make_figures.py",
+ "generator": "scripts/6_paper/make_figures.py",
  "x_axis": {
   "metric": "end-to-end characters per second",
   "threads": 1,
@@ -17,7 +17,7 @@
  ],
  "student": {
   "label": "Student",
-  "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+  "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
   "chars_per_s": 106628.29778591744
  },
  "region": {
@@ -232,39 +232,39 @@
   },
   {
    "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
-   "sha256": "e31eada1033c1d1e846ac3bf9b8c03abe4c6b47d6f87d2bc9303e352cb1c77a1"
+   "sha256": "8621c2156557809a9d971220f38cacdb770d46d0be2f3e9b52dc9959d6e96000"
   },
   {
    "name": "results/speed2/timing_d31/fastsat__sat-3l-sm__s256b4fp32__t1.json",
-   "sha256": "455ea80948c10e175a1200defd09269722f88d783ac5dfdc171e000636642f30"
+   "sha256": "9127258edca51c387f68160ab03199f90599c969feb7bf5a6dd747ef39ccf756"
   },
   {
    "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_int8pc.json",
-   "sha256": "477020c5c303aaedf5816defeff8f0fba8713c7a29d0e99460717f725db6332b"
+   "sha256": "f58362d1fcbd9abc8c9884b2bc022cf9daf363a550825d7514272e4a7c3eda0a"
   },
   {
    "name": "results/speed2/timing_d31/fastsat__sat-3l-sm__s256b1int8pc__t1.json",
-   "sha256": "2861e651f955f9409489d5e63927baaf9e8cbc11e734c5855ecfad84b498e362"
+   "sha256": "4d23cc34d76fe15db2ec2c614926efee860075d1411dc36e1783655c1dfa2f5b"
   },
   {
    "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-3l_int8pc.json",
-   "sha256": "8e17579d9f6436e83df42d351c265516f6a7ac7dc2686878f496c565c5b8240e"
+   "sha256": "d465c142902d0c567c6c4c528b3c6ff198f982f2516b4d5961c893b8721f0da5"
   },
   {
    "name": "results/speed2/timing_d31/fastsat__sat-3l__s256b1int8pc__t1.json",
-   "sha256": "b20312d4517918b584114ddd05c1f3a6e4868fe314a4dff7b8373cd64a2a5753"
+   "sha256": "5764fef4df97e19bb6cbeb03ee31dc35fbd36f01f60e9c06146491025ea4b601"
   },
   {
    "name": "results/final/compare/p2-hash-t3l-s0__vs__sat-1l-sm_int8pc.json",
-   "sha256": "493899dc7b8d6caf69ccdab601cc02d30292f19c1f7ff65a804bf0248b2e2f27"
+   "sha256": "c738ae16808cb813e749d1e8964606842f0aef675d2f4fec9853cd347b650fd3"
   },
   {
    "name": "results/speed2/timing_d31/fastsat__sat-1l-sm__s256b1int8pc__t1.json",
-   "sha256": "e9fde553c8dbc7587998e974a1b607e9d218ef88cc866cb48da1a47b210e8108"
+   "sha256": "a701e9d85cf086d69e5b645b89889a2159b930a69bc2354b01f1e1ec18e62ca5"
   },
   {
    "name": "results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json",
-   "sha256": "9ec11b19578dd77616e30095617e259483360baace88617b6e5ce97b5b8da1af"
+   "sha256": "a001f58fb78f19915fd947767fcc6885208a1248c96a0fb8fa4ed4b3e335e1e9"
   },
   {
    "name": "results/speed2/timing_d31/tool__anyseg__default__t1.json",

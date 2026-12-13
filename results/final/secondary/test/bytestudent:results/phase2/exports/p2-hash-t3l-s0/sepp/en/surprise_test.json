@@ -1,0 +1,51 @@
+{
+ "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
+ "system_id": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
+ "task": "sepp",
+ "lang": "en",
+ "dataset": "sepp",
+ "variant": "surprise_test",
+ "split": "test",
+ "threshold": 0.2,
+ "evalset": "data/sepp/en/surprise_test/text.txt",
+ "evalset_sha256": "12a38de76907644227393d73dc648e847dd1033b46f9a6bb9aa75242ecd6c972",
+ "model_files": {
+  "results/phase2/exports/p2-hash-t3l-s0/model.onnx": {
+   "sha256": "e8f3328021357541d27c85ae5736e2e7344b6ce245cfe6c9546dc237bc425241",
+   "bytes": 67945749
+  },
+  "results/phase2/exports/p2-hash-t3l-s0/student.json": {
+   "sha256": "35693deefd1d4c577997c65c09b05a027340026e7c59bca71c227933a84aea7b",
+   "bytes": 2517
+  }
+ },
+ "official_f1": 0.41,
+ "official_precision": 0.39,
+ "official_recall": 0.44,
+ "official_support": 67446,
+ "official_report": "precision    recall  f1-score   support\n\n           0       0.96      0.95      0.96   1014464\n           1       0.39      0.44      0.41     67446\n\n    accuracy                           0.92   1081910\n   macro avg       0.68      0.70      0.69   1081910\nweighted avg       0.93      0.92      0.92   1081910",
+ "exact_f1": 0.41223491827741543,
+ "exact_precision": 0.39075345649661986,
+ "exact_recall": 0.4362156391780091,
+ "exact_tp": 29421,
+ "exact_fp": 45872,
+ "exact_fn": 38025,
+ "n_docs": 500,
+ "n_segments": 75294,
+ "n_pred_offsets": 75294,
+ "tsv_diag": {
+  "n_docs": 500,
+  "n_tokens": 1081910,
+  "n_matched_offsets": 75293,
+  "n_unmatched_offsets": 1
+ },
+ "official_scorer_seconds": 7.087087494001025,
+ "git_commit": "98caeff7fc6d1cf467471ee3af4e3bf7786ff705",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system bytestudent:results/phase2/exports/p2-hash-t3l-s0 --task sepp --split test --threads 1",
+ "seconds": 46.215119102969766,
+ "segmenter_calls": 500,
+ "segmenter_chars": 5708139,
+ "sepp_split_dir": "data/sepp/en/surprise_test",
+ "official_zip": "data/sepp/raw/sepp_nlg_2021_data_v5.zip",
+ "official_zip_sha256": "88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c"
+}

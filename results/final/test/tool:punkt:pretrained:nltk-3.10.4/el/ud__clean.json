@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/el/ud.jsonl",
+ "evalset": "data/sateval/evalsets/el/ud.jsonl",
  "evalset_sha256": "09e2dd2d1ef66eeaa7f0f34c3bc0262c8243acae2698a83dea856491b0c7dfb9",
  "n_sentences": 456,
  "n_chars": 62182,
@@ -804,7 +804,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs el --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -812,21 +812,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/greek/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/greek/abbrev_types.txt": {
    "sha256": "0d56253b7ebc83f0f2403479bcf2b8ea51ffdea89ee60e34018eb32e4750d683",
    "bytes": 570
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/greek/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/greek/collocations.tab": {
    "sha256": "0fd732534d56177c80874125ca894ae60aee7b052ee2865a405b454cfd737a6f",
    "bytes": 118
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/greek/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/greek/ortho_context.tab": {
    "sha256": "a87e4467791f974f808c0d396f6c82cd3a014d4fb4458a2287e2fcbce7084e9c",
    "bytes": 632838
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/greek/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/greek/sent_starters.txt": {
    "sha256": "1a450aec85164e3fbfeb814768c9f120abd7139726af5bb5e2a577096739ca8e",
    "bytes": 567
   }

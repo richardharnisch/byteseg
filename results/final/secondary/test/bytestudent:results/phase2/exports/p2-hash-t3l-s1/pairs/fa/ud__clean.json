@@ -1,0 +1,31 @@
+{
+ "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s1",
+ "system_id": "bytestudent:results/phase2/exports/p2-hash-t3l-s1",
+ "task": "pairs",
+ "lang": "fa",
+ "dataset": "ud",
+ "variant": "clean",
+ "split": "test",
+ "threshold": 0.15,
+ "evalset": "data/sateval/evalsets/fa/ud.jsonl",
+ "evalset_sha256": "3a7eb395c0f7ca1a046dac151683b737aa90a03e92694c1b9ecf0f90a5802c64",
+ "model_files": {
+  "results/phase2/exports/p2-hash-t3l-s1/model.onnx": {
+   "sha256": "a7e73286a13b32f778024ab55d98ba3af4d9b355369cba9ecae3481cb12ea116",
+   "bytes": 67945749
+  },
+  "results/phase2/exports/p2-hash-t3l-s1/student.json": {
+   "sha256": "8e815d86a63ac686f5c1a4958b1ac0e0d721b2d9abb52dff925eafba675a7d00",
+   "bytes": 2519
+  }
+ },
+ "u": 0.9553375196232339,
+ "u_acc": 0.7994505494505495,
+ "n_pairs": 364,
+ "n_sentences": 1455,
+ "git_commit": "169183166207e5b9d7aaf96b44b980e95265b739",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system bytestudent:results/phase2/exports/p2-hash-t3l-s1 --task pairs --split test --langs fa --threads 1",
+ "seconds": 1.2831084111239761,
+ "segmenter_calls": 364,
+ "segmenter_chars": 55452
+}

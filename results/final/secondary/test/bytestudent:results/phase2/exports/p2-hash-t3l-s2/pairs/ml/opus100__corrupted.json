@@ -1,0 +1,31 @@
+{
+ "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s2",
+ "system_id": "bytestudent:results/phase2/exports/p2-hash-t3l-s2",
+ "task": "pairs",
+ "lang": "ml",
+ "dataset": "opus100",
+ "variant": "corrupted",
+ "split": "test",
+ "threshold": 0.2,
+ "evalset": "data/sateval/evalsets/ml/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset_sha256": "3cb4c2919889483e4d47ed48b223d189588d3f5489cf0f427eb2ae09ed7338f5",
+ "model_files": {
+  "results/phase2/exports/p2-hash-t3l-s2/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "results/phase2/exports/p2-hash-t3l-s2/student.json": {
+   "sha256": "2c561ec0d68021767508444bb9bf940422f929bed8c08c51fb13a9be4f4b9725",
+   "bytes": 2517
+  }
+ },
+ "u": 0.7502677376171352,
+ "u_acc": 0.3232931726907631,
+ "n_pairs": 498,
+ "n_sentences": 1992,
+ "git_commit": "79e40975d55c87ab2f38d2b507ccf6668ff4142b",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system bytestudent:results/phase2/exports/p2-hash-t3l-s2 --task pairs --split test --langs ml --threads 1",
+ "seconds": 1.0088926653261296,
+ "segmenter_calls": 498,
+ "segmenter_chars": 44554
+}

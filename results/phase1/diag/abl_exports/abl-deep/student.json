@@ -23,7 +23,7 @@
  "threshold": 0.2,
  "threshold_source": "checkpoint (best dev threshold)",
  "source_checkpoint": {
-  "path": "/home/richard/sat-cascade-src/results/phase1/runs/abl-deep/best.pt",
+  "path": "results/phase1/runs/abl-deep/best.pt",
   "sha256": "f469f35cc8a6c19714c31e5999954865797ca383ac89edf5ee97a2363b529ea6"
  },
  "best": {
@@ -48,7 +48,7 @@
  "threshold_exported": 0.65,
  "threshold_selection": {
   "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
-  "sweep": "/home/richard/sat-cascade-src/results/phase1/diag/threshold_sweep_abl-deep.json",
+  "sweep": "results/phase1/diag/threshold_sweep_abl-deep.json",
   "sweep_sha256": "76581e10989f9c70f4edd97ce6a35011e475d0394ede282ef7e8c3c02d7aba0e",
   "grid": [
    0.05,

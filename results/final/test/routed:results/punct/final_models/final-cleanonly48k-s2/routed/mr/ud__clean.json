@@ -1,0 +1,155 @@
+{
+ "system": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "system_id": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "lang": "mr",
+ "dataset": "ud",
+ "variant": "clean",
+ "threshold": 0.3,
+ "evalset": "data/sateval/evalsets/mr/ud.jsonl",
+ "evalset_sha256": "de4997787b69cdcabcbf86e070cd17fdae16d971a430d8675ac26472aa2bc993",
+ "n_sentences": 47,
+ "n_chars": 1748,
+ "f1": 0.9655172413793104,
+ "precision": 0.9333333333333333,
+ "recall": 1.0,
+ "seconds": 1.3097163480124436,
+ "exclude_every_k": 10,
+ "block_size": 10,
+ "model_files": {
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/model.onnx": {
+   "sha256": "47b1bccd8a2761fa155541fc164b5da08a2c7a0f1f303a85450781acfa300902",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/student.json": {
+   "sha256": "d9858af1d84345fb7c58fe64d2c2512aceca7776bde212123d709f5f58880781",
+   "bytes": 1763
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/student.json": {
+   "sha256": "941223f14d244a58c73f0f271985405a05502e5aa23715ccba836003fbf9ff62",
+   "bytes": 3255
+  }
+ },
+ "predicted_offsets": [
+  35,
+  69,
+  98,
+  131,
+  165,
+  191,
+  211,
+  262,
+  305,
+  339,
+  394,
+  424,
+  436,
+  453,
+  475,
+  492,
+  537,
+  585,
+  615,
+  645,
+  668,
+  700,
+  780,
+  801,
+  820,
+  844,
+  868,
+  910,
+  928,
+  972,
+  984,
+  1042,
+  1089,
+  1133,
+  1141,
+  1157,
+  1195,
+  1234,
+  1308,
+  1344,
+  1368,
+  1402,
+  1476,
+  1530,
+  1555,
+  1644,
+  1676,
+  1697,
+  1734,
+  1748
+ ],
+ "blocks": [
+  {
+   "block": 0,
+   "first_sentence": 0,
+   "n_sentences": 10,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0
+  },
+  {
+   "block": 1,
+   "first_sentence": 10,
+   "n_sentences": 10,
+   "tp": 9,
+   "fp": 2,
+   "fn": 0
+  },
+  {
+   "block": 2,
+   "first_sentence": 20,
+   "n_sentences": 10,
+   "tp": 9,
+   "fp": 1,
+   "fn": 0
+  },
+  {
+   "block": 3,
+   "first_sentence": 30,
+   "n_sentences": 10,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0
+  },
+  {
+   "block": 4,
+   "first_sentence": 40,
+   "n_sentences": 7,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0
+  }
+ ],
+ "routed": {
+  "router": {
+   "kind": "punct_density",
+   "cutoff": 0.03,
+   "upper_min": 0.001,
+   "punctuation": ".!?…。！？؟۔।॥։።။។།",
+   "rule": "punct_density = characters of sentence-final punctuation / non-whitespace characters; upper_share = uppercase letters / cased letters (letters whose lower and upper forms differ); clean if upper_min is set and upper_share >= upper_min, or if punct_density >= cutoff; otherwise unpunct; text with no non-whitespace characters (including the empty string) -> clean (D46)"
+  },
+  "chosen_model": "clean",
+  "thresholds": {
+   "clean": 0.3,
+   "unpunct": 0.15
+  },
+  "models": {
+   "clean": {
+    "dir": "clean"
+   },
+   "unpunct": {
+    "dir": "unpunct"
+   }
+  }
+ },
+ "split": "test",
+ "git_commit": "aab17bc8d869f0fd7645c604bdf3018ce09f5b3b",
+ "command_line": "scripts/5_evaluate/run_eval.py --system routed:results/punct/final_models/final-cleanonly48k-s2/routed --langs mr --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag routed2w1"
+}

@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "corrupted",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/pt/ud-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "d5ec3893d98a1447cf9b507a2e1bdbc7200d4414048d895fe431054162f266aa",
  "n_sentences": 1167,
  "n_chars": 132056,
@@ -959,7 +959,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:blingfire:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:blingfire:default --langs pt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "blingfire",
  "tool_variant": "default",
  "tool_version": "blingfire-0.1.8",
@@ -967,7 +967,7 @@
   "blingfire": "0.1.8"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "pattern-based sbd.bin; no published training corpus - unverified (AUDIT.md)"
 }

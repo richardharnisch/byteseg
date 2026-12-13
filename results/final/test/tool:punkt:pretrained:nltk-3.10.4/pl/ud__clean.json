@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/pl/ud.jsonl",
+ "evalset": "data/sateval/evalsets/pl/ud.jsonl",
  "evalset_sha256": "079075f7117ce75f198e70ad03304dc8e6c24f8d82352418273f80bcaa9ebaff",
  "n_sentences": 2215,
  "n_chars": 195806,
@@ -4011,7 +4011,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs pl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -4019,21 +4019,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/polish/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/polish/abbrev_types.txt": {
    "sha256": "426ea37ca486d0dcc3653653c613d853d0bb3929037f8ee6bf6c12ddae873aa1",
    "bytes": 973
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/polish/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/polish/collocations.tab": {
    "sha256": "961653f0606d85ecb8a760cad4f69df123f010bc4b35de0253feb2d7869666b4",
    "bytes": 1101
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/polish/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/polish/ortho_context.tab": {
    "sha256": "f770804067012ee5707ffc65d90523180e09bab09230a49251777be821a1a4f6",
    "bytes": 1066577
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/polish/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/polish/sent_starters.txt": {
    "sha256": "8564076ae22be3d549a3f097a18458ac2967d65bd28dad7cc223c53f5ce27d1b",
    "bytes": 518
   }

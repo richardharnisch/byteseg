@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/ml/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/ml/opus100.jsonl",
  "evalset_sha256": "b2b87452db5bb37c36c50c4512046b34c471288ea4e2748a54b28d92e14cdaf5",
  "n_sentences": 1992,
  "n_chars": 92208,
@@ -3372,7 +3372,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs ml --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -3380,21 +3380,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/malayalam/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/malayalam/abbrev_types.txt": {
    "sha256": "1ea2cd01629c8cbeac0799d39383e10c4d6948734c255d37e3ceda550ba62464",
    "bytes": 4714
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/malayalam/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/malayalam/collocations.tab": {
    "sha256": "71bc38e42133f288c660a338169d8858944135282ad4166a2c5d23cc8a06ed73",
    "bytes": 3422
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/malayalam/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/malayalam/ortho_context.tab": {
    "sha256": "5289e43f46ef3679f4ebbed95ef1fad5b64dd7aa8957042adb2b661cc6ae4425",
    "bytes": 118161
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/malayalam/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/malayalam/sent_starters.txt": {
    "sha256": "918c902aa9d0b72700410258274ae335da51148fee7fc27095ab4114b23a245c",
    "bytes": 106
   }

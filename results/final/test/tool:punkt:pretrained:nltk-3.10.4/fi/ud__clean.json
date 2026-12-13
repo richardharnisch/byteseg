@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/fi/ud.jsonl",
+ "evalset": "data/sateval/evalsets/fi/ud.jsonl",
  "evalset_sha256": "8e68d36f57956eca9961e2da5b0c26def94094e9bddbd07ab9554c6ab25bc5ee",
  "n_sentences": 1555,
  "n_chars": 151304,
@@ -2695,7 +2695,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs fi --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -2703,21 +2703,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/finnish/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/finnish/abbrev_types.txt": {
    "sha256": "7829baabcb5d69e26232839a1f5b6bc6d12b0e59b7f0a65f6ab1c163acbeb800",
    "bytes": 484
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/finnish/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/finnish/collocations.tab": {
    "sha256": "4d717a1b4d1fb7108ca9c9ed2cc63f8b4813cfaf73819e96fce79495ddc48292",
    "bytes": 3046
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/finnish/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/finnish/ortho_context.tab": {
    "sha256": "43e55a8bfa977561337a09105c570036df11346c6f91e57d8631520eefb26167",
    "bytes": 1189717
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/finnish/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/finnish/sent_starters.txt": {
    "sha256": "ab81cf3b774ef068ac98adb99fcb3b1a05caf0423bdfa302bdc285e15597567f",
    "bytes": 810
   }

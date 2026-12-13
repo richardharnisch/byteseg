@@ -1,51 +1,37 @@
-# Python environments (recreate with scripts/setup/make_envs.sh)
+# Python environments (scripts/0_setup/make_envs.sh) and build outputs
 .venv/
 envs/
-**/__pycache__/
+__pycache__/
 *.pyc
-.ruff_cache/
-.pytest_cache/
 *.egg-info/
 build/
 dist/
 
-# Ephemeral run state
-*.pid
+# Data downloaded by scripts/0_setup/fetch_assets.sh or built by
+# scripts/1_data/run.sh; only the checksums of the evaluation and
+# development sets are committed
+data/*
+!data/sateval/
+data/sateval/*
+!data/sateval/SHA256SUMS
 
-# Third-party downloads (re-fetch with scripts/setup/fetch_assets.sh)
-data/ud/
-data/ud219/
-data/ud-tools/
-data/sateval/external/
-data/sateval/hf_home/
-data/sateval/wtpsplit_repo/
-data/cache/
-data/sepp/raw/
-data/sepp/extracted/
-results/baselines/trankit_models/
-results/baselines/udpipe_models/
+# Model weights: the released model is the release archive; tool models
+# come from scripts/0_setup/fetch_assets.sh, students from steps 3 and 4
+*.onnx
+*.pt
+results/baselines/
+results/phase2/exports/*
+!results/phase2/exports/*/
+results/phase2/exports/*/*
+!results/phase2/exports/*/student.json
+results/punct/final_models/*/*
+!results/punct/final_models/*/routed/
+results/punct/final_models/*/routed/*
+!results/punct/final_models/*/routed/routed.json
 
-# Regenerable caches and bulk outputs (scripts/setup/rebuild_caches.sh)
-data/sepp/en/
-data/sepp/de/
-data/sepp/fr/
-data/sepp/it/
+# Timing by-products (scripts/5_evaluate/timing/run.sh)
 results/speed2/int8/
 results/speed2/students/
-data/corpus/decontam/*.npy
-data/corpus/decontam/parts/
-data/corpus/decontam_dev/*.npy
-data/corpus/decontam_dev/parts/
-data/corpus/decontam_v1_th_wordlevel/
-data/corpus/decontam_v1norm_d12/
-data/corpus/decontam_v2_partial_oom/
-data/corpus/q21_check/
-data/sateval/devsets_sib/_opus100_raw.json
-
-# Large exported ONNX models (sha256 recorded in committed manifests / student.json)
 results/speed2/bytestudents/
-results/phase2/exports/*/*.onnx
-results/phase1/diag/exports/*/model.onnx
-results/phase1/g1root_*/
-results/punct/exports/*/*.onnx
-results/punct/final_models/**/model.onnx
+results/speed2/rerun/
+results/speed2/activity.jsonl

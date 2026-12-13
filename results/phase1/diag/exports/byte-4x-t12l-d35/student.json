@@ -19,7 +19,7 @@
  "threshold": 0.15,
  "threshold_source": "checkpoint (best dev threshold)",
  "source_checkpoint": {
-  "path": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t12l/best.pt",
+  "path": "results/phase1/runs/byte-4x-t12l/best.pt",
   "sha256": "5b67d58f712e95b797ceb8cb9fcf3342f3bed834a65f23bf9566279f5873a4b5"
  },
  "best": {
@@ -44,10 +44,10 @@
  "threshold_exported": 0.6,
  "threshold_selection": {
   "rule": "D35: argmax over the grid of mean(clean macro, sacrene macro) on the dev cells of all benchmark languages; ties -> higher threshold",
-  "sweep": "/home/richard/sat-cascade-src/results/phase1/diag/threshold_sweep_byte-4x-t12l.json",
+  "sweep": "results/phase1/diag/threshold_sweep_byte-4x-t12l.json",
   "sweep_sha256": "82e5c891c80baf5fed5b1a229921df9f32d90c7775875977c0a796fecf1a66ac",
-  "sweep_export": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t12l/export",
-  "source": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t12l/export",
+  "sweep_export": "results/phase1/runs/byte-4x-t12l/export",
+  "source": "results/phase1/runs/byte-4x-t12l/export",
   "model_onnx_sha256": "02775079cdb36bde2dbe73a236717513196d2ffe0b6b79750dae8ba80be4e3b0",
   "mean": 0.5890267433487598,
   "clean": 0.8137861642360189,

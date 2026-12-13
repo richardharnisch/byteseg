@@ -1,5 +1,5 @@
 {
- "a": "bytestudent:/home/richard/sat-cascade/results/phase1/diag/exports/byte-4x-hash2-t3l-d35",
+ "a": "bytestudent:results/phase1/diag/exports/byte-4x-hash2-t3l-d35",
  "b": "fastsat:sat-3l-sm:s256:fp32",
  "split": "dev",
  "n_resamples": 10000,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade/results/phase1/g1root_d35",
+ "results_root": "results/phase1/g1root_d35",
  "langs": [
   "en",
   "de",
@@ -63,7 +63,7 @@
  "n_compared_langs": 20,
  "partial": false,
  "provenance": {
-  "bytestudent:/home/richard/sat-cascade/results/phase1/diag/exports/byte-4x-hash2-t3l-d35": {
+  "bytestudent:results/phase1/diag/exports/byte-4x-hash2-t3l-d35": {
    "git_commits": [
     "0df4b95c9f79bfb74be4df24169a305e6bf5ca99"
    ],

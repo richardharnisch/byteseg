@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/cs/ud.jsonl",
+ "evalset": "data/sateval/evalsets/cs/ud.jsonl",
  "evalset_sha256": "6d8fcfa1a59637b58cc55fe8e4f552684735bbd70e15ec013c5fe56068de10bb",
  "n_sentences": 10146,
  "n_chars": 982420,
@@ -16860,7 +16860,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs cs --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -16868,21 +16868,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/czech/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/czech/abbrev_types.txt": {
    "sha256": "8eb1feb5a6a46f9bd8f6a5ae58e218428a65b459b5ebd61668d83fa80acfc329",
    "bytes": 462
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/czech/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/czech/collocations.tab": {
    "sha256": "fd58f549658c8389be32577e232187be9376c79708f66c60388a84916c8f3f3d",
    "bytes": 1390
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/czech/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/czech/ortho_context.tab": {
    "sha256": "451cb1a68a03ba88ced1247e6bb48c442e87dce1c9f463104618fac509866cd4",
    "bytes": 684150
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/czech/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/czech/sent_starters.txt": {
    "sha256": "42f1de18ab29f9842113b87ec020202c0c25316c97d37f968435a7c7ee3018ca",
    "bytes": 352
   }

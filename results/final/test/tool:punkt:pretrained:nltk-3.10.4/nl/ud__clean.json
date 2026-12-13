@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/nl/ud.jsonl",
+ "evalset": "data/sateval/evalsets/nl/ud.jsonl",
  "evalset_sha256": "eabf1bdcff87c17a9809319aa2a91c29c20e6e0bc3ebe516906a2b237b379cbd",
  "n_sentences": 596,
  "n_chars": 65725,
@@ -1054,7 +1054,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs nl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -1062,21 +1062,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/dutch/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/dutch/abbrev_types.txt": {
    "sha256": "dcd4af07101692c986049ba07abcd6b7c1a2464ef4e46a932cf92d6e220388dd",
    "bytes": 434
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/dutch/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/dutch/collocations.tab": {
    "sha256": "9a013563bce4637595a6db9d2eeb0ab3f68685d704ae20d97ad718aa91afbe4a",
    "bytes": 623
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/dutch/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/dutch/ortho_context.tab": {
    "sha256": "e2077b5748564a9666e437c0a96ea9c5bed0fe3ab5c756535584785d3af20fc9",
    "bytes": 428403
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/dutch/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/dutch/sent_starters.txt": {
    "sha256": "734454acc5952d91a1dfaca8cdfdabb715d8cdd35789c749528639d80751f45c",
    "bytes": 310
   }

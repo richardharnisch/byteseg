@@ -1,1 +1,0 @@
-../../clean-model/README.md

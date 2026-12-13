@@ -1,7 +1,7 @@
 {
  "kind": "student",
  "student": "s1_4L_d256_w128",
- "onnx_file": "/home/richard/sat-cascade/results/speed2/students/s1_4L_d256_w128.int8.onnx",
+ "onnx_file": "results/speed2/students/s1_4L_d256_w128.int8.onnx",
  "ckpt": null,
  "threads": 1,
  "reps": 3,
@@ -16,7 +16,7 @@
  "model_info": {
   "type": "student",
   "student": "s1_4L_d256_w128",
-  "onnx": "/home/richard/sat-cascade/results/speed2/students/s1_4L_d256_w128.int8.onnx",
+  "onnx": "results/speed2/students/s1_4L_d256_w128.int8.onnx",
   "onnx_size_mb": 67.53183,
   "load_s": 2.6984137739927974
  },

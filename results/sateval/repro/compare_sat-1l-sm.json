@@ -1,6 +1,6 @@
 {
-  "results_path": "/home/richard/sat-cascade/results/sateval/repro/subset10_main.json",
-  "released_dir": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
+  "results_path": "results/sateval/repro/subset10_main.json",
+  "released_dir": "data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main",
   "released_metric": "u",
   "our_metric": "f1",
   "datasets": [
@@ -13,7 +13,7 @@
   "models": {
     "sat-1l-sm": {
       "released_stem": "sat-sm-1l",
-      "released_path": "/home/richard/sat-cascade/data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-sm-1l.json",
+      "released_path": "data/sateval/wtpsplit_repo/wtpsplit/evaluation/evaluation_results/main/sat-sm-1l.json",
       "candidate_stems": [
         "sat-sm-1l",
         "sat-1l-sm"

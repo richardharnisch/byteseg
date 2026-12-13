@@ -5,7 +5,7 @@
  "dataset": "ersatz",
  "variant": "clean",
  "threshold": 0.25,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/lt/ersatz.jsonl",
+ "evalset": "data/sateval/evalsets/lt/ersatz.jsonl",
  "evalset_sha256": "30d1a1464194b91fe52e609bd983aa9f26028fada23a7ba97c8c78407d23eb02",
  "n_sentences": 1000,
  "n_chars": 128657,
@@ -16,7 +16,7 @@
  "exclude_every_k": 10,
  "block_size": 10,
  "model_files": {
-  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+  "~/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
    "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
    "bytes": 427756189
   }
@@ -1827,8 +1827,8 @@
  ],
  "model_precision": "fp32",
  "int8_variant": null,
- "onnx_file": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+ "onnx_file": "~/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
  "split": "test",
  "git_commit": "e7dcdab247cf7da6f618e471197c3d1fa59a2ea3",
- "command_line": "scripts/final_eval/run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw0"
+ "command_line": "scripts/5_evaluate/run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs lt --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw0"
 }

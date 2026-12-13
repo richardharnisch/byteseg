@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "corrupted",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/es/opus100-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "0041e671354fe61939600d2679ddf21f5174ad37d362ac0debd634b5ef25d51c",
  "n_sentences": 1979,
  "n_chars": 155457,
@@ -1759,7 +1759,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:segtok:default --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:segtok:default --langs es --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "segtok",
  "tool_variant": "default",
  "tool_version": "segtok-1.5.11",
@@ -1767,7 +1767,7 @@
   "segtok": "1.5.11"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - hand-written regexes, latin-script oriented (AUDIT.md)"
 }

@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/it/ud.jsonl",
+ "evalset": "data/sateval/evalsets/it/ud.jsonl",
  "evalset_sha256": "3996f75655a5140173cb83c21c5cbf1f0eaf9a6ed73e5fa77d83c59890ad664f",
  "n_sentences": 482,
  "n_chars": 53360,
@@ -701,7 +701,7 @@
  ],
  "split": "test",
  "git_commit": "2bc2a4a2632108cee3668211f0e087ed6832bcd3",
- "command_line": "scripts/final_eval/run_eval.py --system tool:pysbd:default --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:pysbd:default --langs it --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "pysbd",
  "tool_variant": "default",
  "tool_version": "pysbd-0.3.4",
@@ -709,7 +709,7 @@
   "pysbd": "0.3.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "none - rule-based (Pragmatic Segmenter port, AUDIT.md)"
 }

@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "corrupted",
  "threshold": 0.25,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/ca/ud-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/ca/ud-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "40a6dbfb0c12b583e7af3b49de4e559c2e219ac9279c7af9cc17c9b58727b377",
  "n_sentences": 1846,
  "n_chars": 292000,
@@ -16,7 +16,7 @@
  "exclude_every_k": 10,
  "block_size": 10,
  "model_files": {
-  "/home/richard/sat-cascade/results/speed2/int8/sat-1l-sm.perchannel.onnx": {
+  "results/speed2/int8/sat-1l-sm.perchannel.onnx": {
    "sha256": "96025243f4512eaf65d7e9b54ecaa88827924b07c917fc1dfc9b59bf580b85b5",
    "bytes": 199983794
   }
@@ -2346,8 +2346,8 @@
  ],
  "model_precision": "int8pc",
  "int8_variant": "perchannel",
- "onnx_file": "/home/richard/sat-cascade/results/speed2/int8/sat-1l-sm.perchannel.onnx",
+ "onnx_file": "results/speed2/int8/sat-1l-sm.perchannel.onnx",
  "split": "test",
  "git_commit": "b6c5ec8b768c9d03974ed6ca3d222e95ae895eea",
- "command_line": "scripts/final_eval/run_eval.py --system fastsat:sat-1l-sm:s256:int8pc --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw1"
+ "command_line": "scripts/5_evaluate/run_eval.py --system fastsat:sat-1l-sm:s256:int8pc --langs ca --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw1"
 }

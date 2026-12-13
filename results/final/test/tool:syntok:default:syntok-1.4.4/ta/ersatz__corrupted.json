@@ -5,7 +5,7 @@
  "dataset": "ersatz",
  "variant": "corrupted",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/ta/ersatz-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/ta/ersatz-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "20351c468ad90850123cee470fc51570d54ccaa4e31fd7d8498d030404f9279c",
  "n_sentences": 1005,
  "n_chars": 117803,
@@ -889,7 +889,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:syntok:default --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:syntok:default --langs ta --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "syntok",
  "tool_variant": "default",
  "tool_version": "syntok-1.4.4",
@@ -897,7 +897,7 @@
   "syntok": "1.4.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - hand-written rules (AUDIT.md)"
 }

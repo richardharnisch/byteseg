@@ -1,5 +1,5 @@
 {
- "format": "microsplit-routed/1",
+ "format": "byteseg-routed/1",
  "router": {
   "kind": "punct_density",
   "cutoff": 0.013,
@@ -9,27 +9,27 @@
  },
  "models": {
   "clean": {
-   "export": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/clean-model",
+   "export": "results/punct/final_models/final-cleanonly48k-s1/clean-model",
    "threshold": 0.3,
    "threshold_source": "selected on development data (threshold_selection)",
    "model_onnx": {
     "sha256": "f7c6954827c24162ff249793ef119a9b1286c1f35ea7207c4258a9da188c8f3b",
     "bytes": 67945749
    },
-   "config_sha256": "33baf6e962dd6cf46acab689dec383758e55231daf07cabfacb6dbfd7ac335c8",
-   "student_json_sha256": "a35ab64beff2044781f78868958541040588a3632ef775040afd3c80c9b1a44f",
+   "config_sha256": "76a672ed3269d7d568c89e1f5764cdf58f5cf4b38c1772dbe48a6aab79c230c4",
+   "student_json_sha256": "6206bdac5eb60c994c52a3fd449bf270d5bb68c585b41ef26f1b193bb2d4c37f",
    "dir": "clean"
   },
   "unpunct": {
-   "export": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/unpunct-model",
+   "export": "results/punct/final_models/final-cleanonly48k-s1/unpunct-model",
    "threshold": 0.15,
    "threshold_source": "selected on development data (threshold_selection)",
    "model_onnx": {
     "sha256": "a7e73286a13b32f778024ab55d98ba3af4d9b355369cba9ecae3481cb12ea116",
     "bytes": 67945749
    },
-   "config_sha256": "dc2a1d2ccaa05a431ebef5ab59e40ace63b10280611cd87b97fa317883029829",
-   "student_json_sha256": "e4bed574a417529707988f89c1b8bb8f2e577d517322125b4a67c9a9763b64e5",
+   "config_sha256": "85ca58286655b192cf71c9ee0ced76652ba3760ad30a9979753942090ddda0af",
+   "student_json_sha256": "d775d9d6f067c917ff1bc282b35febebced754741b1d21a38f39a215a6885a10",
    "dir": "unpunct"
   }
  },
@@ -52,6 +52,6 @@
   }
  },
  "made_at": "2026-12-11T21:12:39Z",
- "made_by": "scripts/release/make_routed.py",
+ "made_by": "scripts/4_export/make_routed.py",
  "shared_model_onnx": false
 }

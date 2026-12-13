@@ -1,0 +1,12 @@
+# SHA-256 of the third-party files fetch_assets.sh downloads into the
+# repository (not in git).  Verify from the repository root:
+#   sha256sum -c scripts/0_setup/assets.sha256
+88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c  data/sepp/raw/sepp_nlg_2021_data_v5.zip
+8023726e05c41f50033d50de23bdd2163b9838b8d7c2894f2380322c3b44c0cd  results/baselines/udpipe_models/english-gum-ud-2.5-191206.udpipe
+3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30  results/baselines/udpipe_models/french-gsd-ud-2.5-191206.udpipe
+3a14db4ff1a7fa6eee756537d579b49c0a000e4fc9bed474b681e31e73f02274  results/baselines/udpipe_models/german-gsd-ud-2.5-191206.udpipe
+dad54daaa01c250f39ec0ae7d29b3f3830c1eea066db4e3a92c39b41f2dd1a40  results/baselines/udpipe_models/italian-isdt-ud-2.5-191206.udpipe
+ffe6ab0f604f88f82a7d8e8096d94491f99336d0d4c8e2b9700d28190f352e46  results/baselines/udpipe_models/polish-pdb-ud-2.5-191206.udpipe
+59d8d095e1e76b9e09c7b401a718a270898dbe5d8d4739c711dfab4f56fd1878  results/baselines/udpipe_models/russian-taiga-ud-2.5-191206.udpipe
+eb7c37977de18072d1f63740c06c588620d48b51dc0c0d0a3604a21db12600fc  results/baselines/udpipe_models/spanish-ancora-ud-2.5-191206.udpipe
+195f5646d96663c788d66ea29bb26862b17457aa7a8d95bf3d852d75522a5fed  results/baselines/udpipe_models/turkish-imst-ud-2.5-191206.udpipe

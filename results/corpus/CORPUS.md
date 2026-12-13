@@ -18,8 +18,8 @@ Key Question 1); I verified the list against the installed wtpsplit 2.2.2
 no-whitespace languages (separator "", from the `no_whitespace` column) are
 ja, km, my, zh; th is the one `no_punctuation` language.
 
-Mapping (in `src/microsplit/corpus.py`, verified against live metadata by
-`scripts/corpus/verify_configs.py`):
+Mapping (in `src/byteseg/corpus.py`, verified against live metadata by
+`scripts/1_data/verify_configs.py`):
 
 - **FineWeb-2** (revision `af9c13333eb981300149d5ca60a8e9d659b276b9` =
   main = v2.1.1; branches `main`, `v2.1.0`, `v2.0.1`, `v2.0.0`): every one of
@@ -148,7 +148,7 @@ zero of the 85 languages qualify. The smallest are yo (~870M), ig
 (~1.0B), zu (~1.6B), xh (~1.7B chars-equivalent). Top-up sources stay
 *available* in the map (Wikipedia configs verified for all 85; MADLAD-400
 clean-split document counts recorded from the card audit table in
-`scripts/corpus/verify_configs.py`, e.g. ha 173,485 / xh 53,672 / yo
+`scripts/1_data/verify_configs.py`, e.g. ha 173,485 / xh 53,672 / yo
 52,067), but no language needs them to fill its budget. Caveat: raw
 availability is not post-filter yield; the smoke test measured the actual
 yield (below). Note also ceb's Wikipedia rows (6.1M) are Lsjbot stub
@@ -240,7 +240,7 @@ jsonl) produced 104,640 chars / 11 docs for `xh` in 0.75 s; FineWeb
 ## 3. Decontamination (Task 3)
 
 **Index** (`data/corpus/decontam/`, built by
-`scripts/corpus/build_decontam_index.py`, registry in `sources.json`):
+`scripts/1_data/build_decontam_index.py`, registry in `sources.json`):
 
 - **v219**: dev and test splits of every UD 2.19 treebank we hold,
   including all PUD treebanks (38 split dirs; 63,406 sentences). Train
@@ -295,7 +295,7 @@ n-gram rule by construction. (History: this audit ran on the v1 index
 under the rules of that time. The paper uses the audit below.)
 
 **Recall self-audit on the v2 index** (9 Dec 2026, D23, TEST_ACCESS B12,
-`scripts/corpus/recall_audit.py --files-per-source 2000 --sents-per-file
+`scripts/1_data/recall_audit.py --files-per-source 2000 --sents-per-file
 20 --seed 0`, `results/corpus/recall_audit_v2.json`, counts only): every
 file of the index's three sources, up to 20 sentences each, measured as
 standalone documents with `DecontamIndex.measure` under `DECONTAM_RULES`
@@ -413,16 +413,16 @@ copy).
 
 ## 6. Files
 
-- `src/microsplit/corpus.py` - library: language map, tiers, newline
+- `src/byteseg/corpus.py` - library: language map, tiers, newline
   policy, filters, xxhash dedup, sampler core, decontamination index,
   target store.
-- `scripts/corpus/verify_configs.py` - Task 1 verification (+ cached
+- `scripts/1_data/verify_configs.py` - Task 1 verification (+ cached
   metadata under `data/corpus/meta/`, ~2.5 MB).
-- `scripts/corpus/sample.py` - streaming sampler CLI (fw2 / fineweb /
+- `scripts/1_data/sample.py` - streaming sampler CLI (fw2 / fineweb /
   hplt sources).
-- `scripts/corpus/build_decontam_index.py` - index builder + self-check.
+- `scripts/1_data/build_decontam_index.py` - index builder + self-check.
 - `scripts/corpus/measure_contamination.py` - contamination reports.
-- `scripts/corpus/label_shard.py` - teacher labelling entry point
+- `scripts/2_labels/label_shard.py` - teacher labelling entry point
   (engines: mock / wtpsplit / onnx) + `--verify`.
 - `scripts/corpus/snellius/` - job templates, `requirements.corpus.txt`,
   `langs.txt`, README (placement + SBU).
@@ -444,17 +444,17 @@ zst-dependent sampler tests). `ruff check` clean at the repo settings.
 ## 7. Commands that produced the numbers
 
 ```
-envs/corpus/bin/python scripts/corpus/verify_configs.py
-envs/corpus/bin/python scripts/corpus/build_decontam_index.py --verify
-envs/corpus/bin/python scripts/corpus/sample.py --langs ru,tr,xh \
+envs/corpus/bin/python scripts/1_data/verify_configs.py
+envs/corpus/bin/python scripts/1_data/build_decontam_index.py --verify
+envs/corpus/bin/python scripts/1_data/sample.py --langs ru,tr,xh \
     --chars 2000000 --out data/corpus/samples/smoke1 --shard-chars 1000000
 envs/corpus/bin/python scripts/corpus/measure_contamination.py \
     --dirs data/corpus/samples/smoke1 --name smoke1
 envs/corpus/bin/python scripts/corpus/measure_contamination.py \
     --dirs data/distill_pilot/raw --name distill_pilot
-envs/corpus/bin/python scripts/corpus/label_shard.py \
+envs/corpus/bin/python scripts/2_labels/label_shard.py \
     --shard data/corpus/samples/smoke1/ru.fw2-00000.jsonl.zst --engine mock
-envs/corpus/bin/python scripts/corpus/label_shard.py --verify \
+envs/corpus/bin/python scripts/2_labels/label_shard.py --verify \
     data/corpus/samples/smoke1/ru.fw2-00000.jsonl.zst.targets
 envs/corpus/bin/python -m pytest tests/test_corpus.py -q
 ```
@@ -477,7 +477,7 @@ also pinned by `tests/test_corpus.py::test_sampler_resume_after_torn_shard`.
   language requires them to fill its budget (section 1).
 - The sateval part of the index is empty: the harness agent's evaluation
   files do not exist yet. Rebuild with
-  `envs/corpus/bin/python scripts/corpus/build_decontam_index.py` after
+  `envs/corpus/bin/python scripts/1_data/build_decontam_index.py` after
   adjusting `data/corpus/decontam/sources.json` to their layout.
 
 ## 9. Follow-up (27 November 2026): index extended to the SaT evaluation suite
@@ -582,9 +582,9 @@ index must be built before the array starts. Net effect on the SBU
 estimate: negligible (the scan line moves from 2-7 to 3-6 core-hours;
 total unchanged at ~0.8k-2k SBU).
 
-**Files changed in this follow-up:** `src/microsplit/corpus.py` (new
+**Files changed in this follow-up:** `src/byteseg/corpus.py` (new
 `sateval` collection kind; `np.unique` merge; merged memmap cache with
-freshness check), `scripts/corpus/build_decontam_index.py` (default
+freshness check), `scripts/1_data/build_decontam_index.py` (default
 sources + docs), `data/corpus/decontam/sources.json` (sateval entry),
 `scripts/corpus/snellius/` (README sizes, template index-ordering note),
 `results/corpus/{contamination_smoke1,contamination_distill_pilot}.json`

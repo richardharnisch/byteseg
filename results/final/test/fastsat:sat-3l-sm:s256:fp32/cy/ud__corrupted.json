@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "corrupted",
  "threshold": 0.25,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/cy/ud-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/cy/ud-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "53428a212148afe8bac5eb31b0151fe81568a155c698d83e01ff26803693531f",
  "n_sentences": 953,
  "n_chars": 79789,
@@ -16,7 +16,7 @@
  "exclude_every_k": 10,
  "block_size": 10,
  "model_files": {
-  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+  "~/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
    "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
    "bytes": 427756189
   }
@@ -1589,8 +1589,8 @@
  ],
  "model_precision": "fp32",
  "int8_variant": null,
- "onnx_file": "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
+ "onnx_file": "~/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx",
  "split": "test",
  "git_commit": "b60b658358f9ca69d251c63de73e923c9bca61ad",
- "command_line": "scripts/final_eval/run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 4"
+ "command_line": "scripts/5_evaluate/run_eval.py --system fastsat:sat-3l-sm:s256:fp32 --langs cy --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 4"
 }

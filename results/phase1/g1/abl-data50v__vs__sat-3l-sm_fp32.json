@@ -1,5 +1,5 @@
 {
- "a": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/abl-data50v/export",
+ "a": "bytestudent:results/phase1/runs/abl-data50v/export",
  "b": "fastsat:sat-3l-sm:s256:fp32",
  "split": "dev",
  "n_resamples": 10000,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade-src/results/phase1/g1root_abl-data50v",
+ "results_root": "results/phase1/g1root_abl-data50v",
  "langs": [
   "en",
   "de",
@@ -63,7 +63,7 @@
  "n_compared_langs": 20,
  "partial": false,
  "provenance": {
-  "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/abl-data50v/export": {
+  "bytestudent:results/phase1/runs/abl-data50v/export": {
    "git_commits": [
     "e1f6ad18599086c3be6129d842a343e4d5fa9ff0"
    ],

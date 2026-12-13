@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/si/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/si/opus100.jsonl",
  "evalset_sha256": "5b5cfca8fa5243ad8619a75c01a769240141e4f3a0aeda9972078c682dc6753c",
  "n_sentences": 1983,
  "n_chars": 70849,
@@ -3298,7 +3298,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:segtok:default --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:segtok:default --langs si --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "segtok",
  "tool_variant": "default",
  "tool_version": "segtok-1.5.11",
@@ -3306,7 +3306,7 @@
   "segtok": "1.5.11"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - hand-written regexes, latin-script oriented (AUDIT.md)"
 }

@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sl/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/sl/opus100.jsonl",
  "evalset_sha256": "d41b7fc6e4c99945599a6f4a6e3dc99e16e5ade7b6c082056826cce102c51a4f",
  "n_sentences": 1994,
  "n_chars": 86528,
@@ -3682,7 +3682,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:spacy:xx_sent_ud --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:spacy:xx_sent_ud --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "spacy",
  "tool_variant": "xx_sent_ud",
  "tool_version": "spacy-3.8.18",
@@ -3690,10 +3690,10 @@
   "spacy": "3.8.18"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
-   "error": "[Errno 21] Is a directory: '/home/richard/sat-cascade/.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
+  ".venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0": {
+   "error": "[Errno 21] Is a directory: '.venv/lib/python3.12/site-packages/xx_sent_ud_sm/xx_sent_ud_sm-3.8.0'"
   }
  },
  "contamination": "senter trained on a UD v2.8 subset (AUDIT.md); no overlap with this language's eval treebank"

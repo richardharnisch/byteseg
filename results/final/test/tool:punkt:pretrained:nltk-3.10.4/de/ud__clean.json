@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/de/ud.jsonl",
+ "evalset": "data/sateval/evalsets/de/ud.jsonl",
  "evalset_sha256": "30a2c9269f40a4befdbbd5629bbd6a9db8d666a53dc4f38fb4bdad00a7dcf8c5",
  "n_sentences": 977,
  "n_chars": 98016,
@@ -1663,7 +1663,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs de --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -1671,21 +1671,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/german/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/german/abbrev_types.txt": {
    "sha256": "259e5d78bc9d61a12d55ba47552c4e9c5ca08364d78a4669e864fd6de86818e3",
    "bytes": 246
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/german/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/german/collocations.tab": {
    "sha256": "f77bd513f42e8179f5c932111c312be353d5913387d0bfe90a95c109111bca25",
    "bytes": 527
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/german/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/german/ortho_context.tab": {
    "sha256": "023887e78cfb919f1a00f9a96a88f42131582748cf833fd469490ee66596307c",
    "bytes": 943500
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/german/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/german/sent_starters.txt": {
    "sha256": "fe4b63edbdd33f78ba0a755f035680a864948b145ae82fc99072440a62a77acd",
    "bytes": 762
   }

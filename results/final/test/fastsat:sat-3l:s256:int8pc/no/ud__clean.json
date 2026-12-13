@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": 0.025,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/no/ud.jsonl",
+ "evalset": "data/sateval/evalsets/no/ud.jsonl",
  "evalset_sha256": "858f4a49894a0aceff0ec2a93c9bd447dd7a1b7dadead573ac4bd38cb128942e",
  "n_sentences": 1939,
  "n_chars": 160615,
@@ -16,7 +16,7 @@
  "exclude_every_k": 10,
  "block_size": 10,
  "model_files": {
-  "/home/richard/sat-cascade/results/speed2/int8/sat-3l.perchannel.onnx": {
+  "results/speed2/int8/sat-3l.perchannel.onnx": {
    "sha256": "88f8f0f8fe55ecbf27d5d63368d5aa3eb7cac55b27293c2ed6a147f97792641a",
    "bytes": 214972410
   }
@@ -3496,8 +3496,8 @@
  ],
  "model_precision": "int8pc",
  "int8_variant": "perchannel",
- "onnx_file": "/home/richard/sat-cascade/results/speed2/int8/sat-3l.perchannel.onnx",
+ "onnx_file": "results/speed2/int8/sat-3l.perchannel.onnx",
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system fastsat:sat-3l:s256:int8pc --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw1"
+ "command_line": "scripts/5_evaluate/run_eval.py --system fastsat:sat-3l:s256:int8pc --langs no --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag satrefsw1"
 }

@@ -44,7 +44,7 @@
      "dropped_exact": 1,
      "dropped_ngram": 3,
      "kept": 1311,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -98,8 +98,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/am/am.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6256,
@@ -165,8 +165,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ar/ar.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 2107,
@@ -187,7 +187,7 @@
      "dropped_exact": 1,
      "dropped_ngram": 0,
      "kept": 6074,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -243,8 +243,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/az/az.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7695,
@@ -309,8 +309,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/be/be.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5809,
@@ -331,7 +331,7 @@
      "dropped_exact": 2,
      "dropped_ngram": 10,
      "kept": 22840,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -385,8 +385,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/bg/bg.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4987,
@@ -407,7 +407,7 @@
      "dropped_exact": 1,
      "dropped_ngram": 0,
      "kept": 8906,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -461,8 +461,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/bn/bn.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7258,
@@ -529,8 +529,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ca/ca.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5964,
@@ -551,7 +551,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 4,
      "kept": 13119,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -605,8 +605,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/cs/cs.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6279,
@@ -633,7 +633,7 @@
      "dropped_exact": 114,
      "dropped_ngram": 29,
      "kept": 68348,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -687,8 +687,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/cy/cy.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6658,
@@ -709,7 +709,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 1111,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -763,8 +763,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/da/da.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6601,
@@ -785,7 +785,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 4383,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -839,8 +839,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/de/de.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5828,
@@ -861,7 +861,7 @@
      "dropped_exact": 24,
      "dropped_ngram": 3,
      "kept": 13787,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -915,8 +915,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/el/el.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5042,
@@ -937,7 +937,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 1662,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -991,8 +991,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/en/en.fineweb-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6252,
@@ -1013,7 +1013,7 @@
      "dropped_exact": 16,
      "dropped_ngram": 0,
      "kept": 8532,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1067,8 +1067,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/eo/eo.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5405,
@@ -1134,8 +1134,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/es/es.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5122,
@@ -1156,7 +1156,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 14287,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1210,8 +1210,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/et/et.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6777,
@@ -1232,7 +1232,7 @@
      "dropped_exact": 1,
      "dropped_ngram": 0,
      "kept": 24614,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1286,8 +1286,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/eu/eu.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6649,
@@ -1308,7 +1308,7 @@
      "dropped_exact": 6,
      "dropped_ngram": 1,
      "kept": 5389,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1362,8 +1362,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/fa/fa.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 2435,
@@ -1384,7 +1384,7 @@
      "dropped_exact": 6,
      "dropped_ngram": 10,
      "kept": 26180,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1438,8 +1438,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/fi/fi.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6051,
@@ -1460,7 +1460,7 @@
      "dropped_exact": 14,
      "dropped_ngram": 3,
      "kept": 12200,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1515,8 +1515,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/fr/fr.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6091,
@@ -1537,7 +1537,7 @@
      "dropped_exact": 12,
      "dropped_ngram": 9,
      "kept": 14429,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1591,8 +1591,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/fy/fy.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7181,
@@ -1657,8 +1657,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ga/ga.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6265,
@@ -1679,7 +1679,7 @@
      "dropped_exact": 10,
      "dropped_ngram": 13,
      "kept": 3982,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1733,8 +1733,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/gd/gd.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5104,
@@ -1755,7 +1755,7 @@
      "dropped_exact": 6,
      "dropped_ngram": 0,
      "kept": 3535,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1809,8 +1809,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/gl/gl.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6515,
@@ -1831,7 +1831,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 600,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -1885,8 +1885,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/gu/gu.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6610,
@@ -1951,8 +1951,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ha/ha.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 9572,
@@ -2017,8 +2017,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/he/he.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5329,
@@ -2039,7 +2039,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 4298,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2094,8 +2094,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/hi/hi.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6960,
@@ -2116,7 +2116,7 @@
      "dropped_exact": 5,
      "dropped_ngram": 7,
      "kept": 13294,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2170,8 +2170,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/hu/hu.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 3729,
@@ -2192,7 +2192,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 910,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2246,8 +2246,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/hy/hy.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6266,
@@ -2268,7 +2268,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 1226,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2322,8 +2322,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/id/id.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 3647,
@@ -2388,8 +2388,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ig/ig.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5678,
@@ -2454,8 +2454,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/is/is.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6187,
@@ -2476,7 +2476,7 @@
      "dropped_exact": 3,
      "dropped_ngram": 1,
      "kept": 34003,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2530,8 +2530,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/it/it.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5634,
@@ -2552,7 +2552,7 @@
      "dropped_exact": 10,
      "dropped_ngram": 19,
      "kept": 13092,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2606,8 +2606,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ja/ja.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 11893,
@@ -2628,7 +2628,7 @@
      "dropped_exact": 4,
      "dropped_ngram": 11,
      "kept": 7035,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2684,8 +2684,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ka/ka.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6118,
@@ -2750,8 +2750,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/kk/kk.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4651,
@@ -2772,7 +2772,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 31,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -2827,8 +2827,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/km/km.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 8571,
@@ -2894,8 +2894,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/kn/kn.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7154,
@@ -2961,8 +2961,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ko/ko.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 10089,
@@ -2983,7 +2983,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 23010,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3038,8 +3038,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ku/ku.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6878,
@@ -3105,8 +3105,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ky/ky.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7971,
@@ -3171,8 +3171,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/la/la.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4930,
@@ -3193,7 +3193,7 @@
      "dropped_exact": 20,
      "dropped_ngram": 0,
      "kept": 22755,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3247,8 +3247,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/lt/lt.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5527,
@@ -3269,7 +3269,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 2341,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3323,8 +3323,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/lv/lv.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6139,
@@ -3345,7 +3345,7 @@
      "dropped_exact": 2,
      "dropped_ngram": 1,
      "kept": 13800,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3399,8 +3399,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/mg/mg.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4828,
@@ -3466,8 +3466,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/mk/mk.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7284,
@@ -3532,8 +3532,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ml/ml.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5859,
@@ -3600,8 +3600,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/mr/mr.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6320,
@@ -3622,7 +3622,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 373,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3676,8 +3676,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ms/ms.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4062,
@@ -3742,8 +3742,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/mt/mt.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5317,
@@ -3764,7 +3764,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 1123,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -3818,8 +3818,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/my/my.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5301,
@@ -3886,8 +3886,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ne/ne.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 7701,
@@ -3954,8 +3954,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/nl/nl.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6465,
@@ -3976,7 +3976,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 12289,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4030,8 +4030,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/no/no.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6467,
@@ -4052,7 +4052,7 @@
      "dropped_exact": 2,
      "dropped_ngram": 0,
      "kept": 15694,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4106,8 +4106,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/pa/pa.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6143,
@@ -4174,8 +4174,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/pl/pl.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4209,
@@ -4196,7 +4196,7 @@
      "dropped_exact": 8,
      "dropped_ngram": 1,
      "kept": 17713,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4250,8 +4250,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ps/ps.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 8310,
@@ -4317,8 +4317,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/pt/pt.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5050,
@@ -4339,7 +4339,7 @@
      "dropped_exact": 1,
      "dropped_ngram": 0,
      "kept": 7017,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4393,8 +4393,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ro/ro.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 3758,
@@ -4415,7 +4415,7 @@
      "dropped_exact": 2,
      "dropped_ngram": 5,
      "kept": 24114,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4469,8 +4469,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ru/ru.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 3343,
@@ -4491,7 +4491,7 @@
      "dropped_exact": 5,
      "dropped_ngram": 1,
      "kept": 16039,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4545,8 +4545,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/si/si.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5455,
@@ -4611,8 +4611,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/sk/sk.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5293,
@@ -4633,7 +4633,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 8483,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4687,8 +4687,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/sl/sl.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6080,
@@ -4709,7 +4709,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 10903,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4763,8 +4763,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/sq/sq.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5168,
@@ -4829,8 +4829,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/sr/sr.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5380,
@@ -4851,7 +4851,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 1,
      "kept": 3327,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4905,8 +4905,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/sv/sv.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6300,
@@ -4927,7 +4927,7 @@
      "dropped_exact": 2,
      "dropped_ngram": 0,
      "kept": 3174,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -4981,8 +4981,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ta/ta.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5330,
@@ -5003,7 +5003,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 400,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5058,8 +5058,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/te/te.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5386,
@@ -5126,8 +5126,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/tg/tg.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6637,
@@ -5192,8 +5192,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/th/th.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5479,
@@ -5260,8 +5260,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/tr/tr.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4292,
@@ -5282,7 +5282,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 3435,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5336,8 +5336,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/uk/uk.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 2904,
@@ -5358,7 +5358,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 5521,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5412,8 +5412,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/ur/ur.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6681,
@@ -5434,7 +5434,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 4043,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5490,8 +5490,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/uz/uz.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 5155,
@@ -5556,8 +5556,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/vi/vi.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 3836,
@@ -5578,7 +5578,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 0,
      "kept": 0,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5632,8 +5632,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/xh/xh.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 6524,
@@ -5698,8 +5698,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/yi/yi.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4996,
@@ -5765,8 +5765,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/zh/zh.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 10666,
@@ -5787,7 +5787,7 @@
      "dropped_exact": 0,
      "dropped_ngram": 38,
      "kept": 3959,
-     "index_dir": "/home/richard/sat-cascade-src/data/corpus/decontam",
+     "index_dir": "data/corpus/decontam",
      "index_built_at": 1796748714.635711,
      "index_sha256": "c7ecc03f7cbb35c714d1abdfbc98be383232ebd545c690f02e08626d1d25768c",
      "measure_rules": "ngram13 any-hit; run>=26 windows for km,my,th (D20)"
@@ -5843,8 +5843,8 @@
    "web": {
     "shards": [
      {
-      "targets_dir": "/home/richard/sat-cascade-src/results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl.targets",
-      "text_shard": "/home/richard/sat-cascade-src/results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl"
+      "targets_dir": "results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl.targets",
+      "text_shard": "results/phase2/cuts/zu/zu.fw2-00000.jsonl.p1-000.jsonl"
      }
     ],
     "docs": 4833,

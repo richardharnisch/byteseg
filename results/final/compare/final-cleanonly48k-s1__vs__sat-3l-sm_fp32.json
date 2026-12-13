@@ -1,5 +1,5 @@
 {
- "a": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
+ "a": "routed:results/punct/final_models/final-cleanonly48k-s1/routed",
  "b": "fastsat:sat-3l-sm:s256:fp32",
  "split": "test",
  "n_resamples": 10000,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade/results/final/test",
+ "results_root": "results/final/test",
  "langs": [
   "af",
   "am",
@@ -185,7 +185,7 @@
  "n_compared_langs": 81,
  "partial": false,
  "provenance": {
-  "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed": {
+  "routed:results/punct/final_models/final-cleanonly48k-s1/routed": {
    "git_commits": [
     "aab17bc8d869f0fd7645c604bdf3018ce09f5b3b"
    ],

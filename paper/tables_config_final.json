@@ -5,7 +5,7 @@
   "test split over the 81 main-table languages.  The students' cells, the",
   "seed compare files, the tools-gate files, the secondary cells and the",
   "seed-0 timing records do not exist yet (they are written by the one",
-  "logged test evaluation, scripts/final_eval/final_student_eval.sh, and",
+  "logged test evaluation, scripts/5_evaluate/final_student_eval.sh, and",
   "the timing windows); make_tables.py --check-inputs lists every input",
   "file present or missing.  The ablations table stays on the 20 Phase-1",
   "dev languages: its rows are the D18 ablations (files that exist) and",
@@ -184,19 +184,19 @@
    "seeds": [
     {
      "label": "seed 0",
-     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+     "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
      "compare": "p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json",
      "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1",
      "timing_t4": "bytestudent__p2-hash-t3l-s0__fp32__t4"
     },
     {
      "label": "seed 1",
-     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+     "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s1",
      "compare": "p2-hash-t3l-s1__vs__sat-3l-sm_fp32.json"
     },
     {
      "label": "seed 2",
-     "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+     "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s2",
      "compare": "p2-hash-t3l-s2__vs__sat-3l-sm_fp32.json"
     }
    ]
@@ -346,9 +346,9 @@
      {
       "label": "Pair",
       "systems": [
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed"
+       "routed:results/punct/final_models/final-cleanonly48k-s0/routed",
+       "routed:results/punct/final_models/final-cleanonly48k-s1/routed",
+       "routed:results/punct/final_models/final-cleanonly48k-s2/routed"
       ]
      }
     ]
@@ -378,9 +378,9 @@
      {
       "label": "Pair",
       "systems": [
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
-       "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed"
+       "routed:results/punct/final_models/final-cleanonly48k-s0/routed",
+       "routed:results/punct/final_models/final-cleanonly48k-s1/routed",
+       "routed:results/punct/final_models/final-cleanonly48k-s2/routed"
       ]
      }
     ]
@@ -1117,14 +1117,14 @@
      "clean": 1.8
     },
     "subject": {
-     "system": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
+     "system": "routed:results/punct/final_models/final-cleanonly48k-s0/routed",
      "timing_dir": "results/speed2/timing_punct",
      "timing_t1": "routed__final-cleanonly48k-s0__fp32__t1"
     },
     "ours": [
      {
       "label": "General student",
-      "system": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+      "system": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
       "compare": "final-cleanonly48k-s0__vs__current_student.json",
       "timing_dir": "results/speed2/timing_punct",
       "timing_t1": "bytestudent__p2-hash-t3l-s0__fp32__t1"

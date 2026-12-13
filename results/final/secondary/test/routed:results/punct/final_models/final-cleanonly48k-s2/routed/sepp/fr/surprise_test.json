@@ -1,0 +1,59 @@
+{
+ "system": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "system_id": "routed:results/punct/final_models/final-cleanonly48k-s2/routed",
+ "task": "sepp",
+ "lang": "fr",
+ "dataset": "sepp",
+ "variant": "surprise_test",
+ "split": "test",
+ "threshold": null,
+ "evalset": "data/sepp/fr/surprise_test/text.txt",
+ "evalset_sha256": "79cc572d821a541389223931ac80431a25e856ebb62db9d3a499db9eaa15eeda",
+ "model_files": {
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/model.onnx": {
+   "sha256": "47b1bccd8a2761fa155541fc164b5da08a2c7a0f1f303a85450781acfa300902",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/clean/student.json": {
+   "sha256": "d9858af1d84345fb7c58fe64d2c2512aceca7776bde212123d709f5f58880781",
+   "bytes": 1763
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/model.onnx": {
+   "sha256": "ac077731714ea4dbd66956e276f3b3af255c930effb57eea47c8ed4f2932352c",
+   "bytes": 67945749
+  },
+  "results/punct/final_models/final-cleanonly48k-s2/routed/unpunct/student.json": {
+   "sha256": "941223f14d244a58c73f0f271985405a05502e5aa23715ccba836003fbf9ff62",
+   "bytes": 3255
+  }
+ },
+ "official_f1": 0.43,
+ "official_precision": 0.35,
+ "official_recall": 0.55,
+ "official_support": 72156,
+ "official_report": "precision    recall  f1-score   support\n\n           0       0.97      0.93      0.95   1071755\n           1       0.35      0.55      0.43     72156\n\n    accuracy                           0.91   1143911\n   macro avg       0.66      0.74      0.69   1143911\nweighted avg       0.93      0.91      0.92   1143911",
+ "exact_f1": 0.4282379892373192,
+ "exact_precision": 0.35093156701615186,
+ "exact_recall": 0.549226675536338,
+ "exact_tp": 39630,
+ "exact_fp": 73298,
+ "exact_fn": 32526,
+ "n_docs": 500,
+ "n_segments": 112929,
+ "n_pred_offsets": 112929,
+ "tsv_diag": {
+  "n_docs": 500,
+  "n_tokens": 1143911,
+  "n_matched_offsets": 112928,
+  "n_unmatched_offsets": 1
+ },
+ "official_scorer_seconds": 4.66877911001211,
+ "git_commit": "aab17bc8d869f0fd7645c604bdf3018ce09f5b3b",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system routed:results/punct/final_models/final-cleanonly48k-s2/routed --task sepp --split test --threads 1",
+ "seconds": 35.84572674683295,
+ "segmenter_calls": 500,
+ "segmenter_chars": 6251584,
+ "sepp_split_dir": "data/sepp/fr/surprise_test",
+ "official_zip": "data/sepp/raw/sepp_nlg_2021_data_v5.zip",
+ "official_zip_sha256": "88ee3ef9de5023eca1b887016f808b19f3968eee578561654a2b71abefe62d5c"
+}

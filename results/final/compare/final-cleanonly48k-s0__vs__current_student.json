@@ -1,6 +1,6 @@
 {
- "a": "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
- "b": "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+ "a": "routed:results/punct/final_models/final-cleanonly48k-s0/routed",
+ "b": "bytestudent:results/phase2/exports/p2-hash-t3l-s0",
  "split": "test",
  "n_resamples": 10000,
  "seed": 0,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade/results/final/test",
+ "results_root": "results/final/test",
  "langs": [
   "af",
   "am",
@@ -185,7 +185,7 @@
  "n_compared_langs": 81,
  "partial": false,
  "provenance": {
-  "routed:/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed": {
+  "routed:results/punct/final_models/final-cleanonly48k-s0/routed": {
    "git_commits": [
     "79cee72c4442270c4801958504f05306c1de4c21",
     "7f94556e620567ffeb86975f13557e127c4044b2"
@@ -195,7 +195,7 @@
     "unpunct": 0.15
    }
   },
-  "bytestudent:/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0": {
+  "bytestudent:results/phase2/exports/p2-hash-t3l-s0": {
    "git_commits": [
     "209f0679e2a4e2d37e791534ddd3ce47ee9e500b",
     "57d9b50f5b593526f5967001b66937c618df11a4",

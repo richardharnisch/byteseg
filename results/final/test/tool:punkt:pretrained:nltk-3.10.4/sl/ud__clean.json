@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/sl/ud.jsonl",
+ "evalset": "data/sateval/evalsets/sl/ud.jsonl",
  "evalset_sha256": "f37039ac5d2a736aa0889ad0f2ffc5dcc15a4b9692b74a63811edb093dec2e05",
  "n_sentences": 1282,
  "n_chars": 140352,
@@ -2342,7 +2342,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:punkt:pretrained --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:punkt:pretrained --langs sl --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "punkt",
  "tool_variant": "pretrained",
  "tool_version": "nltk-3.10.4",
@@ -2350,21 +2350,21 @@
   "nltk": "3.10.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/slovene/abbrev_types.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/slovene/abbrev_types.txt": {
    "sha256": "b1d6b16d1d2b3c0c4132c1528b9843d1557f7f544044db27f4e8d2d6985faf2b",
    "bytes": 280
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/slovene/collocations.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/slovene/collocations.tab": {
    "sha256": "4c10daafdff496e369f3a8809bebf187abc851df630457ae93c7ca4fda350651",
    "bytes": 1131
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/slovene/ortho_context.tab": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/slovene/ortho_context.tab": {
    "sha256": "3ba826bdd7e5543af7af8e317d4652ba8b47fd812157855a6274ec1387a46b3e",
    "bytes": 445129
   },
-  "/home/richard/.cache/nltk_data/tokenizers/punkt_tab/slovene/sent_starters.txt": {
+  "~/.cache/nltk_data/tokenizers/punkt_tab/slovene/sent_starters.txt": {
    "sha256": "85ae14dadef3c4c9f753491d84919abb10e09003adfe248794d4a597fabc5793",
    "bytes": 358
   }

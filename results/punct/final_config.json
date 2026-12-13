@@ -15,11 +15,11 @@
  },
  "seeds": {
   "0": {
-   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s0/routed",
-   "routed_json_sha256": "3f1723a1ce5111cc83a61a00f804107e9b9cf4e7e1b5aef633d595563233386f",
+   "routed": "results/punct/final_models/final-cleanonly48k-s0/routed",
+   "routed_json_sha256": "46ebb49d02950612375d20a39b07f28d0fd91d485e16ad93740cf5d27422b204",
    "gate": "results/punct/gate/final-cleanonly48k-s0/summary.json",
    "gate_sha256": "8388bd4526e7037a10d6077a078505236a6a2e7ba4ea53054abc1024c79b8cda",
-   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s0",
+   "unpunct_reference": "results/phase2/exports/p2-hash-t3l-s0",
    "facts": {
     "name": "final-cleanonly48k-s0",
     "routed_clean_macro": 85.14829386556625,
@@ -88,11 +88,11 @@
    "seed_ok": true
   },
   "1": {
-   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/routed",
-   "routed_json_sha256": "ea721cf11db88d54b9823da804d04a801db42709278944ec7341b909517884a4",
+   "routed": "results/punct/final_models/final-cleanonly48k-s1/routed",
+   "routed_json_sha256": "021ffbbcd2b28d31eecccc2eacded3df1d5b66598d32efc19381db41e3d6011d",
    "gate": "results/punct/gate/final-cleanonly48k-s1/summary.json",
    "gate_sha256": "47d7892774b8ee5f55e872c58346fb3a4bd0f1457a096b968c7e1e79f7dfd2ba",
-   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s1",
+   "unpunct_reference": "results/phase2/exports/p2-hash-t3l-s1",
    "facts": {
     "name": "final-cleanonly48k-s1",
     "routed_clean_macro": 84.94707657376203,
@@ -161,11 +161,11 @@
    "seed_ok": true
   },
   "2": {
-   "routed": "/home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s2/routed",
-   "routed_json_sha256": "288d9cc0d6d4a7ff27718adb69367aa967703b5c9af19df7ae84b28014602e46",
+   "routed": "results/punct/final_models/final-cleanonly48k-s2/routed",
+   "routed_json_sha256": "19ff4a9b6c21f4f4fcc86b2935cbe2e93af21b7159503d095d831ba77d41467d",
    "gate": "results/punct/gate/final-cleanonly48k-s2/summary.json",
    "gate_sha256": "48dae1070b4d2f6a9764b19674177e1a6335fe6766132b4e3a9f1794722e12ab",
-   "unpunct_reference": "/home/richard/sat-cascade/results/phase2/exports/p2-hash-t3l-s2",
+   "unpunct_reference": "results/phase2/exports/p2-hash-t3l-s2",
    "facts": {
     "name": "final-cleanonly48k-s2",
     "routed_clean_macro": 85.00454305603336,

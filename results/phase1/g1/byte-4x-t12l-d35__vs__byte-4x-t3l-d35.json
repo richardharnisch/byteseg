@@ -1,6 +1,6 @@
 {
- "a": "bytestudent:/home/richard/sat-cascade-src/results/phase1/diag/exports/byte-4x-t12l-d35",
- "b": "bytestudent:/home/richard/sat-cascade/results/phase1/diag/exports/byte-4x-t3l-d35",
+ "a": "bytestudent:results/phase1/diag/exports/byte-4x-t12l-d35",
+ "b": "bytestudent:results/phase1/diag/exports/byte-4x-t3l-d35",
  "split": "dev",
  "n_resamples": 10000,
  "seed": 0,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade/results/phase1/g1root_d35",
+ "results_root": "results/phase1/g1root_d35",
  "langs": [
   "en",
   "de",
@@ -63,13 +63,13 @@
  "n_compared_langs": 20,
  "partial": false,
  "provenance": {
-  "bytestudent:/home/richard/sat-cascade-src/results/phase1/diag/exports/byte-4x-t12l-d35": {
+  "bytestudent:results/phase1/diag/exports/byte-4x-t12l-d35": {
    "git_commits": [
     "64e58d5b67d458e9c3a9272c5f4aa40904eef795"
    ],
    "threshold": 0.15
   },
-  "bytestudent:/home/richard/sat-cascade/results/phase1/diag/exports/byte-4x-t3l-d35": {
+  "bytestudent:results/phase1/diag/exports/byte-4x-t3l-d35": {
    "git_commits": [
     "eca9e3becfc23976464e5599f17726deaaa379fa"
    ],

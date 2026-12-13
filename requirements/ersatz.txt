@@ -1,5 +1,5 @@
 # ersatz environment (envs/ersatz) - Python 3.9.23
-# torch is the CPU wheel: install with --index-url https://download.pytorch.org/whl/cpu (see scripts/setup/make_envs.sh)
+# torch is the CPU wheel: install with --index-url https://download.pytorch.org/whl/cpu (scripts/0_setup/make_envs.sh does this)
 # Generated with: uv pip freeze --python envs/ersatz/bin/python
 absl-py==2.3.1
 cachetools==4.2.4

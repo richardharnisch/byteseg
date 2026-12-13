@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/eo/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/eo/opus100.jsonl",
  "evalset_sha256": "1d63ac408fd29222a8a1373b9fed6c95f6ba33bb63cde22c533f3ee3fc49264f",
  "n_sentences": 1982,
  "n_chars": 76696,
@@ -3334,7 +3334,7 @@
  ],
  "split": "test",
  "git_commit": "163361544fefa6166c6c7fc3223fb4cba7887b03",
- "command_line": "scripts/final_eval/run_eval.py --system tool:blingfire:default --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:blingfire:default --langs eo --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "blingfire",
  "tool_variant": "default",
  "tool_version": "blingfire-0.1.8",
@@ -3342,7 +3342,7 @@
   "blingfire": "0.1.8"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "pattern-based sbd.bin; no published training corpus - unverified (AUDIT.md)"
 }

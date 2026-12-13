@@ -7,10 +7,10 @@
  "variant": "clean",
  "split": "test",
  "threshold": 0.25,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/ko/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/ko/opus100.jsonl",
  "evalset_sha256": "0b1a4ec11e71569f2f9171034d8128597f797e7b0d8100350badc4bfdc5f95cd",
  "model_files": {
-  "/home/richard/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
+  "~/.cache/huggingface/hub/models--segment-any-text--sat-3l-sm/snapshots/137da054051ad9f1eac42025f758db4ac9f22535/model_optimized.onnx": {
    "sha256": "8573277b4dbea9c5fb1b4cfd8c21e5aa628069ac8258d1342ba664e1b64ada6d",
    "bytes": 427756189
   }
@@ -20,7 +20,7 @@
  "n_pairs": 494,
  "n_sentences": 1978,
  "git_commit": "98caeff7fc6d1cf467471ee3af4e3bf7786ff705",
- "command_line": "scripts/final_eval/run_secondary.py --system fastsat:sat-3l-sm:s256:fp32 --task pairs --split test --threads 1 --langs ko",
+ "command_line": "scripts/5_evaluate/run_secondary.py --system fastsat:sat-3l-sm:s256:fp32 --task pairs --split test --threads 1 --langs ko",
  "seconds": 7.209510257496731,
  "segmenter_calls": 494,
  "segmenter_chars": 20585

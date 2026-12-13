@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "corrupted",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/tg/opus100-corrupted-asr-sacrene.jsonl",
+ "evalset": "data/sateval/evalsets/tg/opus100-corrupted-asr-sacrene.jsonl",
  "evalset_sha256": "34ad228d3e9fba2f469dd81a724321fd2164393d0ef2b772c0626a857083b43d",
  "n_sentences": 1993,
  "n_chars": 122060,
@@ -1623,7 +1623,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:syntok:default --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:syntok:default --langs tg --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw0",
  "tool": "syntok",
  "tool_variant": "default",
  "tool_version": "syntok-1.4.4",
@@ -1631,7 +1631,7 @@
   "syntok": "1.4.4"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - hand-written rules (AUDIT.md)"
 }

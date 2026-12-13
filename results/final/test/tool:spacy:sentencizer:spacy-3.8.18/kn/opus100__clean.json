@@ -5,7 +5,7 @@
  "dataset": "opus100",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/kn/opus100.jsonl",
+ "evalset": "data/sateval/evalsets/kn/opus100.jsonl",
  "evalset_sha256": "fdce8aee56e7da64c227944f7ccc84d88d14faf75b4cd63f8f2b02fcae74beb2",
  "n_sentences": 906,
  "n_chars": 24300,
@@ -930,7 +930,7 @@
  ],
  "split": "test",
  "git_commit": "ad133dec72c51a76e1b32fc65995b0cb6b250525",
- "command_line": "scripts/final_eval/run_eval.py --system tool:spacy:sentencizer --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:spacy:sentencizer --langs kn --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "spacy",
  "tool_variant": "sentencizer",
  "tool_version": "spacy-3.8.18",
@@ -938,7 +938,7 @@
   "spacy": "3.8.18"
  },
  "tool_env": "main",
- "tool_interpreter": "/home/richard/sat-cascade/.venv/bin/python",
+ "tool_interpreter": ".venv/bin/python",
  "tool_model_files": {},
  "contamination": "no training data - punctuation rules (AUDIT.md)"
 }

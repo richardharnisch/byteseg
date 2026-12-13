@@ -1,0 +1,21 @@
+# SHA-256 of the model caches fetch_assets.sh home-models downloads outside
+# the repository; paths relative to $HOME at the default locations
+# (ERSATZ=~/.cache/byteseg-home/.ersatz, NNSPLIT_CACHE=~/.cache/nnsplit).
+# Verify: bash scripts/0_setup/fetch_assets.sh verify
+0be57a03f4b810bbaf371e3fb72d0cfadf0cfefca7fd2e88a9d1ff9070558768  .cache/byteseg-home/.ersatz/01.Jun.21.de.gz
+1735a069e144f9428a6cb853bfbe19c2df3ad91a2cff5145b5b7c423f2d018bb  .cache/byteseg-home/.ersatz/01.Jun.21.multilingual.gz
+2ae46cd4f4902353b684ab680a984a502f7ac4d7f2d31c3ef3d3fdd6b5fa75cb  .cache/byteseg-home/.ersatz/01.Jun.21.es.gz
+51030c7b1cf0200ad4bfa9f788e16718369699ee8074023be78cfcf8ce5be3f9  .cache/byteseg-home/.ersatz/01.Jun.21.tr.gz
+885d0922aacc4d3a88cc10aad1f7c91a6b3a94fd1668424f1d8d441f7f6e748c  .cache/byteseg-home/.ersatz/01.Jun.21.en.gz
+9bcff73287d1ef1ddb338e9a7aec00fcf4274d8d26ccc5743dd2ee5df8cd59c4  .cache/byteseg-home/.ersatz/01.Jun.21.ru.gz
+bab26f83dbe937a99a0fa0b5e7ad11176ba3af57e4bf86e14c83c2483715121a  .cache/byteseg-home/.ersatz/01.Jun.21.pl.gz
+bc606a78aab1e7dd2ed478bec80c5018a5cb616010776c30c0b2655847b44a0b  .cache/byteseg-home/.ersatz/01.Jun.21.fr.gz
+7343badf2b14e295af702c766aba9c35e20254773ab0246ddcec71a63c8f2cfc  .cache/nnsplit/de/model.onnx
+af3b2f98a5964501e270d6ef34caec17da6b112fe24a20d0d09b155de822d73e  .cache/nnsplit/en/model.onnx
+39ee404f120d9a6f4bf9886b33297d7e4e86f94fb7722432f8ce901b387293d2  .cache/nnsplit/fr/model.onnx
+0261e2ca8fe0ca6853703745522274437f4eaf5e17613097fa37289aa962cb05  .cache/nnsplit/no/model.onnx
+5765682e886caf63c17ac31be11a9adf201fc66bc1cecd74e8f1fc520eafc3c9  .cache/nnsplit/ru/model.onnx
+afeb926d4fed098745dce22d3424f5fdf59480e0a442018bc74ca65b3507fd6a  .cache/nnsplit/sv/model.onnx
+3c1f73f513f77fb71bc19020f8a023ee82c041ca77cbe759fd9b2b26317ecf31  .cache/nnsplit/tr/model.onnx
+95d12bee9eb215b5da07e76d0c2903d9dee20219b21f94e3159d0d78278fa068  .cache/nnsplit/uk/model.onnx
+6cfdf98b039e38e84f7efea279b87666de12b3928576a1b331a0c8260eb34894  .cache/nnsplit/zh/model.onnx

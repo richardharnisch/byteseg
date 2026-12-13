@@ -7,12 +7,12 @@
  "rf": null,
  "variant": "res",
  "moses_backend": "sacre",
- "data": "/home/richard/sat-cascade-src/results/phase1/data/sat-3l-sm.data.d34copy.json",
+ "data": "results/phase1/data/sat-3l-sm.data.d34copy.json",
  "views": "clean:0.34,moses_lower:0.33,nopunct_lower:0.17,lower:0.08,moses_nopunct:0.08",
  "piece_chars": 3000,
  "gold_weight": 0.1,
- "decontam_index": "/home/richard/sat-cascade-src/data/corpus/decontam",
- "corpus_cache": "/home/richard/sat-cascade-src/results/phase1/runs/byte-4x-t3l/corpus_cache",
+ "decontam_index": "data/corpus/decontam",
+ "corpus_cache": "results/phase1/runs/byte-4x-t3l/corpus_cache",
  "corpus_in_memory": false,
  "window": 4096,
  "edge_frac": 0.05,
@@ -60,7 +60,7 @@
  ],
  "dev_criterion": "clean",
  "dev_filter": "require",
- "out": "/home/richard/sat-cascade-src/results/phase1/runs",
+ "out": "results/phase1/runs",
  "force": false,
  "speed_check": false,
  "speed_threads": [
@@ -86,5 +86,5 @@
   "variant": "res",
   "threshold": 0.5
  },
- "cwd": "/home/richard/sat-cascade-src"
+ "cwd": "."
 }

@@ -5,7 +5,7 @@
  "dataset": "ud",
  "variant": "clean",
  "threshold": null,
- "evalset": "/home/richard/sat-cascade/data/sateval/evalsets/en/ud.jsonl",
+ "evalset": "data/sateval/evalsets/en/ud.jsonl",
  "evalset_sha256": "be3ee21728d6bd749803822d918985229293f978e607e2f5f6089bbed0173f00",
  "n_sentences": 1096,
  "n_chars": 100727,
@@ -1869,7 +1869,7 @@
  ],
  "split": "test",
  "git_commit": "6b7daa7b0227e8baaf6f403540ff3e8369a34752",
- "command_line": "scripts/final_eval/run_eval.py --system tool:ersatz:default --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
+ "command_line": "scripts/5_evaluate/run_eval.py --system tool:ersatz:default --langs en --datasets ud opus100 ersatz --variants clean corrupted --split test --threads 1 --worker-tag toolstestw1",
  "tool": "ersatz",
  "tool_variant": "default",
  "tool_version": "ersatz-1.0.0",
@@ -1878,9 +1878,9 @@
   "torch": "1.7.1+cpu"
  },
  "tool_env": "ersatz",
- "tool_interpreter": "/home/richard/sat-cascade/envs/ersatz/bin/python",
+ "tool_interpreter": "envs/ersatz/bin/python",
  "tool_model_files": {
-  "/home/richard/.cache/sat-cascade-home/.ersatz/monolingual/en/01.Jun.21.en": {
+  "~/.cache/byteseg-home/.ersatz/monolingual/en/01.Jun.21.en": {
    "sha256": "5525e8a25b05f160b70ea706db3a77b8ae39ee3791c465c6e26c31e9ee9667df",
    "bytes": 5840701
   }

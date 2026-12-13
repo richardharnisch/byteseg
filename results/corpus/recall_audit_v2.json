@@ -2,7 +2,7 @@
  "parameters": {
   "index_dir": "data/corpus/decontam",
   "sources": "data/corpus/decontam/sources.json",
-  "root": "/home/richard/sat-cascade",
+  "root": ".",
   "files_per_source": 2000,
   "sents_per_file": 20,
   "seed": 0

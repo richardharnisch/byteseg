@@ -1,5 +1,5 @@
 {
- "a": "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/rep-base-s2/export",
+ "a": "bytestudent:results/phase1/runs/rep-base-s2/export",
  "b": "fastsat:sat-3l-sm:s256:fp32",
  "split": "dev",
  "n_resamples": 10000,
@@ -8,7 +8,7 @@
   "clean": -0.5,
   "corrupted": -1.0
  },
- "results_root": "/home/richard/sat-cascade-src/results/phase1/g1root_rep-base-s2",
+ "results_root": "results/phase1/g1root_rep-base-s2",
  "langs": [
   "en",
   "de",
@@ -63,7 +63,7 @@
  "n_compared_langs": 20,
  "partial": false,
  "provenance": {
-  "bytestudent:/home/richard/sat-cascade-src/results/phase1/runs/rep-base-s2/export": {
+  "bytestudent:results/phase1/runs/rep-base-s2/export": {
    "git_commits": [
     "64e58d5b67d458e9c3a9272c5f4aa40904eef795"
    ],
