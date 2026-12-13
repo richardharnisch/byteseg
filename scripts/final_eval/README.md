@@ -81,9 +81,8 @@ file (dead process) is replaced, with a line in the run log.
 - Cells: `<out-root>/<system_id>/<lang>/<dataset>__<variant>.json`
   (atomic writes; default out-root `results/final/<split>/`).
 - Tool baselines run one worker subprocess per (tool, language) batch in
-  the environment AUDIT.md assigns to the tool
-  (`tool_worker.py`); languages a tool does not support are listed and
-  never scored as zero.
+  each tool's configured environment (`tool_worker.py`); languages a tool
+  does not support are listed and never scored as zero.
 - Nothing here tunes anything on test data: thresholds are spec constants
   (SaT `-sm`: 0.25; student: from `student.json`, chosen on dev).
 
@@ -109,8 +108,7 @@ test-log discipline.  Library: `microsplit/secondary_eval.py`.
   documents, `n_documents`.  Tweets have no dev split (the files exist
   only in the test tree) and the task refuses `--split dev`.
 - **sepp** -- SEPP-NLG 2021 subtask 1 for en/de/fr/it on split
-  `surprise_test` (`--split test`) or `dev`, following
-  `scripts/sepp/run_sat_en_ted.py` exactly: one document per line of
+  `surprise_test` (`--split test`) or `dev`: one document per line of
   `text.txt` (`sepp_io.iter_docs`), the predicted segments mapped to
   token-end offsets with `microsplit.ud_text.segments_to_offsets`,
   official TSVs via `sepp_io.offsets_to_tsv` (temporary dir), the OFFICIAL

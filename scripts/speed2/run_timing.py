@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """End-to-end speed harness for the SaT pipeline, int8 SaT and students.
 
-PREPARED FOR THE ORCHESTRATOR - DO NOT RUN ON A BUSY MACHINE.
+Note: run only on an idle machine.
 Every number here is a timing; it is only valid on an idle machine
 (idle-machine protocol: 1-minute load < 1.5 excluding this job).
 
@@ -141,23 +141,17 @@ PREHEAT_S = 180.0
 MIN_REP_S = 30.0
 LATENCY_KEYS = ("prefix100", "prefix1000")
 
-# CPU power state. The owner may cap codeserver's CPU at night (quiet
-# hours: turbo off, frequency ceiling below 100%, EPP
-# "power"); no timing taken then is valid. Same rule as
-# ~/sat-cascade-staging/quiet.sh status, plus EPP "power". Read-only: this
-# script never changes power settings. Checked before the run, before the
-# warm-up, before every repetition and after the last one; a capped worker
-# writes nothing (the configuration stays pending) and exits CAPPED_EXIT,
-# which stops the orchestrator.
+# CPU power state: refuse timing while turbo is off, frequency is capped, or
+# energy performance preference is set to "power". Read-only: this script never
+# changes power settings. Checked before the run, before warm-up, before every
+# repetition, and after the last one; a capped worker writes nothing (the
+# configuration stays pending) and exits CAPPED_EXIT, stopping the runner.
 PSTATE_DIR = Path("/sys/devices/system/cpu/intel_pstate")
 EPP_FILE = Path(
     "/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference")
-# The owner's cap may also lower the sustained package power limit (PL1,
-# RAPL constraint 0; quiet.sh "on ... PL1_WATTS", seen at 4 W on 9 Dec).
-# Normal values are the ones quiet.sh saves and restores on this machine
-# (quiet.state / its "off" defaults): 15 W on intel-rapl-mmio, 200 W on
-# intel-rapl. A readable limit below its normal value is a cap; an
-# unreadable one (other machines) is recorded as None and not judged.
+# Sustained package power limit (PL1, RAPL constraint 0): a readable limit
+# below normal (15 W on intel-rapl-mmio, 200 W on intel-rapl) is treated as a
+# cap; an unreadable one (other machines) is recorded as None and not judged.
 RAPL_PL1_FILES = {
     "rapl_mmio_pl1_uw": Path(
         "/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw"),
@@ -1409,7 +1403,7 @@ def run_worker(cfg_path: Path, args) -> None:
 
 
 # ---------------------------------------------------------------------------
-# orchestrator
+# runner
 # ---------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()

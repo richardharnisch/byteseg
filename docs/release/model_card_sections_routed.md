@@ -29,9 +29,9 @@ The full list is in `results/phase2/label_plan.json`.
 
 ## Accuracy
 
-This is seed 0 of the paper's routed pair (paper Appendix G; decisions D45
-to D51 in `docs/STATUS.md`). Everything was chosen on development data
-before one logged test evaluation (`docs/TEST_ACCESS.md` A14):
+This is seed 0 of the paper's routed pair (two students behind a
+text-only router). Everything was chosen on development data before test
+evaluation:
 - the clean model's threshold, 0.30;
 - the student's threshold for text without punctuation, 0.15;
 - the router: clean if capitals make up at least 0.1% of the cased
@@ -91,8 +91,7 @@ models are loaded. The two models take 135.9 MB on disk (67.9 MB each).
 ## Licence
 
 The package code and these weights are released under the MIT licence
-(the repository's `LICENSE`, as SaT), pending the owner's confirmation
-before publication (`OWNER_ACTION_NEEDED.md` item 3). The training data
+(see `LICENSE`, matching SaT). The training data
 carry their own terms: FineWeb and FineWeb-2 are ODC-By 1.0, and the
 Universal Dependencies treebanks used for the gold sentences have
 per-treebank licences, some of which exclude commercial use. The release

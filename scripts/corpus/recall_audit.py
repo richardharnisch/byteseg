@@ -3,21 +3,18 @@
 
 The paper's recall number ("applied to a sample of N eligible test
 sentences, each treated as a standalone document, the rule flags X%")
-came from an audit run on an older index under the rules of that time
-(review R4, lead's response to M2). This tool re-measures it: it
-samples benchmark sentences from the index's OWN sources (the same
-sources.json scripts/corpus/build_decontam_index.py reads), measures
-each sampled sentence as a standalone document with
-DecontamIndex.measure - the exact rule the sampler enforces, D20 run
-rule included - and reports how many eligible ones are flagged.
+is measured here: this tool samples benchmark sentences from the index's
+own sources (the same sources.json scripts/corpus/build_decontam_index.py
+reads), measures each sampled sentence as a standalone document with
+DecontamIndex.measure - the exact rule the sampler enforces - and reports
+how many eligible ones are flagged.
 
 The output JSON contains NO sentence text: only counts, proportions
 and, for the eligible misses, per-language shape statistics (normalized
 length bucket, word count, number of candidate sentences), so it can be
 committed without leaking benchmark content.
 
-Run by the lead on the real index after logging the access
-(TEST_ACCESS B12); the tests use synthetic trees only:
+The tests use synthetic trees only:
 
   envs/corpus/bin/python scripts/corpus/recall_audit.py \
       --index-dir data/corpus/decontam \

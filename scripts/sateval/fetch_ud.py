@@ -52,9 +52,7 @@ def fetch_treebank(treebank, version, dest_root, test_only=False):
         print(f"[skip] {treebank} v{version} already present")
         return True
     url = f"https://github.com/UniversalDependencies/{treebank}/archive/refs/tags/r{version}.tar.gz"
-    tmp = tempfile.mkdtemp(
-        prefix="ud-",
-        dir="/tmp/opencode" if os.path.isdir("/tmp/opencode") else None)
+    tmp = tempfile.mkdtemp(prefix="ud-")
     try:
         tgz = os.path.join(tmp, "tb.tar.gz")
         with urllib.request.urlopen(url, timeout=300) as r, open(tgz, "wb") as out:

@@ -13,7 +13,7 @@ if [ -d "$DEST" ]; then
     exit 0
 fi
 
-TMP="$(mktemp -d "$( [ -d /tmp/opencode ] && echo /tmp/opencode || echo /tmp )/ersatz-XXXXXX)"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/ersatz-XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
 git clone --quiet --depth 1 https://github.com/rewicks/ersatz-test-suite "$TMP/ersatz-test-suite"

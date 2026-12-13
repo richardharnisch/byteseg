@@ -73,11 +73,19 @@ from pathlib import Path
 
 import numpy as np
 
-from .sat_windows import sat_default_threshold
-
 TOKENIZER_NAME = "facebookAI/xlm-roberta-base"
 MAX_BLOCK = 512            # wtpsplit split(block_size=512)
 CONTENT_BLOCK = 510         # 512 minus CLS/SEP
+
+
+def sat_default_threshold(model_name: str) -> float:
+    """Default boundary threshold used by wtpsplit for a SaT model name."""
+    name = str(model_name)
+    if "sm" in name:
+        return 0.25
+    if "no-limited-lookahead" in name:
+        return 0.01
+    return 0.025
 
 
 # ---------------------------------------------------------------------------

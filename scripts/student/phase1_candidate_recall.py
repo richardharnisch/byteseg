@@ -23,7 +23,7 @@ The corrupted variants are the cells' own files (-corrupted-asr-mosesne /
 phase evaluates, so the recall numbers describe exactly the data the
 Phase-1 students are scored on.
 
-Also used by the Phase-1 driver (scripts/desktop/phase1.sh) as its
+Also used by the training pipeline (scripts/student/run_pipeline.sh) as its
 candidate-recall step; --out writes the JSON the driver stages.
 
 Example (the measurement of results/student/PHASE1.md):

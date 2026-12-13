@@ -42,7 +42,7 @@ Source: `results/final/compare/p2-hash-t3l-s0__vs__sat-3l-sm_fp32.json`
 (paired block bootstrap, 10,000 resamples).
 
 Against 14 common segmenters, each compared on the languages it
-supports (`results/final/compare/tools/p2-hash-t3l-s0__tools_gate.md`):
+supports (`results/final/compare/tools/p2-hash-t3l-s0__tools_gate.json`):
 - Clean text: this model is more accurate than 7 of them and less
   accurate than 7, by 0.9 to 3.4 points.
 - Without punctuation: it is more accurate than every tool except
@@ -84,8 +84,7 @@ memory is the constraint.
 ## Licence
 
 The package code and these weights are released under the MIT licence
-(the repository's `LICENSE`, as SaT), pending the owner's confirmation
-before publication (`OWNER_ACTION_NEEDED.md` item 3). The training data
+(see `LICENSE`, matching SaT). The training data
 carry their own terms: FineWeb and FineWeb-2 are ODC-By 1.0, and the
 Universal Dependencies treebanks used for the gold sentences have
 per-treebank licences, some of which exclude commercial use. The release

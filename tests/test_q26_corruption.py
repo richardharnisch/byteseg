@@ -335,9 +335,9 @@ def test_run_eval_and_run_repro_accept_sacrene():
 
 
 def test_phase1_sh_accepts_sacrene():
-    sh = (ROOT / "scripts/desktop/phase1.sh").read_text(encoding="utf-8")
+    sh = (ROOT / "scripts/student/run_pipeline.sh").read_text(encoding="utf-8")
     assert "mosesne|moses|sacrene)" in sh
-    r = subprocess.run(["bash", "-n", str(ROOT / "scripts/desktop/phase1.sh")],
+    r = subprocess.run(["bash", "-n", str(ROOT / "scripts/student/run_pipeline.sh")],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
 

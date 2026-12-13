@@ -35,8 +35,6 @@ OUT = ROOT / "results" / "baselines"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from microsplit.evalx import prf  # noqa: E402  (local, read-only import)
-
 TREEBANKS = {
     "English-EWT": "en", "English-GUM": "en", "English-PUD": "en",
     "French-GSD": "fr", "German-GSD": "de", "Italian-ISDT": "it",
@@ -172,11 +170,3 @@ def check_map(text: str, segments) -> set[int]:
 
 
 MAP_MODE: list[str] = []
-
-
-def evaluate(text: str, pred: set[int], gold: set[int]) -> dict:
-    """Snap predicted offsets to gold semantics, drop out-of-range, score."""
-    pred = {snap_end(text, p) for p in pred if 0 < p <= len(text)}
-    m = prf(pred, gold)
-    m["pred"] = len(pred)
-    return m

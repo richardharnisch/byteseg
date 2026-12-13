@@ -1,195 +1,0 @@
-=== 2026-12-08T02:50:00+00:00 START eval-ud
-== per-treebank eval UD (v2.13 all languages + SAGT; v2.10 10-language subset) ==
-[ok] UD_Afrikaans-AfriBooms v2.13
-[ok] UD_Arabic-PADT v2.13
-[ok] UD_Belarusian-HSE v2.13
-[ok] UD_Bulgarian-BTB v2.13
-[ok] UD_Bengali-BRU v2.13
-[ok] UD_Catalan-AnCora v2.13
-[ok] UD_Cebuano-GJA v2.13
-[ok] UD_Czech-PDT v2.13
-[ok] UD_Welsh-CCG v2.13
-[ok] UD_Danish-DDT v2.13
-[ok] UD_German-GSD v2.13
-[ok] UD_Greek-GDT v2.13
-[ok] UD_English-GUM v2.13
-[ok] UD_Spanish-AnCora v2.13
-[ok] UD_Estonian-EDT v2.13
-[ok] UD_Basque-BDT v2.13
-[ok] UD_Persian-PerDT v2.13
-[ok] UD_Finnish-TDT v2.13
-[ok] UD_French-GSD v2.13
-[ok] UD_Irish-IDT v2.13
-[ok] UD_Scottish_Gaelic-ARCOSG v2.13
-[ok] UD_Galician-TreeGal v2.13
-[ok] UD_Hebrew-IAHLTwiki v2.13
-[ok] UD_Hindi-HDTB v2.13
-[ok] UD_Hungarian-Szeged v2.13
-[ok] UD_Armenian-BSUT v2.13
-[ok] UD_Indonesian-PUD v2.13
-[ok] UD_Icelandic-IcePaHC v2.13
-[ok] UD_Italian-ISDT v2.13
-[ok] UD_Japanese-GSD v2.13
-[ok] UD_Javanese-CSUI v2.13
-[ok] UD_Kazakh-KTB v2.13
-[ok] UD_Korean-Kaist v2.13
-[ok] UD_Latin-ITTB v2.13
-[ok] UD_Lithuanian-ALKSNIS v2.13
-[ok] UD_Latvian-LVTB v2.13
-[ok] UD_Marathi-UFAL v2.13
-[ok] UD_Maltese-MUDT v2.13
-[ok] UD_Dutch-Alpino v2.13
-[ok] UD_Norwegian-Bokmaal v2.13
-[ok] UD_Polish-PDB v2.13
-[ok] UD_Portuguese-Bosque v2.13
-[ok] UD_Romanian-Nonstandard v2.13
-[ok] UD_Russian-Taiga v2.13
-[ok] UD_Slovak-SNK v2.13
-[ok] UD_Slovenian-SSJ v2.13
-[ok] UD_Albanian-TSA v2.13
-[ok] UD_Serbian-SET v2.13
-[ok] UD_Swedish-LinES v2.13
-[ok] UD_Tamil-TTB v2.13
-[ok] UD_Thai-PUD v2.13
-[ok] UD_Turkish-IMST v2.13
-[ok] UD_Ukrainian-IU v2.13
-[ok] UD_Urdu-UDTB v2.13
-[ok] UD_Vietnamese-VTB v2.13
-[ok] UD_Yoruba-YTB v2.13
-[ok] UD_Chinese-GSDSimp v2.13
-[fail] UD_Spanish_English-Miami v2.13: HTTP 404
-[ok] UD_Turkish_German-SAGT v2.13
-FAILED: ['UD_Spanish_English-Miami']
-=== 2026-12-08T02:52:17+00:00 END eval-ud rc=1
-=== 2026-12-08T02:52:17+00:00 START sepp
-== SEPP-NLG 2021 official data ==
-exists: sepp_nlg_2021_data_v5.zip
-exists: evaluate_sepp_nlg_2021_subtask1.py
-exists: evaluate_sepp_nlg_2021_subtask2.py
-exists: baseline_bert_sepp_nlg_2021.py
-exists: baseline_spacy_sepp_nlg_2021_subtask1.py
-exists: SEPP-NLG 2021 Evaluation results.ods
-exists: sepp-nlg-2021-classification_reports.zip
-checksums recorded in /home/richard/sat-cascade/data/sepp/raw/dl_files.sha256
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T02:52:39+00:00 END sepp rc=0
-=== 2026-12-08T02:52:39+00:00 START trankit
-== Trankit v1 adapter models (HF mirror uonlp/trankit at pinned revision;
-   host nlp.uoregon.edu is down - see results/baselines/AUDIT.md) ==
-Fetching 91 files:   0%|          | 0/91 [00:00<?, ?it/s]Fetching 91 files:   1%|          | 1/91 [00:21<32:49, 21.88s/it]Fetching 91 files:   2%|▏         | 2/91 [00:25<16:15, 10.96s/it]Fetching 91 files:   3%|▎         | 3/91 [01:36<56:13, 38.33s/it]Fetching 91 files:  12%|█▏        | 11/91 [02:04<12:09,  9.12s/it]Fetching 91 files:  23%|██▎       | 21/91 [02:25<05:43,  4.91s/it]Fetching 91 files:  37%|███▋      | 34/91 [03:20<04:20,  4.56s/it]Fetching 91 files:  63%|██████▎   | 57/91 [03:34<01:17,  2.29s/it]Fetching 91 files:  71%|███████▏  | 65/91 [03:38<00:49,  1.92s/it]Fetching 91 files:  75%|███████▍  | 68/91 [03:41<00:41,  1.81s/it]Fetching 91 files:  77%|███████▋  | 70/91 [04:09<01:01,  2.92s/it]Fetching 91 files:  81%|████████▏ | 74/91 [04:21<00:50,  2.94s/it]Fetching 91 files:  86%|████████▌ | 78/91 [04:21<00:29,  2.28s/it]Fetching 91 files:  93%|█████████▎| 85/91 [04:35<00:13,  2.19s/it]Fetching 91 files: 100%|██████████| 91/91 [04:35<00:00,  3.03s/it]
-[hf] uonlp/trankit@1add34e39099 -> /home/richard/.cache/huggingface/hub/models--uonlp--trankit/snapshots/1add34e3909949dbb98523ed6cfcb4e9393e2c8e
-english: downloading from uonlp/trankit ...
-english: ok (52,686,925 bytes)
-german: downloading from uonlp/trankit ...
-german: ok (55,268,679 bytes)
-french: downloading from uonlp/trankit ...
-french: ok (44,677,674 bytes)
-italian: downloading from uonlp/trankit ...
-italian: ok (32,368,419 bytes)
-polish: downloading from uonlp/trankit ...
-polish: ok (44,339,528 bytes)
-russian: downloading from uonlp/trankit ...
-russian: ok (50,060,821 bytes)
-spanish: downloading from uonlp/trankit ...
-spanish: ok (42,019,699 bytes)
-turkish: downloading from uonlp/trankit ...
-turkish: ok (31,646,787 bytes)
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T02:57:24+00:00 END trankit rc=0
-=== 2026-12-08T02:57:24+00:00 START udpipe
-== UDPipe 1 models, UD 2.5 bundle 191206 (LINDAT handle 11234/1-3131) ==
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/english-ewt-ud-2.5-191206.udpipe ...
-english-ewt-ud-2.5-191206.udpipe: 16,309,608 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/english-gum-ud-2.5-191206.udpipe ...
-english-gum-ud-2.5-191206.udpipe: 8,880,020 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/french-gsd-ud-2.5-191206.udpipe ...
-french-gsd-ud-2.5-191206.udpipe: 23,811,948 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/german-gsd-ud-2.5-191206.udpipe ...
-german-gsd-ud-2.5-191206.udpipe: 21,301,225 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/italian-isdt-ud-2.5-191206.udpipe ...
-italian-isdt-ud-2.5-191206.udpipe: 19,298,761 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/polish-pdb-ud-2.5-191206.udpipe ...
-polish-pdb-ud-2.5-191206.udpipe: FAILED HTTPError HTTP Error 504: Gateway Time-out
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/russian-syntagrus-ud-2.5-191206.udpipe ...
-russian-syntagrus-ud-2.5-191206.udpipe: 45,859,472 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/russian-taiga-ud-2.5-191206.udpipe ...
-russian-taiga-ud-2.5-191206.udpipe: 6,993,691 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/spanish-ancora-ud-2.5-191206.udpipe ...
-spanish-ancora-ud-2.5-191206.udpipe: 20,400,504 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/spanish-gsd-ud-2.5-191206.udpipe ...
-spanish-gsd-ud-2.5-191206.udpipe: 29,122,974 bytes
-downloading https://lindat.mff.cuni.cz/repository/xmlui/bitstream/handle/11234/1-3131/turkish-imst-ud-2.5-191206.udpipe ...
-turkish-imst-ud-2.5-191206.udpipe: 8,396,624 bytes
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T02:59:52+00:00 END udpipe rc=0
-=== 2026-12-08T02:59:52+00:00 START tweets
-== short-sequence tweets sources (CLARIN.SI repository bitstreams) ==
-[get] https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-train.conllu.gz?sequence=3&isAllowed=y
-[get] https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1794/reldi-normtagner-sr-test.conllu.gz?sequence=5&isAllowed=y
-[get] https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1732/Janes-Tag.3.0.CoNLL-U.zip?sequence=2&isAllowed=y
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T02:59:54+00:00 END tweets rc=0
-=== 2026-12-08T02:59:54+00:00 START stanza
-== Stanza tokenize models (HF revisions pinned from the local snapshots) ==
-Fetching 141 files:   0%|          | 0/141 [00:00<?, ?it/s]Fetching 141 files:   1%|          | 1/141 [00:00<01:27,  1.60it/s]Fetching 141 files:   2%|▏         | 3/141 [01:16<1:04:45, 28.16s/it]Fetching 141 files:   4%|▎         | 5/141 [01:17<31:30, 13.90s/it]  Fetching 141 files:   5%|▍         | 7/141 [02:19<47:36, 21.32s/it]Fetching 141 files:   6%|▌         | 8/141 [03:07<1:01:02, 27.54s/it]Fetching 141 files:   8%|▊         | 11/141 [03:43<42:36, 19.66s/it] Fetching 141 files:  10%|▉         | 14/141 [04:35<39:43, 18.77s/it]Fetching 141 files:  11%|█         | 15/141 [05:21<48:37, 23.15s/it]Fetching 141 files:  13%|█▎        | 19/141 [06:40<43:51, 21.57s/it]Fetching 141 files:  18%|█▊        | 25/141 [07:06<24:42, 12.78s/it]Fetching 141 files:  20%|█▉        | 28/141 [08:29<31:31, 16.74s/it]Fetching 141 files:  21%|██▏       | 30/141 [08:38<26:25, 14.29s/it]Fetching 141 files:  50%|████▉     | 70/141 [08:45<02:39,  2.25s/it]Fetching 141 files:  50%|█████     | 71/141 [08:46<02:34,  2.20s/it]Fetching 141 files:  51%|█████     | 72/141 [10:14<06:32,  5.68s/it]Fetching 141 files:  52%|█████▏    | 73/141 [10:15<06:08,  5.43s/it]Fetching 141 files:  55%|█████▍    | 77/141 [11:07<07:43,  7.24s/it]Fetching 141 files:  60%|██████    | 85/141 [11:52<06:07,  6.56s/it]Fetching 141 files:  67%|██████▋   | 95/141 [12:02<03:14,  4.23s/it]Fetching 141 files:  83%|████████▎ | 117/141 [12:42<01:08,  2.87s/it]Fetching 141 files:  84%|████████▎ | 118/141 [12:49<01:09,  3.02s/it]Fetching 141 files: 100%|██████████| 141/141 [12:49<00:00,  5.46s/it]
-[hf] stanfordnlp/stanza-en@03960e981a2e -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-en/snapshots/03960e981a2e7e86151a898a8e675d2026cecc73
-Fetching 49 files:   0%|          | 0/49 [00:00<?, ?it/s]Fetching 49 files:   2%|▏         | 1/49 [00:00<00:28,  1.67it/s]Fetching 49 files:   6%|▌         | 3/49 [00:04<01:21,  1.76s/it]Fetching 49 files:   8%|▊         | 4/49 [01:43<26:27, 35.27s/it]Fetching 49 files:  10%|█         | 5/49 [03:53<48:46, 66.52s/it]Fetching 49 files:  14%|█▍        | 7/49 [04:23<29:09, 41.64s/it]Fetching 49 files:  29%|██▊       | 14/49 [04:43<08:13, 14.09s/it]Fetching 49 files:  59%|█████▉    | 29/49 [05:31<02:13,  6.66s/it]Fetching 49 files:  76%|███████▌  | 37/49 [05:53<01:03,  5.30s/it]Fetching 49 files: 100%|██████████| 49/49 [05:53<00:00,  7.21s/it]
-[hf] stanfordnlp/stanza-de@e7acb8e5f0ff -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-de/snapshots/e7acb8e5f0ff683032c9c60fe95c2a003c672a16
-Fetching 47 files:   0%|          | 0/47 [00:00<?, ?it/s]Fetching 47 files:   2%|▏         | 1/47 [00:00<00:23,  1.95it/s]Fetching 47 files:   6%|▋         | 3/47 [00:04<01:16,  1.74s/it]Fetching 47 files:   9%|▊         | 4/47 [03:09<46:43, 65.19s/it]Fetching 47 files:  13%|█▎        | 6/47 [03:24<24:48, 36.29s/it]Fetching 47 files:  28%|██▊       | 13/47 [05:18<12:29, 22.05s/it]Fetching 47 files:  72%|███████▏  | 34/47 [05:19<01:11,  5.48s/it]Fetching 47 files:  81%|████████  | 38/47 [05:25<00:43,  4.79s/it]Fetching 47 files:  94%|█████████▎| 44/47 [05:26<00:10,  3.56s/it]Fetching 47 files: 100%|██████████| 47/47 [05:26<00:00,  6.94s/it]
-[hf] stanfordnlp/stanza-es@d14af22f10ba -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-es/snapshots/d14af22f10ba89693231cacf1cbc073b5e56fe89
-Fetching 93 files:   0%|          | 0/93 [00:00<?, ?it/s]Fetching 93 files:   1%|          | 1/93 [00:00<01:01,  1.49it/s]Fetching 93 files:   3%|▎         | 3/93 [00:03<02:06,  1.41s/it]Fetching 93 files:   4%|▍         | 4/93 [02:13<1:07:38, 45.60s/it]Fetching 93 files:   6%|▋         | 6/93 [03:11<54:09, 37.35s/it]  Fetching 93 files:  14%|█▍        | 13/93 [04:24<24:14, 18.18s/it]Fetching 93 files:  17%|█▋        | 16/93 [05:23<23:57, 18.67s/it]Fetching 93 files:  23%|██▎       | 21/93 [06:36<20:19, 16.94s/it]Fetching 93 files:  25%|██▍       | 23/93 [06:52<17:44, 15.21s/it]Fetching 93 files:  74%|███████▍  | 69/93 [06:54<00:50,  2.10s/it]Fetching 93 files:  77%|███████▋  | 72/93 [07:01<00:44,  2.12s/it]Fetching 93 files:  78%|███████▊  | 73/93 [07:25<00:57,  2.89s/it]Fetching 93 files: 100%|██████████| 93/93 [07:25<00:00,  4.80s/it]
-[hf] stanfordnlp/stanza-fr@caeb7742148c -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-fr/snapshots/caeb7742148cb0368e4a0f2c68a0f7b09bc22880
-Fetching 120 files:   0%|          | 0/120 [00:00<?, ?it/s]Fetching 120 files:   1%|          | 1/120 [00:00<01:12,  1.63it/s]Fetching 120 files:   2%|▎         | 3/120 [00:08<05:57,  3.05s/it]Fetching 120 files:   3%|▎         | 4/120 [07:55<5:16:31, 163.72s/it]Fetching 120 files:  12%|█▏        | 14/120 [09:22<1:01:28, 34.80s/it]Fetching 120 files:  12%|█▎        | 15/120 [10:32<1:07:20, 38.48s/it]Fetching 120 files:  18%|█▊        | 22/120 [11:08<34:48, 21.31s/it]  Fetching 120 files:  19%|█▉        | 23/120 [11:10<31:31, 19.50s/it]Fetching 120 files:  22%|██▏       | 26/120 [11:26<24:02, 15.35s/it]Fetching 120 files:  23%|██▎       | 28/120 [13:01<34:11, 22.30s/it]Fetching 120 files:  54%|█████▍    | 65/120 [13:05<03:08,  3.43s/it]Fetching 120 files:  57%|█████▊    | 69/120 [13:09<02:39,  3.14s/it]Fetching 120 files:  58%|█████▊    | 70/120 [13:57<04:05,  4.91s/it]Fetching 120 files:  61%|██████    | 73/120 [14:26<04:23,  5.61s/it]Fetching 120 files: 100%|██████████| 120/120 [14:26<00:00,  7.22s/it]
-[hf] stanfordnlp/stanza-it@56584df8218c -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-it/snapshots/56584df8218c8db87a8941383cd3ab9741bc28d2
-Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:   2%|▏         | 1/43 [00:00<00:26,  1.58it/s]Fetching 43 files:   7%|▋         | 3/43 [00:05<01:25,  2.14s/it]Fetching 43 files:   9%|▉         | 4/43 [01:59<26:26, 40.68s/it]Fetching 43 files:  12%|█▏        | 5/43 [02:52<28:26, 44.90s/it]Fetching 43 files:  21%|██        | 9/43 [04:14<16:19, 28.81s/it]Fetching 43 files: 100%|██████████| 43/43 [04:14<00:00,  5.91s/it]
-[hf] stanfordnlp/stanza-pl@193001237085 -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-pl/snapshots/1930012370854bb19fb29e33e86203fef47c7941
-Fetching 53 files:   0%|          | 0/53 [00:00<?, ?it/s]Fetching 53 files:   2%|▏         | 1/53 [00:00<00:34,  1.51it/s]Fetching 53 files:   6%|▌         | 3/53 [00:03<01:03,  1.27s/it]Fetching 53 files:   8%|▊         | 4/53 [02:48<47:16, 57.89s/it]Fetching 53 files:   9%|▉         | 5/53 [03:01<34:27, 43.07s/it]Fetching 53 files:  19%|█▉        | 10/53 [03:04<09:28, 13.21s/it]Fetching 53 files:  21%|██        | 11/53 [03:08<08:08, 11.62s/it]Fetching 53 files:  26%|██▋       | 14/53 [05:15<15:52, 24.43s/it]Fetching 53 files:  30%|███       | 16/53 [05:20<11:15, 18.27s/it]Fetching 53 files:  68%|██████▊   | 36/53 [05:29<01:07,  3.95s/it]Fetching 53 files:  70%|██████▉   | 37/53 [05:30<01:01,  3.83s/it]Fetching 53 files:  75%|███████▌  | 40/53 [05:34<00:43,  3.31s/it]Fetching 53 files:  77%|███████▋  | 41/53 [05:34<00:36,  3.05s/it]Fetching 53 files: 100%|██████████| 53/53 [05:34<00:00,  6.31s/it]
-[hf] stanfordnlp/stanza-ru@5cb6d5c9240c -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-ru/snapshots/5cb6d5c9240c721af08c9a66edefdc9ea8dc4c0b
-Fetching 99 files:   0%|          | 0/99 [00:00<?, ?it/s]Fetching 99 files:   1%|          | 1/99 [00:00<01:07,  1.45it/s]Fetching 99 files:   3%|▎         | 3/99 [00:05<02:59,  1.87s/it]Fetching 99 files:   4%|▍         | 4/99 [01:13<39:08, 24.72s/it]Fetching 99 files:   5%|▌         | 5/99 [01:43<41:27, 26.46s/it]Fetching 99 files:   6%|▌         | 6/99 [02:15<44:05, 28.45s/it]Fetching 99 files:   7%|▋         | 7/99 [04:41<1:40:18, 65.42s/it]Fetching 99 files:  15%|█▌        | 15/99 [05:04<23:02, 16.46s/it] Fetching 99 files:  26%|██▋       | 26/99 [05:11<08:21,  6.87s/it]Fetching 99 files:  27%|██▋       | 27/99 [06:07<12:30, 10.43s/it]Fetching 99 files:  28%|██▊       | 28/99 [06:13<11:53, 10.06s/it]Fetching 99 files:  29%|██▉       | 29/99 [06:43<14:30, 12.43s/it]Fetching 99 files:  32%|███▏      | 32/99 [06:44<09:15,  8.29s/it]Fetching 99 files:  34%|███▍      | 34/99 [06:52<07:56,  7.33s/it]Fetching 99 files:  52%|█████▏    | 51/99 [06:56<01:36,  2.01s/it]Fetching 99 files:  56%|█████▌    | 55/99 [07:23<02:10,  2.97s/it]Fetching 99 files:  57%|█████▋    | 56/99 [07:27<02:11,  3.06s/it]Fetching 99 files:  59%|█████▊    | 58/99 [07:36<02:14,  3.29s/it]Fetching 99 files:  65%|██████▍   | 64/99 [07:39<01:15,  2.15s/it]Fetching 99 files:  67%|██████▋   | 66/99 [07:40<01:01,  1.86s/it]Fetching 99 files:  68%|██████▊   | 67/99 [08:12<02:39,  4.98s/it]Fetching 99 files:  75%|███████▍  | 74/99 [08:15<01:06,  2.64s/it]Fetching 99 files:  80%|███████▉  | 79/99 [08:16<00:36,  1.81s/it]Fetching 99 files: 100%|██████████| 99/99 [08:16<00:00,  5.01s/it]
-[hf] stanfordnlp/stanza-tr@3d689197d175 -> /home/richard/.cache/huggingface/hub/models--stanfordnlp--stanza-tr/snapshots/3d689197d175200faaa98110542e2b507ccc3db1
-[stanza] resources.json is fetched by stanza itself on first use
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T04:04:06+00:00 END stanza rc=0
-=== 2026-12-08T04:04:06+00:00 START nltk
-== NLTK pretrained Punkt (punkt_tab) ==
-[nltk_data] Downloading package punkt_tab to
-[nltk_data]     /home/richard/.cache/nltk_data...
-[nltk_data]   Package punkt_tab is already up-to-date!
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T04:04:09+00:00 END nltk rc=0
-=== 2026-12-08T04:04:09+00:00 START home-models
-== runtime model caches (auto-downloaded on first use;
-   pre-fetched here and verified with ASSETS.home.sha256) ==
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/en/01.Jun.21.en.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/de/01.Jun.21.de.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/es/01.Jun.21.es.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/fr/01.Jun.21.fr.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/pl/01.Jun.21.pl.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/ru/01.Jun.21.ru.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/monolingual/tr/01.Jun.21.tr.gz
-[get] https://github.com/rewicks/ersatz-models/raw/main/multilingual/wmtlangs/01.Jun.21.multilingual.gz
-[get] https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/de/model.onnx
-[get] https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/en/model.onnx
-[get] https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/fr/model.onnx
-[get] https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/ru/model.onnx
-[get] https://raw.githubusercontent.com/bminixhofer/nnsplit/0.5.9/models/tr/model.onnx
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T04:04:26+00:00 END home-models rc=0
-=== 2026-12-08T04:04:26+00:00 START misc
-== No bulk download needed (streaming or auto-download on first use) ==
-- OPUS100 / TED-2020 eval sources: re-acquired by rebuilding the eval sets
-      envs/sateval/bin/python -I scripts/sateval/build_evalsets.py --datasets opus100 ted2020 --langs all
-  (downloads into data/sateval/external/hf_cache/; per-file sha256 of the
-  built evalsets are in the committed data/sateval/evalsets/MANIFEST.json;
-  opus100 hub revision pinned: 805090dc28bf78897da9641cdf08b61287580df9;
-  TED-2020 .txt.gz sha256 in ASSETS.sha256.)
-- FineWeb / FineWeb-2 training streams (scripts/distill0/fetch_data.py):
-  streamed from HF, nothing kept on disk; the exact dataset revisions are
-  recorded in data/distill_pilot/raw/progress.json (in git):
-  fineweb 9bb295ddab0e05d785b879661af7260fed5140fc,
-  fineweb-2 af9c13333eb981300149d5ca60a8e9d659b276b9.
-- spaCy model wheels: installed by requirements/main.txt (direct GitHub
-  release URLs, version 3.8.0 - see the freeze entries).
-fetch_assets.sh done. Recommended: bash scripts/setup/fetch_assets.sh verify
-=== 2026-12-08T04:04:26+00:00 END misc rc=0
-ALL DONE 2026-12-08T04:04:26+00:00

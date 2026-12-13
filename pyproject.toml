@@ -40,3 +40,6 @@ microsplit = "microsplit.cli:main"
 [tool.setuptools]
 package-dir = { "" = "src" }
 packages = ["microsplit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

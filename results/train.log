@@ -1,8 +1,0 @@
-train treebanks: ['English-EWT', 'English-GUM', 'French-GSD', 'German-GSD', 'Italian-ISDT', 'Polish-PDB', 'Russian-SynTagRus', 'Russian-Taiga', 'Spanish-AnCora', 'Spanish-GSD', 'Turkish-IMST']
-train windows: (4474688, 240), pos rate 0.0648
-dev windows:   (351370, 240), pos rate 0.0607
-params: 64,553 (252 KB fp32)
-positives: 290,110  negatives: 4,184,578
-epoch 0: loss 0.5062 dev P 0.4205 R 0.1251 F1 0.19283 (581s)
-epoch 1: loss 0.4479 dev P 0.3263 R 0.1871 F1 0.23783 (29844s)
-epoch 2: loss 0.4411 dev P 0.2738 R 0.2478 F1 0.26012 (803s)

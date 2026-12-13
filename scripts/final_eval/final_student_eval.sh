@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# final_student_eval.sh - the ONE logged test evaluation of each final
-# student seed and everything the paper's tables need from it. Codeserver.
+# final_student_eval.sh - the one logged test evaluation of each final
+# student seed and everything the paper's tables need from it.
 #
 #   bash scripts/final_eval/final_student_eval.sh <variant> <seed>...
 #
@@ -21,8 +21,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 V=$1; shift
-S=/home/richard/.hermes-sat-cascade/cache/scratch
-DESK=/home/richard/sat-cascade-src/results/phase2/runs
+STOP_FILE="${STOP_ACCURACY_FILE:-${TMPDIR:-/tmp}/sat-cascade-stop-accuracy}"
 LANGS=$(PYTHONPATH=src .venv/bin/python -c "from microsplit import final_eval as fe; print(' '.join(fe.MAIN_TABLE_LANGS))")
 SLANGS=$(.venv/bin/python scripts/student/benchmark_langs.py --what all --devsets-root data/sateval/devsets)
 L=results/final/final_student_eval.log
@@ -30,13 +29,13 @@ mkdir -p results/phase2/exports results/final/compare
 # number of languages with a done line for this export (0 if none; set -e
 # safe: grep -c exits 1 on no match, sort exits 2 on a missing file)
 done_count() { { sort -u results/final/par_eval_final$1.log.done 2>/dev/null || true; } | grep -c "\"bytestudent:$2 " || true; }
-pause() { while [ -f $S/STOP_ACCURACY ] || pgrep -f '[c]ache/scratch/paper_timing.sh' >/dev/null; do sleep 60; done; }
+pause() { while [ -f "$STOP_FILE" ]; do sleep 60; done; }
 for s in "$@"; do
   N=p2-$V-t3l-s$s
   E=$PWD/results/phase2/exports/$N
   echo "=== $N start $(date -u +%FT%TZ) commit $(git rev-parse HEAD)" >> $L
   if [ ! -f "$E/student.json" ]; then
-    mkdir -p "$E" && dpull "$DESK/$N/export" "$E" >> $L 2>&1
+    echo "REFUSING: $E/student.json not found" >&2; exit 1
   fi
   .venv/bin/python - "$E/student.json" <<'EOF' >> $L
 import json, sys

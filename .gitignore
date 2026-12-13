@@ -1,22 +1,18 @@
-# sat-cascade standalone repository.
-# Everything not ignored here is committed. The blocks below are either
-# recreatable with scripts/setup/make_envs.sh + fetch_assets.sh +
-# rebuild_caches.sh (see SETUP.md) or regenerable pipeline outputs.
-
-# --- Python environments (recreate with scripts/setup/make_envs.sh) ---
+# Python environments (recreate with scripts/setup/make_envs.sh)
 .venv/
 envs/
-scripts/distill0/.venv_data/
 **/__pycache__/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+*.egg-info/
+build/
+dist/
 
-# --- ephemeral run state ---
+# Ephemeral run state
 *.pid
 
-# --- third-party downloads (re-fetch with scripts/setup/fetch_assets.sh,
-#     verify with ASSETS.sha256) ---
+# Third-party downloads (re-fetch with scripts/setup/fetch_assets.sh)
 data/ud/
 data/ud219/
 data/ud-tools/
@@ -29,57 +25,27 @@ data/sepp/extracted/
 results/baselines/trankit_models/
 results/baselines/udpipe_models/
 
-# --- regenerable caches and bulk outputs (scripts/setup/rebuild_caches.sh) ---
-results/lexical/cache/
+# Regenerable caches and bulk outputs (scripts/setup/rebuild_caches.sh)
 data/sepp/en/
 data/sepp/de/
 data/sepp/fr/
 data/sepp/it/
-results/sepp/roundtrip/preds/
-results/probes/stride64/
 results/speed2/int8/
 results/speed2/students/
 data/corpus/decontam/*.npy
 data/corpus/decontam/parts/
 data/corpus/decontam_dev/*.npy
 data/corpus/decontam_dev/parts/
-
-# --- distill0 checkpoints and ONNX exports (JSON summaries stay in git;
-#     the .pt/.onnx files exceed the 50 MB file limit) ---
-results/distill0/**/*.pt
-results/distill0/**/onnx/
-
-# --- files over the 50 MB git limit, regenerable exactly:
-#     deterministic clean->corrupted index maps from the corpus text,
-#     scripts/distill0/rebuild_corr_maps.py ---
-data/distill_pilot/targets/*/corr_train_map.npz
-
-# --- large intermediate corpus builds (superseded decontamination indexes
-#     and a one-off check; multi-GB, regenerable; their results and the
-#     decisions they informed are in docs/STATUS.md and results/corpus/) ---
 data/corpus/decontam_v1_th_wordlevel/
 data/corpus/decontam_v1norm_d12/
 data/corpus/decontam_v2_partial_oom/
 data/corpus/q21_check/
-data/corpus/samples/smoke1/manifest.lock
-
-# --- exported student models copied for timing (68-134 MB ONNX; the
-#     134 MB ones exceed GitHub's 100 MB file limit). sha256 of every file
-#     in results/speed2/bytestudents.sha256; released models are packaged
-#     with scripts/release/package_model.py ---
-results/speed2/bytestudents/
-
-# --- final student exports copied for the test evaluation (ONNX; sha256 in
-#     results/phase2/exports/<name>.sha256; student.json is committed) ---
-results/phase2/exports/*/*.onnx
-
-# D41: re-thresholded copies of Phase-1 exports link to the gitignored model.onnx
-results/phase1/diag/exports/*/model.onnx
-# D45: dev exports of the punctuated-text work (student.json committed,
-#     model.onnx sha256 in student.json)
-results/punct/exports/*/*.onnx
-# D48: the final routed systems (routed.json, config.json, student.json
-#     committed; every model.onnx sha256 is in routed.json and student.json)
-results/punct/final_models/**/model.onnx
-results/phase1/g1root_*/
 data/sateval/devsets_sib/_opus100_raw.json
+
+# Large exported ONNX models (sha256 recorded in committed manifests / student.json)
+results/speed2/bytestudents/
+results/phase2/exports/*/*.onnx
+results/phase1/diag/exports/*/model.onnx
+results/phase1/g1root_*/
+results/punct/exports/*/*.onnx
+results/punct/final_models/**/model.onnx

@@ -36,12 +36,12 @@ make_env () {  # make_env <env path> <requirements name> <python> [torch pin]
   echo "[ok]  $path"
 }
 
-ENVS="main ersatz nnsplit trankit fullpunct sateval corpus distill0_data"
+ENVS="main ersatz nnsplit trankit sateval corpus"
 
 usage () {
   cat <<'USAGE'
 Usage: bash scripts/setup/make_envs.sh [env]
-Environments: main ersatz nnsplit trankit fullpunct sateval corpus distill0_data
+Environments: main ersatz nnsplit trankit sateval corpus
 No argument: all environments. -h/--help prints this help. Unknown
 arguments are rejected with this message and exit 2.
 USAGE
@@ -73,10 +73,8 @@ want main       && make_env .venv                     main        3.12.9 "torch=
 want ersatz     && make_env envs/ersatz               ersatz      3.9.23 "torch==1.7.1+cpu"
 want nnsplit    && make_env envs/nnsplit               nnsplit     3.10.22 ""
 want trankit    && make_env envs/trankit               trankit     3.10.22 "torch==2.0.1+cpu"
-want fullpunct  && make_env envs/fullpunct             fullpunct   3.11.13 "torch==2.7.1+cpu"
 want sateval    && make_env envs/sateval              sateval     3.12.9 ""
 want corpus     && make_env envs/corpus                corpus      3.12.9 ""
-want distill0_data && make_env scripts/distill0/.venv_data distill0_data 3.12.9 ""
 
 echo "Done. NLTK Punkt data (pretrained-Punkt baseline):"
 echo "  .venv/bin/python -c \"import nltk; nltk.download('punkt_tab')\""

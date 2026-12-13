@@ -85,7 +85,7 @@ def test_stage_leaves_target_ids_behind(tmp_path):
 
 
 def test_driver_passes_and_requires_the_decontam_index():
-    sh = (ROOT / "scripts/desktop/phase1.sh").read_text()
+    sh = (ROOT / "scripts/student/run_pipeline.sh").read_text()
     assert 'DECONTAM_INDEX="$ROOT/data/corpus/decontam"' in sh
     assert '"${decontam_args[@]}"' in sh
     assert "REFUSING: no decontamination index" in sh

@@ -38,7 +38,6 @@ import make_numbers  # noqa: E402
 import make_tables as mt  # noqa: E402
 
 FINAL_CONFIG = REPO / "paper" / "tables_config_final.json"
-PREVIEW_CONFIG = REPO / "paper" / "tables_config_preview.json"
 
 
 # --------------------------------------------------------- fixture writers
@@ -1828,10 +1827,6 @@ def test_real_repo_repro_table_matches_generator(tmp_path):
     rows = [ln for ln in committed.splitlines()
             if re.match(r"^[a-z]+ & (UD|OPUS-100|Ersatz) & ", ln)]
     assert len(rows) == 28
-    # the two configs' repro entries are identical (the table is the same
-    # from either control file)
-    preview = mt.load_config(PREVIEW_CONFIG)
-    assert preview["config"]["tables"]["repro"] == cfg
 
 
 def test_real_repo_final_numbers():
@@ -1877,14 +1872,14 @@ def test_real_repo_inputs_no_synthetic():
     assert any("SYNTHETIC" in line for line in ok), ok
 
 
-def test_preview_config_omits_secondary(tmp_path):
-    """The secondary table is final-config only: the preview config has no
-    tables.secondary entry (and no secondary_root input), so generating
-    from it skips the table cleanly and no secondary.tex is committed."""
-    doc = mt.load_config(PREVIEW_CONFIG)
-    config = doc["config"]
-    assert "secondary" not in config["tables"]
-    assert config["inputs"].get("secondary_root") is None
+def test_config_omitting_secondary_skips_cleanly(tmp_path):
+    """When a config omits tables.secondary and inputs.secondary_root,
+    generate_tables skips secondary.tex cleanly."""
+    import copy
+    doc = mt.load_config(FINAL_CONFIG)
+    config = copy.deepcopy(doc["config"])
+    config["tables"].pop("secondary", None)
+    config["inputs"]["secondary_root"] = None
     entries = mt.generate_tables(config, REPO, tmp_path / "tables")
     assert "secondary" not in [e["table"] for e in entries]
     assert not (tmp_path / "tables" / "secondary.tex").exists()

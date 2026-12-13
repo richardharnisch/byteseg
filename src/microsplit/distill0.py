@@ -1,56 +1,16 @@
-"""Phase-0 decisive experiment (gate G0c): clean-view targets under corruption.
+"""Clean-view target projection, text corruption, and quantization helpers.
 
-Question (Phase 0.1): does training sat-1l-sm on
-corrupted text with SOFT targets taken from the CLEAN view of the same text
-add noisy-text accuracy that SaT's own training lacks?
+Shared utilities used by the student training pipeline (``views.py``,
+``student_data.py``, ``student_train.py``, ``byte_student.py``):
 
-Pipeline implemented here (scripts in ``scripts/distill0/`` drive it):
-
-1. Corpus: ~5M train + 0.5M dev characters per language of FineWeb-2
-   (FineWeb ``sample-10BT`` for English), whitespace-normalized to single
-   spaces (newlines -> space, matching how evaluation text is fed: SaT's
-   ``split_on_input_newlines=True`` splits on newlines before inference, so
-   the model never sees one; within a paragraph the v219 eval texts are
-   sentences joined by single spaces).
-2. Teacher: sat-3l-sm (ONNX, ``predict_proba``), stride 256, block 512 ->
-   per-character boundary probabilities on the CLEAN text, stored uint8
-   (``round(p*255)``).
-3. Corruption ``nopunct_all_lower`` (the exact semantics of
-   ``microsplit.variants`` for flat text): drop every Unicode P* character,
-   per-character lowercase (Turkish İ->i, I->ı for tr; a character whose
-   lowercase is not exactly one code point stays unchanged), whitespace runs
-   collapse to one space between two surviving characters, never at the
-   start, glued characters stay glued.
-4. Mapping clean->corrupted: a boundary after clean character i becomes a
-   boundary after the last kept NON-SPACE character at or before i; several
-   clean positions merging into one corrupted position take the MAXIMUM of
-   their probabilities (``map_clean_probs``), computed in float and quantized
-   to uint8 afterwards.
-5. Token targets: a token's target is the mapped probability at the LAST
-   character of its span (where wtpsplit reads/writes boundary logits,
-   ``token_to_char_probs``). Positions that hold no value (spaces) inherit
-   the value of the last non-space position at or before them
-   (``spread_full``): a boundary after a single space is the same physical
-   boundary as after the preceding character (``segments_to_offsets`` maps
-   both to the offset after the last non-whitespace character).
-6. Student: sat-1l-sm PyTorch weights via wtpsplit's registered model
-   classes; BCE on soft targets at every token; input embedding matrix
-   FROZEN; blocks [CLS]+256 tokens+[SEP], batch 32, AdamW lr 3e-5, linear
-   warm-up 100 steps then linear decay, one pass, seed 0.
-   Views: the first 1/3 of each language's characters is presented CLEAN
-   with clean-view targets, the last 2/3 as nopunct_all_lower with mapped
-   clean-view targets (each character seen exactly once, ~1:2 by chars).
-7. Arms: A0 = sat-1l-sm unchanged; A1 = clean-view targets; A2 = same blocks
-   and schedule, targets = teacher probabilities computed on the corrupted
-   view itself.
-8. Evaluation: v219 test sets, non-paragraph macro F1 (metrics2) at fixed
-   threshold 0.25, strides 256 and 64; cut (i) = the bench_text.json cuts,
-   cut (ii) = full texts; bootstrap CIs over meta.json units and paired
-   macro differences (A1-A0, A2-A0, A1-A2).
-
-Only this module + scripts/distill0/ + data/distill_pilot/ +
-results/distill0/ + tests/test_distill0.py are written; everything else is
-imported read-only.
+- Text corruption (``corrupt_text``): drops Unicode punctuation, lowercases
+  per character (with Turkish İ/I handling), and collapses whitespace.
+- Clean-to-corrupted probability projection (``map_clean_probs``,
+  ``spread_full``): maps clean-view teacher probabilities onto corrupted views
+  by taking the maximum over merged positions.
+- uint8 probability quantization (``quantize_u8``, ``dequantize_u8``) and
+  offset-mapping helpers (``map_offsets_clean_to_corr``, ``boundary_offsets``,
+  ``counts_for_offsets``).
 """
 from __future__ import annotations
 
@@ -265,13 +225,33 @@ def map_offsets_clean_to_corr(offsets, view: CorruptView, n_clean: int):
 # ---------------------------------------------------------------------------
 # tokenization + training blocks
 # ---------------------------------------------------------------------------
+_TOKENIZER = None
+
+
+def _get_tokenizer():
+    """The xlm-roberta-base tokenizer shared by SaT."""
+    global _TOKENIZER
+    if _TOKENIZER is None:
+        from transformers import AutoTokenizer
+
+        _TOKENIZER = AutoTokenizer.from_pretrained(
+            "facebookAI/xlm-roberta-base", verbose=False)
+    return _TOKENIZER
+
+
 def tokenize(text: str):
     """(ids list[int], starts, ends) with wtpsplit/predict_proba tokenization
-    (microsplit.probes.tokenize_text: add_special_tokens=False,
-    return_offsets_mapping=True, zero-length spans dropped)."""
-    from . import probes
-
-    return probes.tokenize_text(text)
+    (add_special_tokens=False, return_offsets_mapping=True, zero-length spans
+    dropped)."""
+    enc = _get_tokenizer()(
+        text, return_offsets_mapping=True, add_special_tokens=False,
+        verbose=False)
+    ids = np.asarray(enc["input_ids"], dtype=np.int64)
+    offs = np.asarray(enc["offset_mapping"], dtype=np.int64)
+    if len(offs) and ((offs[:, 1] - offs[:, 0]) <= 0).any():
+        keep = (offs[:, 1] - offs[:, 0]) > 0
+        ids, offs = ids[keep], offs[keep]
+    return ids.tolist(), offs[:, 0].copy(), offs[:, 1].copy()
 
 
 def select_tokens(text: str, min_start: int | None = None,
@@ -472,16 +452,8 @@ def dev_f1(model, dev, chars: int = DEV_EVAL_CHARS,
 
 
 # ---------------------------------------------------------------------------
-# final evaluation helpers (v219 test sets)
+# evaluation count helpers
 # ---------------------------------------------------------------------------
-def load_case(data_root, treebank: str, variant: str, cut: int | None):
-    """(text, gold, para, units) for a v219 test set, exactly like the
-    speed study (probes.load_set with the bench_text cut)."""
-    from . import probes
-
-    return probes.load_set(data_root, treebank, "test", variant, cut=cut)
-
-
 def eval_counts_from_segments(text: str, segments, gold: set, para: set,
                               units) -> dict:
     """Nonpara + standard per-unit counts for segmenter output, the

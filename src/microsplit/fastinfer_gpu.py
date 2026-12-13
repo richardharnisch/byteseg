@@ -1,8 +1,8 @@
 """GPU SaT teacher engine: FastSat's exact numeric pipeline on CUDA.
 
-The distill0 targets come from ``wtpsplit.SaT(sat-3l-sm).predict_proba(
+The teacher targets match ``wtpsplit.SaT(sat-3l-sm).predict_proba(
 text, stride=256, block_size=512, batch_size=64)`` on the ONNX CPU
-provider (scripts/distill0/teacher.py).  ``fastinfer.FastSat`` already
+provider.  ``fastinfer.FastSat`` already
 replicates that numeric pipeline exactly - one XLM-R tokenizer pass
 (add_special_tokens=False, offset mapping), wtpsplit's chunk plan over
 tokens (block = min(512, max n_tokens of the call) reduced to 510,

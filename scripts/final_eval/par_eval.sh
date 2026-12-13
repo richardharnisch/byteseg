@@ -4,10 +4,10 @@
 # (a timing block needs the machine). Daytime/any time; accuracy only.
 # usage: par_eval.sh <split test|dev> <variants "clean corrupted"> <N> <tag> <system>...
 set -uo pipefail
-cd /home/richard/sat-cascade
+cd "$(dirname "$0")/../.."
 SPLIT=$1; VARIANTS=$2; N=$3; TAG=$4; shift 4
 LOG=results/final/par_eval_${TAG}.log
-STOP=/home/richard/.hermes-sat-cascade/cache/scratch/STOP_ACCURACY
+STOP="${STOP_ACCURACY_FILE:-${TMPDIR:-/tmp}/sat-cascade-stop-accuracy}"
 ROOT=results/final/$SPLIT
 LANGS=$(PYTHONPATH=src .venv/bin/python -c "from microsplit import final_eval as fe; print(' '.join(fe.MAIN_TABLE_LANGS))")
 echo "=== par_eval $TAG queued $(date -u +%FT%TZ) commit $(git rev-parse HEAD) split $SPLIT variants '$VARIANTS' workers $N systems: $*" >> "$LOG"

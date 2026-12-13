@@ -213,9 +213,8 @@ def find_committed_systems(repo: Path, split: str, model_sha: str,
     """{system_id: {"root": cells root, "n_cells": total, "path": sid dir}}
     for the committed cell trees whose model.onnx sha256 matches.
 
-    The committed system id embeds the export's path ON THE MACHINE THAT
-    RAN THE EVALUATION (e.g. the Phase-1 dev cells name
-    /home/richard/sat-cascade-src/...), so the cells are located by
+    The committed system id embeds the export's path from the machine that
+    ran the evaluation, so the cells are located by
     scanning the committed cells roots for cell JSONs whose path contains
     one of the matched export names and whose model sha matches -- the
     sha is the authority, the name only narrows the scan."""

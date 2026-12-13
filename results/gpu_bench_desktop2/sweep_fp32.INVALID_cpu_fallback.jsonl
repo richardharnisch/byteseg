@@ -1,4 +1,0 @@
-{"model": "sat-3l-sm", "ort_batch": 16, "stride": 256, "block_size": 512, "n_chars": 300000, "load_s": 2.73, "wall_s": 62.979, "chars_per_s": 4763, "dtype": "fp32", "gpu_mem_peak_mib": 389}
-{"model": "sat-3l-sm", "ort_batch": 32, "stride": 256, "block_size": 512, "n_chars": 300000, "load_s": 1.34, "wall_s": 63.429, "chars_per_s": 4730, "dtype": "fp32", "gpu_mem_peak_mib": 389}
-{"model": "sat-3l-sm", "ort_batch": 48, "stride": 256, "block_size": 512, "n_chars": 300000, "load_s": 1.32, "wall_s": 65.215, "chars_per_s": 4600, "dtype": "fp32", "gpu_mem_peak_mib": 394}
-{"model": "sat-12l-sm", "ort_batch": 8, "stride": 256, "block_size": 512, "n_chars": 300000, "load_s": 2.43, "wall_s": 244.843, "chars_per_s": 1225, "dtype": "fp32", "gpu_mem_peak_mib": 394}

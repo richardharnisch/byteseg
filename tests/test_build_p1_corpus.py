@@ -1,4 +1,4 @@
-"""Tests for the corpus build driver (scripts/desktop/build_p1_corpus.sh).
+"""Tests for the corpus build driver (scripts/corpus/build_corpus.sh).
 
 The driver runs scripts/corpus/sample.py through a counting proxy around
 DecontamIndex.measure (written by the driver into tools/sample_wrapped.py)
@@ -63,7 +63,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from microsplit import corpus  # noqa: E402
 
-DRIVER = ROOT / "scripts" / "desktop" / "build_p1_corpus.sh"
+DRIVER = ROOT / "scripts" / "corpus" / "build_corpus.sh"
 FAKE = ROOT / "tests" / "fixtures" / "fake_sampler.py"
 TOOL_NAMES = ("read_state.py", "check_index.py", "check_pins.py",
               "sample_wrapped.py", "update_manifest.py", "plan.py",

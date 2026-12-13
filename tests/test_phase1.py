@@ -174,7 +174,7 @@ def synthetic_ud_treebank(tmp_path: Path, lang="en",
 
 
 def phase1_argv(work: Path, *extra) -> list[str]:
-    return ["bash", str(ROOT / "scripts/desktop/phase1.sh"), str(work),
+    return ["bash", str(ROOT / "scripts/student/run_pipeline.sh"), str(work),
             *extra]
 
 
@@ -509,7 +509,7 @@ def test_phase1_required_data_check(tmp_path):
         cwd=str(ROOT), env=ENV, capture_output=True, text=True)
     out = r.stdout
     assert "ud/v2.13" in out and "devsets" in out and "evalsets" in out
-    # codeserver has no p1_view.json -> the check fails with it listed
+    # empty work dir has no p1_view.json -> the check fails with it listed
     if not (ROOT / "data/corpus/p1_view/p1_view.json").is_file():
         assert r.returncode == 1
         assert "p1_view.json" in out

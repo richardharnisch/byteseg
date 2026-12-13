@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# final_routed_eval.sh (D45 item 6) - the ONE logged test evaluation of each
-# seed of the final routed configuration. Codeserver. Selects nothing.
+# final_routed_eval.sh - the one logged test evaluation of each
+# seed of the final routed configuration. Selects nothing.
 #
 #   bash scripts/final_eval/final_routed_eval.sh <seed>...
 #   CHECK_ONLY=1 bash ...   (all refusals, then print the plan; reads no test text)
@@ -22,13 +22,13 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
 CFG=results/punct/final_config.json
-S=/home/richard/.hermes-sat-cascade/cache/scratch
+STOP_FILE="${STOP_ACCURACY_FILE:-${TMPDIR:-/tmp}/sat-cascade-stop-accuracy}"
 L=results/final/final_routed_eval.log
 git ls-files --error-unmatch "$CFG" > /dev/null 2>&1 || { echo "REFUSING: $CFG is not committed"; exit 1; }
 git diff --quiet HEAD -- "$CFG" || { echo "REFUSING: $CFG differs from HEAD"; exit 1; }
 LANGS=$(PYTHONPATH=src $PY -c "from microsplit import final_eval as fe; print(' '.join(fe.MAIN_TABLE_LANGS))")
 SLANGS=$($PY scripts/student/benchmark_langs.py --what all --devsets-root data/sateval/devsets)
-pause() { while [ -f $S/STOP_ACCURACY ] || pgrep -f '[c]ache/scratch/paper_timing.sh' >/dev/null; do sleep 60; done; }
+pause() { while [ -f "$STOP_FILE" ]; do sleep 60; done; }
 mkdir -p results/final/compare/tools
 for s in "$@"; do
   read -r NAME RT UX < <($PY - "$CFG" "$s" <<'EOF'

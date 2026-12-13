@@ -190,7 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
                     default="cpu",
                     help="torch device for the model, batches, loss and "
                          "dev evaluation (fp32 everywhere; default cpu, "
-                         "so codeserver behaviour is unchanged)")
+                         "so CPU behaviour is unchanged)")
     ap.add_argument("--prefetch", type=int, default=1,
                     help="batches read ahead by the background block "
                          "reader thread (0 = synchronous reads)")

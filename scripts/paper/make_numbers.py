@@ -549,12 +549,10 @@ PHASE1_STUDENTS = {"Base": "byte-4x-t3l", "TeacherTwelve": "byte-4x-t12l",
                    "Hash": "byte-4x-hash-t3l", "Wide": "byte-w120-t3l",
                    "HashLarge": "byte-4x-hash2-t3l"}
 
-# The training recipe and architecture the paper describes: the Phase-1
-# hash student (D34), whose recipe the final students repeat on all
-# languages (scripts/desktop/drivers/p2_train2.sh, preset "hash": same
-# architecture flags, steps, batch, window, lr; views and the other
-# hyperparameters are the trainer's defaults in both). Re-point to a
-# final seed's run directory once it exists.
+# The training recipe and architecture described in the paper: the Phase-1
+# hash student, whose recipe the final students repeat on all languages
+# (same architecture flags, steps, batch, window, lr; views and the other
+# hyperparameters are the trainer's defaults in both).
 RECIPE_RUN = Path("results/phase1/runs/byte-4x-hash-t3l")
 VIEW_MACROS = {"clean": "ViewCleanPct", "moses_lower": "ViewMosesLowerPct",
                "nopunct_lower": "ViewNopunctLowerPct",
@@ -1695,14 +1693,10 @@ def compute_budget_macros(root: Path) -> list[Macro]:
     ]
 
 
-# ------------------------------------------- D40 ablations, D41 replicates
+# ------------------------------------------- ablations and seed replicates
 # Each pairwise dev comparison (20 Phase-1 languages, clean and sacrene,
 # results/phase1/g1/) of an ablation or a seed replicate against its
-# reference student at the D35-rule threshold
-# (scripts/desktop/drivers/abl_train.sh on the desktop, then
-# abl_pull_compare.sh on codeserver).  A run that did not finish before
-# the paper freeze has no file and emits nothing (D41: "reported as not
-# run"); the prose cites only what exists.
+# reference student. A run without a file emits nothing.
 ABLATION_PAIRS = {
     "AblViews": ("abl-views-clean", "byte-4x-hash-t3l-d35"),
     # D42: the rerun data-size ablations (per-view fraction); the first

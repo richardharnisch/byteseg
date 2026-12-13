@@ -1,8 +1,8 @@
-"""Tests for the D40 ablation flags in the byte-student trainer
+"""Tests for the ablation flags in the byte-student trainer
 (scripts/student/train_byte_student.py, microsplit.byte_student):
-``--target-mode soft|hard`` (+ ``--hard-threshold``) and
-``--data-fraction`` (Vibe q36), then ``--view-filter KIND[,KIND...]``
-and ``--train-seed N`` (Vibe q36b).
+``--target-mode soft|hard`` (+ ``--hard-threshold``),
+``--data-fraction``, ``--view-filter KIND[,KIND...]``,
+and ``--train-seed N``.
 
 Coverage (q36 acceptance):
 - soft mode (the default) leaves the sampled stream bit-identical to the

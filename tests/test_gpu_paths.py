@@ -1,11 +1,10 @@
 """Tests for the GPU paths (Q17): student training --device, the GPU
 teacher engine (fastinfer_gpu.FastSatGPU) and its wiring.
 
-CPU-runnable (codeserver, 2 threads, no CUDA):
+CPU-runnable (2 threads, no CUDA):
 
 - FastSatGPU on the CPU provider returns the same per-character
-  probabilities as the wtpsplit SaT ONNX CPU teacher - the exact
-  pipeline scripts/distill0/teacher.py uses (stride 256, block 512) -
+  probabilities as the wtpsplit SaT ONNX CPU teacher (stride 256, block 512) -
   and the same probabilities as fastinfer.FastSat;
 - worker-process piece tokenization (tok_workers) is result-identical
   to in-process tokenization;
@@ -39,12 +38,9 @@ desktop in the matching venv):
   checkpoints save on CUDA and restore on CPU and back (cross-device
   resume), parameters finite; dev evaluation on the device matches the
   CPU run;
-- the teacher part needs onnxruntime-gpu: the q17 .venv_ortgpu
-  (onnxruntime-gpu 1.26.0); FastSatGPU CUDA vs the wtpsplit CPU
-  reference on a small slice (torch is optional for it - the file
+- the teacher part needs onnxruntime-gpu: FastSatGPU CUDA vs the wtpsplit
+  CPU reference on a small slice (torch is optional for it - the file
   imports torch lazily so this test also runs without torch).
-The full 5-script x 200k-char parity of deliverable B runs via
-scripts/desktop/parity_teacher_gpu.py on the desktop.
 
 Run (light job rules: 2 threads):
     OMP_NUM_THREADS=2 nice -n 19 .venv/bin/python -m pytest \\
@@ -605,10 +601,8 @@ def test_student_dev_eval_on_device_matches_cpu():
 @pytest.mark.skipif(not _have_wtpsplit_corpora(),
                     reason="data/distill_pilot corpus not present")
 def test_fastsatgpu_cuda_vs_cpu_reference():
-    """The deliverable-B parity logic on a small slice: FastSatGPU on
-    the CUDA EP vs the wtpsplit SaT CPU teacher (stride 256).  The full
-    200k-char x 5-script parity runs via
-    scripts/desktop/parity_teacher_gpu.py on the desktop."""
+    """Parity check on a small slice: FastSatGPU on the CUDA EP vs the
+    wtpsplit SaT CPU teacher (stride 256)."""
     from microsplit.fastinfer_gpu import CUDA_PROVIDERS, FastSatGPU
 
     text = (CORPUS / "es" / "dev.txt").read_text(
@@ -858,79 +852,3 @@ def test_fastsatgpu_fp32_converted_matches_wtpsplit_reference(tmp_path):
     # identical, matching finding 3 of the Q17 transcript
     assert stats["n_bound_got"] == stats["n_bound_ref"], stats
     assert stats["boundary_agreement"] == 1.0, stats
-
-
-# ---------------------------------------------------------------------------
-# bench_gpu.sh and its staged inputs (deliverable C')
-# ---------------------------------------------------------------------------
-def test_prepare_parity_refs_sources_are_dev_only():
-    """The staged parity texts follow the task's text policy: web dev
-    corpus or gold UD DEV splits only - no train or test split."""
-    pp = _load_script(ROOT / "scripts" / "desktop" /
-                      "prepare_parity_refs.py", "prepare_parity_refs")
-    assert set(pp.SOURCES) == {"latin_en", "cyrillic_ru", "devanagari_hi",
-                               "hangul_ko", "cjk_ja", "cjk_zh"}
-    for name, (kind, rel, _lang, chars) in pp.SOURCES.items():
-        p = ROOT / rel
-        assert p.is_file(), (name, p)
-        assert kind in ("corpus", "ud_dev"), (name, kind)
-        assert "test" not in rel and "train" not in rel, (name, rel)
-        assert rel.endswith("dev.txt") or rel.endswith("-ud-dev.conllu"), \
-            (name, rel)
-    assert pp.SOURCES["latin_en"][3] == 200_000      # 200k per web script
-    assert pp.SOURCES["cjk_ja"][3] is None           # ud dev: all there is
-
-
-def test_bench_scripts_exist_and_compile():
-    """The bench driver scripts parse (bash -n) and the python helpers
-    import cleanly (they defer heavy imports to main())."""
-    for name in ("bench_gpu.sh", "parity_teacher_gpu.py",
-                 "bench_teacher_gpu.py", "bench_student_gpu.py",
-                 "bench_merge.py", "prepare_parity_refs.py",
-                 "prepare_bench_inputs.py"):
-        assert (ROOT / "scripts" / "desktop" / name).is_file(), name
-    r = subprocess.run(["bash", "-n",
-                        str(ROOT / "scripts" / "desktop" / "bench_gpu.sh")],
-                       capture_output=True, text=True, timeout=60)
-    assert r.returncode == 0, r.stderr
-    for name in ("bench_teacher_gpu.py", "bench_student_gpu.py",
-                 "bench_merge.py"):
-        mod = _load_script(ROOT / "scripts" / "desktop" / name,
-                           name.replace(".py", ""))
-        assert callable(mod.main)
-
-
-@pytest.mark.skipif(
-    not (ROOT / "results" / "gpu" / "bench_text.txt").is_file(),
-    reason="results/gpu bench inputs not staged")
-def test_staged_bench_inputs_are_consistent():
-    """The staged inputs the lead dpushes: the parity stage is complete
-    (6 slices, texts match refs lengths, meta present) and the student
-    blocks dir has the npz + manifest train_student.py reads."""
-    import json as _json
-
-    stage = ROOT / "results" / "gpu" / "parity"
-    meta = _json.loads((stage / "meta.json").read_text(encoding="utf-8"))
-    refs = sorted((stage / "refs").glob("*.npy"))
-    texts = sorted((stage / "texts").glob("*.txt"))
-    assert len(refs) == 6 and len(texts) == 6
-    assert set(meta["sources"]) == {p.stem for p in refs}
-    total = 0
-    for p in refs:
-        t = (stage / "texts" / f"{p.stem}.txt").read_text(encoding="utf-8")
-        arr = np.load(p)
-        assert arr.shape == (len(t),), (p.stem, arr.shape, len(t))
-        assert arr.dtype == np.float32
-        total += len(t)
-    assert total >= 800_000, total          # 4 x 200k + 2 x ~20k
-    blocks = ROOT / "results" / "gpu" / "student_blocks"
-    man = _json.loads((blocks / "manifest.json").read_text(encoding="utf-8"))
-    assert man["langs"] == ["bench"] and man["block_tokens"] == 512
-    assert man["totals"]["blocks"] >= 4096      # batch 64 x 60 steps
-    with np.load(blocks / "bench.npz") as z:
-        assert z["ids"].shape == (man["totals"]["blocks"], 512)
-        assert z["ids"].dtype == np.int32 and z["targets"].dtype == np.uint8
-        assert int(z["ids"].max()) < 250002     # inside the S1 vocab
-    bench_text = (ROOT / "results" / "gpu" / "bench_text.txt").read_text(
-        encoding="utf-8")
-    assert len(bench_text) == 300_000

@@ -226,7 +226,7 @@ def main(argv=None) -> int:
             add("file", Path(f"<hf cache>/{teacher}/model_optimized.onnx"),
                 required=True,
                 note=f"teacher {teacher} ONNX not resolvable here: {e}; "
-                     "fetch on the desktop (scripts/desktop/fetch_models.sh)")
+                     "fetch models first (scripts/setup/fetch_assets.sh hf)")
         if found is not None:
             item = add("file", found, note=f"teacher {teacher} ONNX "
                         "(HF snapshot)")

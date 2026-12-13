@@ -1,1 +1,0 @@
-{"model": "segment-any-text/sat-3l", "backend": "onnxruntime CPUExecutionProvider (model_optimized.onnx)", "predict_proba_kwargs": {"stride": 64, "block_size": 512, "batch_size": 32}, "default_threshold": 0.025, "threads": 3, "hf_hub_offline": true, "model_load_s": 4.978602854011115}

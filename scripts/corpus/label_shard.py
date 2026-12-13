@@ -31,8 +31,8 @@ Engines:
             accumulation; see fastinfer_gpu's docstring).  Output is
             byte-identical in format to the CPU engines (the same
             writer).  MICROSPLIT_ONNXGPU_PROVIDERS=CPUExecutionProvider
-            is a codeserver validation hook for the CPU part of this
-            engine (tests); left unset it changes nothing.
+            is a CPU validation hook for testing this engine; left unset
+            it changes nothing.
 
 Every document's probability array must be exactly len(text) long - the
 newline policy guarantees stored text == teacher input alignment.
@@ -142,10 +142,10 @@ def main() -> int:
 
             # Production: the CUDA execution provider (dtype auto ->
             # the fp32-converted model).  MICROSPLIT_ONNXGPU_PROVIDERS
-            # is a validation hook for CPU-only machines (codeserver
-            # tests run this engine's CPU part end to end through the
-            # stock fp16 file); left unset it changes nothing and the
-            # engine refuses to run without a CUDA session.
+            # is a validation hook for CPU-only machines (tests run
+            # this engine's CPU part end to end through the stock fp16
+            # file); left unset it changes nothing and the engine
+            # refuses to run without a CUDA session.
             override = [p for p in
                         os.environ.get("MICROSPLIT_ONNXGPU_PROVIDERS",
                                        "").split(",") if p]

@@ -48,7 +48,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/.venv/bin/python"
 PY_SATEVAL="$ROOT/envs/sateval/bin/python"
-GH_REPO="richardharnisch/sat-cascade"
+GH_REPO="${GH_REPO:-}"
 RELEASE_TAG="artifacts-2026-12"
 
 DOWNLOAD_SECTIONS="git ud-tarballs eval-ud sepp hf hf-sateval trankit udpipe tweets stanza nltk home-models misc"
@@ -427,11 +427,9 @@ cat <<'NOTE'
   built evalsets are in the committed data/sateval/evalsets/MANIFEST.json;
   opus100 hub revision pinned: 805090dc28bf78897da9641cdf08b61287580df9;
   TED-2020 .txt.gz sha256 in ASSETS.sha256.)
-- FineWeb / FineWeb-2 training streams (scripts/distill0/fetch_data.py):
-  streamed from HF, nothing kept on disk; the exact dataset revisions are
-  recorded in data/distill_pilot/raw/progress.json (in git):
-  fineweb 9bb295ddab0e05d785b879661af7260fed5140fc,
-  fineweb-2 af9c13333eb981300149d5ca60a8e9d659b276b9.
+- FineWeb / FineWeb-2 training streams (scripts/corpus/sample.py):
+  streamed from HF, nothing kept on disk; dataset revisions are pinned in
+  results/corpus/config_sizes.json.
 - spaCy model wheels: installed by requirements/main.txt (direct GitHub
   release URLs, version 3.8.0 - see the freeze entries).
 NOTE

@@ -1,5 +1,0 @@
-loaded ckpt step 1250
-/home/richard/sat-cascade-src/.venv/lib/python3.12/site-packages/torch/onnx/utils.py:185: DeprecationWarning: The feature will be removed. Please remove usage of this function
-  setup_onnx_logging(verbose) as log_ctx,
-[timer] onnx export: 4.20s
-parity max |P_onnx - P_torch| on German-GSD__clean: 3.79e-07

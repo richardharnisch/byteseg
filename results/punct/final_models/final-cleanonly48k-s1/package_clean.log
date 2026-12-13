@@ -1,6 +1,0 @@
-packaged byte student p5-cleanonly48k-s1 (fp32) -> /home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/clean-model
-  model.onnx  67.9 MB (0s)  sha256 f7c6954827c24162...
-  receptive field 269 (safe 134), inf_win 65536, batch 8
-  threshold 0.3 (selected on development data (threshold_selection)); microsplit 0.1.0
-  student.json: the export's record carried verbatim (sha256 a35ab64beff20447...); threshold-selection record present (D35)
-  source export /home/richard/sat-cascade/results/punct/final_models/final-cleanonly48k-s1/clean-thr (model file model.onnx, packaged as model.onnx)

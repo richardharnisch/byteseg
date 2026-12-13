@@ -17,8 +17,7 @@ failure otherwise:
 5. Every allowlist entry still occurs in its file (no stale entries).
 6. Every generated table and figure sidecar named in the manifest
    paper/generated.json is regenerated into a temporary directory from the
-   control file the manifest records (paper/tables_config_preview.json or
-   paper/tables_config_final.json) and matches the committed file byte for
+   control file the manifest records (paper/tables_config_final.json) and matches the committed file byte for
    byte, and no file sits in paper/tables/ or paper/figures/ that the
    config does not produce.
 7. No file under paper/tables/ or paper/figures/ that the paper \\input or
@@ -421,8 +420,7 @@ def check_no_synthetic(paper_dir: Path, root: Path) -> tuple[list[str],
 
 
 # Tables that report the test split: the paper may input them only when
-# paper/generated.json records the final control file (the preview config
-# builds them from dev files; skill rule "never \\input a preview table").
+# paper/generated.json records the final control file (never a dev preview).
 FINAL_ONLY_TABLES = ("main", "tools", "perlang", "secondary", "systems",
                      "seeds", "frontier_single", "frontier_pair")
 FINAL_CONFIG = "paper/tables_config_final.json"

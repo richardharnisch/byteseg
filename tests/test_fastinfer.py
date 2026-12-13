@@ -38,7 +38,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from microsplit.fastinfer import (  # noqa: E402
     FastSat, chunk_plan, newline_only_offsets, offsets_from_probs)
-from microsplit.probes import chunk_plan as probe_chunk_plan  # noqa: E402
 from microsplit.ud_text import segments_to_offsets  # noqa: E402
 from wtpsplit.utils import indices_to_sentences  # noqa: E402
 
@@ -79,15 +78,6 @@ def wtpsplit_assemble(text: str, probs: np.ndarray, thr: float) -> set[int]:
 
 
 # --------------------------------------------------------------- chunk plan --
-@pytest.mark.parametrize("n", [0, 1, 100, 509, 510, 511, 512, 1024, 5000])
-@pytest.mark.parametrize("stride", [64, 256, 512])
-def test_chunk_plan_matches_probes(n, stride):
-    mine, block = chunk_plan(n, 512, stride)
-    ref, ref_block = probe_chunk_plan(n, 512, stride)
-    assert mine == ref
-    assert block == ref_block
-
-
 def test_chunk_plan_tiles_and_glues():
     # 5000 tokens, stride 256: full chunks of 510, last glued to the end
     plan, block = chunk_plan(5000, 512, 256)
@@ -273,3 +263,12 @@ def test_empty_and_whitespace_texts(fast_models):
     assert fs.predict_proba("").shape == (0,)
     assert fs.boundary_offsets("") == set()
     assert fs.boundary_offsets("   \n\n ") == set()
+
+
+def test_sat_default_threshold_replicates_wtpsplit():
+    from microsplit.fastinfer import sat_default_threshold
+
+    assert sat_default_threshold("sat-3l-sm") == 0.25
+    assert sat_default_threshold("sat-1l-sm") == 0.25
+    assert sat_default_threshold("sat-3l") == 0.025
+    assert sat_default_threshold("sat-3l-no-limited-lookahead") == 0.01

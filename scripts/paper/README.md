@@ -25,28 +25,16 @@ contain a single number that differs from the committed result files.**
   literal without a row and on any row that no longer occurs.
 - **Every table and figure is generated** into `paper/tables/` and
   `paper/figures/` by `make_tables.py` / `make_figures.py`; these
-  directories are never edited by hand. The inputs are named by ONE
-  **control file per input state**:
-  - `paper/tables_config_preview.json` — the DEV preview (the 20 Phase-1
-    languages, the corrupted variant named `sacrene`; the committed
-    state: `paper/generated.json` records that the committed tables and
-    figure come from it),
-  - `paper/tables_config_final.json` — the TEST split over the 81
-    main-table languages (corrupted variant named `corrupted`; the
-    students' files exist only after their one logged test evaluation).
-  A control file's `config` section names, per table and figure, the
-  result files and systems it is built from — files and systems, never a
-  measured number. A timing id may contain a glob (`*`); it must match
-  exactly one timing record. `paper/generated.json` is the **manifest**:
-  it records the control file the outputs were generated from and every
-  generated file with its sha256; the generators rewrite it, and
-  `check_numbers.py` (check 6) replays it.
-- Switching the paper from the dev preview to the final test inputs is a
-  config change only: generate from
-  `python scripts/paper/make_tables.py --config paper/tables_config_final.json`
-  (and the same flag for `make_figures.py`); `--check-inputs` (below) lists
-  every input file present/missing first. The committed state must stay
-  the preview until the final files exist.
+  directories are never edited by hand. The inputs are named by the
+  control file `paper/tables_config_final.json` (the test split over the
+  81 main-table languages, with the corrupted variant named `corrupted`).
+  Its `config` section names, per table and figure, the result files and
+  systems it is built from — files and systems, never a measured number. A
+  timing id may contain a glob (`*`); it must match exactly one timing
+  record. `paper/generated.json` is the **manifest**: it records the
+  control file the outputs were generated from and every generated file
+  with its sha256; the generators rewrite it, and `check_numbers.py`
+  (check 6) replays it.
 - If the prose needs a number that has **no committed result file behind
   it**, do not invent one: leave the literal out of the allowlist, report it
   as unsourced, and keep the checker red until a result file exists.
@@ -69,7 +57,7 @@ contain a single number that differs from the committed result files.**
     hardware threads, RAM, the AVX-512 VNNI flag, OS, kernel, Python, ONNX
     Runtime, PyTorch, transformers versions).
 - **`make_tables.py`** — `--config <json>` (default
-  `paper/tables_config_preview.json`); builds the paper's booktabs tables
+  `paper/tables_config_final.json`); builds the paper's booktabs tables
   into `paper/tables/` and rewrites the manifest's `outputs.tables`. Every
   cell value is formatted by the `fmt_*` functions at the top of the script
   (one place); every table file starts with a comment listing its inputs
@@ -229,10 +217,9 @@ contain a single number that differs from the committed result files.**
 ## How to add a table or a figure to the paper
 
 1. Produce the committed result files (per-cell JSONs, compare JSONs,
-   tools-gate summaries, timing JSONs) and name them and the systems in a
-   control file (`paper/tables_config_preview.json` for dev,
-   `paper/tables_config_final.json` for test) — files and systems, never a
-   measured number.
+   tools-gate summaries, timing JSONs) and name them and the systems in
+   `paper/tables_config_final.json` — files and systems, never a measured
+   number.
 2. Run `make_tables.py` / `make_figures.py --config <control file>` and
    review the diff; `--check-inputs` lists every input file present or
    missing first.

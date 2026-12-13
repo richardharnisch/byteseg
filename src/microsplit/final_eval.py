@@ -407,7 +407,7 @@ class SystemSpec:
         if "-sm" in self.model:
             return SAT_SM_THRESHOLD
         # non-sm SaT models keep the library defaults (0.025 / 0.01)
-        from .sat_windows import sat_default_threshold
+        from .fastinfer import sat_default_threshold
         return float(sat_default_threshold(self.model))
 
     def model_files(self) -> List[Path]:

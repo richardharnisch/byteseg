@@ -38,8 +38,7 @@ of --seed; the checkpoint stores model/optimizer/scheduler/RNG states, so
 a resumed run continues the exact stream (resume-equals-uninterrupted is
 tested).
 
-D40 ablations (Vibe q36/q36b; defaults keep every existing run
-bit-identical): ``--target-mode hard`` thresholds every WEB (teacher)
+Ablation flags (defaults keep standard runs bit-identical): ``--target-mode hard`` thresholds every WEB (teacher)
 per-byte target to 0/1 at SAMPLING time (probability tbytes/255 >=
 --hard-threshold; gold targets are 0/1 already and stay unchanged);
 ``--data-fraction F`` keeps, per (language, source, view), the first
@@ -80,7 +79,7 @@ matching complete cache is reused (trainer resume, later runs with the
 same data and seed), a mismatching one is refused.  ``--corpus-in-memory``
 keeps today's build-everything-in-RAM path (comparison, measurements).
 
-Example (codeserver smoke, CPU):
+Example (CPU smoke test):
     OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 19 \\
         .venv/bin/python scripts/student/train_byte_student.py \\
         --size pilot --device cpu --name smoke --steps 200 \\
@@ -109,7 +108,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-# default thread cap for anything run on codeserver NOW (light job)
+# default thread cap for CPU runs
 os.environ.setdefault("OMP_NUM_THREADS", "2")
 
 SPEED_OUT = ROOT / "results" / "student" / "byte_speedcheck"
@@ -241,7 +240,7 @@ def speed_check(args, cfg) -> int:
               for tb in c2.TREEBANKS10]
     n_chars = sum(len(t) for _k, t in slices)
     doc = {
-        "note": ("quick speed check on a busy machine (codeserver), not "
+        "note": ("quick speed check, not "
                  "the paper's protocol; the paper's numbers come from "
                  "scripts/speed2/run_timing.py on an idle machine"),
         "config": cfg.to_dict(),
@@ -422,7 +421,7 @@ def keep_data_fraction(docs, fraction: float):
 
 
 def filter_views(docs, kinds):
-    """D40 ``--view-filter`` (Vibe q36b): keep, for SAMPLING only, the
+    """``--view-filter``: keep, for SAMPLING only, the
     entries whose view is in KINDS (None = no filter, every entry kept);
     the corpus cache on disk, its identity and the corpus manifests are
     untouched (``--views`` still describes how the cache was built), and

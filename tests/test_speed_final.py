@@ -375,9 +375,9 @@ def test_bytestudent_worker_smoke(exported_student, tmp_path,
 
 
 def test_cpu_power_state_rule(tmp_path, monkeypatch):
-    """Quiet hours: turbo off, a frequency ceiling below
+    """Power cap: turbo off, a frequency ceiling below
     100% or EPP 'power' is a cap; no intel_pstate means no cap known. The
-    orchestrator refuses to start under a cap; --dry-run still works."""
+    runner refuses to start under a cap; --dry-run still works."""
     ps = tmp_path / "intel_pstate"
     ps.mkdir()
     epp = tmp_path / "epp"
@@ -420,7 +420,7 @@ def test_cpu_power_state_rule(tmp_path, monkeypatch):
         assert run_timing.cpu_power_state()["capped"]
         with pytest.raises(run_timing.CpuCapped, match="PL1"):
             run_timing.require_uncapped("x")
-    # the orchestrator refusal below runs under a PL1-only cap
+    # the runner refusal below runs under a PL1-only cap
     mmio.write_text("4000000\n")
     msr.write_text("4000000\n")
 

@@ -15,25 +15,20 @@
 #   envs/corpus tests/test_build_p1_corpus.py, tests/test_corpus.py,
 #               tests/test_devsets.py (their headers: "Run under
 #               envs/corpus", which has zstandard + xxhash installed).
-#   The tool environments (envs/ersatz, nnsplit, trankit, fullpunct) are
+#   The tool environments (envs/ersatz, nnsplit, trankit) are
 #   exercised as SUBPROCESSES by tests/test_final_eval_tools.py inside
 #   the .venv run (one worker per tool in the tool's own interpreter);
 #   envs/sateval has no pytest and no test file targets it.
 #
-# Machine rule (codeserver co-runs an evaluation job): every pytest
-# process runs at 2 BLAS threads, lowest CPU priority and an 8 GiB
-# address-space cap, one pytest process at a time.  The env assignments
-# come BEFORE prlimit.  Heavy model tests create their ONNX Runtime
-# sessions with the CPU memory arena disabled for exactly this reason
-# (tests/test_fastinfer.py; microsplit.fastinfer.FastSat(arena=False)).
+# Resource limits: each pytest process runs at 2 BLAS threads, low CPU
+# priority, and an 8 GiB address-space cap, one pytest process at a time.
+# Heavy model tests create their ONNX Runtime sessions with the CPU memory
+# arena disabled for this reason (tests/test_fastinfer.py;
+# microsplit.fastinfer.FastSat(arena=False)).
 #
 # Exit status: 0 iff every environment passed; non-zero otherwise.
 # The per-environment summary is printed at the end; each environment's
 # full log is kept and its path printed.
-#
-# tests/test_q26_corruption.py was excluded while the q26 corruption job
-# owned it; q26/q26b were accepted on 8 Dec (D19, D22), so it is part of
-# the suite again.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -63,7 +58,7 @@ sort_cmd="sort"        # default: ascending file order (pytest's own)
 # parity peak (+4.2 GB) crossed the 8 GiB cap on 10 Dec (abort in
 # Segmenter.__init__; measured per test with a VmSize/VmPeak/VmRSS
 # plugin). Each passes alone under the same cap.
-HEAVY_FILES="tests/test_fastinfer.py tests/test_distill0.py tests/test_segmenter.py tests/test_sat_windows.py"
+HEAVY_FILES="tests/test_fastinfer.py tests/test_distill0.py tests/test_segmenter.py"
 venv_files="$(ls tests/test_*.py | $sort_cmd | grep -v -x -F -f <(printf '%s\n' $HEAVY_FILES))"
 corpus_files="$(printf '%s\n' \
   tests/test_build_p1_corpus.py tests/test_corpus.py tests/test_devsets.py \

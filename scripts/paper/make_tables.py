@@ -52,7 +52,7 @@ import make_numbers  # noqa: E402  (fmt_int: LaTeX-safe thousands separators)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAPER_DIR = REPO_ROOT / "paper"
-DEFAULT_CONFIG = PAPER_DIR / "tables_config_preview.json"
+DEFAULT_CONFIG = PAPER_DIR / "tables_config_final.json"
 MANIFEST_JSON = PAPER_DIR / "generated.json"
 TABLES_DIR = PAPER_DIR / "tables"
 
